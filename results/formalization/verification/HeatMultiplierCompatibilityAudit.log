@@ -1,0 +1,6 @@
+SquareIce.MassiveHeat.tsum_product_diffs_same_le_four {s : ℝ} (hs : 0 ≤ s) {p : ℤ → ℝ} (hp : Summable p)
+  (hpe : ∀ (k : ℤ), p (-k) = p k) (hpm : ∀ (n : ℕ), p (↑n + 1) ≤ p ↑n) (hp0 : ∀ (k : ℤ), 0 ≤ p k)
+  (hpmass : ∑' (k : ℤ), p k = 1) (hcenter : p 0 = returnAmplitude s) :
+  ∑' (z : ℤ × ℤ), |p (z.1 + 1) * p z.2 - p z.1 * p z.2| ≤ 4 / √(1 + s) ∧
+    ∑' (z : ℤ × ℤ), |p z.1 * p (z.2 + 1) - p z.1 * p z.2| ≤ 4 / √(1 + s)
+'SquareIce.MassiveHeat.classicalWalkKernel_succ_le_nat' depends on axioms: [propext, Classical.choice, Quot.sound]

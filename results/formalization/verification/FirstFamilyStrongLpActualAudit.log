@@ -1,0 +1,28 @@
+'SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_massiveB1A2_two_lt_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_massiveB1A2_two_lt_of_adjoint_weak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.conjExponent_mem_Ioo_of_two_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_of_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.finite_dual_bound_kernelConvolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.kernelConvolution_pairing_finset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.conj_mul_phaseDualWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_massiveAdjointB1A2_of_weak_one_one'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@hasStrongType_kernelConvolution_massiveB1A2_two_lt_actual : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ {p : ℝ≥0∞},
+      2 < p →
+        p ≠ ∞ →
+          HasStrongType (kernelConvolution (massiveB1A2Kernel μ)) p p Measure.count Measure.count
+            ↑(C_realInterpolation 1 2 1 2 p.conjExponent b1A2MassiveWeakConstantNN 2 1
+                (interpolationParameterOneTwo p.conjExponent))

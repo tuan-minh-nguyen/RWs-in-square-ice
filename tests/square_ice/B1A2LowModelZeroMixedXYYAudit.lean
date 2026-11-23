@@ -1,0 +1,47 @@
+import SquareIce.Analysis.B1A2LowModelZeroMixedXYY
+
+open SquareIce.MassiveMultiplier
+
+#print axioms SquareIce.MassiveMultiplier.XYY.hasDerivAt_rho_y
+#print axioms SquareIce.MassiveMultiplier.XYY.hasDerivAt_high_y
+#print axioms SquareIce.MassiveMultiplier.XYY.partialY_cutoff_formula
+#print axioms SquareIce.MassiveMultiplier.XYY.abs_scaled_rho_y_le_of_shell
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_partialY_cutoff_le_of_shell
+#print axioms SquareIce.MassiveMultiplier.XYY.partialY_cutoff_eq_zero_of_outer
+#print axioms SquareIce.MassiveMultiplier.XYY.partialY_sub_of_contDiff
+#print axioms SquareIce.MassiveMultiplier.XYY.partialY_cutoff_sub_formula
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_partialY_cutoff_sub_le_of_mem_annulus
+#print axioms SquareIce.MassiveMultiplier.XYY.partialYY_cutoff_formula
+#print axioms SquareIce.MassiveMultiplier.XYY.partialYY_cutoff_eq_zero_of_outer
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_partialYY_cutoff_le_of_shell
+#print axioms SquareIce.MassiveMultiplier.XYY.partialYY_cutoff_sub_formula
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_partialYY_cutoff_sub_le_of_mem_annulus
+#print axioms SquareIce.MassiveMultiplier.XYY.partialXY_cutoff_formula
+#print axioms SquareIce.MassiveMultiplier.XYY.partialXY_cutoff_eq_zero_of_outer
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_partialXY_cutoff_le_of_shell
+#print axioms SquareIce.MassiveMultiplier.XYY.partialXY_cutoff_sub_formula
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_partialXY_cutoff_sub_le_of_mem_annulus
+#print axioms SquareIce.MassiveMultiplier.XYY.partialXYY_cutoff_formula
+#print axioms SquareIce.MassiveMultiplier.XYY.partialXYY_cutoff_eq_zero_of_outer
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_partialXYY_cutoff_le_of_shell
+#print axioms SquareIce.MassiveMultiplier.XYY.partialXYY_cutoff_sub_formula
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_partialXYY_cutoff_sub_le_of_mem_annulus
+#print axioms SquareIce.MassiveMultiplier.XYY.denominator_lower_of_mem_annulus
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_first_le_radius
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_second_le_radius_sq
+#print axioms SquareIce.MassiveMultiplier.XYY.b1A2FirstCutoffCorrectionXYYDyadicResidual
+#print axioms SquareIce.MassiveMultiplier.XYY.b1A2SecondCutoffCorrectionXYYDyadicResidual
+#print axioms SquareIce.MassiveMultiplier.XYY.b1A2ThirdCutoffCorrectionXYYDyadicResidual
+#print axioms SquareIce.MassiveMultiplier.XYY.b1A2FourthCutoffCorrectionXYYDyadicResidual
+#print axioms SquareIce.MassiveMultiplier.XYY.b1A2FifthCutoffCorrectionXYYDyadicResidual
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_first_residual_le_of_mem_annulus
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_second_residual_le_of_mem_annulus
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_third_residual_le_of_mem_annulus
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_fourth_residual_le_of_mem_annulus
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_fifth_residual_le_of_mem_annulus
+#print axioms SquareIce.MassiveMultiplier.XYY.b1A2CutoffCorrectionXYYDyadicResidual_eq_five
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_partialXYY_shell_le
+#print axioms SquareIce.MassiveMultiplier.XYY.periodicL1Norm_partialXYY_shell_le
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_periodicKernel2_partialXYY_shell_div_le
+#print axioms SquareIce.MassiveMultiplier.XYY.periodicL1Norm_partialXYY_shell_le_proved
+#print axioms SquareIce.MassiveMultiplier.XYY.norm_periodicKernel2_partialXYY_shell_div_le_proved

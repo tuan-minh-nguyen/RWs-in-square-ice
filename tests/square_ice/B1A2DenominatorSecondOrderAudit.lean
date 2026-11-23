@@ -1,0 +1,9 @@
+import SquareIce.Analysis.B1A2DenominatorSecondOrder
+
+#print axioms SquareIce.MassiveMultiplier.b1A2QuarticRatio_estimates
+#print axioms SquareIce.MassiveMultiplier.b1A2DenominatorScalar_estimates
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2LowDenominatorRemainderDxx_le
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2LowDenominatorRemainderDyy_le
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2LowDenominatorRemainderDxy_le
+#print axioms SquareIce.MassiveMultiplier.b1A2LowDenominatorSecondOrderData
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_one_one_b1A2LowDenominatorRemainder_closed

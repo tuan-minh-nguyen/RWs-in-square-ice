@@ -1,0 +1,131 @@
+SquareIce.Probability.Erlang.canonicalGapMeasure : ℝ →
+  MeasureTheory.Measure SquareIce.Probability.Erlang.CanonicalClockSpace
+SquareIce.Probability.Erlang.canonicalGap : ℕ → SquareIce.Probability.Erlang.CanonicalClockSpace → ℝ
+@SquareIce.Probability.Erlang.hasLaw_canonicalGap : ∀ {r : ℝ},
+  0 < r →
+    ∀ (i : ℕ),
+      ProbabilityTheory.HasLaw (SquareIce.Probability.Erlang.canonicalGap i) (ProbabilityTheory.expMeasure r)
+        (SquareIce.Probability.Erlang.canonicalGapMeasure r)
+@SquareIce.Probability.Erlang.iIndepFun_canonicalGap : ∀ {r : ℝ},
+  0 < r →
+    ProbabilityTheory.iIndepFun SquareIce.Probability.Erlang.canonicalGap
+      (SquareIce.Probability.Erlang.canonicalGapMeasure r)
+@SquareIce.Probability.Erlang.gapVector : {Ω : Type u_1} → (ℕ → Ω → ℝ) → (n : ℕ) → Ω → Fin n → ℝ
+@SquareIce.Probability.Erlang.arrivalTime : {Ω : Type u_1} → (ℕ → Ω → ℝ) → ℕ → Ω → ℝ
+@SquareIce.Probability.Erlang.arrivalTime_zero : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω),
+  SquareIce.Probability.Erlang.arrivalTime T 0 ω = 0
+@SquareIce.Probability.Erlang.arrivalTime_succ : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω),
+  SquareIce.Probability.Erlang.arrivalTime T (n + 1) ω = SquareIce.Probability.Erlang.arrivalTime T n ω + T n ω
+@SquareIce.Probability.Erlang.arrivalTime_one : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ) (ω : Ω),
+  SquareIce.Probability.Erlang.arrivalTime T 1 ω = T 0 ω
+@SquareIce.Probability.Erlang.hasLaw_gapVector : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  {T : ℕ → Ω → ℝ} {r : ℝ},
+  0 < r →
+    (∀ (i : ℕ), ProbabilityTheory.HasLaw (T i) (ProbabilityTheory.expMeasure r) P) →
+      ProbabilityTheory.iIndepFun T P →
+        ∀ (n : ℕ),
+          ProbabilityTheory.HasLaw (SquareIce.Probability.Erlang.gapVector T n)
+            (MeasureTheory.Measure.pi fun x => ProbabilityTheory.expMeasure r) P
+SquareIce.Probability.Erlang.gammaPDF_naturalShape : ∀ (n : ℕ) (r x : ℝ),
+  0 ≤ x →
+    ProbabilityTheory.gammaPDF (↑n + 1) r x = ENNReal.ofReal (r ^ (n + 1) / ↑n.factorial * x ^ n * Real.exp (-(r * x)))
+@SquareIce.Probability.Erlang.hasLaw_arrivalTime : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} {T : ℕ → Ω → ℝ} {r : ℝ},
+  0 < r →
+    (∀ (i : ℕ), ProbabilityTheory.HasLaw (T i) (ProbabilityTheory.expMeasure r) P) →
+      ProbabilityTheory.iIndepFun T P →
+        ∀ (n : ℕ),
+          ProbabilityTheory.HasLaw (SquareIce.Probability.Erlang.arrivalTime T (n + 1))
+            (ProbabilityTheory.gammaMeasure (↑n + 1) r) P
+@SquareIce.Probability.Erlang.gap_probability : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  {T : ℕ → Ω → ℝ} {r : ℝ},
+  0 < r →
+    (∀ (i : ℕ), ProbabilityTheory.HasLaw (T i) (ProbabilityTheory.expMeasure r) P) →
+      ProbabilityTheory.iIndepFun T P →
+        ∀ (t : ℝ),
+          0 ≤ t →
+            ∀ (n : ℕ),
+              P
+                  {ω |
+                    SquareIce.Probability.Erlang.arrivalTime T n ω ≤ t ∧
+                      t < SquareIce.Probability.Erlang.arrivalTime T (n + 1) ω} =
+                ENNReal.ofReal (Real.exp (-(r * t)) * (r * t) ^ n / ↑n.factorial)
+@SquareIce.Probability.Erlang.survival_arrivalTime : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} {T : ℕ → Ω → ℝ} {r : ℝ},
+  0 < r →
+    (∀ (i : ℕ), ProbabilityTheory.HasLaw (T i) (ProbabilityTheory.expMeasure r) P) →
+      ProbabilityTheory.iIndepFun T P →
+        ∀ (t : ℝ),
+          0 ≤ t →
+            ∀ (n : ℕ),
+              P {ω | t < SquareIce.Probability.Erlang.arrivalTime T (n + 1) ω} =
+                ENNReal.ofReal (Real.exp (-(r * t)) * ∑ k ∈ Finset.range (n + 1), (r * t) ^ k / ↑k.factorial)
+@SquareIce.Probability.Erlang.hasLaw_gapVector_rateTwo : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} {T : ℕ → Ω → ℝ},
+  (∀ (i : ℕ), ProbabilityTheory.HasLaw (T i) (ProbabilityTheory.expMeasure 2) P) →
+    ProbabilityTheory.iIndepFun T P →
+      ∀ (n : ℕ),
+        ProbabilityTheory.HasLaw (SquareIce.Probability.Erlang.gapVector T n)
+          (MeasureTheory.Measure.pi fun x => ProbabilityTheory.expMeasure 2) P
+@SquareIce.Probability.Erlang.hasLaw_arrivalTime_rateTwo : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} {T : ℕ → Ω → ℝ},
+  (∀ (i : ℕ), ProbabilityTheory.HasLaw (T i) (ProbabilityTheory.expMeasure 2) P) →
+    ProbabilityTheory.iIndepFun T P →
+      ∀ (n : ℕ),
+        ProbabilityTheory.HasLaw (SquareIce.Probability.Erlang.arrivalTime T (n + 1))
+          (ProbabilityTheory.gammaMeasure (↑n + 1) 2) P
+@SquareIce.Probability.Erlang.survival_arrivalTime_rateTwo : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} {T : ℕ → Ω → ℝ},
+  (∀ (i : ℕ), ProbabilityTheory.HasLaw (T i) (ProbabilityTheory.expMeasure 2) P) →
+    ProbabilityTheory.iIndepFun T P →
+      ∀ (t : ℝ),
+        0 ≤ t →
+          ∀ (n : ℕ),
+            P {ω | t < SquareIce.Probability.Erlang.arrivalTime T (n + 1) ω} =
+              ENNReal.ofReal (Real.exp (-(2 * t)) * ∑ k ∈ Finset.range (n + 1), (2 * t) ^ k / ↑k.factorial)
+SquareIce.Probability.Erlang.hasLaw_canonicalGap_rateTwo : ∀ (i : ℕ),
+  ProbabilityTheory.HasLaw (SquareIce.Probability.Erlang.canonicalGap i) (ProbabilityTheory.expMeasure 2)
+    (SquareIce.Probability.Erlang.canonicalGapMeasure 2)
+SquareIce.Probability.Erlang.iIndepFun_canonicalGap_rateTwo : ProbabilityTheory.iIndepFun
+  SquareIce.Probability.Erlang.canonicalGap (SquareIce.Probability.Erlang.canonicalGapMeasure 2)
+SquareIce.Probability.Erlang.hasLaw_canonicalGapVector_rateTwo : ∀ (n : ℕ),
+  ProbabilityTheory.HasLaw (SquareIce.Probability.Erlang.gapVector SquareIce.Probability.Erlang.canonicalGap n)
+    (MeasureTheory.Measure.pi fun x => ProbabilityTheory.expMeasure 2)
+    (SquareIce.Probability.Erlang.canonicalGapMeasure 2)
+SquareIce.Probability.Erlang.hasLaw_canonicalArrivalTime_rateTwo : ∀ (n : ℕ),
+  ProbabilityTheory.HasLaw (SquareIce.Probability.Erlang.arrivalTime SquareIce.Probability.Erlang.canonicalGap (n + 1))
+    (ProbabilityTheory.gammaMeasure (↑n + 1) 2) (SquareIce.Probability.Erlang.canonicalGapMeasure 2)
+SquareIce.Probability.Erlang.survival_canonicalArrivalTime_rateTwo : ∀ (t : ℝ),
+  0 ≤ t →
+    ∀ (n : ℕ),
+      (SquareIce.Probability.Erlang.canonicalGapMeasure 2)
+          {g | t < SquareIce.Probability.Erlang.arrivalTime SquareIce.Probability.Erlang.canonicalGap (n + 1) g} =
+        ENNReal.ofReal (Real.exp (-(2 * t)) * ∑ k ∈ Finset.range (n + 1), (2 * t) ^ k / ↑k.factorial)
+'SquareIce.Probability.Erlang.canonicalGapMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.canonicalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.hasLaw_canonicalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.iIndepFun_canonicalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.gapVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.arrivalTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.arrivalTime_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.arrivalTime_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.arrivalTime_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.hasLaw_gapVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.gammaPDF_naturalShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.hasLaw_arrivalTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.gap_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.survival_arrivalTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.hasLaw_gapVector_rateTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.hasLaw_arrivalTime_rateTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.survival_arrivalTime_rateTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.hasLaw_canonicalGap_rateTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.iIndepFun_canonicalGap_rateTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.Erlang.hasLaw_canonicalGapVector_rateTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.Erlang.hasLaw_canonicalArrivalTime_rateTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.Erlang.survival_canonicalArrivalTime_rateTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

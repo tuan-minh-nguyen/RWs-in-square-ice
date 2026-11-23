@@ -1,0 +1,5 @@
+import SquareIce.Environment.TorusGreenKubo
+#print axioms SquareIce.FiniteTorusGreenKubo.greenKubo_finite_torus_real
+#print axioms SquareIce.FiniteTorusGreenKubo.multiTilt_apply
+#print axioms SquareIce.FiniteTorusGreenKubo.base_resolvent_isUnit
+#check SquareIce.FiniteTorusGreenKubo.greenKubo_finite_torus_real

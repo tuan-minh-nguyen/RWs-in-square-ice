@@ -1,0 +1,58 @@
+SixVertexBridge.configurationEquiv : (n : ℕ) →
+  Equiv.{1, 1} (Configuration (HAdd.hAdd.{0, 0, 0} n 1))
+    (ArrowConfig (HAdd.hAdd.{0, 0, 0} n 1) (HAdd.hAdd.{0, 0, 0} n 1))
+@iceAt_iff_toArrowConfig : ∀ {n : ℕ} (ω : Configuration (HAdd.hAdd.{0, 0, 0} n 1))
+  (v : Prod.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} n 1)) (Fin (HAdd.hAdd.{0, 0, 0} n 1))),
+  IceAt ω v ↔
+    Eq.{1}
+      (inDegree ((toArrowConfig ω).left v) ((toArrowConfig ω).right v) ((toArrowConfig ω).below v)
+        ((toArrowConfig ω).above v))
+      2
+@iceAt_ofArrowConfig_iff : ∀ {n : ℕ} (ω : ArrowConfig (HAdd.hAdd.{0, 0, 0} n 1) (HAdd.hAdd.{0, 0, 0} n 1))
+  (v : Prod.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} n 1)) (Fin (HAdd.hAdd.{0, 0, 0} n 1))),
+  IceAt (ofArrowConfig ω) v ↔ Eq.{1} (inDegree (ω.left v) (ω.right v) (ω.below v) (ω.above v)) 2
+@iceConfiguration_iff : ∀ {n : ℕ} (ω : ArrowConfig (HAdd.hAdd.{0, 0, 0} n 1) (HAdd.hAdd.{0, 0, 0} n 1)),
+  IceConfiguration (ofArrowConfig ω) ↔ ω.IceRule
+iceEnvironmentEquiv : (n : ℕ) → Equiv.{1, 1} (IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)) (Subtype.{1} fun ω => ω.IceRule)
+card_iceEnvironment : ∀ (n : ℕ),
+  Eq.{1} (Fintype.card.{0} (IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)))
+    (Fintype.card.{0} (Subtype.{1} fun ω => ω.IceRule))
+card_iceEnvironment_filter : ∀ (n : ℕ),
+  Eq.{1} (Fintype.card.{0} (IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1))) (Finset.card.{0} {ω | ω.IceRule})
+uniformData_mass_eq_upstreamUniformMass : ∀ (n : ℕ) (ω : IceEnvironment (HAdd.hAdd.{0, 0, 0} n 1)),
+  Eq.{1} (SquareIce.Environment.Data.mass.{0, 0} (uniformData (HAdd.hAdd.{0, 0, 0} n 1)) ω)
+    (upstreamUniformMass n ((iceEnvironmentEquiv n) ω))
+upstreamUniformMass_total : ∀ (n : ℕ), Eq.{1} (∑ ω, upstreamUniformMass n ω) 1
+iceRule_one : ∀ (ω : ArrowConfig 1 1), ω.IceRule
+no_configurationEquiv_zero : ¬Nonempty.{1} (Equiv.{1, 1} (Configuration 0) (ArrowConfig 0 0))
+no_configurationEquiv_all_sizes : ¬Nonempty.{1} ((n : ℕ) → Equiv.{1, 1} (Configuration n) (ArrowConfig n n))
+'SquareIce.Environment.Torus.SixVertexBridge.configurationEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexBridge.iceAt_iff_toArrowConfig' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexBridge.iceAt_ofArrowConfig_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexBridge.iceConfiguration_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexBridge.iceEnvironmentEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexBridge.card_iceEnvironment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexBridge.card_iceEnvironment_filter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexBridge.uniformData_mass_eq_upstreamUniformMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexBridge.upstreamUniformMass_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Environment.Torus.SixVertexBridge.iceRule_one' depends on axioms: [propext, Quot.sound]
+'SquareIce.Environment.Torus.SixVertexBridge.no_configurationEquiv_zero' depends on axioms: [propext, Quot.sound]
+'SquareIce.Environment.Torus.SixVertexBridge.no_configurationEquiv_all_sizes' depends on axioms: [propext, Quot.sound]

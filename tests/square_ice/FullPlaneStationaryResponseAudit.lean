@@ -1,0 +1,12 @@
+import SquareIce.Probability.FullPlaneStationaryResponse
+
+#print axioms SquareIce.FullPlaneWalk.complexEnvironmentGenerator_re
+#print axioms SquareIce.FullPlaneWalk.complexEnvironmentGenerator_im
+#print axioms SquareIce.FullPlaneWalk.measurable_complexEnvironmentGenerator
+#print axioms SquareIce.FullPlaneWalk.norm_complexEnvironmentGenerator_le
+#print axioms SquareIce.FullPlaneWalk.integrable_complexEnvironmentGenerator
+#print axioms SquareIce.FullPlaneWalk.integral_oneStepEnvironmentLaw_complex
+#print axioms SquareIce.FullPlaneWalk.integral_complexEnvironmentGenerator_eq_expectation_G
+#print axioms SquareIce.FullPlaneWalk.annealed_oneStepEnvironmentLaw_eq_expectation_add_G_div_two
+
+#check SquareIce.FullPlaneWalk.annealed_oneStepEnvironmentLaw_eq_expectation_add_G_div_two

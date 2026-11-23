@@ -1,0 +1,94 @@
+pointTime : RateTwoClockSpace → ℕ → ℝ≥0
+pointMeasure : RateTwoClockSpace → Measure ℝ≥0
+canonicalGapMeasure_eq_rateTwoGapLaw : canonicalGapMeasure = rateTwoGapLaw
+measurable_pointTime : ∀ (n : ℕ), Measurable fun g => pointTime g n
+measurable_pointMeasure : Measurable pointMeasure
+pointMeasure_apply : ∀ (g : RateTwoClockSpace) {A : Set ℝ≥0},
+  MeasurableSet A → (pointMeasure g) A = ↑{n | pointTime g n ∈ A}.encard
+pointTime_mem_Iic_iff : ∀ (g : RateTwoClockSpace) (n : ℕ) (t : ℝ≥0),
+  pointTime g n ∈ Iic t ↔ FixedTimePoisson.arrivalTime canonicalGap (n + 1) g ≤ ↑t
+pointTime_mem_Ioc_iff : ∀ (g : RateTwoClockSpace) (n : ℕ) (s t : ℝ≥0),
+  pointTime g n ∈ Ioc s t ↔
+    ↑s < FixedTimePoisson.arrivalTime canonicalGap (n + 1) g ∧ FixedTimePoisson.arrivalTime canonicalGap (n + 1) g ≤ ↑t
+pointMeasure_Iic : ∀ (g : RateTwoClockSpace),
+  GoodRateTwoGaps g → ∀ (t : ℝ≥0), (pointMeasure g) (Iic t) = ↑(count canonicalGap t g)
+isFiniteMeasureOnCompacts_pointMeasure : ∀ (g : RateTwoClockSpace),
+  GoodRateTwoGaps g → IsFiniteMeasureOnCompacts (pointMeasure g)
+isLocallyFiniteMeasure_pointMeasure : ∀ (g : RateTwoClockSpace),
+  GoodRateTwoGaps g → IsLocallyFiniteMeasure (pointMeasure g)
+finite_canonical_arrivals : ∀ (g : RateTwoClockSpace),
+  GoodRateTwoGaps g → ∀ (t : ℝ), {n | FixedTimePoisson.arrivalTime canonicalGap (n + 1) g ≤ t}.Finite
+pointMeasure_Ioc : ∀ (g : RateTwoClockSpace),
+  GoodRateTwoGaps g →
+    ∀ {s t : ℝ≥0}, s ≤ t → (pointMeasure g) (Ioc s t) = ↑(count canonicalGap t g - count canonicalGap s g)
+ae_pointMeasure_Iic : ∀ᵐ (g : RateTwoClockSpace) ∂rateTwoGapLaw,
+  ∀ (t : ℝ≥0), (pointMeasure g) (Iic t) = ↑(count canonicalGap t g)
+ae_pointMeasure_Ioc : ∀ᵐ (g : RateTwoClockSpace) ∂rateTwoGapLaw,
+  ∀ (s t : ℝ≥0), s ≤ t → (pointMeasure g) (Ioc s t) = ↑(count canonicalGap t g - count canonicalGap s g)
+ae_isLocallyFiniteMeasure_pointMeasure : ∀ᵐ (g : RateTwoClockSpace) ∂rateTwoGapLaw,
+  IsLocallyFiniteMeasure (pointMeasure g)
+@measurable_pointMeasure_apply : ∀ {A : Set ℝ≥0}, MeasurableSet A → Measurable fun g => (pointMeasure g) A
+strictMono_pointTime : ∀ (g : RateTwoClockSpace), GoodRateTwoGaps g → StrictMono (pointTime g)
+pointMeasure_singleton_le_one : ∀ (g : RateTwoClockSpace), GoodRateTwoGaps g → ∀ (x : ℝ≥0), (pointMeasure g) {x} ≤ 1
+ae_pointMeasure_singleton_le_one : ∀ᵐ (g : RateTwoClockSpace) ∂rateTwoGapLaw, ∀ (x : ℝ≥0), (pointMeasure g) {x} ≤ 1
+hasLaw_pointMeasure_Iic : ∀ (t : ℝ≥0),
+  HasLaw (fun g => (pointMeasure g) (Iic t)) (Measure.map (fun n => ↑n) Po(2 * t)) rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.pointTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.pointMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.canonicalGapMeasure_eq_rateTwoGapLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.measurable_pointTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.measurable_pointMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.pointMeasure_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.pointTime_mem_Iic_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.pointTime_mem_Ioc_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.pointMeasure_Iic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.isFiniteMeasureOnCompacts_pointMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.isLocallyFiniteMeasure_pointMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.finite_canonical_arrivals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.pointMeasure_Ioc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.ae_pointMeasure_Iic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.ae_pointMeasure_Ioc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.ae_isLocallyFiniteMeasure_pointMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.measurable_pointMeasure_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.strictMono_pointTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.pointMeasure_singleton_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.ae_pointMeasure_singleton_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ArrivalPointProcess.hasLaw_pointMeasure_Iic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

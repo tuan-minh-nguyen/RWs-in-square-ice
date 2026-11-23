@@ -1,0 +1,30 @@
+import SquareIce.Analysis.ActualFiniteGreenKubo
+
+#print axioms SquareIce.Environment.Torus.tiltGenerator_eq_multiTilt
+#print axioms SquareIce.Environment.Torus.frozenMassLaplace_eq_ringInverse
+#print axioms SquareIce.Environment.Torus.multiCharacteristic_eq_finiteF
+#print axioms SquareIce.Environment.Torus.finiteF_eq_integral_pathMixture
+#print axioms SquareIce.Environment.Torus.hasDerivAt_displacementPhase_update
+#print axioms SquareIce.Environment.Torus.hasDerivAt_pathCharacteristic_update
+#print axioms SquareIce.Environment.Torus.hasDerivAt_pathFirst_update
+#print axioms SquareIce.Environment.Torus.hasDerivAt_quenchedTiltOrbit_update
+#print axioms SquareIce.Environment.Torus.hasDerivAt_quenchedFirst_update
+#print axioms SquareIce.Environment.Torus.hasDerivAt_integral_annealedCharacteristic
+#print axioms SquareIce.Environment.Torus.hasDerivAt_integral_annealedFirst
+#print axioms SquareIce.Environment.Torus.deriv_deriv_finiteF_update
+#print axioms SquareIce.Environment.Torus.neg_laplacian_finiteF
+#print axioms SquareIce.Environment.Torus.finiteF_zero
+#print axioms SquareIce.Environment.Torus.annealedSecondMoment_nonneg
+#print axioms SquareIce.Environment.Torus.integrable_damped_annealedSecondMoment
+#print axioms SquareIce.Environment.Torus.greenKubo_finiteD
+
+#print axioms SquareIce.TorusWalk.skeletonTiltObservable_eq_tiltKernel_pow
+#print axioms SquareIce.TorusWalk.skeletonTiltObservable_zero_start_eq_pathCharacteristic
+#print axioms SquareIce.TorusWalk.integral_displacementPhase_timeDisplacementLaw_eq_quenchedTiltOrbit
+#print axioms SquareIce.TorusWalk.finiteF_eq_integral_actualDisplacementLaw
+#print axioms SquareIce.TorusWalk.hasDerivAt_integral_skeletonPhase
+#print axioms SquareIce.TorusWalk.hasDerivAt_skeletonPhaseFirst
+#print axioms SquareIce.TorusWalk.integral_sqNorm_skeletonLaw_eq_pathSecondMoment
+#print axioms SquareIce.TorusWalk.integral_sqNorm_timeDisplacementLaw_eq_quenchedSecondMoment
+#print axioms SquareIce.TorusWalk.actualD_eq_finiteD
+#print axioms SquareIce.TorusWalk.greenKubo_actualD

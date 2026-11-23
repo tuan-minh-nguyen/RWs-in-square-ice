@@ -1,0 +1,25 @@
+import SquareIce.TorusLimit.WiredPivotalCutArm
+
+#check @SquareIce.TorusLimit.OutsideOneSite
+#print axioms SquareIce.TorusLimit.OutsideOneSite
+
+#check @SquareIce.TorusLimit.outsideOneSite_insertion_iff
+#print axioms SquareIce.TorusLimit.outsideOneSite_insertion_iff
+
+#check @SquareIce.TorusLimit.actual_insertion_new_eventRatio
+#print axioms SquareIce.TorusLimit.actual_insertion_new_eventRatio
+
+#check @SquareIce.TorusLimit.actual_insertion_new_weightRatio
+#print axioms SquareIce.TorusLimit.actual_insertion_new_weightRatio
+
+#check @SquareIce.TorusLimit.one_half_le_insertionOldZeroMass_of_nonempty
+#print axioms SquareIce.TorusLimit.one_half_le_insertionOldZeroMass_of_nonempty
+
+#check @SquareIce.TorusLimit.actual_pivotalCutArm_conditional_le_half
+#print axioms SquareIce.TorusLimit.actual_pivotalCutArm_conditional_le_half
+
+#check @SquareIce.TorusLimit.not_absoluteComponentRadiusGt_of_cutArmCounter_zero
+#print axioms SquareIce.TorusLimit.not_absoluteComponentRadiusGt_of_cutArmCounter_zero
+
+#check @SquareIce.TorusLimit.actual_pivotalCutArm_conditional_radius_le_half
+#print axioms SquareIce.TorusLimit.actual_pivotalCutArm_conditional_radius_le_half

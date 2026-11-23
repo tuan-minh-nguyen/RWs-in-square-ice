@@ -1,0 +1,43 @@
+import SquareIce.Analysis.B1A1RawL2
+
+-- Separate audit of the exact principal declarations.  No source file is
+-- imported through the root umbrella, and no proofs are repeated here.
+
+#check @SquareIce.MassiveMultiplier.normSq_massiveNumerator_b1A1
+#print axioms SquareIce.MassiveMultiplier.normSq_massiveNumerator_b1A1
+
+#check @SquareIce.MassiveMultiplier.norm_massiveNumerator_le_massiveLambda
+#print axioms SquareIce.MassiveMultiplier.norm_massiveNumerator_le_massiveLambda
+
+#check @SquareIce.MassiveMultiplier.norm_firstMassiveSymbol_le_one
+#print axioms SquareIce.MassiveMultiplier.norm_firstMassiveSymbol_le_one
+
+#check @SquareIce.MassiveMultiplier.norm_massiveB1A1SymbolTorus_le
+#print axioms SquareIce.MassiveMultiplier.norm_massiveB1A1SymbolTorus_le
+
+#check @SquareIce.MassiveMultiplier.massiveB1A1MultiplierOperator
+#check @SquareIce.MassiveMultiplier.massiveB1A1Kernel
+
+#check @SquareIce.MassiveMultiplier.norm_massiveB1A1MultiplierOperator_le
+#print axioms SquareIce.MassiveMultiplier.norm_massiveB1A1MultiplierOperator_le
+
+#check @SquareIce.MassiveMultiplier.massiveB1A1MultiplierOperator_single
+#print axioms SquareIce.MassiveMultiplier.massiveB1A1MultiplierOperator_single
+
+#check @SquareIce.MassiveMultiplier.massiveB1A1Kernel_eq_periodicKernel2
+#print axioms SquareIce.MassiveMultiplier.massiveB1A1Kernel_eq_periodicKernel2
+
+#check @SquareIce.MassiveMultiplier.summable_massiveB1A1Kernel
+#print axioms SquareIce.MassiveMultiplier.summable_massiveB1A1Kernel
+
+#check @SquareIce.MassiveMultiplier.reflectedB1A1_eq_massiveB1A1Kernel_reindexed
+#print axioms SquareIce.MassiveMultiplier.reflectedB1A1_eq_massiveB1A1Kernel_reindexed
+
+#check @SquareIce.MassiveMultiplier.kernelConvolution_massiveB1A1_eq
+#print axioms SquareIce.MassiveMultiplier.kernelConvolution_massiveB1A1_eq
+
+#check @SquareIce.MassiveMultiplier.hasStrongType_two_kernelConvolution_massiveB1A1
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_two_kernelConvolution_massiveB1A1
+
+#check @SquareIce.MassiveMultiplier.hasWeakType_two_kernelConvolution_massiveB1A1
+#print axioms SquareIce.MassiveMultiplier.hasWeakType_two_kernelConvolution_massiveB1A1

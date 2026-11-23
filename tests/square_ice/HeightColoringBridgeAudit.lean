@@ -1,0 +1,4 @@
+import SquareIce
+#print axioms SquareIce.coloringAdjacent_iff_adjacent
+#print axioms SquareIce.isHeight_iff_oneLipschitz
+#print axioms SquareIce.environment_normalizedHeight_isProperColoring

@@ -1,0 +1,10 @@
+import SquareIce.Analysis.HeatMultiplier
+
+#print axioms SquareIce.MassiveHeat.hasSum_abs_adjacent_differences
+#print axioms SquareIce.MassiveHeat.integral_firstDifferenceWeight_le_sqrt
+#print axioms SquareIce.MassiveHeat.integral_secondDifferenceWeight_le
+#print axioms SquareIce.MassiveHeat.returnAmplitude_le_two_div_sqrt_one_add
+#print axioms SquareIce.MassiveHeat.summable_abs_discreteConv_and_tsum_le
+#print axioms SquareIce.MassiveHeat.difference_difference_discreteConv
+#print axioms SquareIce.MassiveHeat.tsum_abs_product_difference_direction_le
+#print axioms SquareIce.MassiveHeat.summable_and_tsum_abs_double_product_difference_le

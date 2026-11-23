@@ -1,0 +1,26 @@
+import SquareIce.Analysis.MassiveMultiplierL2
+
+open scoped BigOperators Topology Real ComplexConjugate ENNReal
+
+open SquareIce.MassiveMultiplier
+
+#print axioms continuous_firstFamilyB1A2
+#print axioms measurable_massiveSymbolTorus
+#print axioms norm_massiveSymbolTorus_le
+#print axioms memLp_massiveSymbolTorus_top
+#print axioms norm_massiveSymbolLp_le
+#print axioms norm_massiveTorusMultiplication_apply_le
+#print axioms norm_massiveMultiplierOperator_apply_le
+#print axioms norm_massiveMultiplierOperator_le
+#print axioms coeFn_massiveTorusMultiplication
+#print axioms unitTwoFourierBasis_apply
+#print axioms unitTwoFourierBasis_repr_apply
+#print axioms massiveMultiplierOperator_single
+#print axioms massiveSymbolTorus_eq_paper
+#print axioms massiveB1A2Kernel_eq_integral
+
+-- The accepted symbol-estimate inputs used by the integration pathway.
+#print axioms norm_firstFamilyB1A2_le_two
+#print axioms norm_iteratedDeriv_firstFamilyB1A2_x
+#print axioms norm_iteratedDeriv_firstFamilyB1A2_y
+#print axioms norm_mixedIteratedDeriv_firstFamilyB1A2

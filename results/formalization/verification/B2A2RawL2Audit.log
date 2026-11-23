@@ -1,0 +1,57 @@
+@norm_firstFamilyB2A2_le_one : ∀ {μ : ℝ}, 0 < μ → ∀ (x y : ℝ), ‖firstFamilyB2A2 μ x y‖ ≤ 1
+@norm_periodicB2A2Coefficient_le_one : ∀ {μ : ℝ}, 0 < μ → ∀ (x y : ℝ), ‖periodicB2A2Coefficient μ x y‖ ≤ 1
+@firstFamilyB2A2_massless_diagonal : ∀ {t : ℝ},
+  2 - 2 * Real.cos t ≠ 0 → firstFamilyB2A2 0 t t = unitExp t * (unitExp t + 1) / 2
+firstFamilyB2A2_massless_axis : ∀ (y : ℝ), firstFamilyB2A2 0 0 y = 0
+tendsto_firstFamilyB2A2_massless_diagonal : Tendsto (fun t => firstFamilyB2A2 0 t t) (𝓝[>] 0) (𝓝 1)
+b2A2MultiplierOperator : (μ : ℝ) → 0 < μ → ↥(lp (fun x => ℂ) 2) →L[ℂ] ↥(lp (fun x => ℂ) 2)
+@norm_b2A2MultiplierOperator_le_one : ∀ {μ : ℝ} (hμ : 0 < μ), ‖b2A2MultiplierOperator μ hμ‖ ≤ 1
+periodicB2A2Kernel : ℝ → TwoIndex → ℂ
+@b2A2MultiplierOperator_single : ∀ {μ : ℝ} (hμ : 0 < μ) (n m : TwoIndex),
+  ↑((b2A2MultiplierOperator μ hμ) (lp.single 2 m 1)) n = periodicB2A2Kernel μ (n - m)
+@periodicB2A2Kernel_eq_periodicKernel2 : ∀ {μ : ℝ},
+  0 < μ → ∀ (k : TwoIndex), periodicB2A2Kernel μ k = periodicKernel2 (periodicB2A2Coefficient μ) k
+@summable_periodicB2A2Kernel : ∀ {μ : ℝ}, 0 < μ → Summable (periodicB2A2Kernel μ)
+@kernelConvolution_periodicB2A2_eq : ∀ {μ : ℝ} (hμ : 0 < μ) (a : ↥(lp (fun x => ℂ) 2)) (n : TwoIndex),
+  kernelConvolution (periodicB2A2Kernel μ) (fun m => ↑a m) n = ↑((b2A2MultiplierOperator μ hμ) a) n
+@hasStrongType_two_kernelConvolution_periodicB2A2 : ∀ {μ : ℝ},
+  0 < μ → HasStrongType (kernelConvolution (periodicB2A2Kernel μ)) 2 2 Measure.count Measure.count 1
+measurable_b2A2SymbolTorus : ∀ (μ : ℝ), 0 < μ → Measurable (b2A2SymbolTorus μ)
+@norm_b2A2SymbolLp_le_one : ∀ {μ : ℝ} (hμ : 0 < μ), ‖b2A2SymbolLp μ hμ‖ ≤ 1
+@coeFn_b2A2TorusMultiplication : ∀ {μ : ℝ} (hμ : 0 < μ) (f : ↥TwoL2),
+  ↑↑((b2A2TorusMultiplication μ hμ) f) =ᵐ[volume] fun z => b2A2SymbolTorus μ z * ↑↑f z
+@norm_b2A2TorusMultiplication_apply_le : ∀ {μ : ℝ} (hμ : 0 < μ) (f : ↥TwoL2), ‖(b2A2TorusMultiplication μ hμ) f‖ ≤ ‖f‖
+'SquareIce.MassiveMultiplier.b2A2SymbolTorus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.b2A2MultiplierOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.periodicB2A2Kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.norm_firstFamilyB2A2_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.norm_periodicB2A2Coefficient_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.firstFamilyB2A2_massless_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.firstFamilyB2A2_massless_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.tendsto_firstFamilyB2A2_massless_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.measurable_b2A2SymbolTorus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.norm_b2A2SymbolLp_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.coeFn_b2A2TorusMultiplication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.norm_b2A2TorusMultiplication_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_b2A2MultiplierOperator_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.b2A2MultiplierOperator_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.periodicB2A2Kernel_eq_periodicKernel2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.summable_periodicB2A2Kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.kernelConvolution_periodicB2A2_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.hasStrongType_two_kernelConvolution_periodicB2A2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

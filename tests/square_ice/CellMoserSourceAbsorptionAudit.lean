@@ -1,0 +1,29 @@
+import SquareIce.Analysis.CellMoserSourceAbsorption
+
+open scoped BigOperators
+
+#check @SquareIce.CellMoserConvex.pow_two_mul_sub_one_sub_factor
+#check @SquareIce.CellMoserConvex.ordered_abs_pow_two_mul_sub_one_sub_le
+#check @SquareIce.CellMoserConvex.abs_pow_two_mul_sub_one_sub_le
+#check @SquareIce.CellMoserConvex.abs_shift_pow_two_mul_sub_one_sub_le
+#check @SquareIce.CellMoserConvex.phiDeriv_eq_shift
+#check @SquareIce.CellGrid.Rect.bondShiftMomentSum
+#check @SquareIce.CellGrid.Rect.bondDerivativeSource
+#check @SquareIce.CellGrid.Rect.bondHalfPowerSum_nonneg
+#check @SquareIce.CellGrid.Rect.bondShiftMomentSum_nonneg
+#check @SquareIce.CellGrid.Rect.bond_halfPower_mul_shift_le_sqrt
+#check @SquareIce.CellGrid.Rect.bondDerivativeSource_le_sqrt
+#check @SquareIce.CellGrid.Rect.bondHalfPowerSum_le_four_source_sq_mul_shiftMoment_of_generator
+
+#print axioms SquareIce.CellMoserConvex.pow_two_mul_sub_one_sub_factor
+#print axioms SquareIce.CellMoserConvex.ordered_abs_pow_two_mul_sub_one_sub_le
+#print axioms SquareIce.CellMoserConvex.abs_pow_two_mul_sub_one_sub_le
+#print axioms SquareIce.CellMoserConvex.abs_shift_pow_two_mul_sub_one_sub_le
+#print axioms SquareIce.CellMoserConvex.phiDeriv_eq_shift
+#print axioms SquareIce.CellGrid.Rect.bondShiftMomentSum
+#print axioms SquareIce.CellGrid.Rect.bondDerivativeSource
+#print axioms SquareIce.CellGrid.Rect.bondHalfPowerSum_nonneg
+#print axioms SquareIce.CellGrid.Rect.bondShiftMomentSum_nonneg
+#print axioms SquareIce.CellGrid.Rect.bond_halfPower_mul_shift_le_sqrt
+#print axioms SquareIce.CellGrid.Rect.bondDerivativeSource_le_sqrt
+#print axioms SquareIce.CellGrid.Rect.bondHalfPowerSum_le_four_source_sq_mul_shiftMoment_of_generator

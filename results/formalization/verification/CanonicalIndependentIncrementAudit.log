@@ -1,0 +1,19 @@
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.postStraddleGap_eq_futureGap : ∀ {Ω : Type u_1} (T : ℕ → Ω → ℝ)
+  (s : ℝ) (k : ℕ),
+  SquareIce.FullPlaneWalk.PostStraddleCount.postStraddleGap (fun i ω => T i ω) s k =
+    SquareIce.PoissonRestart.futureGap (fun i ω => T i ω) s k
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.postStraddleGap_eq_futureGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_canonical_count_sub_of_actual_residual_law : ∀
+  {s t : NNReal},
+  0 < s →
+    s ≤ t →
+      ProbabilityTheory.HasLaw
+        (fun g =>
+          SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+            SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+        (ProbabilityTheory.poissonMeasure (2 * (t - s))) SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_canonical_count_sub_of_actual_residual_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

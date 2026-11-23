@@ -1,0 +1,147 @@
+'SquareIce.FullPlaneWalk.RealizedTrajectory.quenchedPathMeasure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.displacementAt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.quenchedDisplacementLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.measurable_displacementAt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.quenchedCount_real_singleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.quenchedDisplacementLaw_eq_timeDisplacementLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.integral_sqNorm_quenchedDisplacementLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.clockSq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.measurable_clockSq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.integrable_clockSq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.integrable_sqNorm_quenchedPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.integral_sqNorm_quenchedPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.environmentClockSkeletonKernel' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.environmentClockSkeletonKernel_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.annealedPathMeasure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.annealedDisplacementAt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.annealedDisplacementLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.measurable_annealedDisplacementAt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.integrable_clockSq_annealedPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.integrable_sqNorm_annealedPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.RealizedTrajectory.integral_sqNorm_annealedDisplacementLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@quenchedPathMeasure.{u_1} : {Ξ : Type u_1} →
+  [inst : MeasurableSpace.{u_1} Ξ] →
+    Measure.{u_1} Ξ → Environment → InfiniteVolume.Lattice → Measure.{u_1} (Prod.{u_1, 0} Ξ (ℕ → Choice))
+@displacementAt.{u_1} : {Ξ : Type u_1} →
+  (Ξ → ℝ → ℕ) → InfiniteVolume.Lattice → ℝ → Prod.{u_1, 0} Ξ (ℕ → Choice) → InfiniteVolume.Lattice
+@quenchedDisplacementLaw.{u_1} : {Ξ : Type u_1} →
+  [inst : MeasurableSpace.{u_1} Ξ] →
+    Measure.{u_1} Ξ → (Ξ → ℝ → ℕ) → Environment → InfiniteVolume.Lattice → ℝ → Measure.{0} InfiniteVolume.Lattice
+@measurable_displacementAt.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ] (N : Ξ → ℝ → ℕ)
+  (start : InfiniteVolume.Lattice) (t : ℝ),
+  (Measurable.{u_1, 0} fun ξ => N ξ t) → Measurable.{u_1, 0} (displacementAt.{u_1} N start t)
+@quenchedCount_real_singleton.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ] (μ : Measure.{u_1} Ξ)
+  (N : Ξ → ℝ → ℕ) (t : ℝ) (ht : LE.le.{0} 0 t),
+  HasLaw.{u_1, 0} (fun ξ => N ξ t) Po(clockRate t ht) μ →
+    ∀ (k : ℕ),
+      Eq.{1} (Measure.real.{0} (Measure.map.{u_1, 0} (fun ξ => N ξ t) μ) (singleton.{0, 0} k))
+        (rateTwoPoissonWeight t k)
+@quenchedDisplacementLaw_eq_timeDisplacementLaw.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ]
+  (μ : Measure.{u_1} Ξ) (N : Ξ → ℝ → ℕ) (ω : Environment) (start : InfiniteVolume.Lattice) (t : ℝ) (ht : LE.le.{0} 0 t),
+  (Measurable.{u_1, 0} fun ξ => N ξ t) →
+    HasLaw.{u_1, 0} (fun ξ => N ξ t) Po(clockRate t ht) μ →
+      Eq.{1} (quenchedDisplacementLaw.{u_1} μ N ω start t) (timeDisplacementLaw ω start t ht)
+@integral_sqNorm_quenchedDisplacementLaw.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ] (μ : Measure.{u_1} Ξ)
+  (N : Ξ → ℝ → ℕ) (ω : Environment) (start : InfiniteVolume.Lattice) (t : ℝ) (ht : LE.le.{0} 0 t),
+  (Measurable.{u_1, 0} fun ξ => N ξ t) →
+    HasLaw.{u_1, 0} (fun ξ => N ξ t) Po(clockRate t ht) μ →
+      Eq.{1} (∫ (z : InfiniteVolume.Lattice), sqNorm z ∂quenchedDisplacementLaw.{u_1} μ N ω start t)
+        (fullPlaneQuenchedSecondMoment ω start t)
+@clockSq.{u_1} : {Ξ : Type u_1} → (Ξ → ℝ → ℕ) → ℝ → Ξ → ℝ
+@measurable_clockSq.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ] (N : Ξ → ℝ → ℕ) (t : ℝ),
+  (Measurable.{u_1, 0} fun ξ => N ξ t) → Measurable.{u_1, 0} (clockSq.{u_1} N t)
+@integrable_clockSq.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ] (μ : Measure.{u_1} Ξ) (N : Ξ → ℝ → ℕ)
+  (t : ℝ) (ht : LE.le.{0} 0 t),
+  HasLaw.{u_1, 0} (fun ξ => N ξ t) Po(clockRate t ht) μ → Integrable.{0, u_1} (clockSq.{u_1} N t) μ
+@integrable_sqNorm_quenchedPath.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ] (μ : Measure.{u_1} Ξ)
+  (N : Ξ → ℝ → ℕ) (ω : Environment) (start : InfiniteVolume.Lattice) (t : ℝ),
+  (Measurable.{u_1, 0} fun ξ => N ξ t) →
+    Integrable.{0, u_1} (clockSq.{u_1} N t) μ →
+      Integrable.{0, u_1} (fun q => sqNorm (displacementAt.{u_1} N start t q)) (quenchedPathMeasure.{u_1} μ ω start)
+@integral_sqNorm_quenchedPath.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ] (μ : Measure.{u_1} Ξ)
+  (N : Ξ → ℝ → ℕ) (ω : Environment) (start : InfiniteVolume.Lattice) (t : ℝ) (ht : LE.le.{0} 0 t),
+  (Measurable.{u_1, 0} fun ξ => N ξ t) →
+    HasLaw.{u_1, 0} (fun ξ => N ξ t) Po(clockRate t ht) μ →
+      Eq.{1}
+        (∫ (q : Prod.{u_1, 0} Ξ (ℕ → Choice)),
+          sqNorm (displacementAt.{u_1} N start t q) ∂quenchedPathMeasure.{u_1} μ ω start)
+        (fullPlaneQuenchedSecondMoment ω start t)
+@environmentClockSkeletonKernel.{u_1} : {Ξ : Type u_1} →
+  [inst : MeasurableSpace.{u_1} Ξ] → InfiniteVolume.Lattice → Kernel.{u_1, 0} (Prod.{0, u_1} Environment Ξ) (ℕ → Choice)
+@environmentClockSkeletonKernel_apply.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ]
+  (start : InfiniteVolume.Lattice) (z : Prod.{0, u_1} Environment Ξ),
+  Eq.{1} ((environmentClockSkeletonKernel.{u_1} start) z) (skeletonLaw z.1 start)
+@annealedPathMeasure.{u_1} : {Ξ : Type u_1} →
+  [inst : MeasurableSpace.{u_1} Ξ] →
+    Measure.{u_1} Ξ →
+      InfiniteVolume.StationaryModel →
+        InfiniteVolume.Lattice → Measure.{u_1} (Prod.{u_1, 0} (Prod.{0, u_1} Environment Ξ) (ℕ → Choice))
+@annealedDisplacementAt.{u_1} : {Ξ : Type u_1} →
+  (Ξ → ℝ → ℕ) →
+    InfiniteVolume.Lattice → ℝ → Prod.{u_1, 0} (Prod.{0, u_1} Environment Ξ) (ℕ → Choice) → InfiniteVolume.Lattice
+@annealedDisplacementLaw.{u_1} : {Ξ : Type u_1} →
+  [inst : MeasurableSpace.{u_1} Ξ] →
+    Measure.{u_1} Ξ →
+      (Ξ → ℝ → ℕ) → InfiniteVolume.StationaryModel → InfiniteVolume.Lattice → ℝ → Measure.{0} InfiniteVolume.Lattice
+@measurable_annealedDisplacementAt.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ] (N : Ξ → ℝ → ℕ)
+  (start : InfiniteVolume.Lattice) (t : ℝ),
+  (Measurable.{u_1, 0} fun ξ => N ξ t) → Measurable.{u_1, 0} (annealedDisplacementAt.{u_1} N start t)
+@integrable_clockSq_annealedPath.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ] (μ : Measure.{u_1} Ξ)
+  [IsProbabilityMeasure.{u_1} μ] (N : Ξ → ℝ → ℕ) (D : InfiniteVolume.StationaryModel) (start : InfiniteVolume.Lattice)
+  (t : ℝ),
+  (Measurable.{u_1, 0} fun ξ => N ξ t) →
+    Integrable.{0, u_1} (clockSq.{u_1} N t) μ →
+      Integrable.{0, u_1} (fun q => clockSq.{u_1} N t q.1.2) (annealedPathMeasure.{u_1} μ D start)
+@integrable_sqNorm_annealedPath.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ] (μ : Measure.{u_1} Ξ)
+  [IsProbabilityMeasure.{u_1} μ] (N : Ξ → ℝ → ℕ) (D : InfiniteVolume.StationaryModel) (start : InfiniteVolume.Lattice)
+  (t : ℝ),
+  (Measurable.{u_1, 0} fun ξ => N ξ t) →
+    Integrable.{0, u_1} (clockSq.{u_1} N t) μ →
+      Integrable.{0, u_1} (fun q => sqNorm (annealedDisplacementAt.{u_1} N start t q))
+        (annealedPathMeasure.{u_1} μ D start)
+@integral_sqNorm_annealedDisplacementLaw.{u_1} : ∀ {Ξ : Type u_1} [inst : MeasurableSpace.{u_1} Ξ] (μ : Measure.{u_1} Ξ)
+  (N : Ξ → ℝ → ℕ) (D : InfiniteVolume.StationaryModel) (start : InfiniteVolume.Lattice) (t : ℝ) (ht : LE.le.{0} 0 t),
+  (Measurable.{u_1, 0} fun ξ => N ξ t) →
+    HasLaw.{u_1, 0} (fun ξ => N ξ t) Po(clockRate t ht) μ →
+      Eq.{1} (∫ (z : InfiniteVolume.Lattice), sqNorm z ∂annealedDisplacementLaw.{u_1} μ N D start t)
+        (fullPlaneAnnealedSecondMoment D start t)

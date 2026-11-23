@@ -1,0 +1,79 @@
+# Public Lean sources for the full `qip` campaign
+
+Scope: these are source references for the still-unproved quenched invariance
+principle, not proof inputs already placed on `lean_tools.cube`. No upstream
+package was imported or integrated, no toolchain was changed, and any reusable
+mechanism must be independently re-elaborated and axiom-checked before it
+reaches the root. Public repository descriptions are not proof evidence.
+
+## Scott Armstrong / MarkovProcess
+
+* Repository: `https://github.com/scottnarmstrong/MarkovProcess`.
+* Immutable source commit: `2486404169c10c774164626503aba4ed7c1f0da5`.
+* Toolchain `leanprover/lean4:v4.35.0`, not the pinned project toolchain.
+* Licence digest
+  `ef1507f899e7bfe27d1837d02aefb3ca2b0a317da01f00fba42fb4548b49544b`.
+* Actual declaration inspected in `MarkovProcess/Main.lean` lines 286–297:
+  `IsFellerKernelSemigroup.continuousProcess_condExp_shift_stoppingTime`.
+  The following finite stopping-time case has the current-value conditional
+  expectation on the stopped sigma algebra, and the countable-range version is
+  also exposed. `IsConservative.continuousProcess` and its strong-Markov
+  bridge, restart identities, Dynkin formula, measurable parameterized process,
+  annealing, and weak path-law convergence with a common Kolmogorov moment
+  estimate are all specific available mechanism families.
+* Principal-file SHA-256 recording is retained by the checkout. Toolchain and
+  licence hashes are listed in addition here to preserve version scope.
+
+**Relevance limit:** these mechanisms concern *continuous* Feller paths with
+conservativity/generator/regularity inputs and raw (unaugmented) filtrations.
+The square-ice process is càdlàg and its walker has the distinct outgoing
+cell-corrector. The Matthews package does not prove J1, a square-ice
+invariance principle, its approximate corrector, or its mass/response window.
+No formal `qip` is supplied by it.
+
+## `nitromannitol/Centrally-Excited-Random-Walk`
+
+* Repository: `https://github.com/nitromannitol/Centrally-Excited-Random-Walk`.
+* Immutable source commit: `20b9f57dff29d5f1194ab02ea3f6da3a663b6988`.
+* Toolchain `leanprover/lean4:v4.32.0`; library licence is Apache 2.0.
+* `CERW/Support/Norm/QuadraticProcessMartingale.lean` was inspected directly:
+  `quadraticMartingale_congr` and `quadraticMartingale_eq_pastPath` establish
+  finite-prefix dependence; `stronglyAdapted_quadraticMartingale` proves
+  adaptation; and `martingale_quadraticMartingale` transfers the genuine Dynkin
+  martingale using the proved almost-sure equality, with integrability already
+  inside that theorem. `quadratic_identity_and_martingale` gives the exact
+  quadratic identity at the same time.
+* `CERW/Support/Stout.lean` assembles the proved lower and upper halves of
+  Stout's law into `stoutLIL_full`. Its lower input `Lil.StoutLower` remains an
+  explicit structure, not an invented uniform bound. Projection/backtracking,
+  finite-filtration, bracket/blocking and Freedman mechanisms below these
+  source files are useful research leads.
+
+**Relevance limit:** CERW concerns centrally excited walks and their limit
+shapes. It does not supply the square-ice functional CLT, native cell estimate,
+sphere/global balanced component, full-field corrector moment or appropriate
+J1. Different martingale or blocking assumptions must not be projected onto
+the QIP without an explicit proof.
+
+## Existing repeatedly relevant public references
+
+The continuing uses of Elboim–Sly
+`3191c5f9c55c0662ee0bc92b8c79ff27f22f7d46`, Atlas
+`640a566a380c30f7eaa05a9349e635d32ca710bf`, PottsDiscontinuity
+`435fb57856860eda7a65c8fec9e5fb29eff2b46b`, lean-spherical
+`f0dde64dcef87118c1d1dc9253e039da8f3f0482`, and
+`nitromannitol/Lattice-Probability`
+`0b6994229ccf31047ae7b654ecbec59496594700` remain separate references already
+reviewed in the campaign. Every direction still has to identify and inspect
+substantive proof bodies, exact commits and their true scope rather than
+listing these repos without using them.
+
+## What was not found or checked
+
+The current searches did not locate a suitable OpenAI-owned J1/QIP project.
+This is only the result of the named searches, not a negative existence claim
+about private or future repositories. Search engines also returned textbook
+resources and code-authorship notices: those are not code proved by the
+credited model or by an organization. No upstream package has been freshly
+compiled here in the pinned project; source review and actual root-level
+verification are deliberately different.

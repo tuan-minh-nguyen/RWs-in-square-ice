@@ -1,0 +1,12 @@
+import SquareIce.Analysis.B1A2LowPhaseStrongOneOne
+
+#print axioms SquareIce.MassiveMultiplier.b1A2LowPhaseError_eq_trig
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_b1A2LocalRieszRealDxx
+#print axioms SquareIce.MassiveMultiplier.abs_b1A2LocalRieszRealDxy_le
+#print axioms SquareIce.MassiveMultiplier.b1A2LowPhaseCutoffError_derivatives_core
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2LowPhaseRemainderDxx_le
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2LowPhaseRemainderDyy_le
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2LowPhaseRemainderDxy_le
+#print axioms SquareIce.MassiveMultiplier.summable_periodicKernel2_b1A2LowPhaseRemainder_and_tsum_le
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_one_one_phaseConvolution_of_tsum_norm_le
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_one_one_b1A2LowPhaseRemainder

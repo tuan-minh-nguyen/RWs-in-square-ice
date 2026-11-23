@@ -1,0 +1,128 @@
+SquareIce.FullPlaneWalk.correctedSkeletonFiltration : MeasureTheory.Filtration ℕ inferInstance
+SquareIce.FullPlaneWalk.walkState_congr_of_choice_prefix : ∀ (start : SquareIce.InfiniteVolume.Lattice)
+  (C D : ℕ → SquareIce.FullPlaneWalk.Choice) (n : ℕ),
+  (∀ j < n, C j = D j) → SquareIce.FullPlaneWalk.walkState start C n = SquareIce.FullPlaneWalk.walkState start D n
+SquareIce.FullPlaneWalk.correctedSkeletonMartingale_congr_of_choice_prefix : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (C D : ℕ → SquareIce.FullPlaneWalk.Choice) (n : ℕ),
+  (∀ j < n, C j = D j) →
+    SquareIce.FullPlaneWalk.correctedSkeletonMartingale i F ω start C n =
+      SquareIce.FullPlaneWalk.correctedSkeletonMartingale i F ω start D n
+SquareIce.FullPlaneWalk.stronglyMeasurable_correctedSkeletonMartingale_at : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (n : ℕ), MeasureTheory.StronglyMeasurable fun C => SquareIce.FullPlaneWalk.correctedSkeletonMartingale i F ω start C n
+SquareIce.FullPlaneWalk.stronglyMeasurable_correctedSkeletonMartingale_succ : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (n : ℕ),
+  MeasureTheory.StronglyMeasurable fun C => SquareIce.FullPlaneWalk.correctedSkeletonMartingale i F ω start C (n + 1)
+SquareIce.FullPlaneWalk.adapted_correctedSkeletonMartingale : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.StronglyAdapted SquareIce.FullPlaneWalk.correctedSkeletonFiltration fun n C =>
+    SquareIce.FullPlaneWalk.correctedSkeletonMartingale i F ω start C n
+SquareIce.FullPlaneWalk.norm_correctedSkeletonDrift_le : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (C : ℕ → SquareIce.FullPlaneWalk.Choice) (n : ℕ),
+  ‖SquareIce.FullPlaneWalk.correctedSkeletonDrift i F ω start C n‖ ≤ ↑n * ((1 + 8 * F.bound) / 2)
+SquareIce.FullPlaneWalk.norm_correctedSkeletonMartingale_le : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (C : ℕ → SquareIce.FullPlaneWalk.Choice) (n : ℕ),
+  ‖SquareIce.FullPlaneWalk.correctedSkeletonMartingale i F ω start C n‖ ≤
+    ↑n + 2 * F.bound + ↑n * ((1 + 8 * F.bound) / 2)
+SquareIce.FullPlaneWalk.integrable_correctedSkeletonMartingale : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (n : ℕ),
+  MeasureTheory.Integrable (fun C => SquareIce.FullPlaneWalk.correctedSkeletonMartingale i F ω start C n)
+    (SquareIce.FullPlaneWalk.skeletonLaw ω start)
+SquareIce.FullPlaneWalk.correctedSkeletonMartingale_succ_eq_add_innovation : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (C : ℕ → SquareIce.FullPlaneWalk.Choice) (n : ℕ),
+  SquareIce.FullPlaneWalk.correctedSkeletonMartingale i F ω start C (n + 1) =
+    SquareIce.FullPlaneWalk.correctedSkeletonMartingale i F ω start C n +
+      SquareIce.FullPlaneWalk.correctedSkeletonInnovation i F ω start C n
+SquareIce.FullPlaneWalk.integrable_correctedSkeletonInnovation : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (n : ℕ),
+  MeasureTheory.Integrable (fun C => SquareIce.FullPlaneWalk.correctedSkeletonInnovation i F ω start C n)
+    (SquareIce.FullPlaneWalk.skeletonLaw ω start)
+SquareIce.FullPlaneWalk.condDistrib_skeletonLaw : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (a : ℕ),
+  ⇑(ProbabilityTheory.condDistrib (fun C => C (a + 1)) (Preorder.frestrictLe a)
+        (SquareIce.FullPlaneWalk.skeletonLaw ω
+          start)) =ᵐ[MeasureTheory.Measure.map (Preorder.frestrictLe a) (SquareIce.FullPlaneWalk.skeletonLaw ω start)]
+    ⇑(SquareIce.FullPlaneWalk.nextChoiceKernel ω start a)
+SquareIce.FullPlaneWalk.condExp_correctedSkeletonInnovation_succ : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (a : ℕ),
+  (SquareIce.FullPlaneWalk.skeletonLaw ω start)[fun C =>
+      SquareIce.FullPlaneWalk.correctedSkeletonInnovation i F ω start C (a + 1) |
+      ↑MeasureTheory.Filtration.piLE a] =ᵐ[SquareIce.FullPlaneWalk.skeletonLaw ω start]
+    0
+SquareIce.FullPlaneWalk.initialCorrectedChoiceIncrement : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → SquareIce.FullPlaneWalk.Choice → ℂ
+SquareIce.FullPlaneWalk.integral_initialCorrectedChoiceIncrement : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  ∫ (c : SquareIce.FullPlaneWalk.Choice),
+      SquareIce.FullPlaneWalk.initialCorrectedChoiceIncrement i F ω start
+        c ∂(SquareIce.FullPlaneWalk.choicePMF ω start).toMeasure =
+    0
+SquareIce.FullPlaneWalk.integral_correctedSkeletonMartingale_one : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  ∫ (C : ℕ → SquareIce.FullPlaneWalk.Choice),
+      SquareIce.FullPlaneWalk.correctedSkeletonMartingale i F ω start C 1 ∂SquareIce.FullPlaneWalk.skeletonLaw ω start =
+    0
+SquareIce.FullPlaneWalk.martingale_correctedSkeleton : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Martingale (fun n C => SquareIce.FullPlaneWalk.correctedSkeletonMartingale i F ω start C n)
+    SquareIce.FullPlaneWalk.correctedSkeletonFiltration (SquareIce.FullPlaneWalk.skeletonLaw ω start)
+SquareIce.FullPlaneWalk.martingale_tiledTrialCorrectedSkeleton : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : SquareIce.CellGrid.Rect) (ν : ℝ)
+  (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2) (i : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Martingale
+    (fun n C =>
+      SquareIce.FullPlaneWalk.correctedSkeletonMartingale i (SquareIce.FullPlaneWalk.tiledTrialObservable D G U ν hν P)
+        ω start C n)
+    SquareIce.FullPlaneWalk.correctedSkeletonFiltration (SquareIce.FullPlaneWalk.skeletonLaw ω start)
+'SquareIce.FullPlaneWalk.correctedSkeletonFiltration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.walkState_congr_of_choice_prefix' depends on axioms: [propext]
+'SquareIce.FullPlaneWalk.correctedSkeletonMartingale_congr_of_choice_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.stronglyMeasurable_correctedSkeletonMartingale_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.stronglyMeasurable_correctedSkeletonMartingale_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.adapted_correctedSkeletonMartingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.norm_correctedSkeletonDrift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.norm_correctedSkeletonMartingale_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.integrable_correctedSkeletonMartingale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.correctedSkeletonMartingale_succ_eq_add_innovation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.integrable_correctedSkeletonInnovation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.condDistrib_skeletonLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.condExp_correctedSkeletonInnovation_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.initialCorrectedChoiceIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.integral_initialCorrectedChoiceIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.integral_correctedSkeletonMartingale_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.martingale_correctedSkeleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.martingale_tiledTrialCorrectedSkeleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

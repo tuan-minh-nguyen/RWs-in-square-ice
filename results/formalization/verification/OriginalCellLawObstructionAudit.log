@@ -1,0 +1,53 @@
+orbitUniform_zero_singleton : SquareIce.FiniteOrbitExample.orbitUniform {0} = 16⁻¹
+'SquareIce.FiniteOrbitExample.LawObstruction.orbitUniform_zero_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+original_transposeWitness_singleton_eq_zero : SquareIce.FiniteOrbitExample.model.π
+    {SquareIce.TorusLimit.transposeEnvironment (SquareIce.FiniteOrbitExample.sampleEnv 0)} =
+  0
+'SquareIce.FiniteOrbitExample.LawObstruction.original_transposeWitness_singleton_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+map_transpose_original_transposeWitness_mass_lower_bound : 16⁻¹ ≤
+  (MeasureTheory.Measure.map SquareIce.TorusLimit.transposeEnvironment SquareIce.FiniteOrbitExample.model.π)
+    {SquareIce.TorusLimit.transposeEnvironment (SquareIce.FiniteOrbitExample.sampleEnv 0)}
+'SquareIce.FiniteOrbitExample.LawObstruction.map_transpose_original_transposeWitness_mass_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@dihedralAverage_mass_lower_bound : ∀ {μ : MeasureTheory.Measure SquareIce.Environment} {s : Set SquareIce.Environment}
+  {c : ENNReal},
+  c ≤ (MeasureTheory.Measure.map SquareIce.TorusLimit.transposeEnvironment μ) s → 8⁻¹ * c ≤ (dihedralAverage μ) s
+'SquareIce.FiniteOrbitExample.LawObstruction.dihedralAverage_mass_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+finiteOrbitDihedralLaw_transposeWitness_mass_lower_bound : 128⁻¹ ≤
+  finiteOrbitDihedralLaw {SquareIce.TorusLimit.transposeEnvironment (SquareIce.FiniteOrbitExample.sampleEnv 0)}
+'SquareIce.FiniteOrbitExample.LawObstruction.finiteOrbitDihedralLaw_transposeWitness_mass_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+original_map_transpose_ne : MeasureTheory.Measure.map SquareIce.TorusLimit.transposeEnvironment
+    SquareIce.FiniteOrbitExample.model.π ≠
+  SquareIce.FiniteOrbitExample.model.π
+'SquareIce.FiniteOrbitExample.LawObstruction.original_map_transpose_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+not_measurePreserving_transpose_original : ¬MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment
+    SquareIce.FiniteOrbitExample.model.π SquareIce.FiniteOrbitExample.model.π
+'SquareIce.FiniteOrbitExample.LawObstruction.not_measurePreserving_transpose_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+finiteOrbitDihedralLaw_ne_original : finiteOrbitDihedralLaw ≠ SquareIce.FiniteOrbitExample.model.π
+'SquareIce.FiniteOrbitExample.LawObstruction.finiteOrbitDihedralLaw_ne_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+transpose_sampleEnv_zero_not_mem_range : SquareIce.TorusLimit.transposeEnvironment
+    (SquareIce.FiniteOrbitExample.sampleEnv 0) ∉
+  Set.range SquareIce.FiniteOrbitExample.sampleEnv
+'SquareIce.CelisoTranspose.DihedralObservable.transpose_sampleEnv_zero_not_mem_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+map_transpose_dihedralAverage : ∀ (μ : MeasureTheory.Measure SquareIce.Environment),
+  MeasureTheory.Measure.map SquareIce.TorusLimit.transposeEnvironment (dihedralAverage μ) = dihedralAverage μ
+'SquareIce.CelisoTranspose.DihedralObservable.map_transpose_dihedralAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

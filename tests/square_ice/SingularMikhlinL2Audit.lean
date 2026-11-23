@@ -1,0 +1,8 @@
+import SquareIce.Analysis.SingularMikhlinL2
+
+#print axioms DiscreteMikhlin.norm_reciprocalOperator_le
+#print axioms DiscreteMikhlin.reciprocalOperator_single
+#print axioms DiscreteMikhlin.reciprocalOperator_finiteSupportVector
+#print axioms DiscreteMikhlin.tsum_norm_finiteReciprocalConvolution_sq_le
+#print axioms DiscreteMikhlin.tsum_norm_offDiagonalReciprocalConvolution_sq_le
+#print axioms DiscreteMikhlin.reciprocalKernel_cz_input

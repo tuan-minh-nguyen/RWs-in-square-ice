@@ -1,0 +1,111 @@
+SquareIce.InfiniteVolume.StationaryCellTrial.rawLocalDifferenceDefect : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    SquareIce.CellGrid.Rect → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → ℝ
+SquareIce.InfiniteVolume.StationaryCellTrial.cellQuadraticResponse : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    SquareIce.CellGrid.Rect → (ν : ℝ) → 0 < ν → SquareIce.FiniteCell.Datum2 → ℝ
+SquareIce.InfiniteVolume.StationaryCellTrial.rawLocalDifferenceDefect_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2),
+  0 ≤ SquareIce.InfiniteVolume.StationaryCellTrial.rawLocalDifferenceDefect D G U ν hν P
+SquareIce.InfiniteVolume.StationaryCellTrial.cellQuadraticResponse_pair_eq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (s : ℝ) (p : EuclideanSpace ℝ (Fin 2)),
+  ‖p‖ ^ 2 = 1 →
+    SquareIce.InfiniteVolume.StationaryCellTrial.cellQuadraticResponse D G U ν hν
+        (SquareIce.FiniteCell.pair p (s • p)) =
+      2 * s +
+        SquareIce.InfiniteVolume.StationaryCellTrial.rawLocalDifferenceDefect D G U ν hν
+          (SquareIce.FiniteCell.pair p (s • p))
+SquareIce.InfiniteVolume.StationaryCellTrial.cellQuadraticResponse_pair_eq_celiso : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) {s : ℝ},
+  0 < s →
+    ∀ (p : EuclideanSpace ℝ (Fin 2)),
+      ‖p‖ ^ 2 = 1 →
+        SquareIce.InfiniteVolume.StationaryCellTrial.cellQuadraticResponse D G U ν hν
+            (SquareIce.FiniteCell.pair p (s • p)) =
+          2 * s +
+            s *
+                (2 *
+                    SquareIce.InfiniteVolume.StationaryCellTrial.rawLocalDifferenceDefect D G U ν hν
+                      (SquareIce.FiniteCell.pair p (s • p)) /
+                  s) /
+              2
+SquareIce.InfiniteVolume.StationaryCellTrial.abs_scaledMassiveResponse_sub_cellDatum_le_rawDefect_upperPair : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) {s : ℝ},
+  0 < s →
+    ν ≤ s →
+      ∀ (p : EuclideanSpace ℝ (Fin 2)),
+        ‖p‖ ^ 2 = 1 →
+          ∀ {lambda : ℝ} (hlambda : 0 < lambda),
+            2 *
+                  SquareIce.InfiniteVolume.StationaryCellTrial.rawLocalDifferenceDefect D G U ν hν
+                    (SquareIce.FiniteCell.pair p (s • p)) ≤
+                s →
+              |D.scaledMassiveResponse ⋯ hlambda
+                      (D.driftXi fun i => (WithLp.fst (SquareIce.FiniteCell.pair p (s • p))).ofLp i) -
+                    (s - ν)| ≤
+                2 * lambda * ↑U.m ^ 2 *
+                        SquareIce.InfiniteVolume.StationaryCellTrial.celmass2CellGradient D G U ν hν
+                          (SquareIce.FiniteCell.pair p (s • p)) +
+                      √(2 * s *
+                          SquareIce.InfiniteVolume.StationaryCellTrial.rawLocalDifferenceDefect D G U ν hν
+                            (SquareIce.FiniteCell.pair p (s • p))) +
+                    2 *
+                      √(SquareIce.InfiniteVolume.StationaryCellTrial.celmass2Primal D G U ν hν
+                            (SquareIce.FiniteCell.pair p (s • p)) lambda *
+                          SquareIce.InfiniteVolume.StationaryCellTrial.celmass2DualUpper D G U ν hν
+                            (SquareIce.FiniteCell.pair p (s • p)) lambda) +
+                  SquareIce.InfiniteVolume.StationaryCellTrial.celmass2DualUpper D G U ν hν
+                    (SquareIce.FiniteCell.pair p (s • p)) lambda
+SquareIce.InfiniteVolume.StationaryCellTrial.abs_scaledMassiveResponse_sub_cellQuadratic_le_rawDefect_upperPair : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) {s : ℝ},
+  0 < s →
+    ν ≤ s →
+      ∀ (p : EuclideanSpace ℝ (Fin 2)),
+        ‖p‖ ^ 2 = 1 →
+          ∀ {lambda : ℝ} (hlambda : 0 < lambda),
+            2 *
+                  SquareIce.InfiniteVolume.StationaryCellTrial.rawLocalDifferenceDefect D G U ν hν
+                    (SquareIce.FiniteCell.pair p (s • p)) ≤
+                s →
+              |D.scaledMassiveResponse ⋯ hlambda
+                      (D.driftXi fun i => (WithLp.fst (SquareIce.FiniteCell.pair p (s • p))).ofLp i) -
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.cellQuadraticResponse D G U ν hν
+                          (SquareIce.FiniteCell.pair p (s • p)) /
+                        2 -
+                      ν)| ≤
+                2 * lambda * ↑U.m ^ 2 *
+                          SquareIce.InfiniteVolume.StationaryCellTrial.celmass2CellGradient D G U ν hν
+                            (SquareIce.FiniteCell.pair p (s • p)) +
+                        √(2 * s *
+                            SquareIce.InfiniteVolume.StationaryCellTrial.rawLocalDifferenceDefect D G U ν hν
+                              (SquareIce.FiniteCell.pair p (s • p))) +
+                      SquareIce.InfiniteVolume.StationaryCellTrial.rawLocalDifferenceDefect D G U ν hν
+                          (SquareIce.FiniteCell.pair p (s • p)) /
+                        2 +
+                    2 *
+                      √(SquareIce.InfiniteVolume.StationaryCellTrial.celmass2Primal D G U ν hν
+                            (SquareIce.FiniteCell.pair p (s • p)) lambda *
+                          SquareIce.InfiniteVolume.StationaryCellTrial.celmass2DualUpper D G U ν hν
+                            (SquareIce.FiniteCell.pair p (s • p)) lambda) +
+                  SquareIce.InfiniteVolume.StationaryCellTrial.celmass2DualUpper D G U ν hν
+                    (SquareIce.FiniteCell.pair p (s • p)) lambda
+'SquareIce.InfiniteVolume.StationaryCellTrial.rawLocalDifferenceDefect_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.cellQuadraticResponse_pair_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.cellQuadraticResponse_pair_eq_celiso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.abs_scaledMassiveResponse_sub_cellDatum_le_rawDefect_upperPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.abs_scaledMassiveResponse_sub_cellQuadratic_le_rawDefect_upperPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

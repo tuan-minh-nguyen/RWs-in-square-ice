@@ -1,0 +1,50 @@
+import SquareIce.InfiniteVolume.WeakActionTransference
+
+#check @SquareIce.Transference.Weak.window_weak_one_transfer_bound
+#print axioms SquareIce.Transference.Weak.window_weak_one_transfer_bound
+
+#check @SquareIce.Transference.Weak.hasWeakType_finiteActionConvolution_twoIndex
+#print axioms SquareIce.Transference.Weak.hasWeakType_finiteActionConvolution_twoIndex
+
+#check @SquareIce.Transference.Weak.hasWeakType_cutoffCoefficient_add_tail
+#print axioms SquareIce.Transference.Weak.hasWeakType_cutoffCoefficient_add_tail
+
+#check @SquareIce.Transference.Weak.mul_distribution_le_of_tendsto_nat
+#print axioms SquareIce.Transference.Weak.mul_distribution_le_of_tendsto_nat
+
+#check @SquareIce.Transference.Weak.ae_summable_norm_actionConvolution_terms
+#print axioms SquareIce.Transference.Weak.ae_summable_norm_actionConvolution_terms
+
+#check @SquareIce.Transference.Weak.wnorm_actionConvolution_twoIndex_le_two_mul
+#print axioms SquareIce.Transference.Weak.wnorm_actionConvolution_twoIndex_le_two_mul
+
+#check @SquareIce.Transference.Weak.hasWeakType_actionConvolution_twoIndex
+#print axioms SquareIce.Transference.Weak.hasWeakType_actionConvolution_twoIndex
+
+#check @SquareIce.Transference.Weak.hasWeakType_scaledReflectedConvolution
+#print axioms SquareIce.Transference.Weak.hasWeakType_scaledReflectedConvolution
+
+#check @SquareIce.Transference.Weak.hasWeakType_kernelConvolution_rawReflect_weak
+#print axioms SquareIce.Transference.Weak.hasWeakType_kernelConvolution_rawReflect_weak
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.actionConvolution_rawReflect_eq_lattice
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.actionConvolution_rawReflect_eq_lattice
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_phaseRow_of_scaledReflectedRaw
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_phaseRow_of_scaledReflectedRaw
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_phaseRow_of_scaledReflectedRaw
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_phaseRow_of_scaledReflectedRaw
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_streamGradientKernelTwo_one_weak_one
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_streamGradientKernelTwo_one_weak_one
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_streamGradientKernelTwo_three_weak_one
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_streamGradientKernelTwo_three_weak_one
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_streamGradientKernelTwo_one_weak_one
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_streamGradientKernelTwo_one_weak_one
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_streamGradientKernelTwo_three_weak_one
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_streamGradientKernelTwo_three_weak_one
+

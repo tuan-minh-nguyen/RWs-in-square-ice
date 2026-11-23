@@ -1,0 +1,21 @@
+import SquareIce.Probability.RaySpinkaEligibleNesting
+
+#print axioms SquareIce.RaySpinka.rectangularBox
+#print axioms SquareIce.RaySpinka.rectangularBoundary
+#print axioms SquareIce.RaySpinka.rectangularExterior
+#print axioms SquareIce.RaySpinka.rectangularExterior_reachable_of_not_mem
+#print axioms SquareIce.RaySpinka.rectangularGeometry
+#print axioms SquareIce.RaySpinka.nonnestingParentGeometry
+#print axioms SquareIce.RaySpinka.nonnestingLeftGeometry
+#print axioms SquareIce.RaySpinka.nonnestingRightGeometry
+#print axioms SquareIce.RaySpinka.nonnestingHeight
+#print axioms SquareIce.RaySpinka.nonnestingParent
+#print axioms SquareIce.RaySpinka.nonnestingLeft_eligible
+#print axioms SquareIce.RaySpinka.nonnestingRight_eligible
+#print axioms SquareIce.RaySpinka.nonnestingLeft_not_subset_right
+#print axioms SquareIce.RaySpinka.nonnestingRight_not_subset_left
+#print axioms SquareIce.RaySpinka.nonnestingParent_not_allEligibleChildrenNested
+#print axioms SquareIce.RaySpinka.eligible_certified_children_need_not_be_nested
+#print axioms SquareIce.RaySpinka.no_adjacent_pair_on_eligible_circuit_of_isHeight
+#print axioms SquareIce.RaySpinka.nonnestingHeight_not_isHeight
+#print axioms SquareIce.RaySpinka.not_globally_allEligibleChildrenNested

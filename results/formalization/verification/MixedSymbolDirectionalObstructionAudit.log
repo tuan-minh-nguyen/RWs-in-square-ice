@@ -1,0 +1,101 @@
+SquareIce.MassiveMultiplier.unitExp_sub_one_mul_neg_sub_one : ∀ (t : ℝ),
+  (SquareIce.Transverse.unitExp t - 1) * (SquareIce.Transverse.unitExp (-t) - 1) = ↑(2 - 2 * Real.cos t)
+SquareIce.MassiveMultiplier.masslessDenominator_antidiagonal : ∀ (t : ℝ),
+  ↑(SquareIce.MassiveMultiplier.massiveDenominator 0 t (-t)) = 2 * ↑(2 - 2 * Real.cos t)
+@SquareIce.MassiveMultiplier.massless_denominator_factor_ne_zero : ∀ {t : ℝ},
+  0 < t → t < 2 * Real.pi → 2 - 2 * Real.cos t ≠ 0
+@SquareIce.MassiveMultiplier.firstFamilyB2A2_massless_antidiagonal : ∀ {t : ℝ},
+  2 - 2 * Real.cos t ≠ 0 →
+    SquareIce.MassiveMultiplier.firstFamilyB2A2 0 t (-t) = -(SquareIce.Transverse.unitExp (-t) + 1) / 2
+@SquareIce.MassiveMultiplier.firstMassiveSymbol_massless_antidiagonal : ∀ {t : ℝ},
+  2 - 2 * Real.cos t ≠ 0 →
+    SquareIce.MassiveMultiplier.firstMassiveSymbol 0 t (-t) = (SquareIce.Transverse.unitExp t + 1) / 2
+@SquareIce.MassiveMultiplier.firstMassiveSymbol_massless_diagonal : ∀ {t : ℝ},
+  2 - 2 * Real.cos t ≠ 0 →
+    SquareIce.MassiveMultiplier.firstMassiveSymbol 0 t t =
+      -SquareIce.Transverse.unitExp t * (SquareIce.Transverse.unitExp t + 1) / 2
+@SquareIce.MassiveMultiplier.periodicB2A2Coefficient_massless_antidiagonal : ∀ {t : ℝ},
+  2 - 2 * Real.cos (2 * Real.pi * t) ≠ 0 →
+    SquareIce.MassiveMultiplier.periodicB2A2Coefficient 0 t (-t) =
+      -(SquareIce.Transverse.unitExp (-(2 * Real.pi * t)) + 1) / 2
+@SquareIce.MassiveMultiplier.periodicB1A1Coefficient_massless_antidiagonal : ∀ {t : ℝ},
+  2 - 2 * Real.cos (2 * Real.pi * t) ≠ 0 →
+    SquareIce.MassiveMultiplier.periodicB1A1Coefficient 0 t (-t) =
+      (SquareIce.Transverse.unitExp (2 * Real.pi * t) + 1) / 2
+@SquareIce.MassiveMultiplier.periodicB1A1Coefficient_massless_diagonal : ∀ {t : ℝ},
+  2 - 2 * Real.cos (2 * Real.pi * t) ≠ 0 →
+    SquareIce.MassiveMultiplier.periodicB1A1Coefficient 0 t t =
+      -SquareIce.Transverse.unitExp (2 * Real.pi * t) * (SquareIce.Transverse.unitExp (2 * Real.pi * t) + 1) / 2
+@SquareIce.MassiveMultiplier.periodicB2A2Coefficient_massless_diagonal : ∀ {t : ℝ},
+  2 - 2 * Real.cos (2 * Real.pi * t) ≠ 0 →
+    SquareIce.MassiveMultiplier.periodicB2A2Coefficient 0 t t =
+      SquareIce.Transverse.unitExp (2 * Real.pi * t) * (SquareIce.Transverse.unitExp (2 * Real.pi * t) + 1) / 2
+SquareIce.MassiveMultiplier.tendsto_unitExp_right : Filter.Tendsto SquareIce.Transverse.unitExp
+  (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)
+SquareIce.MassiveMultiplier.tendsto_unitExp_neg_right : Filter.Tendsto (fun t => SquareIce.Transverse.unitExp (-t))
+  (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)
+SquareIce.MassiveMultiplier.tendsto_firstFamilyB2A2_massless_antidiagonal : Filter.Tendsto
+  (fun t => SquareIce.MassiveMultiplier.firstFamilyB2A2 0 t (-t)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (-1))
+SquareIce.MassiveMultiplier.tendsto_firstMassiveSymbol_massless_antidiagonal : Filter.Tendsto
+  (fun t => SquareIce.MassiveMultiplier.firstMassiveSymbol 0 t (-t)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)
+SquareIce.MassiveMultiplier.tendsto_firstMassiveSymbol_massless_diagonal : Filter.Tendsto
+  (fun t => SquareIce.MassiveMultiplier.firstMassiveSymbol 0 t t) (nhdsWithin 0 (Set.Ioi 0)) (nhds (-1))
+SquareIce.MassiveMultiplier.eventually_re_firstFamilyB2A2_massless_diagonal_gt : ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+  1 / 2 < (SquareIce.MassiveMultiplier.firstFamilyB2A2 0 t t).re
+SquareIce.MassiveMultiplier.eventually_re_firstFamilyB2A2_massless_antidiagonal_lt : ∀ᶠ (t : ℝ) in
+  nhdsWithin 0 (Set.Ioi 0), (SquareIce.MassiveMultiplier.firstFamilyB2A2 0 t (-t)).re < -1 / 2
+SquareIce.MassiveMultiplier.not_continuousAt_firstFamilyB2A2_zero : ¬ContinuousAt
+    (Function.uncurry (SquareIce.MassiveMultiplier.firstFamilyB2A2 0)) (0, 0)
+SquareIce.MassiveMultiplier.not_continuousAt_firstMassiveSymbol_zero : ¬ContinuousAt
+    (Function.uncurry (SquareIce.MassiveMultiplier.firstMassiveSymbol 0)) (0, 0)
+'SquareIce.MassiveMultiplier.unitExp_sub_one_mul_neg_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.masslessDenominator_antidiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.massless_denominator_factor_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.firstFamilyB2A2_massless_antidiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.firstMassiveSymbol_massless_antidiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.firstMassiveSymbol_massless_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.periodicB2A2Coefficient_massless_antidiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.periodicB1A1Coefficient_massless_antidiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.periodicB1A1Coefficient_massless_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.periodicB2A2Coefficient_massless_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.tendsto_unitExp_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.tendsto_unitExp_neg_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.tendsto_firstFamilyB2A2_massless_antidiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.tendsto_firstMassiveSymbol_massless_antidiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.tendsto_firstMassiveSymbol_massless_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.eventually_re_firstFamilyB2A2_massless_diagonal_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.eventually_re_firstFamilyB2A2_massless_antidiagonal_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.not_continuousAt_firstFamilyB2A2_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.not_continuousAt_firstMassiveSymbol_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

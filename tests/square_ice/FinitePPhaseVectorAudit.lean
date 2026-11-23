@@ -1,0 +1,91 @@
+import SquareIce.InfiniteVolume.StreamGradientEqMul1FinitePVector
+
+open scoped BigOperators ENNReal NNReal Topology
+open MeasureTheory
+
+open SquareIce.MassiveMultiplier
+open SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1FiniteP
+open SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference
+open SquareIce.InfiniteVolume.PhaseAugmented.FinitePRows
+open SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector
+
+-- Generic finite-p matrix budget and actual complete corrector operators.
+#check @piLpCoefficientBudget
+#check @norm_piLp_le_piLpCoefficientBudget
+#check @norm_phaseFaceMapLp_streamCorrectorOne_of_row_bounds
+#check @norm_phaseFaceMapLp_streamCorrectorTwo_of_row_bounds
+#check @streamFaceCorrectorOneLp
+#check @streamFaceCorrectorTwoLp
+#check @norm_streamFaceCorrectorOneLp_of_row_bounds
+#check @norm_streamFaceCorrectorTwoLp_of_row_bounds
+
+-- Kernel-generic untruncated raw-to-action transference.
+#check @norm_phaseSeriesLp_sub_cutoff_le
+#check @tendsto_phaseCutoffLpOperator
+#check @phaseSeriesLpOperator_eq_actual
+#check @eLpNorm_phaseCutoffLp_le
+#check @norm_phaseSeriesLpOperator_le
+#check @norm_convolutionOperator_le_of_rawStrong
+#check @coeFn_convolutionOperator_of_summable_lattice
+
+-- Explicit mass-dependent raw constants.
+#check @b1A1B2A2RawStrongConstant
+#check @hasStrongType_massiveB1A1_b1A1B2A2RawStrongConstant
+#check @hasStrongType_periodicB2A2_b1A1B2A2RawStrongConstant
+
+-- Literal phase rows and actual corrector entries.
+#check @norm_phaseRow_of_scaledReflectedRaw
+#check @norm_phaseRowOne_zero
+#check @norm_phaseRowOne_two
+#check @norm_phaseRowTwo_one
+#check @norm_phaseRowTwo_three
+#check @norm_componentOne_zero
+#check @norm_componentOne_two
+#check @norm_componentTwo_one
+#check @norm_componentTwo_three
+
+-- B1A2 rows and full finite-p vector budgets.
+#check @norm_phaseRowTwo_zero_b1A2
+#check @norm_phaseRowTwo_two_b1A2
+#check @phaseRowTwo_matrix_bounds
+#check @norm_correctorTwo_vector_finiteP
+#check @norm_streamFaceCorrectorTwoLp_finiteP
+#check @norm_correctorOne_vector_of_b2A1_rows
+#check @norm_streamFaceCorrectorOneLp_of_b2A1_rows
+#check @norm_phaseRowOne_one_b2A1
+#check @norm_phaseRowOne_three_b2A1
+#check @norm_correctorOne_vector_finiteP
+#check @norm_streamFaceCorrectorOneLp_finiteP
+
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1FiniteP.norm_piLp_le_piLpCoefficientBudget
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1FiniteP.norm_phaseFaceMapLp_streamCorrectorOne_of_row_bounds
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1FiniteP.norm_phaseFaceMapLp_streamCorrectorTwo_of_row_bounds
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1FiniteP.norm_streamFaceCorrectorOneLp_of_row_bounds
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1FiniteP.norm_streamFaceCorrectorTwoLp_of_row_bounds
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.norm_phaseSeriesLp_sub_cutoff_le
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.tendsto_phaseCutoffLpOperator
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.phaseSeriesLpOperator_eq_actual
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.norm_convolutionOperator_le_of_rawStrong
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.coeFn_convolutionOperator_of_summable_lattice
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_massiveB1A1_b1A1B2A2RawStrongConstant
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_periodicB2A2_b1A1B2A2RawStrongConstant
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePRows.norm_phaseRow_of_scaledReflectedRaw
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePRows.norm_phaseRowOne_zero
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePRows.norm_phaseRowOne_two
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePRows.norm_phaseRowTwo_one
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePRows.norm_phaseRowTwo_three
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePRows.norm_componentOne_zero
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePRows.norm_componentOne_two
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePRows.norm_componentTwo_one
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePRows.norm_componentTwo_three
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.norm_phaseRowTwo_zero_b1A2
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.norm_phaseRowTwo_two_b1A2
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.phaseRowTwo_matrix_bounds
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.norm_correctorTwo_vector_finiteP
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.norm_streamFaceCorrectorTwoLp_finiteP
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.norm_correctorOne_vector_of_b2A1_rows
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.norm_streamFaceCorrectorOneLp_of_b2A1_rows
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.norm_phaseRowOne_one_b2A1
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.norm_phaseRowOne_three_b2A1
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.norm_correctorOne_vector_finiteP
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector.norm_streamFaceCorrectorOneLp_finiteP

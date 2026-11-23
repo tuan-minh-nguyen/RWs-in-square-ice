@@ -1,0 +1,13 @@
+import SquareIce.Probability.RaySpinkaActualReflection
+
+#print axioms SquareIce.RaySpinka.mem_circuit_of_adjacent_not_mem
+#print axioms SquareIce.RaySpinka.isHeight_reflectHeightWithin
+#print axioms SquareIce.RaySpinka.isHeight_normalizedEssentialReflection
+#print axioms SquareIce.RaySpinka.essentialReflectedEnvironment
+#print axioms SquareIce.RaySpinka.normalizedHeight_essentialReflectedEnvironment
+#print axioms SquareIce.RaySpinka.adaptiveDomainTrace_normalizedReflectedRoot
+#print axioms SquareIce.RaySpinka.adaptiveEssentialTrace_normalizedReflectedRoot_heights
+#print axioms SquareIce.RaySpinka.adaptiveDomainTrace_essentialReflectedEnvironment
+#print axioms SquareIce.RaySpinka.normalizedEssentialReflection_involution
+#print axioms SquareIce.RaySpinka.essentialReflectedEnvironment_involution
+#print axioms SquareIce.RaySpinka.adaptiveHistory_essentialReflectedEnvironment

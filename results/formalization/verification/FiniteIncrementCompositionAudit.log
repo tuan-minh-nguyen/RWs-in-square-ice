@@ -1,0 +1,111 @@
+@SquareIce.FixedTimePoisson.hasLaw_of_conditional_aePartition.{u_1, u_2,
+    u_3} : ∀ {Ω : Type u_1} {ι : Type u_2} {α : Type u_3} {mΩ : MeasurableSpace.{u_1} Ω}
+  {P : MeasureTheory.Measure.{u_1} Ω} [Countable.{u_2 + 1} ι] [inst : MeasurableSpace.{u_3} α]
+  [MeasureTheory.IsProbabilityMeasure.{u_1} P] {X : Ω → α} {ν : MeasureTheory.Measure.{u_3} α} {E : ι → Set.{u_1} Ω},
+  AEMeasurable.{u_1, u_3} X P →
+    (∀ (k : ι), MeasurableSet.{u_1} (E k)) →
+      Pairwise.{u_2} (Function.onFun.{u_2 + 1, u_1 + 1, 1} (MeasureTheory.AEDisjoint.{u_1} P) E) →
+        (∀ᵐ (ω : Ω) ∂P, Membership.mem.{u_1, u_1} (⋃ k, E k) ω) →
+          (∀ (k : ι),
+              Ne.{1} (P (E k)) 0 → ProbabilityTheory.HasLaw.{u_1, u_3} X ν (ProbabilityTheory.cond.{u_1} P (E k))) →
+            ProbabilityTheory.HasLaw.{u_1, u_3} X ν P
+'SquareIce.FixedTimePoisson.hasLaw_of_conditional_aePartition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FixedTimePoisson.indepFun_of_conditional_aePartition.{u_1, u_2, u_3,
+    u_4} : ∀ {Ω : Type u_1} {ι : Type u_2} {α : Type u_3} {β : Type u_4} {mΩ : MeasurableSpace.{u_1} Ω}
+  {P : MeasureTheory.Measure.{u_1} Ω} [Countable.{u_2 + 1} ι] [inst : MeasurableSpace.{u_3} α]
+  [inst_1 : MeasurableSpace.{u_4} β] [MeasureTheory.IsProbabilityMeasure.{u_1} P] {X : Ω → α} {Y : Ω → β}
+  {ν : MeasureTheory.Measure.{u_4} β} {E : ι → Set.{u_1} Ω},
+  Measurable.{u_1, u_3} X →
+    Measurable.{u_1, u_4} Y →
+      (∀ (k : ι), MeasurableSet.{u_1} (E k)) →
+        Pairwise.{u_2} (Function.onFun.{u_2 + 1, u_1 + 1, 1} (MeasureTheory.AEDisjoint.{u_1} P) E) →
+          (∀ᵐ (ω : Ω) ∂P, Membership.mem.{u_1, u_1} (⋃ k, E k) ω) →
+            (∀ (k : ι),
+                Ne.{1} (P (E k)) 0 → ProbabilityTheory.HasLaw.{u_1, u_4} Y ν (ProbabilityTheory.cond.{u_1} P (E k))) →
+              (∀ (k : ι),
+                  Ne.{1} (P (E k)) 0 →
+                    ProbabilityTheory.IndepFun.{u_1, u_3, u_4} X Y (ProbabilityTheory.cond.{u_1} P (E k))) →
+                ProbabilityTheory.IndepFun.{u_1, u_3, u_4} X Y P
+'SquareIce.FixedTimePoisson.indepFun_of_conditional_aePartition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FixedTimePoisson.hasIndepIncrements_of_conditional_prefix_aePartition_nat.{u_1, u_2,
+    u_3} : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace.{u_1} Ω} {P : MeasureTheory.Measure.{u_1} Ω} {T : Type u_2}
+  {ι : Type u_3} [inst : Preorder.{u_2} T] [Countable.{u_3 + 1} ι] [MeasureTheory.IsProbabilityMeasure.{u_1} P]
+  (X : T → Ω → ℕ),
+  (∀ (t : T), Measurable.{u_1, 0} (X t)) →
+    ∀ (ν : (ℕ → T) → ℕ → MeasureTheory.Measure.{0} ℕ) (E : (ℕ → T) → ℕ → ι → Set.{u_1} Ω),
+      (∀ (t : ℕ → T) (n : ℕ) (k : ι), MeasurableSet.{u_1} (E t n k)) →
+        (∀ (t : ℕ → T) (n : ℕ),
+            Pairwise.{u_3} (Function.onFun.{u_3 + 1, u_1 + 1, 1} (MeasureTheory.AEDisjoint.{u_1} P) (E t n))) →
+          (∀ (t : ℕ → T) (n : ℕ), ∀ᵐ (ω : Ω) ∂P, Membership.mem.{u_1, u_1} (⋃ k, E t n k) ω) →
+            (∀ (t : ℕ → T) (n : ℕ) (k : ι),
+                Ne.{1} (P (E t n k)) 0 →
+                  ProbabilityTheory.HasLaw.{u_1, 0}
+                    (fun ω => HSub.hSub.{0, 0, 0} (X (t (HAdd.hAdd.{0, 0, 0} n 1)) ω) (X (t n) ω)) (ν t n)
+                    (ProbabilityTheory.cond.{u_1} P (E t n k))) →
+              (∀ (t : ℕ → T) (n : ℕ) (k : ι),
+                  Ne.{1} (P (E t n k)) 0 →
+                    ProbabilityTheory.IndepFun.{u_1, 0, 0}
+                      (fun ω j => HSub.hSub.{0, 0, 0} (X (t (HAdd.hAdd.{0, 0, 0} (↑j) 1)) ω) (X (t ↑j) ω))
+                      (fun ω => HSub.hSub.{0, 0, 0} (X (t (HAdd.hAdd.{0, 0, 0} n 1)) ω) (X (t n) ω))
+                      (ProbabilityTheory.cond.{u_1} P (E t n k))) →
+                ProbabilityTheory.HasIndepIncrements.{u_2, u_1, 0} X P
+'SquareIce.FixedTimePoisson.hasIndepIncrements_of_conditional_prefix_aePartition_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FixedTimePoisson.iIndepFun_fin_of_indepFun_prefix.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {E : Type u_2} {mΩ : MeasurableSpace.{u_1} Ω} {P : MeasureTheory.Measure.{u_1} Ω}
+  [inst : MeasurableSpace.{u_2} E] [MeasureTheory.IsProbabilityMeasure.{u_1} P] (f : ℕ → Ω → E),
+  (∀ (i : ℕ), Measurable.{u_1, u_2} (f i)) →
+    ∀ (n : ℕ),
+      (∀ (m : ℕ), LT.lt.{0} m n → ProbabilityTheory.IndepFun.{u_1, u_2, u_2} (fun ω j => f (↑j) ω) (f m) P) →
+        ProbabilityTheory.iIndepFun.{u_1, 0, u_2} (fun i => f ↑i) P
+'SquareIce.FixedTimePoisson.iIndepFun_fin_of_indepFun_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FixedTimePoisson.iIndepFun_of_indepFun_prefix.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {E : Type u_2} {mΩ : MeasurableSpace.{u_1} Ω} {P : MeasureTheory.Measure.{u_1} Ω}
+  [inst : MeasurableSpace.{u_2} E] [MeasureTheory.IsProbabilityMeasure.{u_1} P] (f : ℕ → Ω → E),
+  (∀ (i : ℕ), Measurable.{u_1, u_2} (f i)) →
+    (∀ (n : ℕ), ProbabilityTheory.IndepFun.{u_1, u_2, u_2} (fun ω j => f (↑j) ω) (f n) P) →
+      ProbabilityTheory.iIndepFun.{u_1, 0, u_2} f P
+'SquareIce.FixedTimePoisson.iIndepFun_of_indepFun_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FixedTimePoisson.hasIndepIncrements_of_indepFun_prefix_nat.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace.{u_1} Ω} {P : MeasureTheory.Measure.{u_1} Ω} {T : Type u_2}
+  [inst : Preorder.{u_2} T] [MeasureTheory.IsProbabilityMeasure.{u_1} P] (X : T → Ω → ℕ),
+  (∀ (t : T), Measurable.{u_1, 0} (X t)) →
+    (∀ (t : ℕ → T),
+        Monotone.{0, u_2} t →
+          ∀ (n : ℕ),
+            ProbabilityTheory.IndepFun.{u_1, 0, 0}
+              (fun ω j => HSub.hSub.{0, 0, 0} (X (t (HAdd.hAdd.{0, 0, 0} (↑j) 1)) ω) (X (t ↑j) ω))
+              (fun ω => HSub.hSub.{0, 0, 0} (X (t (HAdd.hAdd.{0, 0, 0} n 1)) ω) (X (t n) ω)) P) →
+      ProbabilityTheory.HasIndepIncrements.{u_2, u_1, 0} X P
+'SquareIce.FixedTimePoisson.hasIndepIncrements_of_indepFun_prefix_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FixedTimePoisson.measurable_canonicalCount : ∀ (t : NNReal),
+  Measurable (SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t)
+'SquareIce.FixedTimePoisson.measurable_canonicalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FixedTimePoisson.hasIndepIncrements_canonicalCount_of_indepFun_prefix : (∀ (t : ℕ → NNReal),
+    Monotone.{0, 0} t →
+      ∀ (n : ℕ),
+        ProbabilityTheory.IndepFun.{0, 0, 0}
+          (fun ω j =>
+            HSub.hSub.{0, 0, 0}
+              (SquareIce.FixedTimePoisson.count.{0} SquareIce.FixedTimePoisson.canonicalGap
+                (t (HAdd.hAdd.{0, 0, 0} (↑j) 1)) ω)
+              (SquareIce.FixedTimePoisson.count.{0} SquareIce.FixedTimePoisson.canonicalGap (t ↑j) ω))
+          (fun ω =>
+            HSub.hSub.{0, 0, 0}
+              (SquareIce.FixedTimePoisson.count.{0} SquareIce.FixedTimePoisson.canonicalGap
+                (t (HAdd.hAdd.{0, 0, 0} n 1)) ω)
+              (SquareIce.FixedTimePoisson.count.{0} SquareIce.FixedTimePoisson.canonicalGap (t n) ω))
+          SquareIce.FixedTimePoisson.canonicalGapMeasure) →
+  ProbabilityTheory.HasIndepIncrements.{0, 0, 0}
+    (fun t g => SquareIce.FixedTimePoisson.count.{0} SquareIce.FixedTimePoisson.canonicalGap t g)
+    SquareIce.FixedTimePoisson.canonicalGapMeasure
+'SquareIce.FixedTimePoisson.hasIndepIncrements_canonicalCount_of_indepFun_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

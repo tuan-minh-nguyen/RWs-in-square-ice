@@ -1,0 +1,18 @@
+import SquareIce.Components.PhaseReflectedDataCell
+
+open SquareIce.CelisoReflection.PhaseResponse
+
+#print axioms phaseReflectedData
+#print axioms phaseValue_phaseReflectedData
+#print axioms phaseCellFaceData_phaseReflectedData
+#print axioms negPhaseBandCoarse_phaseReflectedData_inner
+#print axioms phaseBandCoarse_phaseReflectedData_pp
+#print axioms phaseBandCoarse_phaseReflectedData_qq
+#print axioms integral_phaseBandCoarse_phaseReflectedData_pp
+#print axioms integral_phaseBandCoarse_phaseReflectedData_qq
+#print axioms integral_offset_phaseBandCoarse_phaseReflectedData_pp
+#print axioms integral_offset_phaseBandCoarse_phaseReflectedData_qq
+#print axioms integral_offset_phaseReflectedData_pp_finiteVolume
+#print axioms integral_offset_phaseReflectedData_qq_finiteVolume
+#print axioms integral_offset_phaseReflectedData_pp_of_torus_cluster
+#print axioms integral_offset_phaseReflectedData_qq_of_torus_cluster

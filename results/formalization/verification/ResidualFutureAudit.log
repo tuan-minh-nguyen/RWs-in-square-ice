@@ -1,0 +1,32 @@
+@SquareIce.PoissonRestart.iIndepFun_futureGap_cond_straddle : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {T : ℕ → Ω → ℝ} {r s : ℝ},
+  0 < r →
+    0 < s →
+      (∀ (i : ℕ), Measurable (T i)) →
+        (∀ (i : ℕ), ProbabilityTheory.HasLaw (T i) (ProbabilityTheory.expMeasure r) P) →
+          ProbabilityTheory.iIndepFun T P →
+            ∀ (k : ℕ),
+              ProbabilityTheory.iIndepFun (SquareIce.PoissonRestart.futureGap T s k)
+                P[|SquareIce.PoissonRestart.straddleEvent T s k]
+@SquareIce.PoissonRestart.hasLaw_futureGap_pi_cond_straddle : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {T : ℕ → Ω → ℝ} {r s : ℝ},
+  0 < r →
+    0 < s →
+      (∀ (i : ℕ), Measurable (T i)) →
+        (∀ (i : ℕ), ProbabilityTheory.HasLaw (T i) (ProbabilityTheory.expMeasure r) P) →
+          ProbabilityTheory.iIndepFun T P →
+            ∀ (k : ℕ),
+              ProbabilityTheory.HasLaw (fun ω i => SquareIce.PoissonRestart.futureGap T s k i ω)
+                (MeasureTheory.Measure.infinitePi fun x => ProbabilityTheory.expMeasure r)
+                P[|SquareIce.PoissonRestart.straddleEvent T s k]
+@SquareIce.PoissonRestart.iIndepFun_actual_rateTwo_futureGap_cond_straddle : ∀ {s : ℝ},
+  0 < s →
+    ∀ (k : ℕ),
+      ProbabilityTheory.iIndepFun (SquareIce.PoissonRestart.futureGap (fun i g => g i) s k)
+        SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent (fun i g => g i) s k]
+@SquareIce.PoissonRestart.hasLaw_actual_rateTwo_futureGap_cond_straddle : ∀ {s : ℝ},
+  0 < s →
+    ∀ (k : ℕ),
+      ProbabilityTheory.HasLaw (fun g i => SquareIce.PoissonRestart.futureGap (fun i g => g i) s k i g)
+        SquareIce.FullPlaneWalk.rateTwoGapLaw
+        SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent (fun i g => g i) s k]

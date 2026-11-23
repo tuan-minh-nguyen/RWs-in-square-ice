@@ -1,0 +1,24 @@
+import SquareIce.Analysis.SmallMassResponseInterpolation
+
+open scoped BigOperators Topology
+open Filter Set
+
+namespace SquareIce.FullPlaneWalk
+
+open InfiniteVolume
+open InfiniteVolume.StationaryModel
+
+#check massiveResponseTrace
+#check exists_mass_ladder_bracket
+#check massiveResponseTrace_mass_sandwich
+#check mass_ladder_log_bounds
+#check smallMassMassiveResponseLogBounds_of_sequence
+#check mainMomentStatement_fullPlane_of_responseSequence
+
+#print axioms exists_mass_ladder_bracket
+#print axioms massiveResponseTrace_mass_sandwich
+#print axioms mass_ladder_log_bounds
+#print axioms smallMassMassiveResponseLogBounds_of_sequence
+#print axioms mainMomentStatement_fullPlane_of_responseSequence
+
+end SquareIce.FullPlaneWalk

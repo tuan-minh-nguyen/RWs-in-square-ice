@@ -1,0 +1,134 @@
+import SquareIce.Analysis.B1A2HighSummability
+
+/-! Transitive kernel-axiom audit for every declaration in the rescued handoff. -/
+
+-- SecondOrderPeriodicKernel.lean
+#print axioms SquareIce.MassiveMultiplier.periodicKernel2_eq_first_outer_secondOrder
+#print axioms SquareIce.MassiveMultiplier.periodicKernel2_eq_first_inner_secondOrder
+#print axioms SquareIce.MassiveMultiplier.periodicKernel2_eq_second_inner_secondOrder
+#print axioms SquareIce.MassiveMultiplier.periodicKernel2_eq_second_outer_secondOrder
+#print axioms SquareIce.MassiveMultiplier.periodicKernel2_eq_first_mixed_secondOrder
+#print axioms SquareIce.MassiveMultiplier.representative_mem_secondOrder
+#print axioms SquareIce.MassiveMultiplier.secondOrderTorusLift
+#print axioms SquareIce.MassiveMultiplier.measurable_secondOrderTorusLift
+#print axioms SquareIce.MassiveMultiplier.periodicKernel2_eq_mFourierCoeff_secondOrderTorusLift
+#print axioms SquareIce.MassiveMultiplier.norm_secondOrderTorusLift_le
+#print axioms SquareIce.MassiveMultiplier.summable_sq_periodicKernel2_and_tsum_le
+
+-- SecondOrderL1.lean
+#print axioms SquareIce.MassiveMultiplier.quadraticWeightSecondOrder
+#print axioms SquareIce.MassiveMultiplier.quadraticWeightSecondOrder_nonneg
+#print axioms SquareIce.MassiveMultiplier.quadraticWeightSecondOrder_of_ne_zero
+#print axioms SquareIce.MassiveMultiplier.summable_quadraticWeightSecondOrder
+#print axioms SquareIce.MassiveMultiplier.singleWeightSecondOrder
+#print axioms SquareIce.MassiveMultiplier.singleWeightSecondOrder_nonneg
+#print axioms SquareIce.MassiveMultiplier.summable_singleWeightSecondOrder
+#print axioms SquareIce.MassiveMultiplier.tsum_singleWeightSecondOrder
+#print axioms SquareIce.MassiveMultiplier.summable_and_tsum_twoIndex_prod_of_nonneg
+#print axioms SquareIce.MassiveMultiplier.periodicMixedSecondOrder_of_contDiff
+#print axioms SquareIce.MassiveMultiplier.norm_periodicKernel2_le_second_outer_axis
+#print axioms SquareIce.MassiveMultiplier.norm_periodicKernel2_le_second_inner_axis
+#print axioms SquareIce.MassiveMultiplier.two_norm_periodicKernel2_le_off_axis
+#print axioms SquareIce.MassiveMultiplier.summable_periodicKernel2_secondOrder_and_tsum_le
+
+-- B1A2HighFrequency.lean
+#print axioms SquareIce.MassiveMultiplier.b1A2CutoffRho
+#print axioms SquareIce.MassiveMultiplier.contDiff_b1A2CutoffRho
+#print axioms SquareIce.MassiveMultiplier.continuous_b1A2CutoffRho
+#print axioms SquareIce.MassiveMultiplier.periodic_x_b1A2CutoffRho
+#print axioms SquareIce.MassiveMultiplier.periodic_y_b1A2CutoffRho
+#print axioms SquareIce.MassiveMultiplier.b1A2HighCutoffReal
+#print axioms SquareIce.MassiveMultiplier.contDiff_b1A2HighCutoffReal
+#print axioms SquareIce.MassiveMultiplier.periodic_x_b1A2HighCutoffReal
+#print axioms SquareIce.MassiveMultiplier.periodic_y_b1A2HighCutoffReal
+#print axioms SquareIce.MassiveMultiplier.b1A2HighCutoffReal_eq_zero
+#print axioms SquareIce.MassiveMultiplier.b1A2HighCutoff
+#print axioms SquareIce.MassiveMultiplier.contDiff_b1A2HighCutoff
+#print axioms SquareIce.MassiveMultiplier.periodic_x_b1A2HighCutoff
+#print axioms SquareIce.MassiveMultiplier.periodic_y_b1A2HighCutoff
+#print axioms SquareIce.MassiveMultiplier.b1A2HighSymbol
+#print axioms SquareIce.MassiveMultiplier.contDiff_b1A2HighSymbol
+#print axioms SquareIce.MassiveMultiplier.periodic_x_b1A2HighSymbol
+#print axioms SquareIce.MassiveMultiplier.periodic_y_b1A2HighSymbol
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_two_pi_mul_high
+#print axioms SquareIce.MassiveMultiplier.ofReal_two_pi_high
+#print axioms SquareIce.MassiveMultiplier.periodicB1A2Dx
+#print axioms SquareIce.MassiveMultiplier.periodicB1A2Dxx
+#print axioms SquareIce.MassiveMultiplier.periodicB1A2Dy
+#print axioms SquareIce.MassiveMultiplier.periodicB1A2Dyy
+#print axioms SquareIce.MassiveMultiplier.periodicB1A2Dxy
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_periodicB1A2Dx
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_periodicB1A2Dxx
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_periodicB1A2Dy
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_periodicB1A2Dyy
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_periodicB1A2Dxy
+#print axioms SquareIce.MassiveMultiplier.partialX_periodicB1A2
+#print axioms SquareIce.MassiveMultiplier.partialX_periodicB1A2Dx
+#print axioms SquareIce.MassiveMultiplier.partialY_periodicB1A2
+#print axioms SquareIce.MassiveMultiplier.partialY_periodicB1A2Dy
+#print axioms SquareIce.MassiveMultiplier.partialY_periodicB1A2Dx
+#print axioms SquareIce.MassiveMultiplier.partialX_mul_high
+#print axioms SquareIce.MassiveMultiplier.partialY_mul_high
+#print axioms SquareIce.MassiveMultiplier.partialX_add_high
+#print axioms SquareIce.MassiveMultiplier.partialY_add_high
+#print axioms SquareIce.MassiveMultiplier.b1A2HighDx
+#print axioms SquareIce.MassiveMultiplier.b1A2HighDxx
+#print axioms SquareIce.MassiveMultiplier.b1A2HighDy
+#print axioms SquareIce.MassiveMultiplier.b1A2HighDyy
+#print axioms SquareIce.MassiveMultiplier.b1A2HighDxy
+#print axioms SquareIce.MassiveMultiplier.contDiff_periodicB1A2Dx
+#print axioms SquareIce.MassiveMultiplier.contDiff_periodicB1A2Dxx
+#print axioms SquareIce.MassiveMultiplier.contDiff_periodicB1A2Dy
+#print axioms SquareIce.MassiveMultiplier.contDiff_periodicB1A2Dyy
+#print axioms SquareIce.MassiveMultiplier.contDiff_periodicB1A2Dxy
+#print axioms SquareIce.MassiveMultiplier.partialX_b1A2HighSymbol
+#print axioms SquareIce.MassiveMultiplier.partialX_b1A2HighDx
+#print axioms SquareIce.MassiveMultiplier.partialY_b1A2HighSymbol
+#print axioms SquareIce.MassiveMultiplier.partialY_b1A2HighDy
+#print axioms SquareIce.MassiveMultiplier.partialY_b1A2HighDx
+#print axioms SquareIce.MassiveMultiplier.periodicMixedSecondOrder_b1A2HighSymbol
+
+-- B1A2HighBounds.lean
+#print axioms SquareIce.MassiveMultiplier.firstFamilyB1A2C1_pos
+#print axioms SquareIce.MassiveMultiplier.firstFamilyB1A2C2_pos
+#print axioms SquareIce.MassiveMultiplier.centered_sin_two_abs_x_le
+#print axioms SquareIce.MassiveMultiplier.pi_div_eight_le_frequencyRadius_of_cutoff
+#print axioms SquareIce.MassiveMultiplier.constant_div_frequencyRadius_pow_le
+#print axioms SquareIce.MassiveMultiplier.periodic_kernel_point_ne_zero_of_radius_pos
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB1A2Dx_le_of_cutoff
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB1A2Dxx_le_of_cutoff
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB1A2Dyy_le_of_cutoff
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB1A2Dxy_le_of_cutoff
+#print axioms SquareIce.MassiveMultiplier.b1A2HighSymbol_eventuallyEq_zero
+#print axioms SquareIce.MassiveMultiplier.b1A2HighSymbol_eq_zero_of_rho_lt
+#print axioms SquareIce.MassiveMultiplier.b1A2HighDxx_eq_zero_of_rho_lt
+
+-- B1A2HighSummability.lean
+#print axioms SquareIce.MassiveMultiplier.norm_le_of_periodic_two_of_centered
+#print axioms SquareIce.MassiveMultiplier.exists_norm_bound_of_continuous_of_periodic_two
+#print axioms SquareIce.MassiveMultiplier.exists_b1A2HighCutoff_secondOrder_bound
+#print axioms SquareIce.MassiveMultiplier.b1A2HighCutoffSecondOrderBound
+#print axioms SquareIce.MassiveMultiplier.b1A2HighCutoffSecondOrderBound_nonneg
+#print axioms SquareIce.MassiveMultiplier.norm_partialX_b1A2HighCutoff_le
+#print axioms SquareIce.MassiveMultiplier.norm_partialXX_b1A2HighCutoff_le
+#print axioms SquareIce.MassiveMultiplier.norm_partialY_b1A2HighCutoff_le
+#print axioms SquareIce.MassiveMultiplier.norm_partialYY_b1A2HighCutoff_le
+#print axioms SquareIce.MassiveMultiplier.norm_partialXY_b1A2HighCutoff_le
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2HighCutoff_le_one
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB1A2_le_two
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB1A2Dy_le_of_cutoff
+#print axioms SquareIce.MassiveMultiplier.b1A2HighSecondDerivativeBound
+#print axioms SquareIce.MassiveMultiplier.b1A2HighSecondDerivativeBound_nonneg
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2HighSymbol_le_two
+#print axioms SquareIce.MassiveMultiplier.norm_second_product_four_le
+#print axioms SquareIce.MassiveMultiplier.norm_second_product_three_le
+#print axioms SquareIce.MassiveMultiplier.b1A2HighDyy_eq_zero_of_rho_lt
+#print axioms SquareIce.MassiveMultiplier.b1A2HighDxy_eq_zero_of_rho_lt
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2HighDxx_le_of_centered
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2HighDyy_le_of_centered
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2HighDxy_le_of_centered
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2HighDxx_le
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2HighDyy_le
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2HighDxy_le
+#print axioms SquareIce.MassiveMultiplier.b1A2HighL1Bound
+#print axioms SquareIce.MassiveMultiplier.summable_periodicKernel2_b1A2HighSymbol_and_tsum_le

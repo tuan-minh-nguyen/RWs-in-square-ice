@@ -1,0 +1,207 @@
+parityExteriorDomain : Set InfiniteVolume.Lattice
+parityPoint : InfiniteVolume.Lattice
+parityPoint_mem : parityPoint ∈ parityExteriorDomain
+origin_not_mem_parityExteriorDomain : 0 ∉ parityExteriorDomain
+parityExteriorDomain_nonempty : parityExteriorDomain.Nonempty
+parityExteriorDomain_ne_univ : parityExteriorDomain ≠ univ
+@not_mem_parityExteriorDomain_right : ∀ {x y : InfiniteVolume.Lattice},
+  x ∈ parityExteriorDomain → Adjacent x y → y ∉ parityExteriorDomain
+@not_mem_parityExteriorDomain_left : ∀ {x y : InfiniteVolume.Lattice},
+  y ∈ parityExteriorDomain → Adjacent x y → x ∉ parityExteriorDomain
+ParityFlipAdmissible : (InfiniteVolume.Lattice → ℤ) → InfiniteVolume.Lattice → Prop
+@ParityFlipAdmissible.height_eq_zero : ∀ {h : InfiniteVolume.Lattice → ℤ} {x y : InfiniteVolume.Lattice},
+  ParityFlipAdmissible h x → Adjacent x y → h y = 0
+parityHeightFlip : (InfiniteVolume.Lattice → ℤ) → InfiniteVolume.Lattice → ℤ
+@parityHeightFlip_of_not_mem : ∀ {h : InfiniteVolume.Lattice → ℤ} {x : InfiniteVolume.Lattice},
+  x ∉ parityExteriorDomain → parityHeightFlip h x = h x
+parityHeightFlip_exterior : ∀ (h : InfiniteVolume.Lattice → ℤ) {x : InfiniteVolume.Lattice},
+  x ∉ parityExteriorDomain → parityHeightFlip h x = h x
+parityFlipAdmissible_flip_iff : ∀ (h : InfiniteVolume.Lattice → ℤ) (x : InfiniteVolume.Lattice),
+  ParityFlipAdmissible (parityHeightFlip h) x ↔ ParityFlipAdmissible h x
+parityHeightFlip_involutive : ∀ (h : InfiniteVolume.Lattice → ℤ) (x : InfiniteVolume.Lattice),
+  parityHeightFlip (parityHeightFlip h) x = h x
+@parityHeightFlip_zero : ∀ {h : InfiniteVolume.Lattice → ℤ}, h 0 = 0 → parityHeightFlip h 0 = 0
+@parityHeightFlip_oneLipschitz : ∀ {h : InfiniteVolume.Lattice → ℤ}, OneLipschitz h → OneLipschitz (parityHeightFlip h)
+@parityExteriorDomain_add_horizontal_iff : ∀ {n : ℕ},
+  Even n → ∀ (z : InfiniteVolume.Lattice), z + (↑n, 0) ∈ parityExteriorDomain ↔ z ∈ parityExteriorDomain
+@parityExteriorDomain_add_vertical_iff : ∀ {n : ℕ},
+  Even n → ∀ (z : InfiniteVolume.Lattice), z + (0, ↑n) ∈ parityExteriorDomain ↔ z ∈ parityExteriorDomain
+@parityFlipAdmissible_add_horizontal_iff : ∀ {n : ℕ},
+  Even n →
+    ∀ (h : InfiniteVolume.Lattice → ℤ),
+      (∀ (z : InfiniteVolume.Lattice), h (z + (↑n, 0)) = h z) →
+        ∀ (x : InfiniteVolume.Lattice), ParityFlipAdmissible h (x + (↑n, 0)) ↔ ParityFlipAdmissible h x
+@parityFlipAdmissible_add_vertical_iff : ∀ {n : ℕ},
+  Even n →
+    ∀ (h : InfiniteVolume.Lattice → ℤ),
+      (∀ (z : InfiniteVolume.Lattice), h (z + (0, ↑n)) = h z) →
+        ∀ (x : InfiniteVolume.Lattice), ParityFlipAdmissible h (x + (0, ↑n)) ↔ ParityFlipAdmissible h x
+@parityHeightFlip_periodic : ∀ {n : ℕ},
+  Even n → ∀ (h : NormalizedHeight), PeriodicHeight n h → PeriodicHeight n ⟨parityHeightFlip ↑h, ⋯⟩
+@parityTorusFlip : {n : ℕ} → Even n → TorusHeight n → TorusHeight n
+@parityTorusFlip_apply : ∀ {n : ℕ} (hn : Even n) (h : TorusHeight n) (x : InfiniteVolume.Lattice),
+  ↑↑(parityTorusFlip hn h) x = parityHeightFlip (↑↑h) x
+@parityTorusFlip_involutive : ∀ {n : ℕ} (hn : Even n) (h : TorusHeight n), parityTorusFlip hn (parityTorusFlip hn h) = h
+parityExteriorEnvironmentFlip : (n : ℕ) →
+  [inst : NeZero n] → Even n → ZeroWindingEnvironment n → ZeroWindingEnvironment n
+parityExteriorEnvironmentFlip_height : ∀ (n : ℕ) [inst : NeZero n] (hn : Even n) (ω : ZeroWindingEnvironment n),
+  zeroWindingHeight (parityExteriorEnvironmentFlip n hn ω) = parityTorusFlip hn (zeroWindingHeight ω)
+normalizedHeight_parityExteriorEnvironmentFlip : ∀ (n : ℕ) [inst : NeZero n] (hn : Even n)
+  (ω : ZeroWindingEnvironment n) (x : InfiniteVolume.Lattice),
+  normalizedHeight (periodicLift ↑(parityExteriorEnvironmentFlip n hn ω)) x =
+    parityHeightFlip (normalizedHeight (periodicLift ↑ω)) x
+parityExteriorEnvironmentFlip_involutive : ∀ (n : ℕ) [inst : NeZero n] (hn : Even n),
+  Function.Involutive (parityExteriorEnvironmentFlip n hn)
+sameZeroWindingExterior_parityExteriorEnvironmentFlip : ∀ (n : ℕ) [inst : NeZero n] (hn : Even n)
+  (ω : ZeroWindingEnvironment n), SameZeroWindingExterior parityExteriorDomain ω (parityExteriorEnvironmentFlip n hn ω)
+@relationFiberExpectation_comp_involutive : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : MeasurableSpace α]
+  [inst_2 : MeasurableSingletonClass α] {r : α → α → Prop} (hrefl : ∀ (x : α), r x x) (T : α → α),
+  Function.Involutive T →
+    ∀ (x : α),
+      (∀ {y : α}, r x y → r x (T y)) →
+        ∀ (f : α → ℝ), relationFiberExpectation r hrefl (fun y => f (T y)) x = relationFiberExpectation r hrefl f x
+@relationFiberExpectation_congr_of_related : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : MeasurableSpace α]
+  [inst_2 : MeasurableSingletonClass α] {r : α → α → Prop} (hrefl : ∀ (x : α), r x x) (x : α) {f g : α → ℝ},
+  (∀ {y : α}, r x y → f y = g y) → relationFiberExpectation r hrefl f x = relationFiberExpectation r hrefl g x
+@relationFiberExpectation_neg : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : MeasurableSpace α]
+  [inst_2 : MeasurableSingletonClass α] {r : α → α → Prop} (hrefl : ∀ (x : α), r x x) (f : α → ℝ) (x : α),
+  relationFiberExpectation r hrefl (fun y => -f y) x = -relationFiberExpectation r hrefl f x
+@parityFlipAdmissible_sameExterior_iff : ∀ {n : ℕ} [inst : NeZero n] {ω η : ZeroWindingEnvironment n},
+  SameZeroWindingExterior parityExteriorDomain ω η →
+    ∀ (x : InfiniteVolume.Lattice),
+      ParityFlipAdmissible (normalizedHeight (periodicLift ↑η)) x ↔
+        ParityFlipAdmissible (normalizedHeight (periodicLift ↑ω)) x
+@normalizedHeight_parityPoint_eq_of_sameExterior_of_not_admissible : ∀ {n : ℕ} [inst : NeZero n]
+  {ω η : ZeroWindingEnvironment n},
+  SameZeroWindingExterior parityExteriorDomain ω η →
+    ¬ParityFlipAdmissible (normalizedHeight (periodicLift ↑ω)) parityPoint →
+      normalizedHeight (periodicLift ↑η) parityPoint = normalizedHeight (periodicLift ↑ω) parityPoint
+zeroWindingExteriorExpectation_parityPoint_of_admissible : ∀ (n : ℕ) [inst : NeZero n],
+  Even n →
+    ∀ (ω : ZeroWindingEnvironment n),
+      ParityFlipAdmissible (normalizedHeight (periodicLift ↑ω)) parityPoint →
+        zeroWindingExteriorExpectation n parityExteriorDomain
+            (fun η => ↑(normalizedHeight (periodicLift ↑η) parityPoint)) ω =
+          0
+zeroWindingExteriorExpectation_parityPoint_of_not_admissible : ∀ (n : ℕ) [inst : NeZero n]
+  (ω : ZeroWindingEnvironment n),
+  ¬ParityFlipAdmissible (normalizedHeight (periodicLift ↑ω)) parityPoint →
+    zeroWindingExteriorExpectation n parityExteriorDomain (fun η => ↑(normalizedHeight (periodicLift ↑η) parityPoint))
+        ω =
+      ↑(normalizedHeight (periodicLift ↑ω) parityPoint)
+parityFreeSet : Set Environment
+isClopen_parityFreeSet : IsClopen parityFreeSet
+parityExteriorRepresentativeFunction : Environment → ℝ
+continuous_parityExteriorRepresentativeFunction : Continuous parityExteriorRepresentativeFunction
+parityExteriorRepresentative : Environment →ᵇ ℝ
+parityExteriorRepresentative_apply : ∀ (ω : Environment),
+  parityExteriorRepresentative ω = parityExteriorRepresentativeFunction ω
+exists_commonRepresentative_parityExterior_heightDifference : ∃ F,
+  ∀ (k : ℕ) (ω : ZeroWindingEnvironment (2 * (k + 1))),
+    F (periodicLift ↑ω) =
+      zeroWindingExteriorExpectation (2 * (k + 1)) parityExteriorDomain
+        (fun η => (zeroWindingHeightDifferenceObservable parityPoint 0) (periodicLift ↑η)) ω
+zeroOneParityHeight : InfiniteVolume.Lattice → ℤ
+zeroOneParityHeight_zero : zeroOneParityHeight 0 = 0
+zeroOneParityHeight_oneLipschitz : OneLipschitz zeroOneParityHeight
+zeroOneParityEnvironment : Environment
+normalizedHeight_zeroOneParityEnvironment : ∀ (x : InfiniteVolume.Lattice),
+  normalizedHeight zeroOneParityEnvironment x = zeroOneParityHeight x
+zeroOneParityEnvironment_admissible : ParityFlipAdmissible (normalizedHeight zeroOneParityEnvironment) parityPoint
+normalizedHeight_zeroOneParityEnvironment_parityPoint : normalizedHeight zeroOneParityEnvironment parityPoint = 1
+zeroWindingHeightDifferenceObservable_parityPoint_ne_zero : ∀ (ω : Environment),
+  (zeroWindingHeightDifferenceObservable parityPoint 0) ω ≠ 0
+'SquareIce.TorusLimit.parityExteriorDomain' does not depend on any axioms
+'SquareIce.TorusLimit.parityPoint' does not depend on any axioms
+'SquareIce.TorusLimit.parityPoint_mem' depends on axioms: [propext]
+'SquareIce.TorusLimit.origin_not_mem_parityExteriorDomain' depends on axioms: [propext, Quot.sound]
+'SquareIce.TorusLimit.parityExteriorDomain_nonempty' depends on axioms: [propext]
+'SquareIce.TorusLimit.parityExteriorDomain_ne_univ' depends on axioms: [propext, Quot.sound]
+'SquareIce.TorusLimit.not_mem_parityExteriorDomain_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.not_mem_parityExteriorDomain_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.ParityFlipAdmissible' does not depend on any axioms
+'SquareIce.TorusLimit.ParityFlipAdmissible.height_eq_zero' depends on axioms: [propext, Quot.sound]
+'SquareIce.TorusLimit.parityHeightFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityHeightFlip_of_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityHeightFlip_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityFlipAdmissible_flip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityHeightFlip_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityHeightFlip_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityHeightFlip_oneLipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityExteriorDomain_add_horizontal_iff' depends on axioms: [propext, Quot.sound]
+'SquareIce.TorusLimit.parityExteriorDomain_add_vertical_iff' depends on axioms: [propext, Quot.sound]
+'SquareIce.TorusLimit.parityFlipAdmissible_add_horizontal_iff' depends on axioms: [propext, Quot.sound]
+'SquareIce.TorusLimit.parityFlipAdmissible_add_vertical_iff' depends on axioms: [propext, Quot.sound]
+'SquareIce.TorusLimit.parityHeightFlip_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityTorusFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityTorusFlip_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityTorusFlip_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityExteriorEnvironmentFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityExteriorEnvironmentFlip_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.normalizedHeight_parityExteriorEnvironmentFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.parityExteriorEnvironmentFlip_involutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.sameZeroWindingExterior_parityExteriorEnvironmentFlip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.relationFiberExpectation_comp_involutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.relationFiberExpectation_congr_of_related' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.relationFiberExpectation_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityFlipAdmissible_sameExterior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.normalizedHeight_parityPoint_eq_of_sameExterior_of_not_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.zeroWindingExteriorExpectation_parityPoint_of_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.zeroWindingExteriorExpectation_parityPoint_of_not_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.parityFreeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.isClopen_parityFreeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityExteriorRepresentativeFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.continuous_parityExteriorRepresentativeFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.parityExteriorRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.parityExteriorRepresentative_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.exists_commonRepresentative_parityExterior_heightDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.zeroOneParityHeight' does not depend on any axioms
+'SquareIce.TorusLimit.zeroOneParityHeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.zeroOneParityHeight_oneLipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.zeroOneParityEnvironment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.normalizedHeight_zeroOneParityEnvironment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.zeroOneParityEnvironment_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.normalizedHeight_zeroOneParityEnvironment_parityPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.zeroWindingHeightDifferenceObservable_parityPoint_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.zeroWindingHeightEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.zeroWindingEnvironmentOfHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.normalizedHeight_periodic_of_zeroWinding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.uniformRelationFiberLaw_apply_of_related' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.uniformRelationFiberLaw_apply_of_not_related' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.relationFiberExpectation_of_constOnFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.zeroWindingHeightDifferenceObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.continuous_normalizedHeight_real' depends on axioms: [propext, Classical.choice, Quot.sound]

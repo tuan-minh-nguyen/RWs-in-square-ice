@@ -1,0 +1,53 @@
+import SquareIce.Probability.CanonicalPrefixIndependence
+
+set_option pp.universes true in
+#check @SquareIce.PoissonRestart.CanonicalPrefix.indepFun_gapPrefix_futureTail_arrival_next
+#print axioms SquareIce.PoissonRestart.CanonicalPrefix.indepFun_gapPrefix_futureTail_arrival_next
+
+set_option pp.universes true in
+#check @SquareIce.PoissonRestart.CanonicalPrefix.measure_straddle_prefix_tail
+#print axioms SquareIce.PoissonRestart.CanonicalPrefix.measure_straddle_prefix_tail
+
+set_option pp.universes true in
+#check @SquareIce.PoissonRestart.CanonicalPrefix.measure_straddle_prefix_tail_overshoot
+#print axioms SquareIce.PoissonRestart.CanonicalPrefix.measure_straddle_prefix_tail_overshoot
+
+set_option pp.universes true in
+#check @SquareIce.PoissonRestart.CanonicalPrefix.indepFun_gapPrefix_overshoot_futureTail_cond_straddle
+#print axioms SquareIce.PoissonRestart.CanonicalPrefix.indepFun_gapPrefix_overshoot_futureTail_cond_straddle
+
+set_option pp.universes true in
+#check @SquareIce.PoissonRestart.CanonicalPrefix.indepFun_gapPrefix_futureGap_cond_straddle
+#print axioms SquareIce.PoissonRestart.CanonicalPrefix.indepFun_gapPrefix_futureGap_cond_straddle
+
+set_option pp.universes true in
+#check @SquareIce.FixedTimePoisson.CanonicalPrefix.measurable_prefixCount
+#print axioms SquareIce.FixedTimePoisson.CanonicalPrefix.measurable_prefixCount
+
+set_option pp.universes true in
+#check @SquareIce.FixedTimePoisson.CanonicalPrefix.count_eq_prefixCount_of_mem_straddle
+#print axioms SquareIce.FixedTimePoisson.CanonicalPrefix.count_eq_prefixCount_of_mem_straddle
+
+set_option pp.universes true in
+#check @SquareIce.FixedTimePoisson.CanonicalPrefix.measurable_prefixIncrementVector
+#print axioms SquareIce.FixedTimePoisson.CanonicalPrefix.measurable_prefixIncrementVector
+
+set_option pp.universes true in
+#check @SquareIce.FixedTimePoisson.CanonicalPrefix.incrementVector_eq_prefixIncrementVector
+#print axioms SquareIce.FixedTimePoisson.CanonicalPrefix.incrementVector_eq_prefixIncrementVector
+
+set_option pp.universes true in
+#check @SquareIce.FixedTimePoisson.CanonicalPrefix.indepFun_canonicalIncrementVector_cond_straddle
+#print axioms SquareIce.FixedTimePoisson.CanonicalPrefix.indepFun_canonicalIncrementVector_cond_straddle
+
+set_option pp.universes true in
+#check @SquareIce.FixedTimePoisson.CanonicalPrefix.indepFun_canonicalIncrementVector_of_pos
+#print axioms SquareIce.FixedTimePoisson.CanonicalPrefix.indepFun_canonicalIncrementVector_of_pos
+
+set_option pp.universes true in
+#check @SquareIce.FixedTimePoisson.CanonicalPrefix.indepFun_canonicalIncrementVector
+#print axioms SquareIce.FixedTimePoisson.CanonicalPrefix.indepFun_canonicalIncrementVector
+
+set_option pp.universes true in
+#check @SquareIce.FixedTimePoisson.hasIndepIncrements_canonicalCount
+#print axioms SquareIce.FixedTimePoisson.hasIndepIncrements_canonicalCount

@@ -1,0 +1,79 @@
+@condExp_normSq_add_eq_initial_add_sum_condExp : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
+  [IsProbabilityMeasure μ] (ℱ : Filtration ℕ m0) (M : ℕ → Ω → ℂ) (B : ℕ → Ω → ℝ),
+  (∀ (n : ℕ), Integrable (fun z => Complex.normSq (M n z)) μ) →
+    (∀ (n : ℕ), Integrable (B n) μ) →
+      (∀ (a : ℕ), StronglyMeasurable fun z => Complex.normSq (M (a + 1) z)) →
+        (∀ (a : ℕ),
+            μ[fun z => Complex.normSq (M (a + 2) z) | ↑ℱ (a + 1)] =ᵐ[μ] fun z => Complex.normSq (M (a + 1) z) + B a z) →
+          ∀ (a n : ℕ),
+            μ[fun z => Complex.normSq (M (a + n + 1) z) | ↑ℱ (a + 1)] =ᵐ[μ] fun z =>
+              Complex.normSq (M (a + 1) z) + ∑ k ∈ Finset.range n, μ[B (a + k) | ↑ℱ (a + 1)] z
+'SquareIce.FullPlaneWalk.CompletedArrival.SecondMoment.condExp_normSq_add_eq_initial_add_sum_condExp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_normSq_completedJumpRawProcess : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (n : ℕ),
+  Integrable (fun z => Complex.normSq (completedJumpRawProcess i F ω start n z))
+    (dynkinQuenchedClockSkeletonLaw ω start)
+'SquareIce.FullPlaneWalk.CompletedArrival.SecondMoment.integrable_normSq_completedJumpRawProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_completedJumpNextSecondMoment_prefix : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (a : ℕ),
+  Integrable (fun z => completedJumpNextSecondMoment i F ω start (completedJumpPrefix a z))
+    (dynkinQuenchedClockSkeletonLaw ω start)
+'SquareIce.FullPlaneWalk.CompletedArrival.SecondMoment.integrable_completedJumpNextSecondMoment_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+completedJumpFutureBracket : InfiniteVolume.Axis →
+  BoundedObservable → Environment → InfiniteVolume.Lattice → ℕ → ℕ → (ℕ → ℝ) × (ℕ → Choice) → ℝ
+'SquareIce.FullPlaneWalk.CompletedArrival.SecondMoment.completedJumpFutureBracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+completedJumpFutureBracket_nonneg : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (a n : ℕ) (z : (ℕ → ℝ) × (ℕ → Choice)),
+  0 ≤ completedJumpFutureBracket i F ω start a n z
+'SquareIce.FullPlaneWalk.CompletedArrival.SecondMoment.completedJumpFutureBracket_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_completedJumpFutureBracket : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (a n : ℕ),
+  Integrable (completedJumpFutureBracket i F ω start a n) (dynkinQuenchedClockSkeletonLaw ω start)
+'SquareIce.FullPlaneWalk.CompletedArrival.SecondMoment.integrable_completedJumpFutureBracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+condExp_normSq_completedJumpRawProcess_add : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (a n : ℕ),
+  (dynkinQuenchedClockSkeletonLaw ω start)[fun z => Complex.normSq (completedJumpRawProcess i F ω start (a + n + 1) z) |
+      ↑completedJumpFiltration (a + 1)] =ᵐ[dynkinQuenchedClockSkeletonLaw ω start]
+    fun z =>
+    Complex.normSq (completedJumpRawProcess i F ω start (a + 1) z) +
+      ∑ k ∈ Finset.range n,
+        (dynkinQuenchedClockSkeletonLaw ω start)[fun z =>
+            completedJumpNextSecondMoment i F ω start (completedJumpPrefix (a + k) z) |
+            ↑completedJumpFiltration (a + 1)]
+          z
+'SquareIce.FullPlaneWalk.CompletedArrival.SecondMoment.condExp_normSq_completedJumpRawProcess_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+condExp_normSq_sub_completedJumpFutureBracket : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (a n : ℕ),
+  (dynkinQuenchedClockSkeletonLaw ω start)[fun z =>
+      Complex.normSq (completedJumpRawProcess i F ω start (a + n + 1) z) -
+        completedJumpFutureBracket i F ω start a n z |
+      ↑completedJumpFiltration (a + 1)] =ᵐ[dynkinQuenchedClockSkeletonLaw ω start]
+    fun z => Complex.normSq (completedJumpRawProcess i F ω start (a + 1) z)
+'SquareIce.FullPlaneWalk.CompletedArrival.SecondMoment.condExp_normSq_sub_completedJumpFutureBracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_normSq_completedJumpRawProcess_add_eq_initial_add_bracket : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (a n : ℕ),
+  ∫ (z : (ℕ → ℝ) × (ℕ → Choice)),
+      Complex.normSq (completedJumpRawProcess i F ω start (a + n + 1) z) ∂dynkinQuenchedClockSkeletonLaw ω start =
+    ∫ (z : (ℕ → ℝ) × (ℕ → Choice)),
+        Complex.normSq (completedJumpRawProcess i F ω start (a + 1) z) ∂dynkinQuenchedClockSkeletonLaw ω start +
+      ∫ (z : (ℕ → ℝ) × (ℕ → Choice)),
+        completedJumpFutureBracket i F ω start a n z ∂dynkinQuenchedClockSkeletonLaw ω start
+'SquareIce.FullPlaneWalk.CompletedArrival.SecondMoment.integral_normSq_completedJumpRawProcess_add_eq_initial_add_bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

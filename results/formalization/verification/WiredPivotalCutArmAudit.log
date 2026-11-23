@@ -1,0 +1,134 @@
+@SquareIce.TorusLimit.OutsideOneSite : {n : ℕ} →
+  [NeZero n] →
+    SquareIce.Environment.Torus.Vertex n →
+      SquareIce.TorusLimit.NonnegativeTorusHeight n → SquareIce.TorusLimit.NonnegativeTorusHeight n → Prop
+'SquareIce.TorusLimit.OutsideOneSite' depends on axioms: [propext]
+@SquareIce.TorusLimit.outsideOneSite_insertion_iff : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n},
+  SquareIce.TorusLimit.ProfileInsertion ξ η v →
+    (∀ (u : SquareIce.Environment.Torus.Vertex n),
+        (SquareIce.TorusLimit.torusGraph n).Adj u v → SquareIce.TorusLimit.torusHeightAt (↑ξ) u = 1) →
+      (∃ u, (SquareIce.TorusLimit.torusGraph n).Adj u v) →
+        ∀ (ζ : SquareIce.TorusLimit.NonnegativeTorusHeight n), SquareIce.TorusLimit.OutsideOneSite v ξ ζ ↔ ζ = ξ ∨ ζ = η
+'SquareIce.TorusLimit.outsideOneSite_insertion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.actual_insertion_new_eventRatio : ∀ {n : ℕ} [inst : NeZero n]
+  (B : Set (SquareIce.Environment.Torus.Vertex n))
+  [Nonempty (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n},
+  SquareIce.TorusLimit.ProfileInsertion ξ η v →
+    (∀ (u : SquareIce.Environment.Torus.Vertex n),
+        (SquareIce.TorusLimit.torusGraph n).Adj u v → SquareIce.TorusLimit.torusHeightAt (↑ξ) u = 1) →
+      (∃ u, (SquareIce.TorusLimit.torusGraph n).Adj u v) →
+        ∀ (hBξ : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u)
+          (hBη : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑η) u)
+          (P : SquareIce.TorusLimit.NonnegativeTorusHeight n → Prop),
+          ¬P ξ →
+            P η →
+              ((∑ ω,
+                    if
+                        SquareIce.TorusLimit.OutsideOneSite v ξ
+                            (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω) ∧
+                          P (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω) then
+                      1
+                    else 0) /
+                  ∑ ω,
+                    if
+                        SquareIce.TorusLimit.OutsideOneSite v ξ
+                          (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω) then
+                      1
+                    else 0) =
+                SquareIce.TorusLimit.positiveBoundaryWeight ⟨η, hBη⟩ /
+                  (SquareIce.TorusLimit.positiveBoundaryWeight ⟨ξ, hBξ⟩ +
+                    SquareIce.TorusLimit.positiveBoundaryWeight ⟨η, hBη⟩)
+'SquareIce.TorusLimit.actual_insertion_new_eventRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.actual_insertion_new_weightRatio : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n}
+  (hins : SquareIce.TorusLimit.ProfileInsertion ξ η v) (B : Set (SquareIce.Environment.Torus.Vertex n))
+  (hBξ : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) (hvB : v ∉ B),
+  have hBη := ⋯;
+  SquareIce.TorusLimit.positiveBoundaryWeight ⟨η, hBη⟩ /
+      (SquareIce.TorusLimit.positiveBoundaryWeight ⟨ξ, hBξ⟩ + SquareIce.TorusLimit.positiveBoundaryWeight ⟨η, hBη⟩) =
+    1 - SquareIce.TorusLimit.insertionOldZeroMass hins B hBξ hvB
+'SquareIce.TorusLimit.actual_insertion_new_weightRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.one_half_le_insertionOldZeroMass_of_nonempty : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n}
+  (hins : SquareIce.TorusLimit.ProfileInsertion ξ η v) (B : Set (SquareIce.Environment.Torus.Vertex n))
+  (hBξ : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) (hvB : v ∉ B)
+  [Nonempty (SquareIce.TorusLimit.AdjacentFreeComponent ξ B v)],
+  1 / 2 ≤ SquareIce.TorusLimit.insertionOldZeroMass hins B hBξ hvB
+'SquareIce.TorusLimit.one_half_le_insertionOldZeroMass_of_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.actual_pivotalCutArm_conditional_le_half : ∀ {n : ℕ} [inst : NeZero n]
+  (B : Set (SquareIce.Environment.Torus.Vertex n))
+  [Nonempty (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n},
+  SquareIce.TorusLimit.ProfileInsertion ξ η v →
+    (∀ (u : SquareIce.Environment.Torus.Vertex n),
+        (SquareIce.TorusLimit.torusGraph n).Adj u v → SquareIce.TorusLimit.torusHeightAt (↑ξ) u = 1) →
+      (∃ u, (SquareIce.TorusLimit.torusGraph n).Adj u v) →
+        (∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) →
+          v ∉ B →
+            ∀ [Nonempty (SquareIce.TorusLimit.AdjacentFreeComponent ξ B v)] (seed : SquareIce.InfiniteVolume.Lattice)
+              (R r : ℝ),
+              ¬SquareIce.TorusLimit.AbsoluteCutArmTail seed R r 1 ξ →
+                SquareIce.TorusLimit.AbsoluteCutArmTail seed R r 1 η →
+                  ((∑ ω,
+                        if
+                            SquareIce.TorusLimit.OutsideOneSite v ξ
+                                (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω) ∧
+                              SquareIce.TorusLimit.AbsoluteCutArmTail seed R r 1
+                                (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω) then
+                          1
+                        else 0) /
+                      ∑ ω,
+                        if
+                            SquareIce.TorusLimit.OutsideOneSite v ξ
+                              (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω) then
+                          1
+                        else 0) ≤
+                    1 / 2
+'SquareIce.TorusLimit.actual_pivotalCutArm_conditional_le_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.not_absoluteComponentRadiusGt_of_cutArmCounter_zero : ∀ {n : ℕ}
+  {ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n} {seed : SquareIce.InfiniteVolume.Lattice} {L : ℝ},
+  64 ≤ L →
+    ¬SquareIce.TorusLimit.AbsoluteCutArmTail seed (L / 8) 4 1 ξ →
+      ¬SquareIce.TorusLimit.AbsoluteComponentRadiusGt seed L ξ
+'SquareIce.TorusLimit.not_absoluteComponentRadiusGt_of_cutArmCounter_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.actual_pivotalCutArm_conditional_radius_le_half : ∀ {n : ℕ} [inst : NeZero n]
+  (B : Set (SquareIce.Environment.Torus.Vertex n))
+  [Nonempty (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n},
+  SquareIce.TorusLimit.ProfileInsertion ξ η v →
+    (∀ (u : SquareIce.Environment.Torus.Vertex n),
+        (SquareIce.TorusLimit.torusGraph n).Adj u v → SquareIce.TorusLimit.torusHeightAt (↑ξ) u = 1) →
+      (∃ u, (SquareIce.TorusLimit.torusGraph n).Adj u v) →
+        (∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) →
+          v ∉ B →
+            ∀ [Nonempty (SquareIce.TorusLimit.AdjacentFreeComponent ξ B v)] (seed : SquareIce.InfiniteVolume.Lattice)
+              {L : ℝ},
+              64 ≤ L →
+                ¬SquareIce.TorusLimit.AbsoluteCutArmTail seed (L / 8) 4 1 ξ →
+                  SquareIce.TorusLimit.AbsoluteCutArmTail seed (L / 8) 4 1 η →
+                    ((∑ ω,
+                          if
+                              SquareIce.TorusLimit.OutsideOneSite v ξ
+                                  (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω) ∧
+                                SquareIce.TorusLimit.AbsoluteComponentRadiusGt seed L
+                                  (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω) then
+                            1
+                          else 0) /
+                        ∑ ω,
+                          if
+                              SquareIce.TorusLimit.OutsideOneSite v ξ
+                                (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω) then
+                            1
+                          else 0) ≤
+                      1 / 2
+'SquareIce.TorusLimit.actual_pivotalCutArm_conditional_radius_le_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

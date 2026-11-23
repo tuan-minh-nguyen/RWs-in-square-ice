@@ -1,0 +1,20 @@
+import SquareIce.Analysis.SecondMassiveSymbolDerivatives
+
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_secondSymbolOf
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_secondSymbolOfD1
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_secondSymbolOfD2
+#print axioms SquareIce.MassiveMultiplier.SecondFamily.norm_secondSymbolOf_le
+#print axioms SquareIce.MassiveMultiplier.SecondFamily.norm_secondSymbolOfD1_le
+#print axioms SquareIce.MassiveMultiplier.SecondFamily.norm_secondSymbolOfD2_le
+#print axioms SquareIce.MassiveMultiplier.SecondFamily.norm_secondSymbolOfD3_le
+#print axioms SquareIce.MassiveMultiplier.SecondFamily.norm_iteratedDeriv_secondSymbolOf
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_secondNumerator1
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_secondNumerator1D1
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_secondNumerator1D2
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_secondNumerator2
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_secondNumerator2D1
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_secondNumerator2D2
+#print axioms SquareIce.MassiveMultiplier.secondMassiveSymbol1_eq_paper
+#print axioms SquareIce.MassiveMultiplier.secondMassiveSymbol2_eq_paper
+#print axioms SquareIce.MassiveMultiplier.norm_iteratedDeriv_secondMassiveSymbol1
+#print axioms SquareIce.MassiveMultiplier.norm_iteratedDeriv_secondMassiveSymbol2

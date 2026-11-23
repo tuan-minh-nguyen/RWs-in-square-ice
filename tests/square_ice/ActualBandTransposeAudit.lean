@@ -1,0 +1,8 @@
+import SquareIce.Components.ActualBandTranspose
+#print axioms SquareIce.CelisoTranspose.componentForm_transposeEnvironment
+#print axioms SquareIce.CelisoTranspose.componentPotential_transposeEnvironment
+#print axioms SquareIce.CelisoTranspose.dualFill_transposeEnvironment
+#print axioms SquareIce.CelisoTranspose.dualRadius_transposeEnvironment
+#print axioms SquareIce.CelisoTranspose.ComponentBandBridge.ActualBandData.transpose
+#print axioms SquareIce.CelisoTranspose.ComponentBandBridge.ActualBandData.components_transpose
+#print axioms SquareIce.CelisoTranspose.ComponentBandBridge.ActualBandData.value_transpose

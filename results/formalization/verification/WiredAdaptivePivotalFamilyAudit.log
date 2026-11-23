@@ -1,0 +1,153 @@
+structure SquareIce.TorusLimit.PivotalFibre (n : ℕ) [NeZero n] (B : Set (Vertex n)) : Type
+number of parameters: 3
+fields:
+  SquareIce.TorusLimit.PivotalFibre.old : NonnegativeTorusHeight n
+  SquareIce.TorusLimit.PivotalFibre.new : NonnegativeTorusHeight n
+  SquareIce.TorusLimit.PivotalFibre.site : Vertex n
+  SquareIce.TorusLimit.PivotalFibre.insertion : ProfileInsertion self.old self.new self.site
+  SquareIce.TorusLimit.PivotalFibre.neighboursOne : ∀ (u : Vertex n),
+      (torusGraph n).Adj u self.site → torusHeightAt (↑self.old) u = 1
+  SquareIce.TorusLimit.PivotalFibre.neighbourExists : ∃ u, (torusGraph n).Adj u self.site
+  SquareIce.TorusLimit.PivotalFibre.oldBoundary : ∀ u ∈ B, 0 < torusHeightAt (↑self.old) u
+  SquareIce.TorusLimit.PivotalFibre.siteNotBoundary : self.site ∉ B
+  SquareIce.TorusLimit.PivotalFibre.adjacentFree : Nonempty (AdjacentFreeComponent self.old B self.site)
+constructor:
+  SquareIce.TorusLimit.PivotalFibre.mk {n : ℕ} [NeZero n] {B : Set (Vertex n)} (old new : NonnegativeTorusHeight n)
+    (site : Vertex n) (insertion : ProfileInsertion old new site)
+    (neighboursOne : ∀ (u : Vertex n), (torusGraph n).Adj u site → torusHeightAt (↑old) u = 1)
+    (neighbourExists : ∃ u, (torusGraph n).Adj u site) (oldBoundary : ∀ u ∈ B, 0 < torusHeightAt (↑old) u)
+    (siteNotBoundary : site ∉ B) (adjacentFree : Nonempty (AdjacentFreeComponent old B site)) : PivotalFibre n B
+structure SquareIce.TorusLimit.AdaptiveCutArmCover (n : ℕ) [NeZero n] (B : Set (Vertex n))
+  (seed : InfiniteVolume.Lattice) (R r : ℝ) : Type 1
+number of parameters: 6
+fields:
+  SquareIce.TorusLimit.AdaptiveCutArmCover.Index : ℕ → Type
+  SquareIce.TorusLimit.AdaptiveCutArmCover.fintype : (m : ℕ) → Fintype (self.Index m)
+  SquareIce.TorusLimit.AdaptiveCutArmCover.fibre : (m : ℕ) → self.Index m → PivotalFibre n B
+  SquareIce.TorusLimit.AdaptiveCutArmCover.disjoint : ∀ (m : ℕ) {i j : self.Index m},
+      i ≠ j → ∀ (ξ : NonnegativeTorusHeight n), (self.fibre m i).Mem ξ → (self.fibre m j).Mem ξ → False
+  SquareIce.TorusLimit.AdaptiveCutArmCover.previousOld : ∀ (m : ℕ) (i : self.Index m),
+      AbsoluteCutArmTail seed R r m (self.fibre m i).old
+  SquareIce.TorusLimit.AdaptiveCutArmCover.oldNotNext : ∀ (m : ℕ) (i : self.Index m),
+      ¬AbsoluteCutArmTail seed R r (m + 1) (self.fibre m i).old
+  SquareIce.TorusLimit.AdaptiveCutArmCover.nextNew : ∀ (m : ℕ) (i : self.Index m),
+      AbsoluteCutArmTail seed R r (m + 1) (self.fibre m i).new
+  SquareIce.TorusLimit.AdaptiveCutArmCover.covers : ∀ (m : ℕ) (ξ : NonnegativeTorusHeight n),
+      AbsoluteCutArmTail seed R r (m + 1) ξ → ∃ i, (self.fibre m i).Mem ξ
+constructor:
+  SquareIce.TorusLimit.AdaptiveCutArmCover.mk {n : ℕ} [NeZero n] {B : Set (Vertex n)} {seed : InfiniteVolume.Lattice}
+    {R r : ℝ} (Index : ℕ → Type) (fintype : (m : ℕ) → Fintype (Index m)) (fibre : (m : ℕ) → Index m → PivotalFibre n B)
+    (disjoint :
+      ∀ (m : ℕ) {i j : Index m},
+        i ≠ j → ∀ (ξ : NonnegativeTorusHeight n), (fibre m i).Mem ξ → (fibre m j).Mem ξ → False)
+    (previousOld : ∀ (m : ℕ) (i : Index m), AbsoluteCutArmTail seed R r m (fibre m i).old)
+    (oldNotNext : ∀ (m : ℕ) (i : Index m), ¬AbsoluteCutArmTail seed R r (m + 1) (fibre m i).old)
+    (nextNew : ∀ (m : ℕ) (i : Index m), AbsoluteCutArmTail seed R r (m + 1) (fibre m i).new)
+    (covers :
+      ∀ (m : ℕ) (ξ : NonnegativeTorusHeight n), AbsoluteCutArmTail seed R r (m + 1) ξ → ∃ i, (fibre m i).Mem ξ) :
+    AdaptiveCutArmCover n B seed R r
+@PivotalFibre.Mem : {n : ℕ} →
+  [inst : NeZero n] → {B : Set (Vertex n)} → PivotalFibre n B → NonnegativeTorusHeight n → Prop
+@PivotalFibre.mem_iff : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)} (f : PivotalFibre n B)
+  (ξ : NonnegativeTorusHeight n), f.Mem ξ ↔ ξ = f.old ∨ ξ = f.new
+@PivotalFibre.eventMass_le_half_mass : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  [Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (f : PivotalFibre n B) (A : NonnegativeTorusHeight n → Prop),
+  ¬A f.old → A f.new → f.eventMass A ≤ 1 / 2 * f.mass
+@sum_fibreCount_le_eventCount : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype ι]
+  {F : ι → Ω → Prop} {P : Ω → Prop},
+  (∀ {i j : ι}, i ≠ j → ∀ (ω : Ω), F i ω → F j ω → False) →
+    (∀ (i : ι) (ω : Ω), F i ω → P ω) → ∑ i, finiteEventCount (F i) ≤ finiteEventCount P
+@eventCount_le_sum_fibreEventCount_add_uncovered : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : Fintype Ω]
+  [inst_1 : Fintype ι] {F : ι → Ω → Prop} {A : Ω → Prop},
+  (∀ {i j : ι}, i ≠ j → ∀ (ω : Ω), F i ω → F j ω → False) →
+    finiteEventCount A ≤ (∑ i, finiteEventCount fun ω => F i ω ∧ A ω) + finiteEventCount fun ω => A ω ∧ ¬∃ i, F i ω
+@finiteEventCount_pivotalFamily_le_half_previous_add_uncovered : ∀ {n : ℕ} [inst : NeZero n] (B : Set (Vertex n))
+  [Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] {ι : Type u_1} [Fintype ι] (f : ι → PivotalFibre n B)
+  (P A : NonnegativeTorusHeight n → Prop),
+  (∀ {i j : ι}, i ≠ j → ∀ (ξ : NonnegativeTorusHeight n), (f i).Mem ξ → (f j).Mem ξ → False) →
+    (∀ (i : ι), P (f i).old ∧ P (f i).new) →
+      (∀ (i : ι), ¬A (f i).old) →
+        (∀ (i : ι), A (f i).new) →
+          (finiteEventCount fun ω => A (positiveBoundaryAbsoluteHeight ω)) ≤
+            (1 / 2 * finiteEventCount fun ω => P (positiveBoundaryAbsoluteHeight ω)) +
+              finiteEventCount fun ω => PivotalUncovered f A (positiveBoundaryAbsoluteHeight ω)
+@integral_pivotalFamily_le_half_previous_add_uncovered : ∀ {n : ℕ} [inst : NeZero n] (B : Set (Vertex n))
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] {ι : Type u_1} [Fintype ι] (f : ι → PivotalFibre n B)
+  (P A : NonnegativeTorusHeight n → Prop),
+  (∀ {i j : ι}, i ≠ j → ∀ (ξ : NonnegativeTorusHeight n), (f i).Mem ξ → (f j).Mem ξ → False) →
+    (∀ (i : ι), P (f i).old ∧ P (f i).new) →
+      (∀ (i : ι), ¬A (f i).old) →
+        (∀ (i : ι), A (f i).new) →
+          ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+              if A (positiveBoundaryAbsoluteHeight ω) then 1 else 0 ∂positiveBoundaryZeroWindingMeasure n B ≤
+            1 / 2 *
+                ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+                  if P (positiveBoundaryAbsoluteHeight ω) then 1 else 0 ∂positiveBoundaryZeroWindingMeasure n B +
+              ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+                if PivotalUncovered f A (positiveBoundaryAbsoluteHeight ω) then 1
+                else 0 ∂positiveBoundaryZeroWindingMeasure n B
+@integral_cutArm_succ_le_half_previous_add_uncovered : ∀ {n : ℕ} [inst : NeZero n] (B : Set (Vertex n))
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] {ι : Type u_1} [Fintype ι]
+  (seed : InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ) (f : ι → PivotalFibre n B),
+  (∀ {i j : ι}, i ≠ j → ∀ (ξ : NonnegativeTorusHeight n), (f i).Mem ξ → (f j).Mem ξ → False) →
+    (∀ (i : ι), AbsoluteCutArmTail seed R r m (f i).old) →
+      (∀ (i : ι), AbsoluteCutArmTail seed R r m (f i).new) →
+        (∀ (i : ι), ¬AbsoluteCutArmTail seed R r (m + 1) (f i).old) →
+          (∀ (i : ι), AbsoluteCutArmTail seed R r (m + 1) (f i).new) →
+            ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+                if AbsoluteCutArmTail seed R r (m + 1) (positiveBoundaryAbsoluteHeight ω) then 1
+                else 0 ∂positiveBoundaryZeroWindingMeasure n B ≤
+              1 / 2 *
+                  ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+                    if AbsoluteCutArmTail seed R r m (positiveBoundaryAbsoluteHeight ω) then 1
+                    else 0 ∂positiveBoundaryZeroWindingMeasure n B +
+                ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+                  if PivotalUncovered f (AbsoluteCutArmTail seed R r (m + 1)) (positiveBoundaryAbsoluteHeight ω) then 1
+                  else 0 ∂positiveBoundaryZeroWindingMeasure n B
+@AdaptiveCutArmCover.previousNew : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)} {seed : InfiniteVolume.Lattice}
+  {R r : ℝ} (C : AdaptiveCutArmCover n B seed R r) (m : ℕ) (i : C.Index m),
+  AbsoluteCutArmTail seed R r m (C.fibre m i).new
+@AdaptiveCutArmCover.integral_next_le_half_previous : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  {seed : InfiniteVolume.Lattice} {R r : ℝ} [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)]
+  (C : AdaptiveCutArmCover n B seed R r) (m : ℕ),
+  ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+      if AbsoluteCutArmTail seed R r (m + 1) (positiveBoundaryAbsoluteHeight ω) then 1
+      else 0 ∂positiveBoundaryZeroWindingMeasure n B ≤
+    1 / 2 *
+      ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+        if AbsoluteCutArmTail seed R r m (positiveBoundaryAbsoluteHeight ω) then 1
+        else 0 ∂positiveBoundaryZeroWindingMeasure n B
+@AdaptiveCutArmCover.integral_cutArmTail_le_pow_half : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  {seed : InfiniteVolume.Lattice} {R r : ℝ} [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)]
+  (C : AdaptiveCutArmCover n B seed R r) (m : ℕ),
+  ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+      if AbsoluteCutArmTail seed R r m (positiveBoundaryAbsoluteHeight ω) then 1
+      else 0 ∂positiveBoundaryZeroWindingMeasure n B ≤
+    (1 / 2) ^ m
+'SquareIce.TorusLimit.PivotalFibre.Mem' depends on axioms: [propext, Quot.sound]
+'SquareIce.TorusLimit.PivotalFibre.mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.PivotalFibre.eventMass_le_half_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.sum_fibreIndicator_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.sum_fibreCount_le_eventCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.eventCount_le_sum_fibreEventCount_add_uncovered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.integral_wired_indicator_eq_count_div_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.finiteEventCount_pivotalFamily_le_half_previous_add_uncovered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.integral_pivotalFamily_le_half_previous_add_uncovered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.integral_cutArm_succ_le_half_previous_add_uncovered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.AdaptiveCutArmCover.previousNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.AdaptiveCutArmCover.integral_next_le_half_previous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.AdaptiveCutArmCover.integral_cutArmTail_le_pow_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,49 @@
+import SquareIce.Analysis.ReversibleResponseDefect
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect
+#print axioms SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.H_full_sub_reversibleMinimizer
+#print axioms SquareIce.Analysis.DissipativeSkewPair.H_full_sub_reversibleMinimizer
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_eq_hMinusEnergy_skew
+#print axioms SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_eq_hMinusEnergy_skew
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy_sub_resolventQuadratic_eq_responseMinimizerDefect
+#print axioms SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy_sub_resolventQuadratic_eq_responseMinimizerDefect
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_nonneg
+#print axioms SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_nonneg
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_eq_zero_iff
+#print axioms SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_eq_zero_iff
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.two_hMinusEnergy_sub_massiveResponse_eq_two_responseMinimizerDefect
+#print axioms SquareIce.InfiniteVolume.StationaryModel.two_hMinusEnergy_sub_massiveResponse_eq_two_responseMinimizerDefect
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.dualEnergy_responseAmplitude_eq_two_defect_div_massiveResponse
+#print axioms SquareIce.InfiniteVolume.StationaryModel.dualEnergy_responseAmplitude_eq_two_defect_div_massiveResponse
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.dualEnergy_responseAmplitude_nonneg
+#print axioms SquareIce.InfiniteVolume.StationaryModel.dualEnergy_responseAmplitude_nonneg
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.mass_mul_defect_div_norm_sq_le_dualEnergy_responseAmplitude
+#print axioms SquareIce.InfiniteVolume.StationaryModel.mass_mul_defect_div_norm_sq_le_dualEnergy_responseAmplitude
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.sum_massStep_mul_mass_mul_defect_le_four_dualEnergy_sub
+#print axioms SquareIce.InfiniteVolume.StationaryModel.sum_massStep_mul_mass_mul_defect_le_four_dualEnergy_sub
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.dyadic_sum_sq_mass_mul_dualEnergy_mul_defect_le
+#print axioms SquareIce.InfiniteVolume.StationaryModel.dyadic_sum_sq_mass_mul_dualEnergy_mul_defect_le

@@ -1,0 +1,55 @@
+SquareIce.MassiveHeat.besselSeries_natAbs_discreteConv (a b : ℝ) :
+  (SquareIce.MassiveHeat.discreteConv (fun k => SquareIce.MassiveHeat.besselSeries a k.natAbs) fun k =>
+      SquareIce.MassiveHeat.besselSeries b k.natAbs) =
+    fun n => SquareIce.MassiveHeat.besselSeries (a + b) n.natAbs
+SquareIce.MassiveHeat.classicalWalkKernel_convolution_square (s : ℝ) :
+  SquareIce.MassiveHeat.classicalWalkKernel s =
+    SquareIce.MassiveHeat.discreteConv (SquareIce.MassiveHeat.classicalWalkKernel (s / 2))
+      (SquareIce.MassiveHeat.classicalWalkKernel (s / 2))
+SquareIce.MassiveHeat.productHeat_classicalWalkKernel_convolution_square (s : ℝ) :
+  SquareIce.MassiveHeat.productKernel (SquareIce.MassiveHeat.classicalWalkKernel s) =
+    SquareIce.MassiveHeat.discreteConv
+      (SquareIce.MassiveHeat.productKernel (SquareIce.MassiveHeat.classicalWalkKernel (s / 2)))
+      (SquareIce.MassiveHeat.productKernel (SquareIce.MassiveHeat.classicalWalkKernel (s / 2)))
+SquareIce.MassiveHeat.summable_and_tsum_abs_double_product_difference_classicalWalkKernel_of_center {s : ℝ} (hs : 0 ≤ s)
+  (hcenter : SquareIce.MassiveHeat.classicalWalkKernel (s / 2) 0 = SquareIce.MassiveHeat.returnAmplitude (s / 2))
+  (a b : SquareIce.MassiveHeat.CardinalDirection) :
+  (Summable fun z =>
+      |SquareIce.MassiveHeat.difference (SquareIce.MassiveHeat.directionVector b)
+          (SquareIce.MassiveHeat.difference (SquareIce.MassiveHeat.directionVector a)
+            (SquareIce.MassiveHeat.productKernel (SquareIce.MassiveHeat.classicalWalkKernel s)))
+          z|) ∧
+    ∑' (z : ℤ × ℤ),
+        |SquareIce.MassiveHeat.difference (SquareIce.MassiveHeat.directionVector b)
+            (SquareIce.MassiveHeat.difference (SquareIce.MassiveHeat.directionVector a)
+              (SquareIce.MassiveHeat.productKernel (SquareIce.MassiveHeat.classicalWalkKernel s)))
+            z| ≤
+      32 / (1 + s)
+'SquareIce.MassiveHeat.tsum_fiber_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveHeat.sum_antidiagonal_expTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveHeat.tsum_productPairTerm_diff_fiber_eq_discreteConv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveHeat.tsum_productPairTerm_diff_fiber_eq_besselSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveHeat.besselSeries_natAbs_discreteConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveHeat.classicalWalkKernel_discreteConv_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveHeat.classicalWalkKernel_convolution_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveHeat.discreteConv_productKernel_of_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveHeat.productKernel_eq_discreteConv_of_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveHeat.productHeat_classicalWalkKernel_convolution_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveHeat.summable_and_tsum_abs_double_product_difference_classicalWalkKernel_of_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveHeat.classicalWalkKernel_secondDifference_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

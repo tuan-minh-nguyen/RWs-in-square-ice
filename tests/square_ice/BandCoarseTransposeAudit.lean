@@ -1,0 +1,8 @@
+import SquareIce.Components.BandCoarseTranspose
+#print axioms SquareIce.CelisoTranspose.BandResponse.cellFaceData_transpose
+#print axioms SquareIce.CelisoTranspose.BandResponse.bandCoarse_transpose_inner
+#print axioms SquareIce.CelisoTranspose.BandResponse.transpositionAnchorDisplacement_one
+#print axioms SquareIce.CelisoTranspose.BandResponse.phaseTransposedData
+#print axioms SquareIce.CelisoTranspose.BandResponse.phaseValue_phaseTransposedData
+#print axioms SquareIce.CelisoTranspose.BandResponse.phaseBandCoarse_phaseTransposedData_inner
+#print axioms SquareIce.CelisoTranspose.BandResponse.integral_offset_phaseBandCoarse_phaseTransposedData_inner

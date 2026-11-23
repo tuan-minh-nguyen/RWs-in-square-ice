@@ -1,0 +1,130 @@
+norm_phaseFaceMapLp_streamCorrectorOne_two_le_sqrt_five : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : ↥(Lp ℂ 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ) ψ)‖ ≤
+        √5 * ‖ψ‖
+norm_phaseFaceMapLp_streamCorrectorTwo_two_le_sqrt_five : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : ↥(Lp ℂ 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMapLp D 2)
+            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ) ψ)‖ ≤
+        √5 * ‖ψ‖
+norm_phaseFaceMap_streamCorrectorOne_le_sqrt_five : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMap D)
+            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ) ψ)‖ ≤
+        √5 * ‖ψ‖
+norm_phaseFaceMap_streamCorrectorTwo_le_sqrt_five : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMap D)
+            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ) ψ)‖ ≤
+        √5 * ‖ψ‖
+norm_phaseFaceMap_streamCorrectorOne_sq_le_five : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMap D)
+              ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ) ψ)‖ ^
+          2 ≤
+        5 * ‖ψ‖ ^ 2
+norm_phaseFaceMap_streamCorrectorTwo_sq_le_five : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMap D)
+              ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ) ψ)‖ ^
+          2 ≤
+        5 * ‖ψ‖ ^ 2
+streamFaceCorrectorOneL2 : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  ℝ →
+    SquareIce.InfiniteVolume.PhaseAugmented.phaseH D →L[ℂ]
+      PiLp 2 fun x => SquareIce.InfiniteVolume.PhaseAugmented.phaseH D
+streamFaceCorrectorTwoL2 : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  ℝ →
+    SquareIce.InfiniteVolume.PhaseAugmented.phaseH D →L[ℂ]
+      PiLp 2 fun x => SquareIce.InfiniteVolume.PhaseAugmented.phaseH D
+norm_streamFaceCorrectorOneL2_le_sqrt_five : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ → ‖streamFaceCorrectorOneL2 D μ‖ ≤ √5
+norm_streamFaceCorrectorTwoL2_le_sqrt_five : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ → ‖streamFaceCorrectorTwoL2 D μ‖ ≤ √5
+norm_phaseFaceMap_streamCorrectorOne_le_four : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMap D)
+            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ) ψ)‖ ≤
+        4 * ‖ψ‖
+norm_phaseFaceMap_streamCorrectorTwo_le_four : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseFaceMap D)
+            ((SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ) ψ)‖ ≤
+        4 * ‖ψ‖
+sqrt_mass_mul_norm_streamCorrectorOne_le_four : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      √μ * ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ) ψ‖ ≤ 4 * ‖ψ‖
+sqrt_mass_mul_norm_streamCorrectorTwo_le_four : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      √μ * ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ) ψ‖ ≤ 4 * ‖ψ‖
+norm_streamCorrectorOne_two_le_four_inv_sqrt_mass : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ) ψ‖ ≤ 4 * (√μ)⁻¹ * ‖ψ‖
+norm_streamCorrectorTwo_two_le_four_inv_sqrt_mass : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (ψ : SquareIce.InfiniteVolume.PhaseAugmented.phaseH D),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ) ψ‖ ≤ 4 * (√μ)⁻¹ * ‖ψ‖
+norm_streamCorrectorOne_two_le_four_inv_sqrt_mass_opNorm : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ → ‖SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorOne D 2 μ‖ ≤ 4 * (√μ)⁻¹
+norm_streamCorrectorTwo_two_le_four_inv_sqrt_mass_opNorm : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ → ‖SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamCorrectorTwo D 2 μ‖ ≤ 4 * (√μ)⁻¹
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_phaseFaceMapLp_streamCorrectorOne_two_le_sqrt_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_phaseFaceMapLp_streamCorrectorTwo_two_le_sqrt_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_phaseFaceMap_streamCorrectorOne_le_sqrt_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_phaseFaceMap_streamCorrectorTwo_le_sqrt_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_phaseFaceMap_streamCorrectorOne_sq_le_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_phaseFaceMap_streamCorrectorTwo_sq_le_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_streamFaceCorrectorOneL2_le_sqrt_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_streamFaceCorrectorTwoL2_le_sqrt_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_phaseFaceMap_streamCorrectorOne_le_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_phaseFaceMap_streamCorrectorTwo_le_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.sqrt_mass_mul_norm_streamCorrectorOne_le_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.sqrt_mass_mul_norm_streamCorrectorTwo_le_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_streamCorrectorOne_two_le_four_inv_sqrt_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_streamCorrectorTwo_two_le_four_inv_sqrt_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_streamCorrectorOne_two_le_four_inv_sqrt_mass_opNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul1L2.norm_streamCorrectorTwo_two_le_four_inv_sqrt_mass_opNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

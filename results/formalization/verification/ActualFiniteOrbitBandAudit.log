@@ -1,0 +1,19 @@
+'SquareIce.FiniteOrbitExample.defectData_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FiniteOrbitExample.sampleEnv_eq_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FiniteOrbitExample.normalizedHeight_sampleEnv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FiniteOrbitExample.complementComponent_sampleHeight_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.finiteComponent_sampleHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FiniteOrbitExample.exists_ne_mem_of_nonSingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FiniteOrbitExample.orbitMeasure_map_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FiniteOrbitExample.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FiniteOrbitExample.actualBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FiniteOrbitExample.value_sq_sampleEnv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FiniteOrbitExample.integral_band_value_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FiniteOrbitExample.actualBand : SquareIce.ComponentBandBridge.AEActualBandData
+  SquareIce.FiniteOrbitExample.model Unit
+SquareIce.FiniteOrbitExample.integral_band_value_sq : ∫ (ω : SquareIce.Environment),
+    SquareIce.FiniteOrbitExample.actualBand.value SquareIce.FiniteOrbitExample.seed ω ^
+      2 ∂SquareIce.FiniteOrbitExample.model.π =
+  3 / 4

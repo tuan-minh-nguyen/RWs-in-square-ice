@@ -1,0 +1,14 @@
+import SquareIce.Analysis.ConstantStreamFiniteTrial
+
+#print axioms SquareIce.FiniteCell.CellIsotropy.primalMinimizer_zero_of_constant_orthogonal
+#print axioms SquareIce.FiniteCell.CellIsotropy.coarseQuadratic_zero_of_constant_orthogonal
+#print axioms SquareIce.FiniteCell.CellIsotropy.grid_coarseOperator_zero
+#print axioms SquareIce.FiniteCell.CellIsotropy.grid_coarseQuadratic_zero
+#print axioms SquareIce.FiniteCell.CellIsotropy.zeroStream_celiso_quadratic
+#print axioms SquareIce.FiniteCell.CellIsotropy.zeroFiniteRangeFaceField
+#print axioms SquareIce.FiniteCell.CellIsotropy.zeroFiniteRangeFaceField_integral_celiso
+#print axioms SquareIce.FiniteCell.CellIsotropy.cellInf_eq_coarseQuadratic
+#print axioms SquareIce.FiniteCell.CellIsotropy.constantStream_coarseQuadratic
+#print axioms SquareIce.FiniteCell.CellIsotropy.symmetricConstantStream_average_coarseQuadratic
+#print axioms SquareIce.FiniteCell.CellIsotropy.symmetricConstantStream_defect_nonneg
+#print axioms SquareIce.FiniteCell.CellIsotropy.symmetricConstantStream_celiso_quadratic

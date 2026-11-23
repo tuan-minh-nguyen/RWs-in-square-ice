@@ -1,0 +1,229 @@
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_of_hasLaw_cond_countable_partition : ∀ {Ω : Type u_1}
+  {mΩ : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {X : Ω → ℕ}
+  {ν : MeasureTheory.Measure ℕ} {E : ℕ → Set Ω},
+  AEMeasurable X P →
+    (∀ (k : ℕ), MeasurableSet (E k)) →
+      Pairwise (Function.onFun (MeasureTheory.AEDisjoint P) E) →
+        (∀ᵐ (ω : Ω) ∂P, ω ∈ ⋃ k, E k) →
+          (∀ (k : ℕ), P (E k) ≠ 0 → ProbabilityTheory.HasLaw X ν P[|E k]) → ProbabilityTheory.HasLaw X ν P
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.mem_iUnion_straddleEvent : ∀ {Ω : Type u_1} {T : ℕ → Ω → ℝ} {ω : Ω},
+  SquareIce.FullPlaneWalk.ArrivalCount.GoodPath T ω →
+    ∀ (s : NNReal), ω ∈ ⋃ k, SquareIce.PoissonRestart.straddleEvent T (↑s) k
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.count_eq_of_mem_straddleEvent : ∀ {Ω : Type u_1} {T : ℕ → Ω → ℝ}
+  {ω : Ω},
+  SquareIce.FullPlaneWalk.ArrivalCount.GoodPath T ω →
+    ∀ {s : NNReal} {k : ℕ},
+      ω ∈ SquareIce.PoissonRestart.straddleEvent T (↑s) k → SquareIce.FixedTimePoisson.count T s ω = k
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_canonicalGapMeasure_of_independent_marginals : ∀
+  {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {U : ℕ → Ω → ℝ},
+  (∀ (i : ℕ), ProbabilityTheory.HasLaw (U i) (ProbabilityTheory.expMeasure 2) P) →
+    ProbabilityTheory.iIndepFun U P →
+      ProbabilityTheory.HasLaw (fun ω i => U i ω) SquareIce.FixedTimePoisson.canonicalGapMeasure P
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_count_comp_of_hasLaw_canonicalGapMeasure : ∀ {Ω : Type u_1}
+  {mΩ : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {U : Ω → ℕ → ℝ},
+  ProbabilityTheory.HasLaw U SquareIce.FixedTimePoisson.canonicalGapMeasure P →
+    ∀ (u : NNReal),
+      ProbabilityTheory.HasLaw
+        (fun ω => SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap u (U ω))
+        (ProbabilityTheory.poissonMeasure (2 * u)) P
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.indepFun_comp_canonicalCount : ∀ {Ω : Type u_1}
+  {mΩ : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {k : ℕ} {T : ℕ → Ω → ℝ} {U : Ω → ℕ → ℝ},
+  ProbabilityTheory.IndepFun (SquareIce.PoissonRestart.gapPrefix T k) U P →
+    ∀ (u : NNReal),
+      ProbabilityTheory.IndepFun (SquareIce.PoissonRestart.gapPrefix T k)
+        (fun ω => SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap u (U ω)) P
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_count_sub_of_conditional_stratified : ∀ {Ω : Type u_1}
+  {mΩ : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {T : ℕ → Ω → ℝ}
+  {r : NNReal},
+  0 < r →
+    (∀ (i : ℕ), Measurable (T i)) →
+      (∀ (i : ℕ), ProbabilityTheory.HasLaw (T i) (ProbabilityTheory.expMeasure ↑r) P) →
+        ProbabilityTheory.iIndepFun T P →
+          ∀ {s t : NNReal},
+            0 < s →
+              s ≤ t →
+                (∀ (k : ℕ),
+                    P (SquareIce.PoissonRestart.straddleEvent T (↑s) k) ≠ 0 →
+                      ProbabilityTheory.HasLaw (fun ω => SquareIce.FixedTimePoisson.count T t ω - k)
+                        (ProbabilityTheory.poissonMeasure (r * (t - s)))
+                        P[|SquareIce.PoissonRestart.straddleEvent T (↑s) k]) →
+                  ProbabilityTheory.HasLaw
+                    (fun ω => SquareIce.FixedTimePoisson.count T t ω - SquareIce.FixedTimePoisson.count T s ω)
+                    (ProbabilityTheory.poissonMeasure (r * (t - s))) P
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_rateTwo_count_sub_of_conditional_stratified : ∀
+  {s t : NNReal},
+  0 < s →
+    s ≤ t →
+      (∀ (k : ℕ),
+          ProbabilityTheory.HasLaw
+            (fun g => SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g - k)
+            (ProbabilityTheory.poissonMeasure (2 * (t - s)))
+            SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                SquareIce.FixedTimePoisson.canonicalGap (↑s) k]) →
+        ProbabilityTheory.HasLaw
+          (fun g =>
+            SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+              SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+          (ProbabilityTheory.poissonMeasure (2 * (t - s))) SquareIce.FullPlaneWalk.rateTwoGapLaw
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_residual_conditional_of_whole_residual_law : ∀
+  {s t : NNReal},
+  0 < s →
+    s ≤ t →
+      ∀ (k : ℕ),
+        ProbabilityTheory.HasLaw
+            (fun g i =>
+              SquareIce.FullPlaneWalk.PostStraddleCount.postStraddleGap SquareIce.FixedTimePoisson.canonicalGap (↑s) k i
+                g)
+            SquareIce.FixedTimePoisson.canonicalGapMeasure
+            SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                SquareIce.FixedTimePoisson.canonicalGap (↑s) k] →
+          ProbabilityTheory.HasLaw
+            (fun g => SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g - k)
+            (ProbabilityTheory.poissonMeasure (2 * (t - s)))
+            SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                SquareIce.FixedTimePoisson.canonicalGap (↑s) k]
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.indepFun_gapPrefix_increment_conditional_of_whole_residual : ∀
+  {s t : NNReal},
+  0 < s →
+    s ≤ t →
+      ∀ (k : ℕ),
+        ProbabilityTheory.IndepFun (SquareIce.PoissonRestart.gapPrefix SquareIce.FixedTimePoisson.canonicalGap k)
+            (fun g i =>
+              SquareIce.FullPlaneWalk.PostStraddleCount.postStraddleGap SquareIce.FixedTimePoisson.canonicalGap (↑s) k i
+                g)
+            SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                SquareIce.FixedTimePoisson.canonicalGap (↑s) k] →
+          ProbabilityTheory.IndepFun (SquareIce.PoissonRestart.gapPrefix SquareIce.FixedTimePoisson.canonicalGap k)
+            (fun g =>
+              SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+                SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+            SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                SquareIce.FixedTimePoisson.canonicalGap (↑s) k]
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.conditional_increment_law_and_gapPrefix_indep_of_whole_residual : ∀
+  {s t : NNReal},
+  0 < s →
+    s ≤ t →
+      ∀ (k : ℕ),
+        ProbabilityTheory.HasLaw
+            (fun g i =>
+              SquareIce.FullPlaneWalk.PostStraddleCount.postStraddleGap SquareIce.FixedTimePoisson.canonicalGap (↑s) k i
+                g)
+            SquareIce.FixedTimePoisson.canonicalGapMeasure
+            SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                SquareIce.FixedTimePoisson.canonicalGap (↑s) k] →
+          ProbabilityTheory.IndepFun (SquareIce.PoissonRestart.gapPrefix SquareIce.FixedTimePoisson.canonicalGap k)
+              (fun g i =>
+                SquareIce.FullPlaneWalk.PostStraddleCount.postStraddleGap SquareIce.FixedTimePoisson.canonicalGap (↑s) k
+                  i g)
+              SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                  SquareIce.FixedTimePoisson.canonicalGap (↑s) k] →
+            ProbabilityTheory.HasLaw
+                (fun g =>
+                  SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+                    SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+                (ProbabilityTheory.poissonMeasure (2 * (t - s)))
+                SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                    SquareIce.FixedTimePoisson.canonicalGap (↑s) k] ∧
+              ProbabilityTheory.IndepFun (SquareIce.PoissonRestart.gapPrefix SquareIce.FixedTimePoisson.canonicalGap k)
+                (fun g =>
+                  SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+                    SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+                SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                    SquareIce.FixedTimePoisson.canonicalGap (↑s) k]
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_rateTwo_count_sub_of_whole_residual_law : ∀ {s t : NNReal},
+  0 < s →
+    s ≤ t →
+      (∀ (k : ℕ),
+          ProbabilityTheory.HasLaw
+            (fun g i =>
+              SquareIce.FullPlaneWalk.PostStraddleCount.postStraddleGap SquareIce.FixedTimePoisson.canonicalGap (↑s) k i
+                g)
+            SquareIce.FixedTimePoisson.canonicalGapMeasure
+            SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                SquareIce.FixedTimePoisson.canonicalGap (↑s) k]) →
+        ProbabilityTheory.HasLaw
+          (fun g =>
+            SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+              SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+          (ProbabilityTheory.poissonMeasure (2 * (t - s))) SquareIce.FullPlaneWalk.rateTwoGapLaw
+@SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_rateTwo_count_sub_of_independent_residual_marginals : ∀
+  {s t : NNReal},
+  0 < s →
+    s ≤ t →
+      (∀ (k i : ℕ),
+          ProbabilityTheory.HasLaw
+            (fun g =>
+              SquareIce.FullPlaneWalk.PostStraddleCount.postStraddleGap SquareIce.FixedTimePoisson.canonicalGap (↑s) k i
+                g)
+            (ProbabilityTheory.expMeasure 2)
+            SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                SquareIce.FixedTimePoisson.canonicalGap (↑s) k]) →
+        (∀ (k : ℕ),
+            ProbabilityTheory.iIndepFun
+              (fun i g =>
+                SquareIce.FullPlaneWalk.PostStraddleCount.postStraddleGap SquareIce.FixedTimePoisson.canonicalGap (↑s) k
+                  i g)
+              SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                  SquareIce.FixedTimePoisson.canonicalGap (↑s) k]) →
+          ProbabilityTheory.HasLaw
+            (fun g =>
+              SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+                SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+            (ProbabilityTheory.poissonMeasure (2 * (t - s))) SquareIce.FullPlaneWalk.rateTwoGapLaw
+SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_rateTwo_count_sub_zero : ∀ (t : NNReal),
+  ProbabilityTheory.HasLaw
+    (fun g =>
+      SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+        SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap 0 g)
+    (ProbabilityTheory.poissonMeasure (2 * (t - 0))) SquareIce.FullPlaneWalk.rateTwoGapLaw
+SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_rateTwo_count_sub_self : ∀ (t : NNReal),
+  ProbabilityTheory.HasLaw
+    (fun g =>
+      SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+        SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g)
+    (ProbabilityTheory.poissonMeasure (2 * (t - t))) SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_of_hasLaw_cond_countable_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.mem_iUnion_straddleEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.count_eq_of_mem_straddleEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_canonicalGapMeasure_of_independent_marginals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_count_comp_of_hasLaw_canonicalGapMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.indepFun_comp_canonicalCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_count_sub_of_conditional_stratified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_rateTwo_count_sub_of_conditional_stratified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_residual_conditional_of_whole_residual_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.indepFun_gapPrefix_increment_conditional_of_whole_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.conditional_increment_law_and_gapPrefix_indep_of_whole_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_rateTwo_count_sub_of_whole_residual_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_rateTwo_count_sub_of_independent_residual_marginals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_rateTwo_count_sub_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_rateTwo_count_sub_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

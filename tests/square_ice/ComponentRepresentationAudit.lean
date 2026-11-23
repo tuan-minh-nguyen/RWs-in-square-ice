@@ -1,0 +1,12 @@
+import SquareIce.Components.Representation
+import SquareIce.Components.SpinResidues
+#print axioms SquareIce.spin_height
+#print axioms SquareIce.evenSpin_eq_iff_height_eq
+#print axioms SquareIce.flipRealization_of_spin_flip
+#print axioms SquareIce.finiteSupported_primitive_unique
+#print axioms SquareIce.zeroConnected_to_exteriorAnchor
+#print axioms SquareIce.exteriorGeometryOfFinite
+#print axioms SquareIce.exists_unique_component_potential
+#print axioms SquareIce.height_eq_sum_component_gradients
+#print axioms SquareIce.evenSpin_four_mul
+#print axioms SquareIce.oddSpin_four_mul_add_three

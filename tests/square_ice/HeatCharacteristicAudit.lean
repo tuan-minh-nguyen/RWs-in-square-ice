@@ -1,0 +1,21 @@
+import SquareIce.Analysis.HeatCharacteristic
+
+#print axioms SquareIce.MassiveHeat.skellamEquiv
+#print axioms SquareIce.MassiveHeat.modifiedBesselTerm_mul_zpow_transport
+#print axioms SquareIce.MassiveHeat.poissonIndexEquiv
+#print axioms SquareIce.MassiveHeat.summable_weightedBesselDouble
+#print axioms SquareIce.MassiveHeat.tsum_weightedBesselDouble
+#print axioms SquareIce.MassiveHeat.summable_oneDimHeatKernel_mul_zpow
+#print axioms SquareIce.MassiveHeat.tsum_oneDimHeatKernel_mul_zpow
+#print axioms SquareIce.MassiveHeat.summable_modifiedBesselTerm
+#print axioms SquareIce.MassiveHeat.summable_oneDimHeatKernel
+#print axioms SquareIce.MassiveHeat.tsum_oneDimHeatKernel
+#print axioms SquareIce.MassiveHeat.oneDimHeatKernel_nonneg
+#print axioms SquareIce.MassiveHeat.oneDimHeatKernel_neg
+#print axioms SquareIce.MassiveHeat.discreteConv_productKernel
+#print axioms SquareIce.MassiveHeat.productKernel_eq_discreteConv
+#print axioms SquareIce.MassiveHeat.productHeat_eq_discreteConv_square
+#print axioms SquareIce.MassiveHeat.summable_twoDimHeatGeneratingTerm
+#print axioms SquareIce.MassiveHeat.tsum_twoDimHeatGeneratingTerm
+#print axioms SquareIce.MassiveHeat.summable_twoDimHeatKernel
+#print axioms SquareIce.MassiveHeat.tsum_twoDimHeatKernel

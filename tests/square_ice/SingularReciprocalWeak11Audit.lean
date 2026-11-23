@@ -1,0 +1,13 @@
+import SquareIce.InfiniteVolume.SingularReciprocalWeak11
+
+open MeasureTheory
+open scoped ENNReal
+open DiscreteMikhlin
+
+#check czOperator_half_hasBoundedStrongType
+#check czOperator_half_weak_1_1
+#print axioms czOperator_weak_1_1
+#print axioms DiscreteMikhlin.norm_reciprocalOperator_apply_le
+#print axioms DiscreteMikhlin.reciprocalOperator_finiteSupportVector
+#print axioms DiscreteMikhlin.czOperator_half_hasBoundedStrongType
+#print axioms DiscreteMikhlin.czOperator_half_weak_1_1

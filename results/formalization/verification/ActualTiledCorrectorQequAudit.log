@@ -1,0 +1,53 @@
+scaledStreamResidual_zero_one_eq_neg_two_driftXi_add_generator : ∀ (D : StationaryModel) (xi : Axis → ℝ) (u : ↥D.H),
+  D.scaledStreamResidual 0 1 xi u = -2 • (D.driftXi xi + D.G u)
+'SquareIce.InfiniteVolume.StationaryCellTrial.scaledStreamResidual_zero_one_eq_neg_two_driftXi_add_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+environmentMarginalBridge_qequ_actualOmittedResidual : ∀ (D : StationaryModel) (G : FiniteRangeFaceField)
+  (U : CellGrid.Rect) (P : FiniteCell.Datum2),
+  -2 • ((D.driftXi fun i => (WithLp.fst P).ofLp i) + D.G (environmentMarginalBridge D G U 1 ⋯ P).trial) =
+    D.omittedResidual (D.cutoffFace G) (fun i => (WithLp.fst P).ofLp i) (environmentMarginalTrialL4 D G U 1 ⋯ P) +
+      D.forwardDivergence (environmentMarginalBridge D G U 1 ⋯ P).residualZero
+        (environmentMarginalBridge D G U 1 ⋯ P).residualOne
+'SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge_qequ_actualOmittedResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+driftXi_unitVector : ∀ (D : StationaryModel) (i : Axis), D.driftXi (CellGrid.Rect.unitVector i) = D.phi i
+'SquareIce.InfiniteVolume.StationaryCellTrial.driftXi_unitVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+environmentMarginalBridge_qequ_actual_sub_cutoff : ∀ (D : StationaryModel) (G : FiniteRangeFaceField)
+  (U : CellGrid.Rect) (P : FiniteCell.Datum2) (xi : Axis → ℝ),
+  -2 • (D.driftXi xi + D.G (environmentMarginalBridge D G U 1 ⋯ P).trial) =
+    D.fullStream (environmentMarginalBridge D G U 1 ⋯ P).trial -
+          (StationaryModel.StreamEstimates.streamOperator D (D.cutoffFace G))
+            (environmentMarginalBridge D G U 1 ⋯ P).trial +
+        (D.fullForcing xi - cutoffForcing D G fun i => (WithLp.fst P).ofLp i) +
+      D.forwardDivergence (environmentMarginalBridge D G U 1 ⋯ P).residualZero
+        (environmentMarginalBridge D G U 1 ⋯ P).residualOne
+'SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge_qequ_actual_sub_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+environmentMarginalBridge_qequ_axis_actual_sub_cutoff : ∀ (D : StationaryModel) (G : FiniteRangeFaceField)
+  (U : CellGrid.Rect) (P : FiniteCell.Datum2) (i : Axis),
+  -2 • (D.phi i + D.G (environmentMarginalBridge D G U 1 ⋯ P).trial) =
+    D.fullStream (environmentMarginalBridge D G U 1 ⋯ P).trial -
+          (StationaryModel.StreamEstimates.streamOperator D (D.cutoffFace G))
+            (environmentMarginalBridge D G U 1 ⋯ P).trial +
+        (D.fullForcing (CellGrid.Rect.unitVector i) - cutoffForcing D G fun j => (WithLp.fst P).ofLp j) +
+      D.forwardDivergence (environmentMarginalBridge D G U 1 ⋯ P).residualZero
+        (environmentMarginalBridge D G U 1 ⋯ P).residualOne
+'SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge_qequ_axis_actual_sub_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+environmentMarginalBridge_qequ_of_omittedResidual_split : ∀ (D : StationaryModel) (G : FiniteRangeFaceField)
+  (U : CellGrid.Rect) (P : FiniteCell.Datum2) (v c0 c1 : ↥D.H),
+  D.omittedResidual (D.cutoffFace G) (fun i => (WithLp.fst P).ofLp i) (environmentMarginalTrialL4 D G U 1 ⋯ P) =
+      v + D.forwardDivergence c0 c1 →
+    -2 • ((D.driftXi fun i => (WithLp.fst P).ofLp i) + D.G (environmentMarginalBridge D G U 1 ⋯ P).trial) =
+      v +
+        D.forwardDivergence ((environmentMarginalBridge D G U 1 ⋯ P).residualZero + c0)
+          ((environmentMarginalBridge D G U 1 ⋯ P).residualOne + c1)
+'SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge_qequ_of_omittedResidual_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

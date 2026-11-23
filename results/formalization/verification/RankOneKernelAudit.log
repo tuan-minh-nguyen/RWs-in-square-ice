@@ -1,0 +1,40 @@
+@SquareIce.ZeroMode.defectProjection : {𝕜 : Type u_1} →
+  {ι : Type u_2} → [Field 𝕜] → [Fintype ι] → (ι → 𝕜) → (ι → 𝕜) → Matrix ι ι 𝕜
+@SquareIce.ZeroMode.defectProjection_apply : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : Field 𝕜] [inst_1 : Fintype ι]
+  (u ell : ι → 𝕜) (i j : ι), SquareIce.ZeroMode.defectProjection u ell i j = u i * ell j / ell ⬝ᵥ u
+@SquareIce.ZeroMode.defectProjection_mulVec : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : Field 𝕜] [inst_1 : Fintype ι]
+  (u ell v : ι → 𝕜), SquareIce.ZeroMode.defectProjection u ell *ᵥ v = (ell ⬝ᵥ v / ell ⬝ᵥ u) • u
+@SquareIce.ZeroMode.defectProjection_mul_self : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : Field 𝕜] [inst_1 : Fintype ι]
+  (u ell : ι → 𝕜),
+  ell ⬝ᵥ u ≠ 0 →
+    SquareIce.ZeroMode.defectProjection u ell * SquareIce.ZeroMode.defectProjection u ell =
+      SquareIce.ZeroMode.defectProjection u ell
+@SquareIce.ZeroMode.defectProjection_mulVec_u : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : Field 𝕜] [inst_1 : Fintype ι]
+  (u ell : ι → 𝕜), ell ⬝ᵥ u ≠ 0 → SquareIce.ZeroMode.defectProjection u ell *ᵥ u = u
+@SquareIce.ZeroMode.eq_normalized_smul_of_mulVec_eq_zero : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : Field 𝕜]
+  [inst_1 : Fintype ι] [inst_2 : DecidableEq ι] (A B : Matrix ι ι 𝕜) (u ell v : ι → 𝕜),
+  B * A = 1 - SquareIce.ZeroMode.defectProjection u ell → A *ᵥ v = 0 → v = (ell ⬝ᵥ v / ell ⬝ᵥ u) • u
+@SquareIce.ZeroMode.kernel_eq_span_of_left_defect : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : Field 𝕜]
+  [inst_1 : Fintype ι] [inst_2 : DecidableEq ι] (A B : Matrix ι ι 𝕜) (u ell : ι → 𝕜),
+  A *ᵥ u = 0 → B * A = 1 - SquareIce.ZeroMode.defectProjection u ell → A.mulVecLin.ker = 𝕜 ∙ u
+@SquareIce.ZeroMode.rightVector_ne_zero : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : Field 𝕜] [inst_1 : Fintype ι]
+  (u ell : ι → 𝕜), ell ⬝ᵥ u ≠ 0 → u ≠ 0
+@SquareIce.ZeroMode.finrank_kernel_eq_one_of_left_defect : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : Field 𝕜]
+  [inst_1 : Fintype ι] [inst_2 : DecidableEq ι] (A B : Matrix ι ι 𝕜) (u ell : ι → 𝕜),
+  ell ⬝ᵥ u ≠ 0 →
+    A *ᵥ u = 0 → B * A = 1 - SquareIce.ZeroMode.defectProjection u ell → Module.finrank 𝕜 ↥A.mulVecLin.ker = 1
+@SquareIce.ZeroMode.rank_add_one_of_left_defect : ∀ {𝕜 : Type u_1} {ι : Type u_2} [inst : Field 𝕜] [inst_1 : Fintype ι]
+  [inst_2 : DecidableEq ι] (A B : Matrix ι ι 𝕜) (u ell : ι → 𝕜),
+  ell ⬝ᵥ u ≠ 0 → A *ᵥ u = 0 → B * A = 1 - SquareIce.ZeroMode.defectProjection u ell → A.rank + 1 = Fintype.card ι
+SquareIce.ZeroMode.unit_zero_kernel : (mulVecLin 0).ker = ℝ ∙ fun x => 1
+'SquareIce.ZeroMode.defectProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ZeroMode.defectProjection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ZeroMode.defectProjection_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ZeroMode.defectProjection_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ZeroMode.defectProjection_mulVec_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ZeroMode.eq_normalized_smul_of_mulVec_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ZeroMode.kernel_eq_span_of_left_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ZeroMode.rightVector_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ZeroMode.finrank_kernel_eq_one_of_left_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ZeroMode.rank_add_one_of_left_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ZeroMode.unit_zero_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]

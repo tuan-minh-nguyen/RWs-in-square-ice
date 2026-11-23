@@ -1,0 +1,164 @@
+@SquareIce.Analysis.DissipativeSkewPair.H_sub_dualResolvent_apply.{u_1} : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℂ E] [inst_2 : CompleteSpace.{u_1} E]
+  (P : SquareIce.Analysis.DissipativeSkewPair.{u_1} E) {lambda mu : ℝ},
+  LT.lt.{0} 0 lambda →
+    LT.lt.{0} 0 mu →
+      ∀ (V : E),
+        Eq.{u_1 + 1}
+          ((SquareIce.Analysis.DissipativeSkewPair.H.{u_1} P mu)
+            (HSub.hSub.{u_1, u_1, u_1} ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P mu) V)
+              ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P lambda) V)))
+          (HSMul.hSMul.{0, u_1, u_1} (↑(HSub.hSub.{0, 0, 0} lambda mu))
+            ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P lambda) V))
+'SquareIce.Analysis.DissipativeSkewPair.H_sub_dualResolvent_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_cross.{u_1} : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℂ E] [inst_2 : CompleteSpace.{u_1} E]
+  (P : SquareIce.Analysis.DissipativeSkewPair.{u_1} E) {lambda mu : ℝ},
+  LT.lt.{0} 0 lambda →
+    LT.lt.{0} 0 mu →
+      ∀ (V : E),
+        Eq.{1}
+          (HSub.hSub.{0, 0, 0} (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V mu)
+            (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V lambda))
+          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} lambda mu)
+            (RCLike.re.{0}
+              (inner.{0, u_1} ℂ ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P lambda) V)
+                ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P mu) V))))
+'SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_norm_sq_add_defect.{u_1} : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℂ E] [inst_2 : CompleteSpace.{u_1} E]
+  (P : SquareIce.Analysis.DissipativeSkewPair.{u_1} E) {lambda mu : ℝ},
+  LT.lt.{0} 0 lambda →
+    LT.lt.{0} 0 mu →
+      ∀ (V : E),
+        Eq.{1}
+          (HSub.hSub.{0, 0, 0} (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V mu)
+            (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V lambda))
+          (HAdd.hAdd.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} lambda mu)
+              (HPow.hPow.{0, 0, 0}
+                (norm.{u_1} ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P lambda) V)) 2))
+            (SquareIce.Analysis.DissipativeSkewPair.hEnergy.{u_1} P mu
+              (HSub.hSub.{u_1, u_1, u_1} ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P mu) V)
+                ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P lambda) V))))
+'SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_norm_sq_add_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_neg_deriv_add_defect.{u_1} : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℂ E] [inst_2 : CompleteSpace.{u_1} E]
+  (P : SquareIce.Analysis.DissipativeSkewPair.{u_1} E) {lambda mu : ℝ},
+  LT.lt.{0} 0 lambda →
+    LT.lt.{0} 0 mu →
+      ∀ (V : E),
+        Eq.{1}
+          (HSub.hSub.{0, 0, 0} (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V mu)
+            (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V lambda))
+          (HAdd.hAdd.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} lambda mu)
+              (Neg.neg.{0}
+                (deriv.{0, 0} (fun nu => SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V nu) lambda)))
+            (SquareIce.Analysis.DissipativeSkewPair.hEnergy.{u_1} P mu
+              (HSub.hSub.{u_1, u_1, u_1} ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P mu) V)
+                ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P lambda) V))))
+'SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_neg_deriv_add_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.DissipativeSkewPair.mass_mul_norm_dualResolvent_sq_le_dualEnergy_sub.{u_1} : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℂ E] [inst_2 : CompleteSpace.{u_1} E]
+  (P : SquareIce.Analysis.DissipativeSkewPair.{u_1} E) {lambda mu : ℝ},
+  LT.lt.{0} 0 lambda →
+    LT.lt.{0} 0 mu →
+      ∀ (V : E),
+        LE.le.{0}
+          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} lambda mu)
+            (HPow.hPow.{0, 0, 0} (norm.{u_1} ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P lambda) V))
+              2))
+          (HSub.hSub.{0, 0, 0} (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V mu)
+            (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V lambda))
+'SquareIce.Analysis.DissipativeSkewPair.mass_mul_norm_dualResolvent_sq_le_dualEnergy_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass_le_of_lt.{u_1} : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℂ E] [inst_2 : CompleteSpace.{u_1} E]
+  (P : SquareIce.Analysis.DissipativeSkewPair.{u_1} E) {lambda mu : ℝ},
+  LT.lt.{0} 0 lambda →
+    LT.lt.{0} 0 mu →
+      LT.lt.{0} mu lambda →
+        ∀ (V : E),
+          LE.le.{0} (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V lambda)
+            (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V mu)
+'SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass_le_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.DissipativeSkewPair.mass_mul_dualSkewEnergy_add_four_defect_le_four_dualEnergy_sub.{u_1} : ∀
+  {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℂ E]
+  [inst_2 : CompleteSpace.{u_1} E] (P : SquareIce.Analysis.DissipativeSkewPair.{u_1} E) {lambda mu : ℝ}
+  (hlambda : LT.lt.{0} 0 lambda),
+  LT.lt.{0} 0 mu →
+    LT.lt.{0} mu lambda →
+      ∀ (V : E),
+        (∀ (v : E),
+            LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} ((SquareIce.Analysis.DissipativeSkewPair.A.{u_1} P) v)) 2)
+              (HMul.hMul.{0, 0, 0} 4 (SquareIce.Analysis.DissipativeSkewPair.hEnergy.{u_1} P lambda v))) →
+          LE.le.{0}
+            (HAdd.hAdd.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} lambda mu)
+                (SquareIce.Analysis.DissipativeSkewPair.dualSkewEnergy.{u_1} P hlambda V))
+              (HMul.hMul.{0, 0, 0} 4
+                (SquareIce.Analysis.DissipativeSkewPair.hEnergy.{u_1} P mu
+                  (HSub.hSub.{u_1, u_1, u_1} ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P mu) V)
+                    ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{u_1} P lambda) V)))))
+            (HMul.hMul.{0, 0, 0} 4
+              (HSub.hSub.{0, 0, 0} (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V mu)
+                (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{u_1} P V lambda)))
+'SquareIce.Analysis.DissipativeSkewPair.mass_mul_dualSkewEnergy_add_four_defect_le_four_dualEnergy_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryModel.mass_mul_dualSkewEnergy_add_four_defect_le_four_dualEnergy_sub : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda mu : ℝ} (hlambda : LT.lt.{0} 0 lambda),
+  LT.lt.{0} 0 mu →
+    LT.lt.{0} mu lambda →
+      ∀ (V : ↥D.H),
+        have P := D.dissipativeSkewPair;
+        LE.le.{0}
+          (HAdd.hAdd.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} lambda mu)
+              (SquareIce.Analysis.DissipativeSkewPair.dualSkewEnergy.{0} P hlambda V))
+            (HMul.hMul.{0, 0, 0} 4
+              (SquareIce.Analysis.DissipativeSkewPair.hEnergy.{0} P mu
+                (HSub.hSub.{0, 0, 0} ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{0} P mu) V)
+                  ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{0} P lambda) V)))))
+          (HMul.hMul.{0, 0, 0} 4
+            (HSub.hSub.{0, 0, 0} (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{0} P V mu)
+              (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{0} P V lambda)))
+'SquareIce.InfiniteVolume.StationaryModel.mass_mul_dualSkewEnergy_add_four_defect_le_four_dualEnergy_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryModel.two_mass_mul_dualEnergy_sq_le_massiveResponse_mul_twoMassDenominator : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda mu : ℝ} (hlambda : LT.lt.{0} 0 lambda),
+  LT.lt.{0} 0 mu →
+    LT.lt.{0} mu lambda →
+      ∀ (V : ↥D.H),
+        have P := D.dissipativeSkewPair;
+        LE.le.{0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} lambda mu))
+            (HPow.hPow.{0, 0, 0} (SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} P hlambda V) 2))
+          (HMul.hMul.{0, 0, 0} (D.massiveResponse hlambda V)
+            (HSub.hSub.{0, 0, 0}
+              (HAdd.hAdd.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} lambda mu)
+                  (SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} P hlambda V))
+                (HMul.hMul.{0, 0, 0} 4
+                  (HSub.hSub.{0, 0, 0} (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{0} P V mu)
+                    (SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{0} P V lambda))))
+              (HMul.hMul.{0, 0, 0} 4
+                (SquareIce.Analysis.DissipativeSkewPair.hEnergy.{0} P mu
+                  (HSub.hSub.{0, 0, 0} ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{0} P mu) V)
+                    ((SquareIce.Analysis.DissipativeSkewPair.dualResolvent.{0} P lambda) V))))))
+'SquareIce.InfiniteVolume.StationaryModel.two_mass_mul_dualEnergy_sq_le_massiveResponse_mul_twoMassDenominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

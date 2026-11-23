@@ -1,0 +1,166 @@
+'SquareIce.TorusLimit.rootedPositiveGraph_eq_of_pos_iff' depends on axioms: [propext, Quot.sound]
+'SquareIce.TorusLimit.card_zeroSupport_eq_of_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.card_freeComponent_eq_of_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryWeight_eq_of_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.PositiveProfileVariation.pos_iff' depends on axioms: [propext]
+'SquareIce.TorusLimit.insertionOldProfileAverage_eq_half_of_positiveVariation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.forall_adjacent_not_touches_of_not_touches_inserted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.insertionOldZeroMass_ordered_of_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.abs_torusHeightAt_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.eq_old_or_new_of_agree_off_neighbours_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.agree_off_iff_eq_old_or_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.conditional_profileMass_eq_weightRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.conditional_profileMass_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.mul_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.ratio_transfer_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.profileRatio_eq_environmentRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.sum_weight_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.insertionOldProfileAverage_eq_half_of_positiveVariation : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n},
+  SquareIce.TorusLimit.PositiveProfileVariation ξ η v →
+    ∀ (B : Set (SquareIce.Environment.Torus.Vertex n)) (hBξ : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u)
+      (hBη : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑η) u),
+      SquareIce.TorusLimit.insertionOldProfileAverage ⟨ξ, hBξ⟩ ⟨η, hBη⟩ = 1 / 2
+@SquareIce.TorusLimit.insertionOldZeroMass_ordered_of_ordered : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ ξi η ηi : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n}
+  (hinsξ : SquareIce.TorusLimit.ProfileInsertion ξ ξi v) (hinsη : SquareIce.TorusLimit.ProfileInsertion η ηi v)
+  (Bξ Bη : Set (SquareIce.Environment.Torus.Vertex n)) (hBξ : ∀ u ∈ Bξ, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u)
+  (hBη : ∀ u ∈ Bη, 0 < SquareIce.TorusLimit.torusHeightAt (↑η) u) (hvBξ : v ∉ Bξ) (hvBη : v ∉ Bη),
+  (∀ (u : SquareIce.Environment.Torus.Vertex n),
+      SquareIce.TorusLimit.torusHeightAt (↑ξ) u ≤ SquareIce.TorusLimit.torusHeightAt (↑η) u) →
+    (∀ (u : SquareIce.Environment.Torus.Vertex n),
+        (SquareIce.TorusLimit.torusGraph n).Adj u v →
+          0 < SquareIce.TorusLimit.torusHeightAt (↑η) u → 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) →
+      Bξ ⊆ Bη →
+        SquareIce.TorusLimit.insertionOldZeroMass hinsη Bη hBη hvBη ≤
+          SquareIce.TorusLimit.insertionOldZeroMass hinsξ Bξ hBξ hvBξ
+@SquareIce.TorusLimit.eq_old_or_new_of_agree_off_neighbours_one : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n},
+  SquareIce.TorusLimit.ProfileInsertion ξ η v →
+    (∀ (u : SquareIce.Environment.Torus.Vertex n),
+        (SquareIce.TorusLimit.torusGraph n).Adj u v → SquareIce.TorusLimit.torusHeightAt (↑ξ) u = 1) →
+      (∃ u, (SquareIce.TorusLimit.torusGraph n).Adj u v) →
+        ∀ {ζ : SquareIce.TorusLimit.NonnegativeTorusHeight n},
+          (∀ (u : SquareIce.Environment.Torus.Vertex n),
+              u ≠ v → SquareIce.TorusLimit.torusHeightAt (↑ζ) u = SquareIce.TorusLimit.torusHeightAt (↑ξ) u) →
+            ζ = ξ ∨ ζ = η
+@SquareIce.TorusLimit.agree_off_iff_eq_old_or_new : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n},
+  SquareIce.TorusLimit.ProfileInsertion ξ η v →
+    (∀ (u : SquareIce.Environment.Torus.Vertex n),
+        (SquareIce.TorusLimit.torusGraph n).Adj u v → SquareIce.TorusLimit.torusHeightAt (↑ξ) u = 1) →
+      (∃ u, (SquareIce.TorusLimit.torusGraph n).Adj u v) →
+        ∀ (ζ : SquareIce.TorusLimit.NonnegativeTorusHeight n),
+          (∀ (u : SquareIce.Environment.Torus.Vertex n),
+              u ≠ v → SquareIce.TorusLimit.torusHeightAt (↑ζ) u = SquareIce.TorusLimit.torusHeightAt (↑ξ) u) ↔
+            ζ = ξ ∨ ζ = η
+@SquareIce.TorusLimit.conditional_profileMass_eq_weightRatio : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n},
+  SquareIce.TorusLimit.ProfileInsertion ξ η v →
+    (∀ (u : SquareIce.Environment.Torus.Vertex n),
+        (SquareIce.TorusLimit.torusGraph n).Adj u v → SquareIce.TorusLimit.torusHeightAt (↑ξ) u = 1) →
+      (∃ u, (SquareIce.TorusLimit.torusGraph n).Adj u v) →
+        ∀ (B : Set (SquareIce.Environment.Torus.Vertex n))
+          (hBξ : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u)
+          (hBη : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑η) u),
+          have ξB := ⟨ξ, hBξ⟩;
+          have ηB := ⟨η, hBη⟩;
+          ((∑ ζ,
+                if
+                    (∀ (u : SquareIce.Environment.Torus.Vertex n),
+                        u ≠ v →
+                          SquareIce.TorusLimit.torusHeightAt (↑↑ζ) u = SquareIce.TorusLimit.torusHeightAt (↑ξ) u) ∧
+                      ↑ζ = ξ then
+                  SquareIce.TorusLimit.positiveBoundaryWeight ζ
+                else 0) /
+              ∑ ζ,
+                if
+                    ∀ (u : SquareIce.Environment.Torus.Vertex n),
+                      u ≠ v →
+                        SquareIce.TorusLimit.torusHeightAt (↑↑ζ) u = SquareIce.TorusLimit.torusHeightAt (↑ξ) u then
+                  SquareIce.TorusLimit.positiveBoundaryWeight ζ
+                else 0) =
+            SquareIce.TorusLimit.positiveBoundaryWeight ξB /
+              (SquareIce.TorusLimit.positiveBoundaryWeight ξB + SquareIce.TorusLimit.positiveBoundaryWeight ηB)
+@SquareIce.TorusLimit.conditional_profileMass_cases : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n}
+  (hins : SquareIce.TorusLimit.ProfileInsertion ξ η v),
+  (∀ (u : SquareIce.Environment.Torus.Vertex n),
+      (SquareIce.TorusLimit.torusGraph n).Adj u v → SquareIce.TorusLimit.torusHeightAt (↑ξ) u = 1) →
+    (∃ u, (SquareIce.TorusLimit.torusGraph n).Adj u v) →
+      ∀ (B : Set (SquareIce.Environment.Torus.Vertex n)),
+        (∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) →
+          v ∉ B →
+            (¬SquareIce.TorusLimit.ComponentTouches η B (SquareIce.TorusLimit.insertedComponent hins) →
+                ((∑ ζ,
+                      if
+                          (∀ (u : SquareIce.Environment.Torus.Vertex n),
+                              u ≠ v →
+                                SquareIce.TorusLimit.torusHeightAt (↑↑ζ) u =
+                                  SquareIce.TorusLimit.torusHeightAt (↑ξ) u) ∧
+                            ↑ζ = ξ then
+                        SquareIce.TorusLimit.positiveBoundaryWeight ζ
+                      else 0) /
+                    ∑ ζ,
+                      if
+                          ∀ (u : SquareIce.Environment.Torus.Vertex n),
+                            u ≠ v →
+                              SquareIce.TorusLimit.torusHeightAt (↑↑ζ) u =
+                                SquareIce.TorusLimit.torusHeightAt (↑ξ) u then
+                        SquareIce.TorusLimit.positiveBoundaryWeight ζ
+                      else 0) =
+                  2 ^ Fintype.card (SquareIce.TorusLimit.AdjacentFreeComponent ξ B v) /
+                    (2 + 2 ^ Fintype.card (SquareIce.TorusLimit.AdjacentFreeComponent ξ B v))) ∧
+              (SquareIce.TorusLimit.ComponentTouches η B (SquareIce.TorusLimit.insertedComponent hins) →
+                ((∑ ζ,
+                      if
+                          (∀ (u : SquareIce.Environment.Torus.Vertex n),
+                              u ≠ v →
+                                SquareIce.TorusLimit.torusHeightAt (↑↑ζ) u =
+                                  SquareIce.TorusLimit.torusHeightAt (↑ξ) u) ∧
+                            ↑ζ = ξ then
+                        SquareIce.TorusLimit.positiveBoundaryWeight ζ
+                      else 0) /
+                    ∑ ζ,
+                      if
+                          ∀ (u : SquareIce.Environment.Torus.Vertex n),
+                            u ≠ v →
+                              SquareIce.TorusLimit.torusHeightAt (↑↑ζ) u =
+                                SquareIce.TorusLimit.torusHeightAt (↑ξ) u then
+                        SquareIce.TorusLimit.positiveBoundaryWeight ζ
+                      else 0) =
+                  2 ^ Fintype.card (SquareIce.TorusLimit.AdjacentFreeComponent ξ B v) /
+                    (1 + 2 ^ Fintype.card (SquareIce.TorusLimit.AdjacentFreeComponent ξ B v)))
+@SquareIce.TorusLimit.profileRatio_eq_environmentRatio : ∀ {n : ℕ} [inst : NeZero n]
+  (B : Set (SquareIce.Environment.Torus.Vertex n))
+  [Nonempty (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (F G : SquareIce.TorusLimit.NonnegativeTorusHeight n → ℝ),
+  ∑ ξ, SquareIce.TorusLimit.positiveBoundaryWeight ξ * G ↑ξ ≠ 0 →
+    (∑ ξ, SquareIce.TorusLimit.positiveBoundaryWeight ξ * F ↑ξ) /
+        ∑ ξ, SquareIce.TorusLimit.positiveBoundaryWeight ξ * G ↑ξ =
+      (∑ ω, F (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω)) /
+        ∑ ω, G (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω)
+@SquareIce.TorusLimit.sum_weight_class : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n},
+  SquareIce.TorusLimit.ProfileInsertion ξ η v →
+    (∀ (u : SquareIce.Environment.Torus.Vertex n),
+        (SquareIce.TorusLimit.torusGraph n).Adj u v → SquareIce.TorusLimit.torusHeightAt (↑ξ) u = 1) →
+      (∃ u, (SquareIce.TorusLimit.torusGraph n).Adj u v) →
+        ∀ (B : Set (SquareIce.Environment.Torus.Vertex n))
+          (hBξ : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u)
+          (hBη : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑η) u),
+          (∑ ζ,
+              if
+                  ∀ (u : SquareIce.Environment.Torus.Vertex n),
+                    u ≠ v → SquareIce.TorusLimit.torusHeightAt (↑↑ζ) u = SquareIce.TorusLimit.torusHeightAt (↑ξ) u then
+                SquareIce.TorusLimit.positiveBoundaryWeight ζ
+              else 0) =
+            SquareIce.TorusLimit.positiveBoundaryWeight ⟨ξ, hBξ⟩ + SquareIce.TorusLimit.positiveBoundaryWeight ⟨η, hBη⟩

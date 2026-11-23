@@ -1,0 +1,126 @@
+originalPP_eq_ppResponseMatrix : originalPP = ppResponseMatrix
+originalQQ_eq_qqResponseMatrix : originalQQ = qqResponseMatrix
+originalPP_quadratic : ∀ (x : Fin 2 → ℝ),
+  x ⬝ᵥ originalPP.mulVec x = 83 / 124 * (x 0 + x 1) ^ 2 + 1519 / 1984 * (x 0 - x 1) ^ 2
+originalQQ_quadratic : ∀ (x : Fin 2 → ℝ),
+  x ⬝ᵥ originalQQ.mulVec x = 1 / 2 * (x 0 + x 1) ^ 2 + 115 / 248 * (x 0 - x 1) ^ 2
+originalPP_rayleigh_lower : ∀ (x : Fin 2 → ℝ), 83 / 62 * (x 0 ^ 2 + x 1 ^ 2) ≤ x ⬝ᵥ originalPP.mulVec x
+originalPP_rayleigh_upper : ∀ (x : Fin 2 → ℝ), x ⬝ᵥ originalPP.mulVec x ≤ 1519 / 992 * (x 0 ^ 2 + x 1 ^ 2)
+originalQQ_rayleigh_lower : ∀ (x : Fin 2 → ℝ), 115 / 124 * (x 0 ^ 2 + x 1 ^ 2) ≤ x ⬝ᵥ originalQQ.mulVec x
+originalQQ_rayleigh_upper : ∀ (x : Fin 2 → ℝ), x ⬝ᵥ originalQQ.mulVec x ≤ x 0 ^ 2 + x 1 ^ 2
+originalPP_rayleigh_sharpness : ![1, 1] ⬝ᵥ originalPP.mulVec ![1, 1] = 83 / 62 * (1 + 1) ∧
+  ![1, -1] ⬝ᵥ originalPP.mulVec ![1, -1] = 1519 / 992 * (1 + 1)
+originalQQ_rayleigh_sharpness : ![1, -1] ⬝ᵥ originalQQ.mulVec ![1, -1] = 115 / 124 * (1 + 1) ∧
+  ![1, 1] ⬝ᵥ originalQQ.mulVec ![1, 1] = 1 + 1
+originalPP_posDef : originalPP.PosDef
+originalQQ_posDef : originalQQ.PosDef
+isotropicPart_eq_quarterTurn_average : ∀ (A : Matrix (Fin 2) (Fin 2) ℝ),
+  A.IsSymm → isotropicPart A = (1 / 2) • (A + quarterTurn.transpose * A * quarterTurn)
+isotropicPart_quadratic : ∀ (A : Matrix (Fin 2) (Fin 2) ℝ) (x : Fin 2 → ℝ),
+  x ⬝ᵥ (isotropicPart A).mulVec x = (A 0 0 + A 1 1) / 2 * (x 0 ^ 2 + x 1 ^ 2)
+@isotropicPart_posDef : ∀ {A : Matrix (Fin 2) (Fin 2) ℝ}, 0 < A 0 0 + A 1 1 → (isotropicPart A).PosDef
+projectedS_eq : projectedS = 248 / 239
+projectedD_eq : projectedD = 188401 / 246016
+isotropicPart_originalPP : isotropicPart originalPP = (projectedS * (1 + projectedD / 2)) • 1
+isotropicPart_originalQQ : isotropicPart originalQQ = projectedS⁻¹ • 1
+one_le_projectedS : 1 ≤ projectedS
+projectedD_pos : 0 < projectedD
+originalPP_ne_isotropicPart : originalPP ≠ isotropicPart originalPP
+originalQQ_ne_isotropicPart : originalQQ ≠ isotropicPart originalQQ
+isotropicPart_originalPP_posDef : (isotropicPart originalPP).PosDef
+isotropicPart_originalQQ_posDef : (isotropicPart originalQQ).PosDef
+projectedS_pos : 0 < projectedS
+ppResponseMatrix_posDef : ppResponseMatrix.PosDef
+ppResponseMatrix_rayleigh_lower : ∀ (x : Fin 2 → ℝ), 83 / 62 * (x 0 ^ 2 + x 1 ^ 2) ≤ x ⬝ᵥ ppResponseMatrix.mulVec x
+qqResponseMatrix_posDef : qqResponseMatrix.PosDef
+qqResponseMatrix_rayleigh_lower : ∀ (x : Fin 2 → ℝ), 115 / 124 * (x 0 ^ 2 + x 1 ^ 2) ≤ x ⬝ᵥ qqResponseMatrix.mulVec x
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPP_eq_ppResponseMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalQQ_eq_qqResponseMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPP_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalQQ_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPP_rayleigh_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPP_rayleigh_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalQQ_rayleigh_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalQQ_rayleigh_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPP_rayleigh_sharpness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalQQ_rayleigh_sharpness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPP_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalQQ_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.isotropicPart_eq_quarterTurn_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.isotropicPart_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.isotropicPart_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.projectedS_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.projectedD_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.isotropicPart_originalPP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.isotropicPart_originalQQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.one_le_projectedS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.projectedD_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPP_ne_isotropicPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalQQ_ne_isotropicPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.isotropicPart_originalPP_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.isotropicPart_originalQQ_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.projectedS_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.ppResponseMatrix_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.ppResponseMatrix_rayleigh_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.qqResponseMatrix_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.qqResponseMatrix_rayleigh_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

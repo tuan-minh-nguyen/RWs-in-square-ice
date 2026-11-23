@@ -1,0 +1,8 @@
+import SquareIce.TorusLimit.TorusHeightHolley
+
+#print axioms SquareIce.TorusLimit.uniform_holley_finset
+#print axioms SquareIce.TorusLimit.mem_exteriorBoundaryFinset
+#print axioms SquareIce.TorusLimit.torusHeight_exteriorBoundary_holley
+#print axioms SquareIce.TorusLimit.zeroWinding_exteriorBoundary_holley
+#print axioms SquareIce.TorusLimit.mem_exteriorBoundaryEnvironmentFinset
+#print axioms SquareIce.TorusLimit.zeroWinding_exteriorBoundary_threshold_holley

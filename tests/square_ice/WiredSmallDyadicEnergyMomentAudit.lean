@@ -1,0 +1,11 @@
+import SquareIce.TorusLimit.WiredSmallDyadicEnergyMoment
+
+#print axioms SquareIce.TorusLimit.sourceSmallDyadicEnergyBound
+#print axioms SquareIce.TorusLimit.sourceSmallDyadicEnergyBound_eq
+#print axioms SquareIce.TorusLimit.pow_two_lt_thirtyTwo_iff_index_le_four
+#print axioms SquareIce.TorusLimit.sourceDyadicEnergy_nonneg
+#print axioms SquareIce.TorusLimit.sourceDyadicEnergy_succ_le_small
+#print axioms SquareIce.TorusLimit.sourceDyadicEnergy_le_small
+#print axioms SquareIce.TorusLimit.sourceDyadicEnergy_le_of_index_le_four
+#print axioms SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_sourceSmallDyadicEnergy_moment_le
+#print axioms SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_sourceSmallDyadicEnergy_first_moment_le

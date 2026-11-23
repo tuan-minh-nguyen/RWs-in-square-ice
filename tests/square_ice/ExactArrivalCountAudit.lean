@@ -1,0 +1,45 @@
+import SquareIce.Probability.ExactArrivalCount
+
+open SquareIce.FullPlaneWalk ArrivalCount
+
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalTime
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCardNN
+#check @SquareIce.FullPlaneWalk.ArrivalCount.GoodPath
+#check @SquareIce.FullPlaneWalk.ArrivalCount.goodPath_of_pos_tendsto
+#check @SquareIce.FullPlaneWalk.ArrivalCount.jumpClock
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrival_set_eq_Iio
+#check @SquareIce.FullPlaneWalk.ArrivalCount.finite_arrival_set
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_eq_jumpClock_count
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCardNN_eq_jumpClock_count
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_eq_natFind
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_eq_zero_iff
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_eq_succ_iff
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_arrivalTime
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_eq_zero_of_neg
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_zero
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCardNN_zero
+#check @SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCardNN_of_gap
+#check @SquareIce.FullPlaneWalk.ArrivalCount.monotone_arrivalNCard
+#check @SquareIce.FullPlaneWalk.ArrivalCount.measurable_arrivalNCard
+#check @SquareIce.FullPlaneWalk.ArrivalCount.isCadlagPath_arrivalNCard_subordinate
+#check @SquareIce.FullPlaneWalk.ArrivalCount.integral_arrivalNCard_subordinate
+
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.goodPath_of_pos_tendsto
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.jumpClock
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.arrival_set_eq_Iio
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.finite_arrival_set
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_eq_jumpClock_count
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCardNN_eq_jumpClock_count
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_eq_natFind
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_eq_zero_iff
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_eq_succ_iff
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_arrivalTime
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_eq_zero_of_neg
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCard_zero
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCardNN_zero
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.arrivalNCardNN_of_gap
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.monotone_arrivalNCard
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.measurable_arrivalNCard
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.isCadlagPath_arrivalNCard_subordinate
+#print axioms SquareIce.FullPlaneWalk.ArrivalCount.integral_arrivalNCard_subordinate

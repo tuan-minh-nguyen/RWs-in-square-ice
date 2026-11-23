@@ -1,0 +1,38 @@
+import SquareIce.Probability.CanonicalArbitraryIntervalLaw
+
+open MeasureTheory ProbabilityTheory Set
+open scoped ENNReal NNReal BigOperators
+
+open SquareIce.FullPlaneWalk.ArrivalPointProcess
+
+set_option pp.universes true in
+#check @iIndepFun_pointMeasure_Ioc_ordered
+set_option pp.universes true in
+#check @ordered_endpoints_of_pairwise_disjoint
+set_option pp.universes true in
+#check @iIndepFun_pointMeasure_Ioc_pairwise_disjoint
+set_option pp.universes true in
+#check @map_pointMeasure_Ioc_pairwise_disjoint
+set_option pp.universes true in
+#check @hasLaw_pointMeasure_Ioc_pairwise_disjoint
+set_option pp.universes true in
+#check @ordered_endpoints_of_pairwise_disjoint_with_top_empty
+set_option pp.universes true in
+#check @hasLaw_pointMeasure_Ioc_any
+set_option pp.universes true in
+#check @iIndepFun_pointMeasure_Ioc
+set_option pp.universes true in
+#check @map_pointMeasure_Ioc
+set_option pp.universes true in
+#check @hasLaw_pointMeasure_Ioc_finset
+
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.iIndepFun_pointMeasure_Ioc_ordered
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.ordered_endpoints_of_pairwise_disjoint
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.iIndepFun_pointMeasure_Ioc_pairwise_disjoint
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.map_pointMeasure_Ioc_pairwise_disjoint
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.hasLaw_pointMeasure_Ioc_pairwise_disjoint
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.ordered_endpoints_of_pairwise_disjoint_with_top_empty
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.hasLaw_pointMeasure_Ioc_any
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.iIndepFun_pointMeasure_Ioc
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.map_pointMeasure_Ioc
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.hasLaw_pointMeasure_Ioc_finset

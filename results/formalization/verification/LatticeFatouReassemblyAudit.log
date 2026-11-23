@@ -1,0 +1,68 @@
+kernelConvolution_cutoffCoefficient_eq_sum : ∀ (K f : TwoIndex → ℂ) (s : Finset TwoIndex) (n : TwoIndex),
+  kernelConvolution (cutoffCoefficient s K) f n = ∑ z ∈ s, K z * f (n - z)
+'SquareIce.Transference.Untruncated.kernelConvolution_cutoffCoefficient_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernelConvolution_eq_tsum_translate : ∀ (K f : TwoIndex → ℂ) (n : TwoIndex),
+  kernelConvolution K f n = ∑' (z : TwoIndex), K z * f (n - z)
+'SquareIce.Transference.Untruncated.kernelConvolution_eq_tsum_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@tendsto_kernelConvolution_cutoffCoefficient : ∀ {p : ℝ≥0∞},
+  p ≠ 0 →
+    ∀ {K : TwoIndex → ℂ},
+      Summable K →
+        ∀ {f : TwoIndex → ℂ},
+          MemLp f p Measure.count →
+            ∀ (n : TwoIndex),
+              Tendsto (fun s => kernelConvolution (cutoffCoefficient s K) f n) atTop (𝓝 (kernelConvolution K f n))
+'SquareIce.Transference.Untruncated.tendsto_kernelConvolution_cutoffCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+tendsto_squareWindow_atTop : Tendsto squareWindow atTop atTop
+'SquareIce.Transference.Untruncated.tendsto_squareWindow_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+hasStrongType_kernelConvolution_of_uniform_squareWindow : ∀ (p : ℝ≥0∞),
+  p ≠ 0 →
+    ∀ {K : TwoIndex → ℂ},
+      Summable K →
+        ∀ {C : ℝ≥0∞},
+          (∀ (N : ℕ),
+              HasStrongType (kernelConvolution (cutoffCoefficient (squareWindow N) K)) p p Measure.count Measure.count
+                C) →
+            HasStrongType (kernelConvolution K) p p Measure.count Measure.count C
+'SquareIce.Transference.Untruncated.hasStrongType_kernelConvolution_of_uniform_squareWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@hasStrongType_kernelConvolution_periodicKernel2_of_uniform_squareWindow : ∀
+  {m mx1 mx2 mx3 my1 my2 my3 mxy1 mxy2 mxy3 : ℝ → ℝ → ℂ},
+  DiscreteMikhlin.PeriodicMixedThird m mx1 mx2 mx3 my1 my2 my3 mxy1 mxy2 mxy3 →
+    ∀ (Cx Cy Cxy : ℝ),
+      (∀ x ∈ uIoc 0 1, ∀ y ∈ uIoc 0 1, ‖mx3 x y‖ ≤ Cx) →
+        (∀ x ∈ uIoc 0 1, ∀ y ∈ uIoc 0 1, ‖my3 x y‖ ≤ Cy) →
+          (∀ x ∈ uIoc 0 1, ∀ y ∈ uIoc 0 1, ‖mxy3 x y‖ ≤ Cxy) →
+            ∀ (p : ℝ≥0∞),
+              p ≠ 0 →
+                ∀ {C : ℝ≥0∞},
+                  (∀ (N : ℕ),
+                      HasStrongType
+                        (kernelConvolution (cutoffCoefficient (squareWindow N) (DiscreteMikhlin.periodicKernel2 m))) p p
+                        Measure.count Measure.count C) →
+                    HasStrongType (kernelConvolution (DiscreteMikhlin.periodicKernel2 m)) p p Measure.count
+                      Measure.count C
+'SquareIce.Transference.Untruncated.hasStrongType_kernelConvolution_periodicKernel2_of_uniform_squareWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@hasStrongType_kernelConvolution_massiveB1A2_of_uniform_squareWindow : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ (p : ℝ≥0∞),
+      p ≠ 0 →
+        ∀ {C : ℝ≥0∞},
+          (∀ (N : ℕ),
+              HasStrongType (kernelConvolution (cutoffCoefficient (squareWindow N) (massiveB1A2Kernel μ))) p p
+                Measure.count Measure.count C) →
+            HasStrongType (kernelConvolution (massiveB1A2Kernel μ)) p p Measure.count Measure.count C
+'SquareIce.Transference.Untruncated.hasStrongType_kernelConvolution_massiveB1A2_of_uniform_squareWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

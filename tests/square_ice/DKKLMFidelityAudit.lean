@@ -1,0 +1,84 @@
+import SquareIce.TorusLimit.DKKLMFidelityAudit
+import SquareIce.Analysis.ActualSmallMassAssembly
+
+#check @SquareIce.MainMomentStatement
+#check @SquareIce.FullPlaneWalk.mainMomentStatement_fullPlane_of_smallMassResponse_actual
+#check @SquareIce.FullPlaneWalk.mainMomentStatement_fullPlane_of_dyadicResponse
+#check @SquareIce.TorusLimit.torus_cluster_eq_of_torus_tendsto
+#check @SquareIce.TorusLimit.balanced_cluster_eq_of_balanced_tendsto
+#check @SquareIce.TorusLimit.zeroWinding_cluster_eq_of_zeroWinding_tendsto
+#check @SquareIce.TorusLimit.allForwardConfiguration
+#check @SquareIce.TorusLimit.ice_allForwardConfiguration
+#check @SquareIce.TorusLimit.allForwardEnvironment
+#check @SquareIce.TorusLimit.allForward_horizontal_columnSum
+#check @SquareIce.TorusLimit.allForward_vertical_rowSum
+#check @SquareIce.TorusLimit.allForward_not_balanced
+#check @SquareIce.TorusLimit.allForward_not_zeroWinding
+#check @SquareIce.TorusLimit.allForward_vertical_period
+#check @SquareIce.TorusLimit.allForward_horizontal_period
+#check @SquareIce.TorusLimit.exists_torus_cluster
+#check @SquareIce.TorusLimit.exists_stationary_reversal_invariant_torus_cluster
+#check @SquareIce.TorusLimit.exists_balanced_cluster
+#check @SquareIce.TorusLimit.exists_stationary_reversal_invariant_balanced_cluster
+#check @SquareIce.TorusLimit.exists_zeroWinding_cluster
+#check @SquareIce.TorusLimit.exists_stationary_reversal_invariant_zeroWinding_cluster
+#check @SquareIce.TorusLimit.log_height_variance_of_cluster
+#check @SquareIce.TorusLimit.balanced_heightSecondMoment_bounds_of_cluster
+#check @SquareIce.TorusLimit.zeroWinding_log_height_variance_of_cluster
+#check @SquareIce.TorusLimit.log_height_variance_of_finiteArrowCylinder_tendsto
+#check @SquareIce.TorusLimit.log_height_variance_of_balanced_mixing
+#check @SquareIce.TorusLimit.log_height_variance_of_twoSector_mixing
+#check @SquareIce.TorusLimit.log_height_variance_of_fullTorusLimit_and_twoSector_mixing
+#check @SquareIce.TorusLimit.torus_tendsto_of_finiteArrowCylinder_tendsto
+#check @SquareIce.TorusLimit.tendsto_atTop_prod_of_finiteArrowCylinder_tendsto
+#check @SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_eq_cond
+#check @SquareIce.TorusLimit.balancedFiniteVolumeMeasure_eq_cond
+#check @SquareIce.TorusLimit.zeroWindingProbability_eq_cond_balancedProbability
+#check @SquareIce.TorusLimit.evenTorusVerticalPeriodProbability_pos
+#check @SquareIce.TorusLimit.balancedHorizontalPeriodProbability_pos
+#check @SquareIce.TorusLimit.one_div_card_le_balancedHorizontalPeriodProbability
+#check @SquareIce.TorusLimit.zeroWindingMeasure_exteriorDLR
+#check @SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw_bind_of_subset
+#check @SquareIce.TorusLimit.zeroWinding_cluster_exterior_integral_mul_eq
+#check @SquareIce.TorusLimit.exists_commonRepresentative_parityExterior_heightDifference
+#check @SquareIce.TorusLimit.zeroWindingHeightDifferenceObservable_parityPoint_ne_zero
+#check @SquareIce.TorusLimit.measurePreserving_transpose_of_zeroWinding_cluster
+#check @SquareIce.ComponentBandBridge.ae_finiteComponent_of_dkklm_radius_tail
+#check @SquareIce.ComponentBandBridge.AEActualBandData.ofDKKLMRadiusTail
+#check @SquareIce.ComponentBandBridge.isOpen_componentRadiusTop_gt
+#check @SquareIce.ComponentBandBridge.measure_componentRadiusTop_gt_le_liminf
+#check @SquareIce.ComponentBandBridge.AEActualBandData.ofArmCompactLimit
+#check @SquareIce.TorusLimit.measure_componentRadiusTop_gt_le_DKKLM_of_tendsto_wired_of_eventual_arm_bound
+#check @SquareIce.TorusLimit.finiteVolume_radiusTail_le_wiredArmTail
+#check @SquareIce.TorusLimit.integral_wired_cappedComponentRadius_pow_le_armSum
+#check @SquareIce.card_pairwiseDisjointCrossingFamily_le
+#check @SquareIce.CrossingFirstMoment.expect_alternating_le_one_sub_inv_pow
+#check @SquareIce.TorusLimit.zeroWinding_expect_alternating_le_one_sub_inv_pow
+#check @SquareIce.CrossingFirstMoment.TwoTorus.hasPlusBranching_two
+#check @SquareIce.CrossingFirstMoment.TwoTorus.zeroWinding_two_leftBoundaryPlusBranching
+#check @SquareIce.CrossingFirstMoment.TwoTorus.zeroWinding_two_expect_alternating_le_one_sub_inv_pow
+
+#print axioms SquareIce.TorusLimit.torus_cluster_eq_of_torus_tendsto
+
+#print axioms SquareIce.TorusLimit.balanced_cluster_eq_of_balanced_tendsto
+
+#print axioms SquareIce.TorusLimit.zeroWinding_cluster_eq_of_zeroWinding_tendsto
+
+#print axioms SquareIce.TorusLimit.allForwardConfiguration
+
+#print axioms SquareIce.TorusLimit.ice_allForwardConfiguration
+
+#print axioms SquareIce.TorusLimit.allForwardEnvironment
+
+#print axioms SquareIce.TorusLimit.allForward_horizontal_columnSum
+
+#print axioms SquareIce.TorusLimit.allForward_vertical_rowSum
+
+#print axioms SquareIce.TorusLimit.allForward_not_balanced
+
+#print axioms SquareIce.TorusLimit.allForward_not_zeroWinding
+
+#print axioms SquareIce.TorusLimit.allForward_vertical_period
+
+#print axioms SquareIce.TorusLimit.allForward_horizontal_period
+

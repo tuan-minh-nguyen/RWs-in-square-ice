@@ -1,0 +1,39 @@
+SquareIce.FullPlaneWalk.massiveResponseTrace (D : StationaryModel) {lambda : ℝ} (hlambda : 0 < lambda) : ℝ
+SquareIce.FullPlaneWalk.exists_mass_ladder_bracket {m : ℕ → ℝ} (N : ℕ) {rho lambda : ℝ} (hm : ∀ (n : ℕ), 0 < m n)
+  (hrho1 : rho ≤ 1) (hratio : ∀ (n : ℕ), rho * m n ≤ m (n + 1)) (hzero : Tendsto m atTop (𝓝 0)) (hlambda : 0 < lambda)
+  (hlambdaN : lambda ≤ m N) : ∃ a b, N ≤ a ∧ N ≤ b ∧ lambda ≤ m a ∧ m b ≤ lambda ∧ rho * m a ≤ m b
+SquareIce.FullPlaneWalk.massiveResponseTrace_mass_sandwich (D : StationaryModel) {rho lambda mu : ℝ}
+  (hlambda : 0 < lambda) (hrho : 0 < rho) (hrho1 : rho ≤ 1) (hmass_lower : rho * lambda ≤ mu)
+  (hmass_upper : mu ≤ lambda) :
+  have hmu := ⋯;
+  rho * massiveResponseTrace D hmu ≤ massiveResponseTrace D hlambda ∧
+    massiveResponseTrace D hlambda ≤ rho⁻¹ * massiveResponseTrace D hmu ∧
+      rho * massiveResponseTrace D hlambda ≤ massiveResponseTrace D hmu ∧
+        massiveResponseTrace D hmu ≤ rho⁻¹ * massiveResponseTrace D hlambda
+SquareIce.FullPlaneWalk.mass_ladder_log_bounds {m : ℕ → ℝ} {a b : ℕ} {lambda : ℝ} (hm : ∀ (n : ℕ), 0 < m n)
+  (hlambda : 0 < lambda) (hlambdaa : lambda ≤ m a) (hblambda : m b ≤ lambda) :
+  √(Real.log lambda⁻¹) ≤ √(Real.log (m b)⁻¹) ∧ √(Real.log (m a)⁻¹) ≤ √(Real.log lambda⁻¹)
+SquareIce.FullPlaneWalk.smallMassMassiveResponseLogBounds_of_sequence (D : StationaryModel) (m : ℕ → ℝ) (N : ℕ)
+  {c C rho : ℝ} (hc : 0 < c) (hC : 0 < C) (hrho : 0 < rho) (hrho1 : rho ≤ 1) (hm : ∀ (n : ℕ), 0 < m n)
+  (hratio : ∀ (n : ℕ), rho * m n ≤ m (n + 1)) (hzero : Tendsto m atTop (𝓝 0))
+  (hdisc :
+    ∀ (n : ℕ),
+      N ≤ n → c * √(Real.log (m n)⁻¹) ≤ massiveResponseTrace D ⋯ ∧ massiveResponseTrace D ⋯ ≤ C * √(Real.log (m n)⁻¹)) :
+  ∃ K lambda0, 1 < K ∧ 0 < lambda0 ∧ SmallMassMassiveResponseLogBounds D K lambda0
+SquareIce.FullPlaneWalk.mainMomentStatement_fullPlane_of_responseSequence (D : StationaryModel)
+  (start : InfiniteVolume.Lattice) (m : ℕ → ℝ) (N : ℕ) {c C rho : ℝ} (hc : 0 < c) (hC : 0 < C) (hrho : 0 < rho)
+  (hrho1 : rho ≤ 1) (hm : ∀ (n : ℕ), 0 < m n) (hratio : ∀ (n : ℕ), rho * m n ≤ m (n + 1))
+  (hzero : Tendsto m atTop (𝓝 0)) (hbridge : FullPlaneLaplaceGreenKuboIdentity D start)
+  (hdisc :
+    ∀ (n : ℕ),
+      N ≤ n → c * √(Real.log (m n)⁻¹) ≤ massiveResponseTrace D ⋯ ∧ massiveResponseTrace D ⋯ ≤ C * √(Real.log (m n)⁻¹)) :
+  MainMomentStatement (fullPlaneAnnealedSecondMoment D start)
+'SquareIce.FullPlaneWalk.exists_mass_ladder_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.massiveResponseTrace_mass_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.mass_ladder_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.smallMassMassiveResponseLogBounds_of_sequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.mainMomentStatement_fullPlane_of_responseSequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,72 @@
+SquareIce.MassiveMultiplier.normSq_massiveNumerator_b1A1 : ∀ (x y : ℝ),
+  Complex.normSq (SquareIce.MassiveMultiplier.massiveNumerator x y) =
+    4 * Real.sin (x / 2) ^ 2 * (4 * Real.sin (y / 2) ^ 2 * (4 * Real.cos (x / 2) ^ 2))
+'SquareIce.MassiveMultiplier.normSq_massiveNumerator_b1A1' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.MassiveMultiplier.norm_massiveNumerator_le_massiveLambda : ∀ (x y : ℝ),
+  ‖SquareIce.MassiveMultiplier.massiveNumerator x y‖ ≤ SquareIce.MassiveMultiplier.massiveLambda x y
+'SquareIce.MassiveMultiplier.norm_massiveNumerator_le_massiveLambda' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.norm_firstMassiveSymbol_le_one : ∀ {μ : ℝ},
+  0 < μ → ∀ (x y : ℝ), ‖SquareIce.MassiveMultiplier.firstMassiveSymbol μ x y‖ ≤ 1
+'SquareIce.MassiveMultiplier.norm_firstMassiveSymbol_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.MassiveMultiplier.norm_massiveB1A1SymbolTorus_le : ∀ {μ : ℝ},
+  0 < μ → ∀ (z : SquareIce.MassiveMultiplier.TwoTorus), ‖SquareIce.MassiveMultiplier.massiveB1A1SymbolTorus μ z‖ ≤ 1
+'SquareIce.MassiveMultiplier.norm_massiveB1A1SymbolTorus_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.MassiveMultiplier.massiveB1A1MultiplierOperator : (μ : ℝ) →
+  0 < μ → ↥(lp (fun x => ℂ) 2) →L[ℂ] ↥(lp (fun x => ℂ) 2)
+SquareIce.MassiveMultiplier.massiveB1A1Kernel : ℝ → SquareIce.MassiveMultiplier.TwoIndex → ℂ
+@SquareIce.MassiveMultiplier.norm_massiveB1A1MultiplierOperator_le : ∀ {μ : ℝ} (hμ : 0 < μ),
+  ‖SquareIce.MassiveMultiplier.massiveB1A1MultiplierOperator μ hμ‖ ≤ 1
+'SquareIce.MassiveMultiplier.norm_massiveB1A1MultiplierOperator_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.massiveB1A1MultiplierOperator_single : ∀ {μ : ℝ} (hμ : 0 < μ)
+  (n m : SquareIce.MassiveMultiplier.TwoIndex),
+  ↑((SquareIce.MassiveMultiplier.massiveB1A1MultiplierOperator μ hμ) (lp.single 2 m 1)) n =
+    SquareIce.MassiveMultiplier.massiveB1A1Kernel μ (n - m)
+'SquareIce.MassiveMultiplier.massiveB1A1MultiplierOperator_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.massiveB1A1Kernel_eq_periodicKernel2 : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ (k : SquareIce.MassiveMultiplier.TwoIndex),
+      SquareIce.MassiveMultiplier.massiveB1A1Kernel μ k =
+        DiscreteMikhlin.periodicKernel2 (SquareIce.MassiveMultiplier.periodicB1A1Coefficient μ) k
+'SquareIce.MassiveMultiplier.massiveB1A1Kernel_eq_periodicKernel2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.summable_massiveB1A1Kernel : ∀ {μ : ℝ},
+  0 < μ → Summable (SquareIce.MassiveMultiplier.massiveB1A1Kernel μ)
+'SquareIce.MassiveMultiplier.summable_massiveB1A1Kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.MassiveMultiplier.reflectedB1A1_eq_massiveB1A1Kernel_reindexed : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ (z : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.reflectedB1A1 μ z =
+        SquareIce.MassiveMultiplier.massiveB1A1Kernel μ ((finTwoArrowEquiv ℤ).symm (-z))
+'SquareIce.MassiveMultiplier.reflectedB1A1_eq_massiveB1A1Kernel_reindexed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.kernelConvolution_massiveB1A1_eq : ∀ {μ : ℝ} (hμ : 0 < μ) (a : ↥(lp (fun x => ℂ) 2))
+  (n : SquareIce.MassiveMultiplier.TwoIndex),
+  SquareIce.MassiveMultiplier.kernelConvolution (SquareIce.MassiveMultiplier.massiveB1A1Kernel μ) (fun m => ↑a m) n =
+    ↑((SquareIce.MassiveMultiplier.massiveB1A1MultiplierOperator μ hμ) a) n
+'SquareIce.MassiveMultiplier.kernelConvolution_massiveB1A1_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.hasStrongType_two_kernelConvolution_massiveB1A1 : ∀ {μ : ℝ},
+  0 < μ →
+    MeasureTheory.HasStrongType
+      (SquareIce.MassiveMultiplier.kernelConvolution (SquareIce.MassiveMultiplier.massiveB1A1Kernel μ)) 2 2
+      MeasureTheory.Measure.count MeasureTheory.Measure.count 1
+'SquareIce.MassiveMultiplier.hasStrongType_two_kernelConvolution_massiveB1A1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.hasWeakType_two_kernelConvolution_massiveB1A1 : ∀ {μ : ℝ},
+  0 < μ →
+    MeasureTheory.HasWeakType
+      (SquareIce.MassiveMultiplier.kernelConvolution (SquareIce.MassiveMultiplier.massiveB1A1Kernel μ)) 2 2
+      MeasureTheory.Measure.count MeasureTheory.Measure.count 1
+'SquareIce.MassiveMultiplier.hasWeakType_two_kernelConvolution_massiveB1A1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

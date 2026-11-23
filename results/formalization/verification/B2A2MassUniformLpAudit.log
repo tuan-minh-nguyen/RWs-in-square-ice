@@ -1,0 +1,119 @@
+SquareIce.MassiveMultiplier.periodicB2A2WeakConstant : ℝ≥0∞
+'SquareIce.MassiveMultiplier.periodicB2A2WeakConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.MassiveMultiplier.periodicB2A2WeakConstantNN : ℝ≥0
+'SquareIce.MassiveMultiplier.periodicB2A2WeakConstantNN' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.MassiveMultiplier.periodicB2A2MassUniformStrongConstant : ℝ≥0∞ → ℝ≥0
+'SquareIce.MassiveMultiplier.periodicB2A2MassUniformStrongConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.hasWeakType_one_one_periodicB2A2Kernel_mass_uniformNN : ∀ {μ : ℝ},
+  0 < μ →
+    HasWeakType (SquareIce.MassiveMultiplier.kernelConvolution (SquareIce.MassiveMultiplier.periodicB2A2Kernel μ)) 1 1
+      Measure.count Measure.count ↑SquareIce.MassiveMultiplier.periodicB2A2WeakConstantNN
+'SquareIce.MassiveMultiplier.hasWeakType_one_one_periodicB2A2Kernel_mass_uniformNN' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.MassiveMultiplier.kernelConvolution_rawAdjointKernel_eq_signedReflection : ∀
+  (K f : SquareIce.MassiveMultiplier.TwoIndex → ℂ) (n : SquareIce.MassiveMultiplier.TwoIndex),
+  SquareIce.MassiveMultiplier.kernelConvolution (SquareIce.MassiveMultiplier.rawAdjointKernel K) f n =
+    SquareIce.MassiveMultiplier.signedReflection
+      (SquareIce.MassiveMultiplier.kernelConvolution K (SquareIce.MassiveMultiplier.signedReflection f)) n
+'SquareIce.MassiveMultiplier.kernelConvolution_rawAdjointKernel_eq_signedReflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.hasWeakType_one_one_rawAdjointKernel_of_primal : ∀
+  {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ℝ≥0∞},
+  HasWeakType (SquareIce.MassiveMultiplier.kernelConvolution K) 1 1 Measure.count Measure.count C →
+    HasWeakType (SquareIce.MassiveMultiplier.kernelConvolution (SquareIce.MassiveMultiplier.rawAdjointKernel K)) 1 1
+      Measure.count Measure.count C
+'SquareIce.MassiveMultiplier.hasWeakType_one_one_rawAdjointKernel_of_primal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.hasWeakType_one_one_rawAdjointKernel_periodicB2A2_mass_uniform : ∀ {μ : ℝ},
+  0 < μ →
+    HasWeakType
+      (SquareIce.MassiveMultiplier.kernelConvolution
+        (SquareIce.MassiveMultiplier.rawAdjointKernel (SquareIce.MassiveMultiplier.periodicB2A2Kernel μ)))
+      1 1 Measure.count Measure.count ↑SquareIce.MassiveMultiplier.periodicB2A2WeakConstantNN
+'SquareIce.MassiveMultiplier.hasWeakType_one_one_rawAdjointKernel_periodicB2A2_mass_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_of_weak_one_one_l2 : ∀
+  {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ℝ≥0},
+  0 < C →
+    Summable K →
+      HasWeakType (SquareIce.MassiveMultiplier.kernelConvolution K) 1 1 Measure.count Measure.count ↑C →
+        HasStrongType (SquareIce.MassiveMultiplier.kernelConvolution K) 2 2 Measure.count Measure.count 1 →
+          ∀ {p : ℝ≥0∞},
+            p ∈ Ioo 1 2 →
+              HasStrongType (SquareIce.MassiveMultiplier.kernelConvolution K) p p Measure.count Measure.count
+                ↑(C_realInterpolation 1 2 1 2 p C 1 1 (SquareIce.MassiveMultiplier.interpolationParameterOneTwo p))
+'SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_of_weak_one_one_l2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_periodicB2A2_mass_uniform_lt_two : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ {p : ℝ≥0∞},
+      p ∈ Ioo 1 2 →
+        HasStrongType (SquareIce.MassiveMultiplier.kernelConvolution (SquareIce.MassiveMultiplier.periodicB2A2Kernel μ))
+          p p Measure.count Measure.count
+          ↑(C_realInterpolation 1 2 1 2 p SquareIce.MassiveMultiplier.periodicB2A2WeakConstantNN 1 1
+              (SquareIce.MassiveMultiplier.interpolationParameterOneTwo p))
+'SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_periodicB2A2_mass_uniform_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.hasStrongType_two_rawAdjointKernel_periodicB2A2 : ∀ {μ : ℝ},
+  0 < μ →
+    HasStrongType
+      (SquareIce.MassiveMultiplier.kernelConvolution
+        (SquareIce.MassiveMultiplier.rawAdjointKernel (SquareIce.MassiveMultiplier.periodicB2A2Kernel μ)))
+      2 2 Measure.count Measure.count 1
+'SquareIce.MassiveMultiplier.hasStrongType_two_rawAdjointKernel_periodicB2A2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.hasStrongType_rawAdjointKernel_periodicB2A2_mass_uniform_lt_two : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ {q : ℝ≥0∞},
+      q ∈ Ioo 1 2 →
+        HasStrongType
+          (SquareIce.MassiveMultiplier.kernelConvolution
+            (SquareIce.MassiveMultiplier.rawAdjointKernel (SquareIce.MassiveMultiplier.periodicB2A2Kernel μ)))
+          q q Measure.count Measure.count
+          ↑(C_realInterpolation 1 2 1 2 q SquareIce.MassiveMultiplier.periodicB2A2WeakConstantNN 1 1
+              (SquareIce.MassiveMultiplier.interpolationParameterOneTwo q))
+'SquareIce.MassiveMultiplier.hasStrongType_rawAdjointKernel_periodicB2A2_mass_uniform_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_periodicB2A2_mass_uniform_two_lt : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ {p : ℝ≥0∞},
+      2 < p →
+        p ≠ ∞ →
+          HasStrongType
+            (SquareIce.MassiveMultiplier.kernelConvolution (SquareIce.MassiveMultiplier.periodicB2A2Kernel μ)) p p
+            Measure.count Measure.count
+            ↑(C_realInterpolation 1 2 1 2 p.conjExponent SquareIce.MassiveMultiplier.periodicB2A2WeakConstantNN 1 1
+                (SquareIce.MassiveMultiplier.interpolationParameterOneTwo p.conjExponent))
+'SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_periodicB2A2_mass_uniform_two_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_periodicB2A2_mass_uniform_all_finite : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ {p : ℝ≥0∞},
+      1 < p →
+        p ≠ ∞ →
+          HasStrongType
+            (SquareIce.MassiveMultiplier.kernelConvolution (SquareIce.MassiveMultiplier.periodicB2A2Kernel μ)) p p
+            Measure.count Measure.count ↑(SquareIce.MassiveMultiplier.periodicB2A2MassUniformStrongConstant p)
+'SquareIce.MassiveMultiplier.hasStrongType_kernelConvolution_periodicB2A2_mass_uniform_all_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.MassiveMultiplier.periodicB2A2WeakConstant_finite : SquareIce.MassiveMultiplier.periodicB2A2WeakConstant ≠ ∞
+'SquareIce.MassiveMultiplier.periodicB2A2WeakConstant_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.MassiveMultiplier.periodicB2A2WeakConstant_pos : 0 < SquareIce.MassiveMultiplier.periodicB2A2WeakConstant
+'SquareIce.MassiveMultiplier.periodicB2A2WeakConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.MassiveMultiplier.coe_periodicB2A2WeakConstantNN : ↑SquareIce.MassiveMultiplier.periodicB2A2WeakConstantNN =
+  SquareIce.MassiveMultiplier.periodicB2A2WeakConstant
+'SquareIce.MassiveMultiplier.coe_periodicB2A2WeakConstantNN' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.MassiveMultiplier.periodicB2A2WeakConstantNN_pos : 0 < SquareIce.MassiveMultiplier.periodicB2A2WeakConstantNN
+'SquareIce.MassiveMultiplier.periodicB2A2WeakConstantNN_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

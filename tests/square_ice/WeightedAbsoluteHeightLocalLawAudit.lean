@@ -1,0 +1,23 @@
+import SquareIce.TorusLimit.WeightedAbsoluteHeightLocalLaw
+
+#print axioms SquareIce.TorusLimit.positiveBoundaryCondition_insertion_of_not_mem
+#print axioms SquareIce.TorusLimit.touches_insertionComponentMap_of_touches
+#print axioms SquareIce.TorusLimit.insertion_component_eq_inserted_of_free_adj
+#print axioms SquareIce.TorusLimit.connectedComponentMk_eq_inserted_of_not_touches
+#print axioms SquareIce.TorusLimit.freeComponent_eq_inserted_of_all_free_adj
+#print axioms SquareIce.TorusLimit.card_freeComponent_inserted_eq_one
+#print axioms SquareIce.TorusLimit.positiveBoundaryWeight_eq_card
+#print axioms SquareIce.TorusLimit.insertionOldProfileAverage
+#print axioms SquareIce.TorusLimit.insertionOldProfileAverage_eq_weight_ratio
+#print axioms SquareIce.TorusLimit.positiveBoundaryWeight_insertion_pair
+#print axioms SquareIce.TorusLimit.insertion_oldProfile_weighted_probability
+#print axioms SquareIce.TorusLimit.insertion_zero_probability_formula
+#print axioms SquareIce.TorusLimit.insertion_oldProfile_average_formula
+#print axioms SquareIce.TorusLimit.insertion_oldProfile_probability_ge_half
+
+#check @SquareIce.TorusLimit.touches_insertionComponentMap_of_touches
+#check @SquareIce.TorusLimit.card_freeComponent_inserted_eq_one
+#check @SquareIce.TorusLimit.positiveBoundaryWeight_insertion_pair
+#check @SquareIce.TorusLimit.insertionOldProfileAverage_eq_weight_ratio
+#check @SquareIce.TorusLimit.insertion_oldProfile_average_formula
+#check @SquareIce.TorusLimit.insertion_oldProfile_probability_ge_half

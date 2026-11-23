@@ -1,0 +1,88 @@
+tiledSkeletonState : (U : CellGrid.Rect) →
+  Environment × GridOffset U → InfiniteVolume.Lattice → (ℕ → Choice) → ℕ → Environment × GridOffset U
+tiledSkeletonProcess : (U : CellGrid.Rect) →
+  Environment × GridOffset U → InfiniteVolume.Lattice → ℕ → (ℕ → Choice) → Environment × GridOffset U
+tiledSkeletonFiltration : InfiniteVolume.Lattice → Filtration ℕ inferInstance
+adapted_tiledSkeletonProcess : ∀ (U : CellGrid.Rect) (a : Environment × GridOffset U) (start : InfiniteVolume.Lattice),
+  Adapted (tiledSkeletonFiltration start) (tiledSkeletonProcess U a start)
+tiledClockSkeletonState : (U : CellGrid.Rect) →
+  Environment × GridOffset U → InfiniteVolume.Lattice → ℕ × (ℕ → Choice) → Environment × GridOffset U
+tiledTimeStateLaw : (U : CellGrid.Rect) →
+  Environment × GridOffset U → InfiniteVolume.Lattice → (t : ℝ) → 0 ≤ t → Measure (Environment × GridOffset U)
+tiledTimeExpectation : (U : CellGrid.Rect) →
+  (Environment × GridOffset U → ℂ) → Environment × GridOffset U → InfiniteVolume.Lattice → (t : ℝ) → 0 ≤ t → ℂ
+integral_tiledTimeStateLaw : ∀ (U : CellGrid.Rect) (Φ : Environment × GridOffset U → ℂ),
+  Measurable Φ →
+    ∀ (a : Environment × GridOffset U) (start : InfiniteVolume.Lattice) (t : ℝ) (ht : 0 ≤ t),
+      ∫ (b : Environment × GridOffset U), Φ b ∂tiledTimeStateLaw U a start t ht = tiledTimeExpectation U Φ a start t ht
+annealed_tiledSkeletonExpectation_stationarity : ∀ (D : StationaryModel) (U : CellGrid.Rect)
+  (Φ : Environment × GridOffset U → ℂ),
+  Measurable Φ →
+    ∀ {B : ℝ},
+      (∀ (a : Environment × GridOffset U), ‖Φ a‖ ≤ B) →
+        ∀ (start : InfiniteVolume.Lattice) (k : ℕ),
+          ∫ (a : Environment × GridOffset U), tiledSkeletonExpectation U Φ a start k ∂jointLaw D U =
+            ∫ (a : Environment × GridOffset U), Φ a ∂jointLaw D U
+annealed_tiledTimeExpectation_stationarity : ∀ (D : StationaryModel) (U : CellGrid.Rect)
+  (Φ : Environment × GridOffset U → ℂ),
+  Measurable Φ →
+    ∀ {B : ℝ},
+      (∀ (a : Environment × GridOffset U), ‖Φ a‖ ≤ B) →
+        ∀ (start : InfiniteVolume.Lattice) (t : ℝ) (ht : 0 ≤ t),
+          ∫ (a : Environment × GridOffset U), tiledTimeExpectation U Φ a start t ht ∂jointLaw D U =
+            ∫ (a : Environment × GridOffset U), Φ a ∂jointLaw D U
+tiledAnnealedOccupation : StationaryModel →
+  (U : CellGrid.Rect) → (Environment × GridOffset U → ℂ) → InfiniteVolume.Lattice → ℝ → ℂ
+tiledAnnealedOccupation_eq : ∀ (D : StationaryModel) (U : CellGrid.Rect) (Φ : Environment × GridOffset U → ℂ),
+  Measurable Φ →
+    ∀ {B : ℝ},
+      (∀ (a : Environment × GridOffset U), ‖Φ a‖ ≤ B) →
+        ∀ (start : InfiniteVolume.Lattice) (T : ℝ),
+          tiledAnnealedOccupation D U Φ start T = T • ∫ (a : Environment × GridOffset U), Φ a ∂jointLaw D U
+tiledBracketComplex : FiniteRangeFaceField →
+  (U : CellGrid.Rect) → (ν : ℝ) → 0 < ν → FiniteCell.Datum2 → Environment × GridOffset U → ℂ
+tiledAnnealedOccupation_bracket_eq_residual_add_error : ∀ (D : StationaryModel) (G : FiniteRangeFaceField)
+  (U : CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : FiniteCell.Datum2) (T : ℝ),
+  tiledAnnealedOccupation D U (tiledBracketComplex G U ν hν P) 0 T =
+    T •
+      (↑(∫ (a : Environment × GridOffset U), ‖localResidual U ν hν (fieldCellFaceData G U a 0) P‖ ^ 2 ∂jointLaw D U) +
+        2 *
+          ↑(∫ (a : Environment × GridOffset U),
+              cellBracketError (localGradient U ν hν (fieldCellFaceData G U a 0) P)
+                (localResidual U ν hν (fieldCellFaceData G U a 0) P) ∂jointLaw D U))
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState' depends on axioms: [propext, Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonProcess' depends on axioms: [propext, Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonFiltration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.adapted_tiledSkeletonProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledClockSkeletonState' depends on axioms: [propext, Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledTimeStateLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledTimeExpectation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.integral_tiledTimeStateLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.annealed_tiledSkeletonExpectation_stationarity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.annealed_tiledTimeExpectation_stationarity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledAnnealedOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledAnnealedOccupation_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledBracketComplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledAnnealedOccupation_bracket_eq_residual_add_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

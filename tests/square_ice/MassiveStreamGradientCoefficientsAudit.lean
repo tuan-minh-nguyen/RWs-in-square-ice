@@ -1,0 +1,16 @@
+import SquareIce.InfiniteVolume.MassiveStreamGradientCoefficients
+
+open SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent
+
+#print axioms phaseComponentLp_comp_streamCorrectorOne
+#print axioms phaseComponentLp_comp_streamCorrectorTwo
+#print axioms phaseComponentLp_streamCorrectorOne_apply
+#print axioms phaseComponentLp_streamCorrectorTwo_apply
+#print axioms phaseFaceMapLp_streamCorrectorOne_apply_eq_tsum
+#print axioms phaseFaceMapLp_streamCorrectorTwo_apply_eq_tsum
+#print axioms summable_streamGradientRealKernelOne
+#print axioms summable_streamGradientRealKernelTwo
+#print axioms norm_phaseFaceMapLp_streamCorrectorOne_le
+#print axioms norm_phaseFaceMapLp_streamCorrectorTwo_le
+#print axioms norm_phaseFaceMapLp_streamCorrectorOne_two_lambda_le
+#print axioms norm_phaseFaceMapLp_streamCorrectorTwo_two_lambda_le

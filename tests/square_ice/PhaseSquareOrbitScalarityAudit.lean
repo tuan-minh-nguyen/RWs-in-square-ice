@@ -1,0 +1,13 @@
+import SquareIce.Components.PhaseSquareOrbitScalarity
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.phaseCentreResponse
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.orbitMean
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.orbitMean_pp01_zero
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.orbitMean_qq01_zero
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.ppOrbitMatrix
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.qqOrbitMatrix
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.ppOrbitMatrix_eq_scalar
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.qqOrbitMatrix_eq_scalar
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.ppOrbitMatrix_eq_scalar_finiteVolume
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.qqOrbitMatrix_eq_scalar_finiteVolume
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.ppOrbitMatrix_eq_scalar_of_torus_cluster
+#print axioms SquareIce.CelisoTranspose.SquareOrbit.qqOrbitMatrix_eq_scalar_of_torus_cluster

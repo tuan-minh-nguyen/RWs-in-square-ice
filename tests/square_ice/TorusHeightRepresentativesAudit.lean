@@ -1,0 +1,23 @@
+import SquareIce.TorusLimit.TorusHeightRepresentatives
+
+#print axioms SquareIce.TorusLimit.valMinAbs_intCast_of_mem
+#print axioms SquareIce.TorusLimit.torusL1Distance_vertexMod_of_two_mul_lt
+#print axioms SquareIce.TorusLimit.torusL1Distance_vertexMod_eventually
+#print axioms SquareIce.TorusLimit.eval_add_zsmul_period
+#print axioms SquareIce.TorusLimit.zeroWinding_height_horizontal_period
+#print axioms SquareIce.TorusLimit.zeroWinding_height_vertical_period
+#print axioms SquareIce.TorusLimit.zeroWinding_height_horizontal_zsmul
+#print axioms SquareIce.TorusLimit.eq_vertexRep_vertexMod_add_periods
+#print axioms SquareIce.TorusLimit.zeroWinding_normalizedHeight_vertexRep
+#print axioms SquareIce.TorusLimit.torusHeight_vertexMod
+#print axioms SquareIce.TorusLimit.heightSecondFunction_periodicLift_eq_torus
+#print axioms SquareIce.TorusLimit.zeroWindingHeightSecondMoment_eq_torusHeightSecondAverage
+#print axioms SquareIce.TorusLimit.abs_eval_add_zsmul_sub_le
+#print axioms SquareIce.TorusLimit.abs_normalizedHeight_sub_le
+#print axioms SquareIce.TorusLimit.abs_torusHeight_sub_le
+#print axioms SquareIce.TorusLimit.torusHeightSecondFunction_le
+#print axioms SquareIce.TorusLimit.torusHeightSecondAverage_le
+
+#check SquareIce.TorusLimit.torusHeight_vertexMod
+#check SquareIce.TorusLimit.torusL1Distance_vertexMod_eventually
+#check SquareIce.TorusLimit.zeroWindingHeightSecondMoment_eq_torusHeightSecondAverage

@@ -1,0 +1,17 @@
+import SquareIce.Analysis.CellGlobalAverage
+
+open scoped BigOperators ENNReal InnerProductSpace Matrix
+open MeasureTheory
+open SquareIce SquareIce.CellGrid SquareIce.FiniteCell
+open SquareIce.InfiniteVolume SquareIce.InfiniteVolume.StationaryCellTrial
+
+#print axioms integral_dotProduct_mulVec
+#print axioms meanCellMatrix4_translate
+#print axioms meanCellMatrix4_isSymm
+#print axioms integral_cellMatrix4_quadratic
+#print axioms meanCellMatrix4_posSemidef
+#print axioms integral_coarseOperator_quadratic_eq_meanCellMatrix4
+#print axioms datumCoordinates_quadratic_blocks
+#print axioms integral_normalized_coarseOperator_quadratic
+#print axioms meanActualBandCellMatrix4_qp_zero
+#print axioms meanActualBandCellMatrix4_pq_zero

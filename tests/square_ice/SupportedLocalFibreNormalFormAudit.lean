@@ -1,0 +1,35 @@
+import SquareIce.TorusLimit.SupportedLocalFibreNormalForm
+
+#print axioms SquareIce.TorusLimit.raisedByTwoTorusHeight
+#print axioms SquareIce.TorusLimit.raisedByTwoNonnegativeTorusHeight
+#print axioms SquareIce.TorusLimit.raisedByTwoNonnegativeTorusHeight_at
+#print axioms SquareIce.TorusLimit.raisedByTwoNonnegativeTorusHeight_at_self
+#print axioms SquareIce.TorusLimit.raisedByTwoNonnegativeTorusHeight_at_of_ne
+#print axioms SquareIce.TorusLimit.vertex_ne_origin_of_positive
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.lowerCandidate
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.upperCandidate
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.lowerCandidate_ne_upperCandidate
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.sample_eq
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.lowerOutside
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.upperOutside
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.lowerRelation
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.mem_iff
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.support
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.lowerMass
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.kernel
+#print axioms SquareIce.TorusLimit.sampledInsertionOfSameOutside
+#print axioms SquareIce.TorusLimit.sampledCommonOfSameOutside
+#print axioms SquareIce.TorusLimit.sampledInsertionOfLower
+#print axioms SquareIce.TorusLimit.sampledInsertionOfUpper
+#print axioms SquareIce.TorusLimit.sampledCommonOfLower
+#print axioms SquareIce.TorusLimit.sampledCommonOfUpper
+#print axioms SquareIce.TorusLimit.SampledDeterministicGeometry.mem_iff
+#print axioms SquareIce.TorusLimit.SampledDeterministicGeometry.kernel
+#print axioms SquareIce.TorusLimit.no_sampledTwoPointFibre_of_singleton
+#print axioms SquareIce.TorusLimit.SampledLocalFibre.kernelFormula
+#print axioms SquareIce.TorusLimit.SampledLocalFibre.kernel
+#print axioms SquareIce.TorusLimit.SampledLocalFibre.deterministic_not_twoPoint
+#print axioms SquareIce.TorusLimit.classifySampledLocalFibre
+#print axioms SquareIce.TorusLimit.classifyAdaptedSampledLocalFibre
+#print axioms SquareIce.TorusLimit.classifyAdaptedSampledLocalFibre_kernel
+#print axioms SquareIce.TorusLimit.SampledTwoPointFibre.toLocal

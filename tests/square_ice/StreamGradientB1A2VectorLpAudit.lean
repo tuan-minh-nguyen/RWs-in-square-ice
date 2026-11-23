@@ -1,0 +1,63 @@
+import SquareIce.Analysis.StreamGradientB1A2VectorLp
+
+open scoped BigOperators ENNReal NNReal
+open MeasureTheory Set
+open SquareIce.MassiveMultiplier.StreamGradientAssembly
+
+-- Full principal types, including all implicit parameters and instance premises.
+#check @latticeKernelConvolution
+#check @scaledReflectedConvolution
+#check @hasStrongType_scaledReflectedConvolution
+#check @hasStrongType_latticeKernelConvolution_of_reindex
+#check @streamGradientKernelTwo_zero_eq_raw
+#check @streamGradientKernelTwo_two_eq_raw
+#check @streamGradientKernelTwo_zero_reindex
+#check @streamGradientKernelTwo_two_reindex
+#check @exists_hasStrongType_streamGradientKernelTwo_zero_all_finite
+#check @exists_hasStrongType_streamGradientKernelTwo_two_all_finite
+#check @streamGradientKernelTwo_b1A2_rows_strong_budget
+#check @b1A2RawStrongConstant
+#check @hasStrongType_kernelConvolution_massiveB1A2_rawStrongConstant
+#check @hasStrongType_streamGradientKernelTwo_zero_all_finite
+#check @hasStrongType_streamGradientKernelTwo_two_all_finite
+#check @streamGradientKernelTwo_b1A2_rows_strong_budget_explicit
+
+#print axioms latticeKernelConvolution
+#print axioms scaledReflectedConvolution
+#print axioms kernelConvolution_reflect
+#print axioms kernelConvolution_translated_reflect
+#print axioms latticeKernelConvolution_reindex
+#print axioms hasStrongType_scaledReflectedConvolution
+#print axioms hasStrongType_latticeKernelConvolution_of_reindex
+#print axioms streamGradientKernelTwo_zero_eq_raw
+#print axioms streamGradientKernelTwo_two_eq_raw
+#print axioms streamGradientKernelTwo_zero_reindex
+#print axioms streamGradientKernelTwo_two_reindex
+#print axioms exists_hasStrongType_streamGradientKernelTwo_zero_all_finite
+#print axioms exists_hasStrongType_streamGradientKernelTwo_two_all_finite
+#print axioms streamGradientKernelTwo_b1A2_rows_strong_budget
+#print axioms b1A2RawStrongConstant
+#print axioms hasStrongType_kernelConvolution_massiveB1A2_rawStrongConstant
+#print axioms hasStrongType_streamGradientKernelTwo_zero_all_finite
+#print axioms hasStrongType_streamGradientKernelTwo_two_all_finite
+#print axioms streamGradientKernelTwo_b1A2_rows_strong_budget_explicit
+
+-- Recheck the scalar analytic input and the existing phase-space response
+-- representation separately from the new raw bounds.
+#check @SquareIce.MassiveMultiplier.exists_hasStrongType_kernelConvolution_massiveB1A2_actual_all_finite
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseComponentLp_comp_streamCorrectorTwo
+#print axioms SquareIce.MassiveMultiplier.exists_hasStrongType_kernelConvolution_massiveB1A2_actual_all_finite
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.phaseComponentLp_comp_streamCorrectorTwo
+
+-- Exhaustive supporting-declaration axiom audit.
+#print axioms measurePreserving_count_of_bijective
+#print axioms rawReflection
+#print axioms measurePreserving_rawReflection
+#print axioms eLpNorm_rawReflection
+#print axioms memLp_rawReflection
+#print axioms kernelConvolution_const_mul
+#print axioms measurePreserving_finTwoArrowEquiv
+#print axioms rawStepZero
+#print axioms rawStepZeroOne
+#print axioms neg_sub_stepZero_reindex
+#print axioms neg_sub_stepZeroOne_reindex

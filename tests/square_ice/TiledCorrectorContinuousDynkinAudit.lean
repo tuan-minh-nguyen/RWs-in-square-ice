@@ -1,0 +1,23 @@
+import SquareIce.Probability.TiledCorrectorContinuousDynkin
+
+open SquareIce.FullPlaneWalk
+
+#check @continuousCorrectedDrift
+#check @continuousCorrectedState
+#check @continuousDynkinInnovation
+#check @continuousDynkinInnovation_eq_raw
+#check @continuousCorrectedProcess
+#check @continuousCorrectedProcess_zero
+#check @isCadlagPath_continuousCorrectedProcess
+#check @continuousCorrectedProcess_eq_sum_dynkinInnovations
+#check @continuousCorrectedProcess_eq_skeleton_add_occupationDefect
+#check @tiledTrial_continuousCorrectedProcess_eq_sum_dynkinInnovations
+#check @isCadlagPath_tiledTrialContinuousCorrectedProcess
+
+#print axioms continuousDynkinInnovation_eq_raw
+#print axioms continuousCorrectedProcess_zero
+#print axioms isCadlagPath_continuousCorrectedProcess
+#print axioms continuousCorrectedProcess_eq_sum_dynkinInnovations
+#print axioms continuousCorrectedProcess_eq_skeleton_add_occupationDefect
+#print axioms tiledTrial_continuousCorrectedProcess_eq_sum_dynkinInnovations
+#print axioms isCadlagPath_tiledTrialContinuousCorrectedProcess

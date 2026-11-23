@@ -1,0 +1,28 @@
+import SquareIce.TorusLimit.TorusPositiveBoundaryLaw
+
+open SquareIce Environment Environment.Torus
+open SquareIce.TorusLimit
+
+#print axioms SquareIce.TorusLimit.absoluteHeightFiberEquiv
+#print axioms SquareIce.TorusLimit.card_absoluteHeightFiber
+#print axioms SquareIce.TorusLimit.boundaryHeightFiberEquiv
+#print axioms SquareIce.TorusLimit.card_boundaryHeightFiber
+#print axioms SquareIce.TorusLimit.sum_boundaryHeightFiber
+#print axioms SquareIce.TorusLimit.positiveBoundaryFiberEquiv
+#print axioms SquareIce.TorusLimit.positiveBoundaryHeightEquiv
+#print axioms SquareIce.TorusLimit.sum_positiveBoundaryHeight
+#print axioms SquareIce.TorusLimit.positiveBoundaryWeight_sum_pos
+#print axioms SquareIce.TorusLimit.positiveBoundaryWeight_sum_pos_of_zeroWinding
+#print axioms SquareIce.TorusLimit.sum_positiveBoundary_abs
+#print axioms SquareIce.TorusLimit.card_positiveBoundaryHeight
+#print axioms SquareIce.TorusLimit.card_positiveBoundaryHeight_cast
+#print axioms SquareIce.TorusLimit.zeroWindingPositiveBoundaryEquiv
+#print axioms SquareIce.TorusLimit.positiveBoundaryZeroWinding_abs_average
+#print axioms SquareIce.TorusLimit.positiveBoundaryZeroWindingMeasure_isProbability
+#print axioms SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_abs
+#print axioms SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_event
+#print axioms SquareIce.TorusLimit.positiveBoundaryZeroWindingNonempty_empty
+
+#check @SquareIce.TorusLimit.positiveBoundaryZeroWinding_abs_average
+#check @SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_abs
+#check @SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_event

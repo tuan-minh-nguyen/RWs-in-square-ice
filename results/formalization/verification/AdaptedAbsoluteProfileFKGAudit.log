@@ -1,0 +1,56 @@
+'SquareIce.TorusLimit.weighted_fkg_of_monotone_of_nonneg_version' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.adaptedProfileSublattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.adaptedProfileDistribLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.adaptedProfile_sup_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.adaptedProfile_inf_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.adaptedProfileWeight_holley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.adaptedProfile_weighted_fkg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.adaptedProfile_normalized_fkg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.adaptedZeroWinding_abs_fkg_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.adaptedProfile_weighted_fkg_of_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.adaptedProfile_normalized_fkg_of_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.adaptedZeroWinding_abs_fkg_integral_of_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.adaptedProfileWeight_holley {n : ℕ} [NeZero n] (D : AdaptedBoundaryData n)
+  (ξ η : AdaptedProfile n D) :
+  adaptedProfileWeight ξ * adaptedProfileWeight η ≤ adaptedProfileWeight (ξ ⊓ η) * adaptedProfileWeight (ξ ⊔ η)
+SquareIce.TorusLimit.adaptedProfile_weighted_fkg {n : ℕ} [NeZero n] (D : AdaptedBoundaryData n)
+  (F G : AdaptedProfile n D → ℝ) (hF₀ : 0 ≤ F) (hG₀ : 0 ≤ G) (hF : Monotone F) (hG : Monotone G) :
+  (∑ ξ, adaptedProfileWeight ξ * F ξ) * ∑ ξ, adaptedProfileWeight ξ * G ξ ≤
+    (∑ ξ, adaptedProfileWeight ξ) * ∑ ξ, adaptedProfileWeight ξ * (F ξ * G ξ)
+SquareIce.TorusLimit.adaptedProfile_normalized_fkg {n : ℕ} [NeZero n] (D : AdaptedBoundaryData n)
+  [Nonempty (AdaptedProfile n D)] (F G : AdaptedProfile n D → ℝ) (hF₀ : 0 ≤ F) (hG₀ : 0 ≤ G) (hF : Monotone F)
+  (hG : Monotone G) :
+  ((∑ ξ, adaptedProfileWeight ξ * F ξ) / ∑ ξ, adaptedProfileWeight ξ) *
+      ((∑ ξ, adaptedProfileWeight ξ * G ξ) / ∑ ξ, adaptedProfileWeight ξ) ≤
+    (∑ ξ, adaptedProfileWeight ξ * (F ξ * G ξ)) / ∑ ξ, adaptedProfileWeight ξ
+SquareIce.TorusLimit.adaptedZeroWinding_abs_fkg_integral {n : ℕ} [NeZero n] (D : AdaptedBoundaryData n)
+  [Nonempty (AdaptedZeroWindingEnvironment n D)] (F G : NonnegativeTorusHeight n → ℝ) (hF₀ : 0 ≤ F) (hG₀ : 0 ≤ G)
+  (hF : Monotone F) (hG : Monotone G) :
+  (∫ (ω : AdaptedZeroWindingEnvironment n D), F (adaptedEnvironmentAbsoluteHeight ω) ∂adaptedZeroWindingMeasure n D) *
+      ∫ (ω : AdaptedZeroWindingEnvironment n D), G (adaptedEnvironmentAbsoluteHeight ω) ∂adaptedZeroWindingMeasure n D ≤
+    ∫ (ω : AdaptedZeroWindingEnvironment n D),
+      F (adaptedEnvironmentAbsoluteHeight ω) * G (adaptedEnvironmentAbsoluteHeight ω) ∂adaptedZeroWindingMeasure n D
+SquareIce.TorusLimit.adaptedProfile_weighted_fkg_of_monotone {n : ℕ} [NeZero n] (D : AdaptedBoundaryData n)
+  (F G : AdaptedProfile n D → ℝ) (hF : Monotone F) (hG : Monotone G) :
+  (∑ ξ, adaptedProfileWeight ξ * F ξ) * ∑ ξ, adaptedProfileWeight ξ * G ξ ≤
+    (∑ ξ, adaptedProfileWeight ξ) * ∑ ξ, adaptedProfileWeight ξ * (F ξ * G ξ)
+SquareIce.TorusLimit.adaptedProfile_normalized_fkg_of_monotone {n : ℕ} [NeZero n] (D : AdaptedBoundaryData n)
+  [Nonempty (AdaptedProfile n D)] (F G : AdaptedProfile n D → ℝ) (hF : Monotone F) (hG : Monotone G) :
+  ((∑ ξ, adaptedProfileWeight ξ * F ξ) / ∑ ξ, adaptedProfileWeight ξ) *
+      ((∑ ξ, adaptedProfileWeight ξ * G ξ) / ∑ ξ, adaptedProfileWeight ξ) ≤
+    (∑ ξ, adaptedProfileWeight ξ * (F ξ * G ξ)) / ∑ ξ, adaptedProfileWeight ξ
+SquareIce.TorusLimit.adaptedZeroWinding_abs_fkg_integral_of_monotone {n : ℕ} [NeZero n] (D : AdaptedBoundaryData n)
+  [Nonempty (AdaptedZeroWindingEnvironment n D)] (F G : NonnegativeTorusHeight n → ℝ) (hF : Monotone F)
+  (hG : Monotone G) :
+  (∫ (ω : AdaptedZeroWindingEnvironment n D), F (adaptedEnvironmentAbsoluteHeight ω) ∂adaptedZeroWindingMeasure n D) *
+      ∫ (ω : AdaptedZeroWindingEnvironment n D), G (adaptedEnvironmentAbsoluteHeight ω) ∂adaptedZeroWindingMeasure n D ≤
+    ∫ (ω : AdaptedZeroWindingEnvironment n D),
+      F (adaptedEnvironmentAbsoluteHeight ω) * G (adaptedEnvironmentAbsoluteHeight ω) ∂adaptedZeroWindingMeasure n D

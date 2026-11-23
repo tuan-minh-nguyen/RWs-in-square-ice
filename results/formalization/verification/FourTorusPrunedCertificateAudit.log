@@ -1,0 +1,42 @@
+fourIndices : Unit → InfiniteVolume.Lattice
+fourTarget : InfiniteVolume.Lattice
+card_legalPlus_four : (legalPlus fourIndices ∅ ()).card = 228
+card_legalMinus_four : (legalMinus fourIndices ∅ ()).card = 228
+card_legalCylinder_four : (legalCylinder fourIndices ∅ ()).card = 456
+mem_prunedData_iff_mem_allData : ∀ (d : FourData), d ∈ prunedData ↔ d ∈ allData
+mem_legalTargetDataList_iff : ∀ (d : FourData), d ∈ legalTargetDataList ↔ d ∈ prunedData ∧ d.LegalTargetData
+legalPlusFourEquiv : ↥(legalPlus fourIndices ∅ ()) ≃ ↥legalPlusDataList.toFinset
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_prunedData_iff_mem_allData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.torusHeightFourEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.legalCenter_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_legalTargetDataList_iff' depends on axioms: [propext,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_legalPlus_four_iff_dataOf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.legalPlusFourEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.legalPlusDataList_certificate' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_legalPlus_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_legalMinus_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.fourIndices_orbitSeparated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.fourTarget_even' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_legalCylinder_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.legalCylinder_four_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

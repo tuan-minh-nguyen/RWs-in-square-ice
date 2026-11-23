@@ -1,0 +1,55 @@
+SquareIce.FullPlaneWalk.DeterministicTime.stoppedValue_completedJumpRawProcess_eq_canonicalCount : ∀
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    ∀ (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+      (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+      MeasureTheory.stoppedValue (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start)
+          (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter ↑s) z =
+        SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start
+          (SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s z.1 + 1) z
+'SquareIce.FullPlaneWalk.DeterministicTime.stoppedValue_completedJumpRawProcess_eq_canonicalCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.DeterministicTime.integrable_completedJumpRawProcess_atCanonicCount : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  MeasureTheory.Integrable
+    (fun z =>
+      SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start
+        (SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s z.1 + 1) z)
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.DeterministicTime.integrable_completedJumpRawProcess_atCanonicCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.DeterministicTime.integral_completedJumpRawProcess_atCanonicCount : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+      SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start
+        (SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s z.1 + 1)
+        z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+    0
+'SquareIce.FullPlaneWalk.DeterministicTime.integral_completedJumpRawProcess_atCanonicCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.DeterministicTime.integrable_realized_continuousCorrectedProcess : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  MeasureTheory.Integrable
+    (fun z =>
+      SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2
+        ↑s)
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.DeterministicTime.integrable_realized_continuousCorrectedProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.DeterministicTime.integral_realized_continuousCorrectedProcess : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+      SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2
+        ↑s ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+    0
+'SquareIce.FullPlaneWalk.DeterministicTime.integral_realized_continuousCorrectedProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

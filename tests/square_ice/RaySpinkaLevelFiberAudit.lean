@@ -1,0 +1,18 @@
+import SquareIce.Probability.RaySpinkaLevelFiber
+
+#print axioms SquareIce.RaySpinka.cast_reflectHeightWithin
+#print axioms SquareIce.RaySpinka.regionLevelReflect_proper
+#print axioms SquareIce.RaySpinka.levelReflectedColoring_reflected
+#print axioms SquareIce.RaySpinka.levelReflectionOrSelf_involution
+#print axioms SquareIce.RaySpinka.colorIncrement_regionLevelReflect_of_ne
+#print axioms SquareIce.RaySpinka.pathHeightFrom_regionLevelReflect
+#print axioms SquareIce.RaySpinka.pathHeightSign_levelReflected
+#print axioms SquareIce.RaySpinka.uniformOfFintype_map_equiv
+#print axioms SquareIce.RaySpinka.levelExtensionReflection
+#print axioms SquareIce.RaySpinka.levelExtensionUniformLaw_map_reflection
+#print axioms SquareIce.RaySpinka.levelFiberLaw_map_reflection
+#print axioms SquareIce.RaySpinka.levelExtension_sign_average_true
+#print axioms SquareIce.RaySpinka.levelRegionHeightExplorationSign
+#print axioms SquareIce.RaySpinka.levelRegion_pathSign_fiber_probability_true
+#print axioms SquareIce.RaySpinka.levelRegionEssentialExplorationSign
+#print axioms SquareIce.RaySpinka.levelRegion_essential_history_factorization

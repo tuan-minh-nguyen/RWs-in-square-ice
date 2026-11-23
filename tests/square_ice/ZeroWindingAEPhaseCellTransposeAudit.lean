@@ -1,0 +1,26 @@
+import SquareIce.TorusLimit.ZeroWindingAEPhaseCellTranspose
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+
+#check @SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel
+#print axioms SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel
+
+#check @SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel_pi
+#print axioms SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel_pi
+
+#check @SquareIce.TorusLimit.centreResponse_phaseTransposedData_zeroWindingFiniteVolume
+#print axioms SquareIce.TorusLimit.centreResponse_phaseTransposedData_zeroWindingFiniteVolume
+
+#check @SquareIce.TorusLimit.centreResponse_phaseTransposedData_zeroWinding_cluster
+#print axioms SquareIce.TorusLimit.centreResponse_phaseTransposedData_zeroWinding_cluster
+
+#check @SquareIce.TorusLimit.sameMarked_response_iff_original_transpose_covariance_zeroWinding_cluster
+#print axioms SquareIce.TorusLimit.sameMarked_response_iff_original_transpose_covariance_zeroWinding_cluster
+
+-- The two accepted-overlay premises specialized by the new theorems.
+#check @SquareIce.TorusLimit.measurePreserving_transpose_zeroWindingFiniteVolume
+#print axioms SquareIce.TorusLimit.measurePreserving_transpose_zeroWindingFiniteVolume
+
+#check @SquareIce.TorusLimit.measurePreserving_transpose_of_zeroWinding_cluster
+#print axioms SquareIce.TorusLimit.measurePreserving_transpose_of_zeroWinding_cluster

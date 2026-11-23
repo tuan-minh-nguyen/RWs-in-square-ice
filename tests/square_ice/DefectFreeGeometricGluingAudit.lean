@@ -1,0 +1,8 @@
+import SquareIce.InfiniteVolume.DefectFreeGeometricGluing
+
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.fullFaceA_tiledGradientData
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.fullFaceB_tiledGradientData
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.tiledLocalStreamData_eq_fullStreamData
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.fullStreamResidualDefect_eq_zero
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.tiled_fullStream_residual
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.tiled_residual_z

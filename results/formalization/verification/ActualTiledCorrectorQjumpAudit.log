@@ -1,0 +1,168 @@
+def SquareIce.FullPlaneWalk.environmentFourthMoment : SquareIce.InfiniteVolume.StationaryModel →
+  (SquareIce.Environment → WithLp 2 (ℝ × ℝ)) → ℝ :=
+fun D u => ∫ (ω : SquareIce.Environment), ‖u ω‖ ^ 4 ∂D.π
+def SquareIce.FullPlaneWalk.quenchedSkeletonCorrectorFourthJumpMoment : (SquareIce.Environment → WithLp 2 (ℝ × ℝ)) →
+  SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → ℕ → ℝ :=
+fun u ω start N =>
+  ∫ (C : ℕ → SquareIce.FullPlaneWalk.Choice),
+    SquareIce.FullPlaneWalk.correctorFourthJumpEnergy u ω start (N, C) ∂SquareIce.FullPlaneWalk.skeletonLaw ω start
+def SquareIce.FullPlaneWalk.annealedSkeletonCorrectorFourthJumpMoment : SquareIce.InfiniteVolume.StationaryModel →
+  (SquareIce.Environment → WithLp 2 (ℝ × ℝ)) → SquareIce.InfiniteVolume.Lattice → ℕ → ℝ :=
+fun D u start N =>
+  ∫ (ω : SquareIce.Environment), SquareIce.FullPlaneWalk.quenchedSkeletonCorrectorFourthJumpMoment u ω start N ∂D.π
+def SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectorFourthJumpMoment : SquareIce.InfiniteVolume.StationaryModel →
+  (SquareIce.Environment → WithLp 2 (ℝ × ℝ)) → SquareIce.InfiniteVolume.Lattice → ℝ → ℝ :=
+fun D u start t =>
+  ∫ (ω : SquareIce.Environment), SquareIce.FullPlaneWalk.fullPlaneQuenchedCorrectorFourthJumpMoment u ω start t ∂D.π
+def SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment : SquareIce.InfiniteVolume.StationaryModel →
+  (SquareIce.Environment → WithLp 2 (ℝ × ℝ)) → SquareIce.InfiniteVolume.Lattice → ℝ → ℝ :=
+fun D u start t =>
+  ∫ (ω : SquareIce.Environment), SquareIce.FullPlaneWalk.fullPlaneQuenchedCorrectedFourthJumpMoment u ω start t ∂D.π
+def SquareIce.FullPlaneWalk.qpaperNormalization : ℝ → ℝ → ℝ :=
+fun T s => √(T * s)
+SquareIce.FullPlaneWalk.annealed_environmentSeen_fourth : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)),
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ (start : SquareIce.InfiniteVolume.Lattice) (k : ℕ),
+            ∫ (ω : SquareIce.Environment),
+                ∫ (C : ℕ → SquareIce.FullPlaneWalk.Choice),
+                  ‖u (SquareIce.FullPlaneWalk.environmentSeen ω start C k)‖ ^
+                    4 ∂SquareIce.FullPlaneWalk.skeletonLaw ω start ∂D.π =
+              ∫ (ω : SquareIce.Environment), ‖u ω‖ ^ 4 ∂D.π
+SquareIce.FullPlaneWalk.annealedSkeletonCorrectorFourthJumpMoment_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ (start : SquareIce.InfiniteVolume.Lattice) (N : ℕ),
+            SquareIce.FullPlaneWalk.annealedSkeletonCorrectorFourthJumpMoment D u start N ≤
+              16 * ↑N * SquareIce.FullPlaneWalk.environmentFourthMoment D u
+SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectorFourthJumpMoment_eq_clockIntegral : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ (start : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+            SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectorFourthJumpMoment D u start t =
+              ∫ (N : ℕ),
+                SquareIce.FullPlaneWalk.annealedSkeletonCorrectorFourthJumpMoment D u start
+                  N ∂ProbabilityTheory.poissonMeasure
+                  (SquareIce.FullPlaneWalk.clockRate (SquareIce.TorusWalk.timeCut t) ⋯)
+SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectorFourthJumpMoment_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ (start : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+            SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectorFourthJumpMoment D u start t ≤
+              32 * SquareIce.TorusWalk.timeCut t * SquareIce.FullPlaneWalk.environmentFourthMoment D u
+SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ (start : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+            SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D u start t ≤
+              16 * SquareIce.TorusWalk.timeCut t +
+                256 * SquareIce.TorusWalk.timeCut t * SquareIce.FullPlaneWalk.environmentFourthMoment D u
+SquareIce.FullPlaneWalk.fullPlaneAnnealedTiledTrialCorrectedFourthJumpMoment_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P Q : SquareIce.FiniteCell.Datum2)
+  (start : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+  SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D
+      (SquareIce.FullPlaneWalk.tiledTrialVector D G U ν hν P Q) start t ≤
+    16 * SquareIce.TorusWalk.timeCut t +
+      256 * SquareIce.TorusWalk.timeCut t *
+        SquareIce.FullPlaneWalk.environmentFourthMoment D (SquareIce.FullPlaneWalk.tiledTrialVector D G U ν hν P Q)
+SquareIce.FullPlaneWalk.tendsto_normalized_fullPlaneAnnealedCorrectedFourthJumpMoment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (U : ℕ → SquareIce.Environment → WithLp 2 (ℝ × ℝ)) (B : ℕ → ℝ),
+  (∀ (n : ℕ), Measurable (U n)) →
+    (∀ (n : ℕ), 0 ≤ B n) →
+      (∀ (n : ℕ) (ω : SquareIce.Environment), ‖U n ω‖ ≤ B n) →
+        ∀ (start : SquareIce.InfiniteVolume.Lattice) (T a : ℕ → ℝ) {s : ℝ},
+          (∀ (n : ℕ), 0 ≤ T n) →
+            0 ≤ s →
+              Filter.Tendsto (fun n => T n / a n ^ 4) Filter.atTop (nhds 0) →
+                Filter.Tendsto (fun n => T n * SquareIce.FullPlaneWalk.environmentFourthMoment D (U n) / a n ^ 4)
+                    Filter.atTop (nhds 0) →
+                  Filter.Tendsto
+                    (fun n =>
+                      SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D (U n) start (T n * s) /
+                        a n ^ 4)
+                    Filter.atTop (nhds 0)
+SquareIce.FullPlaneWalk.summable_normalized_fullPlaneAnnealedCorrectedFourthJumpMoment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (U : ℕ → SquareIce.Environment → WithLp 2 (ℝ × ℝ)) (B : ℕ → ℝ),
+  (∀ (n : ℕ), Measurable (U n)) →
+    (∀ (n : ℕ), 0 ≤ B n) →
+      (∀ (n : ℕ) (ω : SquareIce.Environment), ‖U n ω‖ ≤ B n) →
+        ∀ (start : SquareIce.InfiniteVolume.Lattice) (T a : ℕ → ℝ) {s : ℝ},
+          (∀ (n : ℕ), 0 ≤ T n) →
+            0 ≤ s →
+              (Summable fun n => T n / a n ^ 4) →
+                (Summable fun n => T n * SquareIce.FullPlaneWalk.environmentFourthMoment D (U n) / a n ^ 4) →
+                  Summable fun n =>
+                    SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D (U n) start (T n * s) / a n ^ 4
+@SquareIce.FullPlaneWalk.qpaperNormalization_pow_four : ∀ {T s : ℝ},
+  0 ≤ T → 0 ≤ s → SquareIce.FullPlaneWalk.qpaperNormalization T s ^ 4 = (T * s) ^ 2
+SquareIce.FullPlaneWalk.normalized_fullPlaneAnnealedCorrectedFourthJumpMoment_qpaper_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ (start : SquareIce.InfiniteVolume.Lattice) {T s m : ℝ},
+            0 < T →
+              0 < s →
+                0 ≤ m →
+                  SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D u start (T * m) /
+                      SquareIce.FullPlaneWalk.qpaperNormalization T s ^ 4 ≤
+                    16 * m / (T * s ^ 2) + 256 * m * SquareIce.FullPlaneWalk.environmentFourthMoment D u / (T * s ^ 2)
+SquareIce.FullPlaneWalk.summable_normalized_fullPlaneAnnealedCorrectedFourthJumpMoment_qpaper_dyadic : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (U : ℕ → SquareIce.Environment → WithLp 2 (ℝ × ℝ)) (B : ℕ → ℝ),
+  (∀ (n : ℕ), Measurable (U n)) →
+    (∀ (n : ℕ), 0 ≤ B n) →
+      (∀ (n : ℕ) (ω : SquareIce.Environment), ‖U n ω‖ ≤ B n) →
+        ∀ (start : SquareIce.InfiniteVolume.Lattice) (s : ℕ → ℝ) {m : ℝ},
+          0 ≤ m →
+            (∀ (n : ℕ), 0 < s n) →
+              (Summable fun n => 1 / (2 ^ n * s n ^ 2)) →
+                (Summable fun n => SquareIce.FullPlaneWalk.environmentFourthMoment D (U n) / (2 ^ n * s n ^ 2)) →
+                  Summable fun n =>
+                    SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D (U n) start (2 ^ n * m) /
+                      SquareIce.FullPlaneWalk.qpaperNormalization (2 ^ n) (s n) ^ 4
+'SquareIce.FullPlaneWalk.annealed_environmentSeen_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.annealedSkeletonCorrectorFourthJumpMoment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectorFourthJumpMoment_eq_clockIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectorFourthJumpMoment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.fullPlaneAnnealedTiledTrialCorrectedFourthJumpMoment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.tendsto_normalized_fullPlaneAnnealedCorrectedFourthJumpMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.summable_normalized_fullPlaneAnnealedCorrectedFourthJumpMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.qpaperNormalization_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.normalized_fullPlaneAnnealedCorrectedFourthJumpMoment_qpaper_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.summable_normalized_fullPlaneAnnealedCorrectedFourthJumpMoment_qpaper_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

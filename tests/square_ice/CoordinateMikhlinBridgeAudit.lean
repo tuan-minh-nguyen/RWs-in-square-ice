@@ -1,0 +1,97 @@
+import SquareIce.Analysis.CoordinateMikhlinBridge
+
+open DiscreteMikhlin.EuclideanBridge
+
+-- Full signatures for every public declaration introduced by the module.
+#check @DiscreteMikhlin.EuclideanBridge.Euclidean
+#check @DiscreteMikhlin.EuclideanBridge.InvariantBound
+#check @DiscreteMikhlin.EuclideanBridge.InvariantCondition
+#check @DiscreteMikhlin.EuclideanBridge.CoordinateCondition
+#check @DiscreteMikhlin.EuclideanBridge.norm_multilinear_le_of_coordinate_bound
+#check @DiscreteMikhlin.EuclideanBridge.invariantBound_of_coordinateCondition_orderwise
+#check @DiscreteMikhlin.EuclideanBridge.invariantCondition_of_coordinateCondition
+#check @DiscreteMikhlin.EuclideanBridge.planar_invariantCondition_of_coordinateCondition
+#check @DiscreteMikhlin.EuclideanBridge.planar_third_invariantCondition_of_coordinateCondition
+#check @DiscreteMikhlin.EuclideanBridge.InvariantConditionOn
+#check @DiscreteMikhlin.EuclideanBridge.CoordinateConditionOn
+#check @DiscreteMikhlin.EuclideanBridge.invariantConditionOn_of_coordinateConditionOn_orderwise
+#check @DiscreteMikhlin.EuclideanBridge.invariantConditionOn_of_coordinateConditionOn
+#check @DiscreteMikhlin.EuclideanBridge.planeToProd
+#check @DiscreteMikhlin.EuclideanBridge.ofCurried
+#check @DiscreteMikhlin.EuclideanBridge.ofCurried_apply
+#check @DiscreteMikhlin.EuclideanBridge.contDiff_ofCurried
+#check @DiscreteMikhlin.EuclideanBridge.HasFDerivAt.translate_of_period
+#check @DiscreteMikhlin.EuclideanBridge.not_invariantBound_one_of_periodic_direction
+#check @DiscreteMikhlin.EuclideanBridge.not_coordinateCondition_of_periodic_direction
+#check @DiscreteMikhlin.EuclideanBridge.mass_le_massiveWalkPeriodicDenominator
+#check @DiscreteMikhlin.EuclideanBridge.norm_massiveWalkPeriodicSymbol
+#check @DiscreteMikhlin.EuclideanBridge.norm_massiveWalkPeriodicSymbol_le
+#check @DiscreteMikhlin.EuclideanBridge.massScaledWalkSymbol
+#check @DiscreteMikhlin.EuclideanBridge.norm_massScaledWalkSymbol_le
+#check @DiscreteMikhlin.EuclideanBridge.contDiff_massScaledWalkSymbol
+#check @DiscreteMikhlin.EuclideanBridge.coordinateCondition_zero_massiveWalk
+#check @DiscreteMikhlin.EuclideanBridge.coordinateCondition_zero_massScaledWalk
+#check @DiscreteMikhlin.EuclideanBridge.plane_norm_eq_frequencyRadius
+#check @DiscreteMikhlin.EuclideanBridge.contDiff_firstMassiveSymbol
+#check @DiscreteMikhlin.EuclideanBridge.planeToProd_basis_zero
+#check @DiscreteMikhlin.EuclideanBridge.planeToProd_basis_one
+#check @DiscreteMikhlin.EuclideanBridge.iteratedFDeriv_one_ofCurried_basis_zero
+#check @DiscreteMikhlin.EuclideanBridge.iteratedFDeriv_one_ofCurried_basis_one
+#check @DiscreteMikhlin.EuclideanBridge.partialX_firstMassiveSymbol
+#check @DiscreteMikhlin.EuclideanBridge.partialY_firstMassiveSymbol
+#check @DiscreteMikhlin.EuclideanBridge.firstMassiveC0
+#check @DiscreteMikhlin.EuclideanBridge.firstMassiveC1
+#check @DiscreteMikhlin.EuclideanBridge.fundamentalSquare
+#check @DiscreteMikhlin.EuclideanBridge.plane_coordinates_ne_zero
+#check @DiscreteMikhlin.EuclideanBridge.coordinateConditionOn_one_firstMassiveSymbol
+#check @DiscreteMikhlin.EuclideanBridge.invariantConditionOn_one_firstMassiveSymbol
+#check @DiscreteMikhlin.EuclideanBridge.invariantCondition_zero_massScaledWalk
+
+-- Independent kernel-dependency review for every public declaration.
+#print axioms DiscreteMikhlin.EuclideanBridge.Euclidean
+#print axioms DiscreteMikhlin.EuclideanBridge.InvariantBound
+#print axioms DiscreteMikhlin.EuclideanBridge.InvariantCondition
+#print axioms DiscreteMikhlin.EuclideanBridge.CoordinateCondition
+#print axioms DiscreteMikhlin.EuclideanBridge.norm_multilinear_le_of_coordinate_bound
+#print axioms DiscreteMikhlin.EuclideanBridge.invariantBound_of_coordinateCondition_orderwise
+#print axioms DiscreteMikhlin.EuclideanBridge.invariantCondition_of_coordinateCondition
+#print axioms DiscreteMikhlin.EuclideanBridge.planar_invariantCondition_of_coordinateCondition
+#print axioms DiscreteMikhlin.EuclideanBridge.planar_third_invariantCondition_of_coordinateCondition
+#print axioms DiscreteMikhlin.EuclideanBridge.InvariantConditionOn
+#print axioms DiscreteMikhlin.EuclideanBridge.CoordinateConditionOn
+#print axioms DiscreteMikhlin.EuclideanBridge.invariantConditionOn_of_coordinateConditionOn_orderwise
+#print axioms DiscreteMikhlin.EuclideanBridge.invariantConditionOn_of_coordinateConditionOn
+#print axioms DiscreteMikhlin.EuclideanBridge.planeToProd
+#print axioms DiscreteMikhlin.EuclideanBridge.ofCurried
+#print axioms DiscreteMikhlin.EuclideanBridge.ofCurried_apply
+#print axioms DiscreteMikhlin.EuclideanBridge.contDiff_ofCurried
+#print axioms DiscreteMikhlin.EuclideanBridge.HasFDerivAt.translate_of_period
+#print axioms DiscreteMikhlin.EuclideanBridge.not_invariantBound_one_of_periodic_direction
+#print axioms DiscreteMikhlin.EuclideanBridge.not_coordinateCondition_of_periodic_direction
+#print axioms DiscreteMikhlin.EuclideanBridge.mass_le_massiveWalkPeriodicDenominator
+#print axioms DiscreteMikhlin.EuclideanBridge.norm_massiveWalkPeriodicSymbol
+#print axioms DiscreteMikhlin.EuclideanBridge.norm_massiveWalkPeriodicSymbol_le
+#print axioms DiscreteMikhlin.EuclideanBridge.massScaledWalkSymbol
+#print axioms DiscreteMikhlin.EuclideanBridge.norm_massScaledWalkSymbol_le
+#print axioms DiscreteMikhlin.EuclideanBridge.contDiff_massScaledWalkSymbol
+#print axioms DiscreteMikhlin.EuclideanBridge.coordinateCondition_zero_massiveWalk
+#print axioms DiscreteMikhlin.EuclideanBridge.coordinateCondition_zero_massScaledWalk
+#print axioms DiscreteMikhlin.EuclideanBridge.plane_norm_eq_frequencyRadius
+#print axioms DiscreteMikhlin.EuclideanBridge.contDiff_firstMassiveSymbol
+#print axioms DiscreteMikhlin.EuclideanBridge.planeToProd_basis_zero
+#print axioms DiscreteMikhlin.EuclideanBridge.planeToProd_basis_one
+#print axioms DiscreteMikhlin.EuclideanBridge.iteratedFDeriv_one_ofCurried_basis_zero
+#print axioms DiscreteMikhlin.EuclideanBridge.iteratedFDeriv_one_ofCurried_basis_one
+#print axioms DiscreteMikhlin.EuclideanBridge.partialX_firstMassiveSymbol
+#print axioms DiscreteMikhlin.EuclideanBridge.partialY_firstMassiveSymbol
+#print axioms DiscreteMikhlin.EuclideanBridge.firstMassiveC0
+#print axioms DiscreteMikhlin.EuclideanBridge.firstMassiveC1
+#print axioms DiscreteMikhlin.EuclideanBridge.fundamentalSquare
+#print axioms DiscreteMikhlin.EuclideanBridge.plane_coordinates_ne_zero
+#print axioms DiscreteMikhlin.EuclideanBridge.coordinateConditionOn_one_firstMassiveSymbol
+#print axioms DiscreteMikhlin.EuclideanBridge.invariantConditionOn_one_firstMassiveSymbol
+#print axioms DiscreteMikhlin.EuclideanBridge.invariantCondition_zero_massScaledWalk
+
+-- Existing root input used directly in the main application, not credited as new.
+#check @SquareIce.MassiveMultiplier.norm_firstMassiveSymbolY1_le
+#print axioms SquareIce.MassiveMultiplier.norm_firstMassiveSymbolY1_le

@@ -1,0 +1,192 @@
+scalarCorrectorConstant_nonneg : ∀ (μ : ℝ), 0 ≤ 8 * √Real.pi * (√μ)⁻¹
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.scalarCorrectorConstant_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+scalarCorrectorConstant : ℝ → ℝ≥0
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.scalarCorrectorConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+coe_scalarCorrectorConstant : ∀ (μ : ℝ), ↑(scalarCorrectorConstant μ) = 8 * √Real.pi * (√μ)⁻¹
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.coe_scalarCorrectorConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+hasStrongType_correctorOne_nnreal : ∀ (p : ℝ≥0) [Fact (1 ≤ ↑p)] {μ : ℝ},
+  0 < μ →
+    HasStrongType
+      (MassiveMultiplier.kernelConvolution (DiscreteMikhlin.periodicKernel2 (MassiveMultiplier.periodicA1OverDen μ)))
+      (↑p) (↑p) Measure.count Measure.count ↑(scalarCorrectorConstant μ)
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.hasStrongType_correctorOne_nnreal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+hasStrongType_correctorTwo_nnreal : ∀ (p : ℝ≥0) [Fact (1 ≤ ↑p)] {μ : ℝ},
+  0 < μ →
+    HasStrongType
+      (MassiveMultiplier.kernelConvolution (DiscreteMikhlin.periodicKernel2 (MassiveMultiplier.periodicA2OverDen μ)))
+      (↑p) (↑p) Measure.count Measure.count ↑(scalarCorrectorConstant μ)
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.hasStrongType_correctorTwo_nnreal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+correctorOneKernel_reindex : ∀ (μ : ℝ) (n : MassiveMultiplier.TwoIndex),
+  StreamResolvent.correctorOneKernel μ ((finTwoArrowEquiv ℤ) n) =
+    1 * DiscreteMikhlin.periodicKernel2 (MassiveMultiplier.periodicA1OverDen μ) (-(n - 0))
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.correctorOneKernel_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+correctorTwoKernel_reindex : ∀ (μ : ℝ) (n : MassiveMultiplier.TwoIndex),
+  StreamResolvent.correctorTwoKernel μ ((finTwoArrowEquiv ℤ) n) =
+    1 * DiscreteMikhlin.periodicKernel2 (MassiveMultiplier.periodicA2OverDen μ) (-(n - 0))
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.correctorTwoKernel_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_convolution_correctorOne_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {μ : ℝ},
+      0 < μ → ‖convolutionOperator D (↑p) (StreamResolvent.correctorOneKernel μ)‖ ≤ ↑(scalarCorrectorConstant μ)
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_convolution_correctorOne_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_convolution_correctorTwo_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {μ : ℝ},
+      0 < μ → ‖convolutionOperator D (↑p) (StreamResolvent.correctorTwoKernel μ)‖ ≤ ↑(scalarCorrectorConstant μ)
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_convolution_correctorTwo_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorOne_operator_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 → ∀ {μ : ℝ}, 0 < μ → ‖StreamResolvent.streamCorrectorOne D (↑p) μ‖ ≤ ↑(scalarCorrectorConstant μ)
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorOne_operator_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorTwo_operator_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 → ∀ {μ : ℝ}, 0 < μ → ‖StreamResolvent.streamCorrectorTwo D (↑p) μ‖ ≤ ↑(scalarCorrectorConstant μ)
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorTwo_operator_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorOne_apply_le_of_raw : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (ψ : ↥(Lp ℂ (↑p) (law D))), ‖(StreamResolvent.streamCorrectorOne D (↑p) μ) ψ‖ ≤ 8 * √Real.pi * (√μ)⁻¹ * ‖ψ‖
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorOne_apply_le_of_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorTwo_apply_le_of_raw : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {μ : ℝ},
+      0 < μ →
+        ∀ (ψ : ↥(Lp ℂ (↑p) (law D))), ‖(StreamResolvent.streamCorrectorTwo D (↑p) μ) ψ‖ ≤ 8 * √Real.pi * (√μ)⁻¹ * ‖ψ‖
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorTwo_apply_le_of_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+realPartLp : (D : StationaryModel) → (p : ℝ≥0∞) → [inst : Fact (1 ≤ p)] → ↥(Lp ℂ p (law D)) →L[ℝ] ↥(Lp ℝ p (law D))
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.realPartLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+imaginaryPartLp : (D : StationaryModel) → (p : ℝ≥0∞) → [inst : Fact (1 ≤ p)] → ↥(Lp ℂ p (law D)) →L[ℝ] ↥(Lp ℝ p (law D))
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.imaginaryPartLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+streamCorrectorOneRealPart : (D : StationaryModel) →
+  (p : ℝ≥0∞) → [inst : Fact (1 ≤ p)] → ℝ → ↥(Lp ℂ p (law D)) →L[ℝ] ↥(Lp ℝ p (law D))
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.streamCorrectorOneRealPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+streamCorrectorOneImaginaryPart : (D : StationaryModel) →
+  (p : ℝ≥0∞) → [inst : Fact (1 ≤ p)] → ℝ → ↥(Lp ℂ p (law D)) →L[ℝ] ↥(Lp ℝ p (law D))
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.streamCorrectorOneImaginaryPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+streamCorrectorTwoRealPart : (D : StationaryModel) →
+  (p : ℝ≥0∞) → [inst : Fact (1 ≤ p)] → ℝ → ↥(Lp ℂ p (law D)) →L[ℝ] ↥(Lp ℝ p (law D))
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.streamCorrectorTwoRealPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+streamCorrectorTwoImaginaryPart : (D : StationaryModel) →
+  (p : ℝ≥0∞) → [inst : Fact (1 ≤ p)] → ℝ → ↥(Lp ℂ p (law D)) →L[ℝ] ↥(Lp ℝ p (law D))
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.streamCorrectorTwoImaginaryPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorOneRealPart_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 → ∀ {μ : ℝ}, 0 < μ → ‖streamCorrectorOneRealPart D (↑p) μ‖ ≤ ↑(scalarCorrectorConstant μ)
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorOneRealPart_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorOneImaginaryPart_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 → ∀ {μ : ℝ}, 0 < μ → ‖streamCorrectorOneImaginaryPart D (↑p) μ‖ ≤ ↑(scalarCorrectorConstant μ)
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorOneImaginaryPart_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorTwoRealPart_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 → ∀ {μ : ℝ}, 0 < μ → ‖streamCorrectorTwoRealPart D (↑p) μ‖ ≤ ↑(scalarCorrectorConstant μ)
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorTwoRealPart_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorTwoImaginaryPart_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 → ∀ {μ : ℝ}, 0 < μ → ‖streamCorrectorTwoImaginaryPart D (↑p) μ‖ ≤ ↑(scalarCorrectorConstant μ)
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorTwoImaginaryPart_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorOneRealPart_apply_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {μ : ℝ},
+      0 < μ → ∀ (ψ : ↥(Lp ℂ (↑p) (law D))), ‖(streamCorrectorOneRealPart D (↑p) μ) ψ‖ ≤ 8 * √Real.pi * (√μ)⁻¹ * ‖ψ‖
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorOneRealPart_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorOneImaginaryPart_apply_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {μ : ℝ},
+      0 < μ → ∀ (ψ : ↥(Lp ℂ (↑p) (law D))), ‖(streamCorrectorOneImaginaryPart D (↑p) μ) ψ‖ ≤ 8 * √Real.pi * (√μ)⁻¹ * ‖ψ‖
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorOneImaginaryPart_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorTwoRealPart_apply_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {μ : ℝ},
+      0 < μ → ∀ (ψ : ↥(Lp ℂ (↑p) (law D))), ‖(streamCorrectorTwoRealPart D (↑p) μ) ψ‖ ≤ 8 * √Real.pi * (√μ)⁻¹ * ‖ψ‖
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorTwoRealPart_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorTwoImaginaryPart_apply_le : ∀ (D : StationaryModel) (p : ℝ≥0) [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {μ : ℝ},
+      0 < μ → ∀ (ψ : ↥(Lp ℂ (↑p) (law D))), ‖(streamCorrectorTwoImaginaryPart D (↑p) μ) ψ‖ ≤ 8 * √Real.pi * (√μ)⁻¹ * ‖ψ‖
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorTwoImaginaryPart_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+coeFn_streamCorrectorOneRealPart : ∀ (D : StationaryModel) (p : ℝ≥0∞) [inst : Fact (1 ≤ p)] (μ : ℝ)
+  (ψ : ↥(Lp ℂ p (law D))),
+  ↑↑((streamCorrectorOneRealPart D p μ) ψ) =ᵐ[law D] fun x => (↑↑((StreamResolvent.streamCorrectorOne D p μ) ψ) x).re
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.coeFn_streamCorrectorOneRealPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+coeFn_streamCorrectorOneImaginaryPart : ∀ (D : StationaryModel) (p : ℝ≥0∞) [inst : Fact (1 ≤ p)] (μ : ℝ)
+  (ψ : ↥(Lp ℂ p (law D))),
+  ↑↑((streamCorrectorOneImaginaryPart D p μ) ψ) =ᵐ[law D] fun x =>
+    (↑↑((StreamResolvent.streamCorrectorOne D p μ) ψ) x).im
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.coeFn_streamCorrectorOneImaginaryPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+coeFn_streamCorrectorTwoRealPart : ∀ (D : StationaryModel) (p : ℝ≥0∞) [inst : Fact (1 ≤ p)] (μ : ℝ)
+  (ψ : ↥(Lp ℂ p (law D))),
+  ↑↑((streamCorrectorTwoRealPart D p μ) ψ) =ᵐ[law D] fun x => (↑↑((StreamResolvent.streamCorrectorTwo D p μ) ψ) x).re
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.coeFn_streamCorrectorTwoRealPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+coeFn_streamCorrectorTwoImaginaryPart : ∀ (D : StationaryModel) (p : ℝ≥0∞) [inst : Fact (1 ≤ p)] (μ : ℝ)
+  (ψ : ↥(Lp ℂ p (law D))),
+  ↑↑((streamCorrectorTwoImaginaryPart D p μ) ψ) =ᵐ[law D] fun x =>
+    (↑↑((StreamResolvent.streamCorrectorTwo D p μ) ψ) x).im
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.coeFn_streamCorrectorTwoImaginaryPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorOne_operator_le_of_one_lt : ∀ (D : StationaryModel) (p : ℝ≥0) (hp : 1 < p) {μ : ℝ},
+  0 < μ → ‖StreamResolvent.streamCorrectorOne D (↑p) μ‖ ≤ 8 * √Real.pi * (√μ)⁻¹
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorOne_operator_le_of_one_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_streamCorrectorTwo_operator_le_of_one_lt : ∀ (D : StationaryModel) (p : ℝ≥0) (hp : 1 < p) {μ : ℝ},
+  0 < μ → ‖StreamResolvent.streamCorrectorTwo D (↑p) μ‖ ≤ 8 * √Real.pi * (√μ)⁻¹
+'SquareIce.InfiniteVolume.PhaseAugmented.SecondFamilyActualFiniteP.norm_streamCorrectorTwo_operator_le_of_one_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,7 @@
+import SquareIce.TorusLimit.ArmCompactActualBand
+
+#print axioms SquareIce.ComponentBandBridge.heightLocallyPersistent_componentRadiusTop_gt
+#print axioms SquareIce.ComponentBandBridge.isOpen_componentRadiusTop_gt
+#print axioms SquareIce.ComponentBandBridge.measure_componentRadiusTop_gt_le_of_tendsto_of_bound
+#print axioms SquareIce.ComponentBandBridge.ae_finiteComponent_of_tendsto_of_vanishing_tail_bound
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.ofArmCompactLimit

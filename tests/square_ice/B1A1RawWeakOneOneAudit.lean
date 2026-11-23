@@ -1,0 +1,26 @@
+import SquareIce.Analysis.B1A1RawWeakOneOne
+
+open scoped ENNReal
+open MeasureTheory
+
+namespace SquareIce.MassiveMultiplier
+
+#check @periodicB1A1Coefficient_eq_neg_swap_b2A2
+#check @massiveB1A1Kernel_eq_neg_swap_periodicB2A2
+#check @kernelConvolution_massiveB1A1_eq_neg_swap_periodicB2A2
+#check @distribution_neg_comp_twoIndexSwap
+#check @wnorm_one_neg_comp_twoIndexSwap
+#check @hasWeakType_one_one_massiveB1A1Kernel_of_periodicB2A2
+#check @hasWeakType_one_one_massiveB1A1Kernel_mass_uniform
+#check @massiveB1A1WeakConstant_ne_top
+
+#print axioms periodicB1A1Coefficient_eq_neg_swap_b2A2
+#print axioms massiveB1A1Kernel_eq_neg_swap_periodicB2A2
+#print axioms kernelConvolution_massiveB1A1_eq_neg_swap_periodicB2A2
+#print axioms distribution_neg_comp_twoIndexSwap
+#print axioms wnorm_one_neg_comp_twoIndexSwap
+#print axioms hasWeakType_one_one_massiveB1A1Kernel_of_periodicB2A2
+#print axioms hasWeakType_one_one_massiveB1A1Kernel_mass_uniform
+#print axioms massiveB1A1WeakConstant_ne_top
+
+end SquareIce.MassiveMultiplier

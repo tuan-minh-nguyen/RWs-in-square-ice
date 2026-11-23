@@ -1,0 +1,149 @@
+b2A2LowDyadicShell : ℝ → ℕ → ℝ → ℝ → ℂ
+b2A2LowDyadicCore : ℝ → ℕ → ℝ → ℝ → ℂ
+b2A2Low_dyadic_telescope : ∀ (μ : ℝ) (N : ℕ) (x y : ℝ),
+  ∑ j ∈ Finset.range N, b2A2LowDyadicShell μ j x y + b2A2LowDyadicCore μ N x y = b2A2LowSymbol μ x y
+@periodicKernel2_b2A2Low_dyadic_telescope : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ (N : ℕ) (n : TwoIndex),
+      periodicKernel2 (b2A2LowSymbol μ) n =
+        ∑ j ∈ Finset.range N, periodicKernel2 (b2A2LowDyadicShell μ j) n + periodicKernel2 (b2A2LowDyadicCore μ N) n
+@norm_periodicKernel2_b2A2LowDyadicShell_outer_le : ∀ {μ R : ℝ},
+  0 < μ →
+    0 < R →
+      ∀ (j : ℕ) (n : TwoIndex),
+        n 0 ≠ 0 →
+          R ≤ |↑(n 0)| →
+            ‖periodicKernel2 (b2A2LowDyadicShell μ j) n‖ ≤ Real.pi ^ 3 * b2A2LowOuterThirdConstant * 2 ^ j / R ^ 3
+@norm_periodicKernel2_b2A2LowDyadicShell_inner_le : ∀ {μ R : ℝ},
+  0 < μ →
+    0 < R →
+      ∀ (j : ℕ) (n : TwoIndex),
+        n 1 ≠ 0 →
+          R ≤ |↑(n 1)| →
+            ‖periodicKernel2 (b2A2LowDyadicShell μ j) n‖ ≤ Real.pi ^ 3 * b2A2LowInnerThirdConstant * 2 ^ j / R ^ 3
+@norm_periodicKernel2_b2A2LowDyadicCore_le : ∀ {μ : ℝ},
+  0 < μ → ∀ (N : ℕ) (n : TwoIndex), ‖periodicKernel2 (b2A2LowDyadicCore μ N) n‖ ≤ 1 / (2 ^ N) ^ 2
+@norm_periodicKernel2_b2A2LowDyadicCore_sub_le : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ (N : ℕ) (n n' : TwoIndex),
+      ‖periodicKernel2 (b2A2LowDyadicCore μ N) n - periodicKernel2 (b2A2LowDyadicCore μ N) n'‖ ≤
+        4 * Real.pi * dist n n' / (2 ^ N) ^ 3
+@norm_periodicKernel2_b2A2LowSymbol_ne_zero_le : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ {n : TwoIndex},
+      n ≠ 0 → ‖periodicKernel2 (b2A2LowSymbol μ) n‖ ≤ 3 * (b2A2LowSpatialShellConstant + 2) / dist n 0 ^ 2
+@norm_periodicKernel2_b2A2LowSymbol_sub_nonStraddling : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ {n n' : TwoIndex},
+      n ≠ 0 →
+        2 * dist n n' ≤ dist n 0 →
+          ‖periodicKernel2 (b2A2LowSymbol μ) n - periodicKernel2 (b2A2LowSymbol μ) n'‖ ≤
+            (32 * b2A2LowSpatialShellConstant + 32 * Real.pi) * (dist n n' / dist n 0) ^ 4⁻¹ / dist n 0 ^ 2
+@norm_convolutionCZKernel_b2A2Low_le : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ (x y : TwoIndex),
+      ‖convolutionCZKernel (periodicKernel2 (b2A2LowSymbol μ)) x y‖ ≤ b2A2LowSizeCZConstant / Real.vol x y
+@norm_convolutionCZKernel_b2A2Low_sub_le : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ {x y y' : TwoIndex},
+      2 * dist y y' ≤ dist x y →
+        ‖convolutionCZKernel (periodicKernel2 (b2A2LowSymbol μ)) x y -
+              convolutionCZKernel (periodicKernel2 (b2A2LowSymbol μ)) x y'‖ ≤
+          (dist y y' / dist x y) ^ 4⁻¹ * (b2A2LowSpatialCZConstant / Real.vol x y)
+@norm_convolutionCZKernel_b2A2Low_left_sub_le : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ {x x' y : TwoIndex},
+      2 * dist x x' ≤ dist x y →
+        ‖convolutionCZKernel (periodicKernel2 (b2A2LowSymbol μ)) x y -
+              convolutionCZKernel (periodicKernel2 (b2A2LowSymbol μ)) x' y‖ ≤
+          (dist x x' / dist x y) ^ 4⁻¹ * (b2A2LowSpatialCZConstant / Real.vol x y)
+b2A2LowScaledSymbol : ℝ → ℝ → ℝ → ℂ
+@isTwoSidedKernel_b2A2LowScaledSymbol : ∀ {μ : ℝ},
+  0 < μ → IsTwoSidedKernel 4 (convolutionCZKernel (periodicKernel2 (b2A2LowScaledSymbol μ)))
+b2A2LowWeakConstant : ENNReal
+b2A2LowWeakConstant_ne_top : b2A2LowWeakConstant ≠ ⊤
+@hasWeakType_one_one_b2A2LowSymbol_actual : ∀ {μ : ℝ},
+  0 < μ →
+    IsTwoSidedKernel 4 (convolutionCZKernel (periodicKernel2 (b2A2LowScaledSymbol μ))) ∧
+      MeasureTheory.HasWeakType (kernelConvolution (periodicKernel2 (b2A2LowSymbol μ))) 1 1 MeasureTheory.Measure.count
+        MeasureTheory.Measure.count b2A2LowWeakConstant
+@hasWeakType_one_one_periodicB2A2Kernel_mass_uniform : ∀ {μ : ℝ},
+  0 < μ →
+    MeasureTheory.HasWeakType (kernelConvolution (periodicB2A2Kernel μ)) 1 1 MeasureTheory.Measure.count
+      MeasureTheory.Measure.count (2 * (ENNReal.ofReal b2A2TightHighL1Bound + b2A2LowWeakConstant))
+periodicB2A2WeakConstant_ne_top : 2 * (ENNReal.ofReal b2A2TightHighL1Bound + b2A2LowWeakConstant) ≠ ⊤
+def SquareIce.MassiveMultiplier.b2A2LowDyadicShell : ℝ → ℕ → ℝ → ℝ → ℂ :=
+fun μ j x y => periodicB2A2Coefficient μ x y * (b1A2LowDyadicCutoff j x y - b1A2LowDyadicCutoff (j + 1) x y)
+def SquareIce.MassiveMultiplier.b2A2LowDyadicCore : ℝ → ℕ → ℝ → ℝ → ℂ :=
+fun μ N x y => periodicB2A2Coefficient μ x y * b1A2LowDyadicCutoff N x y
+def SquareIce.MassiveMultiplier.b2A2LowCZScale : ℝ :=
+↑(C_K 4) / b2A2LowCZScaleDenominator
+def SquareIce.MassiveMultiplier.b2A2LowScaledSymbol : ℝ → ℝ → ℝ → ℂ :=
+fun μ x y => ↑b2A2LowCZScale * b2A2LowSymbol μ x y
+def SquareIce.MassiveMultiplier.b2A2LowScaledSymbolBound : NNReal :=
+⟨b2A2LowCZScale, b2A2LowCZScale_nonneg⟩
+def SquareIce.MassiveMultiplier.b2A2LowWeakConstant : ENNReal :=
+2 * (↑(C10_0_3 4) / ENNReal.ofReal b2A2LowCZScale + 1)
+class IsTwoSidedKernel.{u_1} {X : Type u_1} [PseudoMetricSpace X] [MeasureTheory.MeasureSpace X] (a : outParam ℕ)
+  (K : X → X → ℂ) : Prop
+number of parameters: 5
+parents:
+  IsTwoSidedKernel.toIsOneSidedKernel : IsOneSidedKernel a K
+fields:
+  IsOneSidedKernel.measurable_K : Measurable (Function.uncurry K)
+  IsOneSidedKernel.norm_K_le_vol_inv : ∀ (x y : X), ‖K x y‖ ≤ ↑(C_K ↑a) / Real.vol x y
+  IsOneSidedKernel.norm_K_sub_le : ∀ {x y y' : X},
+      2 * dist y y' ≤ dist x y → ‖K x y - K x y'‖ ≤ (dist y y' / dist x y) ^ (↑a)⁻¹ * (↑(C_K ↑a) / Real.vol x y)
+  IsTwoSidedKernel.enorm_K_sub_le' : ∀ {x x' y : X},
+      2 * dist x x' ≤ dist x y → ‖K x y - K x' y‖ₑ ≤ (edist x x' / edist x y) ^ (↑a)⁻¹ * (↑(C_K ↑a) / vol x y)
+constructor:
+  IsTwoSidedKernel.mk.{u_1} {X : Type u_1} [PseudoMetricSpace X] [MeasureTheory.MeasureSpace X] {a : outParam ℕ}
+    {K : X → X → ℂ} [toIsOneSidedKernel : IsOneSidedKernel a K]
+    (enorm_K_sub_le' :
+      ∀ {x x' y : X},
+        2 * dist x x' ≤ dist x y → ‖K x y - K x' y‖ₑ ≤ (edist x x' / edist x y) ^ (↑a)⁻¹ * (↑(C_K ↑a) / vol x y)) :
+    IsTwoSidedKernel a K
+field notation resolution order:
+  IsTwoSidedKernel, IsOneSidedKernel
+'SquareIce.MassiveMultiplier.b2A2Low_dyadic_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.periodicKernel2_b2A2Low_dyadic_telescope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_periodicKernel2_b2A2LowDyadicShell_outer_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_periodicKernel2_b2A2LowDyadicShell_inner_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_periodicKernel2_b2A2LowDyadicCore_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_periodicKernel2_b2A2LowDyadicCore_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_periodicKernel2_b2A2LowSymbol_ne_zero_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_periodicKernel2_b2A2LowSymbol_sub_nonStraddling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_convolutionCZKernel_b2A2Low_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_convolutionCZKernel_b2A2Low_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_convolutionCZKernel_b2A2Low_left_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.isTwoSidedKernel_b2A2LowScaledSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.b2A2LowWeakConstant_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.hasWeakType_one_one_b2A2LowSymbol_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.hasWeakType_one_one_periodicB2A2Kernel_mass_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.periodicB2A2WeakConstant_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,32 @@
+import SquareIce.Probability.TiledCorrectorIndependentExpDynkin
+import SquareIce.Probability.CompletedJumpProductMartingale
+
+#check @SquareIce.FullPlaneWalk.compProd_prod_kernel_eq_map_rearrange
+#print axioms SquareIce.FullPlaneWalk.compProd_prod_kernel_eq_map_rearrange
+
+#check @SquareIce.FullPlaneWalk.map_gapPrefix_next_dynkin
+#print axioms SquareIce.FullPlaneWalk.map_gapPrefix_next_dynkin
+
+#check @SquareIce.FullPlaneWalk.condDistrib_completedJumpNext
+#print axioms SquareIce.FullPlaneWalk.condDistrib_completedJumpNext
+
+#check @SquareIce.FullPlaneWalk.completedJumpNextInnovation_apply
+#print axioms SquareIce.FullPlaneWalk.completedJumpNextInnovation_apply
+
+#check @SquareIce.FullPlaneWalk.integral_completedJumpNextInnovation
+#print axioms SquareIce.FullPlaneWalk.integral_completedJumpNextInnovation
+
+#check @SquareIce.FullPlaneWalk.completedJumpPast_eq_comap_prefix
+#print axioms SquareIce.FullPlaneWalk.completedJumpPast_eq_comap_prefix
+
+#check @SquareIce.FullPlaneWalk.condExp_rawContinuousDynkinInnovation_succ
+#print axioms SquareIce.FullPlaneWalk.condExp_rawContinuousDynkinInnovation_succ
+
+#check @SquareIce.FullPlaneWalk.adapted_completedJumpRawProcess
+#print axioms SquareIce.FullPlaneWalk.adapted_completedJumpRawProcess
+
+#check @SquareIce.FullPlaneWalk.martingale_completedJumpRawProcess
+#print axioms SquareIce.FullPlaneWalk.martingale_completedJumpRawProcess
+
+#check @SquareIce.FullPlaneWalk.completedJumpRawProcess_succ_ae_eq_realized
+#print axioms SquareIce.FullPlaneWalk.completedJumpRawProcess_succ_ae_eq_realized

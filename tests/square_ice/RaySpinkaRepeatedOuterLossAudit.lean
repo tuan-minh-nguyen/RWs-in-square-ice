@@ -1,0 +1,63 @@
+import SquareIce.Probability.RaySpinkaRepeatedOuterLossFiber
+
+-- Separate-process signature and axiom audit for the principal new results.
+#check @SquareIce.RaySpinka.repeatedConeHeight_isHeight
+#print axioms SquareIce.RaySpinka.repeatedConeHeight_isHeight
+#check @SquareIce.RaySpinka.repeated_enclosed_subset_of_circuit_mem
+#print axioms SquareIce.RaySpinka.repeated_enclosed_subset_of_circuit_mem
+#check @SquareIce.RaySpinka.repeated_next_of_agrees
+#print axioms SquareIce.RaySpinka.repeated_next_of_agrees
+#check @SquareIce.RaySpinka.repeated_genuineEssentialTrace_four
+#print axioms SquareIce.RaySpinka.repeated_genuineEssentialTrace_four
+#check @SquareIce.RaySpinka.repeated_genuineDomainTrace_four
+#print axioms SquareIce.RaySpinka.repeated_genuineDomainTrace_four
+#check @SquareIce.RaySpinka.repeated_genuineEssentialTrace
+#print axioms SquareIce.RaySpinka.repeated_genuineEssentialTrace
+#check @SquareIce.RaySpinka.repeated_children_spec
+#print axioms SquareIce.RaySpinka.repeated_children_spec
+#check @SquareIce.RaySpinka.repeatedFirstScaleLoss_eq_zero
+#print axioms SquareIce.RaySpinka.repeatedFirstScaleLoss_eq_zero
+#check @SquareIce.RaySpinka.repeatedSecondScaleLoss_eq_one
+#print axioms SquareIce.RaySpinka.repeatedSecondScaleLoss_eq_one
+#check @SquareIce.RaySpinka.repeatedThirdScaleLoss_eq_zero
+#print axioms SquareIce.RaySpinka.repeatedThirdScaleLoss_eq_zero
+#check @SquareIce.RaySpinka.repeatedFourthScaleLoss_eq_one
+#print axioms SquareIce.RaySpinka.repeatedFourthScaleLoss_eq_one
+#check @SquareIce.RaySpinka.repeatedScaleLosses_sum_eq_two
+#print axioms SquareIce.RaySpinka.repeatedScaleLosses_sum_eq_two
+#check @SquareIce.RaySpinka.repeatedLossStoppingBranch_adaptive
+#print axioms SquareIce.RaySpinka.repeatedLossStoppingBranch_adaptive
+#check @SquareIce.RaySpinka.repeatedLossEvent_saturated
+#print axioms SquareIce.RaySpinka.repeatedLossEvent_saturated
+#check @SquareIce.RaySpinka.repeatedLoss_two_extensions
+#print axioms SquareIce.RaySpinka.repeatedLoss_two_extensions
+#check @SquareIce.RaySpinka.repeatedLossStoppedResampling_conditional
+#print axioms SquareIce.RaySpinka.repeatedLossStoppedResampling_conditional
+#check @SquareIce.RaySpinka.repeatedLoss_event_mass_pos
+#print axioms SquareIce.RaySpinka.repeatedLoss_event_mass_pos
+#check @SquareIce.RaySpinka.repeatedLossVariantHeight_isHeight
+#print axioms SquareIce.RaySpinka.repeatedLossVariantHeight_isHeight
+#check @SquareIce.RaySpinka.repeatedLossVariantHeight_agrees
+#print axioms SquareIce.RaySpinka.repeatedLossVariantHeight_agrees
+#check @SquareIce.RaySpinka.repeatedLossVariant_genuineEssentialTrace_four
+#print axioms SquareIce.RaySpinka.repeatedLossVariant_genuineEssentialTrace_four
+#check @SquareIce.RaySpinka.repeatedLoss_genuineEssentialTrace
+#print axioms SquareIce.RaySpinka.repeatedLoss_genuineEssentialTrace
+#check @SquareIce.RaySpinka.repeatedFiberSecondLoss_eq_one
+#print axioms SquareIce.RaySpinka.repeatedFiberSecondLoss_eq_one
+#check @SquareIce.RaySpinka.repeatedFiberFourthLoss_eq_one
+#print axioms SquareIce.RaySpinka.repeatedFiberFourthLoss_eq_one
+#check @SquareIce.RaySpinka.repeatedFiberTotalLoss_eq_two
+#print axioms SquareIce.RaySpinka.repeatedFiberTotalLoss_eq_two
+#check @SquareIce.RaySpinka.repeatedLossUniformLaw_probability_lossPair
+#print axioms SquareIce.RaySpinka.repeatedLossUniformLaw_probability_lossPair
+#check @SquareIce.RaySpinka.repeatedLossUniformLaw_expect_totalLoss
+#print axioms SquareIce.RaySpinka.repeatedLossUniformLaw_expect_totalLoss
+#check @SquareIce.RaySpinka.repeatedLossStoppedResampling_toOuterMeasure_lossPair
+#print axioms SquareIce.RaySpinka.repeatedLossStoppedResampling_toOuterMeasure_lossPair
+#check @SquareIce.RaySpinka.repeatedLossVariant_fiber_mass_pos
+#print axioms SquareIce.RaySpinka.repeatedLossVariant_fiber_mass_pos
+#check @SquareIce.RaySpinka.repeatedLossStoppingBranch_nonconstant
+#print axioms SquareIce.RaySpinka.repeatedLossStoppingBranch_nonconstant
+#check @SquareIce.RaySpinka.repeatedLossStoppedDomain_of_event
+#print axioms SquareIce.RaySpinka.repeatedLossStoppedDomain_of_event

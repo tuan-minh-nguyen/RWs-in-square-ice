@@ -1,0 +1,10 @@
+import SquareIce.TorusLimit.AdaptedRawSupportedTwoPointAssembly
+
+#print axioms SquareIce.TorusLimit.SampledInsertionFibre.outside
+#print axioms SquareIce.TorusLimit.SampledCommonNeighbourFibre.kernel
+#print axioms SquareIce.TorusLimit.nonempty_adaptedRaw_orderedCoupling_insertion_insertion
+#print axioms SquareIce.TorusLimit.nonempty_adaptedRaw_orderedCoupling_insertion_common_iff
+#print axioms SquareIce.TorusLimit.not_le_of_common_insertion_sample
+#print axioms SquareIce.TorusLimit.nonempty_adaptedRaw_orderedCoupling_common_common_iff
+#print axioms SquareIce.TorusLimit.SampledTwoPointCouplingCase
+#print axioms SquareIce.TorusLimit.nonempty_adaptedRaw_orderedCoupling_supportedTwoPoint_iff

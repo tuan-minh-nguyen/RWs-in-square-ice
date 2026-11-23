@@ -1,0 +1,9 @@
+import SquareIce.Components.BandMoments
+import SquareIce.Components.Transverse
+
+#print axioms SquareIce.BandMoments.joint_moment_le_of_dyadic_energy_cover
+#print axioms SquareIce.BandMoments.band_point_moment_le
+#print axioms SquareIce.BandMoments.cutoff_point_moment_le_natural_log
+#print axioms SquareIce.BandMoments.dyadic_energy_expect_pow_le_count
+#print axioms SquareIce.Transverse.multiplier_eq_complex_ratio
+#print axioms SquareIce.Transverse.physicalEnergySum_bounds

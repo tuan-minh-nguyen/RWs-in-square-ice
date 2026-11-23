@@ -1,0 +1,25 @@
+import SquareIce.Probability.RaySpinkaConcreteFibers
+
+#print axioms SquareIce.RaySpinka.alternatingPattern
+#print axioms SquareIce.RaySpinka.alternatingExtension
+#print axioms SquareIce.RaySpinka.alternatingJointlyFeasible
+#print axioms SquareIce.RaySpinka.jointlyFeasibleNonempty_of_sameCoordinates
+#print axioms SquareIce.RaySpinka.independentColoringCoupling
+#print axioms SquareIce.RaySpinka.independentColoringCoupling_apply
+#print axioms SquareIce.RaySpinka.independentColoringCoupling_fst
+#print axioms SquareIce.RaySpinka.independentColoringCoupling_snd
+#print axioms SquareIce.RaySpinka.alternatingPair_mem_commonAgreement
+#print axioms SquareIce.RaySpinka.independent_squareLatticeUniformLaw_alternatingPair_apply
+#print axioms SquareIce.RaySpinka.independent_squareLatticeUniformLaw_commonAgreement_lowerBound
+#print axioms SquareIce.RaySpinka.independent_squareLatticeUniformLaw_commonAgreement_pos
+#print axioms SquareIce.RaySpinka.Coupling.probability_ge_toOuterMeasure_toReal
+#print axioms SquareIce.RaySpinka.independentColoringCoupling_cross_expect
+#print axioms SquareIce.RaySpinka.AgreementPairs
+#print axioms SquareIce.RaySpinka.agreementPairsFintype
+#print axioms SquareIce.RaySpinka.agreementPairsDecidableEq
+#print axioms SquareIce.RaySpinka.agreementPairsEquiv
+#print axioms SquareIce.RaySpinka.card_agreementPairs
+#print axioms SquareIce.RaySpinka.independentColoringCoupling_uniform
+#print axioms SquareIce.RaySpinka.independentColoringCoupling_uniform_agreement
+#print axioms SquareIce.RaySpinka.independent_squareLatticeUniformLaw_commonAgreement_exact
+#print axioms SquareIce.RaySpinka.squareLattice_covariance_abs_le_alternatingFiber

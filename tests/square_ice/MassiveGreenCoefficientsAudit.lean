@@ -1,0 +1,8 @@
+import SquareIce.Analysis.MassiveGreenCoefficients
+
+#print axioms SquareIce.MassiveHeat.massiveFirstDifferenceKernel_summable_and_tsum_abs_le
+#print axioms SquareIce.MassiveHeat.massiveSecondDifferenceKernel_summable_and_tsum_abs_le
+#print axioms SquareIce.MassiveHeat.summable_massiveWalkKernel_firstDifference
+#print axioms SquareIce.MassiveHeat.summable_massiveWalkKernel_secondDifference
+#print axioms SquareIce.MassiveHeat.norm_convolutionOperator_massiveFirstDifference_le
+#print axioms SquareIce.MassiveHeat.norm_convolutionOperator_massiveSecondDifference_le

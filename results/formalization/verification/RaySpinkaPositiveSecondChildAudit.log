@@ -1,0 +1,147 @@
+def SquareIce.RaySpinka.positiveSecondModel : FiniteColoringModel ↥PositiveSecondDomain :=
+squareLatticeModel (diamond 8) 0 1
+def SquareIce.RaySpinka.positiveSecondObservationEmbedding : Bool → ↥PositiveSecondDomain → ↥PositiveSecondDomain :=
+fun b v => if b = true then v else if ↑v ∈ diamond 6 then v else positiveSecondProbe
+def SquareIce.RaySpinka.positiveSecondStoppingBranch : Coloring positiveSecondModel → Bool :=
+fun c => decide (↑c positiveSecondProbe = 0)
+def SquareIce.RaySpinka.PositiveSecondEvent : Coloring positiveSecondModel → Prop :=
+fun c =>
+  ∃ h, IsHeight h ∧ ∀ (z : ℤ × ℤ) (hz : z ∈ diamond 6), h z = sixConeHeight z ∧ ↑(h z) = ↑c (positiveSecondVertex z hz)
+def SquareIce.RaySpinka.positiveSecondVariantHeight : ℤ × ℤ → ℤ :=
+lift positiveSecondVariantColor 6
+def SquareIce.RaySpinka.positiveSecondParentOf : (h : ℤ × ℤ → ℤ) → AgreesOnSixCone h → EssentialLoopDatum h 0 :=
+fun h hh => { certificate := outerSixGeometry.recertify h ⋯, height := 0, exact_level := ⋯ }
+def SquareIce.RaySpinka.positiveSecondParent : (c : { c // PositiveSecondEvent c }) →
+  EssentialLoopDatum (positiveSecondHeight c) 0 :=
+fun c => positiveSecondParentOf (positiveSecondHeight c) ⋯
+def SquareIce.RaySpinka.positiveSecondSecondScaleLoss : { c // PositiveSecondEvent c } → ℕ :=
+fun c =>
+  dyadicRadiusDecrement (positiveSecondFirst c).certificate.enclosed (positiveSecondSecond c).certificate.enclosed 0
+def SquareIce.RaySpinka.positiveSecondResampledSecondScaleLoss : Coloring positiveSecondModel → ℕ :=
+fun c => if hc : PositiveSecondEvent c then positiveSecondSecondScaleLoss ⟨c, hc⟩ else 0
+def SquareIce.RaySpinka.positiveSecondUniformLaw : PMF { c // PositiveSecondEvent c } :=
+PMF.uniformOfFintype { c // PositiveSecondEvent c }
+positiveSecondModel : FiniteColoringModel ↥PositiveSecondDomain
+positiveSecondObservationEmbedding : Bool → ↥PositiveSecondDomain → ↥PositiveSecondDomain
+positiveSecondStoppingBranch : Coloring positiveSecondModel → Bool
+PositiveSecondEvent : Coloring positiveSecondModel → Prop
+positiveSecondHeight : { c // PositiveSecondEvent c } → ℤ × ℤ → ℤ
+positiveSecondVariantHeight : ℤ × ℤ → ℤ
+positiveSecondParentOf : (h : ℤ × ℤ → ℤ) → AgreesOnSixCone h → EssentialLoopDatum h 0
+positiveSecondParent : (c : { c // PositiveSecondEvent c }) → EssentialLoopDatum (positiveSecondHeight c) 0
+positiveSecondSecondScaleLoss : { c // PositiveSecondEvent c } → ℕ
+positiveSecondResampledSecondScaleLoss : Coloring positiveSecondModel → ℕ
+positiveSecondUniformLaw : PMF { c // PositiveSecondEvent c }
+positiveSecondGlobalColor_proper : IsProperColoring positiveSecondGlobalColor
+positiveSecondVariantColor_proper : IsProperColoring positiveSecondVariantColor
+positiveSecondEvent_saturated : SaturatedAdaptiveEvent positiveSecondObservationEmbedding positiveSecondStoppingBranch
+  PositiveSecondEvent
+positiveSecondVariant_event : PositiveSecondEvent positiveSecondVariantColoring
+positiveSecond_two_extensions : positiveSecondVariantColoring ≠ positiveSecondBaseColoring ∧
+  restrict (positiveSecondObservationEmbedding false) ↑positiveSecondVariantColoring =
+    restrict (positiveSecondObservationEmbedding false) ↑positiveSecondBaseColoring
+positiveSecondStoppedResampling_unconditional : adaptiveExplorationResamplingLaw positiveSecondModel
+    positiveSecondObservationEmbedding positiveSecondStoppingBranch =
+  PMF.uniformOfFintype (Coloring positiveSecondModel)
+positiveSecondStoppedResampling_conditional : saturatedAdaptiveResamplingLaw positiveSecondObservationEmbedding
+    positiveSecondStoppingBranch PositiveSecondEvent =
+  PMF.map (fun c => ↑c) positiveSecondUniformLaw
+positiveSecond_event_mass_pos : 0 < (squareLatticeUniformLaw (diamond 8) ⋯).toOuterMeasure {c | PositiveSecondEvent c}
+positiveSecond_alternating_not_event : ¬PositiveSecondEvent (alternatingSquareLatticeColoring (diamond 8) ⋯)
+@essentialChildGeometry_of_localAgreement : ∀ {h k : ℤ × ℤ → ℤ} {p : EssentialLoopDatum h 0}
+  {q : EssentialLoopDatum k 0},
+  p.certificate.enclosed = q.certificate.enclosed →
+    p.height = q.height →
+      (∀ z ∈ p.certificate.enclosed, h z = k z) →
+        ∀ {γ : LoopGeometry 0}, EssentialChildGeometry γ p → EssentialChildGeometry γ q
+positiveSecond_genuineEssentialTrace_two : ∀ (h : ℤ × ℤ → ℤ) (hh : AgreesOnSixCone h),
+  ∃ child grandchild,
+    genuineEssentialTrace 2 (positiveSecondParentOf h hh) = [child, grandchild] ∧
+      child.certificate.enclosed = diamond 4 ∧
+        grandchild.certificate.enclosed = diamond 2 ∧ child.height = 2 ∧ grandchild.height = 4
+positiveSecondVariant_global_height_spec : IsHeight positiveSecondVariantHeight ∧
+  positiveSecondVariantHeight 0 = 6 ∧
+    AgreesOnSixCone positiveSecondVariantHeight ∧
+      ∀ (z : ℤ × ℤ), ↑(positiveSecondVariantHeight z) = positiveSecondVariantColor z
+positiveSecondVariant_genuineEssentialTrace_two : ∃ child grandchild,
+  genuineEssentialTrace 2 (positiveSecondParentOf positiveSecondVariantHeight positiveSecondVariantHeight_agrees) =
+      [child, grandchild] ∧
+    child.certificate.enclosed = diamond 4 ∧
+      grandchild.certificate.enclosed = diamond 2 ∧ child.height = 2 ∧ grandchild.height = 4
+positiveSecond_genuineEssentialTrace : ∀ (c : { c // PositiveSecondEvent c }),
+  genuineEssentialTrace 2 (positiveSecondParent c) = [positiveSecondFirst c, positiveSecondSecond c]
+positiveSecond_children_spec : ∀ (c : { c // PositiveSecondEvent c }),
+  (positiveSecondFirst c).certificate.enclosed = diamond 4 ∧
+    (positiveSecondSecond c).certificate.enclosed = diamond 2 ∧
+      (positiveSecondFirst c).height = 2 ∧ (positiveSecondSecond c).height = 4
+positiveSecondFirstScaleLoss_eq_zero : ∀ (c : { c // PositiveSecondEvent c }), positiveSecondFirstScaleLoss c = 0
+positiveSecondSecondScaleLoss_eq_one : ∀ (c : { c // PositiveSecondEvent c }), positiveSecondSecondScaleLoss c = 1
+positiveSecondUniformLaw_probability_secondLoss : Coupling.probability positiveSecondUniformLaw
+    {c | 0 < positiveSecondSecondScaleLoss c} =
+  1
+positiveSecondStoppedResampling_toOuterMeasure_event : (saturatedAdaptiveResamplingLaw
+        positiveSecondObservationEmbedding positiveSecondStoppingBranch PositiveSecondEvent).toOuterMeasure
+    {c | PositiveSecondEvent c} =
+  1
+positiveSecondStoppedResampling_toOuterMeasure_secondLoss : (saturatedAdaptiveResamplingLaw
+        positiveSecondObservationEmbedding positiveSecondStoppingBranch PositiveSecondEvent).toOuterMeasure
+    {c | 0 < positiveSecondResampledSecondScaleLoss c} =
+  1
+positiveSecondVariant_fiber_mass_pos : 0 <
+  (fiberResamplingLaw positiveSecondModel (positiveSecondObservationEmbedding false)
+      (observedPattern positiveSecondModel (positiveSecondObservationEmbedding false) positiveSecondBaseColoring))
+    positiveSecondVariantColoring
+positiveSecondStoppingBranch_nonconstant : ∃ c d, positiveSecondStoppingBranch c ≠ positiveSecondStoppingBranch d
+'SquareIce.RaySpinka.positiveSecondModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondObservationEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondStoppingBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.PositiveSecondEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondVariantHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondParentOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondParent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondSecondScaleLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondResampledSecondScaleLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondUniformLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondGlobalColor_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondVariantColor_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondEvent_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondVariant_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecond_two_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondStoppedResampling_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.positiveSecondStoppedResampling_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.positiveSecond_event_mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecond_alternating_not_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.essentialChildGeometry_of_localAgreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.positiveSecond_genuineEssentialTrace_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.positiveSecondVariant_global_height_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.positiveSecondVariant_genuineEssentialTrace_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.positiveSecond_genuineEssentialTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecond_children_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondFirstScaleLoss_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondSecondScaleLoss_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondUniformLaw_probability_secondLoss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.positiveSecondStoppedResampling_toOuterMeasure_event' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.positiveSecondStoppedResampling_toOuterMeasure_secondLoss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.positiveSecondVariant_fiber_mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.positiveSecondStoppingBranch_nonconstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

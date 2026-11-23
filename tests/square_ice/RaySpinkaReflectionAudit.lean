@@ -1,0 +1,5 @@
+import SquareIce.Probability.RaySpinkaReflection
+
+#print axioms SquareIce.RaySpinka.reflectedColoring_reflected
+#print axioms SquareIce.RaySpinka.pathHeightSign_reflected
+#print axioms SquareIce.RaySpinka.expect_observedPattern_mul_sign

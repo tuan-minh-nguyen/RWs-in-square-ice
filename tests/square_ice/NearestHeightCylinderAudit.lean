@@ -1,0 +1,22 @@
+import SquareIce.TorusLimit.NearestHeightCylinder
+
+#print axioms SquareIce.TorusLimit.heightValueCylinder_mem_finiteHeightCylinders
+#print axioms SquareIce.TorusLimit.normalizedHeight_nearestHeightPoint
+#print axioms SquareIce.TorusLimit.nearestHeight_pm
+#print axioms SquareIce.TorusLimit.measureReal_heightValueCylinder_neg_of_reverse
+#print axioms SquareIce.TorusLimit.measureReal_nearestHeight_one_of_reverse
+#print axioms SquareIce.TorusLimit.measureReal_nearestHeight_neg_one_of_reverse
+#print axioms SquareIce.TorusLimit.torus_nearestHeight_one
+#print axioms SquareIce.TorusLimit.torus_nearestHeight_neg_one
+#print axioms SquareIce.TorusLimit.balanced_nearestHeight_one
+#print axioms SquareIce.TorusLimit.balanced_nearestHeight_neg_one
+#print axioms SquareIce.TorusLimit.zeroWinding_nearestHeight_one
+#print axioms SquareIce.TorusLimit.zeroWinding_nearestHeight_neg_one
+#print axioms SquareIce.TorusLimit.balanced_cluster_nearestHeight_one
+#print axioms SquareIce.TorusLimit.zeroWinding_cluster_nearestHeight_one
+#print axioms SquareIce.TorusLimit.tendsto_balanced_nearestHeight_one
+#print axioms SquareIce.TorusLimit.balanced_cluster_nearestHeight_neg_one
+#print axioms SquareIce.TorusLimit.zeroWinding_cluster_nearestHeight_neg_one
+#print axioms SquareIce.TorusLimit.torus_cluster_nearestHeight_one
+#print axioms SquareIce.TorusLimit.torus_cluster_nearestHeight_neg_one
+#print axioms SquareIce.TorusLimit.tendsto_zeroWinding_nearestHeight_one

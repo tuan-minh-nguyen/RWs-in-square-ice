@@ -1,0 +1,15 @@
+import SquareIce.Analysis.CellEnergyResidual
+#print axioms SquareIce.FiniteCell.Response.abs_gradientEnergy_sub_celiso_le
+#print axioms SquareIce.FiniteCell.Response.Grid.dirichlet_poincare_horizontal
+#print axioms SquareIce.FiniteCell.Response.Grid.vertexSq_dirichlet_le_horizontal
+#print axioms SquareIce.FiniteCell.Response.Grid.celmassG_mem_potZero
+#print axioms SquareIce.FiniteCell.Response.Grid.celmassG_orthogonal
+#print axioms SquareIce.FiniteCell.Response.Grid.celmass_coarseEnergy
+#print axioms SquareIce.FiniteCell.Response.Grid.celmass_residual_sub_energy
+#print axioms SquareIce.FiniteCell.Response.Grid.celmass_abs_gradientEnergy_of_cellQuadratic
+#print axioms SquareIce.FiniteCell.Response.Grid.celmass_corrector_poincare
+#print axioms SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy_add
+#print axioms SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy_add_le_two
+#print axioms SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy_real_smul
+#print axioms SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy_fluxGluing_le
+#print axioms SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy_le_of_dualObjective

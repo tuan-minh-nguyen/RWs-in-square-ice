@@ -1,0 +1,90 @@
+'SquareIce.TorusLimit.positiveBoundaryCondition_insertion_of_not_mem' depends on axioms: [propext]
+'SquareIce.TorusLimit.touches_insertionComponentMap_of_touches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.insertion_component_eq_inserted_of_free_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.connectedComponentMk_eq_inserted_of_not_touches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.freeComponent_eq_inserted_of_all_free_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.card_freeComponent_inserted_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryWeight_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.insertionOldProfileAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.insertionOldProfileAverage_eq_weight_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryWeight_insertion_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.insertion_oldProfile_weighted_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.insertion_zero_probability_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.insertion_oldProfile_average_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.insertion_oldProfile_probability_ge_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.touches_insertionComponentMap_of_touches : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n}
+  (hins : SquareIce.TorusLimit.ProfileInsertion ξ η v) (B : Set (SquareIce.Environment.Torus.Vertex n))
+  (c : SquareIce.TorusLimit.PositiveComponent ξ),
+  SquareIce.TorusLimit.ComponentTouches ξ B c →
+    SquareIce.TorusLimit.ComponentTouches η B (SquareIce.TorusLimit.insertionComponentMap hins c)
+@SquareIce.TorusLimit.card_freeComponent_inserted_eq_one : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n}
+  (hins : SquareIce.TorusLimit.ProfileInsertion ξ η v) (B : Set (SquareIce.Environment.Torus.Vertex n)),
+  (∀ (c : SquareIce.TorusLimit.FreeComponent ξ B),
+      ∃ u,
+        (SquareIce.TorusLimit.positiveSupportGraph ξ).connectedComponentMk u = ↑c ∧
+          (SquareIce.TorusLimit.torusGraph n).Adj (↑u) v) →
+    ¬SquareIce.TorusLimit.ComponentTouches η B (SquareIce.TorusLimit.insertedComponent hins) →
+      Fintype.card (SquareIce.TorusLimit.FreeComponent η B) = 1
+@SquareIce.TorusLimit.positiveBoundaryWeight_insertion_pair : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n}
+  (hins : SquareIce.TorusLimit.ProfileInsertion ξ η v) (B : Set (SquareIce.Environment.Torus.Vertex n))
+  (hB : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) (hvB : v ∉ B),
+  (∀ (c : SquareIce.TorusLimit.FreeComponent ξ B),
+      ∃ u,
+        (SquareIce.TorusLimit.positiveSupportGraph ξ).connectedComponentMk u = ↑c ∧
+          (SquareIce.TorusLimit.torusGraph n).Adj (↑u) v) →
+    ¬SquareIce.TorusLimit.ComponentTouches η B (SquareIce.TorusLimit.insertedComponent hins) →
+      have ξB := ⟨ξ, hB⟩;
+      have ηB := ⟨η, ⋯⟩;
+      SquareIce.TorusLimit.positiveBoundaryWeight ξB = 2 ^ Fintype.card (SquareIce.TorusLimit.FreeComponent ξ B) ∧
+        SquareIce.TorusLimit.positiveBoundaryWeight ηB = 2
+@SquareIce.TorusLimit.insertionOldProfileAverage_eq_weight_ratio : ∀ {n : ℕ} [inst : NeZero n]
+  {B : Set (SquareIce.Environment.Torus.Vertex n)} (ξ η : SquareIce.TorusLimit.PositiveBoundaryProfile n B),
+  SquareIce.TorusLimit.insertionOldProfileAverage ξ η =
+    SquareIce.TorusLimit.positiveBoundaryWeight ξ /
+      (SquareIce.TorusLimit.positiveBoundaryWeight ξ + SquareIce.TorusLimit.positiveBoundaryWeight η)
+@SquareIce.TorusLimit.insertion_oldProfile_average_formula : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n}
+  (hins : SquareIce.TorusLimit.ProfileInsertion ξ η v) (B : Set (SquareIce.Environment.Torus.Vertex n))
+  (hB : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) (hvB : v ∉ B),
+  (∀ (c : SquareIce.TorusLimit.FreeComponent ξ B),
+      ∃ u,
+        (SquareIce.TorusLimit.positiveSupportGraph ξ).connectedComponentMk u = ↑c ∧
+          (SquareIce.TorusLimit.torusGraph n).Adj (↑u) v) →
+    ¬SquareIce.TorusLimit.ComponentTouches η B (SquareIce.TorusLimit.insertedComponent hins) →
+      have ξB := ⟨ξ, hB⟩;
+      have ηB := ⟨η, ⋯⟩;
+      SquareIce.TorusLimit.insertionOldProfileAverage ξB ηB =
+        2 ^ Fintype.card (SquareIce.TorusLimit.FreeComponent ξ B) /
+          (2 + 2 ^ Fintype.card (SquareIce.TorusLimit.FreeComponent ξ B))
+@SquareIce.TorusLimit.insertion_oldProfile_probability_ge_half : ∀ {n : ℕ} [inst : NeZero n]
+  {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n} {v : SquareIce.Environment.Torus.Vertex n}
+  (hins : SquareIce.TorusLimit.ProfileInsertion ξ η v) (B : Set (SquareIce.Environment.Torus.Vertex n))
+  (hB : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) (hvB : v ∉ B),
+  (∀ (c : SquareIce.TorusLimit.FreeComponent ξ B),
+      ∃ u,
+        (SquareIce.TorusLimit.positiveSupportGraph ξ).connectedComponentMk u = ↑c ∧
+          (SquareIce.TorusLimit.torusGraph n).Adj (↑u) v) →
+    ¬SquareIce.TorusLimit.ComponentTouches η B (SquareIce.TorusLimit.insertedComponent hins) →
+      ∀ [Nonempty (SquareIce.TorusLimit.FreeComponent ξ B)],
+        have ξB := ⟨ξ, hB⟩;
+        have ηB := ⟨η, ⋯⟩;
+        1 / 2 ≤
+          SquareIce.TorusLimit.positiveBoundaryWeight ξB /
+            (SquareIce.TorusLimit.positiveBoundaryWeight ξB + SquareIce.TorusLimit.positiveBoundaryWeight ηB)

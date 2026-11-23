@@ -1,0 +1,22 @@
+import SquareIce.Components.LevelLineCost
+
+#print axioms SquareIce.LevelLine.LevelLineCostPath.height_even
+#print axioms SquareIce.LevelLine.LevelLineCostPath.height_odd
+#print axioms SquareIce.LevelLine.LevelLineCostPath.height_even_sub_height_even
+#print axioms SquareIce.LevelLine.LevelLineCostPath.height_even_sub_height_even_shifted
+#print axioms SquareIce.LevelLine.LevelLineCostPath.height_even_sub_eq_of_eq_on_prefix
+#print axioms SquareIce.LevelLine.LevelLineCostPath.spin_sq
+#print axioms SquareIce.LevelLine.LevelLineCostPath.even_height
+#print axioms SquareIce.LevelLine.LevelLineCostPath.odd_height
+#print axioms SquareIce.LevelLine.ofSpin
+#print axioms SquareIce.LevelLine.boolCostPath_cumulativeCost
+#print axioms SquareIce.LevelLine.boolCostPath_height_even_cast
+#print axioms SquareIce.LevelLine.expect_boolCostPath_height_even_sq
+#print axioms SquareIce.LevelLine.boolCostPath_height_odd_cast
+#print axioms SquareIce.LevelLine.expect_boolCostPath_height_odd_sq
+#print axioms SquareIce.LevelLine.scaledDiagonalHeight_oneLipschitz
+#print axioms SquareIce.LevelLine.normalizedScaledDiagonalHeight
+#print axioms SquareIce.LevelLine.scaledDiagonalCostPath
+#print axioms SquareIce.LevelLine.spin_zero_eq_actual_oddSpin
+#print axioms SquareIce.LevelLine.actual_depth_one_and_two
+#print axioms SquareIce.LevelLine.actual_depth_two_cost_identity

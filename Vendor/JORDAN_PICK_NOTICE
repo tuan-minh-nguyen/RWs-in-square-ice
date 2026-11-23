@@ -1,0 +1,20 @@
+Source: https://github.com/rkirov/jordan_pick
+Commit: 7905cd4c75038b823a8204e5474996905dd50800 (2026-11-14)
+License: Apache License 2.0; see JORDAN_PICK_LICENSE.
+Upstream toolchain: leanprover/lean4:v4.35.0 (read from the pinned lean-toolchain).
+Campaign toolchain used here: Lean 4.33.1 with the campaign Mathlib; no toolchain migration.
+
+The fourteen modules in JordanPick/PicksTheorem are used solely as a locally compiled
+source dependency for polygonal winding and the polygonal Jordan theorem.
+
+Backport relative to the pinned public source (compatibility only):
+- PicksTheorem/Defs.lean adds local compatibility lemmas ite_eq_left,
+  ite_eq_right, dite_eq_left and dite_eq_right, proved by if_pos, if_neg,
+  dif_pos and dif_neg because those global names changed before Lean 4.33.1.
+- Every other .lean file is byte-identical to that public commit.
+- No geometric definition, theorem statement, hypothesis or conclusion is changed.
+- No public upstream theorem is asserted as an axiom; each is freshly rebuilt below.
+
+Public search/reinspection in this swarm used GitHub's pinned commit API and raw
+lean-toolchain/LICENSE files. The current source search also found
+yuiseki/LeanComputationalGeometry and kim-em/isoperimetric, but neither is reused here.

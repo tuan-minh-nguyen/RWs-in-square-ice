@@ -1,0 +1,147 @@
+@SquareIce.FullPlaneWalk.CompletedArrival.integrable_stoppedValue_of_summable_tail.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {E : Type u_2} {m0 : MeasurableSpace.{u_1} Ω} {μ : Measure.{u_1} Ω}
+  [inst : NormedAddCommGroup.{u_2} E] [inst_1 : NormedSpace.{0, u_2} ℝ E] [CompleteSpace.{u_2} E] {f : ℕ → Ω → E}
+  {ℱ : Filtration.{u_1, 0} ℕ m0} {τ : Ω → WithTop.{0} ℕ} [SigmaFiniteFiltration.{u_1, 0} μ ℱ],
+  Martingale.{u_1, u_2, 0} f ℱ μ →
+    IsStoppingTime.{u_1, 0} ℱ τ →
+      (∀ᵐ (ω : Ω) ∂μ, Ne.{1} (τ ω) Top.top.{0}) →
+        ∀ {C : ℝ},
+          LE.le.{0} 0 C →
+            (∀ (k : ℕ) (A : Set.{u_1} Ω),
+                MeasurableSet.{u_1} A →
+                  LE.le.{0}
+                    (∫ (ω : Ω) in A, norm.{u_2} (HSub.hSub.{u_2, u_2, u_2} (f (HAdd.hAdd.{0, 0, 0} k 1) ω) (f k ω)) ∂μ)
+                    (HMul.hMul.{0, 0, 0} C (Measure.real.{u_1} μ A))) →
+              (Summable.{0, 0} fun k => Measure.real.{u_1} μ (ofPred.{u_1} fun ω => LT.lt.{0} (↑k) (τ ω))) →
+                Integrable.{u_2, u_1} (stoppedValue.{u_1, u_2, 0} f τ) μ
+@SquareIce.FullPlaneWalk.CompletedArrival.integral_stoppedValue_of_summable_tail.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {E : Type u_2} {m0 : MeasurableSpace.{u_1} Ω} {μ : Measure.{u_1} Ω}
+  [inst : NormedAddCommGroup.{u_2} E] [inst_1 : NormedSpace.{0, u_2} ℝ E] [CompleteSpace.{u_2} E] {f : ℕ → Ω → E}
+  {ℱ : Filtration.{u_1, 0} ℕ m0} {τ : Ω → WithTop.{0} ℕ} [SigmaFiniteFiltration.{u_1, 0} μ ℱ],
+  Martingale.{u_1, u_2, 0} f ℱ μ →
+    IsStoppingTime.{u_1, 0} ℱ τ →
+      (∀ᵐ (ω : Ω) ∂μ, Ne.{1} (τ ω) Top.top.{0}) →
+        ∀ {C : ℝ},
+          LE.le.{0} 0 C →
+            (∀ (k : ℕ) (A : Set.{u_1} Ω),
+                MeasurableSet.{u_1} A →
+                  LE.le.{0}
+                    (∫ (ω : Ω) in A, norm.{u_2} (HSub.hSub.{u_2, u_2, u_2} (f (HAdd.hAdd.{0, 0, 0} k 1) ω) (f k ω)) ∂μ)
+                    (HMul.hMul.{0, 0, 0} C (Measure.real.{u_1} μ A))) →
+              (Summable.{0, 0} fun k => Measure.real.{u_1} μ (ofPred.{u_1} fun ω => LT.lt.{0} (↑k) (τ ω))) →
+                Eq.{u_2 + 1} (∫ (ω : Ω), stoppedValue.{u_1, u_2, 0} f τ ω ∂μ) (∫ (ω : Ω), f 0 ω ∂μ)
+@SquareIce.FullPlaneWalk.CompletedArrival.isStoppingTime_firstArrivalAfter : ∀ {s : ℝ},
+  LE.le.{0} 0 s →
+    IsStoppingTime.{0, 0} SquareIce.FullPlaneWalk.completedJumpFiltration
+      (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter s)
+SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter_eq_of_quenchedStraddle : ∀
+  (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    ∀ {s : ℝ} {k : ℕ},
+      Membership.mem.{0, 0} (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle s k) z →
+        Eq.{1} (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter s z) ↑(HAdd.hAdd.{0, 0, 0} k 1)
+SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter_eq_canonicalCount_add_one : ∀
+  (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    ∀ (s : ℝ≥0),
+      Eq.{1} (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter (↑s) z)
+        ↑(HAdd.hAdd.{0, 0, 0} (SquareIce.FixedTimePoisson.count.{0} SquareIce.FixedTimePoisson.canonicalGap s z.1) 1)
+SquareIce.FullPlaneWalk.CompletedArrival.summable_tail_firstArrivalAfter : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ≥0),
+  Summable.{0, 0} fun k =>
+    Measure.real.{0} (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start)
+      (ofPred.{0} fun z => LT.lt.{0} (↑k) (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter (↑s) z))
+SquareIce.FullPlaneWalk.CompletedArrival.integral_norm_completedJumpNextInnovation_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {a : ℕ}
+  (p : Prod.{0, 0} (↥(Finset.Iic.{0} a) → ℝ) (↥(Finset.Iic.{0} a) → SquareIce.FullPlaneWalk.Choice)),
+  LE.le.{0}
+    (∫ (y : Prod.{0, 0} ℝ SquareIce.FullPlaneWalk.Choice),
+      norm.{0}
+        (SquareIce.FullPlaneWalk.completedJumpNextInnovation i F ω start
+          (Prod.mk.{0, 0} p y)) ∂(SquareIce.FullPlaneWalk.completedJumpNextKernel ω start a) p)
+    (SquareIce.FullPlaneWalk.CompletedArrival.completedJumpConditionalBound F)
+SquareIce.FullPlaneWalk.CompletedArrival.condExp_norm_rawContinuousDynkinInnovation_succ_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (a : ℕ),
+  (condExp.{0, 0} (MeasurableSpace.prod.{0, 0} (↑Filtration.piLE.{0, 0} a) (↑Filtration.piLE.{0, 0} a))
+      (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start) fun z =>
+      norm.{0}
+        (SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 i F ω start z.2
+          (HAdd.hAdd.{0, 0, 0} a 1))) ≤ᵐ[SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start]
+    fun x => SquareIce.FullPlaneWalk.CompletedArrival.completedJumpConditionalBound F
+SquareIce.FullPlaneWalk.CompletedArrival.setIntegral_norm_completedJumpIncrement_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (k : ℕ)
+  (A : Set.{0} (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice))),
+  MeasurableSet.{0} A →
+    LE.le.{0}
+      (∫ (z : Prod.{0, 0} (ℕ → ℝ) (ℕ → SquareIce.FullPlaneWalk.Choice)) in A,
+        norm.{0}
+          (HSub.hSub.{0, 0, 0} (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start (HAdd.hAdd.{0, 0, 0} k 1) z)
+            (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start k
+              z)) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start)
+      (HMul.hMul.{0, 0, 0} (SquareIce.FullPlaneWalk.CompletedArrival.completedJumpConditionalBound F)
+        (Measure.real.{0} (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start) A))
+SquareIce.FullPlaneWalk.CompletedArrival.stoppedValue_completedJumpRawProcess_straddle : ∀
+  (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    ∀ (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+      (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ} {k : ℕ},
+      Membership.mem.{0, 0} (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle s k) z →
+        Eq.{1}
+          (stoppedValue.{0, 0, 0} (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start)
+            (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter s) z)
+          (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start (HAdd.hAdd.{0, 0, 0} k 1) z)
+SquareIce.FullPlaneWalk.CompletedArrival.integrable_completedJumpRawProcess_firstArrivalAfter : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ≥0),
+  Integrable.{0, 0}
+    (stoppedValue.{0, 0, 0} (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start)
+      (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter ↑s))
+    (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start)
+SquareIce.FullPlaneWalk.CompletedArrival.integral_completedJumpRawProcess_firstArrivalAfter : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ≥0),
+  Eq.{1}
+    (∫ (z : Prod.{0, 0} (ℕ → ℝ) (ℕ → SquareIce.FullPlaneWalk.Choice)),
+      stoppedValue.{0, 0, 0} (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start)
+        (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter ↑s)
+        z ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start)
+    0
+'SquareIce.FullPlaneWalk.CompletedArrival.integrable_stoppedValue_of_summable_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CompletedArrival.integral_stoppedValue_of_summable_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CompletedArrival.isStoppingTime_firstArrivalAfter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter_eq_of_quenchedStraddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter_eq_canonicalCount_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CompletedArrival.summable_tail_firstArrivalAfter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CompletedArrival.integral_norm_completedJumpNextInnovation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CompletedArrival.condExp_norm_rawContinuousDynkinInnovation_succ_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CompletedArrival.setIntegral_norm_completedJumpIncrement_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CompletedArrival.stoppedValue_completedJumpRawProcess_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CompletedArrival.integrable_completedJumpRawProcess_firstArrivalAfter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CompletedArrival.integral_completedJumpRawProcess_firstArrivalAfter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

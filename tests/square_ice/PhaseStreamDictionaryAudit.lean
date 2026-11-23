@@ -1,0 +1,15 @@
+import SquareIce.InfiniteVolume.PhaseStreamDictionary
+
+open scoped InnerProduct
+
+#print axioms SquareIce.InfiniteVolume.StationaryModel.faceMap_adjoint_comp_eq_neg_two_explicitSymmetric
+#print axioms SquareIce.InfiniteVolume.StationaryModel.faceMap_adjoint_comp_eq_neg_two_symmetricPart
+#print axioms SquareIce.InfiniteVolume.StationaryModel.fullStream_eq_neg_two_skewPart
+#print axioms SquareIce.InfiniteVolume.StationaryModel.fullForcing_eq_neg_two_driftXi
+#print axioms SquareIce.InfiniteVolume.StationaryModel.massiveStreamOperator_two_lambda
+#print axioms SquareIce.InfiniteVolume.StationaryModel.massiveStreamOperator_fullCorrector
+#print axioms SquareIce.InfiniteVolume.StationaryModel.eq_fullCorrector_of_stream_equation
+#print axioms SquareIce.InfiniteVolume.StationaryModel.faceMap_norm_sq
+#print axioms SquareIce.InfiniteVolume.StationaryModel.fullMassiveResponse_eq_two_re_inner
+#print axioms SquareIce.InfiniteVolume.StationaryModel.fullMassiveResponse_eq_two_re_inner_resolvent
+#print axioms SquareIce.InfiniteVolume.StationaryModel.massiveEnergy_eq_two_re_inner_of_stream_equation

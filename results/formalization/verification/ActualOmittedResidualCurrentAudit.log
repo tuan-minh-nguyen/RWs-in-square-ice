@@ -1,0 +1,111 @@
+@SquareIce.InfiniteVolume.StationaryModel.rangePreimage.{u_1,
+    u_2} : {H : Type u_1} →
+  {K : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℂ H] →
+        [inst_2 : NormedAddCommGroup.{u_2} K] →
+          [inst_3 : InnerProductSpace.{0, u_2} ℂ K] →
+            (A : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) H K) →
+              ↥(LinearMap.range.{0, 0, u_1, u_2} ↑A) → H
+@SquareIce.InfiniteVolume.StationaryModel.rangePairing.{u_1,
+    u_2} : {H : Type u_1} →
+  {K : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℂ H] →
+        [inst_2 : NormedAddCommGroup.{u_2} K] →
+          [inst_3 : InnerProductSpace.{0, u_2} ℂ K] →
+            (A : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) H K) →
+              (r : H) →
+                (C : ℝ) →
+                  (∀ (g : H), LE.le.{0} (norm.{0} (inner.{0, u_1} ℂ r g)) (HMul.hMul.{0, 0, 0} C (norm.{u_2} (A g)))) →
+                    StrongDual.{0, u_2} ℂ ↥(LinearMap.range.{0, 0, u_1, u_2} ↑A)
+@SquareIce.InfiniteVolume.StationaryModel.norm_inner_le_of_abs_re_inner_le.{u_1,
+    u_2} : ∀ {H : Type u_1} {K : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℂ H]
+  [inst_2 : NormedAddCommGroup.{u_2} K] [inst_3 : InnerProductSpace.{0, u_2} ℂ K]
+  (A : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) H K) (r : H) (C : ℝ),
+  (∀ (g : H), LE.le.{0} (abs.{0} (re.{0} (inner.{0, u_1} ℂ g r))) (HMul.hMul.{0, 0, 0} C (norm.{u_2} (A g)))) →
+    ∀ (g : H), LE.le.{0} (norm.{0} (inner.{0, u_1} ℂ r g)) (HMul.hMul.{0, 0, 0} C (norm.{u_2} (A g)))
+@SquareIce.InfiniteVolume.StationaryModel.exists_adjoint_eq_of_norm_inner_le.{u_1,
+    u_2} : ∀ {H : Type u_1} {K : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℂ H]
+  [inst_2 : CompleteSpace.{u_1} H] [inst_3 : NormedAddCommGroup.{u_2} K] [inst_4 : InnerProductSpace.{0, u_2} ℂ K]
+  [inst_5 : CompleteSpace.{u_2} K] (A : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) H K) (r : H) (C : ℝ),
+  LE.le.{0} 0 C →
+    (∀ (g : H), LE.le.{0} (norm.{0} (inner.{0, u_1} ℂ r g)) (HMul.hMul.{0, 0, 0} C (norm.{u_2} (A g)))) →
+      ∃ w, LE.le.{0} (norm.{u_2} w) C ∧ Eq.{u_1 + 1} ((ContinuousLinearMap.adjoint.{0, u_1, u_2} A) w) r
+SquareIce.InfiniteVolume.StationaryModel.forwardComponent : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  Fin 2 → ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥D.H ↥D.H
+SquareIce.InfiniteVolume.StationaryModel.forwardGradient : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) (↥D.H) (PiLp.{0, 0} 2 fun x => ↥D.H)
+SquareIce.InfiniteVolume.StationaryModel.forwardGradient_adjoint : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (w : PiLp.{0, 0} 2 fun x => ↥D.H),
+  Eq.{1} ((ContinuousLinearMap.adjoint.{0, 0, 0} D.forwardGradient) w)
+    (D.forwardDivergence (WithLp.ofLp.{0} w 0) (WithLp.ofLp.{0} w 1))
+SquareIce.InfiniteVolume.StationaryModel.faceMap_norm_eq_forwardGradient : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (v : ↥D.H),
+  Eq.{1} (norm.{0} (D.faceMap v)) (norm.{0} (D.forwardGradient v))
+SquareIce.InfiniteVolume.StationaryModel.exists_omittedResidual_current : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (ψ : SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace D)
+  (xi : SquareIce.InfiniteVolume.Axis → ℝ) (u : ↥(Lp.{0, 0} ℂ 4 D.π)),
+  ∃ c0 c1,
+    Eq.{1} (D.omittedResidual ψ xi u) (HAdd.hAdd.{0, 0, 0} (D.omittedForcing ψ xi) (D.forwardDivergence c0 c1)) ∧
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{0} c0) 2) (HPow.hPow.{0, 0, 0} (norm.{0} c1) 2))
+        (HPow.hPow.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 √2) (D.omittedStreamFaceNorm ψ))
+            (norm.{0} u))
+          2)
+SquareIce.InfiniteVolume.StationaryModel.exists_omittedStream_current : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (ψ : SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace D)
+  (xi : SquareIce.InfiniteVolume.Axis → ℝ) (u : ↥(Lp.{0, 0} ℂ 4 D.π)),
+  ∃ c0 c1,
+    Eq.{1} ((D.omittedStreamOperator ψ) (SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.fourToTwo D u))
+        (D.forwardDivergence c0 c1) ∧
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{0} c0) 2) (HPow.hPow.{0, 0, 0} (norm.{0} c1) 2))
+        (HPow.hPow.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 √2) (D.omittedStreamFaceNorm ψ))
+            (norm.{0} u))
+          2)
+SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge_qequ_actualOmittedResidual_current : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (P : SquareIce.FiniteCell.Datum2),
+  ∃ c0 c1,
+    Eq.{1}
+        (HSMul.hSMul.{0, 0, 0} (-2)
+          (HAdd.hAdd.{0, 0, 0} (D.driftXi fun i => WithLp.ofLp.{0} (WithLp.fst.{0, 0} P) i)
+            (D.G (SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge D G U 1 ⋯ P).trial)))
+        (HAdd.hAdd.{0, 0, 0} (D.omittedForcing (D.cutoffFace G) fun i => WithLp.ofLp.{0} (WithLp.fst.{0, 0} P) i)
+          (D.forwardDivergence
+            (HAdd.hAdd.{0, 0, 0}
+              (SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge D G U 1 ⋯ P).residualZero c0)
+            (HAdd.hAdd.{0, 0, 0}
+              (SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge D G U 1 ⋯ P).residualOne c1))) ∧
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{0} c0) 2) (HPow.hPow.{0, 0, 0} (norm.{0} c1) 2))
+        (HPow.hPow.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 √2) (D.omittedStreamFaceNorm (D.cutoffFace G)))
+            (norm.{0} (SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalTrialL4 D G U 1 ⋯ P)))
+          2)
+'SquareIce.InfiniteVolume.StationaryModel.rangePairing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.InfiniteVolume.StationaryModel.norm_inner_le_of_abs_re_inner_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.InfiniteVolume.StationaryModel.exists_adjoint_eq_of_norm_inner_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.InfiniteVolume.StationaryModel.forwardGradient_adjoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.InfiniteVolume.StationaryModel.faceMap_norm_eq_forwardGradient' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.InfiniteVolume.StationaryModel.exists_omittedResidual_current' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.InfiniteVolume.StationaryModel.exists_omittedStream_current' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge_qequ_actualOmittedResidual_current' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

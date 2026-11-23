@@ -1,0 +1,24 @@
+import SquareIce
+import SquareIce.TorusLimit.ZeroWindingClusterFKG
+
+open scoped BigOperators ENNReal BoundedContinuousFunction
+open Filter MeasureTheory ProbabilityTheory Set TopologicalSpace Topology
+open SquareIce Environment Environment.Torus
+open SquareIce.TorusLimit
+
+set_option pp.universes true in
+#check @SquareIce.TorusLimit.NormalizedHeightMonotone
+set_option pp.universes true in
+#check @SquareIce.TorusLimit.torusHeightEnvironment_zeroWindingHeight
+set_option pp.universes true in
+#check @SquareIce.TorusLimit.integral_zeroWindingProbability_eq_torusHeight
+set_option pp.universes true in
+#check @SquareIce.TorusLimit.zeroWindingProbability_fkg_of_normalizedHeightMonotone
+set_option pp.universes true in
+#check @SquareIce.TorusLimit.zeroWinding_cluster_fkg_of_normalizedHeightMonotone
+
+#print axioms SquareIce.TorusLimit.NormalizedHeightMonotone
+#print axioms SquareIce.TorusLimit.torusHeightEnvironment_zeroWindingHeight
+#print axioms SquareIce.TorusLimit.integral_zeroWindingProbability_eq_torusHeight
+#print axioms SquareIce.TorusLimit.zeroWindingProbability_fkg_of_normalizedHeightMonotone
+#print axioms SquareIce.TorusLimit.zeroWinding_cluster_fkg_of_normalizedHeightMonotone

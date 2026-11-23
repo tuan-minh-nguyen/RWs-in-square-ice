@@ -1,0 +1,184 @@
+@SquareIce.TorusLimit.FibreKeyConflict.{u_1, u_2} : {ι : Type u_1} → {ζ : Type u_2} → (ι → ζ) → (ι → ζ) → ι → ι → Prop
+@SquareIce.TorusLimit.FibreKeyIndependent.{u_1,
+    u_2} : {ι : Type u_1} → {ζ : Type u_2} → (ι → ζ) → (ι → ζ) → Finset.{u_1} ι → Prop
+@SquareIce.TorusLimit.fibreConflictDegree.{u_1,
+    u_2} : {ι : Type u_1} → {ζ : Type u_2} → (ι → ζ) → (ι → ζ) → Finset.{u_1} ι → ℕ
+@SquareIce.TorusLimit.fibreConflict_refl.{u_1,
+    u_2} : ∀ {ι : Type u_1} {ζ : Type u_2} (old new : ι → ζ) (i : ι),
+  SquareIce.TorusLimit.FibreKeyConflict.{u_1, u_2} old new i i
+@SquareIce.TorusLimit.fibreConflict_symm.{u_1,
+    u_2} : ∀ {ι : Type u_1} {ζ : Type u_2} {old new : ι → ζ} {i j : ι},
+  SquareIce.TorusLimit.FibreKeyConflict.{u_1, u_2} old new i j →
+    SquareIce.TorusLimit.FibreKeyConflict.{u_1, u_2} old new j i
+@SquareIce.TorusLimit.exists_weighted_fibreKey_packing.{u_1,
+    u_2} : ∀ {ι : Type u_1} {ζ : Type u_2} (old new : ι → ζ) (w : ι → ℝ),
+  (∀ (i : ι), LE.le.{0} 0 (w i)) →
+    ∀ (d : ℕ) (S : Finset.{u_1} ι),
+      (∀ (i : ι),
+          Membership.mem.{u_1, u_1} S i →
+            LE.le.{0} (Finset.card.{u_1} ({j ∈ S | SquareIce.TorusLimit.FibreKeyConflict.{u_1, u_2} old new i j})) d) →
+        ∃ A ⊆ S,
+          SquareIce.TorusLimit.FibreKeyIndependent.{u_1, u_2} old new A ∧
+            (Eq.{u_1 + 1} S EmptyCollection.emptyCollection.{u_1} ∨ Finset.Nonempty.{u_1} A) ∧
+              LE.le.{0} (∑ i ∈ S, w i) (HMul.hMul.{0, 0, 0} (↑d) (∑ i ∈ A, w i))
+@SquareIce.TorusLimit.exists_fibreKey_packing_degree.{u_1,
+    u_2} : ∀ {ι : Type u_1} {ζ : Type u_2} (old new : ι → ζ) (w : ι → ℝ),
+  (∀ (i : ι), LE.le.{0} 0 (w i)) →
+    ∀ (S : Finset.{u_1} ι),
+      ∃ A ⊆ S,
+        SquareIce.TorusLimit.FibreKeyIndependent.{u_1, u_2} old new A ∧
+          (Eq.{u_1 + 1} S EmptyCollection.emptyCollection.{u_1} ∨ Finset.Nonempty.{u_1} A) ∧
+            LE.le.{0} (∑ i ∈ S, w i)
+              (HMul.hMul.{0, 0, 0} (↑(SquareIce.TorusLimit.fibreConflictDegree.{u_1, u_2} old new S)) (∑ i ∈ A, w i))
+@SquareIce.TorusLimit.weightedFibreKeyPacking.{u_1,
+    u_2} : {ι : Type u_1} →
+  {ζ : Type u_2} → (ι → ζ) → (ι → ζ) → (w : ι → ℝ) → (∀ (i : ι), LE.le.{0} 0 (w i)) → Finset.{u_1} ι → Finset.{u_1} ι
+@SquareIce.TorusLimit.weightedFibreKeyPacking_spec.{u_1,
+    u_2} : ∀ {ι : Type u_1} {ζ : Type u_2} (old new : ι → ζ) (w : ι → ℝ) (hw : ∀ (i : ι), LE.le.{0} 0 (w i))
+  (S : Finset.{u_1} ι),
+  SquareIce.TorusLimit.weightedFibreKeyPacking.{u_1, u_2} old new w hw S ⊆ S ∧
+    SquareIce.TorusLimit.FibreKeyIndependent.{u_1, u_2} old new
+        (SquareIce.TorusLimit.weightedFibreKeyPacking.{u_1, u_2} old new w hw S) ∧
+      (Eq.{u_1 + 1} S EmptyCollection.emptyCollection.{u_1} ∨
+          Finset.Nonempty.{u_1} (SquareIce.TorusLimit.weightedFibreKeyPacking.{u_1, u_2} old new w hw S)) ∧
+        LE.le.{0} (∑ i ∈ S, w i)
+          (HMul.hMul.{0, 0, 0} (↑(SquareIce.TorusLimit.fibreConflictDegree.{u_1, u_2} old new S))
+            (∑ i ∈ SquareIce.TorusLimit.weightedFibreKeyPacking.{u_1, u_2} old new w hw S, w i))
+@SquareIce.TorusLimit.pivotalFibreKey : {n : ℕ} →
+  [inst : NeZero.{0} n] →
+    {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} →
+      SquareIce.TorusLimit.PivotalFibre n B →
+        Prod.{0, 0} (SquareIce.TorusLimit.NonnegativeTorusHeight n)
+          (Prod.{0, 0} (SquareIce.TorusLimit.NonnegativeTorusHeight n) (SquareIce.Environment.Torus.Vertex n))
+@SquareIce.TorusLimit.pivotalFibreKey_injective : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}, Function.Injective.{1, 1} SquareIce.TorusLimit.pivotalFibreKey
+@SquareIce.TorusLimit.pivotalFibreFinite : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  (B : Set.{0} (SquareIce.Environment.Torus.Vertex n)), Finite.{1} (SquareIce.TorusLimit.PivotalFibre n B)
+@SquareIce.TorusLimit.PivotalFibre.disjoint_of_event_keys.{u_1} : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} {ι : Type u_1} (f : ι → SquareIce.TorusLimit.PivotalFibre n B)
+  (A : SquareIce.TorusLimit.NonnegativeTorusHeight n → Prop),
+  (∀ (i : ι), ¬A (f i).old) →
+    (∀ (i : ι), A (f i).new) →
+      ∀ (S : Finset.{u_1} ι),
+        SquareIce.TorusLimit.FibreKeyIndependent.{u_1, 0} (fun i => (f i).old) (fun i => (f i).new) S →
+          ∀ {i j : ι},
+            Membership.mem.{u_1, u_1} S i →
+              Membership.mem.{u_1, u_1} S j →
+                Ne.{u_1 + 1} i j → ∀ (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n), ¬((f i).Mem ξ ∧ (f j).Mem ξ)
+@SquareIce.TorusLimit.sum_fibreCount_eq_eventCount_of_exactCover.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : Fintype.{u_1} Ω] [inst_1 : Fintype.{u_2} ι] {F : ι → Ω → Prop}
+  {P : Ω → Prop},
+  (∀ {i j : ι}, Ne.{u_2 + 1} i j → ∀ (ω : Ω), F i ω → F j ω → False) →
+    (∀ (i : ι) (ω : Ω), F i ω → P ω) →
+      (∀ (ω : Ω), P ω → ∃ i, F i ω) →
+        Eq.{1} (∑ i, SquareIce.TorusLimit.finiteEventCount.{u_1} (F i)) (SquareIce.TorusLimit.finiteEventCount.{u_1} P)
+SquareIce.TorusLimit.CutArmCandidate : (n : ℕ) →
+  [NeZero.{0} n] → Set.{0} (SquareIce.Environment.Torus.Vertex n) → SquareIce.InfiniteVolume.Lattice → ℝ → ℝ → ℕ → Type
+@SquareIce.TorusLimit.cutArmCandidateFinite : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  (B : Set.{0} (SquareIce.Environment.Torus.Vertex n)) (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  Finite.{1} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m)
+@SquareIce.TorusLimit.cutArmCandidateFintype : {n : ℕ} →
+  [inst : NeZero.{0} n] →
+    (B : Set.{0} (SquareIce.Environment.Torus.Vertex n)) →
+      (seed : SquareIce.InfiniteVolume.Lattice) →
+        (R r : ℝ) → (m : ℕ) → Fintype.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m)
+@SquareIce.TorusLimit.insertedProfileMass : {n : ℕ} →
+  [NeZero.{0} n] → Set.{0} (SquareIce.Environment.Torus.Vertex n) → SquareIce.TorusLimit.NonnegativeTorusHeight n → ℝ
+@SquareIce.TorusLimit.insertedProfileMass_nonneg : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  (B : Set.{0} (SquareIce.Environment.Torus.Vertex n)) (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n),
+  LE.le.{0} 0 (SquareIce.TorusLimit.insertedProfileMass B ξ)
+@SquareIce.TorusLimit.insertedProfileMass_eq_eventMass : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} (f : SquareIce.TorusLimit.PivotalFibre n B)
+  (A : SquareIce.TorusLimit.NonnegativeTorusHeight n → Prop),
+  ¬A f.old → A f.new → Eq.{1} (SquareIce.TorusLimit.insertedProfileMass B f.new) (f.eventMass A)
+@SquareIce.TorusLimit.cutArmCandidateWeight : {n : ℕ} →
+  [inst : NeZero.{0} n] →
+    (B : Set.{0} (SquareIce.Environment.Torus.Vertex n)) →
+      {seed : SquareIce.InfiniteVolume.Lattice} →
+        {R r : ℝ} → {m : ℕ} → SquareIce.TorusLimit.CutArmCandidate n B seed R r m → ℝ
+@SquareIce.TorusLimit.cutArmConflictDegree : {n : ℕ} →
+  [NeZero.{0} n] → Set.{0} (SquareIce.Environment.Torus.Vertex n) → SquareIce.InfiniteVolume.Lattice → ℝ → ℝ → ℕ → ℕ
+@SquareIce.TorusLimit.cutArmCandidateMass : {n : ℕ} →
+  [NeZero.{0} n] → Set.{0} (SquareIce.Environment.Torus.Vertex n) → SquareIce.InfiniteVolume.Lattice → ℝ → ℝ → ℕ → ℝ
+@SquareIce.TorusLimit.cutArmCandidateCharge : {n : ℕ} →
+  [inst : NeZero.{0} n] →
+    (B : Set.{0} (SquareIce.Environment.Torus.Vertex n)) →
+      [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)] →
+        SquareIce.InfiniteVolume.Lattice → ℝ → ℝ → ℕ → ℝ
+@SquareIce.TorusLimit.cutArmPackingInsertedEvent : {n : ℕ} →
+  [inst : NeZero.{0} n] →
+    {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} →
+      {seed : SquareIce.InfiniteVolume.Lattice} →
+        {R r : ℝ} →
+          {m : ℕ} →
+            Finset.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m) →
+              SquareIce.TorusLimit.NonnegativeTorusHeight n → Prop
+@SquareIce.TorusLimit.cutArmPackingProbability : {n : ℕ} →
+  [inst : NeZero.{0} n] →
+    (B : Set.{0} (SquareIce.Environment.Torus.Vertex n)) →
+      [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)] →
+        (seed : SquareIce.InfiniteVolume.Lattice) →
+          (R r : ℝ) → (m : ℕ) → Finset.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m) → ℝ
+@SquareIce.TorusLimit.exists_cutArm_quantitative_packing : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  (B : Set.{0} (SquareIce.Environment.Torus.Vertex n))
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  ∃ A,
+    (Eq.{1} Finset.univ.{0} EmptyCollection.emptyCollection.{0} ∨ Finset.Nonempty.{0} A) ∧
+      SquareIce.TorusLimit.FibreKeyIndependent.{0, 0} (fun f => (↑f).old) (fun f => (↑f).new) A ∧
+        (∀ {i j : SquareIce.TorusLimit.CutArmCandidate n B seed R r m},
+            Membership.mem.{0, 0} A i →
+              Membership.mem.{0, 0} A j →
+                Ne.{1} i j → ∀ (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n), (↑i).Mem ξ → (↑j).Mem ξ → False) ∧
+          LE.le.{0} (SquareIce.TorusLimit.cutArmCandidateCharge B seed R r m)
+              (HMul.hMul.{0, 0, 0} (↑(SquareIce.TorusLimit.cutArmConflictDegree B seed R r m))
+                (SquareIce.TorusLimit.cutArmPackingProbability B seed R r m A)) ∧
+            LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (SquareIce.TorusLimit.cutArmPackingProbability B seed R r m A))
+              (SquareIce.TorusLimit.cutArmProbability B seed R r m)
+@SquareIce.TorusLimit.two_mul_cutArmCandidateCharge_le_degree_mul_probability : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  (B : Set.{0} (SquareIce.Environment.Torus.Vertex n))
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (SquareIce.TorusLimit.cutArmCandidateCharge B seed R r m))
+    (HMul.hMul.{0, 0, 0} (↑(SquareIce.TorusLimit.cutArmConflictDegree B seed R r m))
+      (SquareIce.TorusLimit.cutArmProbability B seed R r m))
+'SquareIce.TorusLimit.FibreKeyConflict' does not depend on any axioms
+'SquareIce.TorusLimit.FibreKeyIndependent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.fibreConflictDegree' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.fibreConflict_refl' does not depend on any axioms
+'SquareIce.TorusLimit.fibreConflict_symm' does not depend on any axioms
+'SquareIce.TorusLimit.exists_weighted_fibreKey_packing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.exists_fibreKey_packing_degree' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.weightedFibreKeyPacking' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.weightedFibreKeyPacking_spec' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.pivotalFibreKey' depends on axioms: [propext, Quot.sound.{u}]
+'SquareIce.TorusLimit.pivotalFibreKey_injective' depends on axioms: [propext, Quot.sound.{u}]
+'SquareIce.TorusLimit.pivotalFibreFinite' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.PivotalFibre.disjoint_of_event_keys' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.sum_fibreCount_eq_eventCount_of_exactCover' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.CutArmCandidate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmCandidateFinite' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmCandidateFintype' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.insertedProfileMass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.insertedProfileMass_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.insertedProfileMass_eq_eventMass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmCandidateWeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmConflictDegree' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmCandidateMass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmCandidateCharge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmPackingInsertedEvent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmPackingProbability' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.exists_cutArm_quantitative_packing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.two_mul_cutArmCandidateCharge_le_degree_mul_probability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

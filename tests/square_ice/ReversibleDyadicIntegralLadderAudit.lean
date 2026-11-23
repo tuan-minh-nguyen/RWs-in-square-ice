@@ -1,0 +1,37 @@
+import SquareIce.Analysis.ReversibleDyadicIntegralLadder
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_intervalIntegral_norm_dualResolvent_sq
+#print axioms SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_intervalIntegral_norm_dualResolvent_sq
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.intervalIntegral_norm_dualResolvent_sq_eq_rightRectangle_add_defect
+#print axioms SquareIce.Analysis.DissipativeSkewPair.intervalIntegral_norm_dualResolvent_sq_eq_rightRectangle_add_defect
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.resolventQuadratic_pos
+#print axioms SquareIce.Analysis.DissipativeSkewPair.resolventQuadratic_pos
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.massiveResponse_pos
+#print axioms SquareIce.InfiniteVolume.StationaryModel.massiveResponse_pos
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.massStep_mul_dualEnergy_responseAmplitude_le_four_dualEnergy_sub
+#print axioms SquareIce.InfiniteVolume.StationaryModel.massStep_mul_dualEnergy_responseAmplitude_le_four_dualEnergy_sub
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.massStep_mul_dualEnergy_responseAmplitude_le_four_intervalIntegral
+#print axioms SquareIce.InfiniteVolume.StationaryModel.massStep_mul_dualEnergy_responseAmplitude_le_four_intervalIntegral
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.sum_massStep_mul_dualEnergy_responseAmplitude_le_four_dualEnergy_sub
+#print axioms SquareIce.InfiniteVolume.StationaryModel.sum_massStep_mul_dualEnergy_responseAmplitude_le_four_dualEnergy_sub
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.dyadic_sum_massStep_mul_dualEnergy_responseAmplitude_le
+#print axioms SquareIce.InfiniteVolume.StationaryModel.dyadic_sum_massStep_mul_dualEnergy_responseAmplitude_le
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.dualEnergy_one_add_dyadicAmplitude_div_four_le
+#print axioms SquareIce.InfiniteVolume.StationaryModel.dualEnergy_one_add_dyadicAmplitude_div_four_le

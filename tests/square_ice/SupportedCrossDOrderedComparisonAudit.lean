@@ -1,0 +1,13 @@
+import SquareIce.TorusLimit.AdaptedRawSupportedConvergence
+
+-- Independent reloading of the saved olean closure.
+#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.fiberKernel_toPositive
+#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.iterateUpdates_toPositive
+#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.exists_periodic_positive_block_of_irreducible
+#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.RawOrderedCoupledUpdate.of_local
+#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.coupledRun_orderedSupport
+#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.iterateUpdates_sum_mul_le_of_orderedPoints
+#print axioms SquareIce.TorusLimit.SupportedFiniteLaw.normalized_sum_mul_le_of_period_of_updateConnected
+#print axioms SquareIce.TorusLimit.tendsto_adaptedRaw_pointMass_sum_mul_of_period_of_updateConnected
+#print axioms SquareIce.TorusLimit.adaptedRaw_normalized_sum_mul_le_of_period_of_irreducible
+#print axioms SquareIce.TorusLimit.adaptedProfile_normalized_sum_mul_le_of_period_of_updateConnected

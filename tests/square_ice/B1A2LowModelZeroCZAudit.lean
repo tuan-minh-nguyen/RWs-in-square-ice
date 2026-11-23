@@ -1,0 +1,24 @@
+import SquareIce.Analysis.B1A2LowModelZeroCZ
+
+open scoped ENNReal
+open SquareIce.MassiveMultiplier
+
+#print axioms twoIndex_count_ball
+#print axioms int_count_ball_toReal
+#print axioms int_count_ball_two_le_four
+#print axioms twoIndex_count_ball_two_le_sixteen
+#print axioms twoIndexCountIsDoubling
+#print axioms twoIndex_realVol_le_nine_dist_sq
+#print axioms twoIndex_realVol_pos
+#print axioms norm_convolutionCZKernel_le_cK_div_vol_of_decay
+#print axioms cubic_decay_le_quarter_holder
+#print axioms norm_convolutionCZKernel_sub_le_of_cubic_decay
+#print axioms norm_convolutionCZKernel_left_sub_le_of_cubic_decay
+#print axioms isTwoSidedKernel_convolutionCZKernel_of_decay
+#print axioms b1A2LowCutoff_eventually_one
+#print axioms b1A2LowModelZero_section_eventually
+#print axioms b1A2LocalRieszRealDxx_zero
+#print axioms iteratedDeriv_two_b1A2LowModelZero_section_zero
+#print axioms partialXX_b1A2LowModelZero_zero
+#print axioms no_mass_independent_b1A2LocalRieszDxx_sup_bound
+#print axioms no_mass_independent_b1A2LowModelZero_second_derivative_sup_bound

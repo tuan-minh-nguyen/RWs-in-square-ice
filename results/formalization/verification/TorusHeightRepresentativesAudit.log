@@ -1,0 +1,37 @@
+'SquareIce.TorusLimit.valMinAbs_intCast_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.torusL1Distance_vertexMod_of_two_mul_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.torusL1Distance_vertexMod_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.eval_add_zsmul_period' depends on axioms: [propext, Quot.sound]
+'SquareIce.TorusLimit.zeroWinding_height_horizontal_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.zeroWinding_height_vertical_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.zeroWinding_height_horizontal_zsmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.eq_vertexRep_vertexMod_add_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.zeroWinding_normalizedHeight_vertexRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.torusHeight_vertexMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.heightSecondFunction_periodicLift_eq_torus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.zeroWindingHeightSecondMoment_eq_torusHeightSecondAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.abs_eval_add_zsmul_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.abs_normalizedHeight_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.abs_torusHeight_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.torusHeightSecondFunction_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.torusHeightSecondAverage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.torusHeight_vertexMod {n : ℕ} [NeZero n] (ω : SquareIce.Environment.Torus.IceEnvironment n)
+  (hω : SquareIce.TorusLimit.ZeroWinding ω) (x : SquareIce.InfiniteVolume.Lattice) :
+  SquareIce.TorusLimit.torusHeight n ω (SquareIce.TorusLimit.vertexMod n x) =
+    SquareIce.normalizedHeight (SquareIce.TorusLimit.periodicLift ω) x
+SquareIce.TorusLimit.torusL1Distance_vertexMod_eventually (x y : SquareIce.InfiniteVolume.Lattice) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    SquareIce.TorusLimit.torusL1Distance (2 * (k + 1)) (SquareIce.TorusLimit.vertexMod (2 * (k + 1)) x)
+        (SquareIce.TorusLimit.vertexMod (2 * (k + 1)) y) =
+      SquareIce.TorusLimit.l1Distance x y
+SquareIce.TorusLimit.zeroWindingHeightSecondMoment_eq_torusHeightSecondAverage (k : ℕ)
+  (x y : SquareIce.InfiniteVolume.Lattice) :
+  SquareIce.TorusLimit.zeroWindingHeightSecondMoment k x y =
+    SquareIce.TorusLimit.torusHeightSecondAverage (2 * (k + 1)) (SquareIce.TorusLimit.vertexMod (2 * (k + 1)) x)
+      (SquareIce.TorusLimit.vertexMod (2 * (k + 1)) y)

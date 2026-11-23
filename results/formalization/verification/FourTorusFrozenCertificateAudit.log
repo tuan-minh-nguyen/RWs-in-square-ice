@@ -1,0 +1,148 @@
+HorizontalUnequalBranch : FourData → Prop
+VerticalUnequalBranch : FourData → Prop
+LastVerticalUnequalBranch : FourData → Prop
+MinusTargetData : FourData → Prop
+frozenPlusBranch : (P : FourData → Prop) → [DecidablePred P] → Finset (TorusHeight 4)
+frozenMinusBranch : (P : FourData → Prop) → [DecidablePred P] → Finset (TorusHeight 4)
+@mem_frozenPlusBranch_iff_dataOf : ∀ {P : FourData → Prop} [inst : DecidablePred P] {l : List FourData},
+  (∀ (d : FourData), P d → ¬d.LegalTargetData) →
+    (∀ (d : FourData), d ∈ l.toFinset ↔ d ∈ prunedData ∧ P d ∧ d.PlusTargetData) →
+      ∀ (h : TorusHeight 4), h ∈ frozenPlusBranch P ↔ dataOf h ∈ l.toFinset
+@mem_frozenMinusBranch_iff_dataOf : ∀ {P : FourData → Prop} [inst : DecidablePred P] {l : List FourData},
+  (∀ (d : FourData), P d → ¬d.LegalTargetData) →
+    (∀ (d : FourData), d ∈ l.toFinset ↔ d ∈ prunedData ∧ P d ∧ d.MinusTargetData) →
+      ∀ (h : TorusHeight 4), h ∈ frozenMinusBranch P ↔ dataOf h ∈ l.toFinset
+mem_horizontalUnequalDataList_iff : ∀ (d : FourData),
+  d ∈ horizontalUnequalDataList ↔ d ∈ prunedData ∧ d.HorizontalUnequalBranch
+mem_verticalUnequalDataList_iff : ∀ (d : FourData),
+  d ∈ verticalUnequalDataList ↔ d ∈ prunedData ∧ d.VerticalUnequalBranch
+mem_lastVerticalUnequalDataList_iff : ∀ (d : FourData),
+  d ∈ lastVerticalUnequalDataList ↔ d ∈ prunedData ∧ d.LastVerticalUnequalBranch
+frozenPlusBranches_union : frozenPlusBranch HorizontalUnequalBranch ∪ frozenPlusBranch VerticalUnequalBranch ∪
+    frozenPlusBranch LastVerticalUnequalBranch =
+  frozenPlus fourIndices ∅ ()
+frozenMinusBranches_union : frozenMinusBranch HorizontalUnequalBranch ∪ frozenMinusBranch VerticalUnequalBranch ∪
+    frozenMinusBranch LastVerticalUnequalBranch =
+  frozenMinus fourIndices ∅ ()
+card_horizontalFrozenPlus_four : (frozenPlusBranch HorizontalUnequalBranch).card = 296
+card_horizontalFrozenMinus_four : (frozenMinusBranch HorizontalUnequalBranch).card = 0
+card_verticalFrozenPlus_four : (frozenPlusBranch VerticalUnequalBranch).card = 108
+card_verticalFrozenMinus_four : (frozenMinusBranch VerticalUnequalBranch).card = 40
+card_lastVerticalFrozenPlus_four : (frozenPlusBranch LastVerticalUnequalBranch).card = 62
+card_lastVerticalFrozenMinus_four : (frozenMinusBranch LastVerticalUnequalBranch).card = 28
+card_frozenPlus_four : (frozenPlus fourIndices ∅ ()).card = 466
+card_frozenMinus_four : (frozenMinus fourIndices ∅ ()).card = 68
+card_frozenCylinder_four : (frozenCylinder fourIndices ∅ ()).card = 534
+card_emptyPlusSet_four : (CrossingFirstMoment.plusSet (SelectedPlus fourIndices) ∅).card = 990
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.HorizontalUnequalBranch' does not depend on any axioms
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.VerticalUnequalBranch' does not depend on any axioms
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.LastVerticalUnequalBranch' does not depend on any axioms
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.MinusTargetData' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.plusPart' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.minusPart' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.frozenPlusBranch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.frozenMinusBranch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.horizontalUnequalDataList' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.verticalUnequalDataList' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.lastVerticalUnequalDataList' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_frozenPlus_height_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_frozenMinus_height_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_frozenPlusBranch_iff_dataOf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_frozenMinusBranch_iff_dataOf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_horizontalUnequalDataList_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_verticalUnequalDataList_iff' depends on axioms: [propext,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_lastVerticalUnequalDataList_iff' depends on axioms: [propext,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_horizontalUnequalPlusDataList_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_horizontalUnequalMinusDataList_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_verticalUnequalPlusDataList_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_verticalUnequalMinusDataList_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_lastVerticalUnequalPlusDataList_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.mem_lastVerticalUnequalMinusDataList_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.horizontalUnequalPlus_certificate' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.horizontalUnequalMinus_certificate' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.verticalUnequalPlus_certificate' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.verticalUnequalMinus_certificate' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.lastVerticalUnequalPlus_certificate' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.lastVerticalUnequalMinus_certificate' depends on axioms: [propext]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.horizontalFrozenPlusFourEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.horizontalFrozenMinusFourEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.verticalFrozenPlusFourEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.verticalFrozenMinusFourEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.lastVerticalFrozenPlusFourEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.lastVerticalFrozenMinusFourEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_horizontalFrozenPlus_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_horizontalFrozenMinus_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_verticalFrozenPlus_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_verticalFrozenMinus_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_lastVerticalFrozenPlus_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_lastVerticalFrozenMinus_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.frozenPlusBranches_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.frozenMinusBranches_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_frozenPlus_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_frozenMinus_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_frozenCylinder_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.FourData.card_emptyPlusSet_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

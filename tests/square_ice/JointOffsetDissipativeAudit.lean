@@ -1,0 +1,70 @@
+import SquareIce.InfiniteVolume.JointOffsetDissipative
+
+/-! Separate-import audit of every declaration introduced by the two sources. -/
+namespace SquareIce.InfiniteVolume.StationaryCellTrial
+
+#print axioms jointDirichletEnergy
+#print axioms norm_jointBackwardDifference
+#print axioms jointDirichletEnergy_eq_half_forward
+#print axioms jointFaceMap_norm_sq_eq_two_jointDirichletEnergy
+#print axioms twoJointMassiveEnergy
+#print axioms twoJointMassiveEnergy_eq_faceEnergy
+#print axioms augmentedTiledTrial
+#print axioms twoJointMassiveEnergy_augmentedTiledTrial_eq_offset
+#print axioms twoJointMassiveEnergy_augmentedTiledTrial_le_poincare_gradient
+#print axioms abs_twoJointMassiveEnergy_augmentedTiledTrial_sub_celiso_le
+#print axioms twoJointMassiveEnergy_augmentedTiledTrial_mem_cellInterval
+#print axioms two_mass_radius_coefficient_of_commonScale
+#print axioms twoJointMassiveEnergy_augmentedTiledTrial_eq_projected_add_defect
+#print axioms jointBoundedLp
+#print axioms coeFn_jointBoundedLp
+#print axioms jointMulLinear
+#print axioms jointMulL
+#print axioms coeFn_jointMulL
+#print axioms jointMulL_selfAdjoint
+#print axioms jointForwardMultiplier
+#print axioms jointBackwardMultiplier
+#print axioms coeFn_jointForwardMultiplier
+#print axioms coeFn_jointBackwardMultiplier
+#print axioms jointForwardMultiplier_selfAdjoint
+#print axioms jointBackwardMultiplier_selfAdjoint
+#print axioms jointB
+#print axioms jointC
+#print axioms jointAdjointB
+#print axioms jointAdjointC
+#print axioms jointG
+#print axioms jointGadjoint
+#print axioms adjoint_jointB
+#print axioms adjoint_jointC
+#print axioms adjoint_jointG
+#print axioms jointSymmetricPart
+#print axioms jointSkewPart
+#print axioms jointExplicitSymmetric
+#print axioms jointSymmetricPart_add_jointSkewPart
+#print axioms adjoint_jointGadjoint
+#print axioms isSelfAdjoint_jointSymmetricPart
+#print axioms skewAdjoint_jointSkewPart
+#print axioms coeFn_jointB
+#print axioms coeFn_jointC
+#print axioms coeFn_jointAdjointB
+#print axioms coeFn_jointAdjointC
+#print axioms coeFn_jointG_coordinate
+#print axioms coeFn_jointG
+#print axioms coeFn_jointGadjoint_coordinate
+#print axioms coeFn_jointGadjoint
+#print axioms coeFn_jointAxisSymmetric
+#print axioms coeFn_jointExplicitSymmetric
+#print axioms jointSymmetricPart_eq_explicit
+#print axioms re_inner_jointAxisSymmetric
+#print axioms re_inner_jointExplicitSymmetric
+#print axioms re_inner_jointSymmetricPart
+#print axioms nonpositive_jointSymmetricPart
+#print axioms jointDissipativeSkewPair
+#print axioms jointDissipativeSkewPair_generator
+#print axioms jointDissipativeSkewPair_S
+#print axioms jointScaleSymmetric_hEnergy_explicit
+#print axioms two_jointScaleSymmetric_hEnergy_half_mass
+#print axioms twoJointMassiveEnergy_eq_actual_joint_hEnergy
+#print axioms abs_two_jointScaleSymmetric_hEnergy_augmentedTiledTrial_sub_celiso_le
+
+end SquareIce.InfiniteVolume.StationaryCellTrial

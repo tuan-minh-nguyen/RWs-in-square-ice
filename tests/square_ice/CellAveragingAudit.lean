@@ -1,0 +1,12 @@
+import SquareIce.Analysis.CellAveraging
+import SquareIce.Analysis.CellRegularization
+
+#print axioms SquareIce.CellAveraging.total_centered_sq_le_of_covariance
+#print axioms SquareIce.CellAveraging.average_checker_select_scaled
+#print axioms SquareIce.CellAveraging.average_checker_select_scaled_sub_base_norm_sq
+#print axioms SquareIce.CellAveraging.phase_mean_le_two_average
+#print axioms SquareIce.CellAveraging.loewner_average
+#print axioms SquareIce.CellRegularization.kernelAverage_eq_self_of_goodFiber
+#print axioms SquareIce.CellRegularization.sum_regularizationResidual_eq_zero
+#print axioms SquareIce.CellRegularization.sum_kernelAverage
+#print axioms SquareIce.CellRegularization.abs_kernelAverage_le

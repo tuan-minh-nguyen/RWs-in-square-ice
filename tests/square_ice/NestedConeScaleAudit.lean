@@ -1,0 +1,54 @@
+import SquareIce.Probability.NestedConeScale
+
+open scoped BigOperators ENNReal
+open MeasureTheory ProbabilityTheory
+
+#check @SquareIce.RaySpinka.nestedConeStoppingBranch_adaptive
+#check @SquareIce.RaySpinka.nestedConeStoppingBranch_nonconstant
+#check @SquareIce.RaySpinka.nestedConeStoppedResampling_unconditional
+#check @SquareIce.RaySpinka.nestedConeEvent_saturated
+#check @SquareIce.RaySpinka.nestedConeStoppedResampling_conditional
+#check @SquareIce.RaySpinka.nestedConeFiberWitness
+#check @SquareIce.RaySpinka.nestedConeHeight_spec
+#check @SquareIce.RaySpinka.nestedConeParent_enclosed
+#check @SquareIce.RaySpinka.nestedConeMiddle_enclosed
+#check @SquareIce.RaySpinka.nestedConeMiddle_height
+#check @SquareIce.RaySpinka.nestedConeCentre_enclosed
+#check @SquareIce.RaySpinka.nestedConeCentre_height
+#check @SquareIce.RaySpinka.nestedCone_core_isChain
+#check @SquareIce.RaySpinka.nestedConeEssentialHistory_domains
+#check @SquareIce.RaySpinka.nestedConeObservationLoss_eq_zero
+#check @SquareIce.RaySpinka.nestedConeCoreLoss_eq_one
+#check @SquareIce.RaySpinka.nestedConeContinuationLoss_eq_zero
+#check @SquareIce.RaySpinka.nestedConeUniformLaw_probability_positive_coreLoss
+#check @SquareIce.RaySpinka.nestedConeUniformLaw_toOuterMeasure_positive_coreLoss
+#check @SquareIce.RaySpinka.nestedConeResampledCoreLoss_of_event
+#check @SquareIce.RaySpinka.nestedConeStoppedResampling_toOuterMeasure_event
+#check @SquareIce.RaySpinka.nestedConeStoppedResampling_toOuterMeasure_positive_coreLoss
+#check @SquareIce.RaySpinka.nestedConeStoppedResampling_probability_positive_coreLoss
+#check @SquareIce.RaySpinka.nestedConeUniformLaw_expect_coreLoss
+
+#print axioms SquareIce.RaySpinka.nestedConeStoppingBranch_adaptive
+#print axioms SquareIce.RaySpinka.nestedConeStoppingBranch_nonconstant
+#print axioms SquareIce.RaySpinka.nestedConeStoppedResampling_unconditional
+#print axioms SquareIce.RaySpinka.nestedConeEvent_saturated
+#print axioms SquareIce.RaySpinka.nestedConeStoppedResampling_conditional
+#print axioms SquareIce.RaySpinka.nestedConeFiberWitness
+#print axioms SquareIce.RaySpinka.nestedConeHeight_spec
+#print axioms SquareIce.RaySpinka.nestedConeParent_enclosed
+#print axioms SquareIce.RaySpinka.nestedConeMiddle_enclosed
+#print axioms SquareIce.RaySpinka.nestedConeMiddle_height
+#print axioms SquareIce.RaySpinka.nestedConeCentre_enclosed
+#print axioms SquareIce.RaySpinka.nestedConeCentre_height
+#print axioms SquareIce.RaySpinka.nestedCone_core_isChain
+#print axioms SquareIce.RaySpinka.nestedConeEssentialHistory_domains
+#print axioms SquareIce.RaySpinka.nestedConeObservationLoss_eq_zero
+#print axioms SquareIce.RaySpinka.nestedConeCoreLoss_eq_one
+#print axioms SquareIce.RaySpinka.nestedConeContinuationLoss_eq_zero
+#print axioms SquareIce.RaySpinka.nestedConeUniformLaw_probability_positive_coreLoss
+#print axioms SquareIce.RaySpinka.nestedConeUniformLaw_toOuterMeasure_positive_coreLoss
+#print axioms SquareIce.RaySpinka.nestedConeResampledCoreLoss_of_event
+#print axioms SquareIce.RaySpinka.nestedConeStoppedResampling_toOuterMeasure_event
+#print axioms SquareIce.RaySpinka.nestedConeStoppedResampling_toOuterMeasure_positive_coreLoss
+#print axioms SquareIce.RaySpinka.nestedConeStoppedResampling_probability_positive_coreLoss
+#print axioms SquareIce.RaySpinka.nestedConeUniformLaw_expect_coreLoss

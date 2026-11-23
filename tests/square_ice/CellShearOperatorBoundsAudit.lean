@@ -1,0 +1,5 @@
+import SquareIce.Analysis.CellShearOperatorBounds
+
+#print axioms SquareIce.FiniteCell.ShortInterval.gauged_dotProduct_le_add_operator_error
+#print axioms SquareIce.FiniteCell.ShortInterval.shearedCellMatrix_le_majorant
+#print axioms SquareIce.FiniteCell.ShortInterval.convexCombination_normalizedShearedCellMatrix_le

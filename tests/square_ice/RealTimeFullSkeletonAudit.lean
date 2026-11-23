@@ -1,0 +1,39 @@
+import SquareIce.Probability.RealTimeFullSkeleton
+
+open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory Set
+open scoped BigOperators ENNReal NNReal Topology ProbabilityTheory
+
+namespace SquareIce.FullPlaneWalk.RealTimeFullSkeleton
+
+#check @map_frestrictLe_trajMeasure_compProd_traj
+#print axioms map_frestrictLe_trajMeasure_compProd_traj
+#check @realTimeFullFuture
+#print axioms realTimeFullFuture
+#check @realTimeFullFutureKernel
+#print axioms realTimeFullFutureKernel
+#check @realTimeFullFutureKernel_isMarkov
+#print axioms realTimeFullFutureKernel_isMarkov
+#check @measurable_realTimeFullFuture
+#print axioms measurable_realTimeFullFuture
+#check @map_gapPrefix_futureGap_cond_straddle
+#print axioms map_gapPrefix_futureGap_cond_straddle
+#check @map_choicePrefix_compProd_traj
+#print axioms map_choicePrefix_compProd_traj
+#check @condDistrib_realTimeFullFuture_succ
+#print axioms condDistrib_realTimeFullFuture_succ
+#check @initialRealTimeFullFuture
+#print axioms initialRealTimeFullFuture
+#check @measurable_initialRealTimeFullFuture
+#print axioms measurable_initialRealTimeFullFuture
+#check @hasLaw_initialRealTimeFullFuture_zero
+#print axioms hasLaw_initialRealTimeFullFuture_zero
+#check @realTimeImmediateOfFull
+#print axioms realTimeImmediateOfFull
+#check @measurable_realTimeImmediateOfFull
+#print axioms measurable_realTimeImmediateOfFull
+#check @realTimeImmediateOfFull_apply
+#print axioms realTimeImmediateOfFull_apply
+#check @map_realTimeFullFutureKernel_immediate
+#print axioms map_realTimeFullFutureKernel_immediate
+
+end SquareIce.FullPlaneWalk.RealTimeFullSkeleton

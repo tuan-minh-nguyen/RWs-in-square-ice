@@ -1,0 +1,165 @@
+@SquareIce.Transference.memLp_count_orbitIndicator : ∀ {G : Type u_1} {Ω : Type u_2} [Countable G]
+  [inst : MeasurableSpace G] [MeasurableSingletonClass G] [inst_2 : VAdd G Ω] [inst_3 : Zero G] (S : Finset G)
+  (f : Ω → ℂ) (x : Ω) (p : ℝ≥0∞), MemLp (SquareIce.Transference.orbitIndicator S f x) p Measure.count
+@SquareIce.Transference.lintegral_orbitIndicator_rpow : ∀ {G : Type u_1} {Ω : Type u_2} [inst : AddCommGroup G]
+  [inst_1 : AddAction G Ω] [Countable G] [inst_3 : MeasurableSpace G] [MeasurableSingletonClass G]
+  [inst_5 : MeasurableSpace Ω] {μ : Measure Ω},
+  (∀ (n : G), MeasurePreserving (fun x => n +ᵥ x) μ μ) →
+    ∀ (S : Finset G) {f : Ω → ℂ},
+      Measurable f →
+        ∀ (q : ℝ),
+          ∫⁻ (x : Ω), ∫⁻ (n : G) in ↑S, ‖f (n +ᵥ x)‖ₑ ^ q ∂Measure.count ∂μ = ↑S.card * ∫⁻ (x : Ω), ‖f x‖ₑ ^ q ∂μ
+@SquareIce.Transference.window_rpow_transfer_bound : ∀ {G : Type u_1} {Ω : Type u_2} [inst : AddCommGroup G]
+  [inst_1 : AddAction G Ω] [Countable G] [inst_3 : MeasurableSpace G] [MeasurableSingletonClass G]
+  [inst_5 : MeasurableSpace Ω] {μ : Measure Ω} [SFinite μ],
+  (∀ (n : G), MeasurePreserving (fun x => n +ᵥ x) μ μ) →
+    ∀ {K : G → ℂ} {C : ℝ≥0∞} {S F H : Finset G} {p : ℝ≥0},
+      p ≠ 0 →
+        HasStrongType (SquareIce.Transference.discreteConvolution K) (↑p) (↑p) Measure.count Measure.count C →
+          (∀ z ∉ S, K z = 0) →
+            (∀ n ∈ F, ∀ z ∈ S, n - z ∈ H) →
+              ∀ {f : Ω → ℂ},
+                Measurable f →
+                  ↑F.card * eLpNorm (SquareIce.Transference.finiteActionConvolution K S f) (↑p) μ ^ ↑p ≤
+                    C ^ ↑p * ↑H.card * eLpNorm f (↑p) μ ^ ↑p
+@SquareIce.Transference.eLpNorm_finiteActionConvolution_rpow_le_of_windows_tendsto : ∀ {G : Type u_1} {Ω : Type u_2}
+  [inst : AddCommGroup G] [inst_1 : AddAction G Ω] [Countable G] [inst_3 : MeasurableSpace G]
+  [MeasurableSingletonClass G] [inst_5 : MeasurableSpace Ω] {μ : Measure Ω} [SFinite μ],
+  (∀ (n : G), MeasurePreserving (fun x => n +ᵥ x) μ μ) →
+    ∀ {K : G → ℂ} {C : ℝ≥0∞},
+      C ≠ ∞ →
+        ∀ {p : ℝ≥0},
+          p ≠ 0 →
+            ∀ (S : Finset G) (F H : ℕ → Finset G),
+              (∀ (N : ℕ), (F N).Nonempty) →
+                HasStrongType (SquareIce.Transference.discreteConvolution K) (↑p) (↑p) Measure.count Measure.count C →
+                  (∀ z ∉ S, K z = 0) →
+                    (∀ (N : ℕ), ∀ n ∈ F N, ∀ z ∈ S, n - z ∈ H N) →
+                      Tendsto (fun N => ↑(H N).card / ↑(F N).card) atTop (𝓝 1) →
+                        ∀ {f : Ω → ℂ},
+                          Measurable f →
+                            MemLp f (↑p) μ →
+                              eLpNorm (SquareIce.Transference.finiteActionConvolution K S f) (↑p) μ ^ ↑p ≤
+                                C ^ ↑p * eLpNorm f (↑p) μ ^ ↑p
+@SquareIce.Transference.eLpNorm_finiteActionConvolution_le_of_windows_tendsto_general : ∀ {G : Type u_1} {Ω : Type u_2}
+  [inst : AddCommGroup G] [inst_1 : AddAction G Ω] [Countable G] [inst_3 : MeasurableSpace G]
+  [MeasurableSingletonClass G] [inst_5 : MeasurableSpace Ω] {μ : Measure Ω} [SFinite μ],
+  (∀ (n : G), MeasurePreserving (fun x => n +ᵥ x) μ μ) →
+    ∀ {K : G → ℂ} {C : ℝ≥0∞},
+      C ≠ ∞ →
+        ∀ {p : ℝ≥0},
+          p ≠ 0 →
+            ∀ (S : Finset G) (F H : ℕ → Finset G),
+              (∀ (N : ℕ), (F N).Nonempty) →
+                HasStrongType (SquareIce.Transference.discreteConvolution K) (↑p) (↑p) Measure.count Measure.count C →
+                  (∀ z ∉ S, K z = 0) →
+                    (∀ (N : ℕ), ∀ n ∈ F N, ∀ z ∈ S, n - z ∈ H N) →
+                      Tendsto (fun N => ↑(H N).card / ↑(F N).card) atTop (𝓝 1) →
+                        ∀ {f : Ω → ℂ},
+                          Measurable f →
+                            MemLp f (↑p) μ →
+                              eLpNorm (SquareIce.Transference.finiteActionConvolution K S f) (↑p) μ ≤
+                                C * eLpNorm f (↑p) μ
+@SquareIce.Transference.eLpNorm_finiteActionConvolution_twoIndex_le_general : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] [inst_1 : AddAction SquareIce.MassiveMultiplier.TwoIndex Ω] {μ : Measure Ω} [SFinite μ],
+  (∀ (n : SquareIce.MassiveMultiplier.TwoIndex), MeasurePreserving (fun x => n +ᵥ x) μ μ) →
+    ∀ {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ℝ≥0∞},
+      C ≠ ∞ →
+        ∀ {p : ℝ≥0},
+          p ≠ 0 →
+            ∀ (S : Finset SquareIce.MassiveMultiplier.TwoIndex),
+              HasStrongType (SquareIce.Transference.discreteConvolution K) (↑p) (↑p) Measure.count Measure.count C →
+                (∀ z ∉ S, K z = 0) →
+                  ∀ {f : Ω → ℂ},
+                    Measurable f →
+                      MemLp f (↑p) μ →
+                        eLpNorm (SquareIce.Transference.finiteActionConvolution K S f) (↑p) μ ≤ C * eLpNorm f (↑p) μ
+@SquareIce.Transference.hasStrongType_finiteActionConvolution_twoIndex_general : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] [inst_1 : AddAction SquareIce.MassiveMultiplier.TwoIndex Ω] {μ : Measure Ω} [SFinite μ],
+  (∀ (n : SquareIce.MassiveMultiplier.TwoIndex), MeasurePreserving (fun x => n +ᵥ x) μ μ) →
+    ∀ {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ℝ≥0∞},
+      C ≠ ∞ →
+        ∀ {p : ℝ≥0},
+          p ≠ 0 →
+            ∀ (S : Finset SquareIce.MassiveMultiplier.TwoIndex),
+              HasStrongType (SquareIce.Transference.discreteConvolution K) (↑p) (↑p) Measure.count Measure.count C →
+                (∀ z ∉ S, K z = 0) → HasStrongType (SquareIce.Transference.finiteActionConvolution K S) (↑p) (↑p) μ μ C
+SquareIce.InfiniteVolume.PhaseAugmented.phase_twoIndex_finite_support_lp_transference : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ℝ≥0∞},
+  C ≠ ∞ →
+    ∀ {p : ℝ≥0},
+      p ≠ 0 →
+        ∀ (S : Finset SquareIce.MassiveMultiplier.TwoIndex),
+          HasStrongType (SquareIce.Transference.discreteConvolution K) (↑p) (↑p) Measure.count Measure.count C →
+            (∀ z ∉ S, K z = 0) →
+              ∀ (F : SquareIce.InfiniteVolume.PhaseAugmented.BoundedCylinder),
+                eLpNorm
+                    (fun x =>
+                      ∑ z ∈ S,
+                        K z *
+                          F.toFun
+                            (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate
+                              (-SquareIce.InfiniteVolume.PhaseAugmented.twoIndexLattice z) x))
+                    (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≤
+                  C * eLpNorm F.toFun (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+SquareIce.InfiniteVolume.PhaseAugmented.phase_twoIndex_finite_support_lp_transference_measurable : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ℝ≥0∞},
+  C ≠ ∞ →
+    ∀ {p : ℝ≥0},
+      p ≠ 0 →
+        ∀ (S : Finset SquareIce.MassiveMultiplier.TwoIndex),
+          HasStrongType (SquareIce.Transference.discreteConvolution K) (↑p) (↑p) Measure.count Measure.count C →
+            (∀ z ∉ S, K z = 0) →
+              ∀ {f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ},
+                Measurable f →
+                  MemLp f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+                    eLpNorm
+                        (fun x =>
+                          ∑ z ∈ S,
+                            K z *
+                              f
+                                (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate
+                                  (-SquareIce.InfiniteVolume.PhaseAugmented.twoIndexLattice z) x))
+                        (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≤
+                      C * eLpNorm f (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+SquareIce.InfiniteVolume.PhaseAugmented.hasStrongType_phase_twoIndex_finite_support : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ℝ≥0∞},
+  C ≠ ∞ →
+    ∀ {p : ℝ≥0},
+      p ≠ 0 →
+        ∀ (S : Finset SquareIce.MassiveMultiplier.TwoIndex),
+          HasStrongType (SquareIce.Transference.discreteConvolution K) (↑p) (↑p) Measure.count Measure.count C →
+            (∀ z ∉ S, K z = 0) →
+              HasStrongType
+                (fun f x =>
+                  ∑ z ∈ S,
+                    K z *
+                      f
+                        (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate
+                          (-SquareIce.InfiniteVolume.PhaseAugmented.twoIndexLattice z) x))
+                (↑p) (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                (SquareIce.InfiniteVolume.PhaseAugmented.law D) C
+'SquareIce.Transference.memLp_count_orbitIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Transference.lintegral_orbitIndicator_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Transference.window_rpow_transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Transference.eLpNorm_finiteActionConvolution_rpow_le_of_windows_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Transference.eLpNorm_finiteActionConvolution_le_of_windows_tendsto_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Transference.eLpNorm_finiteActionConvolution_twoIndex_le_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Transference.hasStrongType_finiteActionConvolution_twoIndex_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.phase_twoIndex_finite_support_lp_transference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.phase_twoIndex_finite_support_lp_transference_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.hasStrongType_phase_twoIndex_finite_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

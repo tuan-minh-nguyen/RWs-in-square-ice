@@ -1,0 +1,56 @@
+SquareIce.FullPlaneWalk.timeCharacteristic (ω : Environment) (start : InfiniteVolume.Lattice) (t : ℝ) (ht : 0 ≤ t)
+  (p : Fin 2 → ℝ) : ℂ
+SquareIce.FullPlaneWalk.timeCharacteristic_eq_integral_timeDisplacementLaw (ω : Environment)
+  (start : InfiniteVolume.Lattice) (t : ℝ) (ht : 0 ≤ t) (p : Fin 2 → ℝ) :
+  timeCharacteristic ω start t ht p =
+    ∫ (z : InfiniteVolume.Lattice), Environment.Torus.displacementPhase p z ∂timeDisplacementLaw ω start t ht
+SquareIce.FullPlaneWalk.timeCharacteristic_eq_poisson_mixture (ω : Environment) (start : InfiniteVolume.Lattice) (t : ℝ)
+  (ht : 0 ≤ t) (p : Fin 2 → ℝ) :
+  timeCharacteristic ω start t ht p =
+    ∑' (k : ℕ),
+      rateTwoPoissonWeight t k •
+        ∫ (C : ℕ → Choice), Environment.Torus.displacementPhase p (displacement start C k) ∂skeletonLaw ω start
+SquareIce.FullPlaneWalk.hasDerivAt_timeCharacteristic_update (ω : Environment) (start : InfiniteVolume.Lattice) (t : ℝ)
+  (ht : 0 ≤ t) (p : Fin 2 → ℝ) (i : Fin 2) (u : ℝ) :
+  HasDerivAt (fun s => timeCharacteristic ω start t ht (update p i s)) (timePhaseFirst ω start t ht (update p i u) i) u
+SquareIce.FullPlaneWalk.hasDerivAt_timePhaseFirst_update (ω : Environment) (start : InfiniteVolume.Lattice) (t : ℝ)
+  (ht : 0 ≤ t) (p : Fin 2 → ℝ) (i : Fin 2) (u : ℝ) :
+  HasDerivAt (fun s => timePhaseFirst ω start t ht (update p i s) i) (timePhaseSecond ω start t ht (update p i u) i) u
+SquareIce.FullPlaneWalk.hasDerivAt_deriv_timeCharacteristic (ω : Environment) (start : InfiniteVolume.Lattice) (t : ℝ)
+  (ht : 0 ≤ t) (p : Fin 2 → ℝ) (i : Fin 2) (u : ℝ) :
+  HasDerivAt (deriv fun s => timeCharacteristic ω start t ht (update p i s))
+    (timePhaseSecond ω start t ht (update p i u) i) u
+SquareIce.FullPlaneWalk.deriv_timeCharacteristic_zero (ω : Environment) (start : InfiniteVolume.Lattice) (t : ℝ)
+  (ht : 0 ≤ t) (i : Fin 2) :
+  deriv (fun u => timeCharacteristic ω start t ht (update 0 i u)) 0 =
+    Complex.I *
+      ∫ (z : InfiniteVolume.Lattice), ↑(Environment.Torus.displacementCoordinate i z) ∂timeDisplacementLaw ω start t ht
+SquareIce.FullPlaneWalk.neg_deriv_deriv_timeCharacteristic_zero (ω : Environment) (start : InfiniteVolume.Lattice)
+  (t : ℝ) (ht : 0 ≤ t) (i : Fin 2) :
+  -deriv (deriv fun u => timeCharacteristic ω start t ht (update 0 i u)) 0 =
+    ∫ (z : InfiniteVolume.Lattice),
+      ↑(↑(Environment.Torus.displacementCoordinate i z) ^ 2) ∂timeDisplacementLaw ω start t ht
+SquareIce.FullPlaneWalk.sum_neg_deriv_deriv_timeCharacteristic_zero (ω : Environment) (start : InfiniteVolume.Lattice)
+  (t : ℝ) (ht : 0 ≤ t) :
+  ∑ i, -deriv (deriv fun u => timeCharacteristic ω start t ht (update 0 i u)) 0 =
+    ↑(∫ (z : InfiniteVolume.Lattice), sqNorm z ∂timeDisplacementLaw ω start t ht)
+SquareIce.FullPlaneWalk.quenched_sqNorm_le (ω : Environment) (start : InfiniteVolume.Lattice) (t : ℝ) (ht : 0 ≤ t) :
+  ∫ (z : InfiniteVolume.Lattice), sqNorm z ∂timeDisplacementLaw ω start t ht ≤ (2 * t) ^ 2 + 2 * t
+'SquareIce.FullPlaneWalk.timeCharacteristic_eq_integral_timeDisplacementLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.timeCharacteristic_eq_poisson_mixture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.hasDerivAt_timeCharacteristic_update' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.hasDerivAt_timePhaseFirst_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.hasDerivAt_deriv_timeCharacteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.deriv_timeCharacteristic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.neg_deriv_deriv_timeCharacteristic_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.sum_neg_deriv_deriv_timeCharacteristic_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

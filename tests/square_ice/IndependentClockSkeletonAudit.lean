@@ -1,0 +1,56 @@
+import SquareIce.Probability.IndependentClockSkeleton
+
+#check @SquareIce.FullPlaneWalk.rateTwoGapLaw
+#check @SquareIce.FullPlaneWalk.hasLaw_rateTwoGap
+#check @SquareIce.FullPlaneWalk.iIndepFun_rateTwoGap
+#check @SquareIce.FullPlaneWalk.independentQuenchedLaw
+#check @SquareIce.FullPlaneWalk.fst_independentQuenchedLaw
+#check @SquareIce.FullPlaneWalk.snd_independentQuenchedLaw
+#check @SquareIce.FullPlaneWalk.hasLaw_independentQuenched_clock
+#check @SquareIce.FullPlaneWalk.hasLaw_independentQuenched_skeleton
+#check @SquareIce.FullPlaneWalk.indepFun_independentQuenched
+#check @SquareIce.FullPlaneWalk.hasLaw_independentQuenched_gap
+#check @SquareIce.FullPlaneWalk.independentAnnealedLaw
+#check @SquareIce.FullPlaneWalk.fst_independentAnnealedLaw
+#check @SquareIce.FullPlaneWalk.snd_independentAnnealedLaw
+#check @SquareIce.FullPlaneWalk.map_independentAnnealed_environment
+#check @SquareIce.FullPlaneWalk.map_independentAnnealed_skeleton
+#check @SquareIce.FullPlaneWalk.indepFun_independentAnnealed_clock_joint
+#check @SquareIce.FullPlaneWalk.indepFun_independentAnnealed_clock_skeleton
+#check @SquareIce.FullPlaneWalk.arrivalTime
+#check @SquareIce.FullPlaneWalk.GoodRateTwoGaps
+#check @SquareIce.FullPlaneWalk.goodJumpClock
+#check @SquareIce.FullPlaneWalk.realizedJumpClock
+#check @SquareIce.FullPlaneWalk.quenchedContinuousPath
+#check @SquareIce.FullPlaneWalk.quenchedContinuousPath_of_good
+#check @SquareIce.FullPlaneWalk.quenchedContinuousPath_at_arrival
+#check @SquareIce.FullPlaneWalk.isCadlagPath_quenchedContinuousPath
+#check @SquareIce.FullPlaneWalk.quenchedContinuousPath_zero
+#check @SquareIce.FullPlaneWalk.goodRateTwoGaps_one
+
+#print axioms SquareIce.FullPlaneWalk.rateTwoGapLaw
+#print axioms SquareIce.FullPlaneWalk.hasLaw_rateTwoGap
+#print axioms SquareIce.FullPlaneWalk.iIndepFun_rateTwoGap
+#print axioms SquareIce.FullPlaneWalk.independentQuenchedLaw
+#print axioms SquareIce.FullPlaneWalk.fst_independentQuenchedLaw
+#print axioms SquareIce.FullPlaneWalk.snd_independentQuenchedLaw
+#print axioms SquareIce.FullPlaneWalk.hasLaw_independentQuenched_clock
+#print axioms SquareIce.FullPlaneWalk.hasLaw_independentQuenched_skeleton
+#print axioms SquareIce.FullPlaneWalk.indepFun_independentQuenched
+#print axioms SquareIce.FullPlaneWalk.hasLaw_independentQuenched_gap
+#print axioms SquareIce.FullPlaneWalk.independentAnnealedLaw
+#print axioms SquareIce.FullPlaneWalk.fst_independentAnnealedLaw
+#print axioms SquareIce.FullPlaneWalk.snd_independentAnnealedLaw
+#print axioms SquareIce.FullPlaneWalk.map_independentAnnealed_environment
+#print axioms SquareIce.FullPlaneWalk.map_independentAnnealed_skeleton
+#print axioms SquareIce.FullPlaneWalk.indepFun_independentAnnealed_clock_joint
+#print axioms SquareIce.FullPlaneWalk.indepFun_independentAnnealed_clock_skeleton
+#print axioms SquareIce.FullPlaneWalk.arrivalTime
+#print axioms SquareIce.FullPlaneWalk.goodJumpClock
+#print axioms SquareIce.FullPlaneWalk.realizedJumpClock
+#print axioms SquareIce.FullPlaneWalk.quenchedContinuousPath
+#print axioms SquareIce.FullPlaneWalk.quenchedContinuousPath_of_good
+#print axioms SquareIce.FullPlaneWalk.quenchedContinuousPath_at_arrival
+#print axioms SquareIce.FullPlaneWalk.isCadlagPath_quenchedContinuousPath
+#print axioms SquareIce.FullPlaneWalk.quenchedContinuousPath_zero
+#print axioms SquareIce.FullPlaneWalk.goodRateTwoGaps_one

@@ -1,0 +1,12 @@
+import SquareIce.Analysis.MassiveResolventGenerating
+
+#print axioms SquareIce.MassiveHeat.summable_and_tsum_massiveGeneratingCoefficient
+#print axioms SquareIce.MassiveHeat.summable_massiveWalkKernel
+#print axioms SquareIce.MassiveHeat.tsum_massiveWalkKernel
+#print axioms SquareIce.MassiveHeat.summable_and_tsum_weightedDifference
+#print axioms SquareIce.MassiveHeat.summable_and_tsum_massiveFirstDifferenceKernel_weighted
+#print axioms SquareIce.MassiveHeat.summable_and_tsum_massiveSecondDifferenceKernel_weighted
+
+#check SquareIce.MassiveHeat.summable_and_tsum_massiveGeneratingCoefficient
+#check SquareIce.MassiveHeat.summable_and_tsum_massiveFirstDifferenceKernel_weighted
+#check SquareIce.MassiveHeat.summable_and_tsum_massiveSecondDifferenceKernel_weighted

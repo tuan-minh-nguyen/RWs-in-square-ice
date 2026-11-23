@@ -1,0 +1,15 @@
+import SquareIce.Analysis.ModifiedBesselOrder
+
+#print axioms SquareIce.MassiveHeat.besselSeriesTerm_nonneg
+#print axioms SquareIce.MassiveHeat.summable_besselSeriesTerm
+#print axioms SquareIce.MassiveHeat.summable_modifiedBesselI
+#print axioms SquareIce.MassiveHeat.tsum_le_tsum_of_sq_le_mul
+#print axioms SquareIce.MassiveHeat.besselSeriesTerm_succ_sq_le
+#print axioms SquareIce.MassiveHeat.tsum_besselSeriesTerm_succ_le
+#print axioms SquareIce.MassiveHeat.modifiedBesselI_nonneg
+#print axioms SquareIce.MassiveHeat.modifiedBesselI_succ_le
+#print axioms SquareIce.MassiveHeat.modifiedBesselI_antitone
+#print axioms SquareIce.MassiveHeat.modifiedBesselI_zero_zero
+#print axioms SquareIce.MassiveHeat.classicalWalkKernel_nonneg
+#print axioms SquareIce.MassiveHeat.classicalWalkKernel_even
+#print axioms SquareIce.MassiveHeat.classicalWalkKernel_succ_le_nat

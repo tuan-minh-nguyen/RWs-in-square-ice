@@ -1,0 +1,7 @@
+import SquareIce.Probability.CanonicalIndependentIncrement
+
+#check @SquareIce.FixedTimePoisson.IncrementDeconditioning.postStraddleGap_eq_futureGap
+#print axioms SquareIce.FixedTimePoisson.IncrementDeconditioning.postStraddleGap_eq_futureGap
+
+#check @SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_canonical_count_sub_of_actual_residual_law
+#print axioms SquareIce.FixedTimePoisson.IncrementDeconditioning.hasLaw_canonical_count_sub_of_actual_residual_law

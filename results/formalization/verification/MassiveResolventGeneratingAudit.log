@@ -1,0 +1,32 @@
+'SquareIce.MassiveHeat.summable_and_tsum_massiveGeneratingCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveHeat.summable_massiveWalkKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveHeat.tsum_massiveWalkKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveHeat.summable_and_tsum_weightedDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveHeat.summable_and_tsum_massiveFirstDifferenceKernel_weighted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveHeat.summable_and_tsum_massiveSecondDifferenceKernel_weighted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.MassiveHeat.summable_and_tsum_massiveGeneratingCoefficient {μ r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)
+  (hconv : SquareIce.MassiveHeat.walkLaurentExponent r₁ r₂ < μ) :
+  Summable (SquareIce.MassiveHeat.massiveGeneratingCoefficient μ r₁ r₂) ∧
+    ∑' (z : ℤ × ℤ), SquareIce.MassiveHeat.massiveGeneratingCoefficient μ r₁ r₂ z =
+      (μ - SquareIce.MassiveHeat.walkLaurentExponent r₁ r₂)⁻¹
+SquareIce.MassiveHeat.summable_and_tsum_massiveFirstDifferenceKernel_weighted {μ r₁ r₂ : ℝ} (hr₁ : 0 < r₁)
+  (hr₂ : 0 < r₂) (hconv : SquareIce.MassiveHeat.walkLaurentExponent r₁ r₂ < μ)
+  (a : SquareIce.MassiveHeat.CardinalDirection) :
+  (Summable fun z => SquareIce.MassiveHeat.massiveFirstDifferenceKernel μ a z * r₁ ^ z.1 * r₂ ^ z.2) ∧
+    ∑' (z : ℤ × ℤ), SquareIce.MassiveHeat.massiveFirstDifferenceKernel μ a z * r₁ ^ z.1 * r₂ ^ z.2 =
+      ((r₁ ^ (SquareIce.MassiveHeat.directionVector a).1 * r₂ ^ (SquareIce.MassiveHeat.directionVector a).2)⁻¹ - 1) *
+        (μ - SquareIce.MassiveHeat.walkLaurentExponent r₁ r₂)⁻¹
+SquareIce.MassiveHeat.summable_and_tsum_massiveSecondDifferenceKernel_weighted {μ r₁ r₂ : ℝ} (hr₁ : 0 < r₁)
+  (hr₂ : 0 < r₂) (hconv : SquareIce.MassiveHeat.walkLaurentExponent r₁ r₂ < μ)
+  (a b : SquareIce.MassiveHeat.CardinalDirection) :
+  (Summable fun z => SquareIce.MassiveHeat.massiveSecondDifferenceKernel μ a b z * r₁ ^ z.1 * r₂ ^ z.2) ∧
+    ∑' (z : ℤ × ℤ), SquareIce.MassiveHeat.massiveSecondDifferenceKernel μ a b z * r₁ ^ z.1 * r₂ ^ z.2 =
+      ((r₁ ^ (SquareIce.MassiveHeat.directionVector b).1 * r₂ ^ (SquareIce.MassiveHeat.directionVector b).2)⁻¹ - 1) *
+        (((r₁ ^ (SquareIce.MassiveHeat.directionVector a).1 * r₂ ^ (SquareIce.MassiveHeat.directionVector a).2)⁻¹ - 1) *
+          (μ - SquareIce.MassiveHeat.walkLaurentExponent r₁ r₂)⁻¹)

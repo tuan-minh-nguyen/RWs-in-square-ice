@@ -1,0 +1,151 @@
+@finiteVolume_translateL_of_vertexMod_eq_zero : ∀ {n : ℕ} [inst : NeZero n] {z : InfiniteVolume.Lattice},
+  TorusLimit.vertexMod n z = 0 →
+    ∀ (V : ↥(TorusLimit.finiteVolumeStationaryModel n).H),
+      ((TorusLimit.finiteVolumeStationaryModel n).translateL z) V = V
+@finiteVolumeTranslationPeriod : ∀ {n : ℕ} [inst : NeZero n],
+  TranslationPeriod (TorusLimit.finiteVolumeStationaryModel n) n
+@sum_modeOperator : ∀ {n : ℕ} [inst : NeZero n] (D : StationaryModel) (V : ↥D.H), ∑ q, (modeOperator D q) V = V
+@isSelfAdjoint_modeOperator : ∀ {D : StationaryModel} {n : ℕ} [inst : NeZero n],
+  TranslationPeriod D n → ∀ (q : Freq n), IsSelfAdjoint (modeOperator D q)
+@modeOperator_modeOperator : ∀ {D : StationaryModel} {n : ℕ} [inst : NeZero n],
+  TranslationPeriod D n → ∀ (q : Freq n) (V : ↥D.H), (modeOperator D q) ((modeOperator D q) V) = (modeOperator D q) V
+@sum_spectralWeight : ∀ {D : StationaryModel} {n : ℕ} [inst : NeZero n],
+  TranslationPeriod D n → ∀ (V : ↥D.H), ∑ q, spectralWeight D q V = ‖V‖ ^ 2
+@symmetricPart_modeOperator : ∀ {D : StationaryModel} {n : ℕ} [inst : NeZero n],
+  TranslationPeriod D n →
+    ∀ (q : Freq n) (V : ↥D.H), D.symmetricPart ((modeOperator D q) V) = -↑(spectralLambda q) • (modeOperator D q) V
+@h_apply_modeOperator : ∀ {D : StationaryModel} {n : ℕ} [inst : NeZero n],
+  TranslationPeriod D n →
+    ∀ (lambda : ℝ) (q : Freq n) (V : ↥D.H),
+      (D.dissipativeSkewPair.H lambda) ((modeOperator D q) V) = ↑(lambda + spectralLambda q) • (modeOperator D q) V
+@dualEnergyAtMass_eq_physical_resolventSum : ∀ {D : StationaryModel} {n : ℕ} [inst : NeZero n],
+  TranslationPeriod D n →
+    ∀ {lambda : ℝ},
+      0 < lambda →
+        ∀ (V : ↥D.H),
+          D.dissipativeSkewPair.dualEnergyAtMass V lambda =
+            Analysis.SpectralWindow.resolventSum Finset.univ lambda spectralLambda fun q => spectralWeight D q V
+@deriv_dualEnergyAtMass_eq_physical_sum : ∀ {D : StationaryModel} {n : ℕ} [inst : NeZero n],
+  TranslationPeriod D n →
+    ∀ {lambda : ℝ},
+      0 < lambda →
+        ∀ (V : ↥D.H),
+          deriv (fun mu => D.dissipativeSkewPair.dualEnergyAtMass V mu) lambda =
+            -∑ q, spectralWeight D q V / (lambda + spectralLambda q) ^ 2
+@inv_mul_bandMass_le_hMinusEnergy : ∀ {D : StationaryModel} {n : ℕ} [inst : NeZero n],
+  TranslationPeriod D n →
+    ∀ {lambda kappa : ℝ} (hlambda : 0 < lambda),
+      0 ≤ kappa →
+        ∀ (S : Finset (Freq n)),
+          (∀ q ∈ S, spectralLambda q ≤ kappa * lambda) →
+            ∀ (V : ↥D.H),
+              ((1 + kappa) * lambda)⁻¹ * ∑ q ∈ S, spectralWeight D q V ≤ D.dissipativeSkewPair.hMinusEnergy hlambda V
+@sqrt_log_le_massiveResponse_of_physicalWindow : ∀ {D : StationaryModel} {n : ℕ} [inst : NeZero n],
+  TranslationPeriod D n →
+    ∀ {lambda : ℝ} (hlambda : 0 < lambda),
+      lambda ≤ 1 →
+        ∀ (i : Axis) (S : Finset (Freq n)) {kappa c C C' K : ℝ},
+          0 ≤ kappa →
+            0 ≤ c →
+              0 ≤ K →
+                (∀ q ∈ S, spectralLambda q ≤ kappa * lambda) →
+                  c * Real.log lambda⁻¹ * lambda ≤ ∑ q ∈ S, spectralWeight D q (D.phi i) →
+                    ∑ q with spectralLambda q ≤ lambda, spectralWeight D q (D.phi i) ≤ C * Real.log lambda⁻¹ * lambda →
+                      ∑ q with ¬spectralLambda q ≤ lambda, spectralWeight D q (D.phi i) / spectralLambda q ≤
+                          C' * Real.log lambda⁻¹ →
+                        1 ≤ c / (1 + kappa) * Real.log lambda⁻¹ →
+                          D.dissipativeSkewPair.dualSkewEnergy hlambda (D.phi i) ≤
+                              K * D.dissipativeSkewPair.hMinusEnergy hlambda (D.phi i) *
+                                √(D.dissipativeSkewPair.hMinusEnergy hlambda (D.phi i)) →
+                            2 * √(c / (1 + kappa)) / (1 + K) * √(Real.log lambda⁻¹) ≤
+                              D.massiveResponse hlambda (D.phi i)
+@finiteVolume_hMinusEnergy_eq_resolventSum : ∀ {n : ℕ} [inst : NeZero n] {lambda : ℝ} (hlambda : 0 < lambda)
+  (V : ↥(TorusLimit.finiteVolumeStationaryModel n).H),
+  (TorusLimit.finiteVolumeStationaryModel n).dissipativeSkewPair.hMinusEnergy hlambda V =
+    Analysis.SpectralWindow.resolventSum Finset.univ lambda spectralLambda fun q =>
+      spectralWeight (TorusLimit.finiteVolumeStationaryModel n) q V
+@finiteVolume_deriv_dualEnergyAtMass : ∀ {n : ℕ} [inst : NeZero n] {lambda : ℝ},
+  0 < lambda →
+    ∀ (V : ↥(TorusLimit.finiteVolumeStationaryModel n).H),
+      deriv (fun mu => (TorusLimit.finiteVolumeStationaryModel n).dissipativeSkewPair.dualEnergyAtMass V mu) lambda =
+        -∑ q, spectralWeight (TorusLimit.finiteVolumeStationaryModel n) q V / (lambda + spectralLambda q) ^ 2
+@finiteVolume_sqrt_log_le_massiveResponse_of_physicalWindow : ∀ {n : ℕ} [inst : NeZero n] {lambda : ℝ}
+  (hlambda : 0 < lambda),
+  lambda ≤ 1 →
+    ∀ (i : Axis) (S : Finset (Freq n)) {kappa c C C' K : ℝ},
+      0 ≤ kappa →
+        0 ≤ c →
+          0 ≤ K →
+            (∀ q ∈ S, spectralLambda q ≤ kappa * lambda) →
+              c * Real.log lambda⁻¹ * lambda ≤
+                  ∑ q ∈ S,
+                    spectralWeight (TorusLimit.finiteVolumeStationaryModel n) q
+                      ((TorusLimit.finiteVolumeStationaryModel n).phi i) →
+                ∑ q with spectralLambda q ≤ lambda,
+                      spectralWeight (TorusLimit.finiteVolumeStationaryModel n) q
+                        ((TorusLimit.finiteVolumeStationaryModel n).phi i) ≤
+                    C * Real.log lambda⁻¹ * lambda →
+                  ∑ q with ¬spectralLambda q ≤ lambda,
+                        spectralWeight (TorusLimit.finiteVolumeStationaryModel n) q
+                            ((TorusLimit.finiteVolumeStationaryModel n).phi i) /
+                          spectralLambda q ≤
+                      C' * Real.log lambda⁻¹ →
+                    1 ≤ c / (1 + kappa) * Real.log lambda⁻¹ →
+                      (TorusLimit.finiteVolumeStationaryModel n).dissipativeSkewPair.dualSkewEnergy hlambda
+                            ((TorusLimit.finiteVolumeStationaryModel n).phi i) ≤
+                          K *
+                              (TorusLimit.finiteVolumeStationaryModel n).dissipativeSkewPair.hMinusEnergy hlambda
+                                ((TorusLimit.finiteVolumeStationaryModel n).phi i) *
+                            √((TorusLimit.finiteVolumeStationaryModel n).dissipativeSkewPair.hMinusEnergy hlambda
+                                ((TorusLimit.finiteVolumeStationaryModel n).phi i)) →
+                        2 * √(c / (1 + kappa)) / (1 + K) * √(Real.log lambda⁻¹) ≤
+                          (TorusLimit.finiteVolumeStationaryModel n).massiveResponse hlambda
+                            ((TorusLimit.finiteVolumeStationaryModel n).phi i)
+'SquareIce.Analysis.PeriodicPhysicalSpectral.finiteVolume_translateL_of_vertexMod_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.finiteVolumeTranslationPeriod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.sum_modeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.isSelfAdjoint_modeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.modeOperator_modeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.sum_spectralWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.symmetricPart_modeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.h_apply_modeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.dualEnergyAtMass_eq_physical_resolventSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.deriv_dualEnergyAtMass_eq_physical_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.hMinusEnergy_eq_physical_resolventSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.inv_mul_bandMass_le_hMinusEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.sqrt_log_le_massiveResponse_of_physicalWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.finiteVolume_hMinusEnergy_eq_resolventSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.finiteVolume_deriv_dualEnergyAtMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.PeriodicPhysicalSpectral.finiteVolume_sqrt_log_le_massiveResponse_of_physicalWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

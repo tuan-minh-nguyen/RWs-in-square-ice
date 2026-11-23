@@ -1,0 +1,19 @@
+import SquareIce.Probability.RaySpinkaCovariance
+
+#print axioms SquareIce.RaySpinka.Coupling.expect_comp_of_map
+#print axioms SquareIce.RaySpinka.Coupling.expect_fst_of_map
+#print axioms SquareIce.RaySpinka.Coupling.expect_snd_of_map
+#print axioms SquareIce.RaySpinka.Coupling.probability_univ
+#print axioms SquareIce.RaySpinka.Coupling.probability_add_compl
+#print axioms SquareIce.RaySpinka.Coupling.probability_nonneg
+#print axioms SquareIce.RaySpinka.Coupling.probability_mono
+#print axioms SquareIce.RaySpinka.Coupling.probability_le_one
+#print axioms SquareIce.RaySpinka.Coupling.probability_eq_toOuterMeasure_toReal
+#print axioms SquareIce.RaySpinka.Coupling.probability_le_of_toOuterMeasure_le_ofReal
+#print axioms SquareIce.RaySpinka.Coupling.cross_factorization_of_indepFun_regions
+#print axioms SquareIce.RaySpinka.Coupling.covariance_eq_coupled_innerDifference
+#print axioms SquareIce.RaySpinka.Coupling.coupled_innerDifference_abs_le
+#print axioms SquareIce.RaySpinka.Coupling.covariance_abs_le_of_failure_le
+#print axioms SquareIce.RaySpinka.Coupling.covariance_abs_le_of_success_ge
+#print axioms SquareIce.RaySpinka.Coupling.covariance_abs_le_of_independentRegions_failure_le
+#print axioms SquareIce.RaySpinka.Coupling.covariance_abs_le_of_independentRegions_success_ge

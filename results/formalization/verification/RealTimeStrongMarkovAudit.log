@@ -1,0 +1,151 @@
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast : (a : ℕ) →
+  SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) →
+    (↥(Finset.range (a + 1)) → ℝ) × (↥(Finset.Iic a) → SquareIce.FullPlaneWalk.Choice)
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNext : ℝ →
+  ℕ →
+    SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) →
+      ℝ × SquareIce.FullPlaneWalk.Choice
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextKernel : SquareIce.Environment →
+  SquareIce.InfiniteVolume.Lattice →
+    (a : ℕ) →
+      ProbabilityTheory.Kernel ((↥(Finset.range (a + 1)) → ℝ) × (↥(Finset.Iic a) → SquareIce.FullPlaneWalk.Choice))
+        (ℝ × SquareIce.FullPlaneWalk.Choice)
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextKernel_isMarkov : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (a : ℕ),
+  ProbabilityTheory.IsMarkovKernel (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextKernel ω start a)
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextKernel_isMarkov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.measurable_realTimePast : ∀ (a : ℕ),
+  Measurable (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a)
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.measurable_realTimePast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.measurable_realTimeNext : ∀ (s : ℝ) (a : ℕ),
+  Measurable (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNext s a)
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.measurable_realTimeNext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.RealTimeStrongMarkov.map_gapPrefix_overshoot_cond_straddle : ∀ {s : ℝ},
+  0 < s →
+    ∀ (a : ℕ),
+      MeasureTheory.Measure.map
+          (fun g =>
+            (SquareIce.PoissonRestart.gapPrefix SquareIce.FixedTimePoisson.canonicalGap (a + 1) g,
+              SquareIce.PoissonRestart.overshoot SquareIce.FixedTimePoisson.canonicalGap s (a + 1) g))
+          SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+              SquareIce.FixedTimePoisson.canonicalGap s (a + 1)] =
+        (MeasureTheory.Measure.map (SquareIce.PoissonRestart.gapPrefix SquareIce.FixedTimePoisson.canonicalGap (a + 1))
+              SquareIce.FullPlaneWalk.rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent
+                  SquareIce.FixedTimePoisson.canonicalGap s (a + 1)]).compProd
+          (ProbabilityTheory.Kernel.const (↥(Finset.range (a + 1)) → ℝ) (ProbabilityTheory.expMeasure 2))
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.map_gapPrefix_overshoot_cond_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.condDistrib_realTimeNext_succ : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ},
+  0 < s →
+    ∀ (a : ℕ),
+      ⇑(ProbabilityTheory.condDistrib (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNext s a)
+            (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a)
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle s
+                (a +
+                  1)]) =ᵐ[MeasureTheory.Measure.map (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a)
+          (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+              start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle s (a + 1)]]
+        ⇑(SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextKernel ω start a)
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.condDistrib_realTimeNext_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextCorrection : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice →
+        {a : ℕ} →
+          ((↥(Finset.range (a + 1)) → ℝ) × (↥(Finset.Iic a) → SquareIce.FullPlaneWalk.Choice)) ×
+              ℝ × SquareIce.FullPlaneWalk.Choice →
+            ℂ
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.stronglyMeasurable_realTimeNextCorrection : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {a : ℕ},
+  MeasureTheory.StronglyMeasurable (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextCorrection i F ω start)
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.stronglyMeasurable_realTimeNextCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextCorrection_apply : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {s : ℝ} {a : ℕ} (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextCorrection i F ω start
+      (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a z,
+        SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNext s a z) =
+    SquareIce.FullPlaneWalk.DeterministicTime.unfinishedStraddleCorrection i F ω start s (a + 1) z
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextCorrection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.integral_realTimeNextCorrection : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {a : ℕ} (p : (↥(Finset.range (a + 1)) → ℝ) × (↥(Finset.Iic a) → SquareIce.FullPlaneWalk.Choice)),
+  ∫ (y : ℝ × SquareIce.FullPlaneWalk.Choice),
+      SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextCorrection i F ω start
+        (p, y) ∂(SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextKernel ω start a) p =
+    0
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.integral_realTimeNextCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.condExp_unfinishedStraddleCorrection_succ : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ},
+  0 < s →
+    ∀ (a : ℕ),
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+              start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle s
+              (a + 1)][SquareIce.FullPlaneWalk.DeterministicTime.unfinishedStraddleCorrection i F ω start s (a + 1) |
+          MeasurableSpace.comap (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a)
+            inferInstance] =ᵐ[(SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+            start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle s (a + 1)]]
+        0
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.condExp_unfinishedStraddleCorrection_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.initialRealTimeNext : ℝ →
+  SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℝ × SquareIce.FullPlaneWalk.Choice
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.initialRealTimeNext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.measurable_initialRealTimeNext : ∀ (s : ℝ),
+  Measurable (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.initialRealTimeNext s)
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.measurable_initialRealTimeNext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.hasLaw_initialRealTimeNext_zero : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ},
+  0 < s →
+    ProbabilityTheory.HasLaw (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.initialRealTimeNext s)
+      ((ProbabilityTheory.expMeasure 2).prod (SquareIce.FullPlaneWalk.choicePMF ω start).toMeasure)
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+          start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle s 0]
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.hasLaw_initialRealTimeNext_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeStrongMarkov.condExp_unfinishedStraddleCorrection_zero : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ},
+  0 < s →
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+            start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle s
+            0][SquareIce.FullPlaneWalk.DeterministicTime.unfinishedStraddleCorrection i F ω start s 0 |
+        ⊥] =ᵐ[(SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+          start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle s 0]]
+      0
+'SquareIce.FullPlaneWalk.RealTimeStrongMarkov.condExp_unfinishedStraddleCorrection_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

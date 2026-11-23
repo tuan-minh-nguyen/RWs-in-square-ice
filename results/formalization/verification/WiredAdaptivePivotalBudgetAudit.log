@@ -1,0 +1,70 @@
+@cutArmProbability : {n : ℕ} →
+  [inst : NeZero n] →
+    (B : Set (Vertex n)) →
+      [Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] → InfiniteVolume.Lattice → ℝ → ℝ → ℕ → ℝ
+@cutArmUncoveredProbability : {n : ℕ} →
+  [inst : NeZero n] →
+    (B : Set (Vertex n)) →
+      [Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] →
+        {ι : Type u_1} → (ι → PivotalFibre n B) → InfiniteVolume.Lattice → ℝ → ℝ → ℕ → ℝ
+AdaptiveCutArmBudget : (n : ℕ) → [NeZero n] → Set (Vertex n) → InfiniteVolume.Lattice → ℝ → ℝ → Type 1
+emptyAdaptiveCutArmBudget : (n : ℕ) →
+  [inst : NeZero n] →
+    (B : Set (Vertex n)) → (seed : InfiniteVolume.Lattice) → (R r : ℝ) → AdaptiveCutArmBudget n B seed R r
+nonempty_adaptiveCutArmBudget : ∀ (n : ℕ) [inst : NeZero n] (B : Set (Vertex n)) (seed : InfiniteVolume.Lattice)
+  (R r : ℝ), Nonempty (AdaptiveCutArmBudget n B seed R r)
+@AdaptiveCutArmBudget.levelProbability : {n : ℕ} →
+  [inst : NeZero n] →
+    {B : Set (Vertex n)} →
+      {seed : InfiniteVolume.Lattice} →
+        {R r : ℝ} → AdaptiveCutArmBudget n B seed R r → [Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] → ℕ → ℝ
+@AdaptiveCutArmBudget.uncoveredProbability : {n : ℕ} →
+  [inst : NeZero n] →
+    {B : Set (Vertex n)} →
+      {seed : InfiniteVolume.Lattice} →
+        {R r : ℝ} → AdaptiveCutArmBudget n B seed R r → [Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] → ℕ → ℝ
+@AdaptiveCutArmBudget.levelProbability_succ_le : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  {seed : InfiniteVolume.Lattice} {R r : ℝ} (C : AdaptiveCutArmBudget n B seed R r)
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (m : ℕ),
+  C.levelProbability (m + 1) ≤ 1 / 2 * C.levelProbability m + C.uncoveredProbability m
+@AdaptiveCutArmBudget.two_pow_mul_levelProbability_le : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  {seed : InfiniteVolume.Lattice} {R r : ℝ} (C : AdaptiveCutArmBudget n B seed R r)
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (m : ℕ),
+  2 ^ m * C.levelProbability m ≤ C.levelProbability 0 + ∑ j ∈ Finset.range m, 2 ^ (j + 1) * C.uncoveredProbability j
+@AdaptiveCutArmBudget.levelProbability_le_pow_mul_initial : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  {seed : InfiniteVolume.Lattice} {R r : ℝ} (C : AdaptiveCutArmBudget n B seed R r)
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (rho : ℝ),
+  0 ≤ rho →
+    (∀ (m : ℕ), C.uncoveredProbability m ≤ rho * C.levelProbability m) →
+      ∀ (m : ℕ), C.levelProbability m ≤ (1 / 2 + rho) ^ m * C.levelProbability 0
+@not_flatOdd_absoluteCutArmTail_two : ∀ {m : ℕ} [NeZero (2 * m)] (seed : InfiniteVolume.Lattice) (R r : ℝ),
+  ¬AbsoluteCutArmTail seed R r 2 (flatOddProfile m)
+@one_div_card_le_cutArmProbability_one : ∀ {m : ℕ} [inst : NeZero (2 * m)]
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment (2 * m) ∅)] (seed : InfiniteVolume.Lattice) (R r : ℝ),
+  1 / ↑(Fintype.card (PositiveBoundaryZeroWindingEnvironment (2 * m) ∅)) ≤ cutArmProbability ∅ seed R r 1
+@cutArmProbability_one_pos : ∀ {m : ℕ} [inst : NeZero (2 * m)]
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment (2 * m) ∅)] (seed : InfiniteVolume.Lattice) (R r : ℝ),
+  0 < cutArmProbability ∅ seed R r 1
+@adaptiveCutArmCover_isEmpty : ∀ {m : ℕ} [inst : NeZero (2 * m)] (B : Set (Vertex (2 * m)))
+  (seed : InfiniteVolume.Lattice) (R r : ℝ), IsEmpty (AdaptiveCutArmCover (2 * m) B seed R r)
+'SquareIce.TorusLimit.cutArmProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.cutArmUncoveredProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.AdaptiveCutArmBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.emptyAdaptiveCutArmBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.nonempty_adaptiveCutArmBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.AdaptiveCutArmBudget.levelProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.AdaptiveCutArmBudget.uncoveredProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.AdaptiveCutArmBudget.levelProbability_succ_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.AdaptiveCutArmBudget.two_pow_mul_levelProbability_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.AdaptiveCutArmBudget.levelProbability_le_pow_mul_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.not_flatOdd_absoluteCutArmTail_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.one_div_card_le_cutArmProbability_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.cutArmProbability_one_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

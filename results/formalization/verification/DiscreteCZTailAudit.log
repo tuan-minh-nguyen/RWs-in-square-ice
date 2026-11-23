@@ -1,0 +1,19 @@
+@DiscreteMikhlin.latticeTranslationTail : {ι : Type u_1} → [AddCommGroup ι] → (ι → ℂ) → ι → Set ι → ℝ
+'DiscreteMikhlin.latticeTranslationTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DiscreteMikhlin.summable_latticeTranslationTail : ∀ {ι : Type u_1} [inst : AddCommGroup ι] {K : ι → ℂ},
+  Summable K → ∀ (h : ι) (s : Set ι), Summable fun x => ‖K (↑x - h) - K ↑x‖
+'DiscreteMikhlin.summable_latticeTranslationTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DiscreteMikhlin.latticeTranslationTail_le : ∀ {ι : Type u_1} [inst : AddCommGroup ι] {K : ι → ℂ},
+  Summable K → ∀ (h : ι) (s : Set ι), DiscreteMikhlin.latticeTranslationTail K h s ≤ 2 * ∑' (x : ι), ‖K x‖
+'DiscreteMikhlin.latticeTranslationTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DiscreteMikhlin.integral_count_latticeTranslationTail : ∀ {ι : Type u_1} [inst : AddCommGroup ι]
+  [inst_1 : MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι] {K : ι → ℂ},
+  Summable K →
+    ∀ (h : ι) (s : Set ι),
+      ∫ (x : ↑s), ‖K (↑x - h) - K ↑x‖ ∂MeasureTheory.Measure.count = DiscreteMikhlin.latticeTranslationTail K h s
+'DiscreteMikhlin.integral_count_latticeTranslationTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DiscreteMikhlin.integral_count_latticeTranslationTail_le : ∀ {ι : Type u_1} [inst : AddCommGroup ι]
+  [inst_1 : MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι] {K : ι → ℂ},
+  Summable K →
+    ∀ (h : ι) (s : Set ι), ∫ (x : ↑s), ‖K (↑x - h) - K ↑x‖ ∂MeasureTheory.Measure.count ≤ 2 * ∑' (x : ι), ‖K x‖
+'DiscreteMikhlin.integral_count_latticeTranslationTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]

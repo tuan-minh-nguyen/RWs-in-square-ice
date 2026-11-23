@@ -1,0 +1,48 @@
+import SquareIce.Analysis.B2A2RawL2
+
+open scoped BigOperators Topology Real ComplexConjugate ENNReal NNReal
+open Filter MeasureTheory Set Complex AddCircle
+open SquareIce SquareIce.MassiveMultiplier SquareIce.Transverse
+open DiscreteMikhlin
+
+-- Principal statements: exact pointwise and low-model calculations.
+#check @SquareIce.MassiveMultiplier.norm_firstFamilyB2A2_le_one
+#check @SquareIce.MassiveMultiplier.norm_periodicB2A2Coefficient_le_one
+#check @SquareIce.MassiveMultiplier.firstFamilyB2A2_massless_diagonal
+#check @SquareIce.MassiveMultiplier.firstFamilyB2A2_massless_axis
+#check @SquareIce.MassiveMultiplier.tendsto_firstFamilyB2A2_massless_diagonal
+
+-- Principal statements: the genuine raw Fourier operator and its coefficients.
+#check @SquareIce.MassiveMultiplier.b2A2MultiplierOperator
+#check @SquareIce.MassiveMultiplier.norm_b2A2MultiplierOperator_le_one
+#check @SquareIce.MassiveMultiplier.periodicB2A2Kernel
+#check @SquareIce.MassiveMultiplier.b2A2MultiplierOperator_single
+#check @SquareIce.MassiveMultiplier.periodicB2A2Kernel_eq_periodicKernel2
+#check @SquareIce.MassiveMultiplier.summable_periodicB2A2Kernel
+#check @SquareIce.MassiveMultiplier.kernelConvolution_periodicB2A2_eq
+#check @SquareIce.MassiveMultiplier.hasStrongType_two_kernelConvolution_periodicB2A2
+
+-- Supporting signatures needed to check the torus action is not an action-space theorem.
+#check @SquareIce.MassiveMultiplier.measurable_b2A2SymbolTorus
+#check @SquareIce.MassiveMultiplier.norm_b2A2SymbolLp_le_one
+#check @SquareIce.MassiveMultiplier.coeFn_b2A2TorusMultiplication
+#check @SquareIce.MassiveMultiplier.norm_b2A2TorusMultiplication_apply_le
+
+#print axioms SquareIce.MassiveMultiplier.b2A2SymbolTorus
+#print axioms SquareIce.MassiveMultiplier.b2A2MultiplierOperator
+#print axioms SquareIce.MassiveMultiplier.periodicB2A2Kernel
+#print axioms SquareIce.MassiveMultiplier.norm_firstFamilyB2A2_le_one
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB2A2Coefficient_le_one
+#print axioms SquareIce.MassiveMultiplier.firstFamilyB2A2_massless_diagonal
+#print axioms SquareIce.MassiveMultiplier.firstFamilyB2A2_massless_axis
+#print axioms SquareIce.MassiveMultiplier.tendsto_firstFamilyB2A2_massless_diagonal
+#print axioms SquareIce.MassiveMultiplier.measurable_b2A2SymbolTorus
+#print axioms SquareIce.MassiveMultiplier.norm_b2A2SymbolLp_le_one
+#print axioms SquareIce.MassiveMultiplier.coeFn_b2A2TorusMultiplication
+#print axioms SquareIce.MassiveMultiplier.norm_b2A2TorusMultiplication_apply_le
+#print axioms SquareIce.MassiveMultiplier.norm_b2A2MultiplierOperator_le_one
+#print axioms SquareIce.MassiveMultiplier.b2A2MultiplierOperator_single
+#print axioms SquareIce.MassiveMultiplier.periodicB2A2Kernel_eq_periodicKernel2
+#print axioms SquareIce.MassiveMultiplier.summable_periodicB2A2Kernel
+#print axioms SquareIce.MassiveMultiplier.kernelConvolution_periodicB2A2_eq
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_two_kernelConvolution_periodicB2A2

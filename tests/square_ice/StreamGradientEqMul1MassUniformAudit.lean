@@ -1,0 +1,68 @@
+import SquareIce.InfiniteVolume.StreamGradientEqMul1MassUniform
+
+open scoped BigOperators ENNReal NNReal Topology
+open MeasureTheory Set Filter
+
+namespace SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector
+
+open SquareIce InfiniteVolume InfiniteVolume.PhaseAugmented
+open SquareIce.MassiveMultiplier
+
+#print streamGradientMassUniformConstant
+#check @streamGradientMassUniformConstant
+#print axioms streamGradientMassUniformConstant
+
+#check @streamGradientMassUniformConstant_nonneg
+#print axioms streamGradientMassUniformConstant_nonneg
+#check @phaseRowOne_matrix_bounds_massUniform
+#print axioms phaseRowOne_matrix_bounds_massUniform
+#check @phaseRowTwo_matrix_bounds_massUniform
+#print axioms phaseRowTwo_matrix_bounds_massUniform
+#check @norm_streamFaceCorrectorOneLp_massUniform
+#print axioms norm_streamFaceCorrectorOneLp_massUniform
+#check @norm_streamFaceCorrectorTwoLp_massUniform
+#print axioms norm_streamFaceCorrectorTwoLp_massUniform
+#check @norm_correctorOne_vector_massUniform
+#print axioms norm_correctorOne_vector_massUniform
+#check @norm_correctorTwo_vector_massUniform
+#print axioms norm_correctorTwo_vector_massUniform
+
+#check @piLpCoefficientBudget_correctorOneRowConstants
+#print axioms piLpCoefficientBudget_correctorOneRowConstants
+#check @piLpCoefficientBudget_correctorTwoRowConstants
+#print axioms piLpCoefficientBudget_correctorTwoRowConstants
+#check @norm_phaseRowOne_zero_of_rawStrong
+#print axioms norm_phaseRowOne_zero_of_rawStrong
+#check @norm_phaseRowOne_two_of_rawStrong
+#print axioms norm_phaseRowOne_two_of_rawStrong
+#check @norm_phaseRowTwo_one_of_rawStrong
+#print axioms norm_phaseRowTwo_one_of_rawStrong
+#check @norm_phaseRowTwo_three_of_rawStrong
+#print axioms norm_phaseRowTwo_three_of_rawStrong
+#check @phaseRowOne_matrix_bounds_of_b1A1_rawStrong
+#print axioms phaseRowOne_matrix_bounds_of_b1A1_rawStrong
+#check @phaseRowTwo_matrix_bounds_of_b2A2_rawStrong
+#print axioms phaseRowTwo_matrix_bounds_of_b2A2_rawStrong
+#check @norm_correctorOne_vector_of_b1A1_rawStrong
+#print axioms norm_correctorOne_vector_of_b1A1_rawStrong
+#check @norm_correctorTwo_vector_of_b2A2_rawStrong
+#print axioms norm_correctorTwo_vector_of_b2A2_rawStrong
+#check @norm_streamFaceCorrectorOneLp_of_b1A1_rawStrong
+#print axioms norm_streamFaceCorrectorOneLp_of_b1A1_rawStrong
+#check @norm_streamFaceCorrectorTwoLp_of_b2A2_rawStrong
+#print axioms norm_streamFaceCorrectorTwoLp_of_b2A2_rawStrong
+#check @norm_streamFaceCorrectorOneLp_of_b1A1_rawStrong_closed
+#print axioms norm_streamFaceCorrectorOneLp_of_b1A1_rawStrong_closed
+#check @norm_streamFaceCorrectorTwoLp_of_b2A2_rawStrong_closed
+#print axioms norm_streamFaceCorrectorTwoLp_of_b2A2_rawStrong_closed
+
+end SquareIce.InfiniteVolume.PhaseAugmented.FinitePVector
+
+namespace SquareIce.MassiveMultiplier
+
+#check @hasStrongType_massiveB1A1Kernel_of_periodicB2A2
+#print axioms hasStrongType_massiveB1A1Kernel_of_periodicB2A2
+#check @hasStrongType_kernelConvolution_massiveB1A1_mass_uniform_all_finite
+#print axioms hasStrongType_kernelConvolution_massiveB1A1_mass_uniform_all_finite
+
+end SquareIce.MassiveMultiplier

@@ -1,0 +1,43 @@
+@SquareIce.SourceAssessment.schurComplement : {m : Type u_1} →
+  {n : Type u_2} →
+    {R : Type u_3} → [Ring R] → [Fintype m] → Matrix m m R → Matrix m n R → Matrix n m R → Matrix n n R → Matrix n n R
+@SquareIce.SourceAssessment.schurRightCandidate : {m : Type u_1} →
+  {n : Type u_2} →
+    {R : Type u_3} →
+      [Ring R] →
+        [Fintype m] → [Fintype n] → Matrix m m R → Matrix m n R → Matrix n m R → Matrix n n R → Matrix (m ⊕ n) (m ⊕ n) R
+@SquareIce.SourceAssessment.fromBlocks_mul_schurRightCandidate : ∀ {m : Type u_1} {n : Type u_2} {R : Type u_3}
+  [inst : Ring R] [inst_1 : Fintype m] [inst_2 : Fintype n] [inst_3 : DecidableEq m] [inst_4 : DecidableEq n]
+  (A Ai : Matrix m m R) (B : Matrix m n R) (C : Matrix n m R) (D Si : Matrix n n R),
+  A * Ai = 1 →
+    SquareIce.SourceAssessment.schurComplement Ai B C D * Si = 1 →
+      Matrix.fromBlocks A B C D * SquareIce.SourceAssessment.schurRightCandidate Ai B C Si = 1
+@SquareIce.SourceAssessment.fromBlocks_inv_eq_schurRightCandidate : ∀ {m : Type u_1} {n : Type u_2} {R : Type u_3}
+  [inst : CommRing R] [inst_1 : Fintype m] [inst_2 : Fintype n] [inst_3 : DecidableEq m] [inst_4 : DecidableEq n]
+  (A Ai : Matrix m m R) (B : Matrix m n R) (C : Matrix n m R) (D Si : Matrix n n R),
+  A * Ai = 1 →
+    SquareIce.SourceAssessment.schurComplement Ai B C D * Si = 1 →
+      (Matrix.fromBlocks A B C D)⁻¹ = SquareIce.SourceAssessment.schurRightCandidate Ai B C Si
+@SquareIce.SourceAssessment.inv_eq_schurRightCandidate_toBlocks : ∀ {m : Type u_1} {n : Type u_2} {R : Type u_3}
+  [inst : CommRing R] [inst_1 : Fintype m] [inst_2 : Fintype n] [inst_3 : DecidableEq m] [inst_4 : DecidableEq n]
+  (M : Matrix (m ⊕ n) (m ⊕ n) R) (Ai : Matrix m m R) (Si : Matrix n n R),
+  M.toBlocks₁₁ * Ai = 1 →
+    SquareIce.SourceAssessment.schurComplement Ai M.toBlocks₁₂ M.toBlocks₂₁ M.toBlocks₂₂ * Si = 1 →
+      M⁻¹ = SquareIce.SourceAssessment.schurRightCandidate Ai M.toBlocks₁₂ M.toBlocks₂₁ Si
+SquareIce.SourceAssessment.bool_unit_real_block_elimination : Matrix.fromBlocks 1
+      SquareIce.SourceAssessment.boolUnitOnes 0 1 *
+    Matrix.fromBlocks 1 (-SquareIce.SourceAssessment.boolUnitOnes) 0 1 =
+  1
+'SquareIce.SourceAssessment.schurComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.SourceAssessment.schurRightCandidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.SourceAssessment.fromBlocks_mul_schurRightCandidate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.SourceAssessment.fromBlocks_inv_eq_schurRightCandidate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.SourceAssessment.inv_eq_schurRightCandidate_toBlocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.SourceAssessment.boolUnitOnes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.SourceAssessment.bool_unit_real_block_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]

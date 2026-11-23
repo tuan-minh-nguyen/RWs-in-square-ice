@@ -1,0 +1,36 @@
+import SquareIce.Probability.RaySpinkaMultiscaleStoppedLaw
+
+#check @SquareIce.RaySpinka.multiscaleStopBranch_adaptive
+#check @SquareIce.RaySpinka.multiscaleStopResampling_unconditional
+#check @SquareIce.RaySpinka.multiscaleStopGlobalColor_proper
+#check @SquareIce.RaySpinka.multiscaleStopEvent_saturated
+#check @SquareIce.RaySpinka.multiscaleStopLaw_eq_map
+#check @SquareIce.RaySpinka.multiscaleStoppedDomain_of_event
+#check @SquareIce.RaySpinka.multiscaleStop_event_mass_pos
+#check @SquareIce.RaySpinka.multiscaleFiber_domainTrace
+#check @SquareIce.RaySpinka.multiscaleFiberLoss_eq
+#check @SquareIce.RaySpinka.multiscaleStopUniformLaw_exp_moment
+#check @SquareIce.RaySpinka.multiscaleStopLaw_exp_moment
+#check @SquareIce.RaySpinka.amplified_domainTrace_length
+#check @SquareIce.RaySpinka.amplifiedStoppedLaw_exp_moment
+#check @SquareIce.RaySpinka.le_amplified_exponent
+#check @SquareIce.RaySpinka.amplifiedStoppedLaw_exp_moment_lower
+
+#print axioms SquareIce.RaySpinka.multiscaleStopBranch_adaptive
+#print axioms SquareIce.RaySpinka.multiscaleStopResampling_unconditional
+#print axioms SquareIce.RaySpinka.multiscaleStopGlobalColor_proper
+#print axioms SquareIce.RaySpinka.multiscaleStopBaseColoring
+#print axioms SquareIce.RaySpinka.multiscaleStopFiberWitness
+#print axioms SquareIce.RaySpinka.multiscaleStopEvent_saturated
+#print axioms SquareIce.RaySpinka.multiscaleStopLaw_eq_map
+#print axioms SquareIce.RaySpinka.multiscaleStoppedDomain_of_event
+#print axioms SquareIce.RaySpinka.multiscaleStop_event_mass_pos
+#print axioms SquareIce.RaySpinka.multiscaleFiber_domainTrace
+#print axioms SquareIce.RaySpinka.multiscaleFiberLoss_eq
+#print axioms SquareIce.RaySpinka.multiscaleStopUniformLaw_exp_moment
+#print axioms SquareIce.RaySpinka.multiscaleStopLaw_exp_moment
+#print axioms SquareIce.RaySpinka.amplifiedStoppedLaw
+#print axioms SquareIce.RaySpinka.amplified_domainTrace_length
+#print axioms SquareIce.RaySpinka.amplifiedStoppedLaw_exp_moment
+#print axioms SquareIce.RaySpinka.le_amplified_exponent
+#print axioms SquareIce.RaySpinka.amplifiedStoppedLaw_exp_moment_lower

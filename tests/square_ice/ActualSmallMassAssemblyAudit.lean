@@ -1,0 +1,15 @@
+import SquareIce.Analysis.ActualSmallMassAssembly
+
+
+#print axioms SquareIce.FullPlaneWalk.dyadicResponseMass_ratio
+#print axioms SquareIce.FullPlaneWalk.tendsto_dyadicResponseMass
+#print axioms SquareIce.FullPlaneWalk.smallMassMassiveResponseLogBounds_mono_threshold
+#print axioms SquareIce.FullPlaneWalk.mainMomentStatement_fullPlane_of_smallMassResponse_actual
+#print axioms SquareIce.FullPlaneWalk.smallMassMassiveResponseLogBounds_of_dyadic
+#print axioms SquareIce.FullPlaneWalk.mainMomentStatement_fullPlane_of_dyadicResponse
+#print axioms SquareIce.FullPlaneWalk.log_inv_dyadicResponseMass
+#print axioms SquareIce.FullPlaneWalk.norm_phi_le_one
+#print axioms SquareIce.FullPlaneWalk.two_le_massiveResponseTrace
+#print axioms SquareIce.FullPlaneWalk.massiveResponseTrace_le_coarse
+#print axioms SquareIce.FullPlaneWalk.mainMomentStatement_fullPlane_of_dyadicResponse_natLog
+#print axioms SquareIce.FullPlaneWalk.mainMomentStatement_fullPlane_of_trialResidual_actual

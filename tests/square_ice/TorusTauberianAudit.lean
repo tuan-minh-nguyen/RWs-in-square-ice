@@ -1,0 +1,15 @@
+import SquareIce.Probability.TorusTauberian
+
+#print axioms SquareIce.TorusWalk.continuous_annealedSecondMoment
+#print axioms SquareIce.TorusWalk.intervalIntegrable_annealedSecondMoment
+#print axioms SquareIce.TorusWalk.integrableOn_exp_mul_annealedSecondMoment
+#print axioms SquareIce.TorusWalk.incrementPoissonLaw_map_totalCount
+#print axioms SquareIce.TorusWalk.map_finiteJointLaw_last
+#print axioms SquareIce.TorusWalk.map_finiteJointLaw_zero
+#print axioms SquareIce.TorusWalk.annealedCylinderEndpointMoment_eq
+#print axioms SquareIce.TorusWalk.annealedCylinderIncrementMoment_zero
+#print axioms SquareIce.TorusWalk.sum_incrementOfPath
+#print axioms SquareIce.TorusWalk.quenchedCylinderEndpointMoment_le
+#print axioms SquareIce.TorusWalk.annealedSecondMoment_block_of_positive_increment_stationarity
+#print axioms SquareIce.TorusWalk.annealedSecondMoment_step_of_positive_increment_stationarity
+#print axioms SquareIce.TorusWalk.tauberian_inputs_of_positive_increment_stationarity

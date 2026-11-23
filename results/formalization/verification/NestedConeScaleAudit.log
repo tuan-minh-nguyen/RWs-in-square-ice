@@ -1,0 +1,110 @@
+SquareIce.RaySpinka.nestedConeStoppingBranch_adaptive : SquareIce.RaySpinka.AdaptiveObservationRule
+  SquareIce.RaySpinka.nestedConeObservationEmbedding SquareIce.RaySpinka.nestedConeStoppingBranch
+SquareIce.RaySpinka.nestedConeStoppingBranch_nonconstant : ∃ c d,
+  SquareIce.RaySpinka.nestedConeStoppingBranch c ≠ SquareIce.RaySpinka.nestedConeStoppingBranch d
+SquareIce.RaySpinka.nestedConeStoppedResampling_unconditional : SquareIce.RaySpinka.adaptiveExplorationResamplingLaw
+    SquareIce.RaySpinka.nestedConeModel SquareIce.RaySpinka.nestedConeObservationEmbedding
+    SquareIce.RaySpinka.nestedConeStoppingBranch =
+  PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.nestedConeModel)
+SquareIce.RaySpinka.nestedConeEvent_saturated : SquareIce.RaySpinka.SaturatedAdaptiveEvent
+  SquareIce.RaySpinka.nestedConeObservationEmbedding SquareIce.RaySpinka.nestedConeStoppingBranch
+  SquareIce.RaySpinka.NestedConeEvent
+SquareIce.RaySpinka.nestedConeStoppedResampling_conditional : SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw
+    SquareIce.RaySpinka.nestedConeObservationEmbedding SquareIce.RaySpinka.nestedConeStoppingBranch
+    SquareIce.RaySpinka.NestedConeEvent =
+  PMF.map (fun c => ↑c) SquareIce.RaySpinka.nestedConeUniformLaw
+SquareIce.RaySpinka.nestedConeFiberWitness : { c // SquareIce.RaySpinka.NestedConeEvent c }
+SquareIce.RaySpinka.nestedConeHeight_spec : ∀ (c : { c // SquareIce.RaySpinka.NestedConeEvent c }),
+  SquareIce.IsHeight (SquareIce.RaySpinka.nestedConeHeight c) ∧
+    SquareIce.RaySpinka.nestedConeHeight c 0 = 4 ∧
+      (∀ (z : ℤ × ℤ) (hz : z ∈ SquareIce.RaySpinka.diamond 4),
+          ↑(SquareIce.RaySpinka.nestedConeHeight c z) = ↑↑c (SquareIce.RaySpinka.nestedConeVertex z hz)) ∧
+        (∀ z ∈ SquareIce.RaySpinka.outerDiamondCircuit, SquareIce.RaySpinka.nestedConeHeight c z = 0) ∧
+          ∀ z ∈ SquareIce.RaySpinka.diamondCircuit, SquareIce.RaySpinka.nestedConeHeight c z = 2
+SquareIce.RaySpinka.nestedConeParent_enclosed : ∀ (c : { c // SquareIce.RaySpinka.NestedConeEvent c }),
+  (SquareIce.RaySpinka.nestedConeParent c).certificate.enclosed = SquareIce.RaySpinka.diamond 4
+SquareIce.RaySpinka.nestedConeMiddle_enclosed : ∀ (c : { c // SquareIce.RaySpinka.NestedConeEvent c }),
+  (SquareIce.RaySpinka.nestedConeMiddle c).certificate.enclosed = SquareIce.RaySpinka.diamond 2
+SquareIce.RaySpinka.nestedConeMiddle_height : ∀ (c : { c // SquareIce.RaySpinka.NestedConeEvent c }),
+  (SquareIce.RaySpinka.nestedConeMiddle c).height = 2
+SquareIce.RaySpinka.nestedConeCentre_enclosed : ∀ (c : { c // SquareIce.RaySpinka.NestedConeEvent c }),
+  (SquareIce.RaySpinka.nestedConeCentre c).certificate.enclosed = {0}
+SquareIce.RaySpinka.nestedConeCentre_height : ∀ (c : { c // SquareIce.RaySpinka.NestedConeEvent c }),
+  (SquareIce.RaySpinka.nestedConeCentre c).height = 4
+SquareIce.RaySpinka.nestedCone_core_isChain : ∀ (c : { c // SquareIce.RaySpinka.NestedConeEvent c }),
+  List.IsChain SquareIce.RaySpinka.EssentialLoopStep
+    [SquareIce.RaySpinka.nestedConeParent c, SquareIce.RaySpinka.nestedConeMiddle c,
+      SquareIce.RaySpinka.nestedConeCentre c]
+SquareIce.RaySpinka.nestedConeEssentialHistory_domains : ∀ (B : Finset (ℤ × ℤ))
+  (c : { c // SquareIce.RaySpinka.NestedConeEvent c }),
+  (SquareIce.RaySpinka.nestedConeEssentialHistory B c).domains =
+    [SquareIce.RaySpinka.diamond 4, SquareIce.RaySpinka.diamond 2, {0}]
+SquareIce.RaySpinka.nestedConeObservationLoss_eq_zero : ∀ (c : { c // SquareIce.RaySpinka.NestedConeEvent c }),
+  SquareIce.RaySpinka.nestedConeObservationLoss c = 0
+SquareIce.RaySpinka.nestedConeCoreLoss_eq_one : ∀ (c : { c // SquareIce.RaySpinka.NestedConeEvent c }),
+  SquareIce.RaySpinka.nestedConeCoreLoss c = 1
+SquareIce.RaySpinka.nestedConeContinuationLoss_eq_zero : ∀ (c : { c // SquareIce.RaySpinka.NestedConeEvent c }),
+  SquareIce.RaySpinka.nestedConeContinuationLoss c = 0
+SquareIce.RaySpinka.nestedConeUniformLaw_probability_positive_coreLoss : SquareIce.RaySpinka.Coupling.probability
+    SquareIce.RaySpinka.nestedConeUniformLaw {c | 0 < SquareIce.RaySpinka.nestedConeCoreLoss c} =
+  1
+SquareIce.RaySpinka.nestedConeUniformLaw_toOuterMeasure_positive_coreLoss : SquareIce.RaySpinka.nestedConeUniformLaw.toOuterMeasure
+    {c | 0 < SquareIce.RaySpinka.nestedConeCoreLoss c} =
+  1
+@SquareIce.RaySpinka.nestedConeResampledCoreLoss_of_event : ∀
+  {c : SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.nestedConeModel},
+  SquareIce.RaySpinka.NestedConeEvent c → SquareIce.RaySpinka.nestedConeResampledCoreLoss c = 1
+SquareIce.RaySpinka.nestedConeStoppedResampling_toOuterMeasure_event : (SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw
+        SquareIce.RaySpinka.nestedConeObservationEmbedding SquareIce.RaySpinka.nestedConeStoppingBranch
+        SquareIce.RaySpinka.NestedConeEvent).toOuterMeasure
+    {c | SquareIce.RaySpinka.NestedConeEvent c} =
+  1
+SquareIce.RaySpinka.nestedConeStoppedResampling_toOuterMeasure_positive_coreLoss : (SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw
+        SquareIce.RaySpinka.nestedConeObservationEmbedding SquareIce.RaySpinka.nestedConeStoppingBranch
+        SquareIce.RaySpinka.NestedConeEvent).toOuterMeasure
+    {c | 0 < SquareIce.RaySpinka.nestedConeResampledCoreLoss c} =
+  1
+SquareIce.RaySpinka.nestedConeStoppedResampling_probability_positive_coreLoss : SquareIce.RaySpinka.Coupling.probability
+    (SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw SquareIce.RaySpinka.nestedConeObservationEmbedding
+      SquareIce.RaySpinka.nestedConeStoppingBranch SquareIce.RaySpinka.NestedConeEvent)
+    {c | 0 < SquareIce.RaySpinka.nestedConeResampledCoreLoss c} =
+  1
+SquareIce.RaySpinka.nestedConeUniformLaw_expect_coreLoss : (SquareIce.RaySpinka.Coupling.expect
+    SquareIce.RaySpinka.nestedConeUniformLaw fun c => ↑(SquareIce.RaySpinka.nestedConeCoreLoss c)) =
+  1
+'SquareIce.RaySpinka.nestedConeStoppingBranch_adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeStoppingBranch_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeStoppedResampling_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.nestedConeEvent_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeStoppedResampling_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeFiberWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeHeight_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeParent_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeMiddle_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeMiddle_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeCentre_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeCentre_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedCone_core_isChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeEssentialHistory_domains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeObservationLoss_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeCoreLoss_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeContinuationLoss_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeUniformLaw_probability_positive_coreLoss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.nestedConeUniformLaw_toOuterMeasure_positive_coreLoss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.nestedConeResampledCoreLoss_of_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.nestedConeStoppedResampling_toOuterMeasure_event' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.nestedConeStoppedResampling_toOuterMeasure_positive_coreLoss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.nestedConeStoppedResampling_probability_positive_coreLoss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.nestedConeUniformLaw_expect_coreLoss' depends on axioms: [propext, Classical.choice, Quot.sound]

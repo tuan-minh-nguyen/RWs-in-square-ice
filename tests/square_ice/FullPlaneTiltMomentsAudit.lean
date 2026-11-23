@@ -1,0 +1,30 @@
+import SquareIce.Probability.FullPlaneTiltMoments
+
+open Filter Finset Function MeasurableSpace MeasureTheory ProbabilityTheory
+open scoped BigOperators ENNReal
+
+namespace SquareIce.FullPlaneWalk
+
+open InfiniteVolume
+
+#check timeCharacteristic
+#check timeCharacteristic_eq_integral_timeDisplacementLaw
+#check timeCharacteristic_eq_poisson_mixture
+#check hasDerivAt_timeCharacteristic_update
+#check hasDerivAt_timePhaseFirst_update
+#check hasDerivAt_deriv_timeCharacteristic
+#check deriv_timeCharacteristic_zero
+#check neg_deriv_deriv_timeCharacteristic_zero
+#check sum_neg_deriv_deriv_timeCharacteristic_zero
+#check quenched_sqNorm_le
+
+#print axioms SquareIce.FullPlaneWalk.timeCharacteristic_eq_integral_timeDisplacementLaw
+#print axioms SquareIce.FullPlaneWalk.timeCharacteristic_eq_poisson_mixture
+#print axioms SquareIce.FullPlaneWalk.hasDerivAt_timeCharacteristic_update
+#print axioms SquareIce.FullPlaneWalk.hasDerivAt_timePhaseFirst_update
+#print axioms SquareIce.FullPlaneWalk.hasDerivAt_deriv_timeCharacteristic
+#print axioms SquareIce.FullPlaneWalk.deriv_timeCharacteristic_zero
+#print axioms SquareIce.FullPlaneWalk.neg_deriv_deriv_timeCharacteristic_zero
+#print axioms SquareIce.FullPlaneWalk.sum_neg_deriv_deriv_timeCharacteristic_zero
+
+end SquareIce.FullPlaneWalk

@@ -1,0 +1,113 @@
+SquareIce.Transference.Untruncated.coeFn_rawConvolutionOperator : ∀ (p : ℝ≥0∞) [inst : Fact (1 ≤ p)]
+  {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+  Summable K →
+    ∀ (v : ↥(SquareIce.Transference.Untruncated.RawLp p)),
+      ↑↑((SquareIce.Transference.Untruncated.rawConvolutionOperator p K) v) =ᵐ[Measure.count]
+        SquareIce.MassiveMultiplier.kernelConvolution K ↑↑v
+SquareIce.Transference.Untruncated.hasStrongType_kernelConvolution_of_summable : ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)]
+  {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+  Summable K →
+    HasStrongType (SquareIce.MassiveMultiplier.kernelConvolution K) p p Measure.count Measure.count
+      (ENNReal.ofReal (∑' (z : SquareIce.MassiveMultiplier.TwoIndex), ‖K z‖))
+SquareIce.Transference.Untruncated.hasStrongType_cutoffCoefficient_add_tail : ∀ (p : ℝ≥0∞) [hp : Fact (1 ≤ p)]
+  {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+  Summable K →
+    ∀ {C : ℝ≥0∞},
+      HasStrongType (SquareIce.MassiveMultiplier.kernelConvolution K) p p Measure.count Measure.count C →
+        ∀ (s : Finset SquareIce.MassiveMultiplier.TwoIndex),
+          HasStrongType
+            (SquareIce.MassiveMultiplier.kernelConvolution (SquareIce.Transference.Untruncated.cutoffCoefficient s K)) p
+            p Measure.count Measure.count (C + ENNReal.ofReal (∑' (z : { z // z ∉ s }), ‖K ↑z‖))
+SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.hasStrongType_kernelConvolution_rawReflect : ∀ (p : ℝ≥0∞)
+  {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ℝ≥0∞},
+  HasStrongType (SquareIce.MassiveMultiplier.kernelConvolution K) p p Measure.count Measure.count C →
+    HasStrongType
+      (SquareIce.MassiveMultiplier.kernelConvolution
+        (SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.rawReflect K))
+      p p Measure.count Measure.count C
+SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.tendsto_reflectedCutoffOperator : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    Tendsto (fun s => SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedCutoffOperator D s μ) atTop
+      (𝓝 (SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedSeriesOperator D μ))
+SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedSeriesOperator_eq_actual : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (μ : ℝ),
+  SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedSeriesOperator D μ =
+    SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D 2
+      (SquareIce.MassiveMultiplier.massiveB1A2LatticeKernel μ)
+SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.coeFn_reflectedCutoffOperator : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (μ : ℝ) (s : Finset SquareIce.MassiveMultiplier.TwoIndex)
+  (v : ↥(Lp ℂ 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedCutoffOperator D s μ)
+          v) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+    SquareIce.Transference.finiteActionConvolution
+      (SquareIce.Transference.Untruncated.cutoffCoefficient s
+        (SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedMassiveB1A2Kernel μ))
+      s ↑↑v
+SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.eLpNorm_reflectedCutoff_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (s : Finset SquareIce.MassiveMultiplier.TwoIndex) (v : ↥(Lp ℂ 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+      eLpNorm (↑↑((SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedCutoffOperator D s μ) v)) 2
+          (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≤
+        (↑2 + ENNReal.ofReal (SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedTail μ s)) *
+          eLpNorm (↑↑v) 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.norm_reflectedCutoffOperator_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (s : Finset SquareIce.MassiveMultiplier.TwoIndex),
+      ‖SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedCutoffOperator D s μ‖ ≤
+        2 + SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedTail μ s
+SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.norm_reflectedSeriesOperator_le_two : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ → ‖SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedSeriesOperator D μ‖ ≤ 2
+SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.norm_convolutionOperator_massiveB1A2_two_le_two : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ‖SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D 2
+          (SquareIce.MassiveMultiplier.massiveB1A2LatticeKernel μ)‖ ≤
+      2
+SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.norm_convolutionOperator_massiveB1A2_two_apply_le_two : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (v : ↥(Lp ℂ 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D 2
+              (SquareIce.MassiveMultiplier.massiveB1A2LatticeKernel μ))
+            v‖ ≤
+        2 * ‖v‖
+'SquareIce.Transference.Untruncated.coeFn_rawConvolutionOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Transference.Untruncated.hasStrongType_kernelConvolution_of_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Transference.Untruncated.hasStrongType_cutoffCoefficient_add_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.hasStrongType_kernelConvolution_rawReflect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.tendsto_reflectedCutoffOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.reflectedSeriesOperator_eq_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.coeFn_reflectedCutoffOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.eLpNorm_reflectedCutoff_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.norm_reflectedCutoffOperator_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.norm_reflectedSeriesOperator_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.norm_convolutionOperator_massiveB1A2_two_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.norm_convolutionOperator_massiveB1A2_two_apply_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

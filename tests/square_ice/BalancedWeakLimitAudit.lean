@@ -1,0 +1,14 @@
+import SquareIce.TorusLimit.BalancedWeakLimit
+
+#print axioms SquareIce.TorusLimit.balanced_translate
+#print axioms SquareIce.TorusLimit.balancedFiniteVolumeMeasure_translate
+#print axioms SquareIce.TorusLimit.balancedFiniteVolumeMeasure_reverse
+#print axioms SquareIce.TorusLimit.exists_stationary_reversal_invariant_balanced_cluster
+#print axioms SquareIce.TorusLimit.integral_heightDifference_eq_zero_of_balanced_cluster
+#print axioms SquareIce.TorusLimit.tendsto_balancedHeightSecondMoment
+#print axioms SquareIce.TorusLimit.balanced_heightSecondMoment_bounds_of_cluster
+#print axioms SquareIce.TorusLimit.map_cond_preimage
+#print axioms SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_eq_cond_balancedFiniteVolumeMeasure
+#print axioms SquareIce.TorusLimit.zeroWindingProbability_eq_cond_balancedProbability
+
+#check (inferInstance : Nonempty (SquareIce.TorusLimit.BalancedEnvironment (2 * (3 + 1))))

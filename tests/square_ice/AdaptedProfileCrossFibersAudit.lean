@@ -1,0 +1,32 @@
+import SquareIce.TorusLimit.AdaptedProfileCrossFibers
+
+-- Appended to the complete source for a self-contained standard-axiom report.
+#print axioms SquareIce.TorusLimit.AdaptedSameOutside
+#print axioms SquareIce.TorusLimit.AdaptedSameOutside.refl
+#print axioms SquareIce.TorusLimit.adaptedRawWeight
+#print axioms SquareIce.TorusLimit.adaptedRawWeight_nonneg
+#print axioms SquareIce.TorusLimit.adaptedRawWeight_pos_iff
+#print axioms SquareIce.TorusLimit.adaptedRawWeight_eq_zero_iff
+#print axioms SquareIce.TorusLimit.adaptedRawWeight_toSubtype
+#print axioms SquareIce.TorusLimit.fiberKernel_twoPoint_ratio
+#print axioms SquareIce.TorusLimit.optionalLowerMass
+#print axioms SquareIce.TorusLimit.optionalLowerMass_nonneg
+#print axioms SquareIce.TorusLimit.optionalLowerMass_le_one
+#print axioms SquareIce.TorusLimit.optionalLowerMass_target_le_source
+#print axioms SquareIce.TorusLimit.optionalLowerMass_add_swap
+#print axioms SquareIce.TorusLimit.sum_twoPoint_nested
+#print axioms SquareIce.TorusLimit.twoPointNorthWestWeight
+#print axioms SquareIce.TorusLimit.sum_twoPointNorthWestWeight
+#print axioms SquareIce.TorusLimit.twoPointNorthWestCoupling
+#print axioms SquareIce.TorusLimit.adaptedRawWeight_eq_of_commonNeighbours_ge_two
+#print axioms SquareIce.TorusLimit.adaptedRaw_fiberKernel_commonNeighbours_ge_two
+#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_commonNeighbours_ge_two
+#print axioms SquareIce.TorusLimit.sum_adaptedRawWeight
+#print axioms SquareIce.TorusLimit.nonnegativeBoundaryLower
+#print axioms SquareIce.TorusLimit.AdaptedBoundaryNonnegativeOrder
+#print axioms SquareIce.TorusLimit.lower_nonpos_of_Bsym_nonempty
+#print axioms SquareIce.TorusLimit.nonneg_mem_κ_iff_endpoints
+#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_of_nonnegativeOrder_commonNeighbours_ge_two
+#print axioms SquareIce.TorusLimit.adaptedRaw_fiberKernel_of_neighbour_ne
+#print axioms SquareIce.TorusLimit.adaptedRaw_orderedCoupling_of_neighbour_ne
+#print axioms SquareIce.TorusLimit.LocalOrderedFiberCoupling.fiberKernel_sum_le

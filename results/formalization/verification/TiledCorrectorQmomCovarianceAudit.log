@@ -1,0 +1,76 @@
+@SquareIce.covariance_sq_le_variance_mul : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {X Y : Ω → ℝ},
+  MeasureTheory.MemLp X 2 μ →
+    MeasureTheory.MemLp Y 2 μ →
+      ProbabilityTheory.covariance X Y μ ^ 2 ≤ ProbabilityTheory.variance X μ * ProbabilityTheory.variance Y μ
+SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualCovariance : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    SquareIce.CellGrid.Rect →
+      (ν : ℝ) →
+        0 < ν →
+          SquareIce.FiniteCell.Datum2 →
+            SquareIce.InfiniteVolume.Axis → SquareIce.InfiniteVolume.Axis → SquareIce.InfiniteVolume.Lattice → ℝ
+SquareIce.InfiniteVolume.StationaryCellTrial.memLp_tiledResidualZValue : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+  (i : SquareIce.InfiniteVolume.Axis) (x : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.MemLp (fun a => SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualZValue G U ν hν P i a x) 2
+    (SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U)
+SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualCovariance_sq_le_variance_mul : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (P : SquareIce.FiniteCell.Datum2)
+  (i j : SquareIce.InfiniteVolume.Axis) (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualCovariance D G U ν hν P i j x ^ 2 ≤
+    ProbabilityTheory.variance
+        (fun a => SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualZValue G U ν hν P i a x)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U) *
+      ProbabilityTheory.variance
+        (fun a => SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualZValue G U ν hν P j a x)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U)
+SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualCovariance_sq_le_of_celiso_areaUniform : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) {s d : ℝ} (p : EuclideanSpace ℝ (Fin 2)),
+  ‖p‖ ^ 2 = 1 →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice),
+      ∫ (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+            inner ℝ (SquareIce.FiniteCell.pair p (s • p))
+              ((SquareIce.FiniteCell.coarseOperator ν hν
+                  (U.streamOperator (SquareIce.InfiniteVolume.StationaryCellTrial.fieldCellFaceData G U a 0))
+                  (SquareIce.FiniteCell.Grid.datumConstant U) U.potZero U.solZero)
+                (SquareIce.FiniteCell.pair p (s • p))) ∂SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U =
+          2 * s + s * d / 2 →
+        SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualCovariance D G U ν hν
+              (SquareIce.FiniteCell.pair p (s • p)) 0 1 x ^
+            2 ≤
+          (s * d / 2 / ν) ^ 2
+SquareIce.InfiniteVolume.StationaryCellTrial.abs_tiledResidualCovariance_le_of_celiso_areaUniform : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) {s d : ℝ} (p : EuclideanSpace ℝ (Fin 2)),
+  ‖p‖ ^ 2 = 1 →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice),
+      ∫ (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+            inner ℝ (SquareIce.FiniteCell.pair p (s • p))
+              ((SquareIce.FiniteCell.coarseOperator ν hν
+                  (U.streamOperator (SquareIce.InfiniteVolume.StationaryCellTrial.fieldCellFaceData G U a 0))
+                  (SquareIce.FiniteCell.Grid.datumConstant U) U.potZero U.solZero)
+                (SquareIce.FiniteCell.pair p (s • p))) ∂SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U =
+          2 * s + s * d / 2 →
+        |SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualCovariance D G U ν hν
+              (SquareIce.FiniteCell.pair p (s • p)) 0 1 x| ≤
+          s * d / 2 / ν
+'SquareIce.covariance_sq_le_variance_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualCovariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.memLp_tiledResidualZValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualCovariance_sq_le_variance_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.tiledResidualCovariance_sq_le_of_celiso_areaUniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryCellTrial.abs_tiledResidualCovariance_le_of_celiso_areaUniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,93 @@
+@LocalizedMikhlin.integrable_norm_sub_translate_and_integral_le : ∀ {d : ℕ} (f : LocalizedMikhlin.Euclidean d → ℂ),
+  ContDiff ℝ 1 f →
+    MeasureTheory.Integrable (fderiv ℝ f) MeasureTheory.volume →
+      ∀ (h : LocalizedMikhlin.Euclidean d),
+        MeasureTheory.Integrable (fun x => ‖f (x + h) - f x‖) MeasureTheory.volume ∧
+          ∫ (x : LocalizedMikhlin.Euclidean d), ‖f (x + h) - f x‖ ≤
+            ‖h‖ * ∫ (x : LocalizedMikhlin.Euclidean d), ‖fderiv ℝ f x‖
+'LocalizedMikhlin.integrable_norm_sub_translate_and_integral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LocalizedMikhlin.integralOn_norm_sub_translate_le_norm_mul_integral_norm_fderiv : ∀ {d : ℕ}
+  (f : LocalizedMikhlin.Euclidean d → ℂ),
+  ContDiff ℝ 1 f →
+    MeasureTheory.Integrable (fderiv ℝ f) MeasureTheory.volume →
+      ∀ (h : LocalizedMikhlin.Euclidean d) (E : Set (LocalizedMikhlin.Euclidean d)),
+        MeasurableSet E →
+          ∫ (x : LocalizedMikhlin.Euclidean d) in E, ‖f (x + h) - f x‖ ≤
+            ‖h‖ * ∫ (x : LocalizedMikhlin.Euclidean d), ‖fderiv ℝ f x‖
+'LocalizedMikhlin.integralOn_norm_sub_translate_le_norm_mul_integral_norm_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LocalizedMikhlin.compactFourierIBPConstant : {d : ℕ} →
+  {N : ℕ} → {E : Type u_1} → [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (LocalizedMikhlin.Euclidean d → E) → ℝ
+'LocalizedMikhlin.compactFourierIBPConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LocalizedMikhlin.pow_norm_fourierInv_le_compactFourierIBPConstant : ∀ {d N : ℕ} {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] (ψ : LocalizedMikhlin.Euclidean d → E),
+  ContDiff ℝ (↑N) ψ →
+    (∀ n ≤ N, MeasureTheory.Integrable (fun ξ => ‖iteratedFDeriv ℝ n ψ ξ‖) MeasureTheory.volume) →
+      ∀ (x : LocalizedMikhlin.Euclidean d),
+        ‖x‖ ^ N * ‖FourierTransformInv.fourierInv ψ x‖ ≤ LocalizedMikhlin.compactFourierIBPConstant ψ
+'LocalizedMikhlin.pow_norm_fourierInv_le_compactFourierIBPConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LocalizedMikhlin.compact_cN_fourierInv_integrable : ∀ {d N : ℕ} {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] (ψ : LocalizedMikhlin.Euclidean d → E),
+  ContDiff ℝ (↑N) ψ →
+    HasCompactSupport ψ → d < N → MeasureTheory.Integrable (FourierTransformInv.fourierInv ψ) MeasureTheory.volume
+'LocalizedMikhlin.compact_cN_fourierInv_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LocalizedMikhlin.integrable_fderiv_compact_cN_fourierInv : ∀ {d N : ℕ} (ψ : LocalizedMikhlin.Euclidean d → ℂ),
+  ContDiff ℝ (↑N) ψ →
+    HasCompactSupport ψ →
+      d < N → MeasureTheory.Integrable (fderiv ℝ (FourierTransformInv.fourierInv ψ)) MeasureTheory.volume
+'LocalizedMikhlin.integrable_fderiv_compact_cN_fourierInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LocalizedMikhlin.integralOn_compact_cN_fourierInv_sub_translate_le : ∀ {d N : ℕ}
+  (ψ : LocalizedMikhlin.Euclidean d → ℂ),
+  ContDiff ℝ (↑N) ψ →
+    HasCompactSupport ψ →
+      d < N →
+        ∀ (h : LocalizedMikhlin.Euclidean d) (E : Set (LocalizedMikhlin.Euclidean d)),
+          MeasurableSet E →
+            ∫ (x : LocalizedMikhlin.Euclidean d) in E,
+                ‖FourierTransformInv.fourierInv ψ (x + h) - FourierTransformInv.fourierInv ψ x‖ ≤
+              ‖h‖ * ∫ (x : LocalizedMikhlin.Euclidean d), ‖fderiv ℝ (FourierTransformInv.fourierInv ψ) x‖
+'LocalizedMikhlin.integralOn_compact_cN_fourierInv_sub_translate_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LocalizedMikhlin.integralOn_compact_cN_fourierInv_sub_translate_neg_le : ∀ {d N : ℕ}
+  (ψ : LocalizedMikhlin.Euclidean d → ℂ),
+  ContDiff ℝ (↑N) ψ →
+    HasCompactSupport ψ →
+      d < N →
+        ∀ (h : LocalizedMikhlin.Euclidean d) (E : Set (LocalizedMikhlin.Euclidean d)),
+          MeasurableSet E →
+            ∫ (x : LocalizedMikhlin.Euclidean d) in E,
+                ‖FourierTransformInv.fourierInv ψ (x - h) - FourierTransformInv.fourierInv ψ x‖ ≤
+              ‖h‖ * ∫ (x : LocalizedMikhlin.Euclidean d), ‖fderiv ℝ (FourierTransformInv.fourierInv ψ) x‖
+'LocalizedMikhlin.integralOn_compact_cN_fourierInv_sub_translate_neg_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LocalizedMikhlin.integralOn_compact_cN_fourierInv_hoermanderTail_le : ∀ {d N : ℕ}
+  (ψ : LocalizedMikhlin.Euclidean d → ℂ),
+  ContDiff ℝ (↑N) ψ →
+    HasCompactSupport ψ →
+      d < N →
+        ∀ (h : LocalizedMikhlin.Euclidean d),
+          ∫ (x : LocalizedMikhlin.Euclidean d) in LocalizedMikhlin.euclideanHoermanderExterior h,
+              ‖FourierTransformInv.fourierInv ψ (x + h) - FourierTransformInv.fourierInv ψ x‖ ≤
+            ‖h‖ * ∫ (x : LocalizedMikhlin.Euclidean d), ‖fderiv ℝ (FourierTransformInv.fourierInv ψ) x‖
+'LocalizedMikhlin.integralOn_compact_cN_fourierInv_hoermanderTail_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LocalizedMikhlin.integralOn_compact_cN_fourierInv_hoermanderTail_neg_le : ∀ {d N : ℕ}
+  (ψ : LocalizedMikhlin.Euclidean d → ℂ),
+  ContDiff ℝ (↑N) ψ →
+    HasCompactSupport ψ →
+      d < N →
+        ∀ (h : LocalizedMikhlin.Euclidean d),
+          ∫ (x : LocalizedMikhlin.Euclidean d) in LocalizedMikhlin.euclideanHoermanderExterior h,
+              ‖FourierTransformInv.fourierInv ψ (x - h) - FourierTransformInv.fourierInv ψ x‖ ≤
+            ‖h‖ * ∫ (x : LocalizedMikhlin.Euclidean d), ‖fderiv ℝ (FourierTransformInv.fourierInv ψ) x‖
+'LocalizedMikhlin.integralOn_compact_cN_fourierInv_hoermanderTail_neg_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

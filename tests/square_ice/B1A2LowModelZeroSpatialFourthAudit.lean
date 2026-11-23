@@ -1,0 +1,8 @@
+import SquareIce.Analysis.B1A2LowModelZeroSpatialFourth
+
+#print axioms SquareIce.MassiveMultiplier.hasDerivAt_b1A2LocalRieszRealDxxxx
+#print axioms SquareIce.MassiveMultiplier.partialX_b1A2LocalRieszDxxx
+#print axioms SquareIce.MassiveMultiplier.quartic_mul_norm_b1A2LocalRieszDxxxx_le_of_denominator
+#print axioms SquareIce.MassiveMultiplier.norm_b1A2UncutRieszXXXXDyadicResidual_le
+#print axioms SquareIce.MassiveMultiplier.periodicL1Norm_b1A2UncutRieszXXXXDyadicResidual_le
+#print axioms SquareIce.MassiveMultiplier.periodicL1Norm_b1A2UncutRieszXXXXPhasePerturbation_le

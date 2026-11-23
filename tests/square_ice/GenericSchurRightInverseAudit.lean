@@ -1,0 +1,16 @@
+import SquareIce.Analysis.GenericSchurRightInverse
+
+#check @SquareIce.SourceAssessment.schurComplement
+#check @SquareIce.SourceAssessment.schurRightCandidate
+#check @SquareIce.SourceAssessment.fromBlocks_mul_schurRightCandidate
+#check @SquareIce.SourceAssessment.fromBlocks_inv_eq_schurRightCandidate
+#check @SquareIce.SourceAssessment.inv_eq_schurRightCandidate_toBlocks
+#check @SquareIce.SourceAssessment.bool_unit_real_block_elimination
+
+#print axioms SquareIce.SourceAssessment.schurComplement
+#print axioms SquareIce.SourceAssessment.schurRightCandidate
+#print axioms SquareIce.SourceAssessment.fromBlocks_mul_schurRightCandidate
+#print axioms SquareIce.SourceAssessment.fromBlocks_inv_eq_schurRightCandidate
+#print axioms SquareIce.SourceAssessment.inv_eq_schurRightCandidate_toBlocks
+#print axioms SquareIce.SourceAssessment.boolUnitOnes
+#print axioms SquareIce.SourceAssessment.bool_unit_real_block_elimination

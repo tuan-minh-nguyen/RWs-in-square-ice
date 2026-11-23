@@ -1,0 +1,7 @@
+import SquareIce.Probability.PartitionIndependence
+
+#check @SquareIce.FixedTimePoisson.hasLaw_of_conditional_aePartition
+#print axioms SquareIce.FixedTimePoisson.hasLaw_of_conditional_aePartition
+
+#check @SquareIce.FixedTimePoisson.indepFun_of_conditional_aePartition
+#print axioms SquareIce.FixedTimePoisson.indepFun_of_conditional_aePartition

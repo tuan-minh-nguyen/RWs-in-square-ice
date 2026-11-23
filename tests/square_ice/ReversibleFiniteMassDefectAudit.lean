@@ -1,0 +1,37 @@
+import SquareIce.Analysis.ReversibleFiniteMassDefect
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.H_sub_dualResolvent_apply
+#print axioms SquareIce.Analysis.DissipativeSkewPair.H_sub_dualResolvent_apply
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_cross
+#print axioms SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_cross
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_norm_sq_add_defect
+#print axioms SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_norm_sq_add_defect
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_neg_deriv_add_defect
+#print axioms SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sub_eq_mass_mul_neg_deriv_add_defect
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.mass_mul_norm_dualResolvent_sq_le_dualEnergy_sub
+#print axioms SquareIce.Analysis.DissipativeSkewPair.mass_mul_norm_dualResolvent_sq_le_dualEnergy_sub
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass_le_of_lt
+#print axioms SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass_le_of_lt
+
+set_option pp.universes true in
+#check @SquareIce.Analysis.DissipativeSkewPair.mass_mul_dualSkewEnergy_add_four_defect_le_four_dualEnergy_sub
+#print axioms SquareIce.Analysis.DissipativeSkewPair.mass_mul_dualSkewEnergy_add_four_defect_le_four_dualEnergy_sub
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.mass_mul_dualSkewEnergy_add_four_defect_le_four_dualEnergy_sub
+#print axioms SquareIce.InfiniteVolume.StationaryModel.mass_mul_dualSkewEnergy_add_four_defect_le_four_dualEnergy_sub
+
+set_option pp.universes true in
+#check @SquareIce.InfiniteVolume.StationaryModel.two_mass_mul_dualEnergy_sq_le_massiveResponse_mul_twoMassDenominator
+#print axioms SquareIce.InfiniteVolume.StationaryModel.two_mass_mul_dualEnergy_sq_le_massiveResponse_mul_twoMassDenominator

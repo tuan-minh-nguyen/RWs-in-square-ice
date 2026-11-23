@@ -1,0 +1,280 @@
+StoppedLossScale : Type
+stoppedScaleVertex : StoppedLossScale → Type
+stoppedScaleModel : (s : StoppedLossScale) → FiniteColoringModel.{0} (stoppedScaleVertex s)
+StoppedScaleEvent : (s : StoppedLossScale) →
+  @Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s) → Prop
+StoppedScaleFiber : StoppedLossScale → Type
+stoppedScaleObservationEmbedding : (s : StoppedLossScale) → Bool → stoppedScaleVertex s → stoppedScaleVertex s
+stoppedScaleStoppingBranch : (s : StoppedLossScale) →
+  @Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s) → Bool
+stoppedScaleStoppingBranch_adaptive : ∀ (s : StoppedLossScale),
+  @AdaptiveObservationRule.{0, 0, 0} (stoppedScaleVertex s) Bool (stoppedScaleVertex s) (stoppedScaleVertexFintype s)
+    (stoppedScaleModel s) (stoppedScaleObservationEmbedding s) (stoppedScaleStoppingBranch s)
+stoppedScaleEvent_saturated : ∀ (s : StoppedLossScale),
+  @SaturatedAdaptiveEvent.{0, 0, 0} (stoppedScaleVertex s) Bool (stoppedScaleVertex s) (stoppedScaleVertexFintype s)
+    (stoppedScaleVertexFintype s) (stoppedScaleModel s) (stoppedScaleObservationEmbedding s)
+    (stoppedScaleStoppingBranch s) (StoppedScaleEvent s)
+stoppedScaleConditionalLaw : (s : StoppedLossScale) →
+  PMF.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+stoppedScaleFiniteLaw : (s : StoppedLossScale) →
+  PMF.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+stoppedScaleResampledSecondLoss : (s : StoppedLossScale) →
+  @Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s) → Nat
+stoppedScaleStoppedDomain : (s : StoppedLossScale) →
+  @Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s) →
+    Finset.{0} (Prod.{0, 0} Int Int)
+stoppedScaleParentRadius : StoppedLossScale → Nat
+stoppedScaleFirstRadius : StoppedLossScale → Nat
+stoppedScaleSecondRadius : StoppedLossScale → Nat
+@stoppedScaleResampledSecondLoss_of_event : ∀ {s : StoppedLossScale}
+  {c : @Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)},
+  StoppedScaleEvent s c →
+    @Eq.{1} Nat (stoppedScaleResampledSecondLoss s c) (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+stoppedScale_secondTransition_distinct : And
+  (@Ne.{1} Nat (stoppedScaleParentRadius StoppedLossScale.radiusSix)
+    (stoppedScaleParentRadius StoppedLossScale.radiusTen))
+  (@Ne.{1} (Prod.{0, 0} Nat Nat)
+    (@Prod.mk.{0, 0} Nat Nat (stoppedScaleFirstRadius StoppedLossScale.radiusSix)
+      (stoppedScaleSecondRadius StoppedLossScale.radiusSix))
+    (@Prod.mk.{0, 0} Nat Nat (stoppedScaleFirstRadius StoppedLossScale.radiusTen)
+      (stoppedScaleSecondRadius StoppedLossScale.radiusTen)))
+stoppedScale_secondTransition_dyadicLoss : ∀ (s : StoppedLossScale),
+  @Eq.{1} Nat
+    (dyadicRadiusDecrement (diamond (stoppedScaleFirstRadius s)) (diamond (stoppedScaleSecondRadius s))
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+@stoppedScaleStoppedDomain_of_event : ∀ {s : StoppedLossScale} (c : StoppedScaleFiber s),
+  @Eq.{1} (Finset.{0} (Prod.{0, 0} Int Int))
+    (stoppedScaleStoppedDomain s
+      (@Subtype.val.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+        (fun c => StoppedScaleEvent s c) c))
+    (diamond (stoppedScaleParentRadius s))
+stoppedScaleConditionalLaw_eq_map : ∀ (s : StoppedLossScale),
+  @Eq.{1} (PMF.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+    (stoppedScaleConditionalLaw s)
+    (@PMF.map.{0, 0} (StoppedScaleFiber s)
+      (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+      (fun c =>
+        @Subtype.val.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+          (fun c => StoppedScaleEvent s c) c)
+      (@PMF.uniformOfFintype.{0} (StoppedScaleFiber s) (stoppedScaleFiberFintype s) ⋯))
+stoppedScaleFiniteLaw_event_mass_pos : ∀ (s : StoppedLossScale),
+  @LT.lt.{0} ENNReal (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+    (@DFunLike.coe.{1, 1, 1}
+      (OuterMeasure.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (Set.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (fun x => ENNReal)
+      (@OuterMeasure.instFunLikeSetENNReal.{0}
+        (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (@PMF.toOuterMeasure.{0}
+        (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+        (stoppedScaleFiniteLaw s))
+      (@Set.ofPred.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+        fun c => StoppedScaleEvent s c))
+stoppedScaleFiniteLaw_secondLoss_pos : ∀ (s : StoppedLossScale),
+  @LT.lt.{0} ENNReal (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+    (@DFunLike.coe.{1, 1, 1}
+      (OuterMeasure.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (Set.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (fun x => ENNReal)
+      (@OuterMeasure.instFunLikeSetENNReal.{0}
+        (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (@PMF.toOuterMeasure.{0}
+        (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+        (stoppedScaleFiniteLaw s))
+      (@Set.ofPred.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+        fun c =>
+        @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          (stoppedScaleResampledSecondLoss s c)))
+stoppedScaleConditionalLaw_secondLoss_pos : ∀ (s : StoppedLossScale),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (OuterMeasure.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (Set.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (fun x => ENNReal)
+      (@OuterMeasure.instFunLikeSetENNReal.{0}
+        (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (@PMF.toOuterMeasure.{0}
+        (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+        (stoppedScaleConditionalLaw s))
+      (@Set.ofPred.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+        fun c =>
+        @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          (stoppedScaleResampledSecondLoss s c)))
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne))
+stoppedScaleBase : (s : StoppedLossScale) → StoppedScaleFiber s
+stoppedScaleVariant : (s : StoppedLossScale) → StoppedScaleFiber s
+stoppedScaleBase_ne_variant : ∀ (s : StoppedLossScale),
+  @Ne.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+    (@Subtype.val.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+      (fun c => StoppedScaleEvent s c) (stoppedScaleBase s))
+    (@Subtype.val.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+      (fun c => StoppedScaleEvent s c) (stoppedScaleVariant s))
+stoppedScaleBase_variant_sameStoppedObservation : ∀ (s : StoppedLossScale),
+  @Eq.{1} (stoppedScaleVertex s → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (@FiniteColoringModel.restrict.{0, 0} (stoppedScaleVertex s) (stoppedScaleVertex s)
+      (stoppedScaleObservationEmbedding s
+        (stoppedScaleStoppingBranch s
+          (@Subtype.val.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+            (fun c => StoppedScaleEvent s c) (stoppedScaleBase s))))
+      (@Subtype.val.{1} (stoppedScaleVertex s → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c =>
+          And
+            (∀ (v w : stoppedScaleVertex s),
+              @FiniteColoringModel.Adj.{0} (stoppedScaleVertex s) (stoppedScaleModel s) v w →
+                @Ne.{1} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (c v) (c w))
+            (∀ (v : stoppedScaleVertex s),
+              @Membership.mem.{0, 0} (stoppedScaleVertex s) (Finset.{0} (stoppedScaleVertex s))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (stoppedScaleVertex s)) (stoppedScaleVertex s)
+                    (@Finset.instSetLike.{0} (stoppedScaleVertex s)))
+                  (@FiniteColoringModel.frozen.{0} (stoppedScaleVertex s) (stoppedScaleModel s)) v →
+                @Eq.{1} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (c v)
+                  (@FiniteColoringModel.boundary.{0} (stoppedScaleVertex s) (stoppedScaleModel s) v)))
+        (@Subtype.val.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+          (fun c => StoppedScaleEvent s c) (stoppedScaleBase s))))
+    (@FiniteColoringModel.restrict.{0, 0} (stoppedScaleVertex s) (stoppedScaleVertex s)
+      (stoppedScaleObservationEmbedding s
+        (stoppedScaleStoppingBranch s
+          (@Subtype.val.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+            (fun c => StoppedScaleEvent s c) (stoppedScaleVariant s))))
+      (@Subtype.val.{1} (stoppedScaleVertex s → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (fun c =>
+          And
+            (∀ (v w : stoppedScaleVertex s),
+              @FiniteColoringModel.Adj.{0} (stoppedScaleVertex s) (stoppedScaleModel s) v w →
+                @Ne.{1} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (c v) (c w))
+            (∀ (v : stoppedScaleVertex s),
+              @Membership.mem.{0, 0} (stoppedScaleVertex s) (Finset.{0} (stoppedScaleVertex s))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (stoppedScaleVertex s)) (stoppedScaleVertex s)
+                    (@Finset.instSetLike.{0} (stoppedScaleVertex s)))
+                  (@FiniteColoringModel.frozen.{0} (stoppedScaleVertex s) (stoppedScaleModel s)) v →
+                @Eq.{1} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (c v)
+                  (@FiniteColoringModel.boundary.{0} (stoppedScaleVertex s) (stoppedScaleModel s) v)))
+        (@Subtype.val.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+          (fun c => StoppedScaleEvent s c) (stoppedScaleVariant s))))
+stoppedScaleStoppingBranch_nonconstant : ∀ (s : StoppedLossScale),
+  ∃ c d, @Ne.{1} Bool (stoppedScaleStoppingBranch s c) (stoppedScaleStoppingBranch s d)
+@uniformStoppedFiberMap_apply.{u_1} : ∀ {α : Type u_1} [Fintype.{u_1} α] {S : α → Prop}
+  [inst : Fintype.{u_1} (@Subtype.{u_1 + 1} α fun c => S c)]
+  [inst_1 : Nonempty.{u_1 + 1} (@Subtype.{u_1 + 1} α fun c => S c)] (c : @Subtype.{u_1 + 1} α fun c => S c),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (PMF.{u_1} α) α (fun x => ENNReal) (@PMF.instFunLike.{u_1} α)
+      (@PMF.map.{u_1, u_1} (@Subtype.{u_1 + 1} α fun c => S c) α (fun c => @Subtype.val.{u_1 + 1} α (fun c => S c) c)
+        (@PMF.uniformOfFintype.{u_1} (@Subtype.{u_1 + 1} α fun c => S c) inst inst_1))
+      (@Subtype.val.{u_1 + 1} α (fun c => S c) c))
+    (@Inv.inv.{0} ENNReal ENNReal.instInv
+      (@Nat.cast.{0} ENNReal
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        (@Fintype.card.{u_1} (@Subtype.{u_1 + 1} α fun c => S c) inst)))
+stoppedScaleConditionalLaw_base_apply : ∀ (s : StoppedLossScale),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (PMF.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)) (fun x => ENNReal)
+      (@PMF.instFunLike.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (stoppedScaleConditionalLaw s)
+      (@Subtype.val.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+        (fun c => StoppedScaleEvent s c) (stoppedScaleBase s)))
+    (@Inv.inv.{0} ENNReal ENNReal.instInv
+      (@Nat.cast.{0} ENNReal
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        (@Fintype.card.{0} (StoppedScaleFiber s) (stoppedScaleFiberFintype s))))
+stoppedScaleConditionalLaw_variant_apply : ∀ (s : StoppedLossScale),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (PMF.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)) (fun x => ENNReal)
+      (@PMF.instFunLike.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+      (stoppedScaleConditionalLaw s)
+      (@Subtype.val.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+        (fun c => StoppedScaleEvent s c) (stoppedScaleVariant s)))
+    (@Inv.inv.{0} ENNReal ENNReal.instInv
+      (@Nat.cast.{0} ENNReal
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        (@Fintype.card.{0} (StoppedScaleFiber s) (stoppedScaleFiberFintype s))))
+stoppedScaleConditionalLaw_two_positive_loss_extensions : ∀ (s : StoppedLossScale),
+  ∃ c d,
+    And (@Ne.{1} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)) c d)
+      (And
+        (@LT.lt.{0} ENNReal (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+          (@DFunLike.coe.{1, 1, 1}
+            (PMF.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+            (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+            (fun x => ENNReal)
+            (@PMF.instFunLike.{0}
+              (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+            (stoppedScaleConditionalLaw s) c))
+        (And
+          (@LT.lt.{0} ENNReal
+            (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+            (@DFunLike.coe.{1, 1, 1}
+              (PMF.{0} (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+              (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s))
+              (fun x => ENNReal)
+              (@PMF.instFunLike.{0}
+                (@Coloring.{0} (stoppedScaleVertex s) (stoppedScaleVertexFintype s) (stoppedScaleModel s)))
+              (stoppedScaleConditionalLaw s) d))
+          (And
+            (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+              (stoppedScaleResampledSecondLoss s c))
+            (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+              (stoppedScaleResampledSecondLoss s d)))))
+'SquareIce.RaySpinka.stoppedScaleStoppingBranch_adaptive' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleEvent_saturated' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleConditionalLaw' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleFiniteLaw' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleResampledSecondLoss' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleResampledSecondLoss_of_event' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScale_secondTransition_distinct' depends on axioms: [propext]
+'SquareIce.RaySpinka.stoppedScale_secondTransition_dyadicLoss' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleStoppedDomain_of_event' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleConditionalLaw_eq_map' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleFiniteLaw_event_mass_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleFiniteLaw_secondLoss_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleConditionalLaw_secondLoss_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleBase' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleVariant' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleBase_ne_variant' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleBase_variant_sameStoppedObservation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleStoppingBranch_nonconstant' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.uniformStoppedFiberMap_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleConditionalLaw_base_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleConditionalLaw_variant_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.RaySpinka.stoppedScaleConditionalLaw_two_positive_loss_extensions' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

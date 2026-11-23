@@ -1,0 +1,40 @@
+import SquareIce.TorusLimit.WiredAdaptivePivotalBudget
+
+open scoped BigOperators ENNReal
+open MeasureTheory ProbabilityTheory
+open SquareIce Environment Environment.Torus
+
+namespace SquareIce.TorusLimit
+
+open InfiniteVolume ComponentBandBridge
+
+#check @cutArmProbability
+#check @cutArmUncoveredProbability
+#check @AdaptiveCutArmBudget
+#check @emptyAdaptiveCutArmBudget
+#check @nonempty_adaptiveCutArmBudget
+#check @AdaptiveCutArmBudget.levelProbability
+#check @AdaptiveCutArmBudget.uncoveredProbability
+#check @AdaptiveCutArmBudget.levelProbability_succ_le
+#check @AdaptiveCutArmBudget.two_pow_mul_levelProbability_le
+#check @AdaptiveCutArmBudget.levelProbability_le_pow_mul_initial
+#check @not_flatOdd_absoluteCutArmTail_two
+#check @one_div_card_le_cutArmProbability_one
+#check @cutArmProbability_one_pos
+#check @adaptiveCutArmCover_isEmpty
+
+#print axioms cutArmProbability
+#print axioms cutArmUncoveredProbability
+#print axioms AdaptiveCutArmBudget
+#print axioms emptyAdaptiveCutArmBudget
+#print axioms nonempty_adaptiveCutArmBudget
+#print axioms AdaptiveCutArmBudget.levelProbability
+#print axioms AdaptiveCutArmBudget.uncoveredProbability
+#print axioms AdaptiveCutArmBudget.levelProbability_succ_le
+#print axioms AdaptiveCutArmBudget.two_pow_mul_levelProbability_le
+#print axioms AdaptiveCutArmBudget.levelProbability_le_pow_mul_initial
+#print axioms not_flatOdd_absoluteCutArmTail_two
+#print axioms one_div_card_le_cutArmProbability_one
+#print axioms cutArmProbability_one_pos
+
+end SquareIce.TorusLimit

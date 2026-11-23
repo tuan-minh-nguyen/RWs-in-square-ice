@@ -1,0 +1,32 @@
+import SquareIce.TorusLimit.AbsoluteProfileGlobalFKG
+
+open SquareIce Environment Environment.Torus
+namespace SquareIce.TorusLimit
+open InfiniteVolume
+open PositiveFiniteLaw
+
+#print axioms card_components_add_le_card_inter_add_card_union
+#print axioms card_free_add_card_zero_add_one_eq_card_rooted
+#print axioms torusHeightAt_modEq_two
+#print axioms positive_of_eq_zero_adj
+#print axioms one_profile_pos_of_max_pos_adj
+#print axioms rootedPositiveGraph_inf
+#print axioms rootedPositiveGraph_sup
+#print axioms card_zeroSupport_inf_sup
+#print axioms card_freeComponent_add_le_inf_sup
+#print axioms positiveBoundaryWeight_holley
+#print axioms positiveBoundaryProfile_weighted_fkg
+#print axioms positiveBoundaryProfile_normalized_fkg
+#print axioms positiveBoundaryFiniteLaw_fkg
+#print axioms positiveBoundaryZeroWinding_abs_fkg_integral
+#print axioms heatBathStep_self
+#print axioms iterateUpdates_sum_mul_le
+#print axioms stationary_sum_mul_le_of_orderedPoints_of_tendsto
+#print axioms positiveBoundaryFiniteLaw_fiberKernel
+
+#check positiveBoundaryWeight_holley
+#check positiveBoundaryProfile_weighted_fkg
+#check positiveBoundaryProfile_normalized_fkg
+#check positiveBoundaryZeroWinding_abs_fkg_integral
+#check stationary_sum_mul_le_of_orderedPoints_of_tendsto
+end SquareIce.TorusLimit

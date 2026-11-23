@@ -1,0 +1,63 @@
+'SquareIce.TorusLimit.boolTrueOnEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.card_boolTrueOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.sum_bool_trueOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.bool_trueOn_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.boundaryFiberAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.boundaryFiberAverage_eq_signAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.extendBoundarySign_trueOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.boundaryPositiveCylinderAverage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.ComponentTouches.mono' depends on axioms: [propext, Quot.sound]
+'SquareIce.TorusLimit.card_freeComponentsIn_le_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.boundaryPositiveCylinderAverage_mono_of_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryHeightAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryHeightAverage_eq_fiber_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.card_freeComponentsIn_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.boundaryPositiveCylinderAverage_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.boundaryPositiveSingletonAverage_eq_one_of_touches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.boundaryPositiveSingletonAverage_eq_inv_two_of_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.boundaryFiberAverage_eq_signAverage : ∀ {n : ℕ} [inst : NeZero n]
+  (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n) (B : Set (SquareIce.Environment.Torus.Vertex n))
+  (hB : ∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) (F : SquareIce.TorusLimit.BoundaryHeightFiber ξ B → ℝ),
+  SquareIce.TorusLimit.boundaryFiberAverage ξ B F =
+    (∑ τ, F (SquareIce.TorusLimit.boundaryFiberOfSign ξ B hB τ)) /
+      2 ^ Fintype.card (SquareIce.TorusLimit.FreeComponent ξ B)
+@SquareIce.TorusLimit.boundaryPositiveCylinderAverage_eq : ∀ {n : ℕ} [inst : NeZero n]
+  (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n) (B : Set (SquareIce.Environment.Torus.Vertex n)),
+  (∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) →
+    ∀ (S : Finset (SquareIce.TorusLimit.PositiveComponent ξ)),
+      (SquareIce.TorusLimit.boundaryFiberAverage ξ B fun h =>
+          if ∀ c ∈ S, SquareIce.TorusLimit.fiberSign (↑h) c = true then 1 else 0) =
+        (2 ^ (SquareIce.TorusLimit.freeComponentsIn ξ B S).card)⁻¹
+@SquareIce.TorusLimit.boundaryPositiveCylinderAverage_mono_of_subset : ∀ {n : ℕ} [inst : NeZero n]
+  (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n) {B B' : Set (SquareIce.Environment.Torus.Vertex n)},
+  B ⊆ B' →
+    (∀ u ∈ B', 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) →
+      ∀ (S : Finset (SquareIce.TorusLimit.PositiveComponent ξ)),
+        (SquareIce.TorusLimit.boundaryFiberAverage ξ B fun h =>
+            if ∀ c ∈ S, SquareIce.TorusLimit.fiberSign (↑h) c = true then 1 else 0) ≤
+          SquareIce.TorusLimit.boundaryFiberAverage ξ B' fun h =>
+            if ∀ c ∈ S, SquareIce.TorusLimit.fiberSign (↑h) c = true then 1 else 0
+@SquareIce.TorusLimit.boundaryPositiveCylinderAverage_lower_bound : ∀ {n : ℕ} [inst : NeZero n]
+  (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n) (B : Set (SquareIce.Environment.Torus.Vertex n)),
+  (∀ u ∈ B, 0 < SquareIce.TorusLimit.torusHeightAt (↑ξ) u) →
+    ∀ (S : Finset (SquareIce.TorusLimit.PositiveComponent ξ)),
+      (2 ^ S.card)⁻¹ ≤
+        SquareIce.TorusLimit.boundaryFiberAverage ξ B fun h =>
+          if ∀ c ∈ S, SquareIce.TorusLimit.fiberSign (↑h) c = true then 1 else 0
+@SquareIce.TorusLimit.positiveBoundaryHeightAverage_eq_fiber_tower : ∀ {n : ℕ} [inst : NeZero n]
+  (B : Set (SquareIce.Environment.Torus.Vertex n)) (F : SquareIce.TorusLimit.TorusHeight n → ℝ),
+  (SquareIce.TorusLimit.positiveBoundaryHeightAverage B fun h => F ↑h) =
+    (∑ ξ,
+        SquareIce.TorusLimit.positiveBoundaryWeight ξ *
+          SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B fun q => F ↑↑q) /
+      ∑ ξ, SquareIce.TorusLimit.positiveBoundaryWeight ξ

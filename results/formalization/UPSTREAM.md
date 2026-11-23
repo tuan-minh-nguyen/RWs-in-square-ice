@@ -1,0 +1,147 @@
+# Public upstream sources and reuse ledger
+
+The user supplied three public repositories for proof reuse. They were fetched
+read-only into `.scratch/upstream/` for exact source inspection. Their upstream
+repositories were not changed.
+
+## SuperdiffusionCLT
+
+- URL: https://github.com/scottnarmstrong/SuperdiffusionCLT
+- Inspected commit: `86a3370af08834e804bbb307b6f10e9157036dbe`.
+- License: Apache-2.0.
+- Relevant content: response fields and cell recursions, whole-space energy,
+  sharp diffusivity asymptotics, stationary generators and convergence.
+- Compatibility: pins Lean 4.35. Candidates must be ported to the project's
+  Lean 4.33.1 APIs, not imported by changing the project toolchain.
+- Fidelity constraint: independent-shell/Gaussian hypotheses and the Brownian
+  continuous-PDE setting must not be silently applied to square ice.
+
+## CoarseGraining
+
+- URL: https://github.com/scottnarmstrong/CoarseGraining
+- Inspected commit: `310d1a6bab3ba2d398cdaffec32f3c9d4b5a24be`.
+- License: Apache-2.0.
+- Relevant content: Hilbert minimization, first variation, response identities,
+  block formalism, and finite-exponent Calderón–Zygmund infrastructure.
+- Compatibility: pins Lean 4.35. Its continuous elliptic/PDE setting needs an
+  explicit faithful bridge to the actual discrete square-ice cell operators.
+- Method used in accepted `CellResponse.lean`: the first-variation method was
+  checked against this commit; no upstream proof text was imported.
+
+## openai/math
+
+- URL: https://github.com/openai/math
+- Inspected commit: `4eaee87548250b2682affda7d05d947c05554bae`.
+- License: Apache-2.0 under `lean/LICENSE`.
+- `lean/OAI/Probability` contains reusable probability techniques, but the
+  six-vertex GFF preprint itself has **zero Lean files** in this checkout.
+- No six-vertex/DKKLM theorem is inferred from that preprint or from unrelated
+  Ising/probability code. No code was adopted in the accepted conditional
+  cylinder-mixing module.
+
+## Current public-code recheck
+
+A fresh public search found the repositories above at the same inspected HEADs;
+no hidden square-ice formalization or ready-made DKKLM theorem appeared.  A
+search for six-vertex Lean code returned unrelated graph/LP repositories, not
+this statistical-mechanics model.  Public searches used only project/topic
+keywords, not private source text.
+
+The following exact Lean files were inspected, rather than relying on search
+snippets:
+
+- [`CoarseGraining/.../HodgeProjectionL2.lean`](https://github.com/scottnarmstrong/CoarseGraining/blob/310d1a6bab3ba2d398cdaffec32f3c9d4b5a24be/Homogenization/Book/Ch01/Theorems/HodgeProjectionL2.lean)
+  proves `inner_toHilbertVectorL2OfVecField_eq_zero_of_isPotentialZeroTraceOn_of_isSolenoidalOn`
+  and `unitHodgeProjectionL2Estimate`.  Its argument is useful for the
+  projected-energy campaign: derive orthogonality first, then the exact norm
+  identity, rather than mistaking a contraction for energy equality.  It is
+  continuous PDE code and does not identify the finite-range square-ice
+  projection or its residual datum.
+- [`CoarseGraining/.../Projection.lean`](https://github.com/scottnarmstrong/CoarseGraining/blob/310d1a6bab3ba2d398cdaffec32f3c9d4b5a24be/Homogenization/Multiscale/Projection.lean)
+  contains cube-projection/increment identities.  Those triadic Euclidean
+  averages are not the square-ice environment projection and do not discharge
+  any CBC hypothesis.
+- [`openai/math/.../CriticalZ3/Main.lean`](https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Probability/CriticalZ3/Main.lean)
+  contains production symmetry and critical-cluster-finiteness declarations.
+  The separate `ComparatorChallenges/CriticalPercolation.lean` contains an
+  intentional `sorry` in its challenge statement; it must never be imported as
+  evidence.  Neither file proves an alternating-arm estimate for square ice.
+
+`SuperdiffusionCLT` and `CoarseGraining` currently pin Lean 4.35.0-rc2, while
+this project is Lean 4.33.1.  Code reuse therefore remains source-level
+adaptation followed by local compilation, never toolchain migration.  The
+remote HEAD of `MarkovProcess` has advanced beyond the pinned inspected
+commit; the checked local cache was not changed, and a declaration from a
+newer revision will require its own statement/proof audit before use.
+
+## Carleson
+
+- URL: https://github.com/fpvandoorn/carleson.
+- Inspected and vendored commit: `7ffacc834e6cbd6bd75bd78b890a275eae7a2d29`,
+  whose subject is `bump to the v4.33.0 toolchain (#639)`.
+- License: Apache-2.0; `Carleson/LICENSE` is the verbatim upstream notice.
+- Vendored content: exactly the audited 34-file import closure of
+  `Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean` and
+  `Carleson/ToMathlib/RealInterpolation/Main.lean`, recorded in
+  `carleson-files.txt` and hashed in `carleson-sources.sha256`.
+- Verified source delta: only the compatibility instance rename
+  `instSupSetPFun` to `pfunSupSet` in
+  `Carleson/ToMathlib/MeasureTheory/Measure/NoAtoms/Basics.lean`, needed to
+  avoid a duplicate instance identifier. All putative declarations are kept.
+- The source is compiled with the active direct Lean 4.33.1 binary by
+  `scripts/build_square_ice.py`; the upstream toolchain is not migrated.
+- The 34-source audit found no active `sorry`, `admit`, or `axiom` and no
+  `Challenge`/`Solution` imports. Its broad weak-(1,1) and interpolation
+  theorems have explicit standard-axiom dependencies. No separate continuous
+  square-ice or first-family claim follows from their presence.
+- `InfiniteVolume/SingularReciprocalWeak11.lean` is the square-ice-specific
+  one-dimensional reciprocal specialization. Its `volume` on `ℤ` is counting
+  measure, its strong type uses existing reciprocal L² bounds, and its weak
+  type uses the vendored general CZ theorem. Its constant types are fixed;
+  this is not yet a first-family multiplier theorem.
+
+## MarkovProcess (required dependency of SuperdiffusionCLT)
+
+- URL: https://github.com/scottnarmstrong/MarkovProcess
+- Inspected pinned commit: `666cda029098a1106914fc9fa7abd1727573284a`.
+- License: Apache-2.0.
+- Adapted in `Analysis/ContractiveResolvent.lean`: positive-shift,
+  dense-core convergence, and the contractive-resolvent API from
+  `Semigroup/PositiveShift.lean`, `Semigroup/DenseCoreConvergence.lean`, and
+  `Semigroup/ContractiveResolvent.lean`. Its attribution, the deliberate
+  `RCLike` generalization, and the separate square-ice downstream results are
+  recorded in `ContractiveResolvent.lean` and `RESOLVENT_RESCUE.md`.
+- Relevant content: kernels, resolvents, semigroups, Feller processes,
+  trajectory and Feynman–Kac APIs.
+- Compatibility: also requires explicit Lean 4.33 porting rather than a
+  toolchain replacement.
+
+## JordanPick (adopted planar-geometry dependency)
+
+- URL: https://github.com/rkirov/jordan_pick
+- Inspected and vendored commit: `7905cd4c75038b823a8204e5474996905dd50800`.
+- Upstream toolchain: Lean 4.35.0; local rebuild uses Lean 4.33.1 and the
+  project's Mathlib, with no migration.
+- License: Apache-2.0. `Vendor/JORDAN_PICK_LICENSE` and the adaptation notice
+  `Vendor/JORDAN_PICK_NOTICE` are retained.
+- Content: 14 `JordanPick/PicksTheorem` modules for simple lattice polygons,
+  winding, exterior components, and polygonal Jordan separation. All are
+  rebuilt by the root build and scanned by the root verifier.
+- Compatibility: only the four local `ite`/`dite` proof-name lemmas in
+  `Defs.lean`; other vendored theorem statements and proofs are unchanged.
+  See the exact diff description in the notice.
+- `TorusLimit/SourceJordanArm.lean` is a square-ice-specific consumer of those
+  definitions. Its circuit polygon and segment proofs use the original signed
+  agreement circuits and the existing graph-separation API. No upstream
+  circuit existence, square-ice probability, or DKKLM tail follows merely
+  from adoption of the geometry library.
+
+## Verification policy for adaptation
+
+For every externally inspired component: record exact commits and provenance,
+retain required license notices, compare the exact statement with `main.tex`,
+compile against the current project, and run `#print axioms` on significant
+results. No `sorry`, `admit`, custom axiom, unsafe shortcut, upstream challenge
+statement, or unproved independent-shell/Gibbs replacement is accepted.
+Accepted and integrated modules appear in the separate wave ledgers and build
+logs; this source inventory alone is not a proof claim.

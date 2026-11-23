@@ -1,0 +1,34 @@
+import SquareIce.TorusLimit.ZeroWindingConditionalCovariance
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+
+open scoped BigOperators ENNReal ProbabilityTheory
+open Filter MeasureTheory ProbabilityTheory Set TopologicalSpace Topology
+open SquareIce Environment Environment.Torus
+
+#check @SquareIce.CelisoSymmetry.heightGradientMean
+#check @SquareIce.CelisoSymmetry.heightGradientCovariance
+#check @SquareIce.CelisoSymmetry.finiteArrowEvent
+#check @SquareIce.CelisoSymmetry.measurableSet_finiteArrowEvent
+#check @SquareIce.CelisoSymmetry.measurePreserving_transpose_cond
+#check @SquareIce.CelisoSymmetry.cond_transpose_probability
+#check @SquareIce.CelisoSymmetry.heightGradientMean_transpose
+#check @SquareIce.CelisoSymmetry.heightGradientCovariance_transpose
+#check @SquareIce.CelisoSymmetry.heightGradientCovariance_zeroWindingFiniteVolume_cond_transpose
+#check @SquareIce.CelisoSymmetry.heightGradientCovariance_zeroWinding_cluster_cond_transpose
+#check @SquareIce.CelisoSymmetry.heightGradientCovariance_zeroWinding_cluster_finiteArrow_cond_transpose
+#check @SquareIce.CelisoSymmetry.zeroWinding_cluster_finiteArrow_conditional_package
+
+#print axioms SquareIce.CelisoSymmetry.heightGradientMean
+#print axioms SquareIce.CelisoSymmetry.heightGradientCovariance
+#print axioms SquareIce.CelisoSymmetry.finiteArrowEvent
+#print axioms SquareIce.CelisoSymmetry.measurableSet_finiteArrowEvent
+#print axioms SquareIce.CelisoSymmetry.measurePreserving_transpose_cond
+#print axioms SquareIce.CelisoSymmetry.cond_transpose_probability
+#print axioms SquareIce.CelisoSymmetry.heightGradientMean_transpose
+#print axioms SquareIce.CelisoSymmetry.heightGradientCovariance_transpose
+#print axioms SquareIce.CelisoSymmetry.heightGradientCovariance_zeroWindingFiniteVolume_cond_transpose
+#print axioms SquareIce.CelisoSymmetry.heightGradientCovariance_zeroWinding_cluster_cond_transpose
+#print axioms SquareIce.CelisoSymmetry.heightGradientCovariance_zeroWinding_cluster_finiteArrow_cond_transpose
+#print axioms SquareIce.CelisoSymmetry.zeroWinding_cluster_finiteArrow_conditional_package

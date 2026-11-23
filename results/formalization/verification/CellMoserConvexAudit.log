@@ -1,0 +1,37 @@
+shift : ℝ → ℝ → ℝ
+phi : ℕ → ℝ → ℝ → ℝ
+phiDeriv : ℕ → ℝ → ℝ → ℝ
+halfPowerIncrementSq : ℕ → ℝ → ℝ → ℝ → ℝ
+tangentPowDefect_nonneg : ∀ (n : ℕ) {A B : ℝ}, 0 ≤ A → 0 ≤ B → 0 ≤ tangentPowDefect n A B
+bregman_sub_halfPowerIncrementSq : ∀ (n : ℕ) (A B : ℝ),
+  A ^ (2 * n) - B ^ (2 * n) - 2 * ↑n * B ^ (2 * n - 1) * (A - B) - (A ^ n - B ^ n) ^ 2 =
+    2 * B ^ n * tangentPowDefect n A B
+qconv_of_nonneg : ∀ (n : ℕ) {b s t : ℝ},
+  0 < b → 0 ≤ s → 0 ≤ t → halfPowerIncrementSq n b s t ≤ phi n b s - phi n b t - phiDeriv n b t * (s - t)
+qconv_even : ∀ (n : ℕ) {b s t : ℝ},
+  0 < b → halfPowerIncrementSq n b s t ≤ phi n b s - phi n b t - phiDeriv n b t * (s - t)
+@weightedBregmanSum_eq_generatorPairing : ∀ {ι : Type u_1} [inst : Fintype ι] (m : ι → ℝ) (L : ι → ι → ℝ)
+  (Phi D f : ι → ℝ),
+  (∀ (x : ι), ∑ y, L x y = 0) →
+    (∀ (y : ι), ∑ x, m x * L x y = 0) → weightedBregmanSum m L Phi D f = -∑ x, m x * D x * generatorIncrement L f x
+@weightedHalfPowerSum_le_generatorPairing : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (n : ℕ)
+  {b : ℝ},
+  0 < b →
+    ∀ (m : ι → ℝ) (L : ι → ι → ℝ),
+      (∀ (x : ι), 0 ≤ m x) →
+        (∀ (x y : ι), x ≠ y → 0 ≤ L x y) →
+          (∀ (x : ι), ∑ y, L x y = 0) →
+            (∀ (y : ι), ∑ x, m x * L x y = 0) →
+              ∀ (f : ι → ℝ),
+                weightedHalfPowerSum n b m (offDiag L) f ≤ -∑ x, m x * phiDeriv n b (f x) * generatorIncrement L f x
+'SquareIce.CellMoserConvex.tangentPowDefect_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.CellMoserConvex.bregman_sub_halfPowerIncrementSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.CellMoserConvex.qconv_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.CellMoserConvex.qconv_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.CellMoserConvex.weightedBregmanSum_eq_generatorPairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellMoserConvex.weightedHalfPowerSum_le_generatorPairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellMoserConvex.Audit.twoState_qconv_energy' depends on axioms: [propext, Classical.choice, Quot.sound]

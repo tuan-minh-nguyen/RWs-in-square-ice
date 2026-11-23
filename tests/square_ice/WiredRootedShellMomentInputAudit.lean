@@ -1,0 +1,45 @@
+import SquareIce.TorusLimit.WiredRootedShellMomentInput
+
+#print axioms SquareIce.TorusLimit.exterior_anchor_eq_of_finite_set_eq
+#print axioms SquareIce.TorusLimit.componentPotential_torusHeightAbs
+#print axioms SquareIce.TorusLimit.componentPotential_eq_of_complementComponent_eq
+#print axioms SquareIce.TorusLimit.componentPotentialOrZero_eq_of_complementComponent_eq
+#print axioms SquareIce.TorusLimit.dualFill_eq_of_complementComponent_eq
+#print axioms SquareIce.TorusLimit.dualRadius_eq_of_complementComponent_eq
+#print axioms SquareIce.TorusLimit.componentRadiusTop_eq_of_complementComponent_eq
+#print axioms SquareIce.TorusLimit.rootedActive_iff
+#print axioms SquareIce.TorusLimit.rootedActive_of_complementComponent_eq
+#print axioms SquareIce.TorusLimit.componentPotentialOrZero_torusHeightAbs
+#print axioms SquareIce.TorusLimit.componentPotentialOrZero_periodicLift_eq_absolute
+#print axioms SquareIce.TorusLimit.rootedActive_periodicLift_iff_absolute
+#print axioms SquareIce.TorusLimit.rootedClassRepresentative_mk_component
+#print axioms SquareIce.TorusLimit.rootedClassActive_mk
+#print axioms SquareIce.TorusLimit.rootedShellCount
+#print axioms SquareIce.TorusLimit.rootedShellEnergy
+#print axioms SquareIce.TorusLimit.rootedShellCount_le_card_seeds
+#print axioms SquareIce.TorusLimit.rootedShellEnergy_nonneg
+#print axioms SquareIce.TorusLimit.rootedShellCount_eq_of_equiv
+#print axioms SquareIce.TorusLimit.rootedShellEnergy_eq_of_equiv
+#print axioms SquareIce.TorusLimit.rootedSeedCandidates
+#print axioms SquareIce.TorusLimit.exists_rooted_candidate_class_of_active
+#print axioms SquareIce.TorusLimit.sourceSameScaleCount
+#print axioms SquareIce.TorusLimit.sourceDyadicEnergy
+#print axioms SquareIce.TorusLimit.sourceInitialDyadic_active_iff
+#print axioms SquareIce.TorusLimit.complementComponent_periodicLift_eq_absolute
+#print axioms SquareIce.TorusLimit.rootedShellCount_periodicLift_eq_absolute
+#print axioms SquareIce.TorusLimit.rootedShellEnergy_periodicLift_eq_absolute
+#print axioms SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_rootedShellCount_moment
+#print axioms SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_rootedShellCount_tilt
+#print axioms SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_rootedShellCount_exp
+#print axioms SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_rootedShellEnergy_moment
+#print axioms SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_sourceSameScaleCount_moment
+#print axioms SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_sourceDyadicEnergy_moment
+
+#print axioms SquareIce.TorusLimit.RootedActive
+#print axioms SquareIce.TorusLimit.rootedSeedSetoid
+#print axioms SquareIce.TorusLimit.RootedComponentClass
+#print axioms SquareIce.TorusLimit.rootedClassRepresentative
+#print axioms SquareIce.TorusLimit.rootedComponentClassEquiv
+#print axioms SquareIce.TorusLimit.RootedClassActive
+#print axioms SquareIce.TorusLimit.mem_rootedSeedCandidates
+#print axioms SquareIce.TorusLimit.sourceDyadicEnergy_zero

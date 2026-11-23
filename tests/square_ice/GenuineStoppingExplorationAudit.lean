@@ -1,0 +1,25 @@
+import SquareIce.Probability.GenuineStoppingExploration
+
+#check @SquareIce.RaySpinka.diamondStoppingBranch_adaptive
+#check @SquareIce.RaySpinka.diamondStoppingBranch_nonconstant
+#check @SquareIce.RaySpinka.diamondStoppedResampling_unconditional
+#check @SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw_eq_map
+#check @SquareIce.RaySpinka.diamondAdaptiveEvent_saturated
+#check @SquareIce.RaySpinka.diamondStoppedResampling_conditional
+#check @SquareIce.RaySpinka.genuine_child_subset_repaired_observation
+#check @SquareIce.RaySpinka.repairedDiamondEssentialHistory_domains
+#check @SquareIce.RaySpinka.repairedDiamondEssentialHistory_tail
+#check @SquareIce.RaySpinka.repaired_observation_scale
+#check @SquareIce.RaySpinka.repaired_observation_dyadic_decrement
+
+#print axioms SquareIce.RaySpinka.diamondStoppingBranch_adaptive
+#print axioms SquareIce.RaySpinka.diamondStoppingBranch_nonconstant
+#print axioms SquareIce.RaySpinka.diamondStoppedResampling_unconditional
+#print axioms SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw_eq_map
+#print axioms SquareIce.RaySpinka.diamondAdaptiveEvent_saturated
+#print axioms SquareIce.RaySpinka.diamondStoppedResampling_conditional
+#print axioms SquareIce.RaySpinka.genuine_child_subset_repaired_observation
+#print axioms SquareIce.RaySpinka.repairedDiamondEssentialHistory_domains
+#print axioms SquareIce.RaySpinka.repairedDiamondEssentialHistory_tail
+#print axioms SquareIce.RaySpinka.repaired_observation_scale
+#print axioms SquareIce.RaySpinka.repaired_observation_dyadic_decrement

@@ -1,0 +1,41 @@
+NormalizedHeightMonotone : (Environment → ℝ) → Prop
+@torusHeightEnvironment_zeroWindingHeight : ∀ {n : ℕ} [inst : NeZero.{0} n] (ω : ZeroWindingEnvironment n),
+  Eq.{1} (torusHeightEnvironment (zeroWindingHeight ω)) (periodicLift ↑ω)
+integral_zeroWindingProbability_eq_torusHeight : ∀ (k : ℕ) (f : BoundedContinuousFunction.{0, 0} Environment ℝ),
+  Eq.{1} (∫ (ω : Environment), f ω ∂↑(zeroWindingProbability k))
+    (∫ (ω : ZeroWindingEnvironment (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} k 1))),
+      f
+        (torusHeightEnvironment
+          (zeroWindingHeight ω)) ∂zeroWindingMeasure (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} k 1)))
+zeroWindingProbability_fkg_of_normalizedHeightMonotone : ∀ (k : ℕ)
+  (f g : BoundedContinuousFunction.{0, 0} Environment ℝ),
+  (∀ (ω : Environment), LE.le.{0} 0 (f ω)) →
+    (∀ (ω : Environment), LE.le.{0} 0 (g ω)) →
+      NormalizedHeightMonotone ⇑f →
+        NormalizedHeightMonotone ⇑g →
+          LE.le.{0}
+            (HMul.hMul.{0, 0, 0} (∫ (ω : Environment), f ω ∂↑(zeroWindingProbability k))
+              (∫ (ω : Environment), g ω ∂↑(zeroWindingProbability k)))
+            (∫ (ω : Environment), HMul.hMul.{0, 0, 0} (f ω) (g ω) ∂↑(zeroWindingProbability k))
+@zeroWinding_cluster_fkg_of_normalizedHeightMonotone : ∀ {π : ProbabilityMeasure.{0} Environment} {φ : ℕ → ℕ},
+  Tendsto.{0, 0} (Function.comp.{1, 1, 1} zeroWindingProbability φ) atTop.{0} (nhds.{0} π) →
+    ∀ (f g : BoundedContinuousFunction.{0, 0} Environment ℝ),
+      (∀ (ω : Environment), LE.le.{0} 0 (f ω)) →
+        (∀ (ω : Environment), LE.le.{0} 0 (g ω)) →
+          NormalizedHeightMonotone ⇑f →
+            NormalizedHeightMonotone ⇑g →
+              LE.le.{0} (HMul.hMul.{0, 0, 0} (∫ (ω : Environment), f ω ∂↑π) (∫ (ω : Environment), g ω ∂↑π))
+                (∫ (ω : Environment), HMul.hMul.{0, 0, 0} (f ω) (g ω) ∂↑π)
+'SquareIce.TorusLimit.NormalizedHeightMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.torusHeightEnvironment_zeroWindingHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.integral_zeroWindingProbability_eq_torusHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.zeroWindingProbability_fkg_of_normalizedHeightMonotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.zeroWinding_cluster_fkg_of_normalizedHeightMonotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

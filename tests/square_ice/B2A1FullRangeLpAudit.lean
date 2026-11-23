@@ -1,0 +1,29 @@
+import SquareIce.Analysis.B2A1FullRangeLp
+
+open scoped BigOperators ENNReal NNReal
+open MeasureTheory Set
+open SquareIce.MassiveMultiplier
+
+#print axioms twoIndexSwapEquiv
+#print axioms measurePreserving_twoIndexSwap_count
+#print axioms eLpNorm_comp_twoIndexSwap
+#print axioms memLp_comp_twoIndexSwap
+#print axioms periodicKernel2_swap_coordinates
+#print axioms periodicKernel2_swapped_eq
+#print axioms periodicB2A1Kernel_eq_neg_swap_b1A2
+#print axioms reflectedB2A1_eq_raw_reindexed
+#print axioms kernelConvolution_periodicB2A1_eq_neg_swap
+#print axioms hasStrongType_kernelConvolution_periodicB2A1_of_b1A2
+#print axioms hasStrongType_kernelConvolution_periodicB2A1_actual_lt_two
+#print axioms hasStrongType_two_kernelConvolution_periodicB2A1
+#print axioms hasStrongType_kernelConvolution_periodicB2A1_actual_two_lt
+#print axioms exists_hasStrongType_kernelConvolution_periodicB2A1_actual_all_finite
+
+#check @periodicB2A1Kernel_eq_neg_swap_b1A2
+#check @reflectedB2A1_eq_raw_reindexed
+#check @kernelConvolution_periodicB2A1_eq_neg_swap
+#check @hasStrongType_kernelConvolution_periodicB2A1_of_b1A2
+#check @hasStrongType_kernelConvolution_periodicB2A1_actual_lt_two
+#check @hasStrongType_two_kernelConvolution_periodicB2A1
+#check @hasStrongType_kernelConvolution_periodicB2A1_actual_two_lt
+#check @exists_hasStrongType_kernelConvolution_periodicB2A1_actual_all_finite

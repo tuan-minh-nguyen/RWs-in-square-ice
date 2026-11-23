@@ -1,0 +1,12 @@
+import SquareIce.TorusLimit.WiredRadiusArmMoment
+
+open SquareIce.TorusLimit
+
+#print axioms integral_wired_cappedComponentRadius_pow_eq_map
+#print axioms integral_wired_cappedComponentRadius_pow_le_sum
+#print axioms finiteVolume_radiusTail_le_wiredArmTail
+#print axioms integral_wired_cappedComponentRadius_pow_le_armSum
+
+#check @integral_wired_cappedComponentRadius_pow_le_sum
+#check @finiteVolume_radiusTail_le_wiredArmTail
+#check @integral_wired_cappedComponentRadius_pow_le_armSum

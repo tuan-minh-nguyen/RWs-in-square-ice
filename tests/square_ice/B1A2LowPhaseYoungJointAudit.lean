@@ -1,0 +1,6 @@
+import SquareIce.Analysis.B1A2TightHighStrong
+import SquareIce.Analysis.B1A2LowPhaseStrongOneOne
+
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_one_one_b1A2TightHighSymbol
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_one_one_phaseConvolution_of_tsum_norm_le
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_one_one_b1A2LowPhaseRemainder

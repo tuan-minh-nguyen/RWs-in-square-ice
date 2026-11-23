@@ -1,0 +1,8 @@
+import SquareIce.Probability.ExponentialRestart
+import SquareIce.Probability.IndependentClockSkeleton
+import SquareIce.Probability.ResidualFuture
+
+#check @SquareIce.PoissonRestart.iIndepFun_futureGap_cond_straddle
+#check @SquareIce.PoissonRestart.hasLaw_futureGap_pi_cond_straddle
+#check @SquareIce.PoissonRestart.iIndepFun_actual_rateTwo_futureGap_cond_straddle
+#check @SquareIce.PoissonRestart.hasLaw_actual_rateTwo_futureGap_cond_straddle

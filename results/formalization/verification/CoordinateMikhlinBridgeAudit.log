@@ -1,0 +1,184 @@
+Euclidean : ℕ → Type
+@InvariantBound : {d : ℕ} → ℕ → (Euclidean d → ℂ) → ℝ → Prop
+@InvariantCondition : {d : ℕ} → ℕ → (Euclidean d → ℂ) → ℝ → Prop
+@CoordinateCondition : {d : ℕ} → ℕ → (Euclidean d → ℂ) → ℝ → Prop
+@norm_multilinear_le_of_coordinate_bound : ∀ {d k : ℕ} (T : Euclidean d [×k]→L[ℝ] ℂ) {B : ℝ},
+  0 ≤ B → (∀ (σ : Fin k → Fin d), ‖T fun i => (EuclideanSpace.basisFun (Fin d) ℝ) (σ i)‖ ≤ B) → ‖T‖ ≤ ↑d ^ k * B
+@invariantBound_of_coordinateCondition_orderwise : ∀ {d N k : ℕ} [NeZero d] {m : Euclidean d → ℂ} {C : ℝ},
+  CoordinateCondition N m C → k ≤ N → ∀ (ξ : Euclidean d), ξ ≠ 0 → ‖ξ‖ ^ k * ‖iteratedFDeriv ℝ k m ξ‖ ≤ ↑d ^ k * C
+@invariantCondition_of_coordinateCondition : ∀ {d N : ℕ} [NeZero d] {m : Euclidean d → ℂ} {C : ℝ},
+  CoordinateCondition N m C → InvariantCondition N m (↑d ^ N * C)
+@planar_invariantCondition_of_coordinateCondition : ∀ {N : ℕ} {m : Euclidean 2 → ℂ} {C : ℝ},
+  CoordinateCondition N m C → InvariantCondition N m (2 ^ N * C)
+@planar_third_invariantCondition_of_coordinateCondition : ∀ {m : Euclidean 2 → ℂ} {C : ℝ},
+  CoordinateCondition 3 m C → InvariantCondition 3 m (8 * C)
+@InvariantConditionOn : {d : ℕ} → ℕ → Set (Euclidean d) → (Euclidean d → ℂ) → ℝ → Prop
+@CoordinateConditionOn : {d : ℕ} → ℕ → Set (Euclidean d) → (Euclidean d → ℂ) → ℝ → Prop
+@invariantConditionOn_of_coordinateConditionOn_orderwise : ∀ {d N k : ℕ} [NeZero d] {s : Set (Euclidean d)}
+  {m : Euclidean d → ℂ} {C : ℝ},
+  CoordinateConditionOn N s m C → k ≤ N → ∀ ξ ∈ s, ξ ≠ 0 → ‖ξ‖ ^ k * ‖iteratedFDeriv ℝ k m ξ‖ ≤ ↑d ^ k * C
+@invariantConditionOn_of_coordinateConditionOn : ∀ {d N : ℕ} [NeZero d] {s : Set (Euclidean d)} {m : Euclidean d → ℂ}
+  {C : ℝ}, CoordinateConditionOn N s m C → InvariantConditionOn N s m (↑d ^ N * C)
+planeToProd : Euclidean 2 ≃L[ℝ] ℝ × ℝ
+ofCurried : (ℝ → ℝ → ℂ) → Euclidean 2 → ℂ
+ofCurried_apply : ∀ (m : ℝ → ℝ → ℂ) (ξ : Euclidean 2), ofCurried m ξ = m (ξ.ofLp 0) (ξ.ofLp 1)
+@contDiff_ofCurried : ∀ {N : WithTop ℕ∞} {m : ℝ → ℝ → ℂ}, ContDiff ℝ N (Function.uncurry m) → ContDiff ℝ N (ofCurried m)
+@HasFDerivAt.translate_of_period : ∀ {d : ℕ} {m : Euclidean d → ℂ} {f : Euclidean d →L[ℝ] ℂ} {ξ v : Euclidean d},
+  (∀ (x : Euclidean d), m (x + v) = m x) → HasFDerivAt m f ξ → HasFDerivAt m f (ξ + v)
+@not_invariantBound_one_of_periodic_direction : ∀ {d : ℕ} {m : Euclidean d → ℂ} {f : Euclidean d →L[ℝ] ℂ}
+  {ξ v : Euclidean d} {C : ℝ},
+  (∀ (x : Euclidean d), m (x + v) = m x) → HasFDerivAt m f ξ → f ≠ 0 → v ≠ 0 → ¬InvariantBound 1 m C
+@not_coordinateCondition_of_periodic_direction : ∀ {d N : ℕ} [NeZero d] {m : Euclidean d → ℂ} {f : Euclidean d →L[ℝ] ℂ}
+  {ξ v : Euclidean d} {C : ℝ},
+  1 ≤ N → (∀ (x : Euclidean d), m (x + v) = m x) → HasFDerivAt m f ξ → f ≠ 0 → v ≠ 0 → ¬CoordinateCondition N m C
+@mass_le_massiveWalkPeriodicDenominator : ∀ {μ : ℝ} (x y : ℝ),
+  μ ≤ SquareIce.MassiveHeat.massiveWalkPeriodicDenominator μ x y
+@norm_massiveWalkPeriodicSymbol : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ (x y : ℝ),
+      ‖SquareIce.MassiveHeat.massiveWalkPeriodicSymbol μ x y‖ =
+        (SquareIce.MassiveHeat.massiveWalkPeriodicDenominator μ x y)⁻¹
+@norm_massiveWalkPeriodicSymbol_le : ∀ {μ : ℝ},
+  0 < μ → ∀ (x y : ℝ), ‖SquareIce.MassiveHeat.massiveWalkPeriodicSymbol μ x y‖ ≤ μ⁻¹
+massScaledWalkSymbol : ℝ → ℝ → ℝ → ℂ
+@norm_massScaledWalkSymbol_le : ∀ {μ : ℝ}, 0 < μ → ∀ (x y : ℝ), ‖massScaledWalkSymbol μ x y‖ ≤ 1
+@contDiff_massScaledWalkSymbol : ∀ {μ : ℝ}, 0 < μ → ContDiff ℝ (↑⊤) (Function.uncurry (massScaledWalkSymbol μ))
+@coordinateCondition_zero_massiveWalk : ∀ {μ : ℝ},
+  0 < μ → CoordinateCondition 0 (ofCurried (SquareIce.MassiveHeat.massiveWalkPeriodicSymbol μ)) μ⁻¹
+@coordinateCondition_zero_massScaledWalk : ∀ {μ : ℝ},
+  0 < μ → CoordinateCondition 0 (ofCurried (massScaledWalkSymbol μ)) 1
+plane_norm_eq_frequencyRadius : ∀ (ξ : Euclidean 2),
+  ‖ξ‖ = SquareIce.MassiveMultiplier.frequencyRadius (ξ.ofLp 0) (ξ.ofLp 1)
+@contDiff_firstMassiveSymbol : ∀ {μ : ℝ},
+  0 < μ → ContDiff ℝ (↑⊤) (Function.uncurry fun x y => SquareIce.MassiveMultiplier.firstMassiveSymbol μ x y)
+planeToProd_basis_zero : planeToProd ((EuclideanSpace.basisFun (Fin 2) ℝ) 0) = (1, 0)
+planeToProd_basis_one : planeToProd ((EuclideanSpace.basisFun (Fin 2) ℝ) 1) = (0, 1)
+iteratedFDeriv_one_ofCurried_basis_zero : ∀ (m : ℝ → ℝ → ℂ),
+  Differentiable ℝ (Function.uncurry m) →
+    ∀ (ξ : Euclidean 2),
+      ((iteratedFDeriv ℝ 1 (ofCurried m) ξ) fun x => (EuclideanSpace.basisFun (Fin 2) ℝ) 0) =
+        DiscreteMikhlin.partialX m (ξ.ofLp 0) (ξ.ofLp 1)
+iteratedFDeriv_one_ofCurried_basis_one : ∀ (m : ℝ → ℝ → ℂ),
+  Differentiable ℝ (Function.uncurry m) →
+    ∀ (ξ : Euclidean 2),
+      ((iteratedFDeriv ℝ 1 (ofCurried m) ξ) fun x => (EuclideanSpace.basisFun (Fin 2) ℝ) 1) =
+        DiscreteMikhlin.partialY m (ξ.ofLp 0) (ξ.ofLp 1)
+@partialX_firstMassiveSymbol : ∀ {μ : ℝ},
+  0 < μ →
+    (DiscreteMikhlin.partialX fun x y => SquareIce.MassiveMultiplier.firstMassiveSymbol μ x y) = fun x y =>
+      SquareIce.MassiveMultiplier.firstMassiveSymbolD1 μ x y
+@partialY_firstMassiveSymbol : ∀ {μ : ℝ},
+  0 < μ →
+    (DiscreteMikhlin.partialY fun x y => SquareIce.MassiveMultiplier.firstMassiveSymbol μ x y) = fun x y =>
+      SquareIce.MassiveMultiplier.firstMassiveSymbolY1 μ x y
+firstMassiveC0 : ℝ
+firstMassiveC1 : ℝ
+fundamentalSquare : Set (Euclidean 2)
+@plane_coordinates_ne_zero : ∀ {ξ : Euclidean 2}, ξ ≠ 0 → (ξ.ofLp 0, ξ.ofLp 1) ≠ 0
+@coordinateConditionOn_one_firstMassiveSymbol : ∀ {μ : ℝ},
+  0 < μ →
+    CoordinateConditionOn 1 fundamentalSquare
+      (ofCurried fun x y => SquareIce.MassiveMultiplier.firstMassiveSymbol μ x y) firstMassiveC1
+@invariantConditionOn_one_firstMassiveSymbol : ∀ {μ : ℝ},
+  0 < μ →
+    InvariantConditionOn 1 fundamentalSquare (ofCurried fun x y => SquareIce.MassiveMultiplier.firstMassiveSymbol μ x y)
+      (2 * firstMassiveC1)
+@invariantCondition_zero_massScaledWalk : ∀ {μ : ℝ}, 0 < μ → InvariantCondition 0 (ofCurried (massScaledWalkSymbol μ)) 1
+'DiscreteMikhlin.EuclideanBridge.Euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.InvariantBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.InvariantCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.CoordinateCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.norm_multilinear_le_of_coordinate_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.invariantBound_of_coordinateCondition_orderwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.invariantCondition_of_coordinateCondition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.planar_invariantCondition_of_coordinateCondition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.planar_third_invariantCondition_of_coordinateCondition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.InvariantConditionOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.CoordinateConditionOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.invariantConditionOn_of_coordinateConditionOn_orderwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.invariantConditionOn_of_coordinateConditionOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.planeToProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.ofCurried' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.ofCurried_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.contDiff_ofCurried' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.HasFDerivAt.translate_of_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.not_invariantBound_one_of_periodic_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.not_coordinateCondition_of_periodic_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.mass_le_massiveWalkPeriodicDenominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.norm_massiveWalkPeriodicSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.norm_massiveWalkPeriodicSymbol_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.massScaledWalkSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.norm_massScaledWalkSymbol_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.contDiff_massScaledWalkSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.coordinateCondition_zero_massiveWalk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.coordinateCondition_zero_massScaledWalk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.plane_norm_eq_frequencyRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.contDiff_firstMassiveSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.planeToProd_basis_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.planeToProd_basis_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.iteratedFDeriv_one_ofCurried_basis_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.iteratedFDeriv_one_ofCurried_basis_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.partialX_firstMassiveSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.partialY_firstMassiveSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.firstMassiveC0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.firstMassiveC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.fundamentalSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.plane_coordinates_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.coordinateConditionOn_one_firstMassiveSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.invariantConditionOn_one_firstMassiveSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.EuclideanBridge.invariantCondition_zero_massScaledWalk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.MassiveMultiplier.norm_firstMassiveSymbolY1_le : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ {x y : ℝ},
+      |x| ≤ Real.pi →
+        |y| ≤ Real.pi →
+          (x, y) ≠ 0 →
+            ‖SquareIce.MassiveMultiplier.firstMassiveSymbolY1 μ x y‖ ≤
+              (2 * (4 / Real.pi ^ 2)⁻¹ + 2 * (4 / Real.pi ^ 2)⁻¹ ^ 2) / SquareIce.MassiveMultiplier.frequencyRadius x y
+'SquareIce.MassiveMultiplier.norm_firstMassiveSymbolY1_le' depends on axioms: [propext, Classical.choice, Quot.sound]

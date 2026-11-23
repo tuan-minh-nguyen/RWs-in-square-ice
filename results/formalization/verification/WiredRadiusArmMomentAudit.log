@@ -1,0 +1,49 @@
+'SquareIce.TorusLimit.integral_wired_cappedComponentRadius_pow_eq_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.integral_wired_cappedComponentRadius_pow_le_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.finiteVolume_radiusTail_le_wiredArmTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.integral_wired_cappedComponentRadius_pow_le_armSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_wired_cappedComponentRadius_pow_le_sum : ∀ (n : ℕ) [inst : NeZero n]
+  (B : Set (SquareIce.Environment.Torus.Vertex n)) [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (N p : ℕ) (T : ℕ → ℝ),
+      (∀ (k : ℕ),
+          64 ≤ 2 ^ k →
+            (positiveBoundaryFiniteVolumeMeasure n B).real
+                (SquareIce.ComponentBandBridge.componentRadiusTail seed (2 ^ k)) ≤
+              T k) →
+        ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+            SquareIce.ComponentBandBridge.cappedComponentRadius seed (2 ^ N) (periodicLift ↑↑ω) ^
+              p ∂positiveBoundaryZeroWindingMeasure n B ≤
+          1 + ∑ k ∈ Finset.range N, 2 ^ ((k + 1) * p) * if 64 ≤ 2 ^ k then T k else 1
+finiteVolume_radiusTail_le_wiredArmTail : ∀ (n : ℕ) [inst : NeZero n] (B : Set (SquareIce.Environment.Torus.Vertex n))
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (seed : SquareIce.InfiniteVolume.Lattice) {L : ℝ},
+  64 ≤ L →
+    (positiveBoundaryFiniteVolumeMeasure n B).real (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤
+      ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+        if AbsoluteCutArmTail seed (L / 8) 4 1 (positiveBoundaryAbsoluteHeight ω) then 1
+        else 0 ∂positiveBoundaryZeroWindingMeasure n B
+integral_wired_cappedComponentRadius_pow_le_armSum : ∀ (n : ℕ) [inst : NeZero n]
+  (B : Set (SquareIce.Environment.Torus.Vertex n)) [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (N p : ℕ),
+      ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+          SquareIce.ComponentBandBridge.cappedComponentRadius seed (2 ^ N) (periodicLift ↑↑ω) ^
+            p ∂positiveBoundaryZeroWindingMeasure n B ≤
+        1 +
+          ∑ k ∈ Finset.range N,
+            2 ^ ((k + 1) * p) *
+              if 64 ≤ 2 ^ k then
+                ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+                  if AbsoluteCutArmTail seed (2 ^ k / 8) 4 1 (positiveBoundaryAbsoluteHeight ω) then 1
+                  else 0 ∂positiveBoundaryZeroWindingMeasure n B
+              else 1

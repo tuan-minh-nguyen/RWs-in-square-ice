@@ -1,0 +1,60 @@
+'SquareIce.MassiveMultiplier.massiveNumerator_eq_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.hasDerivAt_firstMassiveSymbolY2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.iteratedDeriv_three_firstMassiveSymbol_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_firstMassiveSymbolY1_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.norm_firstMassiveSymbolY2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.norm_firstMassiveSymbolY3_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.norm_iteratedDeriv_firstMassiveSymbol_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.hasDerivAt_firstMassiveSymbolD2_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.hasDerivAt_firstMassiveSymbolXY_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.mixedDeriv_one_one_firstMassiveSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.mixedDeriv_two_one_firstMassiveSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.mixedDeriv_one_two_firstMassiveSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.MassiveMultiplier.norm_firstMassiveSymbolXY_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.norm_firstMassiveSymbolX2Y_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.norm_firstMassiveSymbolXY2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.MassiveMultiplier.norm_mixedIteratedDeriv_firstMassiveSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.MassiveMultiplier.norm_iteratedDeriv_firstMassiveSymbol_y {μ : ℝ} (hμ : 0 < μ) {x y : ℝ} (hx : |x| ≤ Real.pi)
+  (hy : |y| ≤ Real.pi) (hxy : (x, y) ≠ 0) :
+  ‖iteratedDeriv 0 (fun t => SquareIce.MassiveMultiplier.firstMassiveSymbol μ x t) y‖ ≤ (4 / Real.pi ^ 2)⁻¹ ∧
+    ‖iteratedDeriv 1 (fun t => SquareIce.MassiveMultiplier.firstMassiveSymbol μ x t) y‖ ≤
+        (2 * (4 / Real.pi ^ 2)⁻¹ + 2 * (4 / Real.pi ^ 2)⁻¹ ^ 2) / SquareIce.MassiveMultiplier.frequencyRadius x y ∧
+      ‖iteratedDeriv 2 (fun t => SquareIce.MassiveMultiplier.firstMassiveSymbol μ x t) y‖ ≤
+          (2 * (√2 * Real.pi) * (4 / Real.pi ^ 2)⁻¹ + 10 * (4 / Real.pi ^ 2)⁻¹ ^ 2 + 8 * (4 / Real.pi ^ 2)⁻¹ ^ 3) /
+            SquareIce.MassiveMultiplier.frequencyRadius x y ^ 2 ∧
+        ‖iteratedDeriv 3 (fun t => SquareIce.MassiveMultiplier.firstMassiveSymbol μ x t) y‖ ≤
+          (2 * (√2 * Real.pi) ^ 2 * (4 / Real.pi ^ 2)⁻¹ + (14 * (√2 * Real.pi) + 12) * (4 / Real.pi ^ 2)⁻¹ ^ 2 +
+                72 * (4 / Real.pi ^ 2)⁻¹ ^ 3 +
+              48 * (4 / Real.pi ^ 2)⁻¹ ^ 4) /
+            SquareIce.MassiveMultiplier.frequencyRadius x y ^ 3
+SquareIce.MassiveMultiplier.norm_mixedIteratedDeriv_firstMassiveSymbol {μ : ℝ} (hμ : 0 < μ) {x y : ℝ}
+  (hx : |x| ≤ Real.pi) (hy : |y| ≤ Real.pi) (hxy : (x, y) ≠ 0) :
+  ‖iteratedDeriv 1 (fun t => iteratedDeriv 1 (fun s => SquareIce.MassiveMultiplier.firstMassiveSymbol μ s t) x) y‖ ≤
+      (2 * (4 / Real.pi ^ 2)⁻¹ + 8 * (4 / Real.pi ^ 2)⁻¹ ^ 2 + 8 * (4 / Real.pi ^ 2)⁻¹ ^ 3) /
+        SquareIce.MassiveMultiplier.frequencyRadius x y ^ 2 ∧
+    ‖iteratedDeriv 1 (fun t => iteratedDeriv 2 (fun s => SquareIce.MassiveMultiplier.firstMassiveSymbol μ s t) x) y‖ ≤
+        (4 * (√2 * Real.pi) * (4 / Real.pi ^ 2)⁻¹ + (8 * Real.pi + 12) * (4 / Real.pi ^ 2)⁻¹ ^ 2 +
+              56 * (4 / Real.pi ^ 2)⁻¹ ^ 3 +
+            48 * (4 / Real.pi ^ 2)⁻¹ ^ 4) /
+          SquareIce.MassiveMultiplier.frequencyRadius x y ^ 3 ∧
+      ‖iteratedDeriv 2 (fun t => iteratedDeriv 1 (fun s => SquareIce.MassiveMultiplier.firstMassiveSymbol μ s t) x) y‖ ≤
+        (2 * (√2 * Real.pi) * (4 / Real.pi ^ 2)⁻¹ + (4 * (√2 * Real.pi) + 12) * (4 / Real.pi ^ 2)⁻¹ ^ 2 +
+              56 * (4 / Real.pi ^ 2)⁻¹ ^ 3 +
+            48 * (4 / Real.pi ^ 2)⁻¹ ^ 4) /
+          SquareIce.MassiveMultiplier.frequencyRadius x y ^ 3

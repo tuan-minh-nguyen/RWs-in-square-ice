@@ -1,0 +1,61 @@
+SquareIce.RaySpinka.diamondStoppingBranch_adaptive : SquareIce.RaySpinka.AdaptiveObservationRule
+  SquareIce.RaySpinka.diamondObservationEmbedding SquareIce.RaySpinka.diamondStoppingBranch
+SquareIce.RaySpinka.diamondStoppingBranch_nonconstant : ∃ c d,
+  SquareIce.RaySpinka.diamondStoppingBranch c ≠ SquareIce.RaySpinka.diamondStoppingBranch d
+SquareIce.RaySpinka.diamondStoppedResampling_unconditional : SquareIce.RaySpinka.adaptiveExplorationResamplingLaw
+    SquareIce.RaySpinka.diamondModel SquareIce.RaySpinka.diamondObservationEmbedding
+    SquareIce.RaySpinka.diamondStoppingBranch =
+  PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)
+@SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw_eq_map : ∀ {V : Type u_1} {H : Type u_2} {K : Type u_3}
+  [inst : Fintype V] [inst_1 : Fintype K] {M : SquareIce.RaySpinka.FiniteColoringModel V} (ι : H → K → V)
+  (τ : SquareIce.RaySpinka.Coloring M → H) (S : SquareIce.RaySpinka.Coloring M → Prop) [inst_2 : Fintype { c // S c }]
+  [inst_3 : Nonempty { c // S c }],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι τ →
+    SquareIce.RaySpinka.SaturatedAdaptiveEvent ι τ S →
+      SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw ι τ S =
+        PMF.map (fun c => ↑c) (PMF.uniformOfFintype { c // S c })
+SquareIce.RaySpinka.diamondAdaptiveEvent_saturated : SquareIce.RaySpinka.SaturatedAdaptiveEvent
+  SquareIce.RaySpinka.diamondObservationEmbedding SquareIce.RaySpinka.diamondStoppingBranch fun c =>
+  SquareIce.RaySpinka.LevelReflectionCompatible SquareIce.RaySpinka.diamondModel SquareIce.RaySpinka.diamondRegion 0 c ∧
+    ↑c SquareIce.RaySpinka.diamondOrigin ≠ 0
+SquareIce.RaySpinka.diamondStoppedResampling_conditional : (SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw
+    SquareIce.RaySpinka.diamondObservationEmbedding SquareIce.RaySpinka.diamondStoppingBranch fun c =>
+    SquareIce.RaySpinka.LevelReflectionCompatible SquareIce.RaySpinka.diamondModel SquareIce.RaySpinka.diamondRegion 0
+        c ∧
+      ↑c SquareIce.RaySpinka.diamondOrigin ≠ 0) =
+  PMF.map (fun c => ↑c) SquareIce.RaySpinka.diamondAdaptiveUniformLaw
+SquareIce.RaySpinka.genuine_child_subset_repaired_observation : ∀ (c : SquareIce.RaySpinka.DiamondAdaptiveFiber),
+  {0} ⊆ SquareIce.RaySpinka.diamondStoppedDomain ↑c ∧
+    SquareIce.RaySpinka.genuineDomainTrace 1 (SquareIce.RaySpinka.diamondParent c) = [{0}]
+SquareIce.RaySpinka.repairedDiamondEssentialHistory_domains : ∀ (B : Finset (ℤ × ℤ))
+  (c : SquareIce.RaySpinka.DiamondAdaptiveFiber),
+  (SquareIce.RaySpinka.repairedDiamondEssentialHistory B c).domains = [SquareIce.RaySpinka.diamond 2, {0}]
+SquareIce.RaySpinka.repairedDiamondEssentialHistory_tail : ∀ (B : Finset (ℤ × ℤ))
+  (c : SquareIce.RaySpinka.DiamondAdaptiveFiber),
+  (SquareIce.RaySpinka.repairedDiamondEssentialHistory B c).domains.tail =
+    SquareIce.RaySpinka.genuineDomainTrace 1 (SquareIce.RaySpinka.diamondParent c)
+SquareIce.RaySpinka.repaired_observation_scale : ∀ (c : SquareIce.RaySpinka.DiamondAdaptiveFiber),
+  SquareIce.RaySpinka.enclosedDyadicExponent (SquareIce.RaySpinka.diamondStoppedDomain ↑c) 0 = 0 ∧
+    SquareIce.RaySpinka.enclosedDyadicExponent
+        (SquareIce.RaySpinka.genuineDomainTrace 1 (SquareIce.RaySpinka.diamondParent c)).head! 0 =
+      0
+SquareIce.RaySpinka.repaired_observation_dyadic_decrement : ∀ (c : SquareIce.RaySpinka.DiamondAdaptiveFiber),
+  SquareIce.RaySpinka.dyadicRadiusDecrement (SquareIce.RaySpinka.diamondParent c).certificate.enclosed
+        (SquareIce.RaySpinka.diamondStoppedDomain ↑c) 0 =
+      0 ∧
+    SquareIce.RaySpinka.dyadicRadiusDecrement (SquareIce.RaySpinka.diamondStoppedDomain ↑c)
+        (SquareIce.RaySpinka.genuineDomainTrace 1 (SquareIce.RaySpinka.diamondParent c)).head! 0 =
+      0
+'SquareIce.RaySpinka.diamondStoppingBranch_adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.diamondStoppingBranch_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.diamondStoppedResampling_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.diamondAdaptiveEvent_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.diamondStoppedResampling_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.genuine_child_subset_repaired_observation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.repairedDiamondEssentialHistory_domains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.repairedDiamondEssentialHistory_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.repaired_observation_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.repaired_observation_dyadic_decrement' depends on axioms: [propext, Classical.choice, Quot.sound]

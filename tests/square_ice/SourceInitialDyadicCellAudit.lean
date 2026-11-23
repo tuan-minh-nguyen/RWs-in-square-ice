@@ -1,0 +1,8 @@
+import SquareIce.TorusLimit.SourceInitialDyadicCell
+
+#print axioms SquareIce.TorusLimit.rootedSeedCandidates_two_eq
+#print axioms SquareIce.TorusLimit.rootedInitialCount_le_card_oddUnitCell
+#print axioms SquareIce.TorusLimit.rootedInitialCount_le_card_unitCell
+#print axioms SquareIce.TorusLimit.sourceDyadicEnergy_zero_le_four_mul_card_unitCell
+#print axioms SquareIce.TorusLimit.sourceDyadicEnergy_zero_le_thirtySix
+#print axioms SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_sourceInitialDyadicEnergy_moment_le

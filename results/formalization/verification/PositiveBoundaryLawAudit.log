@@ -1,0 +1,46 @@
+'SquareIce.TorusLimit.absoluteHeightFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.card_absoluteHeightFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.boundaryHeightFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.card_boundaryHeightFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.sum_boundaryHeightFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryHeightEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.sum_positiveBoundaryHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryWeight_sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryWeight_sum_pos_of_zeroWinding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.sum_positiveBoundary_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.card_positiveBoundaryHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.card_positiveBoundaryHeight_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.zeroWindingPositiveBoundaryEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryZeroWinding_abs_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryZeroWindingMeasure_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.integral_positiveBoundaryZeroWinding_event' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.positiveBoundaryZeroWindingNonempty_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+positiveBoundaryZeroWinding_abs_average : ∀ (n : ℕ) [inst : NeZero n] (B : Set (Vertex n))
+  (F : NonnegativeTorusHeight n → ℝ),
+  (∑ ω, F (positiveBoundaryAbsoluteHeight ω)) / ↑(Fintype.card (PositiveBoundaryZeroWindingEnvironment n B)) =
+    (∑ ξ, positiveBoundaryWeight ξ * F ↑ξ) / ∑ ξ, positiveBoundaryWeight ξ
+integral_positiveBoundaryZeroWinding_abs : ∀ (n : ℕ) [inst : NeZero n] (B : Set (Vertex n))
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (F : NonnegativeTorusHeight n → ℝ),
+  ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+      F (positiveBoundaryAbsoluteHeight ω) ∂positiveBoundaryZeroWindingMeasure n B =
+    (∑ ξ, positiveBoundaryWeight ξ * F ↑ξ) / ∑ ξ, positiveBoundaryWeight ξ
+integral_positiveBoundaryZeroWinding_event : ∀ (n : ℕ) [inst : NeZero n] (B : Set (Vertex n))
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (A : NonnegativeTorusHeight n → Prop)
+  [inst_2 : DecidablePred A],
+  ∫ (ω : PositiveBoundaryZeroWindingEnvironment n B),
+      if A (positiveBoundaryAbsoluteHeight ω) then 1 else 0 ∂positiveBoundaryZeroWindingMeasure n B =
+    (∑ ξ, positiveBoundaryEventWeight A ξ) / ∑ ξ, positiveBoundaryWeight ξ

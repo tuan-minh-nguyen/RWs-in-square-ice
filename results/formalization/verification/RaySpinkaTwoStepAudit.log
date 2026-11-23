@@ -1,0 +1,57 @@
+'SquareIce.RaySpinka.outerDiamondGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.coneHeight_isHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.signedConeHeight_isHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.cone_outerDiamondCircuit_adjacency_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.cone_middleDiamondCircuit_adjacency_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.outermostEssentialGeometry?_enclosed_eq_of_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.genuineOutermostEssentialGeometry?_enclosed_eq_of_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.middle_child_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.centre_child_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.first_eligible_enclosed_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.second_eligible_enclosed_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.signedCone_genuineEssentialTrace_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.signedCone_genuineDomainTrace_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.singleton_ssubset_diamond_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.enclosedDyadicExponent_diamond_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.enclosedDyadicExponent_singleton_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.twoStepHeight_isHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.twoStepHeight_reflected' depends on axioms: [propext, Quot.sound]
+'SquareIce.RaySpinka.twoStep_genuineEssentialTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.twoStep_children_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.twoStepGenuineHistory_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.twoStepFirstSign_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.twoStepSecondSign_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.twoStepSecondSign_eq_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.twoStep_genuine_first_history_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.twoStep_genuine_second_history_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.twoStepUniformLaw_first_history_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.twoStepUniformLaw_second_history_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.signedCone_genuineEssentialTrace_two (s : ℤ) (hs : s = 1 ∨ s = -1) :
+  ∃ child grandchild,
+    genuineEssentialTrace 2 (signedConeParent s hs) = [child, grandchild] ∧
+      child.certificate.enclosed = diamond 2 ∧
+        grandchild.certificate.enclosed = {0} ∧ child.height = 2 * s ∧ grandchild.height = 4 * s
+SquareIce.RaySpinka.signedCone_genuineDomainTrace_two (s : ℤ) (hs : s = 1 ∨ s = -1) :
+  genuineDomainTrace 2 (signedConeParent s hs) = [diamond 2, {0}]
+SquareIce.RaySpinka.twoStep_genuine_first_history_factorization (B : Finset (ℤ × ℤ)) (G : EssentialHistory B → ℝ)
+  (F : Bool → ℝ) :
+  (Finset.univ.expect fun b => G (twoStepGenuineHistory B b) * F (twoStepFirstSign b)) =
+    (Finset.univ.expect fun b => G (twoStepGenuineHistory B b)) * ((F false + F true) / 2)
+SquareIce.RaySpinka.twoStepUniformLaw_second_history_factorization (B : Finset (ℤ × ℤ)) (G : EssentialHistory B → ℝ)
+  (F : Bool → ℝ) :
+  (Coupling.expect twoStepUniformLaw fun b => G (twoStepGenuineHistory B b) * F (twoStepSecondSign b)) =
+    (Coupling.expect twoStepUniformLaw fun b => G (twoStepGenuineHistory B b)) * ((F false + F true) / 2)

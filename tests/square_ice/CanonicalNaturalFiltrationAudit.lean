@@ -1,0 +1,119 @@
+import SquareIce.Probability.CanonicalNaturalFiltration
+
+set_option pp.universes true
+
+namespace SquareIce.FixedTimePoisson.NaturalFiltration
+
+#check @canonicalCountPath
+#check @canonicalPastPath
+#check @canonicalFuturePath
+#check @prefixPastPath
+#check @residualGapPath
+#check @residualCountPath
+#check @canonicalCountPathLaw
+#check @measurable_canonicalCountPath
+#check @measurable_canonicalPastPath
+#check @measurable_canonicalFuturePath
+#check @measurable_prefixPastPath
+#check @measurable_residualGapPath
+#check @measurable_residualCountPath
+#check @hasLaw_canonicalCountPath
+#check @hasLaw_canonicalCountPath_rateTwo
+#check @arrivalTime_eq_of_gap_eq
+#check @count_eq_count_of_gap_eq
+#check @canonicalPastPath_eq_prefixPastPath_of_mem_straddle
+#check @canonicalFuturePath_eq_residualCountPath_of_mem_straddle
+#check @measurableSet_canonicalStraddle
+#check @pairwise_aeDisjoint_canonicalStraddle
+#check @ae_mem_iUnion_canonicalStraddle
+#check @ae_goodPath_cond_canonicalStraddle
+#check @ae_mem_canonicalStraddle
+#check @hasLaw_canonicalFuturePath_cond_straddle
+#check @hasLaw_canonicalFuturePath_of_pos
+#check @indepFun_canonicalPastPath_canonicalFuturePath_cond_straddle
+#check @indepFun_canonicalPastPath_canonicalFuturePath_of_pos
+#check @ae_canonicalPastPath_zero
+#check @ae_canonicalFuturePath_zero
+#check @hasLaw_canonicalFuturePath
+#check @indepFun_canonicalPastPath_canonicalFuturePath
+#check @canonicalPastPathLaw
+#check @hasLaw_canonicalPastPath
+#check @hasLaw_canonicalPastPath_prod_canonicalFuturePath
+#check @canonicalPastSigma
+#check @measurable_canonicalPastPath_own
+#check @canonicalPastSigma_le
+#check @canonicalPastSigma_mono
+#check @canonicalNaturalFiltration
+#check @canonicalNaturalFiltration_apply
+#check @indep_canonicalNaturalFiltration_canonicalFuturePath
+#check @indepFun_comp_measurePreserving_clock
+#check @realizedPastPath
+#check @realizedFuturePath
+#check @ae_canonicalPastPath_eq_realizedPastPath
+#check @ae_canonicalFuturePath_eq_realizedFuturePath
+#check @hasLaw_realizedFuturePath
+#check @indepFun_realizedPastPath_realizedFuturePath
+#check @quenchedRealizedPastPath
+#check @quenchedRealizedFuturePath
+#check @ae_quenchedRealizedPastPath
+#check @ae_quenchedRealizedFuturePath
+#check @hasLaw_quenchedRealizedFuturePath
+#check @indepFun_quenchedRealizedPastPath_quenchedRealizedFuturePath
+
+#print axioms canonicalCountPath
+#print axioms canonicalPastPath
+#print axioms canonicalFuturePath
+#print axioms prefixPastPath
+#print axioms residualGapPath
+#print axioms residualCountPath
+#print axioms canonicalCountPathLaw
+#print axioms measurable_canonicalCountPath
+#print axioms measurable_canonicalPastPath
+#print axioms measurable_canonicalFuturePath
+#print axioms measurable_prefixPastPath
+#print axioms measurable_residualGapPath
+#print axioms measurable_residualCountPath
+#print axioms hasLaw_canonicalCountPath
+#print axioms hasLaw_canonicalCountPath_rateTwo
+#print axioms arrivalTime_eq_of_gap_eq
+#print axioms count_eq_count_of_gap_eq
+#print axioms canonicalPastPath_eq_prefixPastPath_of_mem_straddle
+#print axioms canonicalFuturePath_eq_residualCountPath_of_mem_straddle
+#print axioms measurableSet_canonicalStraddle
+#print axioms pairwise_aeDisjoint_canonicalStraddle
+#print axioms ae_mem_iUnion_canonicalStraddle
+#print axioms ae_goodPath_cond_canonicalStraddle
+#print axioms ae_mem_canonicalStraddle
+#print axioms hasLaw_canonicalFuturePath_cond_straddle
+#print axioms hasLaw_canonicalFuturePath_of_pos
+#print axioms indepFun_canonicalPastPath_canonicalFuturePath_cond_straddle
+#print axioms indepFun_canonicalPastPath_canonicalFuturePath_of_pos
+#print axioms ae_canonicalPastPath_zero
+#print axioms ae_canonicalFuturePath_zero
+#print axioms hasLaw_canonicalFuturePath
+#print axioms indepFun_canonicalPastPath_canonicalFuturePath
+#print axioms canonicalPastPathLaw
+#print axioms hasLaw_canonicalPastPath
+#print axioms hasLaw_canonicalPastPath_prod_canonicalFuturePath
+#print axioms canonicalPastSigma
+#print axioms measurable_canonicalPastPath_own
+#print axioms canonicalPastSigma_le
+#print axioms canonicalPastSigma_mono
+#print axioms canonicalNaturalFiltration
+#print axioms canonicalNaturalFiltration_apply
+#print axioms indep_canonicalNaturalFiltration_canonicalFuturePath
+#print axioms indepFun_comp_measurePreserving_clock
+#print axioms realizedPastPath
+#print axioms realizedFuturePath
+#print axioms ae_canonicalPastPath_eq_realizedPastPath
+#print axioms ae_canonicalFuturePath_eq_realizedFuturePath
+#print axioms hasLaw_realizedFuturePath
+#print axioms indepFun_realizedPastPath_realizedFuturePath
+#print axioms quenchedRealizedPastPath
+#print axioms quenchedRealizedFuturePath
+#print axioms ae_quenchedRealizedPastPath
+#print axioms ae_quenchedRealizedFuturePath
+#print axioms hasLaw_quenchedRealizedFuturePath
+#print axioms indepFun_quenchedRealizedPastPath_quenchedRealizedFuturePath
+
+end SquareIce.FixedTimePoisson.NaturalFiltration

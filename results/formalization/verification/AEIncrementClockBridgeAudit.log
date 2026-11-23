@@ -1,0 +1,257 @@
+@ProbabilityTheory.iIndepFun_comp_measurePreserving : ∀ {ι : Type u_1} {Ω : Type u_2} {Ω' : Type u_3} {β : ι → Type u_4}
+  [Fintype ι] {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'} {mβ : (i : ι) → MeasurableSpace (β i)}
+  {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ω'} {φ : Ω' → Ω} {X : (i : ι) → Ω → β i},
+  ProbabilityTheory.iIndepFun X μ →
+    (∀ (i : ι), Measurable (X i)) →
+      MeasureTheory.MeasurePreserving φ ν μ → ProbabilityTheory.iIndepFun (fun i ω' => X i (φ ω')) ν
+'ProbabilityTheory.iIndepFun_comp_measurePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ProbabilityTheory.hasIndepIncrements_congr : ∀ {T : Type u_1} {Ω : Type u_2} {E : Type u_3} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} [inst : Preorder T] [inst_1 : MeasurableSpace E] [inst_2 : Sub E] {X Y : T → Ω → E},
+  (∀ (t : T), X t =ᵐ[P] Y t) → (ProbabilityTheory.HasIndepIncrements X P ↔ ProbabilityTheory.HasIndepIncrements Y P)
+'ProbabilityTheory.hasIndepIncrements_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ProbabilityTheory.HasIndepIncrements.comp_measurePreserving : ∀ {T : Type u_1} {Ω : Type u_2} {Ω' : Type u_3}
+  {E : Type u_4} {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'} {μ : MeasureTheory.Measure Ω}
+  {ν : MeasureTheory.Measure Ω'} [inst : Preorder T] [inst_1 : MeasurableSpace E] [inst_2 : Sub E] [MeasurableSub₂ E]
+  {X : T → Ω → E} {φ : Ω' → Ω},
+  ProbabilityTheory.HasIndepIncrements X μ →
+    (∀ (t : T), Measurable (X t)) →
+      MeasureTheory.MeasurePreserving φ ν μ → ProbabilityTheory.HasIndepIncrements (fun t ω' => X t (φ ω')) ν
+'ProbabilityTheory.HasIndepIncrements.comp_measurePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.canonicalGapMeasure_eq_rateTwoGapLaw : SquareIce.FixedTimePoisson.canonicalGapMeasure =
+  SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ClockBridge.canonicalGapMeasure_eq_rateTwoGapLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.canonicalGap_eq_eval : ∀ (i : ℕ) (g : SquareIce.FullPlaneWalk.RateTwoClockSpace),
+  SquareIce.FixedTimePoisson.canonicalGap i g = g i
+'SquareIce.FullPlaneWalk.ClockBridge.canonicalGap_eq_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.canonicalCount_eq_realizedCount_of_good : ∀
+  (g : SquareIce.FullPlaneWalk.RateTwoClockSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps g →
+    ∀ (t : NNReal),
+      SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g =
+        SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t
+'SquareIce.FullPlaneWalk.ClockBridge.canonicalCount_eq_realizedCount_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.ae_canonicalCount_eq_realizedCount : ∀ᵐ (g :
+  ℕ → ℝ) ∂SquareIce.FullPlaneWalk.rateTwoGapLaw,
+  ∀ (t : NNReal),
+    SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g =
+      SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t
+'SquareIce.FullPlaneWalk.ClockBridge.ae_canonicalCount_eq_realizedCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.measurable_canonicalCountProcess : Measurable fun g t =>
+  SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g
+'SquareIce.FullPlaneWalk.ClockBridge.measurable_canonicalCountProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.ae_canonicalCountProcess_eq_realizedCountProcess : (fun g t =>
+    SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t
+      g) =ᵐ[SquareIce.FullPlaneWalk.rateTwoGapLaw]
+  fun g t => SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t
+'SquareIce.FullPlaneWalk.ClockBridge.ae_canonicalCountProcess_eq_realizedCountProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedCountProcess : ProbabilityTheory.HasLaw
+  (fun g t => SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t)
+  (MeasureTheory.Measure.map (fun g t => SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g)
+    SquareIce.FullPlaneWalk.rateTwoGapLaw)
+  SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedCountProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedIncrement_rateTwo_iff : ∀ (s t : NNReal),
+  ProbabilityTheory.HasLaw
+      (fun g =>
+        SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t - SquareIce.FullPlaneWalk.ClockBridge.realizedCount g s)
+      (ProbabilityTheory.poissonMeasure (2 * (t - s))) SquareIce.FullPlaneWalk.rateTwoGapLaw ↔
+    ProbabilityTheory.HasLaw
+      (fun g =>
+        SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+          SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+      (ProbabilityTheory.poissonMeasure (2 * (t - s))) SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedIncrement_rateTwo_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedCount : ∀ (t : NNReal),
+  ProbabilityTheory.HasLaw (fun g => SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t)
+    (ProbabilityTheory.poissonMeasure (2 * t)) SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedIncrement_iff : ∀ {μ : MeasureTheory.Measure ℕ} (s t : NNReal),
+  ProbabilityTheory.HasLaw
+      (fun g =>
+        SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t - SquareIce.FullPlaneWalk.ClockBridge.realizedCount g s)
+      μ SquareIce.FullPlaneWalk.rateTwoGapLaw ↔
+    ProbabilityTheory.HasLaw
+      (fun g =>
+        SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+          SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+      μ SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedIncrement_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.hasIndepIncrements_realizedCount_iff : ProbabilityTheory.HasIndepIncrements
+    (fun t g => SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t) SquareIce.FullPlaneWalk.rateTwoGapLaw ↔
+  ProbabilityTheory.HasIndepIncrements
+    (fun t g => SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g)
+    SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ClockBridge.hasIndepIncrements_realizedCount_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.monotone_realizedCount : ∀ (g : SquareIce.FullPlaneWalk.RateTwoClockSpace),
+  Monotone fun t => SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t
+'SquareIce.FullPlaneWalk.ClockBridge.monotone_realizedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.ae_monotone_canonicalCount : ∀ᵐ (g : ℕ → ℝ) ∂SquareIce.FullPlaneWalk.rateTwoGapLaw,
+  Monotone fun t => SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g
+'SquareIce.FullPlaneWalk.ClockBridge.ae_monotone_canonicalCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ClockBridge.norm_euclideanEmbed_path_sub_le_of_le : ∀
+  {Y : ℕ → SquareIce.InfiniteVolume.Lattice},
+  SquareIce.IsUnitStepPath Y →
+    ∀ {m n : ℕ}, m ≤ n → ‖SquareIce.euclideanEmbed (Y n) - SquareIce.euclideanEmbed (Y m)‖ ≤ ↑(n - m)
+'SquareIce.FullPlaneWalk.ClockBridge.norm_euclideanEmbed_path_sub_le_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.norm_quenchedContinuousPath_sub_le_realized : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) {s t : NNReal},
+  s ≤ t →
+    ‖SquareIce.euclideanEmbed
+          (SquareIce.FullPlaneWalk.quenchedContinuousPath start z ↑t -
+            SquareIce.FullPlaneWalk.quenchedContinuousPath start z ↑s)‖ ≤
+      ↑(SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 t -
+          SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 s)
+'SquareIce.FullPlaneWalk.ClockBridge.norm_quenchedContinuousPath_sub_le_realized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.norm_quenchedContinuousPath_sub_le_canonical_of_good : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) (g : SquareIce.FullPlaneWalk.RateTwoClockSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps g →
+    ∀ (C : ℕ → SquareIce.FullPlaneWalk.Choice) {s t : NNReal},
+      s ≤ t →
+        ‖SquareIce.euclideanEmbed
+              (SquareIce.FullPlaneWalk.quenchedContinuousPath start (g, C) ↑t -
+                SquareIce.FullPlaneWalk.quenchedContinuousPath start (g, C) ↑s)‖ ≤
+          ↑(SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+              SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+'SquareIce.FullPlaneWalk.ClockBridge.norm_quenchedContinuousPath_sub_le_canonical_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.realizedRealCount_eq_toNNReal : ∀ (g : SquareIce.FullPlaneWalk.RateTwoClockSpace)
+  (t : ℝ),
+  SquareIce.FullPlaneWalk.ClockBridge.realizedRealCount g t =
+    SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t.toNNReal
+'SquareIce.FullPlaneWalk.ClockBridge.realizedRealCount_eq_toNNReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.ae_realCount_eq_realizedRealCount : ∀ᵐ (g :
+  ℕ → ℝ) ∂SquareIce.FullPlaneWalk.rateTwoGapLaw,
+  ∀ (t : ℝ),
+    SquareIce.FullPlaneWalk.RealizedTrajectory.Canonical.realCount g t =
+      SquareIce.FullPlaneWalk.ClockBridge.realizedRealCount g t
+'SquareIce.FullPlaneWalk.ClockBridge.ae_realCount_eq_realizedRealCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.isCadlagPath_realizedRealCount : ∀ (g : SquareIce.FullPlaneWalk.RateTwoClockSpace),
+  SquareIce.FullPlaneWalk.JumpClock.IsCadlagPath (SquareIce.FullPlaneWalk.ClockBridge.realizedRealCount g)
+'SquareIce.FullPlaneWalk.ClockBridge.isCadlagPath_realizedRealCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.ae_isCadlagPath_realCount : ∀ᵐ (g : ℕ → ℝ) ∂SquareIce.FullPlaneWalk.rateTwoGapLaw,
+  SquareIce.FullPlaneWalk.JumpClock.IsCadlagPath (SquareIce.FullPlaneWalk.RealizedTrajectory.Canonical.realCount g)
+'SquareIce.FullPlaneWalk.ClockBridge.ae_isCadlagPath_realCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.hasLaw_quenchedRealizedIncrement_of_canonical : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {μ : MeasureTheory.Measure ℕ} (s t : NNReal),
+  ProbabilityTheory.HasLaw
+      (fun g =>
+        SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+          SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+      μ SquareIce.FullPlaneWalk.rateTwoGapLaw →
+    ProbabilityTheory.HasLaw
+      (fun z =>
+        SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 t -
+          SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 s)
+      μ (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ClockBridge.hasLaw_quenchedRealizedIncrement_of_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.hasLaw_annealedRealizedIncrement_of_canonical : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (start : SquareIce.InfiniteVolume.Lattice)
+  {μ : MeasureTheory.Measure ℕ} (s t : NNReal),
+  ProbabilityTheory.HasLaw
+      (fun g =>
+        SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g -
+          SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s g)
+      μ SquareIce.FullPlaneWalk.rateTwoGapLaw →
+    ProbabilityTheory.HasLaw
+      (fun z =>
+        SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 t -
+          SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 s)
+      μ (SquareIce.FullPlaneWalk.independentAnnealedLaw D start)
+'SquareIce.FullPlaneWalk.ClockBridge.hasLaw_annealedRealizedIncrement_of_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.hasLaw_quenchedRealizedCountProcess : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  ProbabilityTheory.HasLaw (fun z t => SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 t)
+    (MeasureTheory.Measure.map (fun g t => SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g)
+      SquareIce.FullPlaneWalk.rateTwoGapLaw)
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ClockBridge.hasLaw_quenchedRealizedCountProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.indepFun_quenched_realizedCountProcess_skeleton : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  ProbabilityTheory.IndepFun (fun z t => SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 t) (fun z => z.2)
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ClockBridge.indepFun_quenched_realizedCountProcess_skeleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.hasLaw_annealedRealizedCountProcess : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (start : SquareIce.InfiniteVolume.Lattice),
+  ProbabilityTheory.HasLaw (fun z t => SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 t)
+    (MeasureTheory.Measure.map (fun g t => SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g)
+      SquareIce.FullPlaneWalk.rateTwoGapLaw)
+    (SquareIce.FullPlaneWalk.independentAnnealedLaw D start)
+'SquareIce.FullPlaneWalk.ClockBridge.hasLaw_annealedRealizedCountProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.indepFun_annealed_realizedCountProcess_joint : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (start : SquareIce.InfiniteVolume.Lattice),
+  ProbabilityTheory.IndepFun (fun z t => SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 t) (fun z => z.2)
+    (SquareIce.FullPlaneWalk.independentAnnealedLaw D start)
+'SquareIce.FullPlaneWalk.ClockBridge.indepFun_annealed_realizedCountProcess_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.indepFun_annealed_realizedCountProcess_skeleton : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (start : SquareIce.InfiniteVolume.Lattice),
+  ProbabilityTheory.IndepFun (fun z t => SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 t) (fun z => z.2.2)
+    (SquareIce.FullPlaneWalk.independentAnnealedLaw D start)
+'SquareIce.FullPlaneWalk.ClockBridge.indepFun_annealed_realizedCountProcess_skeleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.hasIndepIncrements_quenchedRealizedCount_of_canonical : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice),
+  ProbabilityTheory.HasIndepIncrements
+      (fun t g => SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g)
+      SquareIce.FullPlaneWalk.rateTwoGapLaw →
+    ProbabilityTheory.HasIndepIncrements (fun t z => SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 t)
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ClockBridge.hasIndepIncrements_quenchedRealizedCount_of_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.hasIndepIncrements_annealedRealizedCount_of_canonical : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (start : SquareIce.InfiniteVolume.Lattice),
+  ProbabilityTheory.HasIndepIncrements
+      (fun t g => SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g)
+      SquareIce.FullPlaneWalk.rateTwoGapLaw →
+    ProbabilityTheory.HasIndepIncrements (fun t z => SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 t)
+      (SquareIce.FullPlaneWalk.independentAnnealedLaw D start)
+'SquareIce.FullPlaneWalk.ClockBridge.hasIndepIncrements_annealedRealizedCount_of_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

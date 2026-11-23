@@ -1,0 +1,119 @@
+@outsideOneSite_compl_eventRatio : ∀ {n : ℕ} [inst : NeZero.{0} n] (B : Set.{0} (Vertex n)) (v : Vertex n)
+  (ξ : NonnegativeTorusHeight n) (P : PositiveBoundaryZeroWindingEnvironment n B → Prop),
+  Ne.{1} (∑ ω, ite.{1} (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω)) 1 0) 0 →
+    Eq.{1}
+      (HDiv.hDiv.{0, 0, 0} (∑ ω, ite.{1} (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω) ∧ ¬P ω) 1 0)
+        (∑ ω, ite.{1} (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω)) 1 0))
+      (HSub.hSub.{0, 0, 0} 1
+        (HDiv.hDiv.{0, 0, 0} (∑ ω, ite.{1} (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω) ∧ P ω) 1 0)
+          (∑ ω, ite.{1} (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω)) 1 0)))
+@eventRatio_conditioning_pos : ∀ {N D q : ℝ},
+  LT.lt.{0} 0 q → Eq.{1} (HDiv.hDiv.{0, 0, 0} N D) q → LE.le.{0} 0 D → LT.lt.{0} 0 D
+@conditioning_le_two_mul_of_half_le_div : ∀ {N D : ℝ},
+  LT.lt.{0} 0 D → LE.le.{0} (1 / 2) (HDiv.hDiv.{0, 0, 0} N D) → LE.le.{0} D (HMul.hMul.{0, 0, 0} 2 N)
+@actual_pivotalNoCutArm_eventRatio : ∀ {n : ℕ} [inst : NeZero.{0} n] (B : Set.{0} (Vertex n))
+  [Nonempty.{1} (PositiveBoundaryZeroWindingEnvironment n B)] {ξ η : NonnegativeTorusHeight n} {v : Vertex n}
+  (hins : ProfileInsertion ξ η v),
+  (∀ (u : Vertex n), SimpleGraph.Adj.{0} (torusGraph n) u v → Eq.{1} (torusHeightAt (↑ξ) u) 1) →
+    (∃ u, SimpleGraph.Adj.{0} (torusGraph n) u v) →
+      ∀ (hBξ : ∀ (u : Vertex n), Membership.mem.{0, 0} B u → LT.lt.{0} 0 (torusHeightAt (↑ξ) u)) (hvB : v ∉ B)
+        (seed : InfiniteVolume.Lattice) (R r : ℝ),
+        ¬AbsoluteCutArmTail seed R r 1 ξ →
+          AbsoluteCutArmTail seed R r 1 η →
+            Eq.{1}
+              (HDiv.hDiv.{0, 0, 0}
+                (∑ ω,
+                  ite.{1}
+                    (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω) ∧
+                      ¬AbsoluteCutArmTail seed R r 1 (positiveBoundaryAbsoluteHeight ω))
+                    1 0)
+                (∑ ω, ite.{1} (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω)) 1 0))
+              (insertionOldZeroMass hins B hBξ hvB)
+@actual_pivotalNoCutArm_conditional_ge_half : ∀ {n : ℕ} [inst : NeZero.{0} n] (B : Set.{0} (Vertex n))
+  [Nonempty.{1} (PositiveBoundaryZeroWindingEnvironment n B)] {ξ η : NonnegativeTorusHeight n} {v : Vertex n},
+  ProfileInsertion ξ η v →
+    (∀ (u : Vertex n), SimpleGraph.Adj.{0} (torusGraph n) u v → Eq.{1} (torusHeightAt (↑ξ) u) 1) →
+      (∃ u, SimpleGraph.Adj.{0} (torusGraph n) u v) →
+        (∀ (u : Vertex n), Membership.mem.{0, 0} B u → LT.lt.{0} 0 (torusHeightAt (↑ξ) u)) →
+          v ∉ B →
+            ∀ [Nonempty.{1} (AdjacentFreeComponent ξ B v)] (seed : InfiniteVolume.Lattice) (R r : ℝ),
+              ¬AbsoluteCutArmTail seed R r 1 ξ →
+                AbsoluteCutArmTail seed R r 1 η →
+                  LE.le.{0} (1 / 2)
+                    (HDiv.hDiv.{0, 0, 0}
+                      (∑ ω,
+                        ite.{1}
+                          (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω) ∧
+                            ¬AbsoluteCutArmTail seed R r 1 (positiveBoundaryAbsoluteHeight ω))
+                          1 0)
+                      (∑ ω, ite.{1} (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω)) 1 0))
+@actual_pivotalNoCutArm_weighted_set_bound : ∀ {n : ℕ} [inst : NeZero.{0} n] (B : Set.{0} (Vertex n))
+  [Nonempty.{1} (PositiveBoundaryZeroWindingEnvironment n B)] {ξ η : NonnegativeTorusHeight n} {v : Vertex n},
+  ProfileInsertion ξ η v →
+    (∀ (u : Vertex n), SimpleGraph.Adj.{0} (torusGraph n) u v → Eq.{1} (torusHeightAt (↑ξ) u) 1) →
+      (∃ u, SimpleGraph.Adj.{0} (torusGraph n) u v) →
+        (∀ (u : Vertex n), Membership.mem.{0, 0} B u → LT.lt.{0} 0 (torusHeightAt (↑ξ) u)) →
+          v ∉ B →
+            ∀ [Nonempty.{1} (AdjacentFreeComponent ξ B v)] (seed : InfiniteVolume.Lattice) (R r : ℝ),
+              ¬AbsoluteCutArmTail seed R r 1 ξ →
+                AbsoluteCutArmTail seed R r 1 η →
+                  LE.le.{0} (∑ ω, ite.{1} (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω)) 1 0)
+                    (HMul.hMul.{0, 0, 0} 2
+                      (∑ ω,
+                        ite.{1}
+                          (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω) ∧
+                            ¬AbsoluteCutArmTail seed R r 1 (positiveBoundaryAbsoluteHeight ω))
+                          1 0))
+@actual_pivotalNoRadiusTail_conditional_ge_half : ∀ {n : ℕ} [inst : NeZero.{0} n] (B : Set.{0} (Vertex n))
+  [Nonempty.{1} (PositiveBoundaryZeroWindingEnvironment n B)] {ξ η : NonnegativeTorusHeight n} {v : Vertex n},
+  ProfileInsertion ξ η v →
+    (∀ (u : Vertex n), SimpleGraph.Adj.{0} (torusGraph n) u v → Eq.{1} (torusHeightAt (↑ξ) u) 1) →
+      (∃ u, SimpleGraph.Adj.{0} (torusGraph n) u v) →
+        (∀ (u : Vertex n), Membership.mem.{0, 0} B u → LT.lt.{0} 0 (torusHeightAt (↑ξ) u)) →
+          v ∉ B →
+            ∀ [Nonempty.{1} (AdjacentFreeComponent ξ B v)] (seed : InfiniteVolume.Lattice) {L : ℝ},
+              LE.le.{0} 64 L →
+                ¬AbsoluteCutArmTail seed (HDiv.hDiv.{0, 0, 0} L 8) 4 1 ξ →
+                  AbsoluteCutArmTail seed (HDiv.hDiv.{0, 0, 0} L 8) 4 1 η →
+                    LE.le.{0} (1 / 2)
+                      (HDiv.hDiv.{0, 0, 0}
+                        (∑ ω,
+                          ite.{1}
+                            (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω) ∧
+                              ¬AbsoluteComponentRadiusGt seed L (positiveBoundaryAbsoluteHeight ω))
+                            1 0)
+                        (∑ ω, ite.{1} (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω)) 1 0))
+@actual_pivotalNoRadiusTail_weighted_set_bound : ∀ {n : ℕ} [inst : NeZero.{0} n] (B : Set.{0} (Vertex n))
+  [Nonempty.{1} (PositiveBoundaryZeroWindingEnvironment n B)] {ξ η : NonnegativeTorusHeight n} {v : Vertex n},
+  ProfileInsertion ξ η v →
+    (∀ (u : Vertex n), SimpleGraph.Adj.{0} (torusGraph n) u v → Eq.{1} (torusHeightAt (↑ξ) u) 1) →
+      (∃ u, SimpleGraph.Adj.{0} (torusGraph n) u v) →
+        (∀ (u : Vertex n), Membership.mem.{0, 0} B u → LT.lt.{0} 0 (torusHeightAt (↑ξ) u)) →
+          v ∉ B →
+            ∀ [Nonempty.{1} (AdjacentFreeComponent ξ B v)] (seed : InfiniteVolume.Lattice) {L : ℝ},
+              LE.le.{0} 64 L →
+                ¬AbsoluteCutArmTail seed (HDiv.hDiv.{0, 0, 0} L 8) 4 1 ξ →
+                  AbsoluteCutArmTail seed (HDiv.hDiv.{0, 0, 0} L 8) 4 1 η →
+                    LE.le.{0} (∑ ω, ite.{1} (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω)) 1 0)
+                      (HMul.hMul.{0, 0, 0} 2
+                        (∑ ω,
+                          ite.{1}
+                            (OutsideOneSite v ξ (positiveBoundaryAbsoluteHeight ω) ∧
+                              ¬AbsoluteComponentRadiusGt seed L (positiveBoundaryAbsoluteHeight ω))
+                            1 0))
+'SquareIce.TorusLimit.outsideOneSite_compl_eventRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.eventRatio_conditioning_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.conditioning_le_two_mul_of_half_le_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.actual_pivotalNoCutArm_eventRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.actual_pivotalNoCutArm_conditional_ge_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.actual_pivotalNoCutArm_weighted_set_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.actual_pivotalNoRadiusTail_conditional_ge_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.actual_pivotalNoRadiusTail_weighted_set_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

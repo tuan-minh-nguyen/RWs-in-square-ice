@@ -1,0 +1,74 @@
+JumpClock.count : JumpClock → ℝ → ℕ
+JumpClock.lt_jumpTime_count : ∀ (c : JumpClock) (t : ℝ), t < c.jumpTime (c.count t)
+JumpClock.count_le_of_lt : ∀ (c : JumpClock) {t : ℝ} {n : ℕ}, t < c.jumpTime n → c.count t ≤ n
+JumpClock.jumpTime_le_of_lt_count : ∀ (c : JumpClock) {t : ℝ} {n : ℕ}, n < c.count t → c.jumpTime n ≤ t
+JumpClock.lt_count_of_jumpTime_le : ∀ (c : JumpClock) {t : ℝ} {n : ℕ}, c.jumpTime n ≤ t → n < c.count t
+JumpClock.monotone_count : ∀ (c : JumpClock), Monotone c.count
+JumpClock.count_eq_zero_iff : ∀ (c : JumpClock) (t : ℝ), c.count t = 0 ↔ t < c.jumpTime 0
+JumpClock.count_eq_succ_iff : ∀ (c : JumpClock) (t : ℝ) (n : ℕ),
+  c.count t = n + 1 ↔ c.jumpTime n ≤ t ∧ t < c.jumpTime (n + 1)
+JumpClock.count_jumpTime : ∀ (c : JumpClock) (n : ℕ), c.count (c.jumpTime n) = n + 1
+JumpClock.measurable_count : ∀ (c : JumpClock), Measurable c.count
+@JumpClock.IsCadlagPath : {E : Type u_1} → [TopologicalSpace E] → (ℝ → E) → Prop
+JumpClock.isCadlagPath_subordinate : ∀ (c : JumpClock) {E : Type u_1} [inst : TopologicalSpace E] (A : ℕ → E),
+  JumpClock.IsCadlagPath fun t => A (c.count t)
+@JumpClock.IsCadlagPath.const : ∀ {E : Type u_1} [inst : TopologicalSpace E] (x : E),
+  JumpClock.IsCadlagPath fun x_1 => x
+@JumpClock.IsCadlagPath.add : ∀ {E : Type u_1} [inst : TopologicalSpace E] [inst_1 : Add E] [ContinuousAdd E]
+  {X Y : ℝ → E}, JumpClock.IsCadlagPath X → JumpClock.IsCadlagPath Y → JumpClock.IsCadlagPath fun t => X t + Y t
+@JumpClock.IsCadlagPath.neg : ∀ {E : Type u_1} [inst : TopologicalSpace E] [inst_1 : AddGroup E] [ContinuousNeg E]
+  {X : ℝ → E}, JumpClock.IsCadlagPath X → JumpClock.IsCadlagPath fun t => -X t
+@JumpClock.IsCadlagPath.sub : ∀ {E : Type u_1} [inst : TopologicalSpace E] [inst_1 : AddGroup E] [ContinuousAdd E]
+  [ContinuousNeg E] {X Y : ℝ → E},
+  JumpClock.IsCadlagPath X → JumpClock.IsCadlagPath Y → JumpClock.IsCadlagPath fun t => X t - Y t
+@JumpClock.isCadlagPath_of_continuous : ∀ {E : Type u_1} [inst : TopologicalSpace E] {X : ℝ → E},
+  Continuous X → JumpClock.IsCadlagPath X
+JumpClock.integrableOn_Ioc_subordinate : ∀ (c : JumpClock) {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopology E] (A : ℕ → E) {a b : ℝ},
+  IntegrableOn (fun t => A (c.count t)) (Ioc a b) volume
+JumpClock.intervalIntegrable_subordinate : ∀ (c : JumpClock) {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopology E] (A : ℕ → E) (a b : ℝ),
+  IntervalIntegrable (fun t => A (c.count t)) volume a b
+JumpClock.holdingStart : JumpClock → ℕ → ℝ
+JumpClock.holdingTime : JumpClock → ℕ → ℝ
+JumpClock.integral_subordinate_zero : ∀ (c : JumpClock) {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopology E] [inst_4 : NormedSpace ℝ E]
+  [CompleteSpace E] (A : ℕ → E), ∫ (t : ℝ) in 0..c.jumpTime 0, A (c.count t) = c.jumpTime 0 • A 0
+JumpClock.integral_subordinate_jumpTime : ∀ (c : JumpClock) {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopology E] [inst_4 : NormedSpace ℝ E]
+  [CompleteSpace E] (A : ℕ → E) (n : ℕ),
+  ∫ (t : ℝ) in 0..c.jumpTime n, A (c.count t) = ∑ k ∈ Finset.range (n + 1), c.holdingTime k • A k
+JumpClock.integral_subordinate : ∀ (c : JumpClock) {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopology E] [inst_4 : NormedSpace ℝ E]
+  [CompleteSpace E] (A : ℕ → E) (t : ℝ),
+  ∫ (s : ℝ) in 0..t, A (c.count s) =
+    ∑ k ∈ Finset.range (c.count t), c.holdingTime k • A k + (t - c.holdingStart (c.count t)) • A (c.count t)
+JumpClock.regularClock : JumpClock
+JumpClock.regularClock_holdingTime : ∀ (n : ℕ), JumpClock.regularClock.holdingTime n = 1
+JumpClock.regularClock_count_three_halves : JumpClock.regularClock.count (3 / 2) = 1
+@JumpClock.regularClock_integral_three_halves : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopology E] [inst_4 : NormedSpace ℝ E]
+  [CompleteSpace E] (A : ℕ → E), ∫ (s : ℝ) in 0..3 / 2, A (JumpClock.regularClock.count s) = A 0 + (1 / 2) • A 1
+'SquareIce.FullPlaneWalk.JumpClock.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.monotone_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.count_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.count_eq_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.count_jumpTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.measurable_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.isCadlagPath_subordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.intervalIntegrable_subordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.integral_subordinate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.integral_subordinate_jumpTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.integral_subordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.regularClock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.regularClock_holdingTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.regularClock_count_three_halves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.JumpClock.regularClock_integral_three_halves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

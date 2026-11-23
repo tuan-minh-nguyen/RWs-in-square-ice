@@ -1,0 +1,7 @@
+import SquareIce.Analysis.SingularMikhlin
+
+#print axioms DiscreteMikhlin.singularSawtooth_mikhlin_hypotheses
+#print axioms DiscreteMikhlin.periodicKernel_singularSawtooth
+#print axioms DiscreteMikhlin.summable_hoermanderTail
+#print axioms DiscreteMikhlin.tsum_hoermanderTail_le
+#print axioms DiscreteMikhlin.tsum_reciprocalKernel_hoermander

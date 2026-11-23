@@ -1,0 +1,63 @@
+originalPPQQDatumEnergy : (Fin 2 → ℝ) → ℝ
+projectedPPQQDatumEnergy : (Fin 2 → ℝ) → ℝ
+originalPPQQDatumEnergy_quadratic : ∀ (x : Fin 2 → ℝ),
+  originalPPQQDatumEnergy x = 8554291 / 7083004 * (x 0 + x 1) ^ 2 + 4624209 / 3655744 * (x 0 - x 1) ^ 2
+projectedPPQQDatumEnergy_quadratic : ∀ (x : Fin 2 → ℝ),
+  projectedPPQQDatumEnergy x = (2 * projectedS + projectedS * projectedD / 2) * (x 0 ^ 2 + x 1 ^ 2)
+projectedPPQQDatumEnergy_eq : ∀ (x : Fin 2 → ℝ), projectedPPQQDatumEnergy x = 1172465 / 474176 * (x 0 ^ 2 + x 1 ^ 2)
+originalPPQQDatumEnergy_sub_projected : ∀ (x : Fin 2 → ℝ),
+  originalPPQQDatumEnergy x - projectedPPQQDatumEnergy x = -(6481823 / 56664032) * (x 0 * x 1)
+originalPPQQDatumEnergy_axis : ∀ (x : Fin 2 → ℝ),
+  x 0 = 0 ∨ x 1 = 0 → originalPPQQDatumEnergy x = projectedPPQQDatumEnergy x
+originalPPQQDatumEnergy_rayleigh_lower : ∀ (x : Fin 2 → ℝ),
+  8554291 / 3541502 * (x 0 ^ 2 + x 1 ^ 2) ≤ originalPPQQDatumEnergy x
+originalPPQQDatumEnergy_rayleigh_upper : ∀ (x : Fin 2 → ℝ),
+  originalPPQQDatumEnergy x ≤ 4624209 / 1827872 * (x 0 ^ 2 + x 1 ^ 2)
+originalPPQQDatumEnergy_rayleigh_sharpness : originalPPQQDatumEnergy ![1, 1] = 8554291 / 3541502 * (1 ^ 2 + 1 ^ 2) ∧
+  originalPPQQDatumEnergy ![1, -1] = 4624209 / 1827872 * (1 ^ 2 + (-1) ^ 2)
+originalPPQQDatumEnergy_lt_projected_diagonal : originalPPQQDatumEnergy ![1, 1] < projectedPPQQDatumEnergy ![1, 1]
+projectedPPQQDatumEnergy_lt_original_antidiagonal : projectedPPQQDatumEnergy ![1, -1] < originalPPQQDatumEnergy ![1, -1]
+not_originalPPQQDatumEnergy_le_projected : ¬∀ (x : Fin 2 → ℝ), originalPPQQDatumEnergy x ≤ projectedPPQQDatumEnergy x
+not_projectedPPQQDatumEnergy_le_original : ¬∀ (x : Fin 2 → ℝ), projectedPPQQDatumEnergy x ≤ originalPPQQDatumEnergy x
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPPQQDatumEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.projectedPPQQDatumEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPPQQDatumEnergy_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.projectedPPQQDatumEnergy_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.projectedPPQQDatumEnergy_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPPQQDatumEnergy_sub_projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPPQQDatumEnergy_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPPQQDatumEnergy_rayleigh_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPPQQDatumEnergy_rayleigh_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPPQQDatumEnergy_rayleigh_sharpness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.originalPPQQDatumEnergy_lt_projected_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.projectedPPQQDatumEnergy_lt_original_antidiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.not_originalPPQQDatumEnergy_le_projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FiniteOrbitExample.ProjectedCellResponse.not_projectedPPQQDatumEnergy_le_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,23 @@
+import SquareIce.Probability.ActualTiledCorrectorQequ
+
+open SquareIce
+open SquareIce.InfiniteVolume
+open SquareIce.InfiniteVolume.StationaryCellTrial
+
+#check @scaledStreamResidual_zero_one_eq_neg_two_driftXi_add_generator
+#print axioms scaledStreamResidual_zero_one_eq_neg_two_driftXi_add_generator
+
+#check @environmentMarginalBridge_qequ_actualOmittedResidual
+#print axioms environmentMarginalBridge_qequ_actualOmittedResidual
+
+#check @driftXi_unitVector
+#print axioms driftXi_unitVector
+
+#check @environmentMarginalBridge_qequ_actual_sub_cutoff
+#print axioms environmentMarginalBridge_qequ_actual_sub_cutoff
+
+#check @environmentMarginalBridge_qequ_axis_actual_sub_cutoff
+#print axioms environmentMarginalBridge_qequ_axis_actual_sub_cutoff
+
+#check @environmentMarginalBridge_qequ_of_omittedResidual_split
+#print axioms environmentMarginalBridge_qequ_of_omittedResidual_split

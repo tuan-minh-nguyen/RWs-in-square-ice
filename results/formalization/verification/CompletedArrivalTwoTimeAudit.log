@@ -1,0 +1,202 @@
+@SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter_mono : ∀ {s t : ℝ},
+  s ≤ t →
+    SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter s ≤
+      SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter t
+'SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CompletedArrival.norm_stoppedValue_le_initial_add_tsum_norm_stoppedIncrement : ∀ {Ω : Type u_1}
+  {E : Type u_2} {m0 : MeasurableSpace Ω} [inst : NormedAddCommGroup E] {f : ℕ → Ω → E} {ρ τ : Ω → WithTop ℕ} {ω : Ω}
+  {r m : ℕ},
+  ρ ω = ↑r →
+    τ ω = ↑m →
+      ρ ω ≤ τ ω →
+        (Summable fun k => ‖SquareIce.FullPlaneWalk.CompletedArrival.stoppedIncrement f τ k ω‖) →
+          ‖stoppedValue f ρ ω‖ ≤
+            ‖f 0 ω‖ + ∑' (k : ℕ), ‖SquareIce.FullPlaneWalk.CompletedArrival.stoppedIncrement f τ k ω‖
+'SquareIce.FullPlaneWalk.CompletedArrival.norm_stoppedValue_le_initial_add_tsum_norm_stoppedIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CompletedArrival.stoppedAbsVariation : {Ω : Type u_1} →
+  {E : Type u_2} → {m0 : MeasurableSpace Ω} → [NormedAddCommGroup E] → (ℕ → Ω → E) → (Ω → WithTop ℕ) → Ω → ℝ
+'SquareIce.FullPlaneWalk.CompletedArrival.stoppedAbsVariation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CompletedArrival.summable_integral_norm_stoppedIncrement : ∀ {Ω : Type u_1} {E : Type u_2}
+  {m0 : MeasurableSpace Ω} {μ : Measure Ω} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E]
+  {f : ℕ → Ω → E} {ℱ : Filtration ℕ m0} {τ : Ω → WithTop ℕ} [SigmaFiniteFiltration μ ℱ],
+  Martingale f ℱ μ →
+    IsStoppingTime ℱ τ →
+      ∀ {C : ℝ},
+        0 ≤ C →
+          (∀ (k : ℕ) (A : Set Ω), MeasurableSet A → ∫ (ω : Ω) in A, ‖f (k + 1) ω - f k ω‖ ∂μ ≤ C * μ.real A) →
+            (Summable fun k => μ.real {ω | ↑k < τ ω}) →
+              Summable fun k => ∫ (ω : Ω), ‖SquareIce.FullPlaneWalk.CompletedArrival.stoppedIncrement f τ k ω‖ ∂μ
+'SquareIce.FullPlaneWalk.CompletedArrival.summable_integral_norm_stoppedIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CompletedArrival.integrable_stoppedAbsVariation : ∀ {Ω : Type u_1} {E : Type u_2}
+  {m0 : MeasurableSpace Ω} {μ : Measure Ω} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E]
+  {f : ℕ → Ω → E} {ℱ : Filtration ℕ m0} {τ : Ω → WithTop ℕ} [SigmaFiniteFiltration μ ℱ],
+  Martingale f ℱ μ →
+    IsStoppingTime ℱ τ →
+      ∀ {C : ℝ},
+        0 ≤ C →
+          (∀ (k : ℕ) (A : Set Ω), MeasurableSet A → ∫ (ω : Ω) in A, ‖f (k + 1) ω - f k ω‖ ∂μ ≤ C * μ.real A) →
+            (Summable fun k => μ.real {ω | ↑k < τ ω}) →
+              Integrable (SquareIce.FullPlaneWalk.CompletedArrival.stoppedAbsVariation f τ) μ
+'SquareIce.FullPlaneWalk.CompletedArrival.integrable_stoppedAbsVariation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CompletedArrival.ae_summable_norm_stoppedIncrement : ∀ {Ω : Type u_1} {E : Type u_2}
+  {m0 : MeasurableSpace Ω} {μ : Measure Ω} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E]
+  {f : ℕ → Ω → E} {ℱ : Filtration ℕ m0} {τ : Ω → WithTop ℕ} [SigmaFiniteFiltration μ ℱ],
+  Martingale f ℱ μ →
+    IsStoppingTime ℱ τ →
+      ∀ {C : ℝ},
+        0 ≤ C →
+          (∀ (k : ℕ) (A : Set Ω), MeasurableSet A → ∫ (ω : Ω) in A, ‖f (k + 1) ω - f k ω‖ ∂μ ≤ C * μ.real A) →
+            (Summable fun k => μ.real {ω | ↑k < τ ω}) →
+              ∀ᵐ (ω : Ω) ∂μ, Summable fun k => ‖SquareIce.FullPlaneWalk.CompletedArrival.stoppedIncrement f τ k ω‖
+'SquareIce.FullPlaneWalk.CompletedArrival.ae_summable_norm_stoppedIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CompletedArrival.tendsto_stoppedValue_min_const : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : NormedAddCommGroup E] {f : ℕ → Ω → E} {τ : Ω → WithTop ℕ} {ω : Ω},
+  τ ω ≠ ⊤ → Tendsto (fun n => stoppedValue f (fun x => min (τ x) ↑n) ω) atTop (𝓝 (stoppedValue f τ ω))
+'SquareIce.FullPlaneWalk.CompletedArrival.tendsto_stoppedValue_min_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CompletedArrival.norm_stoppedValue_min_const_le_stoppedAbsVariation : ∀ {Ω : Type u_1}
+  {E : Type u_2} {m0 : MeasurableSpace Ω} [inst : NormedAddCommGroup E] {f : ℕ → Ω → E} {τ : Ω → WithTop ℕ} {ω : Ω},
+  τ ω ≠ ⊤ →
+    (Summable fun k => ‖SquareIce.FullPlaneWalk.CompletedArrival.stoppedIncrement f τ k ω‖) →
+      ∀ (n : ℕ),
+        ‖stoppedValue f (fun x => min (τ x) ↑n) ω‖ ≤ SquareIce.FullPlaneWalk.CompletedArrival.stoppedAbsVariation f τ ω
+'SquareIce.FullPlaneWalk.CompletedArrival.norm_stoppedValue_min_const_le_stoppedAbsVariation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CompletedArrival.stoppedValue_ae_eq_condExp_of_le_unbounded : ∀ {Ω : Type u_1} {E : Type u_2}
+  {m0 : MeasurableSpace Ω} {μ : Measure Ω} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E]
+  [inst_3 : MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {f : ℕ → Ω → E} {ℱ : Filtration ℕ m0}
+  {τ : Ω → WithTop ℕ} [SigmaFiniteFiltration μ ℱ],
+  Martingale f ℱ μ →
+    IsStoppingTime ℱ τ →
+      ∀ {σ : Ω → WithTop ℕ} (hσ : IsStoppingTime ℱ σ),
+        σ ≤ τ →
+          (∀ᵐ (ω : Ω) ∂μ, τ ω ≠ ⊤) →
+            ∀ {C : ℝ},
+              0 ≤ C →
+                (∀ (k : ℕ) (A : Set Ω), MeasurableSet A → ∫ (ω : Ω) in A, ‖f (k + 1) ω - f k ω‖ ∂μ ≤ C * μ.real A) →
+                  (Summable fun k => μ.real {ω | ↑k < τ ω}) →
+                    (Summable fun k => μ.real {ω | ↑k < σ ω}) →
+                      stoppedValue f σ =ᵐ[μ] μ[stoppedValue f τ | hσ.measurableSpace]
+'SquareIce.FullPlaneWalk.CompletedArrival.stoppedValue_ae_eq_condExp_of_le_unbounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CompletedArrival.condExp_completedJumpRawProcess_firstArrivalAfter : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s t : ℝ≥0},
+  s ≤ t →
+    have hσ := ⋯;
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+          start)[stoppedValue (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start)
+          (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter ↑t) |
+        hσ.measurableSpace] =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+      stoppedValue (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start)
+        (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter ↑s)
+'SquareIce.FullPlaneWalk.CompletedArrival.condExp_completedJumpRawProcess_firstArrivalAfter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CompletedArrival.stoppedValue_completedJumpRawProcess_ae_eq_canonicalCount : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ≥0),
+  stoppedValue (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start)
+      (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter
+        ↑s) =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+    fun z =>
+    SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start
+      (SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s z.1 + 1) z
+'SquareIce.FullPlaneWalk.CompletedArrival.stoppedValue_completedJumpRawProcess_ae_eq_canonicalCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CompletedArrival.stopped_continuous_process_ae_eq_completed_add_unfinished : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ≥0),
+  (fun z =>
+      stoppedValue (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start)
+          (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter ↑s) z +
+        SquareIce.FullPlaneWalk.DeterministicTime.realizedUnfinishedCorrection i F ω start s
+          z) =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+    fun z =>
+    SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2
+      ↑s
+'SquareIce.FullPlaneWalk.CompletedArrival.stopped_continuous_process_ae_eq_completed_add_unfinished' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CompletedArrival.condExp_realized_continuousCorrectedProcess_firstArrivalAfter_residue : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s t : ℝ≥0},
+  s ≤ t →
+    have P := SquareIce.FullPlaneWalk.independentQuenchedLaw ω start;
+    have hσ := ⋯;
+    P[fun z =>
+        SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start
+          z.2 ↑t |
+        hσ.measurableSpace] =ᵐ[P]
+      fun z =>
+      SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2
+          ↑s +
+        (P[SquareIce.FullPlaneWalk.DeterministicTime.realizedUnfinishedCorrection i F ω start t | hσ.measurableSpace]
+            z -
+          SquareIce.FullPlaneWalk.DeterministicTime.realizedUnfinishedCorrection i F ω start s z)
+'SquareIce.FullPlaneWalk.CompletedArrival.condExp_realized_continuousCorrectedProcess_firstArrivalAfter_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalPastSigma : ℝ≥0 →
+  MeasurableSpace (SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice))
+'SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalPastSigma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalPastSigma_mono : Monotone
+  SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalPastSigma
+'SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalPastSigma_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalRealTimeFiltration : Filtration ℝ≥0 inferInstance
+'SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalRealTimeFiltration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalStoppedProcess : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice →
+        ℝ≥0 → SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℂ
+'SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalStoppedProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CompletedArrival.adapted_completedArrivalStoppedProcess : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  StronglyAdapted SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalRealTimeFiltration
+    (SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalStoppedProcess i F ω start)
+'SquareIce.FullPlaneWalk.CompletedArrival.adapted_completedArrivalStoppedProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CompletedArrival.integrable_completedArrivalStoppedProcess : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ≥0),
+  Integrable (SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalStoppedProcess i F ω start s)
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.CompletedArrival.integrable_completedArrivalStoppedProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CompletedArrival.martingale_completedArrivalStoppedProcess : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  Martingale (SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalStoppedProcess i F ω start)
+    SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalRealTimeFiltration
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.CompletedArrival.martingale_completedArrivalStoppedProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

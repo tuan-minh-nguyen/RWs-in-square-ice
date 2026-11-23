@@ -1,0 +1,188 @@
+# Dependency and fidelity ledger for `thm:main`
+
+Scope: Tuan-Minh Nguyen, *Superdiffusive invariance principle for random walks
+in square ice*, attached `main.tex`, especially lines 312--328, 383--670,
+1512--1737, and 2548--2690. This ledger does **not** assert that the main
+analytic estimates have been formalized.
+
+## Exact target checked into Lean
+
+`MainMomentStatement.lean` defines
+
+- `secondMomentLaplace N lam` as the Lebesgue integral over `Ioi 0` of
+  `exp (-lam*t) * N t`;
+- `LaplaceLogBounds`, with both bounds on `lam^2 * D(lam)` for
+  `0 < lam <= lam0`;
+- `TimeLogBoundsFrom`, with both bounds on `N t` beyond one threshold;
+- `MainMomentStatement`, with one `C > 1`, one `lam0 ∈ (0,1/2]`, and eventual
+  time bounds; and
+- a proved assembly lemma combining independently obtained Laplace/time
+  constants by `max`.
+
+Setting `N t = annealedE |X_t|^2` gives exactly the moment part of `thm:main`.
+The exclusion of the single endpoint `t=0` from `Ioi 0` does not change the
+Lebesgue integral. `Real.log` is the natural logarithm. The statement does not
+silently strengthen the paper to regular variation or to an exact logarithmic
+limit. Integrability must still be established for the model; this file's
+integral notation is not such a proof.
+
+## Internal proof chain to assemble
+
+1. **Environment and walk.** Ice configurations and translations, total outgoing
+   rate two, quenched continuous-time path law, environment stationarity, and
+   the symmetric/skew generator identities.
+2. **Green--Kubo.** `thm:Green.Kubo`:
+   `lam^2 D(lam) = 2 + 2 Σ_i <Phi_i,(lam-G)^{-1}Phi_i>`.
+   This includes analyticity in the tilt, two derivatives under the integral,
+   and the Poisson second-moment domination.
+3. **Stream dictionary.** `prop:stream.identity`, the face-gradient/Jacobian
+   identities, then `prop:exact.massive.resolvent.bridge`.
+4. **Scale decomposition.** Spin representation, component potentials,
+   conditional sign law, radius/count tails, band moments, local reconstruction,
+   and separated-region mixing.
+5. **Massive estimates.** Positive response formula, cutoff convergence, two
+   stream estimates, and the massive multiplier/convolution lemma.
+6. **Cells and comparison.** `celdual`, `celdec`, `celpert`, `celshort`,
+   `celwide`, `celall`, and `celmass2`, with every probabilistic input retained.
+7. **Final response comparison.** Comparability at the selected masses, transfer
+   between successive masses using operator order, then return from symmetric
+   coefficient `nu` to `nu=1`.
+8. **Time transfer.** The explicit increment/subadditivity estimates in the
+   final paragraphs of the proof. Monotonicity of the nonreversible response is
+   *not* assumed; the paper's mass comparison is the required argument.
+
+## External results that must remain explicit
+
+| ID | Precise input used | Where it enters `thm:main` |
+|---|---|---|
+| E1 | DKKLM Theorem 2.2 and discussion after (6): the full-plane square-ice state as a balanced-torus weak limit, with translation, lattice-isometry, and reversal symmetries | Definition of `pi`, drift centering, stationary environment, height variance limit |
+| E2 | DCHLRR Theorem 1.1: uniform logarithmic height-variance bounds | `prop:height.variance`; later transverse-energy normalization |
+| E3 | DKKLM Definitions 14.4--14.5, Theorem 17.1(i)--(ii), Lemmas 14.7 and 18.7(iii): bounded complementary components, conditional independent symmetric signs, and arrow-marginal identification | `prop:spin.rep` and all conditional cancellations |
+| E4 | DKKLM Definition 20.1 and Lemma 20.4(iv), plus Theorem 17.1 convergence: nested external boundaries and alternating selected signs | `lem:nested.external.circuits`, same-scale counting |
+| E5 | DKKLM Lemma 19.1 and Theorem 19.7: alternating rectangle-crossing and quadratic arm tails, including exponents `q_cr`, `beta` | `prop:DKKLM.crossing.arm.tails`, radius and count estimates |
+| E6 | Ray--Spinka Section 3.1, Proposition 2.2, Theorem 3.1, and Section 4.2 (4.7)--(4.8): height/proper-3-colouring correspondence, infinite-volume identification, and two-region coupling/mixing | Local reconstruction and `celmix` inputs to cell comparisons |
+| E7 | DKKLM Corollary 16.6 and Theorem 17.1(vi): opposite selected-spin circuit events with uniform positive probability | Lower comparison in `celwide` |
+| E8 | Discrete Mikhlin multiplier theorem (Amri--Kerfaf Theorem 2.8) and Calderon--Coifman--Weiss transference for the augmented measure-preserving `Z^2` action | `lem:mult` (1p estimates), hence `celmass2` |
+| E9 | Conditional Khintchine inequalities at finite moment order | `prop:band.moments` and later higher-moment/maximal bounds |
+| E10 | Planar circuit/Jordan and dual-lattice facts invoked as “planar duality” | Component potentials, fills, nesting, and circuit comparisons |
+
+The standard measure-theoretic/operator facts (Tonelli, dominated convergence,
+Lax--Milgram/resolvent theory, analytic perturbation) also need formal proofs or
+Mathlib dependencies. They should not be turned into unexplained assumptions
+about square ice itself. ABK Section 2 and NguyenQ Section 4.2 are cited for
+techniques whose arguments the paper reproduces; they are not listed as black-box
+square-ice conclusions. Whitt's martingale FCLT, Wu's decomposition, Freedman's
+inequality, two-constants estimates, and Moser iteration belong to the stronger
+quenched theorem `qip`, not to an honest minimal ledger for `thm:main` alone.
+
+## Formula and convention checks completed
+
+- **Jump normalization:** outgoing edges have rate one and ice gives two outgoing
+  edges, so the jump clock has rate two and `E N_t^2 = (2t)^2+2t`.
+  `SquareIceMomentInterface.lean` proves the clock formulas and the deterministic
+  unit-step path bound `sum_n P(N_t=n) |Y_n|^2 <= (2t)^2+2t`.
+- **Green--Kubo baseline:** summing the two coordinate second derivatives gives
+  `2/lam^2`, consistent with total rate two.
+- **Mass/response factors:** on arrow-only functions,
+  `D*D=-2S`, `B_h=-2A`, and `F_h,xi=-2Phi_xi`, so
+  `L_(2lam)+B_h=2(lam-G)`. Consequently
+  `Delta_(2lam)(h;xi)=2<Phi_xi,(lam-G)^{-1}Phi_xi>` and
+  `lam^2 D(lam)=2+sum_i Delta_(2lam)(h;e_i)`. No missing factor two was found.
+- **Final upper time transfer:** averaging the increment bound gives
+  `N(t) <= (4/t) integral_0^t N`; the exponential weight on `[0,t]` yields
+  `N(t) <= (4e/t)D(1/t)`, consistent with the source.
+- **Final lower time transfer:** the block formula uses mass `1/(q*t)`, producing
+  a lower left side of order `q^2*t^2*sqrt(log(q*t))`; its first upper block
+  series has order `q^3*t*N(t)`. The displayed choice of fixed large `q` has the
+  right scaling. Constants and summability still have to be checked formally.
+- **Torus height:** `prop:stream.identity` assumes a *periodic* height. Not every
+  toroidal arrow configuration has zero-slope periodic height; this hypothesis
+  must not be dropped when reusing the identity.
+- **Face indexing:** the spin section shifts the DKLM face convention to the
+  south-west-corner convention consistently; a formal interface should retain
+  this explicit translation.
+
+## Verified but finite-volume or conditional fragments (2026-11-21)
+
+- The actual path-to-Fourier bridge now proves `SquareIce.TorusWalk.greenKubo_finiteD`
+  and `greenKubo_actualD` for a finite nonempty torus with `lambda > 0`. It
+  establishes the walk characteristic recursion, derivative-under-integral
+  identities and raw squared-norm formulas on the actual Ionescu–Tulcea law.
+  It does not establish any full-plane trajectory theorem.
+- Periodic torus lifts, their actual cylinder weak-cluster measures,
+  translation/reversal symmetry, zero-winding conservation and known bounded
+  fixed-height limits are now formalized. These cluster measures are not yet
+  identified as the DKKLM limit; both-zero-winding conditioning is not silently
+  replaced by balanced conditioning. The finite-volume DCHLRR estimate is not
+  implied by the compiled transfer theorem.
+- The massive heat layer proved its exact ℓ¹ first and second-difference
+  bounds and mass-weight time integrals. Subsequent integrated modules proved
+  the Bessel normalization/order/semigroup identities, genuinely complex
+  Jacobi–Anger characteristic and the exact Fourier/time-integrated walk-kernel
+  identification, together with the discrete heat and resolvent equations.
+- Literal second-family kernels and their phase-augmented all-`Lp` operators
+  now have the explicit mass-uniform `8 sqrt π` bounds, and the genuine scalar
+  correctors solve the reflected massive equations with the corresponding
+  `eq:mul2` estimate. All three remaining first-family coefficient families
+  and b₂A₁ have second-difference representations and separate `64/μ` bounds;
+  these are not uniform `eq:mul1`. The matrix-gradient `eq:mul1`, increments
+  `eq:mul3` and actual component-radius-band realization remain open.
+- The finite-torus increment stationarity theorem is proved. The full-plane
+  nonzero-tilt Laplace Green–Kubo identity and scaled actual massive trace are
+  also proved. The generic Tauberian assembly still requires the actual model's
+  small-mass logarithmic response bounds; those are not supplied by the proved
+  large-mass resolvent asymptotics or by any of the multiplier pieces above.
+- [Wave 22](WAVE22.md) is a historical 190-module/93-audit checkpoint, not the
+  current status. Later checkpoints are documented separately.
+
+No definite mathematical source error was found in the segments checked above.
+The outstanding issues are missing formal proofs and probabilistic interfaces,
+not a demonstrated counterexample to the paper.
+
+## What this directory proves and does not prove
+
+Proved and Lean-checked: the Poisson clock mean/second moment, Euclidean
+unit-step displacement bound, clock-mixture second-moment bound, exact
+moment-target definitions, and combination of separate final constants.
+
+Current principal gaps: identification of the supplied stationary models with
+the required square-ice Gibbs state and DKKLM limit, global adapted CBC,
+DCHLRR logarithmic variance and the other statistical-mechanics inputs
+(especially E1–E7), global coverage/probability inputs for alternating arms and
+circuits, actual stationary cell energy/residual and triadic logarithmically
+bracketed estimates (`celwide`, `celall`, `celmass2`), the matching small-mass
+response window and logarithmic growth, and the final main bounds. The quenched
+`qip` also needs a genuine two-time continuous-path martingale, a normalized
+bracket and an actual tightness/corrector-removal/FCLT assembly; path topology
+and the faithful target proposition are present but not proved.
+
+**Status correction after Wave 57.** The full finite-`p` mass-uniform phase
+gradient-vector `eq:mul1` is proved in
+`InfiniteVolume/StreamGradientEqMul1MassUniform.lean`, and scalar `eq:mul2` is
+already proved. `Analysis/StreamGradientEqMul3.lean` proves the literal
+nearest-neighbour estimate at `L²`, not a general-`p` claim. Canonical
+independent increments are proved independently in
+`Probability/SuccessiveRenewalDecomposition.lean` and
+`Probability/CanonicalPrefixIndependence.lean`. Optional stopping controls the
+completed-arrival term, global deconditioning controls the unfinished jump,
+and `Probability/DeterministicTimeCentering.lean` proves fixed-time
+integrability and zero quenched expectation of the actual continuous corrected
+process. These are genuine subprocess results, not a proof of the original
+`qip` or `thm:main`. The completed checkpoint was 593 local modules / 391
+audits in [Wave 57](WAVE57.md); counts of files and conditional reductions do
+not measure remaining proof obligations.
+
+**Status correction after Wave 58.** Fixed-stratum renewed full-path kernels,
+a real-time pre-stopping increment with its explicit age correction, finite
+completed-arrival brackets and local-J1 evaluation at continuity points are
+proved. They do not yet give the continuous two-time natural-path martingale,
+physical normalized bracket, optional/unfinished-jump L2 control or tightness.
+The exact full/reversible response-minimizer defect enters a finite-mass dyadic
+ladder but supplies no positive response window or logarithmic asymptotic.
+Exact mixed full-field cell moments, restricted pivotal packings with an
+explicit residual, and fixed-profile two-site wiring comparisons likewise do
+not supply their missing scale-uniform, probability, outer-law or paper-level
+statistical inputs. These eight bounded integrations are checked at **601 local
+modules / 399 audits** in [Wave 58](WAVE58.md); `thm:main` and `qip` remain
+unproved.
+

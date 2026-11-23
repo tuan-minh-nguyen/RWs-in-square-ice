@@ -1,0 +1,27 @@
+import SquareIce.Probability.ActualOmittedResidualCurrent
+
+open scoped BigOperators ENNReal InnerProduct ComplexConjugate
+open MeasureTheory ComplexConjugate InnerProductSpace RCLike
+
+set_option pp.universes true
+
+#check @SquareIce.InfiniteVolume.StationaryModel.rangePreimage
+#check @SquareIce.InfiniteVolume.StationaryModel.rangePairing
+#check @SquareIce.InfiniteVolume.StationaryModel.norm_inner_le_of_abs_re_inner_le
+#check @SquareIce.InfiniteVolume.StationaryModel.exists_adjoint_eq_of_norm_inner_le
+#check @SquareIce.InfiniteVolume.StationaryModel.forwardComponent
+#check @SquareIce.InfiniteVolume.StationaryModel.forwardGradient
+#check @SquareIce.InfiniteVolume.StationaryModel.forwardGradient_adjoint
+#check @SquareIce.InfiniteVolume.StationaryModel.faceMap_norm_eq_forwardGradient
+#check @SquareIce.InfiniteVolume.StationaryModel.exists_omittedResidual_current
+#check @SquareIce.InfiniteVolume.StationaryModel.exists_omittedStream_current
+#check @SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge_qequ_actualOmittedResidual_current
+
+#print axioms SquareIce.InfiniteVolume.StationaryModel.rangePairing
+#print axioms SquareIce.InfiniteVolume.StationaryModel.norm_inner_le_of_abs_re_inner_le
+#print axioms SquareIce.InfiniteVolume.StationaryModel.exists_adjoint_eq_of_norm_inner_le
+#print axioms SquareIce.InfiniteVolume.StationaryModel.forwardGradient_adjoint
+#print axioms SquareIce.InfiniteVolume.StationaryModel.faceMap_norm_eq_forwardGradient
+#print axioms SquareIce.InfiniteVolume.StationaryModel.exists_omittedResidual_current
+#print axioms SquareIce.InfiniteVolume.StationaryModel.exists_omittedStream_current
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.environmentMarginalBridge_qequ_actualOmittedResidual_current

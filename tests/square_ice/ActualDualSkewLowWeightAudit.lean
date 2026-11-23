@@ -1,0 +1,31 @@
+import SquareIce
+import SquareIce.Analysis.ActualDualSkewLowWeight
+
+-- Importing the completed root aggregate together with the new module checks
+-- namespace and aggregate compatibility in one fresh Lean process.
+
+#check @SquareIce.Analysis.DissipativeSkewPair.dualResolvent
+#check @SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass
+#check @SquareIce.Analysis.DissipativeSkewPair.dualResolvent_eq_hInverse
+#check @SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass_eq_hMinusEnergy
+#check @SquareIce.Analysis.DissipativeSkewPair.hasDerivAt_H
+#check @SquareIce.Analysis.DissipativeSkewPair.hasDerivAt_dualResolvent
+#check @SquareIce.Analysis.DissipativeSkewPair.hasDerivAt_dualEnergyAtMass
+#check @SquareIce.Analysis.DissipativeSkewPair.deriv_dualEnergyAtMass
+#check @SquareIce.Analysis.DissipativeSkewPair.dualSkewEnergy_le_of_derivative_window
+#check @SquareIce.InfiniteVolume.StationaryModel.dualSkewEnergy_le_of_derivative_window
+#check @SquareIce.InfiniteVolume.StationaryModel.sqrt_dualEnergy_div_le_massiveResponse_of_derivativeWindow
+#check @SquareIce.InfiniteVolume.StationaryModel.sqrt_mul_le_massiveResponseTrace_of_derivativeWindow
+
+#print axioms SquareIce.Analysis.DissipativeSkewPair.dualResolvent
+#print axioms SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass
+#print axioms SquareIce.Analysis.DissipativeSkewPair.dualResolvent_eq_hInverse
+#print axioms SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass_eq_hMinusEnergy
+#print axioms SquareIce.Analysis.DissipativeSkewPair.hasDerivAt_H
+#print axioms SquareIce.Analysis.DissipativeSkewPair.hasDerivAt_dualResolvent
+#print axioms SquareIce.Analysis.DissipativeSkewPair.hasDerivAt_dualEnergyAtMass
+#print axioms SquareIce.Analysis.DissipativeSkewPair.deriv_dualEnergyAtMass
+#print axioms SquareIce.Analysis.DissipativeSkewPair.dualSkewEnergy_le_of_derivative_window
+#print axioms SquareIce.InfiniteVolume.StationaryModel.dualSkewEnergy_le_of_derivative_window
+#print axioms SquareIce.InfiniteVolume.StationaryModel.sqrt_dualEnergy_div_le_massiveResponse_of_derivativeWindow
+#print axioms SquareIce.InfiniteVolume.StationaryModel.sqrt_mul_le_massiveResponseTrace_of_derivativeWindow

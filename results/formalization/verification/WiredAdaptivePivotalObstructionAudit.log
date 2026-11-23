@@ -1,0 +1,60 @@
+@SquareIce.TorusLimit.PivotalFibre.new_site_eq_two : ∀ {n : ℕ} [inst : NeZero n]
+  {B : Set (SquareIce.Environment.Torus.Vertex n)} (f : SquareIce.TorusLimit.PivotalFibre n B),
+  SquareIce.TorusLimit.torusHeightAt (↑f.new) f.site = 2
+@SquareIce.TorusLimit.flatOdd_ne_pivotalFibre_new : ∀ {m : ℕ} [inst : NeZero (2 * m)]
+  {B : Set (SquareIce.Environment.Torus.Vertex (2 * m))} (f : SquareIce.TorusLimit.PivotalFibre (2 * m) B),
+  f.new ≠ SquareIce.TorusLimit.flatOddProfile m
+@SquareIce.TorusLimit.flatOdd_absoluteCutArmTail_one : ∀ {m : ℕ} [NeZero (2 * m)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ),
+  SquareIce.TorusLimit.AbsoluteCutArmTail seed R r 1 (SquareIce.TorusLimit.flatOddProfile m)
+@SquareIce.TorusLimit.flatOdd_pivotalUncovered_one : ∀ {m : ℕ} [inst : NeZero (2 * m)]
+  {B : Set (SquareIce.Environment.Torus.Vertex (2 * m))} {ι : Type u_1}
+  (f : ι → SquareIce.TorusLimit.PivotalFibre (2 * m) B) (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ),
+  (∀ (i : ι), ¬SquareIce.TorusLimit.AbsoluteCutArmTail seed R r 1 (f i).old) →
+    SquareIce.TorusLimit.PivotalUncovered f (SquareIce.TorusLimit.AbsoluteCutArmTail seed R r 1)
+      (SquareIce.TorusLimit.flatOddProfile m)
+@SquareIce.TorusLimit.flatOdd_pivotalUncovered_adaptiveCover : ∀ {seed : SquareIce.InfiniteVolume.Lattice} {R r : ℝ}
+  {m : ℕ} [inst : NeZero (2 * m)] {B : Set (SquareIce.Environment.Torus.Vertex (2 * m))}
+  (C : SquareIce.TorusLimit.AdaptiveCutArmCover (2 * m) B seed R r),
+  SquareIce.TorusLimit.PivotalUncovered (C.fibre 0) (SquareIce.TorusLimit.AbsoluteCutArmTail seed R r 1)
+    (SquareIce.TorusLimit.flatOddProfile m)
+@SquareIce.TorusLimit.adaptiveCutArmCover_isEmpty : ∀ {m : ℕ} [inst : NeZero (2 * m)]
+  (B : Set (SquareIce.Environment.Torus.Vertex (2 * m))) (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ),
+  IsEmpty (SquareIce.TorusLimit.AdaptiveCutArmCover (2 * m) B seed R r)
+SquareIce.TorusLimit.flatOddEnvironment : (m : ℕ) →
+  [inst : NeZero (2 * m)] → SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment (2 * m) ∅
+SquareIce.TorusLimit.flatOddEnvironment_absoluteHeight : ∀ (m : ℕ) [inst : NeZero (2 * m)],
+  SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight (SquareIce.TorusLimit.flatOddEnvironment m) =
+    SquareIce.TorusLimit.flatOddProfile m
+SquareIce.TorusLimit.nonempty_flatOddEnvironmentSector : ∀ (m : ℕ) [inst : NeZero (2 * m)],
+  Nonempty (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment (2 * m) ∅)
+@SquareIce.TorusLimit.finiteEventCount_flatOdd_pivotalUncovered_pos : ∀ {m : ℕ} [inst : NeZero (2 * m)] {ι : Type u_1}
+  [Fintype ι] (f : ι → SquareIce.TorusLimit.PivotalFibre (2 * m) ∅) (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ),
+  (∀ (i : ι), ¬SquareIce.TorusLimit.AbsoluteCutArmTail seed R r 1 (f i).old) →
+    0 <
+      SquareIce.TorusLimit.finiteEventCount fun ω =>
+        SquareIce.TorusLimit.PivotalUncovered f (SquareIce.TorusLimit.AbsoluteCutArmTail seed R r 1)
+          (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω)
+@SquareIce.TorusLimit.integral_flatOdd_pivotalUncovered_pos : ∀ {m : ℕ} [inst : NeZero (2 * m)] {ι : Type u_1}
+  [Fintype ι] (f : ι → SquareIce.TorusLimit.PivotalFibre (2 * m) ∅) (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ),
+  (∀ (i : ι), ¬SquareIce.TorusLimit.AbsoluteCutArmTail seed R r 1 (f i).old) →
+    0 <
+      ∫ (ω : SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment (2 * m) ∅),
+        if
+            SquareIce.TorusLimit.PivotalUncovered f (SquareIce.TorusLimit.AbsoluteCutArmTail seed R r 1)
+              (SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight ω) then
+          1
+        else 0 ∂SquareIce.TorusLimit.positiveBoundaryZeroWindingMeasure (2 * m) ∅
+'SquareIce.TorusLimit.PivotalFibre.new_site_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.flatOdd_ne_pivotalFibre_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.flatOdd_absoluteCutArmTail_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.flatOdd_pivotalUncovered_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.flatOdd_pivotalUncovered_adaptiveCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.adaptiveCutArmCover_isEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.flatOddEnvironment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.flatOddEnvironment_absoluteHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.nonempty_flatOddEnvironmentSector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.finiteEventCount_flatOdd_pivotalUncovered_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.integral_flatOdd_pivotalUncovered_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

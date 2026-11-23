@@ -1,0 +1,230 @@
+@SquareIce.Transference.Weak.window_weak_one_transfer_bound : ∀ {G : Type u_1} {Ω : Type u_2} [inst : AddCommGroup G]
+  [inst_1 : AddAction G Ω] [Countable G] [inst_3 : MeasurableSpace G] [MeasurableSingletonClass G]
+  [inst_5 : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω},
+  (∀ (n : G), MeasureTheory.MeasurePreserving (fun x => n +ᵥ x) μ μ) →
+    ∀ {K : G → ℂ} {C : ENNReal} {S F H : Finset G},
+      MeasureTheory.HasWeakType (SquareIce.Transference.discreteConvolution K) 1 1 MeasureTheory.Measure.count
+          MeasureTheory.Measure.count C →
+        (∀ z ∉ S, K z = 0) →
+          (∀ n ∈ F, ∀ z ∈ S, n - z ∈ H) →
+            ∀ {f : Ω → ℂ},
+              Measurable f →
+                ∀ (t : ENNReal),
+                  ↑F.card * t * MeasureTheory.distribution (SquareIce.Transference.finiteActionConvolution K S f) t μ ≤
+                    C * ↑H.card * MeasureTheory.eLpNorm f 1 μ
+'SquareIce.Transference.Weak.window_weak_one_transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Transference.Weak.hasWeakType_finiteActionConvolution_twoIndex : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  [inst_1 : AddAction SquareIce.MassiveMultiplier.TwoIndex Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.SFinite μ],
+  (∀ (n : SquareIce.MassiveMultiplier.TwoIndex), MeasureTheory.MeasurePreserving (fun x => n +ᵥ x) μ μ) →
+    ∀ {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ENNReal},
+      C ≠ ⊤ →
+        ∀ (S : Finset SquareIce.MassiveMultiplier.TwoIndex),
+          MeasureTheory.HasWeakType (SquareIce.Transference.discreteConvolution K) 1 1 MeasureTheory.Measure.count
+              MeasureTheory.Measure.count C →
+            (∀ z ∉ S, K z = 0) →
+              MeasureTheory.HasWeakType (SquareIce.Transference.finiteActionConvolution K S) 1 1 μ μ C
+'SquareIce.Transference.Weak.hasWeakType_finiteActionConvolution_twoIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Transference.Weak.hasWeakType_cutoffCoefficient_add_tail : ∀ {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+  Summable K →
+    ∀ {C : ENNReal},
+      MeasureTheory.HasWeakType (SquareIce.MassiveMultiplier.kernelConvolution K) 1 1 MeasureTheory.Measure.count
+          MeasureTheory.Measure.count C →
+        ∀ (s : Finset SquareIce.MassiveMultiplier.TwoIndex),
+          MeasureTheory.HasWeakType
+            (SquareIce.MassiveMultiplier.kernelConvolution (SquareIce.Transference.Untruncated.cutoffCoefficient s K)) 1
+            1 MeasureTheory.Measure.count MeasureTheory.Measure.count
+            (2 * (C + ENNReal.ofReal (SquareIce.Transference.Weak.weakKernelTail K s)))
+'SquareIce.Transference.Weak.hasWeakType_cutoffCoefficient_add_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Transference.Weak.mul_distribution_le_of_tendsto_nat : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} (w : ENNReal) (f : ℕ → Ω → ℂ) (g : Ω → ℂ) (B : ℕ → ENNReal) (L t : ENNReal),
+  (∀ (n : ℕ), w * MeasureTheory.distribution (f n) t μ ≤ B n) →
+    (∀ᵐ (x : Ω) ∂μ, Filter.Tendsto (fun n => f n x) Filter.atTop (nhds (g x))) →
+      Filter.Tendsto B Filter.atTop (nhds L) → w * MeasureTheory.distribution g t μ ≤ L
+'SquareIce.Transference.Weak.mul_distribution_le_of_tendsto_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Transference.Weak.ae_summable_norm_actionConvolution_terms : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  [inst_1 : AddAction SquareIce.MassiveMultiplier.TwoIndex Ω] {μ : MeasureTheory.Measure Ω},
+  (∀ (n : SquareIce.MassiveMultiplier.TwoIndex), MeasureTheory.MeasurePreserving (fun x => n +ᵥ x) μ μ) →
+    ∀ {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+      Summable K → ∀ {f : Ω → ℂ}, MeasureTheory.MemLp f 1 μ → ∀ᵐ (x : Ω) ∂μ, Summable fun z => ‖K z * f (-z +ᵥ x)‖
+'SquareIce.Transference.Weak.ae_summable_norm_actionConvolution_terms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Transference.Weak.wnorm_actionConvolution_twoIndex_le_two_mul : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  [inst_1 : AddAction SquareIce.MassiveMultiplier.TwoIndex Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.SFinite μ],
+  (∀ (n : SquareIce.MassiveMultiplier.TwoIndex), MeasureTheory.MeasurePreserving (fun x => n +ᵥ x) μ μ) →
+    ∀ {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+      Summable K →
+        ∀ {C : ENNReal},
+          C ≠ ⊤ →
+            MeasureTheory.HasWeakType (SquareIce.MassiveMultiplier.kernelConvolution K) 1 1 MeasureTheory.Measure.count
+                MeasureTheory.Measure.count C →
+              ∀ {f : Ω → ℂ},
+                MeasureTheory.MemLp f 1 μ →
+                  MeasureTheory.wnorm (SquareIce.Transference.Weak.actionConvolution K f) 1 μ ≤
+                    2 * C * MeasureTheory.eLpNorm f 1 μ
+'SquareIce.Transference.Weak.wnorm_actionConvolution_twoIndex_le_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Transference.Weak.hasWeakType_actionConvolution_twoIndex : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  [inst_1 : AddAction SquareIce.MassiveMultiplier.TwoIndex Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.SFinite μ],
+  (∀ (n : SquareIce.MassiveMultiplier.TwoIndex), MeasureTheory.MeasurePreserving (fun x => n +ᵥ x) μ μ) →
+    ∀ {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+      Summable K →
+        ∀ {C : ENNReal},
+          C ≠ ⊤ →
+            MeasureTheory.HasWeakType (SquareIce.MassiveMultiplier.kernelConvolution K) 1 1 MeasureTheory.Measure.count
+                MeasureTheory.Measure.count C →
+              MeasureTheory.HasWeakType (SquareIce.Transference.Weak.actionConvolution K) 1 1 μ μ (2 * C)
+'SquareIce.Transference.Weak.hasWeakType_actionConvolution_twoIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Transference.Weak.hasWeakType_scaledReflectedConvolution : ∀ {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ}
+  {C : ENNReal},
+  MeasureTheory.HasWeakType (SquareIce.MassiveMultiplier.kernelConvolution K) 1 1 MeasureTheory.Measure.count
+      MeasureTheory.Measure.count C →
+    ∀ (A : ℂ) (a : SquareIce.MassiveMultiplier.TwoIndex),
+      MeasureTheory.HasWeakType (SquareIce.MassiveMultiplier.StreamGradientAssembly.scaledReflectedConvolution A a K) 1
+        1 MeasureTheory.Measure.count MeasureTheory.Measure.count (‖A‖ₑ * C)
+'SquareIce.Transference.Weak.hasWeakType_scaledReflectedConvolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Transference.Weak.hasWeakType_kernelConvolution_rawReflect_weak : ∀
+  {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ENNReal},
+  MeasureTheory.HasWeakType (SquareIce.MassiveMultiplier.kernelConvolution K) 1 1 MeasureTheory.Measure.count
+      MeasureTheory.Measure.count C →
+    MeasureTheory.HasWeakType
+      (SquareIce.MassiveMultiplier.kernelConvolution
+        (SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.rawReflect K))
+      1 1 MeasureTheory.Measure.count MeasureTheory.Measure.count C
+'SquareIce.Transference.Weak.hasWeakType_kernelConvolution_rawReflect_weak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.actionConvolution_rawReflect_eq_lattice : ∀
+  (K : SquareIce.MassiveMultiplier.TwoIndex → ℂ) (KLat : SquareIce.InfiniteVolume.Lattice → ℂ),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice), KLat z = K ((finTwoArrowEquiv ℤ).symm z)) →
+    ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ),
+      SquareIce.Transference.Weak.actionConvolution (SquareIce.InfiniteVolume.PhaseAugmented.UntruncatedL2.rawReflect K)
+          f =
+        fun x =>
+        ∑' (z : SquareIce.InfiniteVolume.Lattice), KLat z * f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x)
+'SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.actionConvolution_rawReflect_eq_lattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_phaseRow_of_scaledReflectedRaw : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {KLat : SquareIce.InfiniteVolume.Lattice → ℂ},
+  Summable KLat →
+    ∀ {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ENNReal},
+      C ≠ ⊤ →
+        MeasureTheory.HasWeakType (SquareIce.MassiveMultiplier.kernelConvolution K) 1 1 MeasureTheory.Measure.count
+            MeasureTheory.Measure.count C →
+          ∀ (A : ℂ) (a : SquareIce.MassiveMultiplier.TwoIndex),
+            (∀ (n : Fin 2 → ℤ), KLat ((finTwoArrowEquiv ℤ) n) = A * K (-(n - a))) →
+              ∀ {f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ},
+                MeasureTheory.MemLp f 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+                  MeasureTheory.wnorm
+                      (fun x =>
+                        ∑' (z : SquareIce.InfiniteVolume.Lattice),
+                          KLat z * f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+                      1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≤
+                    2 * (‖A‖ₑ * C) * MeasureTheory.eLpNorm f 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_phaseRow_of_scaledReflectedRaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_phaseRow_of_scaledReflectedRaw : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {KLat : SquareIce.InfiniteVolume.Lattice → ℂ},
+  Summable KLat →
+    ∀ {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ} {C : ENNReal},
+      C ≠ ⊤ →
+        MeasureTheory.HasWeakType (SquareIce.MassiveMultiplier.kernelConvolution K) 1 1 MeasureTheory.Measure.count
+            MeasureTheory.Measure.count C →
+          ∀ (A : ℂ) (a : SquareIce.MassiveMultiplier.TwoIndex),
+            (∀ (n : Fin 2 → ℤ), KLat ((finTwoArrowEquiv ℤ) n) = A * K (-(n - a))) →
+              MeasureTheory.HasWeakType
+                (fun f x =>
+                  ∑' (z : SquareIce.InfiniteVolume.Lattice),
+                    KLat z * f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+                1 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                (2 * (‖A‖ₑ * C))
+'SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_phaseRow_of_scaledReflectedRaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_streamGradientKernelTwo_one_weak_one : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ {f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ},
+      MeasureTheory.MemLp f 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        MeasureTheory.wnorm
+            (fun x =>
+              ∑' (z : SquareIce.InfiniteVolume.Lattice),
+                SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamGradientKernelTwo μ 1 z *
+                  f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+            1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≤
+          2 *
+              (‖-↑SquareIce.Stream.faceScale‖ₑ *
+                (2 *
+                  (ENNReal.ofReal SquareIce.MassiveMultiplier.b2A2TightHighL1Bound +
+                    SquareIce.MassiveMultiplier.b2A2LowWeakConstant))) *
+            MeasureTheory.eLpNorm f 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_streamGradientKernelTwo_one_weak_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_streamGradientKernelTwo_three_weak_one : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ {f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ},
+      MeasureTheory.MemLp f 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) →
+        MeasureTheory.wnorm
+            (fun x =>
+              ∑' (z : SquareIce.InfiniteVolume.Lattice),
+                SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamGradientKernelTwo μ 3 z *
+                  f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+            1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) ≤
+          2 *
+              (‖↑SquareIce.Stream.faceScale‖ₑ *
+                (2 *
+                  (ENNReal.ofReal SquareIce.MassiveMultiplier.b2A2TightHighL1Bound +
+                    SquareIce.MassiveMultiplier.b2A2LowWeakConstant))) *
+            MeasureTheory.eLpNorm f 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.wnorm_streamGradientKernelTwo_three_weak_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_streamGradientKernelTwo_one_weak_one : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    MeasureTheory.HasWeakType
+      (fun f x =>
+        ∑' (z : SquareIce.InfiniteVolume.Lattice),
+          SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamGradientKernelTwo μ 1 z *
+            f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+      1 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+      (2 *
+        (‖-↑SquareIce.Stream.faceScale‖ₑ *
+          (2 *
+            (ENNReal.ofReal SquareIce.MassiveMultiplier.b2A2TightHighL1Bound +
+              SquareIce.MassiveMultiplier.b2A2LowWeakConstant))))
+'SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_streamGradientKernelTwo_one_weak_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_streamGradientKernelTwo_three_weak_one : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    MeasureTheory.HasWeakType
+      (fun f x =>
+        ∑' (z : SquareIce.InfiniteVolume.Lattice),
+          SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.streamGradientKernelTwo μ 3 z *
+            f (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x))
+      1 1 (SquareIce.InfiniteVolume.PhaseAugmented.law D) (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+      (2 *
+        (‖↑SquareIce.Stream.faceScale‖ₑ *
+          (2 *
+            (ENNReal.ofReal SquareIce.MassiveMultiplier.b2A2TightHighL1Bound +
+              SquareIce.MassiveMultiplier.b2A2LowWeakConstant))))
+'SquareIce.InfiniteVolume.PhaseAugmented.WeakOneTransference.hasWeakType_streamGradientKernelTwo_three_weak_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

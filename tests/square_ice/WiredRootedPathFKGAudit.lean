@@ -1,0 +1,32 @@
+import SquareIce.TorusLimit.WiredRootedPathFKG
+
+open scoped BigOperators ENNReal
+open MeasureTheory ProbabilityTheory
+open SquareIce Environment Environment.Torus
+open SquareIce.TorusLimit
+
+#check @SquareIce.TorusLimit.rootedPositiveGraph_mono
+#check @SquareIce.TorusLimit.rootedPositiveArm_mono
+#check @SquareIce.TorusLimit.rootedPositiveArm_iff_componentTouches
+#check @SquareIce.TorusLimit.rootedArmIndicator_monotone
+#check @SquareIce.TorusLimit.rootedNoArmIndicator_antitone
+#check @SquareIce.TorusLimit.positiveBoundaryProfile_normalized_fkg_of_monotone
+#check @SquareIce.TorusLimit.positiveBoundaryZeroWinding_abs_fkg_integral_of_monotone
+#check @SquareIce.TorusLimit.positiveBoundaryZeroWinding_abs_fkg_integral_of_antitone
+#check @SquareIce.TorusLimit.integral_rootedNoArm_eq_one_sub_integral_rootedArm
+#check @SquareIce.TorusLimit.integral_rootedNoArm_mul_rootedNoArms_le
+#check @SquareIce.TorusLimit.prod_integral_rootedNoArm_le_integral_rootedNoArms
+#check @SquareIce.TorusLimit.pow_one_sub_le_integral_rootedNoArms_of_arm_le
+
+#print axioms SquareIce.TorusLimit.rootedPositiveGraph_mono
+#print axioms SquareIce.TorusLimit.rootedPositiveArm_mono
+#print axioms SquareIce.TorusLimit.rootedPositiveArm_iff_componentTouches
+#print axioms SquareIce.TorusLimit.rootedArmIndicator_monotone
+#print axioms SquareIce.TorusLimit.rootedNoArmIndicator_antitone
+#print axioms SquareIce.TorusLimit.positiveBoundaryProfile_normalized_fkg_of_monotone
+#print axioms SquareIce.TorusLimit.positiveBoundaryZeroWinding_abs_fkg_integral_of_monotone
+#print axioms SquareIce.TorusLimit.positiveBoundaryZeroWinding_abs_fkg_integral_of_antitone
+#print axioms SquareIce.TorusLimit.integral_rootedNoArm_eq_one_sub_integral_rootedArm
+#print axioms SquareIce.TorusLimit.integral_rootedNoArm_mul_rootedNoArms_le
+#print axioms SquareIce.TorusLimit.prod_integral_rootedNoArm_le_integral_rootedNoArms
+#print axioms SquareIce.TorusLimit.pow_one_sub_le_integral_rootedNoArms_of_arm_le

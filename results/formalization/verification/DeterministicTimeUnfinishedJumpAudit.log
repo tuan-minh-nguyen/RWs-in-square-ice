@@ -1,0 +1,114 @@
+@cond_prod_event_fst : ∀ {A : Type u_1} {B : Type u_2} [inst : MeasurableSpace A] [inst_1 : MeasurableSpace B]
+  (μ : Measure A) (ν : Measure B) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (E : Set A),
+  (μ.prod ν)[|Prod.fst ⁻¹' E] = μ[|E].prod ν
+'SquareIce.FullPlaneWalk.cond_prod_event_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+independentQuenchedLaw_eq_dynkin : ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice),
+  independentQuenchedLaw ω start = dynkinQuenchedClockSkeletonLaw ω start
+'SquareIce.FullPlaneWalk.DeterministicTime.independentQuenchedLaw_eq_dynkin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+quenchedGap : ℕ → RateTwoClockSpace × (ℕ → Choice) → ℝ
+quenchedStraddle : ℝ → ℕ → Set (RateTwoClockSpace × (ℕ → Choice))
+quenchedOvershoot : ℝ → ℕ → RateTwoClockSpace × (ℕ → Choice) → ℝ
+unfinishedStraddleCorrection : SquareIce.InfiniteVolume.Axis →
+  BoundedObservable →
+    SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → ℝ → ℕ → RateTwoClockSpace × (ℕ → Choice) → ℂ
+iIndepFun_quenchedGap : ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice),
+  iIndepFun quenchedGap (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.DeterministicTime.iIndepFun_quenchedGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+cond_independentQuenched_straddle : ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ)
+  (k : ℕ),
+  (independentQuenchedLaw ω start)[|quenchedStraddle s k] =
+    rateTwoGapLaw[|SquareIce.PoissonRestart.straddleEvent (fun i g => g i) s k].prod (skeletonLaw ω start)
+'SquareIce.FullPlaneWalk.DeterministicTime.cond_independentQuenched_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+quenchedStraddle_ne_zero : ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ},
+  0 < s → ∀ (k : ℕ), (independentQuenchedLaw ω start) (quenchedStraddle s k) ≠ 0
+'SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+hasLaw_skeleton_cond_quenchedStraddle : ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {s : ℝ},
+  0 < s → ∀ (k : ℕ), HasLaw (fun z => z.2) (skeletonLaw ω start) (independentQuenchedLaw ω start)[|quenchedStraddle s k]
+'SquareIce.FullPlaneWalk.DeterministicTime.hasLaw_skeleton_cond_quenchedStraddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+hasLaw_quenchedOvershoot_cond_straddle : ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {s : ℝ},
+  0 < s →
+    ∀ (k : ℕ), HasLaw (quenchedOvershoot s k) (expMeasure 2) (independentQuenchedLaw ω start)[|quenchedStraddle s k]
+'SquareIce.FullPlaneWalk.DeterministicTime.hasLaw_quenchedOvershoot_cond_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+indepFun_skeleton_quenchedOvershoot_cond_straddle : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ},
+  0 < s → ∀ (k : ℕ), (fun z => z.2) ⟂ᵢ[(independentQuenchedLaw ω start)[|quenchedStraddle s k]] quenchedOvershoot s k
+'SquareIce.FullPlaneWalk.DeterministicTime.indepFun_skeleton_quenchedOvershoot_cond_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_rateTwoCenteredOvershoot_cond : ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {s : ℝ},
+  0 < s →
+    ∀ (k : ℕ),
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+          rateTwoCenteredValue (quenchedOvershoot s k z) ∂(independentQuenchedLaw ω start)[|quenchedStraddle s k] =
+        0
+'SquareIce.FullPlaneWalk.DeterministicTime.integral_rateTwoCenteredOvershoot_cond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_unfinishedStraddleCorrection_cond : ∀ (i : SquareIce.InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ},
+  0 < s →
+    ∀ (k : ℕ),
+      Integrable (unfinishedStraddleCorrection i F ω start s k) (independentQuenchedLaw ω start)[|quenchedStraddle s k]
+'SquareIce.FullPlaneWalk.DeterministicTime.integrable_unfinishedStraddleCorrection_cond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_unfinishedStraddleCorrection_cond : ∀ (i : SquareIce.InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ},
+  0 < s →
+    ∀ (k : ℕ),
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+          unfinishedStraddleCorrection i F ω start s k z ∂(independentQuenchedLaw ω start)[|quenchedStraddle s k] =
+        0
+'SquareIce.FullPlaneWalk.DeterministicTime.integral_unfinishedStraddleCorrection_cond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_unfinishedStraddleCorrection_cond_dynkin : ∀ (i : SquareIce.InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ},
+  0 < s →
+    ∀ (k : ℕ),
+      ∫ (z : (ℕ → ℝ) × (ℕ → Choice)),
+          unfinishedStraddleCorrection i F ω start s k
+            z ∂(dynkinQuenchedClockSkeletonLaw ω start)[|quenchedStraddle s k] =
+        0
+'SquareIce.FullPlaneWalk.DeterministicTime.integral_unfinishedStraddleCorrection_cond_dynkin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+goodJumpClock_holdingStart_eq_poissonArrival : ∀ (z : RateTwoClockSpace × (ℕ → Choice)) (hg : GoodRateTwoGaps z.1)
+  (k : ℕ), (goodJumpClock z.1 hg).holdingStart k = SquareIce.PoissonRestart.arrival quenchedGap k z
+'SquareIce.FullPlaneWalk.DeterministicTime.goodJumpClock_holdingStart_eq_poissonArrival' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+goodJumpClock_holdingTime_eq_quenchedGap : ∀ (z : RateTwoClockSpace × (ℕ → Choice)) (hg : GoodRateTwoGaps z.1) (k : ℕ),
+  (goodJumpClock z.1 hg).holdingTime k = quenchedGap k z
+'SquareIce.FullPlaneWalk.DeterministicTime.goodJumpClock_holdingTime_eq_quenchedGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+goodJumpClock_count_eq_of_quenchedStraddle : ∀ (z : RateTwoClockSpace × (ℕ → Choice)) (hg : GoodRateTwoGaps z.1) {s : ℝ}
+  {k : ℕ}, z ∈ quenchedStraddle s k → (goodJumpClock z.1 hg).count s = k
+'SquareIce.FullPlaneWalk.DeterministicTime.goodJumpClock_count_eq_of_quenchedStraddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+continuousCorrectedProcess_eq_completedJump_add_unfinishedCorrection : ∀ (z : RateTwoClockSpace × (ℕ → Choice))
+  (hg : GoodRateTwoGaps z.1) (i : SquareIce.InfiniteVolume.Axis) (F : BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ} {k : ℕ},
+  z ∈ quenchedStraddle s k →
+    continuousCorrectedProcess (goodJumpClock z.1 hg) i F ω start z.2 s =
+      completedJumpRawProcess i F ω start (k + 1) z + unfinishedStraddleCorrection i F ω start s k z
+'SquareIce.FullPlaneWalk.DeterministicTime.continuousCorrectedProcess_eq_completedJump_add_unfinishedCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

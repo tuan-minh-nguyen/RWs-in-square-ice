@@ -1,0 +1,389 @@
+@SquareIce.ComponentBandBridge.measure_componentRadiusTop_gt_le_of_tendsto_of_eventual_bound.{u_1} : ∀ {ι : Type u_1}
+  {l : Filter.{u_1} ι} [@Filter.NeBot.{u_1} ι l]
+  {μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment}
+  {μs :
+    ι →
+      @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment},
+  @Filter.Tendsto.{u_1, 0} ι
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      μs l
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        μ) →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.OddFace seed →
+        ∀ (L : Real) (q : ENNReal),
+          @Filter.Eventually.{u_1} ι
+              (fun i =>
+                @LE.le.{0} ENNReal ENNReal.instLE
+                  (@DFunLike.coe.{1, 1, 1}
+                    (@MeasureTheory.Measure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                    (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment (μs i))
+                    (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                      @LT.lt.{0} ENNReal
+                        (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+                        (ENNReal.ofReal L)
+                        (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+                  q)
+              l →
+            @LE.le.{0} ENNReal ENNReal.instLE
+              (@DFunLike.coe.{1, 1, 1}
+                (@MeasureTheory.Measure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment μ)
+                (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                  @LT.lt.{0} ENNReal
+                    (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+                    (ENNReal.ofReal L)
+                    (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+              q
+@SquareIce.ComponentBandBridge.ae_finiteComponent_of_tendsto_of_eventually_eventual_vanishing_tail_bound.{u_1} : ∀
+  {ι : Type u_1} {l : Filter.{u_1} ι} [@Filter.NeBot.{u_1} ι l]
+  {μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment}
+  {μs :
+    ι →
+      @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment},
+  @Filter.Tendsto.{u_1, 0} ι
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      μs l
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        μ) →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.OddFace seed →
+        ∀ (q : Real → ENNReal),
+          @Filter.Tendsto.{0, 0} Real ENNReal q (@Filter.atTop.{0} Real Real.instPreorder)
+              (@nhds.{0} ENNReal ENNReal.instTopologicalSpace
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))) →
+            @Filter.Eventually.{0} Real
+                (fun L =>
+                  @Filter.Eventually.{u_1} ι
+                    (fun i =>
+                      @LE.le.{0} ENNReal ENNReal.instLE
+                        (@DFunLike.coe.{1, 1, 1}
+                          (@MeasureTheory.Measure.{0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                          (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                          (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment (μs i))
+                          (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                            @LT.lt.{0} ENNReal
+                              (@Preorder.toLT.{0} ENNReal
+                                (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+                              (ENNReal.ofReal L)
+                              (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+                        (q L))
+                    l)
+                (@Filter.atTop.{0} Real Real.instPreorder) →
+              @Filter.Eventually.{0} SquareIce.Environment
+                (fun ω => SquareIce.ComponentBandBridge.FiniteComponentAt seed ω)
+                (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                  (@MeasureTheory.Measure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  ⋯
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment μ))
+SquareIce.TorusLimit.positiveBoundaryFiniteVolumeProbabilityMeasure : (n : Nat) →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] →
+    (B : Set.{0} (SquareIce.Environment.Torus.Vertex n)) →
+      [Nonempty.{1} (@SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n inst B)] →
+        @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+SquareIce.TorusLimit.coe_positiveBoundaryFiniteVolumeProbabilityMeasure : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (B : Set.{0} (SquareIce.Environment.Torus.Vertex n))
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n inst B)],
+  @Eq.{1} (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (@SquareIce.TorusLimit.positiveBoundaryFiniteVolumeProbabilityMeasure n inst B inst_1))
+    (@SquareIce.TorusLimit.positiveBoundaryFiniteVolumeMeasure n inst B inst_1)
+@SquareIce.TorusLimit.measure_componentRadiusTop_gt_le_of_tendsto_wired_of_eventual_arm_bound.{u_1} : ∀ {ι : Type u_1}
+  {l : Filter.{u_1} ι} [@Filter.NeBot.{u_1} ι l] (n : ι → Nat)
+  [inst : ∀ (i : ι), @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) (n i)]
+  (B : (i : ι) → Set.{0} (SquareIce.Environment.Torus.Vertex (n i)))
+  [inst_1 : ∀ (i : ι), Nonempty.{1} (@SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment (n i) ⋯ (B i))]
+  (μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment),
+  @Filter.Tendsto.{u_1, 0} ι
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      (fun i => @SquareIce.TorusLimit.positiveBoundaryFiniteVolumeProbabilityMeasure (n i) ⋯ (B i) ⋯) l
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        μ) →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.OddFace seed →
+        ∀ {L : Real},
+          @LE.le.{0} Real Real.instLE
+              (@OfNat.ofNat.{0} Real (nat_lit 64) (@instOfNatAtLeastTwo.{0} Real (nat_lit 64) Real.instNatCast ⋯)) L →
+            ∀ (q : Real),
+              @Filter.Eventually.{u_1} ι
+                  (fun i =>
+                    @LE.le.{0} Real Real.instLE
+                      (@MeasureTheory.integral.{0, 0}
+                        (@SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment (n i) ⋯ (B i)) Real
+                        Real.normedAddCommGroup
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                        (@SquareIce.TorusLimit.positiveBoundaryZeroWindingMeasurableSpace (n i) ⋯ (B i))
+                        (@SquareIce.TorusLimit.positiveBoundaryZeroWindingMeasure (n i) ⋯ (B i) ⋯) fun ω =>
+                        @ite.{1} Real
+                          (@SquareIce.TorusLimit.AbsoluteCutArmTail (n i) seed
+                            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) L
+                              (@OfNat.ofNat.{0} Real (nat_lit 8)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+                            (@OfNat.ofNat.{0} Real (nat_lit 4)
+                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                            (@SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight (n i) ⋯ (B i) ω))
+                          (SquareIce.TorusLimit.eventualArmLimitPropDecidable
+                            (@SquareIce.TorusLimit.AbsoluteCutArmTail (n i) seed
+                              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) L
+                                (@OfNat.ofNat.{0} Real (nat_lit 8)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+                              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                              (@SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight (n i) ⋯ (B i) ω)))
+                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                      q)
+                  l →
+                @LE.le.{0} ENNReal ENNReal.instLE
+                  (@DFunLike.coe.{1, 1, 1}
+                    (@MeasureTheory.Measure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                    (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment μ)
+                    (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                      @LT.lt.{0} ENNReal
+                        (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+                        (ENNReal.ofReal L)
+                        (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+                  (ENNReal.ofReal q)
+@SquareIce.TorusLimit.ae_finiteComponent_of_tendsto_wired_of_eventual_vanishing_arm_bound.{u_1} : ∀ {ι : Type u_1}
+  {l : Filter.{u_1} ι} [@Filter.NeBot.{u_1} ι l] (n : ι → Nat)
+  [inst : ∀ (i : ι), @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) (n i)]
+  (B : (i : ι) → Set.{0} (SquareIce.Environment.Torus.Vertex (n i)))
+  [inst_1 : ∀ (i : ι), Nonempty.{1} (@SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment (n i) ⋯ (B i))]
+  (μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment),
+  @Filter.Tendsto.{u_1, 0} ι
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      (fun i => @SquareIce.TorusLimit.positiveBoundaryFiniteVolumeProbabilityMeasure (n i) ⋯ (B i) ⋯) l
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        μ) →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.OddFace seed →
+        ∀ (q : Real → Real),
+          @Filter.Tendsto.{0, 0} Real ENNReal (fun L => ENNReal.ofReal (q L)) (@Filter.atTop.{0} Real Real.instPreorder)
+              (@nhds.{0} ENNReal ENNReal.instTopologicalSpace
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))) →
+            @Filter.Eventually.{0} Real
+                (fun L =>
+                  @Filter.Eventually.{u_1} ι
+                    (fun i =>
+                      @LE.le.{0} Real Real.instLE
+                        (@MeasureTheory.integral.{0, 0}
+                          (@SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment (n i) ⋯ (B i)) Real
+                          Real.normedAddCommGroup
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                          (@SquareIce.TorusLimit.positiveBoundaryZeroWindingMeasurableSpace (n i) ⋯ (B i))
+                          (@SquareIce.TorusLimit.positiveBoundaryZeroWindingMeasure (n i) ⋯ (B i) ⋯) fun ω =>
+                          @ite.{1} Real
+                            (@SquareIce.TorusLimit.AbsoluteCutArmTail (n i) seed
+                              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) L
+                                (@OfNat.ofNat.{0} Real (nat_lit 8)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+                              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                              (@SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight (n i) ⋯ (B i) ω))
+                            (SquareIce.TorusLimit.eventualArmLimitPropDecidable
+                              (@SquareIce.TorusLimit.AbsoluteCutArmTail (n i) seed
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) L
+                                  (@OfNat.ofNat.{0} Real (nat_lit 8)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+                                (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                (@SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight (n i) ⋯ (B i) ω)))
+                            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                        (q L))
+                    l)
+                (@Filter.atTop.{0} Real Real.instPreorder) →
+              @Filter.Eventually.{0} SquareIce.Environment
+                (fun ω => SquareIce.ComponentBandBridge.FiniteComponentAt seed ω)
+                (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                  (@MeasureTheory.Measure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                  ⋯
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment μ))
+@SquareIce.TorusLimit.measure_componentRadiusTop_gt_le_DKKLM_of_tendsto_wired_of_eventual_arm_bound.{u_1} : ∀
+  {ι : Type u_1} {l : Filter.{u_1} ι} [@Filter.NeBot.{u_1} ι l] (n : ι → Nat)
+  [inst : ∀ (i : ι), @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) (n i)]
+  (B : (i : ι) → Set.{0} (SquareIce.Environment.Torus.Vertex (n i)))
+  [inst_1 : ∀ (i : ι), Nonempty.{1} (@SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment (n i) ⋯ (B i))]
+  (μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment),
+  @Filter.Tendsto.{u_1, 0} ι
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      (fun i => @SquareIce.TorusLimit.positiveBoundaryFiniteVolumeProbabilityMeasure (n i) ⋯ (B i) ⋯) l
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        μ) →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.OddFace seed →
+        ∀ {L : Real},
+          @LE.le.{0} Real Real.instLE
+              (@OfNat.ofNat.{0} Real (nat_lit 64) (@instOfNatAtLeastTwo.{0} Real (nat_lit 64) Real.instNatCast ⋯)) L →
+            ∀ (β : Real),
+              @Filter.Eventually.{u_1} ι
+                  (fun i =>
+                    @LE.le.{0} Real Real.instLE
+                      (@MeasureTheory.integral.{0, 0}
+                        (@SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment (n i) ⋯ (B i)) Real
+                        Real.normedAddCommGroup
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                        (@SquareIce.TorusLimit.positiveBoundaryZeroWindingMeasurableSpace (n i) ⋯ (B i))
+                        (@SquareIce.TorusLimit.positiveBoundaryZeroWindingMeasure (n i) ⋯ (B i) ⋯) fun ω =>
+                        @ite.{1} Real
+                          (@SquareIce.TorusLimit.AbsoluteCutArmTail (n i) seed
+                            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) L
+                              (@OfNat.ofNat.{0} Real (nat_lit 8)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+                            (@OfNat.ofNat.{0} Real (nat_lit 4)
+                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                            (@SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight (n i) ⋯ (B i) ω))
+                          (SquareIce.TorusLimit.eventualArmLimitPropDecidable
+                            (@SquareIce.TorusLimit.AbsoluteCutArmTail (n i) seed
+                              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) L
+                                (@OfNat.ofNat.{0} Real (nat_lit 8)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+                              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                              (@SquareIce.TorusLimit.positiveBoundaryAbsoluteHeight (n i) ⋯ (B i) ω)))
+                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                            (@OfNat.ofNat.{0} Real (nat_lit 32)
+                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                            L)
+                          β)))
+                  l →
+                @LE.le.{0} ENNReal ENNReal.instLE
+                  (@DFunLike.coe.{1, 1, 1}
+                    (@MeasureTheory.Measure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                    (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment μ)
+                    (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                      @LT.lt.{0} ENNReal
+                        (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+                        (ENNReal.ofReal L)
+                        (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+                  (ENNReal.ofReal
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                      (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                          (@OfNat.ofNat.{0} Real (nat_lit 32)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 32) Real.instNatCast ⋯))
+                          L)
+                        β)))
+'SquareIce.ComponentBandBridge.measure_componentRadiusTop_gt_le_of_tendsto_of_eventual_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.ComponentBandBridge.ae_finiteComponent_of_tendsto_of_eventually_eventual_vanishing_tail_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.positiveBoundaryFiniteVolumeProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.coe_positiveBoundaryFiniteVolumeProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.measure_componentRadiusTop_gt_le_of_tendsto_wired_of_eventual_arm_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.ae_finiteComponent_of_tendsto_wired_of_eventual_vanishing_arm_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.measure_componentRadiusTop_gt_le_DKKLM_of_tendsto_wired_of_eventual_arm_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

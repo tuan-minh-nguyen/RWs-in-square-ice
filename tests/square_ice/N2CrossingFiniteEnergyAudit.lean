@@ -1,0 +1,10 @@
+import SquareIce.Components.N2CrossingFiniteEnergy
+open SquareIce.CrossingFirstMoment.TwoTorus
+#print axioms height_eq_generic
+#print axioms height_eq_pattern
+#print axioms card_torusHeightTwo
+#print axioms card_center_zero
+#print axioms hasPlusBranching_two
+#print axioms zeroWinding_two_leftBoundaryPlusBranching
+#print axioms zeroWinding_two_expect_alternating_le_one_sub_inv_pow
+#print axioms zeroWinding_two_expect_alternating_lt_one

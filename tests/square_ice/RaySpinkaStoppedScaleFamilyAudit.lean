@@ -1,0 +1,65 @@
+import SquareIce.Probability.RaySpinkaStoppedScaleFamily
+
+open scoped BigOperators ENNReal
+open MeasureTheory ProbabilityTheory
+open SquareIce.RaySpinka
+
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @StoppedLossScale
+#check @stoppedScaleVertex
+#check @stoppedScaleModel
+#check @StoppedScaleEvent
+#check @StoppedScaleFiber
+#check @stoppedScaleObservationEmbedding
+#check @stoppedScaleStoppingBranch
+#check @stoppedScaleStoppingBranch_adaptive
+#check @stoppedScaleEvent_saturated
+#check @stoppedScaleConditionalLaw
+#check @stoppedScaleFiniteLaw
+#check @stoppedScaleResampledSecondLoss
+#check @stoppedScaleStoppedDomain
+#check @stoppedScaleParentRadius
+#check @stoppedScaleFirstRadius
+#check @stoppedScaleSecondRadius
+#check @stoppedScaleResampledSecondLoss_of_event
+#check @stoppedScale_secondTransition_distinct
+#check @stoppedScale_secondTransition_dyadicLoss
+#check @stoppedScaleStoppedDomain_of_event
+#check @stoppedScaleConditionalLaw_eq_map
+#check @stoppedScaleFiniteLaw_event_mass_pos
+#check @stoppedScaleFiniteLaw_secondLoss_pos
+#check @stoppedScaleConditionalLaw_secondLoss_pos
+#check @stoppedScaleBase
+#check @stoppedScaleVariant
+#check @stoppedScaleBase_ne_variant
+#check @stoppedScaleBase_variant_sameStoppedObservation
+#check @stoppedScaleStoppingBranch_nonconstant
+#check @uniformStoppedFiberMap_apply
+#check @stoppedScaleConditionalLaw_base_apply
+#check @stoppedScaleConditionalLaw_variant_apply
+#check @stoppedScaleConditionalLaw_two_positive_loss_extensions
+
+#print axioms stoppedScaleStoppingBranch_adaptive
+#print axioms stoppedScaleEvent_saturated
+#print axioms stoppedScaleConditionalLaw
+#print axioms stoppedScaleFiniteLaw
+#print axioms stoppedScaleResampledSecondLoss
+#print axioms stoppedScaleResampledSecondLoss_of_event
+#print axioms stoppedScale_secondTransition_distinct
+#print axioms stoppedScale_secondTransition_dyadicLoss
+#print axioms stoppedScaleStoppedDomain_of_event
+#print axioms stoppedScaleConditionalLaw_eq_map
+#print axioms stoppedScaleFiniteLaw_event_mass_pos
+#print axioms stoppedScaleFiniteLaw_secondLoss_pos
+#print axioms stoppedScaleConditionalLaw_secondLoss_pos
+#print axioms stoppedScaleBase
+#print axioms stoppedScaleVariant
+#print axioms stoppedScaleBase_ne_variant
+#print axioms stoppedScaleBase_variant_sameStoppedObservation
+#print axioms stoppedScaleStoppingBranch_nonconstant
+#print axioms uniformStoppedFiberMap_apply
+#print axioms stoppedScaleConditionalLaw_base_apply
+#print axioms stoppedScaleConditionalLaw_variant_apply
+#print axioms stoppedScaleConditionalLaw_two_positive_loss_extensions

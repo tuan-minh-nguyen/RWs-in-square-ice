@@ -1,0 +1,158 @@
+@SquareIce.Analysis.DissipativeSkewPair.dualSkewEnergy : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℂ E] →
+      [inst_2 : CompleteSpace E] → SquareIce.Analysis.DissipativeSkewPair E → {lambda : ℝ} → 0 < lambda → E → ℝ
+@SquareIce.Analysis.DissipativeSkewPair.dualSkewEnergy_nonneg : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E] (P : SquareIce.Analysis.DissipativeSkewPair E)
+  {lambda : ℝ} (hlambda : 0 < lambda) (V : E), 0 ≤ P.dualSkewEnergy hlambda V
+@SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sq_div_add_dualSkewEnergy_le_resolventQuadratic : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (P : SquareIce.Analysis.DissipativeSkewPair E) {lambda : ℝ} (hlambda : 0 < lambda) (V : E),
+  P.hMinusEnergy hlambda V ^ 2 / (P.hMinusEnergy hlambda V + P.dualSkewEnergy hlambda V) ≤
+    P.resolventQuadratic hlambda V
+@SquareIce.Analysis.DissipativeSkewPair.sqrt_dualEnergy_div_le_resolventQuadratic : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (P : SquareIce.Analysis.DissipativeSkewPair E) {lambda : ℝ} (hlambda : 0 < lambda) (V : E) {K : ℝ},
+  0 ≤ K →
+    1 ≤ P.hMinusEnergy hlambda V →
+      P.dualSkewEnergy hlambda V ≤ K * P.hMinusEnergy hlambda V * √(P.hMinusEnergy hlambda V) →
+        √(P.hMinusEnergy hlambda V) / (1 + K) ≤ P.resolventQuadratic hlambda V
+@SquareIce.Analysis.SpectralWindow.resolventSum : {Θ : Type u_1} → Finset Θ → ℝ → (Θ → ℝ) → (Θ → ℝ) → ℝ
+@SquareIce.Analysis.SpectralWindow.resolventSum_nonneg : ∀ {Θ : Type u_1} (T : Finset Θ) {mu : ℝ},
+  0 < mu →
+    ∀ (Lambda w : Θ → ℝ),
+      (∀ θ ∈ T, 0 ≤ Lambda θ) → (∀ θ ∈ T, 0 ≤ w θ) → 0 ≤ SquareIce.Analysis.SpectralWindow.resolventSum T mu Lambda w
+@SquareIce.Analysis.SpectralWindow.inv_mul_bandMass_le_resolventSum : ∀ {Θ : Type u_1} (S T : Finset Θ),
+  S ⊆ T →
+    ∀ {mu kappa : ℝ},
+      0 < mu →
+        0 ≤ kappa →
+          ∀ (Lambda w : Θ → ℝ),
+            (∀ θ ∈ T, 0 ≤ Lambda θ) →
+              (∀ θ ∈ T, 0 ≤ w θ) →
+                (∀ θ ∈ S, Lambda θ ≤ kappa * mu) →
+                  ((1 + kappa) * mu)⁻¹ * ∑ θ ∈ S, w θ ≤ SquareIce.Analysis.SpectralWindow.resolventSum T mu Lambda w
+@SquareIce.Analysis.SpectralWindow.resolventSum_le_low_div_add_high_inverse : ∀ {Θ : Type u_1} (T : Finset Θ) {mu : ℝ},
+  0 < mu →
+    ∀ (Lambda w : Θ → ℝ),
+      (∀ θ ∈ T, 0 ≤ Lambda θ) →
+        (∀ θ ∈ T, 0 ≤ w θ) →
+          SquareIce.Analysis.SpectralWindow.resolventSum T mu Lambda w ≤
+            ∑ θ ∈ T with Lambda θ ≤ mu, w θ / mu + ∑ θ ∈ T with ¬Lambda θ ≤ mu, w θ / Lambda θ
+@SquareIce.Analysis.SpectralWindow.resolventSum_sandwich_of_mass_windows : ∀ {Θ : Type u_1} (S T : Finset Θ),
+  S ⊆ T →
+    ∀ {mu kappa L c C C' : ℝ},
+      0 < mu →
+        0 ≤ kappa →
+          ∀ (Lambda w : Θ → ℝ),
+            (∀ θ ∈ T, 0 ≤ Lambda θ) →
+              (∀ θ ∈ T, 0 ≤ w θ) →
+                (∀ θ ∈ S, Lambda θ ≤ kappa * mu) →
+                  c * L * mu ≤ ∑ θ ∈ S, w θ →
+                    ∑ θ ∈ T with Lambda θ ≤ mu, w θ ≤ C * L * mu →
+                      ∑ θ ∈ T with ¬Lambda θ ≤ mu, w θ / Lambda θ ≤ C' * L →
+                        c / (1 + kappa) * L ≤ SquareIce.Analysis.SpectralWindow.resolventSum T mu Lambda w ∧
+                          SquareIce.Analysis.SpectralWindow.resolventSum T mu Lambda w ≤ (C + C') * L
+SquareIce.InfiniteVolume.StationaryModel.dualEnergy_sq_div_add_dualSkewEnergy_le_massiveResponse : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda : ℝ} (hlambda : 0 < lambda) (V : ↥D.H),
+  2 *
+      (D.dissipativeSkewPair.hMinusEnergy hlambda V ^ 2 /
+        (D.dissipativeSkewPair.hMinusEnergy hlambda V + D.dissipativeSkewPair.dualSkewEnergy hlambda V)) ≤
+    D.massiveResponse hlambda V
+SquareIce.InfiniteVolume.StationaryModel.sqrt_dualEnergy_div_le_massiveResponse : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda : ℝ} (hlambda : 0 < lambda) (V : ↥D.H) {K : ℝ},
+  0 ≤ K →
+    1 ≤ D.dissipativeSkewPair.hMinusEnergy hlambda V →
+      D.dissipativeSkewPair.dualSkewEnergy hlambda V ≤
+          K * D.dissipativeSkewPair.hMinusEnergy hlambda V * √(D.dissipativeSkewPair.hMinusEnergy hlambda V) →
+        2 * √(D.dissipativeSkewPair.hMinusEnergy hlambda V) / (1 + K) ≤ D.massiveResponse hlambda V
+SquareIce.InfiniteVolume.StationaryModel.sqrt_mul_le_massiveResponse_of_dualEnergy : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda : ℝ} (hlambda : 0 < lambda) (V : ↥D.H) {c L K : ℝ},
+  0 ≤ c →
+    0 ≤ L →
+      0 ≤ K →
+        1 ≤ D.dissipativeSkewPair.hMinusEnergy hlambda V →
+          c * L ≤ D.dissipativeSkewPair.hMinusEnergy hlambda V →
+            D.dissipativeSkewPair.dualSkewEnergy hlambda V ≤
+                K * D.dissipativeSkewPair.hMinusEnergy hlambda V * √(D.dissipativeSkewPair.hMinusEnergy hlambda V) →
+              2 * √c / (1 + K) * √L ≤ D.massiveResponse hlambda V
+SquareIce.InfiniteVolume.StationaryModel.sqrt_mul_le_massiveResponseTrace_of_dualEnergy : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda : ℝ} (hlambda : 0 < lambda) {c L K : ℝ},
+  0 ≤ c →
+    0 ≤ L →
+      0 ≤ K →
+        (∀ (i : SquareIce.InfiniteVolume.Axis), 1 ≤ D.dissipativeSkewPair.hMinusEnergy hlambda (D.phi i)) →
+          (∀ (i : SquareIce.InfiniteVolume.Axis), c * L ≤ D.dissipativeSkewPair.hMinusEnergy hlambda (D.phi i)) →
+            (∀ (i : SquareIce.InfiniteVolume.Axis),
+                D.dissipativeSkewPair.dualSkewEnergy hlambda (D.phi i) ≤
+                  K * D.dissipativeSkewPair.hMinusEnergy hlambda (D.phi i) *
+                    √(D.dissipativeSkewPair.hMinusEnergy hlambda (D.phi i))) →
+              2 + 4 * √c / (1 + K) * √L ≤ SquareIce.FullPlaneWalk.massiveResponseTrace D hlambda
+SquareIce.InfiniteVolume.StationaryModel.massiveResponse_le_two_mul_resolventSum : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {Θ : Type u_1} {lambda : ℝ} (hlambda : 0 < lambda) (V : ↥D.H)
+  (T : Finset Θ) (Lambda w : Θ → ℝ),
+  D.dissipativeSkewPair.hMinusEnergy hlambda V = SquareIce.Analysis.SpectralWindow.resolventSum T lambda Lambda w →
+    D.massiveResponse hlambda V ≤ 2 * SquareIce.Analysis.SpectralWindow.resolventSum T lambda Lambda w
+SquareIce.InfiniteVolume.StationaryModel.sqrt_log_le_massiveResponse_of_spectralWindow : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {Θ : Type u_1} {lambda : ℝ} (hlambda : 0 < lambda),
+  lambda ≤ 1 →
+    ∀ (i : SquareIce.InfiniteVolume.Axis) (S T : Finset Θ),
+      S ⊆ T →
+        ∀ {kappa c C C' K : ℝ},
+          0 ≤ kappa →
+            0 ≤ c →
+              0 ≤ K →
+                ∀ (Lambda w : Θ → ℝ),
+                  (∀ θ ∈ T, 0 ≤ Lambda θ) →
+                    (∀ θ ∈ T, 0 ≤ w θ) →
+                      (∀ θ ∈ S, Lambda θ ≤ kappa * lambda) →
+                        c * Real.log lambda⁻¹ * lambda ≤ ∑ θ ∈ S, w θ →
+                          ∑ θ ∈ T with Lambda θ ≤ lambda, w θ ≤ C * Real.log lambda⁻¹ * lambda →
+                            ∑ θ ∈ T with ¬Lambda θ ≤ lambda, w θ / Lambda θ ≤ C' * Real.log lambda⁻¹ →
+                              D.dissipativeSkewPair.hMinusEnergy hlambda (D.phi i) =
+                                  SquareIce.Analysis.SpectralWindow.resolventSum T lambda Lambda w →
+                                1 ≤ c / (1 + kappa) * Real.log lambda⁻¹ →
+                                  D.dissipativeSkewPair.dualSkewEnergy hlambda (D.phi i) ≤
+                                      K * D.dissipativeSkewPair.hMinusEnergy hlambda (D.phi i) *
+                                        √(D.dissipativeSkewPair.hMinusEnergy hlambda (D.phi i)) →
+                                    2 * √(c / (1 + kappa)) / (1 + K) * √(Real.log lambda⁻¹) ≤
+                                      D.massiveResponse hlambda (D.phi i)
+'SquareIce.Analysis.DissipativeSkewPair.dualSkewEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Analysis.DissipativeSkewPair.dualSkewEnergy_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.DissipativeSkewPair.dualEnergy_sq_div_add_dualSkewEnergy_le_resolventQuadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.DissipativeSkewPair.sqrt_dualEnergy_div_le_resolventQuadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.SpectralWindow.resolventSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Analysis.SpectralWindow.resolventSum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Analysis.SpectralWindow.inv_mul_bandMass_le_resolventSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.SpectralWindow.resolventSum_le_low_div_add_high_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.SpectralWindow.resolventSum_sandwich_of_mass_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.dualEnergy_sq_div_add_dualSkewEnergy_le_massiveResponse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.sqrt_dualEnergy_div_le_massiveResponse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.sqrt_mul_le_massiveResponse_of_dualEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.sqrt_mul_le_massiveResponseTrace_of_dualEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.massiveResponse_le_two_mul_resolventSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.sqrt_log_le_massiveResponse_of_spectralWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

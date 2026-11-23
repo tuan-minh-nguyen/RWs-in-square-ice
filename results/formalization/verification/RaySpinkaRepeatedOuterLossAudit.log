@@ -1,0 +1,165 @@
+SquareIce.RaySpinka.repeatedConeHeight_isHeight : ∀ (R : ℕ),
+  SquareIce.IsHeight (SquareIce.RaySpinka.repeatedConeHeight R)
+'SquareIce.RaySpinka.repeatedConeHeight_isHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.repeated_enclosed_subset_of_circuit_mem : ∀ {n : ℕ},
+  0 < n →
+    ∀ {δ : SquareIce.RaySpinka.LoopGeometry 0},
+      (∀ z ∈ δ.circuit, z ∈ SquareIce.RaySpinka.repeatedCircuit n) → δ.enclosed ⊆ SquareIce.RaySpinka.diamond n
+'SquareIce.RaySpinka.repeated_enclosed_subset_of_circuit_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.repeated_next_of_agrees : ∀ {n : ℕ},
+  0 < n →
+    n + 2 ≤ 10 →
+      ∀ {h : ℤ × ℤ → ℤ},
+        SquareIce.RaySpinka.RepeatedConeAgreement h →
+          ∀ {mid : SquareIce.RaySpinka.EssentialLoopDatum h 0},
+            mid.certificate.enclosed = SquareIce.RaySpinka.diamond (n + 2) →
+              mid.height = 10 - ↑n - 2 →
+                (10 - ↑n - 2) % 2 = 0 →
+                  ∃ γ,
+                    SquareIce.RaySpinka.genuineOutermostEssentialGeometry? mid = some γ ∧
+                      γ.enclosed = SquareIce.RaySpinka.diamond n ∧ γ.circuitHeight h = 10 - ↑n
+'SquareIce.RaySpinka.repeated_next_of_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeated_genuineEssentialTrace_four : ∀ (h : ℤ × ℤ → ℤ)
+  (hh : SquareIce.RaySpinka.RepeatedConeAgreement h),
+  ∃ a b c d,
+    SquareIce.RaySpinka.genuineEssentialTrace 4 (SquareIce.RaySpinka.repeatedConeParentOf h hh) = [a, b, c, d] ∧
+      a.certificate.enclosed = SquareIce.RaySpinka.diamond 8 ∧
+        b.certificate.enclosed = SquareIce.RaySpinka.diamond 6 ∧
+          c.certificate.enclosed = SquareIce.RaySpinka.diamond 4 ∧
+            d.certificate.enclosed = SquareIce.RaySpinka.diamond 2 ∧
+              a.height = 2 ∧ b.height = 4 ∧ c.height = 6 ∧ d.height = 8
+'SquareIce.RaySpinka.repeated_genuineEssentialTrace_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeated_genuineDomainTrace_four : ∀ (h : ℤ × ℤ → ℤ)
+  (hh : SquareIce.RaySpinka.RepeatedConeAgreement h),
+  SquareIce.RaySpinka.genuineDomainTrace 4 (SquareIce.RaySpinka.repeatedConeParentOf h hh) =
+    [SquareIce.RaySpinka.diamond 8, SquareIce.RaySpinka.diamond 6, SquareIce.RaySpinka.diamond 4,
+      SquareIce.RaySpinka.diamond 2]
+'SquareIce.RaySpinka.repeated_genuineDomainTrace_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeated_genuineEssentialTrace : ∀ (h : ℤ × ℤ → ℤ)
+  (hh : SquareIce.RaySpinka.RepeatedConeAgreement h),
+  SquareIce.RaySpinka.genuineEssentialTrace 4 (SquareIce.RaySpinka.repeatedConeParentOf h hh) =
+    [SquareIce.RaySpinka.repeatedFirstOf h hh, SquareIce.RaySpinka.repeatedSecondOf h hh,
+      SquareIce.RaySpinka.repeatedThirdOf h hh, SquareIce.RaySpinka.repeatedFourthOf h hh]
+'SquareIce.RaySpinka.repeated_genuineEssentialTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeated_children_spec : ∀ (h : ℤ × ℤ → ℤ) (hh : SquareIce.RaySpinka.RepeatedConeAgreement h),
+  (SquareIce.RaySpinka.repeatedFirstOf h hh).certificate.enclosed = SquareIce.RaySpinka.diamond 8 ∧
+    (SquareIce.RaySpinka.repeatedSecondOf h hh).certificate.enclosed = SquareIce.RaySpinka.diamond 6 ∧
+      (SquareIce.RaySpinka.repeatedThirdOf h hh).certificate.enclosed = SquareIce.RaySpinka.diamond 4 ∧
+        (SquareIce.RaySpinka.repeatedFourthOf h hh).certificate.enclosed = SquareIce.RaySpinka.diamond 2 ∧
+          (SquareIce.RaySpinka.repeatedFirstOf h hh).height = 2 ∧
+            (SquareIce.RaySpinka.repeatedSecondOf h hh).height = 4 ∧
+              (SquareIce.RaySpinka.repeatedThirdOf h hh).height = 6 ∧
+                (SquareIce.RaySpinka.repeatedFourthOf h hh).height = 8
+'SquareIce.RaySpinka.repeated_children_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedFirstScaleLoss_eq_zero : ∀ (h : ℤ × ℤ → ℤ)
+  (hh : SquareIce.RaySpinka.RepeatedConeAgreement h), SquareIce.RaySpinka.repeatedFirstScaleLoss h hh = 0
+'SquareIce.RaySpinka.repeatedFirstScaleLoss_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedSecondScaleLoss_eq_one : ∀ (h : ℤ × ℤ → ℤ)
+  (hh : SquareIce.RaySpinka.RepeatedConeAgreement h), SquareIce.RaySpinka.repeatedSecondScaleLoss h hh = 1
+'SquareIce.RaySpinka.repeatedSecondScaleLoss_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedThirdScaleLoss_eq_zero : ∀ (h : ℤ × ℤ → ℤ)
+  (hh : SquareIce.RaySpinka.RepeatedConeAgreement h), SquareIce.RaySpinka.repeatedThirdScaleLoss h hh = 0
+'SquareIce.RaySpinka.repeatedThirdScaleLoss_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedFourthScaleLoss_eq_one : ∀ (h : ℤ × ℤ → ℤ)
+  (hh : SquareIce.RaySpinka.RepeatedConeAgreement h), SquareIce.RaySpinka.repeatedFourthScaleLoss h hh = 1
+'SquareIce.RaySpinka.repeatedFourthScaleLoss_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedScaleLosses_sum_eq_two : ∀ (h : ℤ × ℤ → ℤ)
+  (hh : SquareIce.RaySpinka.RepeatedConeAgreement h),
+  SquareIce.RaySpinka.repeatedFirstScaleLoss h hh + SquareIce.RaySpinka.repeatedSecondScaleLoss h hh +
+        SquareIce.RaySpinka.repeatedThirdScaleLoss h hh +
+      SquareIce.RaySpinka.repeatedFourthScaleLoss h hh =
+    2
+'SquareIce.RaySpinka.repeatedScaleLosses_sum_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedLossStoppingBranch_adaptive : SquareIce.RaySpinka.AdaptiveObservationRule
+  SquareIce.RaySpinka.repeatedLossObservationEmbedding SquareIce.RaySpinka.repeatedLossStoppingBranch
+'SquareIce.RaySpinka.repeatedLossStoppingBranch_adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedLossEvent_saturated : SquareIce.RaySpinka.SaturatedAdaptiveEvent
+  SquareIce.RaySpinka.repeatedLossObservationEmbedding SquareIce.RaySpinka.repeatedLossStoppingBranch
+  SquareIce.RaySpinka.RepeatedLossEvent
+'SquareIce.RaySpinka.repeatedLossEvent_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedLoss_two_extensions : SquareIce.RaySpinka.repeatedLossVariantColoring ≠
+    SquareIce.RaySpinka.repeatedLossBaseColoring ∧
+  SquareIce.RaySpinka.FiniteColoringModel.restrict (SquareIce.RaySpinka.repeatedLossObservationEmbedding false)
+      ↑SquareIce.RaySpinka.repeatedLossVariantColoring =
+    SquareIce.RaySpinka.FiniteColoringModel.restrict (SquareIce.RaySpinka.repeatedLossObservationEmbedding false)
+      ↑SquareIce.RaySpinka.repeatedLossBaseColoring
+'SquareIce.RaySpinka.repeatedLoss_two_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedLossStoppedResampling_conditional : SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw
+    SquareIce.RaySpinka.repeatedLossObservationEmbedding SquareIce.RaySpinka.repeatedLossStoppingBranch
+    SquareIce.RaySpinka.RepeatedLossEvent =
+  PMF.map (fun c => ↑c) SquareIce.RaySpinka.repeatedLossUniformLaw
+'SquareIce.RaySpinka.repeatedLossStoppedResampling_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.repeatedLoss_event_mass_pos : 0 <
+  (SquareIce.RaySpinka.squareLatticeUniformLaw (SquareIce.RaySpinka.diamond 12) ⋯).toOuterMeasure
+    {c | SquareIce.RaySpinka.RepeatedLossEvent c}
+'SquareIce.RaySpinka.repeatedLoss_event_mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedLossVariantHeight_isHeight : SquareIce.IsHeight
+  SquareIce.RaySpinka.repeatedLossVariantHeight
+'SquareIce.RaySpinka.repeatedLossVariantHeight_isHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedLossVariantHeight_agrees : SquareIce.RaySpinka.RepeatedConeAgreement
+  SquareIce.RaySpinka.repeatedLossVariantHeight
+'SquareIce.RaySpinka.repeatedLossVariantHeight_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedLossVariant_genuineEssentialTrace_four : ∃ a b c d,
+  SquareIce.RaySpinka.genuineEssentialTrace 4
+        (SquareIce.RaySpinka.repeatedConeParentOf SquareIce.RaySpinka.repeatedLossVariantHeight
+          SquareIce.RaySpinka.repeatedLossVariantHeight_agrees) =
+      [a, b, c, d] ∧
+    a.certificate.enclosed = SquareIce.RaySpinka.diamond 8 ∧
+      b.certificate.enclosed = SquareIce.RaySpinka.diamond 6 ∧
+        c.certificate.enclosed = SquareIce.RaySpinka.diamond 4 ∧
+          d.certificate.enclosed = SquareIce.RaySpinka.diamond 2 ∧
+            a.height = 2 ∧ b.height = 4 ∧ c.height = 6 ∧ d.height = 8
+'SquareIce.RaySpinka.repeatedLossVariant_genuineEssentialTrace_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.repeatedLoss_genuineEssentialTrace : ∀ (c : { c // SquareIce.RaySpinka.RepeatedLossEvent c }),
+  SquareIce.RaySpinka.genuineEssentialTrace 4
+      (SquareIce.RaySpinka.repeatedConeParentOf (SquareIce.RaySpinka.repeatedLossHeight c) ⋯) =
+    [SquareIce.RaySpinka.repeatedFirstOf (SquareIce.RaySpinka.repeatedLossHeight c) ⋯,
+      SquareIce.RaySpinka.repeatedSecondOf (SquareIce.RaySpinka.repeatedLossHeight c) ⋯,
+      SquareIce.RaySpinka.repeatedThirdOf (SquareIce.RaySpinka.repeatedLossHeight c) ⋯,
+      SquareIce.RaySpinka.repeatedFourthOf (SquareIce.RaySpinka.repeatedLossHeight c) ⋯]
+'SquareIce.RaySpinka.repeatedLoss_genuineEssentialTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedFiberSecondLoss_eq_one : ∀ (c : { c // SquareIce.RaySpinka.RepeatedLossEvent c }),
+  SquareIce.RaySpinka.repeatedFiberSecondLoss c = 1
+'SquareIce.RaySpinka.repeatedFiberSecondLoss_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedFiberFourthLoss_eq_one : ∀ (c : { c // SquareIce.RaySpinka.RepeatedLossEvent c }),
+  SquareIce.RaySpinka.repeatedFiberFourthLoss c = 1
+'SquareIce.RaySpinka.repeatedFiberFourthLoss_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedFiberTotalLoss_eq_two : ∀ (c : { c // SquareIce.RaySpinka.RepeatedLossEvent c }),
+  SquareIce.RaySpinka.repeatedFiberTotalLoss c = 2
+'SquareIce.RaySpinka.repeatedFiberTotalLoss_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedLossUniformLaw_probability_lossPair : SquareIce.RaySpinka.Coupling.probability
+    SquareIce.RaySpinka.repeatedLossUniformLaw
+    {c | SquareIce.RaySpinka.repeatedFiberSecondLoss c = 1 ∧ SquareIce.RaySpinka.repeatedFiberFourthLoss c = 1} =
+  1
+'SquareIce.RaySpinka.repeatedLossUniformLaw_probability_lossPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.repeatedLossUniformLaw_expect_totalLoss : (SquareIce.RaySpinka.Coupling.expect
+    SquareIce.RaySpinka.repeatedLossUniformLaw fun c => ↑(SquareIce.RaySpinka.repeatedFiberTotalLoss c)) =
+  2
+'SquareIce.RaySpinka.repeatedLossUniformLaw_expect_totalLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedLossStoppedResampling_toOuterMeasure_lossPair : (SquareIce.RaySpinka.saturatedAdaptiveResamplingLaw
+        SquareIce.RaySpinka.repeatedLossObservationEmbedding SquareIce.RaySpinka.repeatedLossStoppingBranch
+        SquareIce.RaySpinka.RepeatedLossEvent).toOuterMeasure
+    {c | SquareIce.RaySpinka.repeatedResampledLossPair c = (1, 1)} =
+  1
+'SquareIce.RaySpinka.repeatedLossStoppedResampling_toOuterMeasure_lossPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.repeatedLossVariant_fiber_mass_pos : 0 <
+  (SquareIce.RaySpinka.fiberResamplingLaw SquareIce.RaySpinka.repeatedLossModel
+      (SquareIce.RaySpinka.repeatedLossObservationEmbedding false)
+      (SquareIce.RaySpinka.observedPattern SquareIce.RaySpinka.repeatedLossModel
+        (SquareIce.RaySpinka.repeatedLossObservationEmbedding false) SquareIce.RaySpinka.repeatedLossBaseColoring))
+    SquareIce.RaySpinka.repeatedLossVariantColoring
+'SquareIce.RaySpinka.repeatedLossVariant_fiber_mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedLossStoppingBranch_nonconstant : ∃ c d,
+  SquareIce.RaySpinka.repeatedLossStoppingBranch c ≠ SquareIce.RaySpinka.repeatedLossStoppingBranch d
+'SquareIce.RaySpinka.repeatedLossStoppingBranch_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.repeatedLossStoppedDomain_of_event : ∀ (c : { c // SquareIce.RaySpinka.RepeatedLossEvent c }),
+  SquareIce.RaySpinka.repeatedLossStoppedDomain ↑c = SquareIce.RaySpinka.diamond 10
+'SquareIce.RaySpinka.repeatedLossStoppedDomain_of_event' depends on axioms: [propext, Classical.choice, Quot.sound]

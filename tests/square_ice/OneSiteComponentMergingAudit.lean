@@ -1,0 +1,26 @@
+import SquareIce.TorusLimit.OneSiteComponentMerging
+
+#print axioms SquareIce.TorusLimit.raisedTorusHeight
+#print axioms SquareIce.TorusLimit.raisedNonnegativeTorusHeight
+#print axioms SquareIce.TorusLimit.profileInsertion_raised
+#print axioms SquareIce.TorusLimit.insertionGraphHom
+#print axioms SquareIce.TorusLimit.insertionComponentMap_eq_new_of_adj
+#print axioms SquareIce.TorusLimit.card_freeComponentsIn_empty
+#print axioms SquareIce.TorusLimit.boundaryPositiveCylinderAverage_empty_boundary
+#print axioms SquareIce.TorusLimit.insertion_image_eq_singleton
+#print axioms SquareIce.TorusLimit.insertion_merging_cylinder_probabilities
+#print axioms SquareIce.TorusLimit.insertion_merging_cylinder_probability_le
+#print axioms SquareIce.TorusLimit.abs_torusHeightAt_sub_of_adj
+#print axioms SquareIce.TorusLimit.adjacentZeroPositiveSupport
+#print axioms SquareIce.TorusLimit.raised_singleton_cylinder_probabilities
+#print axioms SquareIce.TorusLimit.card_freeComponentsIn_of_all_free
+#print axioms SquareIce.TorusLimit.insertion_merging_cylinder_probabilities_with_boundary
+#print axioms SquareIce.TorusLimit.insertion_merging_cylinder_probability_le_with_boundary
+
+#check @SquareIce.TorusLimit.profileInsertion_raised
+#check @SquareIce.TorusLimit.insertionComponentMap_eq_new_of_adj
+#check @SquareIce.TorusLimit.insertion_merging_cylinder_probabilities
+#check @SquareIce.TorusLimit.insertion_merging_cylinder_probability_le
+#check @SquareIce.TorusLimit.raised_singleton_cylinder_probabilities
+#check @SquareIce.TorusLimit.insertion_merging_cylinder_probabilities_with_boundary
+#check @SquareIce.TorusLimit.insertion_merging_cylinder_probability_le_with_boundary

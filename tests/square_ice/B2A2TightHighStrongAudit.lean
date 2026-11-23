@@ -1,0 +1,62 @@
+import SquareIce.Analysis.B2A2TightHighStrong
+
+/- Principal literal high-frequency interface: full signatures, including all
+mass and membership premises, followed by dependency audits. -/
+
+#check @SquareIce.MassiveMultiplier.periodicMixedSecondOrder_b2A2TightHighSymbol
+#print axioms SquareIce.MassiveMultiplier.periodicMixedSecondOrder_b2A2TightHighSymbol
+
+#check @SquareIce.MassiveMultiplier.norm_b2A2TightHighSymbol_le_one
+#print axioms SquareIce.MassiveMultiplier.norm_b2A2TightHighSymbol_le_one
+
+#check @SquareIce.MassiveMultiplier.norm_b2A2TightHighDxx_le
+#print axioms SquareIce.MassiveMultiplier.norm_b2A2TightHighDxx_le
+
+#check @SquareIce.MassiveMultiplier.norm_b2A2TightHighDyy_le
+#print axioms SquareIce.MassiveMultiplier.norm_b2A2TightHighDyy_le
+
+#check @SquareIce.MassiveMultiplier.norm_b2A2TightHighDyx_le
+#print axioms SquareIce.MassiveMultiplier.norm_b2A2TightHighDyx_le
+
+#check @SquareIce.MassiveMultiplier.summable_periodicKernel2_b2A2TightHighSymbol_and_tsum_le
+#print axioms SquareIce.MassiveMultiplier.summable_periodicKernel2_b2A2TightHighSymbol_and_tsum_le
+
+#check @SquareIce.MassiveMultiplier.hasStrongType_one_one_b2A2TightHighSymbol
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_one_one_b2A2TightHighSymbol
+
+#check @SquareIce.MassiveMultiplier.b2A2TightHigh_add_low
+#print axioms SquareIce.MassiveMultiplier.b2A2TightHigh_add_low
+
+#check @SquareIce.MassiveMultiplier.periodicB2A2Kernel_eq_tightHigh_add_low
+#print axioms SquareIce.MassiveMultiplier.periodicB2A2Kernel_eq_tightHigh_add_low
+
+#check @SquareIce.MassiveMultiplier.hasWeakType_one_one_periodicB2A2Kernel_of_low
+#print axioms SquareIce.MassiveMultiplier.hasWeakType_one_one_periodicB2A2Kernel_of_low
+
+/- The explicitly mass-uniform cutoff-support inputs used by the global bounds. -/
+
+#check @SquareIce.MassiveMultiplier.norm_periodicB2A2CoefficientDx_le_of_cutoff
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB2A2CoefficientDx_le_of_cutoff
+
+#check @SquareIce.MassiveMultiplier.norm_periodicB2A2CoefficientDy_le_of_cutoff
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB2A2CoefficientDy_le_of_cutoff
+
+#check @SquareIce.MassiveMultiplier.norm_periodicB2A2CoefficientDxx_le_of_cutoff
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB2A2CoefficientDxx_le_of_cutoff
+
+#check @SquareIce.MassiveMultiplier.norm_periodicB2A2CoefficientDyy_le_of_cutoff
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB2A2CoefficientDyy_le_of_cutoff
+
+#check @SquareIce.MassiveMultiplier.norm_periodicB2A2CoefficientDyx_le_of_cutoff
+#print axioms SquareIce.MassiveMultiplier.norm_periodicB2A2CoefficientDyx_le_of_cutoff
+
+/- Rebuilt pending raw-L2 dependency: complete principal raw signatures. -/
+
+#check @SquareIce.MassiveMultiplier.norm_firstFamilyB2A2_le_one
+#print axioms SquareIce.MassiveMultiplier.norm_firstFamilyB2A2_le_one
+
+#check @SquareIce.MassiveMultiplier.periodicB2A2Kernel_eq_periodicKernel2
+#print axioms SquareIce.MassiveMultiplier.periodicB2A2Kernel_eq_periodicKernel2
+
+#check @SquareIce.MassiveMultiplier.hasStrongType_two_kernelConvolution_periodicB2A2
+#print axioms SquareIce.MassiveMultiplier.hasStrongType_two_kernelConvolution_periodicB2A2

@@ -1,0 +1,86 @@
+'SquareIce.TorusLimit.insertionComponentMap_eq_inserted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.inserted_touches_iff_exists_adjacent_touches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.insertion_free_card_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.insertion_oldProfile_average_no_contact_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.insertion_oldProfile_average_contact_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.raised_oldProfile_average_cases_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.oldComponent_eq_of_map_eq_of_ne_inserted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.card_adjacentFree_le_of_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.card_adjacentFree_add_one_le_of_ordered_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.insertionZeroMass_ordered_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.insertionOldZeroMass_eq_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.insertionOldZeroMass_ordered_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.insertionOldZeroMass_ordered_of_new_contact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.card_components_add_le_card_inter_add_card_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.componentBridgeUnionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.card_free_add_card_zero_add_one_eq_card_rooted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.rootedComponent_eq_root_iff_touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.freeZeroRootedNonrootEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.rooted_reachable_root_of_touches' depends on axioms: [propext, Quot.sound]
+@insertion_oldProfile_average_no_contact_general : ∀ {n : ℕ} [inst : NeZero n] {ξ η : NonnegativeTorusHeight n}
+  {v : Vertex n} (hins : ProfileInsertion ξ η v) (B : Set (Vertex n)) (hB : ∀ u ∈ B, 0 < torusHeightAt (↑ξ) u)
+  (hvB : v ∉ B),
+  ¬ComponentTouches η B (insertedComponent hins) →
+    have ξB := ⟨ξ, hB⟩;
+    have ηB := ⟨η, ⋯⟩;
+    insertionOldProfileAverage ξB ηB =
+      2 ^ Fintype.card (AdjacentFreeComponent ξ B v) / (2 + 2 ^ Fintype.card (AdjacentFreeComponent ξ B v))
+@insertion_oldProfile_average_contact_general : ∀ {n : ℕ} [inst : NeZero n] {ξ η : NonnegativeTorusHeight n}
+  {v : Vertex n} (hins : ProfileInsertion ξ η v) (B : Set (Vertex n)) (hB : ∀ u ∈ B, 0 < torusHeightAt (↑ξ) u)
+  (hvB : v ∉ B),
+  ComponentTouches η B (insertedComponent hins) →
+    have ξB := ⟨ξ, hB⟩;
+    have ηB := ⟨η, ⋯⟩;
+    insertionOldProfileAverage ξB ηB =
+      2 ^ Fintype.card (AdjacentFreeComponent ξ B v) / (1 + 2 ^ Fintype.card (AdjacentFreeComponent ξ B v))
+@card_adjacentFree_le_of_ordered : ∀ {n : ℕ} [inst : NeZero n] {ξ η : NonnegativeTorusHeight n} {v : Vertex n}
+  {Bξ Bη : Set (Vertex n)},
+  (∀ (u : Vertex n), torusHeightAt (↑ξ) u ≤ torusHeightAt (↑η) u) →
+    (∀ (u : Vertex n), (torusGraph n).Adj u v → 0 < torusHeightAt (↑η) u → 0 < torusHeightAt (↑ξ) u) →
+      Bξ ⊆ Bη → Fintype.card (AdjacentFreeComponent η Bη v) ≤ Fintype.card (AdjacentFreeComponent ξ Bξ v)
+@card_adjacentFree_add_one_le_of_ordered_cross : ∀ {n : ℕ} [inst : NeZero n] {ξ η : NonnegativeTorusHeight n}
+  {v : Vertex n} {Bξ Bη : Set (Vertex n)},
+  (∀ (u : Vertex n), torusHeightAt (↑ξ) u ≤ torusHeightAt (↑η) u) →
+    (∀ (u : Vertex n), (torusGraph n).Adj u v → 0 < torusHeightAt (↑η) u → 0 < torusHeightAt (↑ξ) u) →
+      Bξ ⊆ Bη →
+        (∀ (c : PositiveComponent ξ), ComponentAdjacent ξ v c → ¬ComponentTouches ξ Bξ c) →
+          ∀ {c : PositiveComponent η},
+            ComponentAdjacent η v c →
+              ComponentTouches η Bη c →
+                Fintype.card (AdjacentFreeComponent η Bη v) + 1 ≤ Fintype.card (AdjacentFreeComponent ξ Bξ v)
+@insertionOldZeroMass_ordered_of_new_contact : ∀ {n : ℕ} [inst : NeZero n] {ξ ξi η ηi : NonnegativeTorusHeight n}
+  {v : Vertex n} (hinsξ : ProfileInsertion ξ ξi v) (hinsη : ProfileInsertion η ηi v) (Bξ Bη : Set (Vertex n))
+  (hBξ : ∀ u ∈ Bξ, 0 < torusHeightAt (↑ξ) u) (hBη : ∀ u ∈ Bη, 0 < torusHeightAt (↑η) u) (hvBξ : v ∉ Bξ) (hvBη : v ∉ Bη),
+  (∀ (u : Vertex n), torusHeightAt (↑ξ) u ≤ torusHeightAt (↑η) u) →
+    (∀ (u : Vertex n), (torusGraph n).Adj u v → 0 < torusHeightAt (↑η) u → 0 < torusHeightAt (↑ξ) u) →
+      Bξ ⊆ Bη →
+        (∀ (c : PositiveComponent ξ), ComponentAdjacent ξ v c → ¬ComponentTouches ξ Bξ c) →
+          ∀ {c : PositiveComponent η},
+            ComponentAdjacent η v c →
+              ComponentTouches η Bη c → insertionOldZeroMass hinsη Bη hBη hvBη ≤ insertionOldZeroMass hinsξ Bξ hBξ hvBξ
+@card_free_add_card_zero_add_one_eq_card_rooted : ∀ {n : ℕ} [NeZero n] (ξ : NonnegativeTorusHeight n)
+  (B : Set (Vertex n)),
+  Nat.card (FreeComponent ξ B) + Nat.card (ZeroSupport ξ) + 1 = Nat.card (rootedPositiveGraph ξ B).ConnectedComponent
+@card_components_add_le_card_inter_add_card_union : ∀ {V : Type u_1} [Finite V] (A B : SimpleGraph V),
+  Nat.card A.ConnectedComponent + Nat.card B.ConnectedComponent ≤
+    Nat.card (A ⊓ B).ConnectedComponent + Nat.card (A ⊔ B).ConnectedComponent
