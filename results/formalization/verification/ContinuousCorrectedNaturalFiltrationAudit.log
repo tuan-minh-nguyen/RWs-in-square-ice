@@ -1,0 +1,335 @@
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedHoldingTime : SquareIce.FullPlaneWalk.RateTwoClockSpace →
+  ℕ → ℝ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedHoldingTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedHoldingTime_of_good : ∀
+  (g : SquareIce.FullPlaneWalk.RateTwoClockSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps g →
+    ∀ (k : ℕ), SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedHoldingTime g k = g k
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedHoldingTime_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedHoldingTime_of_not_good : ∀
+  (g : SquareIce.FullPlaneWalk.RateTwoClockSpace),
+  ¬SquareIce.FullPlaneWalk.GoodRateTwoGaps g →
+    ∀ (k : ℕ), SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedHoldingTime g k = 1
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedHoldingTime_of_not_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_realizedHoldingTime : ∀ (k : ℕ),
+  Measurable fun g => SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedHoldingTime g k
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_realizedHoldingTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCount_eq_of_good : ∀
+  (g : SquareIce.FullPlaneWalk.RateTwoClockSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps g →
+    ∀ (t : NNReal),
+      SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t =
+        SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap t g
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCount_eq_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_realizedCount : ∀ (t : NNReal),
+  Measurable fun g => SquareIce.FullPlaneWalk.ClockBridge.realizedCount g t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_realizedCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jumpClock_holdingStart_eq_sum_holdingTime : ∀
+  (c : SquareIce.FullPlaneWalk.JumpClock) (n : ℕ), c.holdingStart n = ∑ k ∈ Finset.range n, c.holdingTime k
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jumpClock_holdingStart_eq_sum_holdingTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue : (ℕ → ℝ) →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → ℝ → ℂ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedProcess_eq_rawCorrectedValue : ∀
+  (clock : SquareIce.FullPlaneWalk.JumpClock) (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (C : ℕ → SquareIce.FullPlaneWalk.Choice) (t : ℝ),
+  SquareIce.FullPlaneWalk.continuousCorrectedProcess clock i F ω start C t =
+    SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue (fun k => clock.holdingTime k) i F ω start C
+      (clock.count t) t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedProcess_eq_rawCorrectedValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedRawCorrectedValue : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice → NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℂ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedRawCorrectedValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedProcess_realized_eq_rawCorrectedValue : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2
+      ↑t =
+    SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedRawCorrectedValue i F ω start t z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedProcess_realized_eq_rawCorrectedValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_rawCorrectedValue_at_count : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (n : ℕ) (t : ℝ),
+  Measurable fun z => SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue z.1 i F ω start z.2 n t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_rawCorrectedValue_at_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_rawCorrectedValue_uncurried : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+  Measurable fun q =>
+    SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue q.1.1 i F ω start q.1.2 q.2 t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_rawCorrectedValue_uncurried' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_realizedRawCorrectedValue : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal),
+  Measurable (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedRawCorrectedValue i F ω start t)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_realizedRawCorrectedValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_realized_continuousCorrectedProcess : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal),
+  Measurable fun z =>
+    SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2
+      ↑t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_realized_continuousCorrectedProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.RealTimePastData : ℕ → Type
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.RealTimePastData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.prefixCorrectedValue : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice →
+        (a : ℕ) → SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.RealTimePastData a → NNReal → ℂ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.prefixCorrectedValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_prefixChoices_data : ∀ (a j : ℕ),
+  Measurable fun p => SquareIce.FullPlaneWalk.prefixChoices p.2 j
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_prefixChoices_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_prefixCorrectedValue : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (a : ℕ) (t : NNReal),
+  Measurable fun x => SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.prefixCorrectedValue i F ω start a x t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_prefixCorrectedValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_prefixCorrectedValue_realTimePast : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (a : ℕ) (t : NNReal),
+  Measurable fun z =>
+    SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.prefixCorrectedValue i F ω start a
+      (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a z) t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_prefixCorrectedValue_realTimePast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue_zero : ∀ (T : ℕ → ℝ)
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (C : ℕ → SquareIce.FullPlaneWalk.Choice) (t : ℝ),
+  SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue T i F ω start C 0 t =
+    -↑t *
+      (SquareIce.InfiniteVolume.StationaryModel.drift i (SquareIce.translate start ω) +
+        SquareIce.FullPlaneWalk.complexEnvironmentGenerator F.toFun (SquareIce.translate start ω))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedDrift_congr_of_choice_prefix : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (C D : ℕ → SquareIce.FullPlaneWalk.Choice) (n : ℕ),
+  (∀ j < n, C j = D j) →
+    SquareIce.FullPlaneWalk.continuousCorrectedDrift i F ω start C n =
+      SquareIce.FullPlaneWalk.continuousCorrectedDrift i F ω start D n
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedDrift_congr_of_choice_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawContinuousDynkinInnovation_congr : ∀ (T U : ℕ → ℝ)
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (C D : ℕ → SquareIce.FullPlaneWalk.Choice) (j : ℕ),
+  T j = U j →
+    (∀ l < j + 1, C l = D l) →
+      SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation T i F ω start C j =
+        SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation U i F ω start D j
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawContinuousDynkinInnovation_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue_realized_eq_prefix : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    ∀ (a n : ℕ),
+      n ≤ a + 1 →
+        ∀ (t : ℝ),
+          SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue
+              (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedHoldingTime z.1) i F ω start z.2 n t =
+            SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue
+              (SquareIce.PoissonRestart.prefixExtend (a + 1)
+                (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a z).1)
+              i F ω start
+              (SquareIce.FullPlaneWalk.prefixChoices (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a z).2)
+              n t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rawCorrectedValue_realized_eq_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedRawCorrectedValue_eq_prefix_on_stratum : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s t : NNReal} {a : ℕ}
+  {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  t ≤ s →
+    z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s (a + 1) →
+      SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedRawCorrectedValue i F ω start t z =
+        SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.prefixCorrectedValue i F ω start a
+          (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a z) t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedRawCorrectedValue_eq_prefix_on_stratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedRawCorrectedValue_eq_initial_on_zero_stratum : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s t : NNReal}
+  {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  t ≤ s →
+    z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s 0 →
+      SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedRawCorrectedValue i F ω start t z =
+        -↑↑t *
+          (SquareIce.InfiniteVolume.StationaryModel.drift i (SquareIce.translate start ω) +
+            SquareIce.FullPlaneWalk.complexEnvironmentGenerator F.toFun (SquareIce.translate start ω))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedRawCorrectedValue_eq_initial_on_zero_stratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice →
+        (s : NNReal) → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ↑(Set.Iic s) → ℂ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_correctedPastPath : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (s : NNReal), Measurable (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath i F ω start s)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_correctedPastPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath_eq_prefix_on_stratum : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal} {a : ℕ}
+  {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s (a + 1) →
+    SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath i F ω start s z = fun t =>
+      SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.prefixCorrectedValue i F ω start a
+        (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a z) ↑t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath_eq_prefix_on_stratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath_eq_initial_on_zero_stratum : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal}
+  {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s 0 →
+    SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath i F ω start s z = fun t =>
+      -↑↑↑t *
+        (SquareIce.InfiniteVolume.StationaryModel.drift i (SquareIce.translate start ω) +
+          SquareIce.FullPlaneWalk.complexEnvironmentGenerator F.toFun (SquareIce.translate start ω))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath_eq_initial_on_zero_stratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastSigma : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice →
+        NNReal → MeasurableSpace SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastSigma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_correctedPastPath_own : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  Measurable (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath i F ω start s)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_correctedPastPath_own' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastSigma_le : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (s : NNReal), SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastSigma i F ω start s ≤ inferInstance
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastSigma_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastSigma_mono : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  Monotone (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastSigma i F ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastSigma_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → MeasureTheory.Filtration NNReal inferInstance
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.stronglyAdapted_realized_continuousCorrectedProcess : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.StronglyAdapted
+    (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) fun t z =>
+    SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2
+      ↑t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.stronglyAdapted_realized_continuousCorrectedProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_correctedPastPath_preStopping : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  Measurable (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath i F ω start s)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_correctedPastPath_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastSigma_le_preStopping : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastSigma i F ω start s ≤
+    SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimePreStoppingMeasurableSpace s
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastSigma_le_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.condExp_realizedNextRawInnovation_natural : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {t : NNReal},
+  0 < t →
+    have P := SquareIce.FullPlaneWalk.independentQuenchedLaw ω start;
+    P[SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start t |
+        ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) t] =ᵐ[P]
+      P[SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start t |
+        ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) t]
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.condExp_realizedNextRawInnovation_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.twoTime_condExp_realizedNextRawInnovation_natural : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s t : NNReal},
+  s ≤ t →
+    0 < t →
+      have P := SquareIce.FullPlaneWalk.independentQuenchedLaw ω start;
+      P[P[SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start t |
+            ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) t] |
+          ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) s] =ᵐ[P]
+        P[SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start t |
+          ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) s]
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.twoTime_condExp_realizedNextRawInnovation_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

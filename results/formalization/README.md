@@ -156,8 +156,8 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **609 Lean files** and all
-**407 registered audits**, as recorded in [WAVE59.md](WAVE59.md). Audited
+The latest **completed global pipeline** checked **617 Lean files** and all
+**415 registered audits**, as recorded in [WAVE60.md](WAVE60.md). Audited
 declarations use only `propext`, `Classical.choice`, and `Quot.sound`. This is
 a verification claim about mathematical fragments and model interfaces, not a
 proof of the full paper. Both retained source and audit totals match.

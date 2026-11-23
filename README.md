@@ -14,8 +14,8 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **609 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 407 audit files**. All audited declarations use only the expected
+The current checked scope is **617 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 415 audit files**. All audited declarations use only the expected
 `propext`, `Classical.choice`, and `Quot.sound` axioms. The eight mechanisms added
 in Wave 58 cover finite completed-arrival brackets, fixed-stratum renewed-path
 kernels, a real-time pre-stopping increment, local-$J_1$ evaluation at continuity

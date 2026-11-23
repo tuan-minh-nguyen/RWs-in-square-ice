@@ -1,0 +1,183 @@
+unfinishedJumpL2Bound : BoundedObservable → ℝ
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.unfinishedJumpL2Bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+unfinishedJumpL2Bound_nonneg : ∀ (F : BoundedObservable), 0 ≤ unfinishedJumpL2Bound F
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.unfinishedJumpL2Bound_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+normSq_unfinishedStraddleCorrection_le : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (s : ℝ) (k : ℕ) (z : RateTwoClockSpace × (ℕ → Choice)),
+  Complex.normSq (DeterministicTime.unfinishedStraddleCorrection i F ω start s k z) ≤
+    2 * (1 + 2 * F.bound + (1 + 8 * F.bound) / 2) ^ 2 +
+      2 * (1 + 8 * F.bound) ^ 2 * Complex.normSq (rateTwoCenteredValue (DeterministicTime.quenchedOvershoot s k z))
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.normSq_unfinishedStraddleCorrection_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_normSq_unfinishedStraddleCorrection_cond : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : ℝ},
+  0 < s →
+    ∀ (k : ℕ),
+      MeasureTheory.Integrable
+        (fun z => Complex.normSq (DeterministicTime.unfinishedStraddleCorrection i F ω start s k z))
+        (independentQuenchedLaw ω start)[|DeterministicTime.quenchedStraddle s k]
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.integrable_normSq_unfinishedStraddleCorrection_cond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_normSq_unfinishedStraddleCorrection_cond_le : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : ℝ},
+  0 < s →
+    ∀ (k : ℕ),
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+          Complex.normSq
+            (DeterministicTime.unfinishedStraddleCorrection i F ω start s k
+              z) ∂(independentQuenchedLaw ω start)[|DeterministicTime.quenchedStraddle s k] ≤
+        unfinishedJumpL2Bound F
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.integral_normSq_unfinishedStraddleCorrection_cond_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+normSq_realizedUnfinishedCorrection_ae_eq_on_straddle : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (s : NNReal) (k : ℕ),
+  (fun z =>
+      Complex.normSq
+        (DeterministicTime.realizedUnfinishedCorrection i F ω start s
+          z)) =ᵐ[(independentQuenchedLaw ω start).restrict (DeterministicTime.quenchedStraddle (↑s) k)]
+    fun z => Complex.normSq (DeterministicTime.unfinishedStraddleCorrection i F ω start (↑s) k z)
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.normSq_realizedUnfinishedCorrection_ae_eq_on_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrableOn_normSq_realizedUnfinishedCorrection_straddle : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      MeasureTheory.IntegrableOn
+        (fun z => Complex.normSq (DeterministicTime.realizedUnfinishedCorrection i F ω start s z))
+        (DeterministicTime.quenchedStraddle (↑s) k) (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.integrableOn_normSq_realizedUnfinishedCorrection_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+setIntegral_normSq_realizedUnfinishedCorrection_straddle_le : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)) in DeterministicTime.quenchedStraddle (↑s) k,
+          Complex.normSq
+            (DeterministicTime.realizedUnfinishedCorrection i F ω start s z) ∂independentQuenchedLaw ω start ≤
+        (independentQuenchedLaw ω start).real (DeterministicTime.quenchedStraddle (↑s) k) * unfinishedJumpL2Bound F
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.setIntegral_normSq_realizedUnfinishedCorrection_straddle_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+summable_setIntegral_norm_normSq_realizedUnfinishedCorrection : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    Summable fun k =>
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)) in DeterministicTime.quenchedStraddle (↑s) k,
+        ‖Complex.normSq
+            (DeterministicTime.realizedUnfinishedCorrection i F ω start s z)‖ ∂independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.summable_setIntegral_norm_normSq_realizedUnfinishedCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrableOn_iUnion_normSq_realizedUnfinishedCorrection : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    MeasureTheory.IntegrableOn
+      (fun z => Complex.normSq (DeterministicTime.realizedUnfinishedCorrection i F ω start s z))
+      (⋃ k, DeterministicTime.quenchedStraddle (↑s) k) (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.integrableOn_iUnion_normSq_realizedUnfinishedCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_normSq_realizedUnfinishedCorrection_pos : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    MeasureTheory.Integrable (fun z => Complex.normSq (DeterministicTime.realizedUnfinishedCorrection i F ω start s z))
+      (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.integrable_normSq_realizedUnfinishedCorrection_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_normSq_realizedUnfinishedCorrection_pos_le : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+        Complex.normSq
+          (DeterministicTime.realizedUnfinishedCorrection i F ω start s z) ∂independentQuenchedLaw ω start ≤
+      unfinishedJumpL2Bound F
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.integral_normSq_realizedUnfinishedCorrection_pos_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_normSq_realizedUnfinishedCorrection_zero : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice),
+  MeasureTheory.Integrable (fun z => Complex.normSq (DeterministicTime.realizedUnfinishedCorrection i F ω start 0 z))
+    (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.integrable_normSq_realizedUnfinishedCorrection_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_normSq_realizedUnfinishedCorrection : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (s : NNReal),
+  MeasureTheory.Integrable (fun z => Complex.normSq (DeterministicTime.realizedUnfinishedCorrection i F ω start s z))
+    (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.integrable_normSq_realizedUnfinishedCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+memLp_realizedUnfinishedCorrection_two : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (s : NNReal),
+  MeasureTheory.MemLp (DeterministicTime.realizedUnfinishedCorrection i F ω start s) 2 (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.memLp_realizedUnfinishedCorrection_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+memLp_completedJumpRawProcess_firstArrivalAfter_two_independent : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (s : NNReal),
+  MeasureTheory.MemLp
+    (MeasureTheory.stoppedValue (completedJumpRawProcess i F ω start) (CompletedArrival.firstArrivalAfter ↑s)) 2
+    (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.memLp_completedJumpRawProcess_firstArrivalAfter_two_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_unfinishedSecondMomentResidue_firstArrivalAfter : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (s : NNReal),
+  MeasureTheory.Integrable
+    (fun z =>
+      CompletedArrival.OptionalL2.unfinishedSecondMomentResidue
+        (MeasureTheory.stoppedValue (completedJumpRawProcess i F ω start) (CompletedArrival.firstArrivalAfter ↑s) z)
+        (DeterministicTime.realizedUnfinishedCorrection i F ω start s z))
+    (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.integrable_unfinishedSecondMomentResidue_firstArrivalAfter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+memLp_realizedContinuousCorrectedProcess_two : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (s : NNReal),
+  MeasureTheory.MemLp (fun z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑s) 2
+    (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.memLp_realizedContinuousCorrectedProcess_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_normSq_realizedContinuousCorrectedProcess_firstArrivalAfter_eq_bracket_add_residue : ∀
+  (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) (s : NNReal),
+  ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+      Complex.normSq
+        (continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑s) ∂independentQuenchedLaw ω start =
+    ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+        MeasureTheory.stoppedValue (CompletedArrival.OptionalL2.completedJumpCumulativeBracket i F ω start)
+          (CompletedArrival.firstArrivalAfter ↑s) z ∂independentQuenchedLaw ω start +
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+        CompletedArrival.OptionalL2.unfinishedSecondMomentResidue
+          (MeasureTheory.stoppedValue (completedJumpRawProcess i F ω start) (CompletedArrival.firstArrivalAfter ↑s) z)
+          (DeterministicTime.realizedUnfinishedCorrection i F ω start s z) ∂independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.integral_normSq_realizedContinuousCorrectedProcess_firstArrivalAfter_eq_bracket_add_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_normSq_scaled_realizedContinuousCorrectedProcess_firstArrivalAfter_eq : ∀ (i : InfiniteVolume.Axis)
+  (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) (s : NNReal) (c : ℂ),
+  ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+      Complex.normSq
+        (c * continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑s) ∂independentQuenchedLaw ω start =
+    Complex.normSq c *
+      (∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+          MeasureTheory.stoppedValue (CompletedArrival.OptionalL2.completedJumpCumulativeBracket i F ω start)
+            (CompletedArrival.firstArrivalAfter ↑s) z ∂independentQuenchedLaw ω start +
+        ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+          CompletedArrival.OptionalL2.unfinishedSecondMomentResidue
+            (MeasureTheory.stoppedValue (completedJumpRawProcess i F ω start) (CompletedArrival.firstArrivalAfter ↑s) z)
+            (DeterministicTime.realizedUnfinishedCorrection i F ω start s z) ∂independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeSecondMoment.integral_normSq_scaled_realizedContinuousCorrectedProcess_firstArrivalAfter_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -468,6 +468,14 @@ AUDITS = [
     "BoundaryInsertionTowerAudit.lean",
     "WiredPivotalResidualRecurrenceAudit.lean",
     "PhysicalCutoffVarianceAudit.lean",
+    "ContinuousCorrectedNaturalFiltrationAudit.lean",
+    "RealTimeSecondMomentResidueAudit.lean",
+    "TiledCorrectorQjumpCellSummabilityAudit.lean",
+    "FullPlaneConditionalSignsAudit.lean",
+    "BoundaryInsertionOuterMomentAudit.lean",
+    "ReversibleSourceResponseWindowAudit.lean",
+    "QuenchedJ1RestrictionAudit.lean",
+    "WiredPivotalResidualMassBoundAudit.lean",
     "IntegratedAudit.lean",
 ]
 env = os.environ.copy()

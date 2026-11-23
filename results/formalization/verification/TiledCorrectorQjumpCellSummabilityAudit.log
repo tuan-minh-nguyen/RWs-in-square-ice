@@ -1,0 +1,154 @@
+SquareIce.FullPlaneWalk.coordinateFourthCellMoment : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    SquareIce.CellGrid.Rect →
+      (ν : ℝ) → LT.lt.{0} 0 ν → SquareIce.InfiniteVolume.Axis → EuclideanSpace.{0, 0} ℝ (Fin 2) → ℝ
+'SquareIce.FullPlaneWalk.coordinateFourthCellMoment' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.FullPlaneWalk.coordinateFourthCellMoment_nonneg : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : SquareIce.CellGrid.Rect) (ν : ℝ)
+  (hν : LT.lt.{0} 0 ν) (i : SquareIce.InfiniteVolume.Axis) (q : EuclideanSpace.{0, 0} ℝ (Fin 2)),
+  LE.le.{0} 0 (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G U ν hν i q)
+'SquareIce.FullPlaneWalk.coordinateFourthCellMoment_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.dyadicCellDenominator : (ℕ → ℝ) → ℕ → ℝ
+'SquareIce.FullPlaneWalk.dyadicCellDenominator' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    (ℕ → SquareIce.CellGrid.Rect) →
+      (ν : ℕ → ℝ) →
+        (∀ (n : ℕ), LT.lt.{0} 0 (ν n)) →
+          (ℕ → EuclideanSpace.{0, 0} ℝ (Fin 2)) →
+            (ℕ → EuclideanSpace.{0, 0} ℝ (Fin 2)) → SquareIce.InfiniteVolume.Lattice → (ℕ → ℝ) → ℝ → ℕ → ℝ
+'SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : ℕ → SquareIce.CellGrid.Rect) (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), LT.lt.{0} 0 (ν n))
+  (qP qQ : ℕ → EuclideanSpace.{0, 0} ℝ (Fin 2)) (start : SquareIce.InfiniteVolume.Lattice) (s : ℕ → ℝ) (m : ℝ) (n : ℕ),
+  LE.le.{0} 0 (SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError D G U ν hν qP qQ start s m n)
+'SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError_le_cellMoments : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : ℕ → SquareIce.CellGrid.Rect) (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), LT.lt.{0} 0 (ν n))
+  (qP qQ : ℕ → EuclideanSpace.{0, 0} ℝ (Fin 2)) (start : SquareIce.InfiniteVolume.Lattice) (s : ℕ → ℝ) {m : ℝ},
+  LE.le.{0} 0 m →
+    (∀ (n : ℕ), LT.lt.{0} 0 (s n)) →
+      ∀ (n : ℕ),
+        LE.le.{0} (SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError D G U ν hν qP qQ start s m n)
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 8 m)
+            (HAdd.hAdd.{0, 0, 0}
+              (HDiv.hDiv.{0, 0, 0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ 0 (qP n))
+                (SquareIce.FullPlaneWalk.dyadicCellDenominator s n))
+              (HDiv.hDiv.{0, 0, 0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ 1 (qQ n))
+                (SquareIce.FullPlaneWalk.dyadicCellDenominator s n))))
+'SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError_le_cellMoments' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.summable_and_tsum_dyadicCoordinateCorrectedFourthJumpError_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : ℕ → SquareIce.CellGrid.Rect) (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), LT.lt.{0} 0 (ν n))
+  (qP qQ : ℕ → EuclideanSpace.{0, 0} ℝ (Fin 2)) (start : SquareIce.InfiniteVolume.Lattice) (s : ℕ → ℝ) {m : ℝ},
+  LE.le.{0} 0 m →
+    (∀ (n : ℕ), LT.lt.{0} 0 (s n)) →
+      (Summable.{0, 0} fun n =>
+          HDiv.hDiv.{0, 0, 0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ 0 (qP n))
+            (SquareIce.FullPlaneWalk.dyadicCellDenominator s n)) →
+        (Summable.{0, 0} fun n =>
+            HDiv.hDiv.{0, 0, 0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ 1 (qQ n))
+              (SquareIce.FullPlaneWalk.dyadicCellDenominator s n)) →
+          Summable.{0, 0}
+              (SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError D G U ν hν qP qQ start s m) ∧
+            LE.le.{0}
+              (∑' (n : ℕ),
+                SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError D G U ν hν qP qQ start s m n)
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 8 m)
+                (HAdd.hAdd.{0, 0, 0}
+                  (∑' (n : ℕ),
+                    HDiv.hDiv.{0, 0, 0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ 0 (qP n))
+                      (SquareIce.FullPlaneWalk.dyadicCellDenominator s n))
+                  (∑' (n : ℕ),
+                    HDiv.hDiv.{0, 0, 0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ 1 (qQ n))
+                      (SquareIce.FullPlaneWalk.dyadicCellDenominator s n))))
+'SquareIce.FullPlaneWalk.summable_and_tsum_dyadicCoordinateCorrectedFourthJumpError_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.coordinateCellMoment_ratio_le_paperScale : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect) (ν : ℕ → ℝ)
+  (hν : ∀ (n : ℕ), LT.lt.{0} 0 (ν n)) (i : SquareIce.InfiniteVolume.Axis) (q : ℕ → EuclideanSpace.{0, 0} ℝ (Fin 2))
+  (r sCell s : ℕ → ℝ) {K Cscale : ℝ},
+  LE.le.{0} 0 K →
+    (∀ (n : ℕ), LT.lt.{0} 0 (s n)) →
+      (∀ (n : ℕ),
+          LE.le.{0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ i (q n))
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} K (HPow.hPow.{0, 0, 0} (r n) 2))
+              (HPow.hPow.{0, 0, 0} (sCell n) 8))) →
+        (∀ (n : ℕ),
+            LE.le.{0} (HPow.hPow.{0, 0, 0} (sCell n) 2) (HMul.hMul.{0, 0, 0} Cscale (HPow.hPow.{0, 0, 0} (s n) 2))) →
+          ∀ (n : ℕ),
+            LE.le.{0}
+              (HDiv.hDiv.{0, 0, 0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ i (q n))
+                (SquareIce.FullPlaneWalk.dyadicCellDenominator s n))
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} K Cscale)
+                (HDiv.hDiv.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (r n) 2) (HPow.hPow.{0, 0, 0} (sCell n) 6))
+                  (HPow.hPow.{0, 0, 0} 2 n)))
+'SquareIce.FullPlaneWalk.coordinateCellMoment_ratio_le_paperScale' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.summable_and_tsum_dyadicCoordinateCorrectedFourthJumpError_le_paperScale : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : ℕ → SquareIce.CellGrid.Rect) (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), LT.lt.{0} 0 (ν n))
+  (qP qQ : ℕ → EuclideanSpace.{0, 0} ℝ (Fin 2)) (start : SquareIce.InfiniteVolume.Lattice) (r sCell s : ℕ → ℝ)
+  {K Cscale m : ℝ},
+  LE.le.{0} 0 K →
+    LE.le.{0} 0 m →
+      (∀ (n : ℕ), LT.lt.{0} 0 (s n)) →
+        (∀ (n : ℕ),
+            LE.le.{0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ 0 (qP n))
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} K (HPow.hPow.{0, 0, 0} (r n) 2))
+                (HPow.hPow.{0, 0, 0} (sCell n) 8))) →
+          (∀ (n : ℕ),
+              LE.le.{0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ 1 (qQ n))
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} K (HPow.hPow.{0, 0, 0} (r n) 2))
+                  (HPow.hPow.{0, 0, 0} (sCell n) 8))) →
+            (∀ (n : ℕ),
+                LE.le.{0} (HPow.hPow.{0, 0, 0} (sCell n) 2)
+                  (HMul.hMul.{0, 0, 0} Cscale (HPow.hPow.{0, 0, 0} (s n) 2))) →
+              (Summable.{0, 0} fun n =>
+                  HDiv.hDiv.{0, 0, 0}
+                    (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (r n) 2) (HPow.hPow.{0, 0, 0} (sCell n) 6))
+                    (HPow.hPow.{0, 0, 0} 2 n)) →
+                Summable.{0, 0}
+                    (SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError D G U ν hν qP qQ start s m) ∧
+                  LE.le.{0}
+                    (∑' (n : ℕ),
+                      SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError D G U ν hν qP qQ start s m n)
+                    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 16 m) K) Cscale)
+                      (∑' (n : ℕ),
+                        HDiv.hDiv.{0, 0, 0}
+                          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (r n) 2) (HPow.hPow.{0, 0, 0} (sCell n) 6))
+                          (HPow.hPow.{0, 0, 0} 2 n)))
+'SquareIce.FullPlaneWalk.summable_and_tsum_dyadicCoordinateCorrectedFourthJumpError_le_paperScale' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.tendsto_dyadicCoordinateCorrectedFourthJumpError : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : ℕ → SquareIce.CellGrid.Rect) (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), LT.lt.{0} 0 (ν n))
+  (qP qQ : ℕ → EuclideanSpace.{0, 0} ℝ (Fin 2)) (start : SquareIce.InfiniteVolume.Lattice) (s : ℕ → ℝ) {m : ℝ},
+  LE.le.{0} 0 m →
+    (∀ (n : ℕ), LT.lt.{0} 0 (s n)) →
+      (Summable.{0, 0} fun n =>
+          HDiv.hDiv.{0, 0, 0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ 0 (qP n))
+            (SquareIce.FullPlaneWalk.dyadicCellDenominator s n)) →
+        (Summable.{0, 0} fun n =>
+            HDiv.hDiv.{0, 0, 0} (SquareIce.FullPlaneWalk.coordinateFourthCellMoment D G (U n) (ν n) ⋯ 1 (qQ n))
+              (SquareIce.FullPlaneWalk.dyadicCellDenominator s n)) →
+          Filter.Tendsto.{0, 0}
+            (SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError D G U ν hν qP qQ start s m)
+            Filter.atTop.{0} (nhds.{0} 0)
+'SquareIce.FullPlaneWalk.tendsto_dyadicCoordinateCorrectedFourthJumpError' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

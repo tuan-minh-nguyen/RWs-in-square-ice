@@ -119,3 +119,22 @@ square-ice martingale, universal bracket integrability, natural-path history,
 DKKLM geometry, DCHLRR variance bound or logarithmic response theorem is
 asserted from them. The previous source-compilation limits above remain in
 force.
+
+## Wave 60: path restriction, projective signs and normalized moments
+
+The natural-past, real-time second-moment and horizon-restriction work used
+pinned Mathlib proof bodies for conditional expectation, tower rules,
+Heine--Cantor, infinite-product projectivity and L²-Hölder. Matching mechanisms
+were re-elaborated locally. Strict-prefix reconstruction is proved on good and
+regular-fallback clocks without discarding residuals or assuming future
+independence for L². The reversible-source floor uses the project's proved
+four-arrow Dirichlet-energy bound, not an imported spectral gap.
+
+Finite discrete-coupling and output-normalization proof bodies from
+`nitromannitol/Lattice-Probability` at `0b6994229ccf31047ae7b654ecbec59496594700`
+provided common-divisor mechanisms for the normalized outer moments. Its
+Lean 4.32 and geometric models do not imply an old-profile order or a variance
+estimate. Public summability proofs at Mathlib `0df444a...` were re-elaborated
+with the actual dyadic denominator. Licences, immutable revisions and model
+limitations remain explicit; no foreign compiled artifact or unproved
+square-ice hypothesis was introduced.

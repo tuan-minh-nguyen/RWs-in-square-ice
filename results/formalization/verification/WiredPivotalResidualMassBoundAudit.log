@@ -1,0 +1,124 @@
+@SquareIce.TorusLimit.insertedProfileMass_eq_positiveBoundaryWeight : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n)
+  (hξ :
+    ∀ (u : SquareIce.Environment.Torus.Vertex n),
+      Membership.mem.{0, 0} B u → LT.lt.{0} 0 (SquareIce.TorusLimit.torusHeightAt (↑ξ) u)),
+  Eq.{1} (SquareIce.TorusLimit.insertedProfileMass B ξ)
+    (SquareIce.TorusLimit.positiveBoundaryWeight (Subtype.mk.{1} ξ hξ))
+@SquareIce.TorusLimit.one_le_cutArmCandidateWeight : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} {seed : SquareIce.InfiniteVolume.Lattice} {R r : ℝ} {m : ℕ}
+  (f : SquareIce.TorusLimit.CutArmCandidate n B seed R r m),
+  LE.le.{0} 1 (SquareIce.TorusLimit.cutArmCandidateWeight B f)
+@SquareIce.TorusLimit.card_le_sum_cutArmCandidateWeight : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} {seed : SquareIce.InfiniteVolume.Lattice} {R r : ℝ} {m : ℕ}
+  (S : Finset.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m)),
+  LE.le.{0} (↑(Finset.card.{0} S)) (∑ f ∈ S, SquareIce.TorusLimit.cutArmCandidateWeight B f)
+@SquareIce.TorusLimit.card_div_le_cutArmCandidateChargeOn : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} {seed : SquareIce.InfiniteVolume.Lattice} {R r : ℝ} {m : ℕ}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (S : Finset.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m)),
+  LE.le.{0}
+    (HDiv.hDiv.{0, 0, 0} ↑(Finset.card.{0} S)
+      ↑(Fintype.card.{0} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)))
+    (SquareIce.TorusLimit.cutArmCandidateChargeOn S)
+@SquareIce.TorusLimit.fibreConflictDegree_pos_of_nonempty.{u_1,
+    u_2} : ∀ {ι : Type u_1} {ζ : Type u_2} {old new : ι → ζ} {S : Finset.{u_1} ι},
+  Finset.Nonempty.{u_1} S → LT.lt.{0} 0 (SquareIce.TorusLimit.fibreConflictDegree.{u_1, u_2} old new S)
+@SquareIce.TorusLimit.exists_cutArm_restricted_candidateCount_residual_budget : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} {seed : SquareIce.InfiniteVolume.Lattice} {R r : ℝ} {m : ℕ}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (S : Finset.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m)),
+  ∃ A ⊆ S,
+    SquareIce.TorusLimit.FibreKeyIndependent.{0, 0} (fun f => (↑f).old) (fun f => (↑f).new) A ∧
+      LE.le.{0}
+        (HAdd.hAdd.{0, 0, 0}
+          (HDiv.hDiv.{0, 0, 0} ↑(Finset.card.{0} S)
+            ↑(Fintype.card.{0} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)))
+          (HMul.hMul.{0, 0, 0}
+            (↑(SquareIce.TorusLimit.fibreConflictDegree.{0, 0} (fun f => (↑f).old) (fun f => (↑f).new) S))
+            (SquareIce.TorusLimit.cutArmPackingResidualProbability A)))
+        (HMul.hMul.{0, 0, 0}
+          (↑(SquareIce.TorusLimit.fibreConflictDegree.{0, 0} (fun f => (↑f).old) (fun f => (↑f).new) S))
+          (SquareIce.TorusLimit.cutArmProbability B seed R r (HAdd.hAdd.{0, 0, 0} m 1)))
+@SquareIce.TorusLimit.exists_cutArm_restricted_residual_lt_of_nonempty : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} {seed : SquareIce.InfiniteVolume.Lattice} {R r : ℝ} {m : ℕ}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (S : Finset.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m)),
+  Finset.Nonempty.{0} S →
+    ∃ A ⊆ S,
+      SquareIce.TorusLimit.FibreKeyIndependent.{0, 0} (fun f => (↑f).old) (fun f => (↑f).new) A ∧
+        LT.lt.{0} (SquareIce.TorusLimit.cutArmPackingResidualProbability A)
+          (SquareIce.TorusLimit.cutArmProbability B seed R r (HAdd.hAdd.{0, 0, 0} m 1))
+@SquareIce.TorusLimit.cutArmCandidateCharge_le_two_mul_sq_sub_one_mul_residualPackingProbability : ∀ {n : ℕ}
+  [inst : NeZero.{0} n] {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  LE.le.{0} (SquareIce.TorusLimit.cutArmCandidateCharge B seed R r m)
+    (HMul.hMul.{0, 0, 0} (↑(HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 n) n) 1))
+      (SquareIce.TorusLimit.cutArmPackingProbability B seed R r m
+        (SquareIce.TorusLimit.cutArmResidualPacking seed R r m)))
+@SquareIce.TorusLimit.candidateCount_add_two_mul_sq_sub_one_mul_residual_budget : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  LE.le.{0}
+    (HAdd.hAdd.{0, 0, 0}
+      (HDiv.hDiv.{0, 0, 0} ↑(Fintype.card.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m))
+        ↑(Fintype.card.{0} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)))
+      (HMul.hMul.{0, 0, 0} (↑(HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 n) n) 1))
+        (SquareIce.TorusLimit.cutArmPackingResidualProbability
+          (SquareIce.TorusLimit.cutArmResidualPacking seed R r m))))
+    (HMul.hMul.{0, 0, 0} (↑(HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 n) n) 1))
+      (SquareIce.TorusLimit.cutArmProbability B seed R r (HAdd.hAdd.{0, 0, 0} m 1)))
+@SquareIce.TorusLimit.cutArmPackingGeometricLoss_pos : ∀ {n : ℕ} [NeZero.{0} n],
+  LT.lt.{0} 0 ↑(HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 n) n) 1)
+@SquareIce.TorusLimit.cutArmResidualProbability_le_next_sub_candidateCount : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  LE.le.{0}
+    (SquareIce.TorusLimit.cutArmPackingResidualProbability (SquareIce.TorusLimit.cutArmResidualPacking seed R r m))
+    (HSub.hSub.{0, 0, 0} (SquareIce.TorusLimit.cutArmProbability B seed R r (HAdd.hAdd.{0, 0, 0} m 1))
+      (HDiv.hDiv.{0, 0, 0} (↑(Fintype.card.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m)))
+        (HMul.hMul.{0, 0, 0} ↑(HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 n) n) 1)
+          ↑(Fintype.card.{0} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)))))
+@SquareIce.TorusLimit.cutArmResidualProbability_lt_next_of_candidateCard_pos : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  LT.lt.{0} 0 (Fintype.card.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m)) →
+    LT.lt.{0}
+      (SquareIce.TorusLimit.cutArmPackingResidualProbability (SquareIce.TorusLimit.cutArmResidualPacking seed R r m))
+      (SquareIce.TorusLimit.cutArmProbability B seed R r (HAdd.hAdd.{0, 0, 0} m 1))
+'SquareIce.TorusLimit.insertedProfileMass_eq_positiveBoundaryWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.one_le_cutArmCandidateWeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.card_le_sum_cutArmCandidateWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.card_div_le_cutArmCandidateChargeOn' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.fibreConflictDegree_pos_of_nonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.exists_cutArm_restricted_candidateCount_residual_budget' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.exists_cutArm_restricted_residual_lt_of_nonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmCandidateCharge_le_two_mul_sq_sub_one_mul_residualPackingProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.candidateCount_add_two_mul_sq_sub_one_mul_residual_budget' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmPackingGeometricLoss_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmResidualProbability_le_next_sub_candidateCount' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmResidualProbability_lt_next_of_candidateCard_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

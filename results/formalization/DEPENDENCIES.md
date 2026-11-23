@@ -200,3 +200,18 @@ supply their missing uniform/statistical/full-plane inputs. The checked scope
 is **609 local modules / 407 audits** in [Wave 59](WAVE59.md), with 220 new
 full declaration audits. `thm:main` and `qip` remain unproved.
 
+**Status correction after Wave 60.** The actual corrected path now has a
+natural filtration with a proved one-way inclusion into the stratified past,
+natural adaptability, and an ordered two-natural-time tower with all nonzero
+age corrections explicit. Global L2 control of unfinished corrections yields
+an exact integrated second-moment/bracket-plus-residue identity. These do not
+identify the continuous two-time increment or physical occupation bracket.
+J1 restriction now works at continuous limits, reversible-source floors use the
+proved four-arrow energy constant, and dyadic qjump summability is proved only
+under its explicit scalar moment/scale hypotheses. Projective conditional
+signs, insertion-tilted outer moments and residual bounds do not supply their
+full-plane/scale-uniform inputs. The verified scope is **617 modules / 415
+audits** in [Wave 60](WAVE60.md), including 174 new declaration audits. The
+central remaining gaps are the continuous increment, physical occupation
+conversion and final qip/thm:main assembly; both remain unproved.
+

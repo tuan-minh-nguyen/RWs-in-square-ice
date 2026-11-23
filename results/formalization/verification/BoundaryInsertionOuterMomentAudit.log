@@ -1,0 +1,230 @@
+@SquareIce.TorusLimit.boundaryInsertionProfileMass : {n : ℕ} →
+  [inst : NeZero.{0} n] →
+    {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} →
+      SquareIce.TorusLimit.PositiveBoundaryProfile n B → Set.{0} (SquareIce.Environment.Torus.Vertex n) → ℝ
+@SquareIce.TorusLimit.boundaryInsertionTotalMass : {n : ℕ} →
+  [NeZero.{0} n] → Set.{0} (SquareIce.Environment.Torus.Vertex n) → Set.{0} (SquareIce.Environment.Torus.Vertex n) → ℝ
+@SquareIce.TorusLimit.boundaryInsertionEventNumerator : {n : ℕ} →
+  [NeZero.{0} n] →
+    Set.{0} (SquareIce.Environment.Torus.Vertex n) →
+      Set.{0} (SquareIce.Environment.Torus.Vertex n) → (SquareIce.TorusLimit.TorusHeight n → ℝ) → ℝ
+@SquareIce.TorusLimit.boundaryInsertionOldNumerator : {n : ℕ} →
+  [NeZero.{0} n] →
+    Set.{0} (SquareIce.Environment.Torus.Vertex n) →
+      Set.{0} (SquareIce.Environment.Torus.Vertex n) → (SquareIce.TorusLimit.TorusHeight n → ℝ) → ℝ
+@SquareIce.TorusLimit.boundaryInsertionOldFiberAverage : {n : ℕ} →
+  [NeZero.{0} n] →
+    Set.{0} (SquareIce.Environment.Torus.Vertex n) →
+      Set.{0} (SquareIce.Environment.Torus.Vertex n) → (SquareIce.TorusLimit.TorusHeight n → ℝ) → ℝ
+@SquareIce.TorusLimit.boundaryInsertionTotalMass_eq : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B B' : Set.{0} (SquareIce.Environment.Torus.Vertex n)},
+  B ⊆ B' →
+    Eq.{1} (SquareIce.TorusLimit.boundaryInsertionTotalMass B B') (∑ ξ, SquareIce.TorusLimit.positiveBoundaryWeight ξ)
+@SquareIce.TorusLimit.boundaryInsertionProbability_pos_of_compatible : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B B' : Set.{0} (SquareIce.Environment.Torus.Vertex n)},
+  B ⊆ B' →
+    ∀ (ξ : SquareIce.TorusLimit.PositiveBoundaryProfile n B),
+      SquareIce.TorusLimit.PositiveBoundaryCondition B' ↑↑ξ →
+        LT.lt.{0} 0 (SquareIce.TorusLimit.boundaryInsertionProbability (↑ξ) B B')
+@SquareIce.TorusLimit.boundaryInsertionProbability_mul_fiberAverage : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B B' : Set.{0} (SquareIce.Environment.Torus.Vertex n)},
+  B ⊆ B' →
+    ∀ (ξ : SquareIce.TorusLimit.PositiveBoundaryProfile n B),
+      SquareIce.TorusLimit.PositiveBoundaryCondition B' ↑↑ξ →
+        ∀ (F : SquareIce.TorusLimit.TorusHeight n → ℝ),
+          Eq.{1}
+            (HMul.hMul.{0, 0, 0} (SquareIce.TorusLimit.boundaryInsertionProbability (↑ξ) B B')
+              (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B' fun h => F ↑↑h))
+            (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B fun h =>
+              ite.{1} (SquareIce.TorusLimit.PositiveBoundaryCondition B' ↑↑h) (F ↑↑h) 0)
+@SquareIce.TorusLimit.sum_weight_mul_fiberAverage_ofLargerBoundary : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B B' : Set.{0} (SquareIce.Environment.Torus.Vertex n)},
+  B ⊆ B' →
+    ∀ (F : SquareIce.TorusLimit.TorusHeight n → ℝ),
+      Eq.{1}
+        (∑ ξ,
+          HMul.hMul.{0, 0, 0} (SquareIce.TorusLimit.positiveBoundaryWeight ξ)
+            (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B' fun h => F ↑↑h))
+        (SquareIce.TorusLimit.boundaryInsertionEventNumerator B B' F)
+@SquareIce.TorusLimit.positiveBoundaryHeightAverage_ofLargerBoundary : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B B' : Set.{0} (SquareIce.Environment.Torus.Vertex n)},
+  B ⊆ B' →
+    ∀ (F : SquareIce.TorusLimit.TorusHeight n → ℝ),
+      Eq.{1} (SquareIce.TorusLimit.positiveBoundaryHeightAverage B' fun h => F ↑h)
+        (HDiv.hDiv.{0, 0, 0} (SquareIce.TorusLimit.boundaryInsertionEventNumerator B B' F)
+          (SquareIce.TorusLimit.boundaryInsertionTotalMass B B'))
+@SquareIce.TorusLimit.boundaryInsertionTotalMass_pos : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B B' : Set.{0} (SquareIce.Environment.Torus.Vertex n)},
+  B ⊆ B' →
+    ∀ [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryProfile n B')],
+      LT.lt.{0} 0 (SquareIce.TorusLimit.boundaryInsertionTotalMass B B')
+@SquareIce.TorusLimit.positiveBoundaryHeightAverage_mul_insertionTotalMass : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B B' : Set.{0} (SquareIce.Environment.Torus.Vertex n)},
+  B ⊆ B' →
+    ∀ [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryProfile n B')] (F : SquareIce.TorusLimit.TorusHeight n → ℝ),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0} (SquareIce.TorusLimit.positiveBoundaryHeightAverage B' fun h => F ↑h)
+          (SquareIce.TorusLimit.boundaryInsertionTotalMass B B'))
+        (SquareIce.TorusLimit.boundaryInsertionEventNumerator B B' F)
+@SquareIce.TorusLimit.positiveBoundaryHeightAverage_le_insertionOldFiberAverage : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B B' : Set.{0} (SquareIce.Environment.Torus.Vertex n)},
+  B ⊆ B' →
+    ∀ [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryProfile n B')] (F : SquareIce.TorusLimit.TorusHeight n → ℝ),
+      (∀ (ξ : SquareIce.TorusLimit.PositiveBoundaryProfile n B),
+          SquareIce.TorusLimit.PositiveBoundaryCondition B' ↑↑ξ →
+            LE.le.{0} (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B' fun h => F ↑↑h)
+              (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B fun h => F ↑↑h)) →
+        LE.le.{0} (SquareIce.TorusLimit.positiveBoundaryHeightAverage B' fun h => F ↑h)
+          (SquareIce.TorusLimit.boundaryInsertionOldFiberAverage B B' F)
+@SquareIce.TorusLimit.positiveBoundaryHeightAverage_lt_insertionOldFiberAverage : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B B' : Set.{0} (SquareIce.Environment.Torus.Vertex n)},
+  B ⊆ B' →
+    ∀ [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryProfile n B')] (F : SquareIce.TorusLimit.TorusHeight n → ℝ),
+      (∀ (ξ : SquareIce.TorusLimit.PositiveBoundaryProfile n B),
+          SquareIce.TorusLimit.PositiveBoundaryCondition B' ↑↑ξ →
+            LE.le.{0} (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B' fun h => F ↑↑h)
+              (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B fun h => F ↑↑h)) →
+        (∃ ξ,
+            ∃ (_ : SquareIce.TorusLimit.PositiveBoundaryCondition B' ↑↑ξ),
+              LT.lt.{0} (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B' fun h => F ↑↑h)
+                (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B fun h => F ↑↑h)) →
+          LT.lt.{0} (SquareIce.TorusLimit.positiveBoundaryHeightAverage B' fun h => F ↑h)
+            (SquareIce.TorusLimit.boundaryInsertionOldFiberAverage B B' F)
+@SquareIce.TorusLimit.boundaryHeightDifferenceSq : {n : ℕ} →
+  [NeZero.{0} n] →
+    SquareIce.Environment.Torus.Vertex n → SquareIce.Environment.Torus.Vertex n → SquareIce.TorusLimit.TorusHeight n → ℝ
+@SquareIce.TorusLimit.doubleWiredBoundary : {n : ℕ} →
+  [NeZero.{0} n] →
+    Set.{0} (SquareIce.Environment.Torus.Vertex n) →
+      SquareIce.Environment.Torus.Vertex n →
+        SquareIce.Environment.Torus.Vertex n → Set.{0} (SquareIce.Environment.Torus.Vertex n)
+@SquareIce.TorusLimit.subset_doubleWiredBoundary : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  (B : Set.{0} (SquareIce.Environment.Torus.Vertex n)) (u v : SquareIce.Environment.Torus.Vertex n),
+  B ⊆ SquareIce.TorusLimit.doubleWiredBoundary B u v
+@SquareIce.TorusLimit.boundaryFiberAverage_doubleWiring_le_of_compatible : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} (u v : SquareIce.Environment.Torus.Vertex n)
+  (ξ : SquareIce.TorusLimit.PositiveBoundaryProfile n B),
+  SquareIce.TorusLimit.PositiveBoundaryCondition (SquareIce.TorusLimit.doubleWiredBoundary B u v) ↑↑ξ →
+    LE.le.{0}
+      (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) (SquareIce.TorusLimit.doubleWiredBoundary B u v) fun h =>
+        SquareIce.TorusLimit.boundaryHeightDifferenceSq u v ↑↑h)
+      (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B fun h =>
+        SquareIce.TorusLimit.boundaryHeightDifferenceSq u v ↑↑h)
+@SquareIce.TorusLimit.boundaryFiberAverage_doubleWiring_lt_of_free : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} (u v : SquareIce.Environment.Torus.Vertex n)
+  (ξ : SquareIce.TorusLimit.PositiveBoundaryProfile n B) (u' v' : ↑(SquareIce.TorusLimit.positiveSupport ↑ξ)),
+  Eq.{1} (↑u') u →
+    Eq.{1} (↑v') v →
+      SquareIce.TorusLimit.PositiveBoundaryCondition (SquareIce.TorusLimit.doubleWiredBoundary B u v) ↑↑ξ →
+        ¬SquareIce.TorusLimit.ComponentTouches (↑ξ) B
+              (SimpleGraph.connectedComponentMk.{0} (SquareIce.TorusLimit.positiveSupportGraph ↑ξ) u') →
+          ¬SquareIce.TorusLimit.ComponentTouches (↑ξ) B
+                (SimpleGraph.connectedComponentMk.{0} (SquareIce.TorusLimit.positiveSupportGraph ↑ξ) v') →
+            Ne.{1} (SimpleGraph.connectedComponentMk.{0} (SquareIce.TorusLimit.positiveSupportGraph ↑ξ) u')
+                (SimpleGraph.connectedComponentMk.{0} (SquareIce.TorusLimit.positiveSupportGraph ↑ξ) v') →
+              LT.lt.{0}
+                (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) (SquareIce.TorusLimit.doubleWiredBoundary B u v)
+                  fun h => SquareIce.TorusLimit.boundaryHeightDifferenceSq u v ↑↑h)
+                (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B fun h =>
+                  SquareIce.TorusLimit.boundaryHeightDifferenceSq u v ↑↑h)
+@SquareIce.TorusLimit.positiveBoundaryHeightAverage_doubleWiring_le_insertionOldFiberAverage : ∀ {n : ℕ}
+  [inst : NeZero.{0} n] (B : Set.{0} (SquareIce.Environment.Torus.Vertex n))
+  (u v : SquareIce.Environment.Torus.Vertex n)
+  [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryProfile n (SquareIce.TorusLimit.doubleWiredBoundary B u v))],
+  LE.le.{0}
+    (SquareIce.TorusLimit.positiveBoundaryHeightAverage (SquareIce.TorusLimit.doubleWiredBoundary B u v) fun h =>
+      SquareIce.TorusLimit.boundaryHeightDifferenceSq u v ↑h)
+    (SquareIce.TorusLimit.boundaryInsertionOldFiberAverage B (SquareIce.TorusLimit.doubleWiredBoundary B u v)
+      (SquareIce.TorusLimit.boundaryHeightDifferenceSq u v))
+@SquareIce.TorusLimit.positiveBoundaryHeightAverage_doubleWiring_lt_insertionOldFiberAverage : ∀ {n : ℕ}
+  [inst : NeZero.{0} n] {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  (u v : SquareIce.Environment.Torus.Vertex n)
+  [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryProfile n (SquareIce.TorusLimit.doubleWiredBoundary B u v))]
+  (ξ : SquareIce.TorusLimit.PositiveBoundaryProfile n B) (u' v' : ↑(SquareIce.TorusLimit.positiveSupport ↑ξ)),
+  Eq.{1} (↑u') u →
+    Eq.{1} (↑v') v →
+      SquareIce.TorusLimit.PositiveBoundaryCondition (SquareIce.TorusLimit.doubleWiredBoundary B u v) ↑↑ξ →
+        ¬SquareIce.TorusLimit.ComponentTouches (↑ξ) B
+              (SimpleGraph.connectedComponentMk.{0} (SquareIce.TorusLimit.positiveSupportGraph ↑ξ) u') →
+          ¬SquareIce.TorusLimit.ComponentTouches (↑ξ) B
+                (SimpleGraph.connectedComponentMk.{0} (SquareIce.TorusLimit.positiveSupportGraph ↑ξ) v') →
+            Ne.{1} (SimpleGraph.connectedComponentMk.{0} (SquareIce.TorusLimit.positiveSupportGraph ↑ξ) u')
+                (SimpleGraph.connectedComponentMk.{0} (SquareIce.TorusLimit.positiveSupportGraph ↑ξ) v') →
+              LT.lt.{0}
+                (SquareIce.TorusLimit.positiveBoundaryHeightAverage (SquareIce.TorusLimit.doubleWiredBoundary B u v)
+                  fun h => SquareIce.TorusLimit.boundaryHeightDifferenceSq u v ↑h)
+                (SquareIce.TorusLimit.boundaryInsertionOldFiberAverage B
+                  (SquareIce.TorusLimit.doubleWiredBoundary B u v)
+                  (SquareIce.TorusLimit.boundaryHeightDifferenceSq u v))
+@SquareIce.TorusLimit.positiveBoundaryHeightAverage_doubleWiring_le_old_iff : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  (B : Set.{0} (SquareIce.Environment.Torus.Vertex n)) (u v : SquareIce.Environment.Torus.Vertex n)
+  [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryProfile n B)]
+  [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryProfile n (SquareIce.TorusLimit.doubleWiredBoundary B u v))],
+  LE.le.{0}
+      (SquareIce.TorusLimit.positiveBoundaryHeightAverage (SquareIce.TorusLimit.doubleWiredBoundary B u v) fun h =>
+        SquareIce.TorusLimit.boundaryHeightDifferenceSq u v ↑h)
+      (SquareIce.TorusLimit.positiveBoundaryHeightAverage B fun h =>
+        SquareIce.TorusLimit.boundaryHeightDifferenceSq u v ↑h) ↔
+    LE.le.{0}
+      (HMul.hMul.{0, 0, 0}
+        (∑ ξ,
+          HMul.hMul.{0, 0, 0} (SquareIce.TorusLimit.positiveBoundaryWeight ξ)
+            (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) (SquareIce.TorusLimit.doubleWiredBoundary B u v) fun h =>
+              SquareIce.TorusLimit.boundaryHeightDifferenceSq u v ↑↑h))
+        (∑ ξ, SquareIce.TorusLimit.positiveBoundaryWeight ξ))
+      (HMul.hMul.{0, 0, 0}
+        (∑ ξ,
+          HMul.hMul.{0, 0, 0} (SquareIce.TorusLimit.positiveBoundaryWeight ξ)
+            (SquareIce.TorusLimit.boundaryFiberAverage (↑ξ) B fun h =>
+              SquareIce.TorusLimit.boundaryHeightDifferenceSq u v ↑↑h))
+        (∑ ξ, SquareIce.TorusLimit.positiveBoundaryWeight ξ))
+'SquareIce.TorusLimit.boundaryInsertionProfileMass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.boundaryInsertionTotalMass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.boundaryInsertionEventNumerator' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.boundaryInsertionOldNumerator' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.boundaryInsertionOldFiberAverage' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.boundaryInsertionTotalMass_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.boundaryInsertionProbability_pos_of_compatible' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.boundaryInsertionProbability_mul_fiberAverage' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.sum_weight_mul_fiberAverage_ofLargerBoundary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.positiveBoundaryHeightAverage_ofLargerBoundary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.boundaryInsertionTotalMass_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.positiveBoundaryHeightAverage_mul_insertionTotalMass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.positiveBoundaryHeightAverage_le_insertionOldFiberAverage' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.positiveBoundaryHeightAverage_lt_insertionOldFiberAverage' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.boundaryHeightDifferenceSq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.doubleWiredBoundary' depends on axioms: [propext]
+'SquareIce.TorusLimit.subset_doubleWiredBoundary' depends on axioms: [propext]
+'SquareIce.TorusLimit.boundaryFiberAverage_doubleWiring_le_of_compatible' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.boundaryFiberAverage_doubleWiring_lt_of_free' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.positiveBoundaryHeightAverage_doubleWiring_le_insertionOldFiberAverage' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.positiveBoundaryHeightAverage_doubleWiring_lt_insertionOldFiberAverage' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.positiveBoundaryHeightAverage_doubleWiring_le_old_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

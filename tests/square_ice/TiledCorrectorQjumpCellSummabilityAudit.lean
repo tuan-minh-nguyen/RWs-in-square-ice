@@ -1,0 +1,33 @@
+import SquareIce.Probability.TiledCorrectorQjumpCellSummability
+
+set_option pp.universes true
+
+#check @SquareIce.FullPlaneWalk.coordinateFourthCellMoment
+#print axioms SquareIce.FullPlaneWalk.coordinateFourthCellMoment
+
+#check @SquareIce.FullPlaneWalk.coordinateFourthCellMoment_nonneg
+#print axioms SquareIce.FullPlaneWalk.coordinateFourthCellMoment_nonneg
+
+#check @SquareIce.FullPlaneWalk.dyadicCellDenominator
+#print axioms SquareIce.FullPlaneWalk.dyadicCellDenominator
+
+#check @SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError
+#print axioms SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError
+
+#check @SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError_nonneg
+#print axioms SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError_nonneg
+
+#check @SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError_le_cellMoments
+#print axioms SquareIce.FullPlaneWalk.dyadicCoordinateCorrectedFourthJumpError_le_cellMoments
+
+#check @SquareIce.FullPlaneWalk.summable_and_tsum_dyadicCoordinateCorrectedFourthJumpError_le
+#print axioms SquareIce.FullPlaneWalk.summable_and_tsum_dyadicCoordinateCorrectedFourthJumpError_le
+
+#check @SquareIce.FullPlaneWalk.coordinateCellMoment_ratio_le_paperScale
+#print axioms SquareIce.FullPlaneWalk.coordinateCellMoment_ratio_le_paperScale
+
+#check @SquareIce.FullPlaneWalk.summable_and_tsum_dyadicCoordinateCorrectedFourthJumpError_le_paperScale
+#print axioms SquareIce.FullPlaneWalk.summable_and_tsum_dyadicCoordinateCorrectedFourthJumpError_le_paperScale
+
+#check @SquareIce.FullPlaneWalk.tendsto_dyadicCoordinateCorrectedFourthJumpError
+#print axioms SquareIce.FullPlaneWalk.tendsto_dyadicCoordinateCorrectedFourthJumpError
