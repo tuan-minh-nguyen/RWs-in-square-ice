@@ -1,0 +1,54 @@
+@SquareIce.Analysis.DissipativeSkewPair.norm_H_apply_le_add_opNorm : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E] (P : SquareIce.Analysis.DissipativeSkewPair E)
+  {lambda : ℝ}, 0 < lambda → ∀ (x : E), ‖(P.H lambda) x‖ ≤ (lambda + ‖P.S‖) * ‖x‖
+@SquareIce.Analysis.DissipativeSkewPair.mass_mul_norm_skew_fullMinimizer_sq_div_add_opNorm_sq_le_defect : ∀
+  {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (P : SquareIce.Analysis.DissipativeSkewPair E) {lambda : ℝ} (hlambda : 0 < lambda) (V : E),
+  lambda * ‖P.A ((P.minusEquiv hlambda).symm V)‖ ^ 2 / (lambda + ‖P.S‖) ^ 2 ≤ P.responseMinimizerDefect hlambda V
+@SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_pos_of_skew_fullMinimizer_ne_zero : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (P : SquareIce.Analysis.DissipativeSkewPair E) {lambda : ℝ} (hlambda : 0 < lambda) (V : E),
+  P.A ((P.minusEquiv hlambda).symm V) ≠ 0 → 0 < P.responseMinimizerDefect hlambda V
+@SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_pos_iff_skew_fullMinimizer_ne_zero : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (P : SquareIce.Analysis.DissipativeSkewPair E) {lambda : ℝ} (hlambda : 0 < lambda) (V : E),
+  0 < P.responseMinimizerDefect hlambda V ↔ P.A ((P.minusEquiv hlambda).symm V) ≠ 0
+SquareIce.InfiniteVolume.StationaryModel.massiveResponse_add_two_skew_floor_le_two_dualEnergy : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda : ℝ} (hlambda : 0 < lambda) (V : ↥D.H),
+  D.massiveResponse hlambda V +
+      2 *
+        (lambda * ‖D.dissipativeSkewPair.A ((D.dissipativeSkewPair.minusEquiv hlambda).symm V)‖ ^ 2 /
+          (lambda + ‖D.dissipativeSkewPair.S‖) ^ 2) ≤
+    2 * D.dissipativeSkewPair.hMinusEnergy hlambda V
+SquareIce.InfiniteVolume.StationaryModel.sq_mass_mul_skew_fullMinimizer_norm_sq_div_le_responseAmplitude : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda : ℝ} (hlambda : 0 < lambda) {V : ↥D.H},
+  V ≠ 0 →
+    lambda ^ 2 * ‖D.dissipativeSkewPair.A ((D.dissipativeSkewPair.minusEquiv hlambda).symm V)‖ ^ 2 /
+        ((lambda + ‖D.dissipativeSkewPair.S‖) ^ 2 * ‖V‖ ^ 2) ≤
+      2 * D.dissipativeSkewPair.hMinusEnergy hlambda V / D.massiveResponse hlambda V - 1
+SquareIce.InfiniteVolume.StationaryModel.dualEnergy_responseAmplitude_pos_of_skew_fullMinimizer_ne_zero : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda : ℝ} (hlambda : 0 < lambda) {V : ↥D.H},
+  V ≠ 0 →
+    D.dissipativeSkewPair.A ((D.dissipativeSkewPair.minusEquiv hlambda).symm V) ≠ 0 →
+      0 < 2 * D.dissipativeSkewPair.hMinusEnergy hlambda V / D.massiveResponse hlambda V - 1
+'SquareIce.Analysis.DissipativeSkewPair.norm_H_apply_le_add_opNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.DissipativeSkewPair.mass_mul_norm_skew_fullMinimizer_sq_div_add_opNorm_sq_le_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_pos_of_skew_fullMinimizer_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_pos_iff_skew_fullMinimizer_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.massiveResponse_add_two_skew_floor_le_two_dualEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.sq_mass_mul_skew_fullMinimizer_norm_sq_div_le_responseAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.dualEnergy_responseAmplitude_pos_of_skew_fullMinimizer_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

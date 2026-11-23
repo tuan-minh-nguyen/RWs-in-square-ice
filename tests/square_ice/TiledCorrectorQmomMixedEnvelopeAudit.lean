@@ -1,0 +1,67 @@
+import SquareIce.Probability.TiledCorrectorQmomMixedEnvelope
+
+set_option pp.universes true
+
+#check @SquareIce.CellGrid.Rect.weighted_sum_sq_mul_sq_le_sqrt
+#print axioms SquareIce.CellGrid.Rect.weighted_sum_sq_mul_sq_le_sqrt
+
+#check @SquareIce.CellGrid.Rect.horizontalMixedSecondEnergy_le_sqrt
+#print axioms SquareIce.CellGrid.Rect.horizontalMixedSecondEnergy_le_sqrt
+
+#check @SquareIce.CellGrid.Rect.verticalMixedSecondEnergy_le_sqrt
+#print axioms SquareIce.CellGrid.Rect.verticalMixedSecondEnergy_le_sqrt
+
+#check @SquareIce.CellGrid.Rect.sqrt_pair_add_le
+#print axioms SquareIce.CellGrid.Rect.sqrt_pair_add_le
+
+#check @SquareIce.CellGrid.Rect.mixedSecondEnergy_le_sqrt_fourthEnergy
+#print axioms SquareIce.CellGrid.Rect.mixedSecondEnergy_le_sqrt_fourthEnergy
+
+#check @SquareIce.FullPlaneWalk.mixedEnvelopeOffsetProbability
+#print axioms SquareIce.FullPlaneWalk.mixedEnvelopeOffsetProbability
+
+#check @SquareIce.FullPlaneWalk.localMinimizingFourthCellMoment
+#print axioms SquareIce.FullPlaneWalk.localMinimizingFourthCellMoment
+
+#check @SquareIce.FullPlaneWalk.localMinimizingMixedSecondCellMoment
+#print axioms SquareIce.FullPlaneWalk.localMinimizingMixedSecondCellMoment
+
+#check @SquareIce.FullPlaneWalk.localMinimizingFourthCellMoment_nonneg
+#print axioms SquareIce.FullPlaneWalk.localMinimizingFourthCellMoment_nonneg
+
+#check @SquareIce.FullPlaneWalk.localMinimizingMixedSecondCellMoment_nonneg
+#print axioms SquareIce.FullPlaneWalk.localMinimizingMixedSecondCellMoment_nonneg
+
+#check @SquareIce.FullPlaneWalk.integrable_localMinimizing_fourthCellEnergy
+#print axioms SquareIce.FullPlaneWalk.integrable_localMinimizing_fourthCellEnergy
+
+#check @SquareIce.FullPlaneWalk.integrable_localMinimizing_mixedSecondCellEnergy
+#print axioms SquareIce.FullPlaneWalk.integrable_localMinimizing_mixedSecondCellEnergy
+
+#check @SquareIce.FullPlaneWalk.localMinimizingMixedSecondCellMoment_le_sqrt
+#print axioms SquareIce.FullPlaneWalk.localMinimizingMixedSecondCellMoment_le_sqrt
+
+#check @SquareIce.FullPlaneWalk.tiledJointFieldFourthMoment_eq_cellMomentAbbreviations
+#print axioms SquareIce.FullPlaneWalk.tiledJointFieldFourthMoment_eq_cellMomentAbbreviations
+
+#check @SquareIce.FullPlaneWalk.fullFieldFourthMoment_add_defect_eq_cellMomentAbbreviations
+#print axioms SquareIce.FullPlaneWalk.fullFieldFourthMoment_add_defect_eq_cellMomentAbbreviations
+
+#check @SquareIce.FullPlaneWalk.two_cellMoments_le_fullFieldFourthMoment_add_defect
+#print axioms SquareIce.FullPlaneWalk.two_cellMoments_le_fullFieldFourthMoment_add_defect
+
+#check @SquareIce.FullPlaneWalk.fullFieldFourthMoment_le_sqrt_cellMoments
+#print axioms SquareIce.FullPlaneWalk.fullFieldFourthMoment_le_sqrt_cellMoments
+
+#check @SquareIce.FullPlaneWalk.fullFieldFourthMoment_add_defect_le_sqrt_cellMoments
+#print axioms SquareIce.FullPlaneWalk.fullFieldFourthMoment_add_defect_le_sqrt_cellMoments
+
+#check @SquareIce.FullPlaneWalk.sqrt_cellMoment_bound_le_four_mul
+#print axioms SquareIce.FullPlaneWalk.sqrt_cellMoment_bound_le_four_mul
+
+#check @SquareIce.FullPlaneWalk.fullPlaneAnnealedCoordinateTiledTrialCorrectedFourthJumpMoment_le_sqrt_cellMoments
+#print axioms SquareIce.FullPlaneWalk.fullPlaneAnnealedCoordinateTiledTrialCorrectedFourthJumpMoment_le_sqrt_cellMoments
+
+#check @SquareIce.FullPlaneWalk.normalized_fullPlaneAnnealedCoordinateTiledTrialCorrectedFourthJumpMoment_qpaper_le_sqrt_cellMoments
+#print axioms SquareIce.FullPlaneWalk.normalized_fullPlaneAnnealedCoordinateTiledTrialCorrectedFourthJumpMoment_qpaper_le_sqrt_cellMoments
+

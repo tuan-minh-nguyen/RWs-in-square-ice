@@ -1,0 +1,531 @@
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace : Type
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurableSet_goodRateTwoGaps : MeasurableSet
+  {g | SquareIce.FullPlaneWalk.GoodRateTwoGaps g}
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurableSet_goodRateTwoGaps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurableSet_goodClock : MeasurableSet
+  {z | SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1}
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurableSet_goodClock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratifiedCount : NNReal →
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℕ
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratifiedCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realTimeStratifiedCount : ∀ (s : NNReal),
+  Measurable (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratifiedCount s)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realTimeStratifiedCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum : NNReal →
+  ℕ → Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurableSet_goodRealTimeStratum : ∀ (s : NNReal) (k : ℕ),
+  MeasurableSet (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurableSet_goodRealTimeStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratifiedCount_eq_of_mem_goodStratum : ∀ {s : NNReal}
+  {k : ℕ} {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k →
+    SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratifiedCount s z = k
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratifiedCount_eq_of_mem_goodStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratifiedCount_eq_count_of_good : ∀ {s : NNReal}
+  {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratifiedCount s z =
+      SquareIce.FixedTimePoisson.count SquareIce.FixedTimePoisson.canonicalGap s z.1
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratifiedCount_eq_count_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.pairwise_disjoint_goodRealTimeStratum : ∀ (s : NNReal),
+  Pairwise (Function.onFun Disjoint (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s))
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.pairwise_disjoint_goodRealTimeStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.ae_mem_iUnion_goodRealTimeStratum : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  ∀ᵐ (z :
+    SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+      start,
+    z ∈ ⋃ k, SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.ae_mem_iUnion_goodRealTimeStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice → ℝ → ℕ → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℂ
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.raw_eq_neg_unfinished_sub_ageCorrection_succ : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ) (a : ℕ)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 i F ω start z.2 (a + 1) =
+    -SquareIce.FullPlaneWalk.DeterministicTime.unfinishedStraddleCorrection i F ω start s (a + 1) z -
+      SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start s (a + 1) z
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.raw_eq_neg_unfinished_sub_ageCorrection_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.raw_eq_neg_unfinished_sub_ageCorrection_zero : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 i F ω start z.2 0 =
+    -SquareIce.FullPlaneWalk.DeterministicTime.unfinishedStraddleCorrection i F ω start s 0 z -
+      SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start s 0 z
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.raw_eq_neg_unfinished_sub_ageCorrection_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.raw_eq_neg_unfinished_sub_ageCorrection : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ) (k : ℕ)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 i F ω start z.2 k =
+    -SquareIce.FullPlaneWalk.DeterministicTime.unfinishedStraddleCorrection i F ω start s k z -
+      SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start s k z
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.raw_eq_neg_unfinished_sub_ageCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast : ℕ →
+  MeasurableSpace SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast_le : ∀ (k : ℕ),
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast k ≤ inferInstance
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection_zero_eq_const : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ),
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start s 0 = fun x =>
+    ↑s *
+      (SquareIce.InfiniteVolume.StationaryModel.drift i (SquareIce.translate start ω) +
+        SquareIce.FullPlaneWalk.complexEnvironmentGenerator F.toFun (SquareIce.translate start ω))
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection_zero_eq_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.stronglyMeasurable_realTimeAgeDriftCorrection : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ) (k : ℕ),
+  MeasureTheory.StronglyMeasurable
+    (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start s k)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.stronglyMeasurable_realTimeAgeDriftCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realTimeAgeDriftCorrection : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ) (k : ℕ),
+  Measurable (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start s k)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realTimeAgeDriftCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice → NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℂ
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice → NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℂ
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_rawContinuousDynkinInnovation_prod : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  Measurable fun p => SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation p.1.1 i F ω start p.1.2 p.2
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_rawContinuousDynkinInnovation_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realAgeDriftCorrection_prod : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℝ),
+  Measurable fun p =>
+    SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start s p.2 p.1
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realAgeDriftCorrection_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realizedNextRawInnovation : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  Measurable (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start s)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realizedNextRawInnovation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realizedNegAgeDriftCorrection : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  Measurable (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start s)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realizedNegAgeDriftCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation_eq_of_mem_goodStratum : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal} {k : ℕ}
+  {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k →
+    SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start s z =
+      SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 i F ω start z.2 k
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation_eq_of_mem_goodStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection_eq_of_mem_goodStratum : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal} {k : ℕ}
+  {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k →
+    SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start s z =
+      -SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start (↑s) k z
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection_eq_of_mem_goodStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.norm_realTimeAgeDriftCorrection_le_of_mem_goodStratum : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal} {k : ℕ}
+  {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k →
+    ‖SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start (↑s) k z‖ ≤
+      ↑s * (1 + 8 * F.bound)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.norm_realTimeAgeDriftCorrection_le_of_mem_goodStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrable_realTimeAgeDriftCorrection_cond : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      MeasureTheory.Integrable
+        (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start (↑s) k)
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+            start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k]
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrable_realTimeAgeDriftCorrection_cond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integral_norm_realTimeAgeDriftCorrection_cond_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+          ‖SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start (↑s) k
+              z‖ ∂(SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+              start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k] ≤
+        ↑s * (1 + 8 * F.bound)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integral_norm_realTimeAgeDriftCorrection_cond_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integral_norm_rawContinuousDynkinInnovation_cond_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+          ‖SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 i F ω start z.2
+              k‖ ∂(SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+              start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k] ≤
+        SquareIce.FullPlaneWalk.DeterministicTime.unfinishedJumpL1Bound F + ↑s * (1 + 8 * F.bound)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integral_norm_rawContinuousDynkinInnovation_cond_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integral_rawContinuousDynkinInnovation_cond_eq_neg_age : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+          SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 i F ω start z.2
+            k ∂(SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+              start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k] =
+        ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+          -SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start (↑s) k
+              z ∂(SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+              start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k]
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integral_rawContinuousDynkinInnovation_cond_eq_neg_age' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.condExp_realTimeRawInnovation_stratum : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+              start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k][fun z =>
+          SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 i F ω start z.2 k |
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast
+            k] =ᵐ[(SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+            start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k]]
+        fun z => -SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start (↑s) k z
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.condExp_realTimeRawInnovation_stratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum_ae_eq_straddle : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal) (k : ℕ),
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s
+      k =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+    SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum_ae_eq_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation_ae_eq_on_straddle : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal) (k : ℕ),
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start
+      s =ᵐ[(SquareIce.FullPlaneWalk.independentQuenchedLaw ω start).restrict
+      (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k)]
+    fun z => SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 i F ω start z.2 k
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation_ae_eq_on_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection_ae_eq_on_straddle : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal) (k : ℕ),
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start
+      s =ᵐ[(SquareIce.FullPlaneWalk.independentQuenchedLaw ω start).restrict
+      (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k)]
+    fun z => -SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeAgeDriftCorrection i F ω start (↑s) k z
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection_ae_eq_on_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrable_of_integrableOn_goodRealTimeStrata : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal)
+  {f : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℂ},
+  (∀ (k : ℕ),
+      MeasureTheory.IntegrableOn f (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k)
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)) →
+    (Summable fun k =>
+        ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k,
+          ‖f z‖ ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) →
+      MeasureTheory.Integrable f (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrable_of_integrableOn_goodRealTimeStrata' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integral_eq_tsum_goodRealTimeStrata : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal)
+  {f : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℂ},
+  (∀ (k : ℕ),
+      MeasureTheory.IntegrableOn f (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k)
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)) →
+    (Summable fun k =>
+        ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k,
+          ‖f z‖ ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) →
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+          f z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+        ∑' (k : ℕ),
+          ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in
+            SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k,
+            f z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integral_eq_tsum_goodRealTimeStrata' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrableOn_realizedNextRawInnovation_goodStratum : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal) (k : ℕ),
+  MeasureTheory.IntegrableOn
+    (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start s)
+    (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k)
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrableOn_realizedNextRawInnovation_goodStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrableOn_realizedNegAgeDriftCorrection_goodStratum : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      MeasureTheory.IntegrableOn
+        (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start s)
+        (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k)
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrableOn_realizedNegAgeDriftCorrection_goodStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.setIntegral_norm_realizedNextRawInnovation_goodStratum_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k,
+          ‖SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start s
+              z‖ ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start).real
+            (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k) *
+          (SquareIce.FullPlaneWalk.DeterministicTime.unfinishedJumpL1Bound F + ↑s * (1 + 8 * F.bound))
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.setIntegral_norm_realizedNextRawInnovation_goodStratum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.setIntegral_norm_realizedNegAgeDriftCorrection_goodStratum_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k,
+          ‖SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start s
+              z‖ ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start).real
+            (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k) *
+          (↑s * (1 + 8 * F.bound))
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.setIntegral_norm_realizedNegAgeDriftCorrection_goodStratum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.summable_norm_realizedNextRawInnovation_goodStrata : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    Summable fun k =>
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in
+        SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k,
+        ‖SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start s
+            z‖ ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.summable_norm_realizedNextRawInnovation_goodStrata' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.summable_norm_realizedNegAgeDriftCorrection_goodStrata : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    Summable fun k =>
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in
+        SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k,
+        ‖SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start s
+            z‖ ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.summable_norm_realizedNegAgeDriftCorrection_goodStrata' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrable_realizedNextRawInnovation : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    MeasureTheory.Integrable
+      (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start s)
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrable_realizedNextRawInnovation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrable_realizedNegAgeDriftCorrection : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    MeasureTheory.Integrable
+      (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start s)
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integrable_realizedNegAgeDriftCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimePreStoppingMeasurableSpace : NNReal →
+  MeasurableSpace SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimePreStoppingMeasurableSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimePreStoppingMeasurableSpace_le : ∀ (s : NNReal),
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimePreStoppingMeasurableSpace s ≤ inferInstance
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimePreStoppingMeasurableSpace_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurableSet_goodRealTimeStratum_preStopping : ∀ (s : NNReal)
+  (k : ℕ), MeasurableSet (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurableSet_goodRealTimeStratum_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realizedNegAgeDriftCorrection_preStopping : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  Measurable (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start s)
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.measurable_realizedNegAgeDriftCorrection_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.setIntegral_quenchedStraddle_inter_eq_measureReal_mul_cond : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal) (k : ℕ)
+  (B : Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  MeasurableSet B →
+    ∀ (f : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℂ),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in
+          SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k ∩ B,
+          f z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start).real
+            (SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k) •
+          ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in B,
+            f
+              z ∂(SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k]
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.setIntegral_quenchedStraddle_inter_eq_measureReal_mul_cond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.setIntegral_realized_on_goodStratum_of_preStopping : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ {A : Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+      MeasurableSet A →
+        ∀ (k : ℕ),
+          ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in
+              A ∩ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k,
+              SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start s
+                z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+            ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in
+              A ∩ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k,
+              SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start s
+                z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.setIntegral_realized_on_goodStratum_of_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.setIntegral_realizedNegAgeDriftCorrection_eq_raw_of_preStopping : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ {A : Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+      MeasurableSet A →
+        ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in A,
+            SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start s
+              z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+          ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in A,
+            SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start s
+              z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.setIntegral_realizedNegAgeDriftCorrection_eq_raw_of_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.condExp_realizedNextRawInnovation_preStopping : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+          start)[SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start s |
+        SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimePreStoppingMeasurableSpace
+          s] =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+      SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start s
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.condExp_realizedNextRawInnovation_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integral_realizedNextRawInnovation_eq_negAgeDriftCorrection : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+        SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNextRawInnovation i F ω start s
+          z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+        SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realizedNegAgeDriftCorrection i F ω start s
+          z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.integral_realizedNextRawInnovation_eq_negAgeDriftCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

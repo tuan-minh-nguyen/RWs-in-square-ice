@@ -1,0 +1,138 @@
+@SquareIce.TorusLimit.cutArmPackingResidualEvent_iff_pivotalUncovered : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} {seed : SquareIce.InfiniteVolume.Lattice} {R r : ℝ} {m : ℕ}
+  (A : Finset.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m))
+  (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n),
+  SquareIce.TorusLimit.cutArmPackingResidualEvent A ξ ↔
+    SquareIce.TorusLimit.PivotalUncovered.{0} (fun i => ↑↑i)
+      (SquareIce.TorusLimit.AbsoluteCutArmTail seed R r (HAdd.hAdd.{0, 0, 0} m 1)) ξ
+@SquareIce.TorusLimit.cutArmPackingResidualProbability_eq_uncovered : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} {seed : SquareIce.InfiniteVolume.Lattice} {R r : ℝ} {m : ℕ}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (A : Finset.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m)),
+  Eq.{1} (SquareIce.TorusLimit.cutArmPackingResidualProbability A)
+    (SquareIce.TorusLimit.cutArmUncoveredProbability.{0} B (fun i => ↑↑i) seed R r (HAdd.hAdd.{0, 0, 0} m 1))
+@SquareIce.TorusLimit.cutArmResidualPacking : {n : ℕ} →
+  [inst : NeZero.{0} n] →
+    {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} →
+      [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)] →
+        (seed : SquareIce.InfiniteVolume.Lattice) →
+          (R r : ℝ) → (m : ℕ) → Finset.{0} (SquareIce.TorusLimit.CutArmCandidate n B seed R r m)
+@SquareIce.TorusLimit.cutArmResidualPacking_spec : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  SquareIce.TorusLimit.cutArmResidualPacking seed R r m ⊆ Finset.univ.{0} ∧
+    SquareIce.TorusLimit.FibreKeyIndependent.{0, 0} (fun f => (↑f).old) (fun f => (↑f).new)
+        (SquareIce.TorusLimit.cutArmResidualPacking seed R r m) ∧
+      (Eq.{1} Finset.univ.{0} EmptyCollection.emptyCollection.{0} ∨
+          Finset.Nonempty.{0} (SquareIce.TorusLimit.cutArmResidualPacking seed R r m)) ∧
+        (∀ {i j : SquareIce.TorusLimit.CutArmCandidate n B seed R r m},
+            Membership.mem.{0, 0} (SquareIce.TorusLimit.cutArmResidualPacking seed R r m) i →
+              Membership.mem.{0, 0} (SquareIce.TorusLimit.cutArmResidualPacking seed R r m) j →
+                Ne.{1} i j → ∀ (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n), (↑i).Mem ξ → (↑j).Mem ξ → False) ∧
+          LE.le.{0} (SquareIce.TorusLimit.cutArmCandidateChargeOn Finset.univ.{0})
+              (HMul.hMul.{0, 0, 0}
+                (↑(SquareIce.TorusLimit.fibreConflictDegree.{0, 0} (fun f => (↑f).old) (fun f => (↑f).new)
+                    Finset.univ.{0}))
+                (SquareIce.TorusLimit.cutArmPackingProbability B seed R r m
+                  (SquareIce.TorusLimit.cutArmResidualPacking seed R r m))) ∧
+            Eq.{1}
+              (HAdd.hAdd.{0, 0, 0}
+                (SquareIce.TorusLimit.cutArmPackingProbability B seed R r m
+                  (SquareIce.TorusLimit.cutArmResidualPacking seed R r m))
+                (SquareIce.TorusLimit.cutArmPackingResidualProbability
+                  (SquareIce.TorusLimit.cutArmResidualPacking seed R r m)))
+              (SquareIce.TorusLimit.cutArmProbability B seed R r (HAdd.hAdd.{0, 0, 0} m 1))
+@SquareIce.TorusLimit.cutArmResidualPacking_keyIndependent : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  SquareIce.TorusLimit.FibreKeyIndependent.{0, 0} (fun f => (↑f).old) (fun f => (↑f).new)
+    (SquareIce.TorusLimit.cutArmResidualPacking seed R r m)
+@SquareIce.TorusLimit.cutArmResidualPacking_disjoint : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ)
+  {i j : SquareIce.TorusLimit.CutArmCandidate n B seed R r m},
+  Membership.mem.{0, 0} (SquareIce.TorusLimit.cutArmResidualPacking seed R r m) i →
+    Membership.mem.{0, 0} (SquareIce.TorusLimit.cutArmResidualPacking seed R r m) j →
+      Ne.{1} i j → ∀ (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight n), (↑i).Mem ξ → (↑j).Mem ξ → False
+@SquareIce.TorusLimit.cutArmResidualPacking_partition : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0}
+      (SquareIce.TorusLimit.cutArmPackingProbability B seed R r m
+        (SquareIce.TorusLimit.cutArmResidualPacking seed R r m))
+      (SquareIce.TorusLimit.cutArmPackingResidualProbability (SquareIce.TorusLimit.cutArmResidualPacking seed R r m)))
+    (SquareIce.TorusLimit.cutArmProbability B seed R r (HAdd.hAdd.{0, 0, 0} m 1))
+@SquareIce.TorusLimit.cutArmResidualAdaptiveBudget : {n : ℕ} →
+  [inst : NeZero.{0} n] →
+    {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)} →
+      [Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)] →
+        (seed : SquareIce.InfiniteVolume.Lattice) → (R r : ℝ) → SquareIce.TorusLimit.AdaptiveCutArmBudget n B seed R r
+@SquareIce.TorusLimit.cutArmResidualAdaptiveBudget_uncoveredProbability : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (k : ℕ),
+  Eq.{1} ((SquareIce.TorusLimit.cutArmResidualAdaptiveBudget seed R r).uncoveredProbability k)
+    (SquareIce.TorusLimit.cutArmPackingResidualProbability
+      (SquareIce.TorusLimit.cutArmResidualPacking seed R r (HAdd.hAdd.{0, 0, 0} k 1)))
+@SquareIce.TorusLimit.two_pow_mul_cutArmProbability_succ_le_initial_add_residuals : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (k : ℕ),
+  LE.le.{0}
+    (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 k)
+      (SquareIce.TorusLimit.cutArmProbability B seed R r (HAdd.hAdd.{0, 0, 0} k 1)))
+    (HAdd.hAdd.{0, 0, 0} (SquareIce.TorusLimit.cutArmProbability B seed R r 1)
+      (∑ j ∈ Finset.range k,
+        HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} j 1))
+          (SquareIce.TorusLimit.cutArmPackingResidualProbability
+            (SquareIce.TorusLimit.cutArmResidualPacking seed R r (HAdd.hAdd.{0, 0, 0} j 1)))))
+@SquareIce.TorusLimit.cutArmProbability_add_two_le_half_previous_add_residual : ∀ {n : ℕ} [inst : NeZero.{0} n]
+  {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  LE.le.{0} (SquareIce.TorusLimit.cutArmProbability B seed R r (HAdd.hAdd.{0, 0, 0} m 2))
+    (HAdd.hAdd.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} (1 / 2) (SquareIce.TorusLimit.cutArmProbability B seed R r (HAdd.hAdd.{0, 0, 0} m 1)))
+      (SquareIce.TorusLimit.cutArmPackingResidualProbability
+        (SquareIce.TorusLimit.cutArmResidualPacking seed R r (HAdd.hAdd.{0, 0, 0} m 1))))
+@SquareIce.TorusLimit.cutArmCandidateCharge_le_geometric_mul_residualPackingProbability : ∀ {n : ℕ}
+  [inst : NeZero.{0} n] {B : Set.{0} (SquareIce.Environment.Torus.Vertex n)}
+  [inst_1 : Nonempty.{1} (SquareIce.TorusLimit.PositiveBoundaryZeroWindingEnvironment n B)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  LE.le.{0} (SquareIce.TorusLimit.cutArmCandidateCharge B seed R r m)
+    (HMul.hMul.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 n) n))
+      (SquareIce.TorusLimit.cutArmPackingProbability B seed R r m
+        (SquareIce.TorusLimit.cutArmResidualPacking seed R r m)))
+'SquareIce.TorusLimit.cutArmPackingResidualEvent_iff_pivotalUncovered' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmPackingResidualProbability_eq_uncovered' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmResidualPacking' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmResidualPacking_spec' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmResidualPacking_keyIndependent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmResidualPacking_disjoint' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmResidualPacking_partition' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmResidualAdaptiveBudget' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmResidualAdaptiveBudget_uncoveredProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.two_pow_mul_cutArmProbability_succ_le_initial_add_residuals' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmProbability_add_two_le_half_previous_add_residual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.TorusLimit.cutArmCandidateCharge_le_geometric_mul_residualPackingProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

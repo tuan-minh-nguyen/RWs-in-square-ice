@@ -186,3 +186,17 @@ statistical inputs. These eight bounded integrations are checked at **601 local
 modules / 399 audits** in [Wave 58](WAVE58.md); `thm:main` and `qip` remain
 unproved.
 
+**Status correction after Wave 59.** The exact count-stratum pre-stopping
+increment now has a genuine global conditional-expectation law and global L1
+control, with the stratified pre-jump past and nonzero age corrections kept
+explicit. Completed-arrival brackets now have proved terminal stopped-L2 and
+integrability controls and the exact unbounded stopped second-moment identity
+through literal stopped histories. These do not yet identify the natural
+continuous-path past, give its two-time tower law, or identify the physical
+normalized bracket and its unfinished second-moment residue. Weighted C-S mixed
+moments, J1 continuous mapping, full-minimizer skew floors, adaptive residual
+recurrences, outer insertion towers and finite physical-cutoff variances do not
+supply their missing uniform/statistical/full-plane inputs. The checked scope
+is **609 local modules / 407 audits** in [Wave 59](WAVE59.md), with 220 new
+full declaration audits. `thm:main` and `qip` remain unproved.
+

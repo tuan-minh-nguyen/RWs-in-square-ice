@@ -1,0 +1,29 @@
+import SquareIce.TorusLimit.WiredPivotalResidualRecurrence
+
+set_option pp.universes true
+
+#check @SquareIce.TorusLimit.cutArmPackingResidualEvent_iff_pivotalUncovered
+#check @SquareIce.TorusLimit.cutArmPackingResidualProbability_eq_uncovered
+#check @SquareIce.TorusLimit.cutArmResidualPacking
+#check @SquareIce.TorusLimit.cutArmResidualPacking_spec
+#check @SquareIce.TorusLimit.cutArmResidualPacking_keyIndependent
+#check @SquareIce.TorusLimit.cutArmResidualPacking_disjoint
+#check @SquareIce.TorusLimit.cutArmResidualPacking_partition
+#check @SquareIce.TorusLimit.cutArmResidualAdaptiveBudget
+#check @SquareIce.TorusLimit.cutArmResidualAdaptiveBudget_uncoveredProbability
+#check @SquareIce.TorusLimit.two_pow_mul_cutArmProbability_succ_le_initial_add_residuals
+#check @SquareIce.TorusLimit.cutArmProbability_add_two_le_half_previous_add_residual
+#check @SquareIce.TorusLimit.cutArmCandidateCharge_le_geometric_mul_residualPackingProbability
+
+#print axioms SquareIce.TorusLimit.cutArmPackingResidualEvent_iff_pivotalUncovered
+#print axioms SquareIce.TorusLimit.cutArmPackingResidualProbability_eq_uncovered
+#print axioms SquareIce.TorusLimit.cutArmResidualPacking
+#print axioms SquareIce.TorusLimit.cutArmResidualPacking_spec
+#print axioms SquareIce.TorusLimit.cutArmResidualPacking_keyIndependent
+#print axioms SquareIce.TorusLimit.cutArmResidualPacking_disjoint
+#print axioms SquareIce.TorusLimit.cutArmResidualPacking_partition
+#print axioms SquareIce.TorusLimit.cutArmResidualAdaptiveBudget
+#print axioms SquareIce.TorusLimit.cutArmResidualAdaptiveBudget_uncoveredProbability
+#print axioms SquareIce.TorusLimit.two_pow_mul_cutArmProbability_succ_le_initial_add_residuals
+#print axioms SquareIce.TorusLimit.cutArmProbability_add_two_le_half_previous_add_residual
+#print axioms SquareIce.TorusLimit.cutArmCandidateCharge_le_geometric_mul_residualPackingProbability

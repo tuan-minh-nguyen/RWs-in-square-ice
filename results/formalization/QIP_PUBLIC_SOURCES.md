@@ -77,3 +77,45 @@ resources and code-authorship notices: those are not code proved by the
 credited model or by an organization. No upstream package has been freshly
 compiled here in the pinned project; source review and actual root-level
 verification are deliberately different.
+
+## Wave 59: mechanisms transferred to actual model inputs
+
+All directions below inspected substantive complete proof bodies at immutable
+commit, then independently re-elaborated relevant mechanisms locally. The
+resulting root declarations are separately accepted and validated by the
+609-module/407-audit checkpoint; these references do not replace any native
+model hypothesis.
+
+* `nitromannitol/Centrally-Excited-Random-Walk`, commit
+  `20b9f57dff29d5f1194ab02ea3f6da3a663b6988`,
+  `CERW/Support/Norm/QuadraticProcessMartingale.lean`: the full bodies of
+  `martingale_quadraticMartingale` and `quadratic_identity_and_martingale`
+  (lines 108–120 and 126–138) were used to review genuine adaptation,
+  conditional-square transfer and `Martingale.congr`. Its own v4.32 toolchain
+  and CERW model were retained explicitly. It supplies no square-ice stopping
+  tail, stopped bracket, first-arrival normalization or QIP assembly.
+* Pinned Mathlib tag v4.33.1, commit
+  `0df444a360eaa60ab8c11dca51a86af692955474`, was used for exact full-body
+  review of conditional-expectation uniqueness and countable Bochner-set
+  integration; `Integrable.norm_condExp_rpow_le` and
+  `Integrable.uniformIntegrable_condExp`; the Fatou `eLpNorm` limit; optional
+  stopping for submartingales and martingale convergence; and continuous
+  mapping in distribution. It also supplied the finite-sum Cauchy–Schwarz
+  mechanism used in the actual weighted-cell estimate. Relevant external files
+  were byte-compared to the pinned local sources and re-elaborated within this
+  toolchain where appropriate. Generic theorems were not given unproved
+  square-ice assumptions: good-stratum measurability, Poisson-tail bounds,
+  stopping histories and model moment estimates are all proved separately in
+  the new modules.
+* `nitromannitol/Lattice-Probability`, commit
+  `0b6994229ccf31047ae7b654ecbec59496594700`, supplied actual finite
+  conditional measure and outer-law construction patterns used to review the
+  insertion/tower arithmetic and dissipative/coercive proof routines. Its
+  Lean 4.32 namespace/diagonal interfaces were not silently imported or treated
+  as evidence for profile-marginal stationarity, a response window or QIP.
+
+These sources explain the reused proof mechanisms only. No CERW quenched
+square-ice martingale, universal bracket integrability, natural-path history,
+DKKLM geometry, DCHLRR variance bound or logarithmic response theorem is
+asserted from them. The previous source-compilation limits above remain in
+force.

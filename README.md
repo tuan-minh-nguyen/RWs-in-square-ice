@@ -14,8 +14,8 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **601 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 399 audit files**. All audited declarations use only the expected
+The current checked scope is **609 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 407 audit files**. All audited declarations use only the expected
 `propext`, `Classical.choice`, and `Quot.sound` axioms. The eight mechanisms added
 in Wave 58 cover finite completed-arrival brackets, fixed-stratum renewed-path
 kernels, a real-time pre-stopping increment, local-$J_1$ evaluation at continuity
@@ -23,6 +23,10 @@ points, a full/reversible resolvent-minimizer defect, exact mixed full-field cel
 moments, restricted pivotal packings, and fixed-profile two-site wiring
 comparisons. Their boundaries and the next gates are documented in
 [`results/formalization/WAVE58.md`](results/formalization/WAVE58.md).
+Wave 59 additionally proves exact count-stratum conditional increments with
+global L1 control, explicit stopped-L2 completed-arrival brackets, and new
+profile/residual/cutoff mechanisms; see
+[`results/formalization/WAVE59.md`](results/formalization/WAVE59.md).
 
 The continuous natural-path martingale, normalized physical bracket and
 tightness/FCLT assembly, small-mass response asymptotics, and the paper's

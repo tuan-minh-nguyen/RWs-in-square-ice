@@ -1,0 +1,227 @@
+import SquareIce.Probability.CompletedJumpStoppedBracket
+
+namespace SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2
+
+#check @eLpNorm_one_tail_le_of_integral_norm_sq_le
+#print axioms eLpNorm_one_tail_le_of_integral_norm_sq_le
+
+#check @uniformIntegrable_one_of_integral_norm_sq_le
+#print axioms uniformIntegrable_one_of_integral_norm_sq_le
+
+#check @uniformIntegrable_one_of_dominated
+#print axioms uniformIntegrable_one_of_dominated
+
+#check @martingale_stoppedProcess_real
+#print axioms martingale_stoppedProcess_real
+
+#check @martingale_eq_condExp_of_tendsto_eLpNorm_one
+#print axioms martingale_eq_condExp_of_tendsto_eLpNorm_one
+
+#check @tendsto_integral_of_tendsto_eLpNorm_one
+#print axioms tendsto_integral_of_tendsto_eLpNorm_one
+
+#check @tendsto_integral_of_tendsto_eLpNorm_sub_one
+#print axioms tendsto_integral_of_tendsto_eLpNorm_sub_one
+
+#check @completedJumpInitialSecondMoment
+#print axioms completedJumpInitialSecondMoment
+
+#check @completedJumpBracketDensity
+#print axioms completedJumpBracketDensity
+
+#check @completedJumpCumulativeBracket
+#print axioms completedJumpCumulativeBracket
+
+#check @completedJumpCompensatedSquare
+#print axioms completedJumpCompensatedSquare
+
+#check @completedJumpCumulativeBracket_zero
+#print axioms completedJumpCumulativeBracket_zero
+
+#check @completedJumpCumulativeBracket_succ
+#print axioms completedJumpCumulativeBracket_succ
+
+#check @completedJumpCompensatedSquare_zero
+#print axioms completedJumpCompensatedSquare_zero
+
+#check @completedJumpBracketDensity_nonneg
+#print axioms completedJumpBracketDensity_nonneg
+
+#check @completedJumpBracketDensity_measurable_aux
+#print axioms completedJumpBracketDensity_measurable_aux
+
+#check @stronglyMeasurable_completedJumpBracketDensity
+#print axioms stronglyMeasurable_completedJumpBracketDensity
+
+#check @integrable_completedJumpBracketDensity
+#print axioms integrable_completedJumpBracketDensity
+
+#check @stronglyMeasurable_completedJumpCumulativeBracket
+#print axioms stronglyMeasurable_completedJumpCumulativeBracket
+
+#check @integrable_completedJumpCumulativeBracket
+#print axioms integrable_completedJumpCumulativeBracket
+
+#check @completedJumpCumulativeBracket_nonneg
+#print axioms completedJumpCumulativeBracket_nonneg
+
+#check @monotone_completedJumpCumulativeBracket
+#print axioms monotone_completedJumpCumulativeBracket
+
+#check @adapted_completedJumpCompensatedSquare
+#print axioms adapted_completedJumpCompensatedSquare
+
+#check @integrable_completedJumpCompensatedSquare
+#print axioms integrable_completedJumpCompensatedSquare
+
+#check @condExp_completedJumpCompensatedSquare_succ
+#print axioms condExp_completedJumpCompensatedSquare_succ
+
+#check @martingale_completedJumpCompensatedSquare
+#print axioms martingale_completedJumpCompensatedSquare
+
+#check @completedJumpEnergyCap
+#print axioms completedJumpEnergyCap
+
+#check @completedJumpEnergyCap_nonneg
+#print axioms completedJumpEnergyCap_nonneg
+
+#check @completedJumpNextSecondMoment_le_energyCap_aux
+#print axioms completedJumpNextSecondMoment_le_energyCap_aux
+
+#check @completedJumpBracketDensity_le_energyCap
+#print axioms completedJumpBracketDensity_le_energyCap
+
+#check @completedJumpStoppedBracket
+#print axioms completedJumpStoppedBracket
+
+#check @completedJumpStoppedBracket_eq_sum_indicator
+#print axioms completedJumpStoppedBracket_eq_sum_indicator
+
+#check @integrable_completedJumpStoppedBracket
+#print axioms integrable_completedJumpStoppedBracket
+
+#check @completedJumpStoppedBracket_nonneg
+#print axioms completedJumpStoppedBracket_nonneg
+
+#check @monotone_completedJumpStoppedBracket
+#print axioms monotone_completedJumpStoppedBracket
+
+#check @integral_completedJumpStoppedBracket_le
+#print axioms integral_completedJumpStoppedBracket_le
+
+#check @completedJumpStoppedRawProcess
+#print axioms completedJumpStoppedRawProcess
+
+#check @completedJumpStoppedProcess_decomposition
+#print axioms completedJumpStoppedProcess_decomposition
+
+#check @integral_stopped_completedJumpCompensatedSquare
+#print axioms integral_stopped_completedJumpCompensatedSquare
+
+#check @integral_normSq_completedJumpStoppedRawProcess
+#print axioms integral_normSq_completedJumpStoppedRawProcess
+
+#check @completedJumpTerminalRawProcess
+#print axioms completedJumpTerminalRawProcess
+
+#check @completedJumpTerminalBracket
+#print axioms completedJumpTerminalBracket
+
+#check @completedJumpTailEnergy
+#print axioms completedJumpTailEnergy
+
+#check @completedJumpTailEnergy_nonneg
+#print axioms completedJumpTailEnergy_nonneg
+
+#check @ae_tendsto_completedJumpStoppedRawProcess
+#print axioms ae_tendsto_completedJumpStoppedRawProcess
+
+#check @ae_tendsto_completedJumpStoppedBracket
+#print axioms ae_tendsto_completedJumpStoppedBracket
+
+#check @stronglyMeasurable_completedJumpTerminalRawProcess
+#print axioms stronglyMeasurable_completedJumpTerminalRawProcess
+
+#check @stronglyMeasurable_completedJumpTerminalBracket
+#print axioms stronglyMeasurable_completedJumpTerminalBracket
+
+#check @integral_normSq_completedJumpStoppedRawProcess_le
+#print axioms integral_normSq_completedJumpStoppedRawProcess_le
+
+#check @eLpNorm_completedJumpStoppedRawProcess_two_le
+#print axioms eLpNorm_completedJumpStoppedRawProcess_two_le
+
+#check @memLp_completedJumpTerminalRawProcess
+#print axioms memLp_completedJumpTerminalRawProcess
+
+#check @completedJumpTerminalBracket_nonneg
+#print axioms completedJumpTerminalBracket_nonneg
+
+#check @ae_completedJumpStoppedBracket_le_terminal
+#print axioms ae_completedJumpStoppedBracket_le_terminal
+
+#check @integrable_completedJumpTerminalBracket
+#print axioms integrable_completedJumpTerminalBracket
+
+#check @tendsto_integral_completedJumpStoppedBracket
+#print axioms tendsto_integral_completedJumpStoppedBracket
+
+#check @summable_tail_min_const
+#print axioms summable_tail_min_const
+
+#check @completedJumpStoppedRawProcess_eq_condExp_terminal
+#print axioms completedJumpStoppedRawProcess_eq_condExp_terminal
+
+#check @ae_normSq_completedJumpStoppedRawProcess_le
+#print axioms ae_normSq_completedJumpStoppedRawProcess_le
+
+#check @completedJumpStoppedCompensatedSquare
+#print axioms completedJumpStoppedCompensatedSquare
+
+#check @completedJumpTerminalCompensatedSquare
+#print axioms completedJumpTerminalCompensatedSquare
+
+#check @uniformIntegrable_completedJumpStoppedSquare
+#print axioms uniformIntegrable_completedJumpStoppedSquare
+
+#check @uniformIntegrable_completedJumpStoppedBracket
+#print axioms uniformIntegrable_completedJumpStoppedBracket
+
+#check @uniformIntegrable_completedJumpStoppedCompensatedSquare
+#print axioms uniformIntegrable_completedJumpStoppedCompensatedSquare
+
+#check @integrable_completedJumpStoppedCompensatedSquare
+#print axioms integrable_completedJumpStoppedCompensatedSquare
+
+#check @integrable_completedJumpTerminalCompensatedSquare
+#print axioms integrable_completedJumpTerminalCompensatedSquare
+
+#check @ae_tendsto_completedJumpStoppedCompensatedSquare
+#print axioms ae_tendsto_completedJumpStoppedCompensatedSquare
+
+#check @integral_completedJumpTerminalCompensatedSquare
+#print axioms integral_completedJumpTerminalCompensatedSquare
+
+#check @integral_normSq_completedJumpTerminalRawProcess
+#print axioms integral_normSq_completedJumpTerminalRawProcess
+
+#check @memLp_completedJumpRawProcess_firstArrivalAfter_two
+#print axioms memLp_completedJumpRawProcess_firstArrivalAfter_two
+
+#check @integrable_completedJumpBracket_firstArrivalAfter
+#print axioms integrable_completedJumpBracket_firstArrivalAfter
+
+#check @integral_normSq_completedJumpRawProcess_firstArrivalAfter
+#print axioms integral_normSq_completedJumpRawProcess_firstArrivalAfter
+
+#check @unfinishedSecondMomentResidue
+#print axioms unfinishedSecondMomentResidue
+
+#check @normSq_realizedContinuousCorrectedProcess_firstArrivalAfter_residue
+#print axioms normSq_realizedContinuousCorrectedProcess_firstArrivalAfter_residue
+
+#check @normSq_scaled_realizedContinuousCorrectedProcess_firstArrivalAfter_residue
+#print axioms normSq_scaled_realizedContinuousCorrectedProcess_firstArrivalAfter_residue
+
+end SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2

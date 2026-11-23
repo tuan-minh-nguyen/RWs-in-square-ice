@@ -460,6 +460,14 @@ AUDITS = [
     "QuenchedJ1EvaluationAudit.lean",
     "WiredPivotalNextLevelAudit.lean",
     "TiledCorrectorQmomMixedAudit.lean",
+    "QuenchedJ1MappingAudit.lean",
+    "ReversibleResponseLowerWindowAudit.lean",
+    "CompletedJumpStoppedBracketAudit.lean",
+    "TiledCorrectorQmomMixedEnvelopeAudit.lean",
+    "RealTimeCountDeconditioningAudit.lean",
+    "BoundaryInsertionTowerAudit.lean",
+    "WiredPivotalResidualRecurrenceAudit.lean",
+    "PhysicalCutoffVarianceAudit.lean",
     "IntegratedAudit.lean",
 ]
 env = os.environ.copy()
