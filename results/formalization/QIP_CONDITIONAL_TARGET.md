@@ -205,6 +205,15 @@ input. These narrow or eliminate concrete interfaces. They do not replace the
 full CCW/Mikhlin approximation, normalized natural predictable bracket,
 tightness, or complete martingale FCLT.
 
+Wave 68 adds genuine finite-cylinder omitted-radius convergence, adaptive
+exterior independence and real-cell identification. It also transfers fourth-
+moment jump bounds to individual coordinates, produces a bounded Aldous
+modulus, and states a fully explicit conditional Whitt application. It does
+not advance the nested coupling to global power law, establish Gibbs open
+support, prove DLR `IsOpenPosMeasure`, or deliver normalized natural brackets
+and QIP. The finite Aldous modulus is not itself a tightness theorem or its
+source stopping hypothesis.
+
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the
 holomorphic/two-constants mechanism are natural small candidates. A large

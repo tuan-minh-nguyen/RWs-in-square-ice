@@ -1,0 +1,13 @@
+import SquareIce.Components.ComponentNormalizedOmittedRadius
+
+open SquareIce.ComponentBandBridge.ComponentNormalized
+
+#check @memLp_normalizedCompleteCylinder_of_large_tail
+#check @memLp_normalizedDyadicPartialCylinder_of_large_tail
+#check @tendsto_eLpNorm_normalizedOmittedRadius_of_large_tail
+#check @tendsto_integral_normalizedDyadicPartialCylinder_sq_of_large_tail
+
+#print axioms memLp_normalizedCompleteCylinder_of_large_tail
+#print axioms memLp_normalizedDyadicPartialCylinder_of_large_tail
+#print axioms tendsto_eLpNorm_normalizedOmittedRadius_of_large_tail
+#print axioms tendsto_integral_normalizedDyadicPartialCylinder_sq_of_large_tail

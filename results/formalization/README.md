@@ -156,18 +156,18 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **675 Lean files** and all
-**471 registered audits**, as recorded in [WAVE67.md](WAVE67.md). Audited
+The latest **completed global pipeline** checked **684 Lean files** and all
+**480 registered audits**, as recorded in [WAVE68.md](WAVE68.md). Audited
 declarations use only `propext`, `Classical.choice`, and `Quot.sound`. This is
 a verification claim about mathematical fragments and model interfaces, not a
-proof of the full paper. Nine new source modules and eight audits cover **115
-declarations**, **111 axiom groups** and four axiom-free declarations.
+proof of the full paper. Nine new source modules and nine audits cover **92**
+declarations and **92 ordinary axiom groups**, with no new axiom-free ones.
 
-Wave 67 adds completed-arrival stopped modulus, finite-prefix Freedman, finite-
-cell holomorphic continuation, normalized diagonal expectation limits, global
-one-copy gradient reconstruction, norm-closure transference, continuous-time
-Whitt jump inputs, and positive-witness original-source floors at large mass.
-Their bounded scopes are in [WAVE67.md](WAVE67.md). External terms supplied as
+Wave 68 adds finite-cylinder omitted-radius convergence, countable natural
+optional sampling, adaptive exterior independence, clopen band support, real
+coarse/minimizer identification, normalized expected Morera continuation,
+coordinatewise Whitt jump control and the finite raw-natural Aldous modulus.
+Their bounded scopes are in [WAVE68.md](WAVE68.md). External terms supplied as
 hypotheses remain conditional rather than native proofs; general Mikhlin, full
 CCW, full Whitt and separated-region coupling are not discharged. NguyenQ is
 not in the external-dependency bundle. The faithful `qip`, conditional QIP and
@@ -270,16 +270,15 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 675 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 684 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **471** registered audit files passed, with **8,294** permitted axiom groups
+All **480** registered audit files passed, with **8,386** permitted axiom groups
 and only `propext`, `Classical.choice`, and `Quot.sound`. The retained logs are
-`BUILD_675.log` and `verification/run-675.log`. See [WAVE67.md](WAVE67.md) and
-the preceding checkpoints for the integration history. The nine new Wave 67
-source modules and aggregate were freshly elaborated during integration; final
-cleanup re-elaborated the affected grid module. Unchanged baseline modules
-reused verified cache. No from-empty-cache rebuild is claimed. Main
-probabilistic inputs remain undischarged.
+`BUILD_684.log` and `verification/run-684.log`. See [WAVE68.md](WAVE68.md) and
+the preceding checkpoints for the integration history. The nine new Wave 68
+source modules and aggregate were freshly elaborated during integration;
+unchanged baseline modules reused verified cache. No from-empty-cache rebuild
+is claimed. Main probabilistic inputs remain undischarged.
 
 An actual full-plane quenched skeleton and annealed joint law now exist for any
 supplied `StationaryModel`; ordinary full-plane tilt/moment identities and
@@ -288,7 +287,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_675.log` and `verification/run-675.log`.
+checks are `BUILD_684.log` and `verification/run-684.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

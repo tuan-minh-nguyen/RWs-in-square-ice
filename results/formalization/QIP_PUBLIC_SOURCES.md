@@ -571,3 +571,39 @@ lag, then re-elaborate on Lean 4.33.1 with a full axiom/model-fidelity audit. No
 file from this project was imported or locally re-elaborated yet. The separate
 Einstein-relation search result could not be acquired: the clone asked for
 authentication and the public URL returns 404. It is not used as evidence.
+
+## Wave 68: the Aldous port and open-support boundary
+
+`Probability/FiniteAldousStoppingWindow.lean` now independently re-elaborates
+the relevant finite uniformity mechanism on our own `CadlagInterval` and
+`Horizon`, retaining the full-sequence raw-natural stopping condition. It shows
+a uniform lag/tail window, individual and supremum stopped-increment bounds,
+and the bounded Aldous modulus limit. All 13 declarations use only the three
+ordinary logical axioms. This is a direct compilation of native generic
+machinery, not an assumption that the corrected square-ice paths satisfy the
+stopping condition nor a tightness application. EK/Billingsley, marginal
+tightness and the unfinished-current residual remain outstanding.
+
+The same wave identifies the real finite-cell normal-equation solution with the
+indigenous primal minimizer through uniqueness, not through energy fit alone.
+Its normalized Morera argument uses actual four-sided Fubini, sample Cauchy--
+Goursat and compact-local envelopes; the genuine expected diagonal form then
+holds. `WhittCorrectedBrownianApplication` spells out predictable covariation,
+angle-bracket and process-jump conditions and applies Whitt only as a named
+external input. These do not discharge the natural normalized bracket or its
+small-mass statistics.
+
+The new finite local band cylinder replaces Wave 67's positive-periodic-
+environment singleton hypothesis. Its exact AE statement
+`D.skewPart(D.phi i) ≠ 0 ↔ 0 < D.π{directSkewDrift i ≠ 0}`
+uses no atom and gives original source positivity under the separate open
+support hypothesis. **The singleton hypothesis may be impossible for intended
+torus-cluster laws, so it must not be used toward DKKLM.** Current DLR
+applicability remains to prove `IsOpenPosMeasure` for the actual full-plane
+Gibbs/Gibbs-like specification, with its identifiable local finite-energy law.
+Similarly, adaptive exterior independence is a finite exact first-step coupling
+—not nested all-area agreement or a power law.
+
+All of these results are independently elaborated on the unchanged root
+4.33.1 toolchain against Wave 68's complete private artifact mirror. No code
+from inaccessible sources is used.

@@ -392,6 +392,40 @@ baseline groups plus 206 new groups), only `propext`, `Classical.choice` and
 sidecars. Both unconditional faithful targets and the proposed final
 `CitedExternalInputs → qip` theorem remain unproved.
 
+**Status correction after Wave 68.** Nine bounded modules and audits are
+integrated: **684 modules / 480 audits / 613 aggregate imports**, with **92**
+new declarations and no new axiom-free declaration. They provide normalized
+finite-cylinder omitted-radius convergence, bounded countable-valued optional
+sampling of the actual continuous corrected path, exact adaptive finite exterior
+independence, a clopen band-cylinder replacement for the fragile periodic
+singleton premise, real coarse/minimizer identification, normalized expected
+Morera continuation, coordinatewise Whitt jump control, and a finite raw-natural
+Aldous modulus. The final stage reports **8,386 permitted axiom groups** and
+**43 axiom-free declarations**, only with the three allowed axioms. Artifacts:
+**876**.
+
+The remaining native gaps are explicit:
+
+* finite-cylinder omitted-radius results are not the global `qhtail` or changing
+  minimizer/Moser statistics;
+* optional sampling is bounded/countable-valued, not arbitrary continuous-time
+  stopping, and bounded Aldous modulus is not proof of its source condition or
+  tightness;
+* finite adaptive independence is not nested-loop all-area agreement/power-law
+  mixing, and a clopen band under `IsOpenPosMeasure` is not an intended DKKLM
+  open-support proof;
+* the coarse/minimizer identification is finite-coordinate, while expected
+  scale-uniform normalization, real coarse/minimizer rates, slit estimates and
+  the coefficient-one response are not assembled;
+* coordinate jump inputs and the Whitt wrapper do not construct the normalized
+  natural predictable bracket or tightness.
+
+**Support warning.** The earlier positive-periodic-singleton hypothesis may be
+impossible for intended torus-cluster laws and must not be used toward them.
+The new clopen finite band cylinder avoids atoms, but actual open support for
+DKKLM remains a separate local-specification obligation. Literal `qip`,
+conditional QIP and `MainMomentStatement` are all still unproved.
+
 **Status correction after Wave 67.** Nine bounded modules are now integrated
 with **675 modules / 471 audits**, **604 aggregate imports** and **115 new
 declaration audits**, giving **111 new standard axiom groups** and four

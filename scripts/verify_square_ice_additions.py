@@ -532,6 +532,15 @@ AUDITS = [
     "PhaseNormClosureTransferenceAudit.lean",
     "WhittCorrectedContinuousJumpAudit.lean",
     "FullPlaneBandCylinderSourceAudit.lean",
+    "ComponentNormalizedOmittedRadiusAudit.lean",
+    "ContinuousCorrectedNaturalOptionalSamplingAudit.lean",
+    "RaySpinkaAdaptiveExteriorIndependenceAudit.lean",
+    "FullPlaneLocalBandSourceAudit.lean",
+    "GridRealCellIdentificationAudit.lean",
+    "NormalizedExpectedCellContinuationAudit.lean",
+    "WhittCoordinateJumpAudit.lean",
+    "WhittCorrectedBrownianApplicationAudit.lean",
+    "FiniteAldousStoppingWindowAudit.lean",
     "IntegratedAudit.lean",
 ]
 env = os.environ.copy()

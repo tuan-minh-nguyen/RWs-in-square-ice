@@ -1,0 +1,116 @@
+@SquareIce.RaySpinka.adaptiveExteriorSummary : {V : Type u_1} →
+  {H : Type u_2} →
+    {K : Type u_3} →
+      [inst : Fintype V] →
+        {M : SquareIce.RaySpinka.FiniteColoringModel V} →
+          (ι : H → K → V) →
+            (SquareIce.RaySpinka.Coloring M → H) →
+              SquareIce.RaySpinka.Coloring M → (h : H) × SquareIce.RaySpinka.FeasiblePattern M (ι h)
+'SquareIce.RaySpinka.adaptiveExteriorSummary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling : {V : Type u_1} →
+  {W : Type u_2} →
+    {H : Type u_3} →
+      {K : Type u_4} →
+        [inst : Fintype V] →
+          [inst_1 : Fintype W] →
+            [Fintype K] →
+              (M : SquareIce.RaySpinka.FiniteColoringModel V) →
+                (N : SquareIce.RaySpinka.FiniteColoringModel W) →
+                  (H → K → V) →
+                    (SquareIce.RaySpinka.Coloring M → H) →
+                      [Nonempty (SquareIce.RaySpinka.Coloring M)] →
+                        PMF (SquareIce.RaySpinka.Coloring N) →
+                          PMF (SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N)
+'SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling_apply : ∀ {V : Type u_1} {W : Type u_2} {H : Type u_3}
+  {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι : H → K → V)
+  (τ : SquareIce.RaySpinka.Coloring M → H) [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι τ →
+    ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)) (c : SquareIce.RaySpinka.Coloring M)
+      (d : SquareIce.RaySpinka.Coloring N),
+      (SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling M N ι τ ν) (c, d) =
+        (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring M)) c * ν d
+'SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling_eq_independent : ∀ {V : Type u_1} {W : Type u_2} {H : Type u_3}
+  {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι : H → K → V)
+  (τ : SquareIce.RaySpinka.Coloring M → H) [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι τ →
+    ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)),
+      SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling M N ι τ ν =
+        SquareIce.RaySpinka.independentColoringCoupling (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring M)) ν
+'SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling_eq_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.exists_revealedPredecessor_of_mem_support_adaptiveExteriorIndependentCoupling : ∀ {V : Type u_1}
+  {W : Type u_2} {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι : H → K → V)
+  (τ : SquareIce.RaySpinka.Coloring M → H) [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι τ →
+    ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)) {c : SquareIce.RaySpinka.Coloring M}
+      {d : SquareIce.RaySpinka.Coloring N},
+      (c, d) ∈ (SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling M N ι τ ν).support →
+        ∃ c₀,
+          SquareIce.RaySpinka.observedPattern M (ι (τ c₀)) c = SquareIce.RaySpinka.observedPattern M (ι (τ c₀)) c₀ ∧
+            τ c = τ c₀
+'SquareIce.RaySpinka.exists_revealedPredecessor_of_mem_support_adaptiveExteriorIndependentCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling_expect_summary_mul : ∀ {V : Type u_1} {W : Type u_2}
+  {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι : H → K → V)
+  (τ : SquareIce.RaySpinka.Coloring M → H) [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι τ →
+    ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)) (G : (h : H) × SquareIce.RaySpinka.FeasiblePattern M (ι h) → ℝ)
+      (F : SquareIce.RaySpinka.Coloring N → ℝ),
+      (SquareIce.RaySpinka.Coupling.expect (SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling M N ι τ ν) fun z =>
+          G (SquareIce.RaySpinka.adaptiveExteriorSummary ι τ z.1) * F z.2) =
+        (SquareIce.RaySpinka.Coupling.expect (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring M)) fun c =>
+            G (SquareIce.RaySpinka.adaptiveExteriorSummary ι τ c)) *
+          SquareIce.RaySpinka.Coupling.expect ν F
+'SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling_expect_summary_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.squareLatticePairAdaptiveExplorationCoupling : {H : Type u_1} →
+  {K : Type u_2} →
+    [Fintype K] →
+      (D E : Finset (ℤ × ℤ)) →
+        {i j i' j' : ZMod 3} →
+          i ≠ j →
+            i' ≠ j' →
+              (H → K → ↥D) →
+                (SquareIce.RaySpinka.Coloring (SquareIce.RaySpinka.squareLatticeModel D i j) → H) →
+                  PMF
+                    (SquareIce.RaySpinka.Coloring (SquareIce.RaySpinka.squareLatticeModel D i j) ×
+                      SquareIce.RaySpinka.Coloring (SquareIce.RaySpinka.squareLatticeModel E i' j'))
+'SquareIce.RaySpinka.squareLatticePairAdaptiveExplorationCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.squareLatticePairAdaptiveExplorationCoupling_eq_independent : ∀ {H : Type u_1} {K : Type u_2}
+  [inst : Fintype K] (D E : Finset (ℤ × ℤ)) {i j i' j' : ZMod 3} (hij : i ≠ j) (hi'j' : i' ≠ j') (ι : H → K → ↥D)
+  (τ : SquareIce.RaySpinka.Coloring (SquareIce.RaySpinka.squareLatticeModel D i j) → H),
+  SquareIce.RaySpinka.AdaptiveObservationRule ι τ →
+    SquareIce.RaySpinka.squareLatticePairAdaptiveExplorationCoupling D E hij hi'j' ι τ =
+      SquareIce.RaySpinka.independentColoringCoupling (SquareIce.RaySpinka.squareLatticeUniformLaw D hij)
+        (SquareIce.RaySpinka.squareLatticeUniformLaw E hi'j')
+'SquareIce.RaySpinka.squareLatticePairAdaptiveExplorationCoupling_eq_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.squareLatticePairAdaptiveExplorationCoupling_expect_summary_mul : ∀ {H : Type u_1} {K : Type u_2}
+  [inst : Fintype K] (D E : Finset (ℤ × ℤ)) {i j i' j' : ZMod 3} (hij : i ≠ j) (hi'j' : i' ≠ j') (ι : H → K → ↥D)
+  (τ : SquareIce.RaySpinka.Coloring (SquareIce.RaySpinka.squareLatticeModel D i j) → H),
+  SquareIce.RaySpinka.AdaptiveObservationRule ι τ →
+    ∀ (G : (h : H) × SquareIce.RaySpinka.FeasiblePattern (SquareIce.RaySpinka.squareLatticeModel D i j) (ι h) → ℝ)
+      (F : SquareIce.RaySpinka.Coloring (SquareIce.RaySpinka.squareLatticeModel E i' j') → ℝ),
+      (SquareIce.RaySpinka.Coupling.expect
+          (SquareIce.RaySpinka.squareLatticePairAdaptiveExplorationCoupling D E hij hi'j' ι τ) fun z =>
+          G (SquareIce.RaySpinka.adaptiveExteriorSummary ι τ z.1) * F z.2) =
+        (SquareIce.RaySpinka.Coupling.expect (SquareIce.RaySpinka.squareLatticeUniformLaw D hij) fun c =>
+            G (SquareIce.RaySpinka.adaptiveExteriorSummary ι τ c)) *
+          SquareIce.RaySpinka.Coupling.expect (SquareIce.RaySpinka.squareLatticeUniformLaw E hi'j') F
+'SquareIce.RaySpinka.squareLatticePairAdaptiveExplorationCoupling_expect_summary_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

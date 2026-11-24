@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 67 scope has 675 modules and 471 registered audits. Status
+The current Wave 68 scope has 684 modules and 480 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -47,7 +47,7 @@ specialization is asserted as an extra external dependency.
 | cited input | local status | what is actually established, and what is not |
 |---|---|---|
 | Section 3.1 / Proposition 2.2 / Theorem 3.1: identify the infinite-volume proper-3-colouring law | **Partial proved** | The project has fully proved the deterministic height/proper-3-colouring correspondence with uniqueness at fixed residue. That does not identify the relevant random full-plane colouring law as the Ray–Spinka measure; that identification is still missing. |
-| Section 4.2, equations (4.7)–(4.8): separated-region coupling, with its enrichment/exploration argument | **Not yet proved anything** | The repository has exploratory/coloring histories, finite traces and geometric mechanisms, but not the cited exponential-region coupling or a complete two-region mixing estimate for the actual full-plane law. |
+| Section 4.2, equations (4.7)–(4.8): separated-region coupling, with its enrichment/exploration argument | **Partial proved** | `Probability/RaySpinkaAdaptiveExteriorIndependence.lean` proves the initial finite adaptive reveal/resample product law and exact cross-expectation factorization, including literal square-lattice models and compatibility-based predecessors. Nested-loop compatibility instantiation, exponential decrement (4.7), two-step estimate (4.8), common-interior successful coupling and the actual infinite-volume power-law remain unproved. |
 
 The deterministic lattice colouring dictionary is therefore **not** to be
 retained as an external hypothesis; only the probabilistic law and mixing are
@@ -63,7 +63,7 @@ or separated-region coupling, and does not change the coupling status above.
 | Amri–Kerfaf Theorem 2.8: discrete Mikhlin multiplier theorem | **Not yet proved anything** | The repository has square-ice-specific symbol/derivative and some exact multiplier estimates, but not the general discrete singular Mikhlin theorem in the correct generality. |
 | Calderón–Coifman–Weiss transference, for the required augmented measure-preserving action | **Partial proved** | `InfiniteVolume/PhaseNormClosureTransference.lean` proves exact individual raw-norm transfer and a genuine norm-closure extension using differences of summable kernels and completeness. The literal augmented-action dictionary is retained. It does not establish raw singular approximants or the complete general CCW theorem, and it supplies no non-summable pointwise kernel representation. |
 | Moser iteration on the finite cell graph, together with both adjoint cell equations | **Partial proved** | Cell-minimizer adjoint/duality and source-absorption identities exist. The full local iteration and corresponding uniform cutoff estimate have not been proved. |
-| Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Partial proved** | `Analysis/JoukowskiTwoConstants.lean` proves a vector-valued Hadamard--Joukowski estimate on an ellipse/focal slit, both real-target directions, a positive exponent and the vanishing-slit-error limit. Wave 67 adds literal complex normal-equation and actual-grid continuations with nonsingularity, exact real-rate energy fit, local bounds and margin containment. Normalized expected-cell/Morera/statistical identification, real coarse/minimizer matching and uniform slit errors remain missing. This is not the general Ransford theorem or complete rate-one return. |
+| Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Partial proved** | `Analysis/JoukowskiTwoConstants.lean` proves a vector-valued Hadamard--Joukowski estimate on an ellipse/focal slit and vanishing slit-error limits. Wave 68 additionally identifies the real positive-rate coarse/minimizer matrix uniquely through the normal equation and proves a genuine normalized expected Morera/Fubini theorem with compact envelopes. It does not provide a general Ransford theorem, scale-uniform normalized `C_r(z)`, real-slit errors or complete rate-one return. |
 NguyenQ Sections 4.2, 4.4, 5.1 and 6.1 are deliberately absent from this
 external table: despite their partial native progress, they are not to be
 handled by bibliographic assumption. The required finite-cell, common-cutoff,
@@ -79,7 +79,7 @@ paper-specific obligations rather than an external ABK theorem.
 |---|---|---|
 | Wu: stationary forward/backward additive-functional decomposition, in the required jump-current form | **Partial proved** | There are genuine forward natural-filtration and stratified/current-occupation martingale statements. The full reversible forward/backward pair with two-time brackets and residual-current control is not yet proved. |
 | Freedman: bounded-jump martingale tail inequality, with the truncation argument actually used | **Partial proved** | `Probability/BoundedFreedmanExponential.lean` proves the discrete fixed-terminal two-sided theorem with predictable bracket truncation. `Probability/BoundedFreedmanRunningMaximum.lean` upgrades it to every finite prefix `0,…,n`, with the same exponent and no `n+1` factor, via optional sampling and exponential Doob. It still does not supply physical bounded jumps/brackets or the continuous-time/two-direction truncated-current estimate. |
-| Whitt Theorem 2.1(ii): martingale functional central limit theorem | **Partial proved** | `Probability/WhittCorrectedContinuousJump.lean` constructs the corrected real-time càdlàg path and proves exact arrival jumps and negligible expected maximal squared jumps from the native fourth-moment inputs. It discharges a genuine process-jump interface, not Whitt's bracket/tightness theorem. Predictable-covariation convergence, normalized natural brackets, tightness and the full FCLT remain open. |
+| Whitt Theorem 2.1(ii): martingale functional central limit theorem | **Partial proved** | `Probability/WhittCorrectedContinuousJump.lean` proves real-time jumps from fourth moments, and Wave 68 adds coordinatewise bounds plus an explicit square-integrable application with integrable predictable covariation and both maximal-jump contracts to whole bounded-horizon J1. It discharges the process-jump input and packages the exact conditional interface only. Normalized natural predictable brackets, their convergence, tightness and the full FCLT remain open. |
 
 ## Explicitly not left as an external hypothesis
 

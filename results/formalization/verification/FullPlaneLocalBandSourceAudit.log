@@ -1,0 +1,125 @@
+SquareIce.Analysis.FullPlaneLocalBandSource.continuous_directSkewDrift : ∀ (i : SquareIce.InfiniteVolume.Axis),
+  Continuous (SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift i)
+SquareIce.Analysis.FullPlaneLocalBandSource.measurable_directSkewDrift : ∀ (i : SquareIce.InfiniteVolume.Axis),
+  Measurable (SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift i)
+SquareIce.Analysis.FullPlaneLocalBandSource.isOpen_directSkewDrift_ne_zero : ∀ (i : SquareIce.InfiniteVolume.Axis),
+  IsOpen {ω | SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift i ω ≠ 0}
+SquareIce.Analysis.FullPlaneLocalBandSource.skewPart_phi_ne_zero_of_directSkewDrift_pos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (i : SquareIce.InfiniteVolume.Axis),
+  0 < D.π {ω | SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift i ω ≠ 0} → D.skewPart (D.phi i) ≠ 0
+SquareIce.Analysis.FullPlaneLocalBandSource.skewPart_phi_ne_zero_iff_directSkewDrift_pos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (i : SquareIce.InfiniteVolume.Axis),
+  D.skewPart (D.phi i) ≠ 0 ↔ 0 < D.π {ω | SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift i ω ≠ 0}
+SquareIce.Analysis.FullPlaneLocalBandSource.directSkewCoordinates : SquareIce.InfiniteVolume.Axis →
+  Finset (SquareIce.InfiniteVolume.Axis × SquareIce.InfiniteVolume.Lattice)
+SquareIce.Analysis.FullPlaneLocalBandSource.directSkewDrift_eq_of_agree : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (ω η : SquareIce.Environment),
+  (∀ q ∈ SquareIce.Analysis.FullPlaneLocalBandSource.directSkewCoordinates i,
+      SquareIce.InfiniteVolume.arrow q.1 ω q.2 = SquareIce.InfiniteVolume.arrow q.1 η q.2) →
+    SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift i ω =
+      SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift i η
+SquareIce.Analysis.FullPlaneLocalBandSource.directSkewCylinder : SquareIce.InfiniteVolume.Axis →
+  SquareIce.Environment → Set SquareIce.Environment
+SquareIce.Analysis.FullPlaneLocalBandSource.directSkewCylinder_mem_finiteArrowCylinders : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (η : SquareIce.Environment),
+  SquareIce.Analysis.FullPlaneLocalBandSource.directSkewCylinder i η ∈ SquareIce.TorusLimit.finiteArrowCylinders
+SquareIce.Analysis.FullPlaneLocalBandSource.isClopen_directSkewCylinder : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (η : SquareIce.Environment), IsClopen (SquareIce.Analysis.FullPlaneLocalBandSource.directSkewCylinder i η)
+SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder : Set SquareIce.Environment
+SquareIce.Analysis.FullPlaneLocalBandSource.isClopen_bandSkewCylinder : IsClopen
+  SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder
+@SquareIce.Analysis.FullPlaneLocalBandSource.directSkewDrift_eq_one_of_mem_bandSkewCylinder : ∀
+  {ω : SquareIce.Environment},
+  ω ∈ SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder →
+    SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift 0 ω = 1
+SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder_subset_directSkewEvent : SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder ⊆
+  {ω | SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift 0 ω ≠ 0}
+SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder_nonempty : SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder.Nonempty
+SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder_pos_of_openPos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) [D.π.IsOpenPosMeasure],
+  0 < D.π SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder
+SquareIce.Analysis.FullPlaneLocalBandSource.band_skewEvent_pos_of_openPos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) [D.π.IsOpenPosMeasure],
+  0 < D.π {ω | SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift 0 ω ≠ 0}
+SquareIce.Analysis.FullPlaneLocalBandSource.skewPart_phi_zero_ne_zero_of_openPos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) [D.π.IsOpenPosMeasure], D.skewPart (D.phi 0) ≠ 0
+SquareIce.Analysis.FullPlaneLocalBandSource.phi_zero_ne_zero_of_openPos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) [D.π.IsOpenPosMeasure], D.phi 0 ≠ 0
+SquareIce.Analysis.FullPlaneLocalBandSource.original_reversibleSource_ne_zero_of_large_mass_of_openPos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) [D.π.IsOpenPosMeasure] {lambda : ℝ} (hlambda : 0 < lambda),
+  SquareIce.Analysis.ReversibleSourceLargeMass.skewSourceLargeMassThreshold D.dissipativeSkewPair (D.phi 0) ≤ lambda →
+    D.skewPart ((D.dissipativeSkewPair.hEquiv hlambda).symm (D.phi 0)) ≠ 0
+SquareIce.Analysis.FullPlaneLocalBandSource.original_dualSkewEnergy_pos_of_large_mass_of_openPos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) [D.π.IsOpenPosMeasure] {lambda : ℝ} (hlambda : 0 < lambda),
+  SquareIce.Analysis.ReversibleSourceLargeMass.skewSourceLargeMassThreshold D.dissipativeSkewPair (D.phi 0) ≤ lambda →
+    0 < D.dissipativeSkewPair.dualSkewEnergy hlambda (D.phi 0)
+SquareIce.Analysis.FullPlaneLocalBandSource.original_responseAmplitude_pos_of_large_mass_of_openPos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) [D.π.IsOpenPosMeasure] {lambda : ℝ} (hlambda : 0 < lambda),
+  SquareIce.Analysis.ReversibleSourceLargeMass.skewSourceLargeMassThreshold D.dissipativeSkewPair (D.phi 0) ≤ lambda →
+    0 < 2 * D.dissipativeSkewPair.hMinusEnergy hlambda (D.phi 0) / D.massiveResponse hlambda (D.phi 0) - 1
+'SquareIce.Analysis.FullPlaneLocalBandSource.continuous_directSkewDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.measurable_directSkewDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.isOpen_directSkewDrift_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.skewPart_phi_ne_zero_of_directSkewDrift_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.skewPart_phi_ne_zero_iff_directSkewDrift_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.directSkewCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.directSkewDrift_eq_of_agree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.directSkewCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.directSkewCylinder_mem_finiteArrowCylinders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.isClopen_directSkewCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.isClopen_bandSkewCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.directSkewDrift_eq_one_of_mem_bandSkewCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder_subset_directSkewEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder_pos_of_openPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.band_skewEvent_pos_of_openPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.skewPart_phi_zero_ne_zero_of_openPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.phi_zero_ne_zero_of_openPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.original_reversibleSource_ne_zero_of_large_mass_of_openPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.original_dualSkewEnergy_pos_of_large_mass_of_openPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.FullPlaneLocalBandSource.original_responseAmplitude_pos_of_large_mass_of_openPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
