@@ -1,0 +1,125 @@
+@cutArmIndependentPackings : {n : ℕ} →
+  [inst : NeZero n] →
+    (B : Set (Vertex n)) →
+      (seed : InfiniteVolume.Lattice) → (R r : ℝ) → (m : ℕ) → Finset (Finset (CutArmCandidate n B seed R r m))
+'SquareIce.TorusLimit.cutArmIndependentPackings' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mem_cutArmIndependentPackings : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)} {seed : InfiniteVolume.Lattice}
+  {R r : ℝ} {m : ℕ} {A : Finset (CutArmCandidate n B seed R r m)},
+  A ∈ cutArmIndependentPackings B seed R r m ↔ FibreKeyIndependent (fun f => (↑f).old) (fun f => (↑f).new) A
+'SquareIce.TorusLimit.mem_cutArmIndependentPackings' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cutArmIndependentPackings_nonempty : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)} {seed : InfiniteVolume.Lattice}
+  {R r : ℝ} {m : ℕ}, (cutArmIndependentPackings B seed R r m).Nonempty
+'SquareIce.TorusLimit.cutArmIndependentPackings_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_cutArm_residualOptimalPacking : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (seed : InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  ∃ A,
+    FibreKeyIndependent (fun f => (↑f).old) (fun f => (↑f).new) A ∧
+      ∀ (C : Finset (CutArmCandidate n B seed R r m)),
+        FibreKeyIndependent (fun f => (↑f).old) (fun f => (↑f).new) C →
+          cutArmPackingResidualProbability A ≤ cutArmPackingResidualProbability C
+'SquareIce.TorusLimit.exists_cutArm_residualOptimalPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cutArmResidualOptimalPacking : {n : ℕ} →
+  [inst : NeZero n] →
+    {B : Set (Vertex n)} →
+      [Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] →
+        (seed : InfiniteVolume.Lattice) → (R r : ℝ) → (m : ℕ) → Finset (CutArmCandidate n B seed R r m)
+'SquareIce.TorusLimit.cutArmResidualOptimalPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cutArmResidualOptimalPacking_keyIndependent : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (seed : InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  FibreKeyIndependent (fun f => (↑f).old) (fun f => (↑f).new) (cutArmResidualOptimalPacking seed R r m)
+'SquareIce.TorusLimit.cutArmResidualOptimalPacking_keyIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@cutArmResidualOptimalPacking_residual_le : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (seed : InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ)
+  {C : Finset (CutArmCandidate n B seed R r m)},
+  FibreKeyIndependent (fun f => (↑f).old) (fun f => (↑f).new) C →
+    cutArmPackingResidualProbability (cutArmResidualOptimalPacking seed R r m) ≤ cutArmPackingResidualProbability C
+'SquareIce.TorusLimit.cutArmResidualOptimalPacking_residual_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@cutArmPacking_disjoint_of_keyIndependent : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  {seed : InfiniteVolume.Lattice} {R r : ℝ} {m : ℕ} {A : Finset (CutArmCandidate n B seed R r m)},
+  FibreKeyIndependent (fun f => (↑f).old) (fun f => (↑f).new) A →
+    ∀ {i j : CutArmCandidate n B seed R r m},
+      i ∈ A → j ∈ A → i ≠ j → ∀ (ξ : NonnegativeTorusHeight n), (↑i).Mem ξ → (↑j).Mem ξ → False
+'SquareIce.TorusLimit.cutArmPacking_disjoint_of_keyIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@two_mul_cutArmPackingProbability_le_previous_of_keyIndependent : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  {seed : InfiniteVolume.Lattice} {R r : ℝ} {m : ℕ} [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)]
+  {A : Finset (CutArmCandidate n B seed R r m)},
+  FibreKeyIndependent (fun f => (↑f).old) (fun f => (↑f).new) A →
+    2 * cutArmPackingProbability B seed R r m A ≤ cutArmProbability B seed R r m
+'SquareIce.TorusLimit.two_mul_cutArmPackingProbability_le_previous_of_keyIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@fibreKeyIndependent_singleton : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)} {seed : InfiniteVolume.Lattice}
+  {R r : ℝ} {m : ℕ} (f : CutArmCandidate n B seed R r m),
+  FibreKeyIndependent (fun f => (↑f).old) (fun f => (↑f).new) {f}
+'SquareIce.TorusLimit.fibreKeyIndependent_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cutArmResidualOptimalProbability_le_next_sub_candidateCount : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (seed : InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  cutArmPackingResidualProbability (cutArmResidualOptimalPacking seed R r m) ≤
+    cutArmProbability B seed R r (m + 1) -
+      ↑(Fintype.card (CutArmCandidate n B seed R r m)) /
+        (↑(2 * n * n - 1) * ↑(Fintype.card (PositiveBoundaryZeroWindingEnvironment n B)))
+'SquareIce.TorusLimit.cutArmResidualOptimalProbability_le_next_sub_candidateCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@cutArmCandidateWeight_div_card_add_residualOptimal_le_next : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (seed : InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ)
+  (f : CutArmCandidate n B seed R r m),
+  cutArmCandidateWeight B f / ↑(Fintype.card (PositiveBoundaryZeroWindingEnvironment n B)) +
+      cutArmPackingResidualProbability (cutArmResidualOptimalPacking seed R r m) ≤
+    cutArmProbability B seed R r (m + 1)
+'SquareIce.TorusLimit.cutArmCandidateWeight_div_card_add_residualOptimal_le_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@cutArmResidualOptimalProbability_div_next_le_one_sub_candidateWeight : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (seed : InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ)
+  (f : CutArmCandidate n B seed R r m),
+  cutArmPackingResidualProbability (cutArmResidualOptimalPacking seed R r m) / cutArmProbability B seed R r (m + 1) ≤
+    1 -
+      cutArmCandidateWeight B f / ↑(Fintype.card (PositiveBoundaryZeroWindingEnvironment n B)) /
+        cutArmProbability B seed R r (m + 1)
+'SquareIce.TorusLimit.cutArmResidualOptimalProbability_div_next_le_one_sub_candidateWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@cutArmResidualOptimalProbability_lt_next : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (seed : InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ)
+  (f : CutArmCandidate n B seed R r m),
+  cutArmPackingResidualProbability (cutArmResidualOptimalPacking seed R r m) < cutArmProbability B seed R r (m + 1)
+'SquareIce.TorusLimit.cutArmResidualOptimalProbability_lt_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@cutArmOptimalAdaptiveBudget : {n : ℕ} →
+  [inst : NeZero n] →
+    {B : Set (Vertex n)} →
+      [Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] →
+        (seed : InfiniteVolume.Lattice) → (R r : ℝ) → AdaptiveCutArmBudget n B seed R r
+'SquareIce.TorusLimit.cutArmOptimalAdaptiveBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cutArmOptimalAdaptiveBudget_uncoveredProbability : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (seed : InfiniteVolume.Lattice) (R r : ℝ) (k : ℕ),
+  (cutArmOptimalAdaptiveBudget seed R r).uncoveredProbability k =
+    cutArmPackingResidualProbability (cutArmResidualOptimalPacking seed R r (k + 1))
+'SquareIce.TorusLimit.cutArmOptimalAdaptiveBudget_uncoveredProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@cutArmProbability_add_two_le_half_previous_add_residualOptimal : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (seed : InfiniteVolume.Lattice) (R r : ℝ) (m : ℕ),
+  cutArmProbability B seed R r (m + 2) ≤
+    1 / 2 * cutArmProbability B seed R r (m + 1) +
+      cutArmPackingResidualProbability (cutArmResidualOptimalPacking seed R r (m + 1))
+'SquareIce.TorusLimit.cutArmProbability_add_two_le_half_previous_add_residualOptimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@two_pow_mul_cutArmProbability_succ_le_initial_add_residualOptimals : ∀ {n : ℕ} [inst : NeZero n] {B : Set (Vertex n)}
+  [inst_1 : Nonempty (PositiveBoundaryZeroWindingEnvironment n B)] (seed : InfiniteVolume.Lattice) (R r : ℝ) (k : ℕ),
+  2 ^ k * cutArmProbability B seed R r (k + 1) ≤
+    cutArmProbability B seed R r 1 +
+      ∑ j ∈ Finset.range k,
+        2 ^ (j + 1) * cutArmPackingResidualProbability (cutArmResidualOptimalPacking seed R r (j + 1))
+'SquareIce.TorusLimit.two_pow_mul_cutArmProbability_succ_le_initial_add_residualOptimals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

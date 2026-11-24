@@ -138,3 +138,56 @@ estimate. Public summability proofs at Mathlib `0df444a...` were re-elaborated
 with the actual dyadic denominator. Licences, immutable revisions and model
 limitations remain explicit; no foreign compiled artifact or unproved
 square-ice hypothesis was introduced.
+
+## Wave 61: occupation brackets, cylinder laws and actual finite geometry
+
+Every direction inspected complete substantive Lean proof bodies at immutable
+commits and then elaborated the relevant mechanism locally. Repository names
+and declaration lists alone were not accepted as background evidence. These
+sources do not discharge any remaining square-ice statistical hypothesis.
+
+* Pinned Mathlib v4.33.1, commit
+  `0df444a360eaa60ab8c11dca51a86af692955474` (Apache 2.0), supplied the direct
+  stopping-time test-set and optional-sampling bodies used for natural-path
+  transport; Gaussian uniqueness, covariance, projective limit and measurable
+  limit bodies for the all-time Brownian cylinder law; infinite-product and
+  skew-product measure-preservation bodies for gauge-coupled signs;
+  conditional-expectation and bounded optional-stopping bodies for the stopped
+  holding defect; finite extremizer bodies for residual-optimal packings; and
+  adjoint/Lp-zero proof bodies for reversible-source vanishing. Remote bytes
+  were compared with the installed pinned sources where required. Bounded
+  optional stopping was not mistaken for the separate unbounded first-arrival
+  tail theorem, and product projectivity is not topological tightness.
+* `scottnarmstrong/CoarseGraining`, commit
+  `310d1a6bab3ba2d398cdaffec32f3c9d4b5a24be`, file
+  `Homogenization/CoarseGraining/HilbertMinimization.lean` (SHA-256
+  `3b11f4c3f843314ab25679eea5583eb3bb9f895b082892c8e67b110f5db2a041`).
+  The complete first-variation and quadratic-minimization bodies were reviewed
+  for the fixed-field constant-competitor proof. The source is Apache 2.0 on
+  Lean 4.35.0-rc2; no foreign artifact was imported. The native proof retains
+  half endpoint weights and proves the actual square-cell `50*r^2*s^8`
+  specialization, not a changing-cutoff or Moser estimate.
+* `nitromannitol/Lattice-Probability`, commit
+  `0b6994229ccf31047ae7b654ecbec59496594700` (Apache 2.0, Lean 4.32.0), supplied
+  `Prob/FiniteOutputNormalization.lean` and its finite uniform normalization
+  body for the exact four-torus `1360/990` versus `76/347` calculation, plus
+  `Analysis/DissipativeSkewOperator.lean` bodies for coercive inverse energies.
+  These mechanisms do not prove the general original old-law order or a
+  positive physical-source response window.
+* `nitromannitol/Centrally-Excited-Random-Walk`, commit
+  `20b9f57dff29d5f1194ab02ea3f6da3a663b6988`, supplied the full
+  `QuadraticProcessMartingale.lean` adaptation/congruence bodies used to review
+  the completed-filtration holding bracket. Its CERW assumptions and Lean 4.32
+  toolchain are not square-ice occupation, stopped-tail or QIP evidence.
+* `scottnarmstrong/MarkovProcess`, commit
+  `2486404169c10c774164626503aba4ed7c1f0da5`, supplied the complete
+  `Kernel.eq_of_map_finiteRestriction_eq` proof as a finite-cylinder uniqueness
+  analogue. Its Lean 4.35.0 package was source-reviewed only. It does not supply
+  the Brownian continuous-path modification, a J1 law, or square-ice weak
+  convergence; the former was constructed and checked natively with pinned
+  Mathlib.
+
+No new foreign package or toolchain was added to the root. The next-arrival
+physical occupation, natural-path conditional residues, fixed-field scalar
+statistics and AE finite-component conventions remain explicitly bounded. In
+particular, none of these references proves `thm:main` or the faithful `qip`.

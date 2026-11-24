@@ -1,0 +1,391 @@
+SquareIce.Components.boolGauge : ℤ → Bool → Bool
+'SquareIce.Components.boolGauge' does not depend on any axioms
+@SquareIce.Components.signGauge : {ι : Type u_1} → ℤ → (ι → Bool) → ι → Bool
+'SquareIce.Components.signGauge' does not depend on any axioms
+SquareIce.Components.boolGauge_one : ∀ (b : Bool), SquareIce.Components.boolGauge 1 b = b
+'SquareIce.Components.boolGauge_one' depends on axioms: [propext]
+SquareIce.Components.boolGauge_neg_one : ∀ (b : Bool), SquareIce.Components.boolGauge (-1) b = !b
+'SquareIce.Components.boolGauge_neg_one' depends on axioms: [propext]
+@SquareIce.Components.spin_boolGauge : ∀ {g : ℤ},
+  g = 1 ∨ g = -1 →
+    ∀ (b : Bool),
+      SquareIce.ComponentSigns.spin (SquareIce.Components.boolGauge g b) = ↑g * SquareIce.ComponentSigns.spin b
+'SquareIce.Components.spin_boolGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Components.fairSignMeasure_map_not : MeasureTheory.Measure.map (fun b => !b)
+    SquareIce.Components.fairSignMeasure =
+  SquareIce.Components.fairSignMeasure
+'SquareIce.Components.fairSignMeasure_map_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Components.fairSignMeasure_map_boolGauge : ∀ (g : ℤ),
+  MeasureTheory.Measure.map (SquareIce.Components.boolGauge g) SquareIce.Components.fairSignMeasure =
+    SquareIce.Components.fairSignMeasure
+'SquareIce.Components.fairSignMeasure_map_boolGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Components.fullSignMeasure_map_signGauge : ∀ {ι : Type u_1} (g : ℤ),
+  MeasureTheory.Measure.map (SquareIce.Components.signGauge g) (SquareIce.Components.fullSignMeasure ι) =
+    SquareIce.Components.fullSignMeasure ι
+'SquareIce.Components.fullSignMeasure_map_signGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Components.measurable_boolGauge : ∀ (g : ℤ), Measurable (SquareIce.Components.boolGauge g)
+'SquareIce.Components.measurable_boolGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Components.measurable_signGauge : ∀ {ι : Type u_1} (g : ℤ), Measurable (SquareIce.Components.signGauge g)
+'SquareIce.Components.measurable_signGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.ComponentBandBridge.measurable_evenSpin_normalizedHeight : ∀ (z : SquareIce.InfiniteVolume.Lattice),
+  Measurable fun ω => SquareIce.evenSpin (SquareIce.normalizedHeight ω) z
+'SquareIce.ComponentBandBridge.measurable_evenSpin_normalizedHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.environmentJointMeasure : SquareIce.InfiniteVolume.StationaryModel →
+  (ι : Type u_1) → MeasureTheory.Measure (SquareIce.Environment × (ι → Bool))
+'SquareIce.ComponentBandBridge.environmentJointMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.ComponentBandBridge.instIsProbabilityMeasureProdEnvironmentForallBoolEnvironmentJointMeasure : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (ι : Type u_1),
+  MeasureTheory.IsProbabilityMeasure (SquareIce.ComponentBandBridge.environmentJointMeasure D ι)
+'SquareIce.ComponentBandBridge.instIsProbabilityMeasureProdEnvironmentForallBoolEnvironmentJointMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.gaugeJointTranslate : {ι : Type u_1} →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.Environment × (ι → Bool) → SquareIce.Environment × (ι → Bool)
+'SquareIce.ComponentBandBridge.gaugeJointTranslate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.ComponentBandBridge.measurable_signGauge_join : ∀ {ι : Type u_1} (z : SquareIce.InfiniteVolume.Lattice),
+  Measurable
+    (Function.uncurry fun ω ε => SquareIce.Components.signGauge (SquareIce.evenSpin (SquareIce.normalizedHeight ω) z) ε)
+'SquareIce.ComponentBandBridge.measurable_signGauge_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.ComponentBandBridge.measurePreserving_gaugeJointTranslate : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  {ι : Type u_1} (z : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.MeasurePreserving (SquareIce.ComponentBandBridge.gaugeJointTranslate z)
+    (SquareIce.ComponentBandBridge.environmentJointMeasure D ι)
+    (SquareIce.ComponentBandBridge.environmentJointMeasure D ι)
+'SquareIce.ComponentBandBridge.measurePreserving_gaugeJointTranslate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.environmentCylinderMeasure : SquareIce.InfiniteVolume.StationaryModel →
+  {ι : Type u_1} → (s : Finset ι) → MeasureTheory.Measure (SquareIce.Environment × (↥s → Bool))
+'SquareIce.ComponentBandBridge.environmentCylinderMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.ComponentBandBridge.instIsProbabilityMeasureProdEnvironmentForallSubtypeMemFinsetBoolEnvironmentCylinderMeasure : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {ι : Type u_1} (s : Finset ι),
+  MeasureTheory.IsProbabilityMeasure (SquareIce.ComponentBandBridge.environmentCylinderMeasure D s)
+'SquareIce.ComponentBandBridge.instIsProbabilityMeasureProdEnvironmentForallSubtypeMemFinsetBoolEnvironmentCylinderMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.map_restrict_environmentJointMeasure : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  {ι : Type u_1} (s : Finset ι),
+  MeasureTheory.Measure.map (fun z => (z.1, s.restrict z.2))
+      (SquareIce.ComponentBandBridge.environmentJointMeasure D ι) =
+    SquareIce.ComponentBandBridge.environmentCylinderMeasure D s
+'SquareIce.ComponentBandBridge.map_restrict_environmentJointMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.IsCutoffActiveAt : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} → SquareIce.ComponentBandBridge.AEActualBandData D ι → ι → ℝ → SquareIce.Environment → Prop
+'SquareIce.ComponentBandBridge.AEActualBandData.IsCutoffActiveAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.measurableSet_isCutoffActiveAt : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (i : ι) (L : ℝ), MeasurableSet {ω | B.IsCutoffActiveAt i L ω}
+'SquareIce.ComponentBandBridge.AEActualBandData.measurableSet_isCutoffActiveAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.GoodCylinder : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} → SquareIce.ComponentBandBridge.AEActualBandData D ι → Finset ι → SquareIce.Environment → Prop
+'SquareIce.ComponentBandBridge.AEActualBandData.GoodCylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ae_goodCylinder : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} [DecidableEq ι] (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι),
+  ∀ᵐ (ω : SquareIce.Environment) ∂D.π, B.GoodCylinder s ω
+'SquareIce.ComponentBandBridge.AEActualBandData.ae_goodCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.finiteGeometry : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) →
+      (s : Finset ι) →
+        {ω : SquareIce.Environment} →
+          B.GoodCylinder s ω → SquareIce.Components.Geometry (↥s) (ℝ × ℝ) SquareIce.InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.AEActualBandData.finiteGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.finiteGeometry_radius : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} [DecidableEq ι] (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι)
+  {ω : SquareIce.Environment} (hgood : B.GoodCylinder s ω) (c : ↥s),
+  (B.finiteGeometry s hgood).radius c = SquareIce.dualRadius (SquareIce.normalizedHeight ω) (B.seed ↑c) ⋯
+'SquareIce.ComponentBandBridge.AEActualBandData.finiteGeometry_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.cutoffComponents : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData D ι → (s : Finset ι) → ℝ → SquareIce.Environment → Finset ↥s
+'SquareIce.ComponentBandBridge.AEActualBandData.cutoffComponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.mem_cutoffComponents : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} [DecidableEq ι] (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (ω : SquareIce.Environment) {c : ↥s}, c ∈ B.cutoffComponents s L ω ↔ B.IsCutoffActiveAt (↑c) L ω
+'SquareIce.ComponentBandBridge.AEActualBandData.mem_cutoffComponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.finiteGeometry_cutoffComponents : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [inst : DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) {ω : SquareIce.Environment}
+  (hgood : B.GoodCylinder s ω) (L : ℝ), (B.finiteGeometry s hgood).cutoffComponents L = B.cutoffComponents s L ω
+'SquareIce.ComponentBandBridge.AEActualBandData.finiteGeometry_cutoffComponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.cylinderCutoff : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData D ι →
+      (s : Finset ι) → ℝ → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment × (↥s → Bool) → ℝ
+'SquareIce.ComponentBandBridge.AEActualBandData.cylinderCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.restrictedCutoff : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData D ι →
+      Finset ι → ℝ → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment × (ι → Bool) → ℝ
+'SquareIce.ComponentBandBridge.AEActualBandData.restrictedCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.cutoffEnergy : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData D ι →
+      Finset ι → ℝ → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.AEActualBandData.cutoffEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.cylinderCutoff_eq_finiteGeometry : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [inst : DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) {ω : SquareIce.Environment}
+  (hgood : B.GoodCylinder s ω) (L : ℝ) (x : SquareIce.InfiniteVolume.Lattice) (ε : ↥s → Bool),
+  B.cylinderCutoff s L x (ω, ε) = (B.finiteGeometry s hgood).cutoff L x ε
+'SquareIce.ComponentBandBridge.AEActualBandData.cylinderCutoff_eq_finiteGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.cutoffEnergy_eq_finiteGeometry : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [inst : DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) {ω : SquareIce.Environment}
+  (hgood : B.GoodCylinder s ω) (L : ℝ) (x : SquareIce.InfiniteVolume.Lattice),
+  B.cutoffEnergy s L x ω =
+    ∑ c ∈ (B.finiteGeometry s hgood).cutoffComponents L, ↑((B.finiteGeometry s hgood).potential c x) ^ 2
+'SquareIce.ComponentBandBridge.AEActualBandData.cutoffEnergy_eq_finiteGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.measurableSet_mem_cutoffComponents : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ) (c : ↥s),
+  MeasurableSet {ω | c ∈ B.cutoffComponents s L ω}
+'SquareIce.ComponentBandBridge.AEActualBandData.measurableSet_mem_cutoffComponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.cylinderCutoff_eq_sum : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} [inst : DecidableEq ι] (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice) (z : SquareIce.Environment × (↥s → Bool)),
+  B.cylinderCutoff s L x z =
+    ∑ c,
+      if c ∈ B.cutoffComponents s L z.1 then
+        ↑(SquareIce.ComponentBandBridge.componentPotentialOrZero (SquareIce.normalizedHeight z.1) (B.seed ↑c) x) *
+          SquareIce.ComponentSigns.spin (z.2 c)
+      else 0
+'SquareIce.ComponentBandBridge.AEActualBandData.cylinderCutoff_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.measurable_cylinderCutoff : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice), Measurable (B.cylinderCutoff s L x)
+'SquareIce.ComponentBandBridge.AEActualBandData.measurable_cylinderCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.measurable_restrictedCutoff : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice), Measurable (B.restrictedCutoff s L x)
+'SquareIce.ComponentBandBridge.AEActualBandData.measurable_restrictedCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.cutoffBound : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} → SquareIce.ComponentBandBridge.AEActualBandData D ι → Finset ι → ℝ → ℝ
+'SquareIce.ComponentBandBridge.AEActualBandData.cutoffBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.cutoffBound_nonneg : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} [DecidableEq ι] (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ),
+  0 ≤ B.cutoffBound s L
+'SquareIce.ComponentBandBridge.AEActualBandData.cutoffBound_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.abs_cylinderCutoff_le : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} [DecidableEq ι] (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice) (z : SquareIce.Environment × (↥s → Bool)),
+  |B.cylinderCutoff s L x z| ≤ B.cutoffBound s L
+'SquareIce.ComponentBandBridge.AEActualBandData.abs_cylinderCutoff_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.abs_restrictedCutoff_le : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ) (x : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.Environment × (ι → Bool)), |B.restrictedCutoff s L x z| ≤ B.cutoffBound s L
+'SquareIce.ComponentBandBridge.AEActualBandData.abs_restrictedCutoff_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.norm_cylinderCutoff_le : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ) (x : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.Environment × (↥s → Bool)), ‖B.cylinderCutoff s L x z‖ ≤ B.cutoffBound s L
+'SquareIce.ComponentBandBridge.AEActualBandData.norm_cylinderCutoff_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.norm_restrictedCutoff_le : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ) (x : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.Environment × (ι → Bool)), ‖B.restrictedCutoff s L x z‖ ≤ B.cutoffBound s L
+'SquareIce.ComponentBandBridge.AEActualBandData.norm_restrictedCutoff_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.integrable_cylinderCutoff : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Integrable (B.cylinderCutoff s L x) (SquareIce.ComponentBandBridge.environmentCylinderMeasure D s)
+'SquareIce.ComponentBandBridge.AEActualBandData.integrable_cylinderCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.integrable_restrictedCutoff : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Integrable (B.restrictedCutoff s L x) (SquareIce.ComponentBandBridge.environmentJointMeasure D ι)
+'SquareIce.ComponentBandBridge.AEActualBandData.integrable_restrictedCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.integrable_cylinderCutoff_sq : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Integrable (fun z => B.cylinderCutoff s L x z ^ 2)
+    (SquareIce.ComponentBandBridge.environmentCylinderMeasure D s)
+'SquareIce.ComponentBandBridge.AEActualBandData.integrable_cylinderCutoff_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.integrable_restrictedCutoff_sq : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Integrable (fun z => B.restrictedCutoff s L x z ^ 2)
+    (SquareIce.ComponentBandBridge.environmentJointMeasure D ι)
+'SquareIce.ComponentBandBridge.AEActualBandData.integrable_restrictedCutoff_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.expect_cylinderCutoff : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} [inst : DecidableEq ι] (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  (Finset.univ.expect fun ε => B.cylinderCutoff s L x (ω, ε)) = 0
+'SquareIce.ComponentBandBridge.AEActualBandData.expect_cylinderCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.expect_cylinderCutoff_sq : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [inst : DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment), (Finset.univ.expect fun ε => B.cylinderCutoff s L x (ω, ε) ^ 2) = B.cutoffEnergy s L x ω
+'SquareIce.ComponentBandBridge.AEActualBandData.expect_cylinderCutoff_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.integral_restrictedCutoff : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  ∫ (z : SquareIce.Environment × (ι → Bool)),
+      B.restrictedCutoff s L x z ∂SquareIce.ComponentBandBridge.environmentJointMeasure D ι =
+    0
+'SquareIce.ComponentBandBridge.AEActualBandData.integral_restrictedCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.integral_restrictedCutoff_sq : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  ∫ (z : SquareIce.Environment × (ι → Bool)),
+      B.restrictedCutoff s L x z ^ 2 ∂SquareIce.ComponentBandBridge.environmentJointMeasure D ι =
+    ∫ (ω : SquareIce.Environment), B.cutoffEnergy s L x ω ∂D.π
+'SquareIce.ComponentBandBridge.AEActualBandData.integral_restrictedCutoff_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.variance_restrictedCutoff : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  ProbabilityTheory.variance (B.restrictedCutoff s L x) (SquareIce.ComponentBandBridge.environmentJointMeasure D ι) =
+    ∫ (ω : SquareIce.Environment), B.cutoffEnergy s L x ω ∂D.π
+'SquareIce.ComponentBandBridge.AEActualBandData.variance_restrictedCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ae_cylinderCutoff_eq_finiteGeometry : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [inst : DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+    ∃ (hgood : B.GoodCylinder s ω),
+      ∀ (ε : ↥s → Bool), B.cylinderCutoff s L x (ω, ε) = (B.finiteGeometry s hgood).cutoff L x ε
+'SquareIce.ComponentBandBridge.AEActualBandData.ae_cylinderCutoff_eq_finiteGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ae_cutoffEnergy_eq_finiteGeometry : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [inst : DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+    ∃ (hgood : B.GoodCylinder s ω),
+      B.cutoffEnergy s L x ω =
+        ∑ c ∈ (B.finiteGeometry s hgood).cutoffComponents L, ↑((B.finiteGeometry s hgood).potential c x) ^ 2
+'SquareIce.ComponentBandBridge.AEActualBandData.ae_cutoffEnergy_eq_finiteGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.AEActualBandData.componentPotentialOrZero_normalizedHeight_translate_of_even : ∀
+  (ω : SquareIce.Environment) {z : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.EvenFace z →
+    ∀ (seed x : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.ComponentBandBridge.componentPotentialOrZero (SquareIce.normalizedHeight (SquareIce.translate z ω)) seed
+          x =
+        SquareIce.evenSpin (SquareIce.normalizedHeight ω) z *
+          SquareIce.ComponentBandBridge.componentPotentialOrZero (SquareIce.normalizedHeight ω) (seed + z) (x + z)
+'SquareIce.ComponentBandBridge.AEActualBandData.componentPotentialOrZero_normalizedHeight_translate_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.isCutoffActiveAt_shiftedSeeds_translate_iff : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (i : ι) (L : ℝ) (z : SquareIce.InfiniteVolume.Lattice)
+  (hz : SquareIce.EvenFace z) (ω : SquareIce.Environment),
+  (B.shiftedSeeds z hz).IsCutoffActiveAt i L (SquareIce.translate z ω) ↔ B.IsCutoffActiveAt i L ω
+'SquareIce.ComponentBandBridge.AEActualBandData.isCutoffActiveAt_shiftedSeeds_translate_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.cutoffComponents_shiftedSeeds_translate : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ) (z : SquareIce.InfiniteVolume.Lattice)
+  (hz : SquareIce.EvenFace z) (ω : SquareIce.Environment),
+  (B.shiftedSeeds z hz).cutoffComponents s L (SquareIce.translate z ω) = B.cutoffComponents s L ω
+'SquareIce.ComponentBandBridge.AEActualBandData.cutoffComponents_shiftedSeeds_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.restrictedCutoff_gaugeJointTranslate : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ) (z : SquareIce.InfiniteVolume.Lattice)
+  (hz : SquareIce.EvenFace z) (x : SquareIce.InfiniteVolume.Lattice) (a : SquareIce.Environment × (ι → Bool)),
+  (B.shiftedSeeds z hz).restrictedCutoff s L x (SquareIce.ComponentBandBridge.gaugeJointTranslate z a) =
+    B.restrictedCutoff s L (x + z) a
+'SquareIce.ComponentBandBridge.AEActualBandData.restrictedCutoff_gaugeJointTranslate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.identDistrib_restrictedCutoff_shiftedSeeds : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ) (z : SquareIce.InfiniteVolume.Lattice)
+  (hz : SquareIce.EvenFace z) (x : SquareIce.InfiniteVolume.Lattice),
+  ProbabilityTheory.IdentDistrib ((B.shiftedSeeds z hz).restrictedCutoff s L x) (B.restrictedCutoff s L (x + z))
+    (SquareIce.ComponentBandBridge.environmentJointMeasure D ι)
+    (SquareIce.ComponentBandBridge.environmentJointMeasure D ι)
+'SquareIce.ComponentBandBridge.AEActualBandData.identDistrib_restrictedCutoff_shiftedSeeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.variance_restrictedCutoff_shiftedSeeds : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (s : Finset ι) (L : ℝ) (z : SquareIce.InfiniteVolume.Lattice)
+  (hz : SquareIce.EvenFace z) (x : SquareIce.InfiniteVolume.Lattice),
+  ProbabilityTheory.variance ((B.shiftedSeeds z hz).restrictedCutoff s L x)
+      (SquareIce.ComponentBandBridge.environmentJointMeasure D ι) =
+    ProbabilityTheory.variance (B.restrictedCutoff s L (x + z))
+      (SquareIce.ComponentBandBridge.environmentJointMeasure D ι)
+'SquareIce.ComponentBandBridge.AEActualBandData.variance_restrictedCutoff_shiftedSeeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

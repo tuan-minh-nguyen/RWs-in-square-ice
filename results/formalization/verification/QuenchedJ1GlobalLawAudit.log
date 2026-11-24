@@ -1,0 +1,119 @@
+PlanarBrownianIndex : Type
+'SquareIce.FullPlaneWalk.QuenchedJ1.PlanarBrownianIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+StandardPlanarBrownianModel.jointTrajectory : (M : StandardPlanarBrownianModel) → M.Ω → PlanarBrownianIndex → ℝ
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.jointTrajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.finiteTrajectory : (M : StandardPlanarBrownianModel) →
+  (I : Finset PlanarBrownianIndex) → M.Ω → ↥I → ℝ
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.finiteTrajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.jointFiniteLaw : StandardPlanarBrownianModel →
+  (I : Finset PlanarBrownianIndex) → Measure (↥I → ℝ)
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.jointFiniteLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.jointPathLaw : StandardPlanarBrownianModel → Measure (PlanarBrownianIndex → ℝ)
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.jointPathLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.measurableCoordinate : (M : StandardPlanarBrownianModel) → PlanarBrownianIndex → M.Ω → ℝ
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.measurableCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.measurable_measurableCoordinate : ∀ (M : StandardPlanarBrownianModel)
+  (p : PlanarBrownianIndex), Measurable (M.measurableCoordinate p)
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.measurable_measurableCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.measurableCoordinate_ae_eq : ∀ (M : StandardPlanarBrownianModel) (p : PlanarBrownianIndex),
+  M.measurableCoordinate p =ᵐ[M.P] M.B p.1 p.2
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.measurableCoordinate_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exists_denseNNReal_sequence_tendsto : ∀ (t : ℝ≥0),
+  ∃ k, Tendsto (fun n => TopologicalSpace.denseSeq ℝ≥0 (k n)) atTop (𝓝 t)
+'SquareIce.FullPlaneWalk.QuenchedJ1.exists_denseNNReal_sequence_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+denseNNRealIndexSequence : ℝ≥0 → ℕ → ℕ
+'SquareIce.FullPlaneWalk.QuenchedJ1.denseNNRealIndexSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+tendsto_denseNNRealIndexSequence : ∀ (t : ℝ≥0),
+  Tendsto (fun n => TopologicalSpace.denseSeq ℝ≥0 (denseNNRealIndexSequence t n)) atTop (𝓝 t)
+'SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_denseNNRealIndexSequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.measurableTrajectory : (M : StandardPlanarBrownianModel) → M.Ω → PlanarBrownianIndex → ℝ
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.measurableTrajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.measurable_measurableTrajectory_coordinate : ∀ (M : StandardPlanarBrownianModel)
+  (p : PlanarBrownianIndex), Measurable fun ω => M.measurableTrajectory ω p
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.measurable_measurableTrajectory_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.measurable_measurableTrajectory : ∀ (M : StandardPlanarBrownianModel),
+  Measurable M.measurableTrajectory
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.measurable_measurableTrajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.measurableTrajectory_ae_eq : ∀ (M : StandardPlanarBrownianModel),
+  M.measurableTrajectory =ᵐ[M.P] M.jointTrajectory
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.measurableTrajectory_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.aemeasurable_jointTrajectory : ∀ (M : StandardPlanarBrownianModel),
+  AEMeasurable M.jointTrajectory M.P
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.aemeasurable_jointTrajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.aemeasurable_finiteTrajectory : ∀ (M : StandardPlanarBrownianModel)
+  (I : Finset PlanarBrownianIndex), AEMeasurable (M.finiteTrajectory I) M.P
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.aemeasurable_finiteTrajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.isProbabilityMeasure_jointFiniteLaw : ∀ (M : StandardPlanarBrownianModel)
+  (I : Finset PlanarBrownianIndex), IsProbabilityMeasure (M.jointFiniteLaw I)
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.isProbabilityMeasure_jointFiniteLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.isProbabilityMeasure_jointPathLaw : ∀ (M : StandardPlanarBrownianModel),
+  IsProbabilityMeasure M.jointPathLaw
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.isProbabilityMeasure_jointPathLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.isProjectiveMeasureFamily_jointFiniteLaw : ∀ (M : StandardPlanarBrownianModel),
+  IsProjectiveMeasureFamily M.jointFiniteLaw
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.isProjectiveMeasureFamily_jointFiniteLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.jointFiniteLaw_eq : ∀ (M N : StandardPlanarBrownianModel) (I : Finset PlanarBrownianIndex),
+  M.jointFiniteLaw I = N.jointFiniteLaw I
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.jointFiniteLaw_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.isProjectiveLimit_jointPathLaw : ∀ (M : StandardPlanarBrownianModel),
+  IsProjectiveLimit M.jointPathLaw M.jointFiniteLaw
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.isProjectiveLimit_jointPathLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.eq_jointPathLaw_of_isProjectiveLimit : ∀ (M : StandardPlanarBrownianModel)
+  {μ : Measure (PlanarBrownianIndex → ℝ)}, IsProjectiveLimit μ M.jointFiniteLaw → μ = M.jointPathLaw
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.eq_jointPathLaw_of_isProjectiveLimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.jointPathLaw_eq : ∀ (M N : StandardPlanarBrownianModel), M.jointPathLaw = N.jointPathLaw
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.jointPathLaw_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.jointPathLaw_cylinder : ∀ (M : StandardPlanarBrownianModel) (I : Finset PlanarBrownianIndex)
+  {S : Set (↥I → ℝ)}, MeasurableSet S → M.jointPathLaw (cylinder I S) = (M.jointFiniteLaw I) S
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.jointPathLaw_cylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StandardPlanarBrownianModel.jointPathLaw_map_eval : ∀ (M : StandardPlanarBrownianModel) (p : PlanarBrownianIndex),
+  Measure.map (fun x => x p) M.jointPathLaw = gaussianReal 0 p.2
+'SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.jointPathLaw_map_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

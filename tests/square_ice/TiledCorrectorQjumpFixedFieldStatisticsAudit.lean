@@ -1,0 +1,54 @@
+import SquareIce.Probability.TiledCorrectorQjumpFixedFieldStatistics
+
+set_option pp.universes true
+
+#check @SquareIce.CellGrid.Rect.weighted_fourth_le_two_sq_second
+#print axioms SquareIce.CellGrid.Rect.weighted_fourth_le_two_sq_second
+
+#check @SquareIce.CellGrid.Rect.coordWeight_half_le
+#print axioms SquareIce.CellGrid.Rect.coordWeight_half_le
+
+#check @SquareIce.CellGrid.Rect.horizontalFourthEnergy_le_two_sq_horizontalEnergy
+#print axioms SquareIce.CellGrid.Rect.horizontalFourthEnergy_le_two_sq_horizontalEnergy
+
+#check @SquareIce.CellGrid.Rect.verticalFourthEnergy_le_two_sq_verticalEnergy
+#print axioms SquareIce.CellGrid.Rect.verticalFourthEnergy_le_two_sq_verticalEnergy
+
+#check @SquareIce.CellGrid.Rect.fourthEnergy_le_two_area_mul_norm_pow_four
+#print axioms SquareIce.CellGrid.Rect.fourthEnergy_le_two_area_mul_norm_pow_four
+
+#check @SquareIce.InfiniteVolume.StationaryCellTrial.localMinimizer_primal_energy_le_constantTrial
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.localMinimizer_primal_energy_le_constantTrial
+
+#check @SquareIce.InfiniteVolume.StationaryCellTrial.localGradient_norm_sq_le_datum_add_source_at_one
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.localGradient_norm_sq_le_datum_add_source_at_one
+
+#check @SquareIce.InfiniteVolume.StationaryCellTrial.exists_uniform_abs_faceField_bound
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.exists_uniform_abs_faceField_bound
+
+#check @SquareIce.InfiniteVolume.StationaryCellTrial.datumConstant_coordinate_norm
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.datumConstant_coordinate_norm
+
+#check @SquareIce.InfiniteVolume.StationaryCellTrial.streamOperator_coordinate_le
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.streamOperator_coordinate_le
+
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.fourthEnergy_coordinateDatum_at_one_le_fifty
+#check @SquareIce.InfiniteVolume.StationaryCellTrial.fourthEnergy_coordinateDatum_at_one_le_fifty
+
+#check @SquareIce.InfiniteVolume.StationaryCellTrial.streamOperator_fieldCellFaceData_coordinate_le
+#print axioms SquareIce.InfiniteVolume.StationaryCellTrial.streamOperator_fieldCellFaceData_coordinate_le
+
+#check @SquareIce.FullPlaneWalk.coordinateFourthCellMoment_at_one_le_fifty
+#print axioms SquareIce.FullPlaneWalk.coordinateFourthCellMoment_at_one_le_fifty
+
+#check @SquareIce.FullPlaneWalk.area_squareRect
+#print axioms SquareIce.FullPlaneWalk.area_squareRect
+
+#check @SquareIce.FullPlaneWalk.coordinateFourthCellMoment_square_at_one_le_fifty
+#print axioms SquareIce.FullPlaneWalk.coordinateFourthCellMoment_square_at_one_le_fifty
+
+#check @SquareIce.FullPlaneWalk.coordinateFourthCellMoment_square_sequence_le_fifty
+#print axioms SquareIce.FullPlaneWalk.coordinateFourthCellMoment_square_sequence_le_fifty
+
+#check @SquareIce.FullPlaneWalk.summable_and_tsum_dyadicCoordinateCorrectedFourthJumpError_fixedField
+#print axioms SquareIce.FullPlaneWalk.summable_and_tsum_dyadicCoordinateCorrectedFourthJumpError_fixedField

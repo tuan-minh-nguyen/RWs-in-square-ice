@@ -14,24 +14,24 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **617 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 415 audit files**. All audited declarations use only the expected
-`propext`, `Classical.choice`, and `Quot.sound` axioms. The eight mechanisms added
-in Wave 58 cover finite completed-arrival brackets, fixed-stratum renewed-path
-kernels, a real-time pre-stopping increment, local-$J_1$ evaluation at continuity
-points, a full/reversible resolvent-minimizer defect, exact mixed full-field cell
-moments, restricted pivotal packings, and fixed-profile two-site wiring
-comparisons. Their boundaries and the next gates are documented in
-[`results/formalization/WAVE58.md`](results/formalization/WAVE58.md).
-Wave 59 additionally proves exact count-stratum conditional increments with
-global L1 control, explicit stopped-L2 completed-arrival brackets, and new
-profile/residual/cutoff mechanisms; see
-[`results/formalization/WAVE59.md`](results/formalization/WAVE59.md).
+The current checked scope is **625 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 423 audit files**. All audited declarations use only the expected
+`propext`, `Classical.choice`, and `Quot.sound` axioms. Wave 61 integrates eight
+independently reviewed mechanisms: two-natural-time conditional increments,
+next-arrival physical occupation brackets, the global Brownian product-cylinder
+law, fixed-field fourth-cell statistics, AE actual-component stationarity,
+residual-optimal pivotal packings, inverse reversible-source vanishing tests,
+and one exact four-torus original old-law comparison. The eight new audits cover
+**239 declarations**. Their precise boundaries are recorded in
+[`results/formalization/WAVE61.md`](results/formalization/WAVE61.md); the preceding
+natural-filtration and stopped-L2 inputs are in
+[`results/formalization/WAVE60.md`](results/formalization/WAVE60.md).
 
-The continuous natural-path martingale, normalized physical bracket and
-tightness/FCLT assembly, small-mass response asymptotics, and the paper's
-scale-uniform/DKKLM/DCHLRR inputs remain open. See
-[`results/formalization/DEPENDENCIES.md`](results/formalization/DEPENDENCIES.md)
+The zero/vanishing natural-path residual increment, deterministic-time normalized
+bracket and tightness/FCLT assembly, small-mass response asymptotics, changing-
+cutoff statistics, and the paper's scale-uniform/DKKLM/DCHLRR inputs remain open.
+Topological J1 tightness does not follow from the new product-cylinder law.
+See [`results/formalization/DEPENDENCIES.md`](results/formalization/DEPENDENCIES.md)
 and [`results/formalization/README.md`](results/formalization/README.md).
 
 ## Dependencies
@@ -69,10 +69,12 @@ unsafe declarations. It checks mathematical fragments, not the still-unproved
 paper propositions.
 
 The current successful reference logs are
-[`BUILD_601.log`](results/formalization/BUILD_601.log) and
-[`verification/run-601.log`](results/formalization/verification/run-601.log).
+[`BUILD_625.log`](results/formalization/BUILD_625.log) and
+[`verification/run-625.log`](results/formalization/verification/run-625.log).
 They record a complete root build/audit pass using the verified cache for
-eligible unchanged modules. File-level integrity records are under
+eligible unchanged modules. The eight Wave 61 modules and the aggregate were
+freshly elaborated; this was not a from-empty-cache rebuild of every module.
+File-level integrity records are under
 [`verification`](results/formalization/verification/).
 
 ## Provenance and licensing

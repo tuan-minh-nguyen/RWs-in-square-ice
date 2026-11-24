@@ -215,3 +215,18 @@ audits** in [Wave 60](WAVE60.md), including 174 new declaration audits. The
 central remaining gaps are the continuous increment, physical occupation
 conversion and final qip/thm:main assembly; both remain unproved.
 
+**Status correction after Wave 61.** Continuous natural-path transport now
+ identifies completed-arrival terms at two times, but the actual continuous
+ increment still equals a difference of two conditional unfinished residues; it
+ is not proved zero. Completed continuous energy is identified with physical
+ outgoing corrected-jump energy at rate two, and genuine Lebesgue occupation
+ through the next arrival has an integrable centered-holding defect with zero
+ expectation. The original unfinished self/cross residue remains. The global
+ Brownian product-cylinder law is unique, but it is not a J1/tightness theorem.
+ Fixed-field fourth statistics, AE finite-cylinder sign stationarity,
+ residual-optimal packings, reversible-source zero tests and one strict original
+ old-law four-torus witness do not supply their changing-cutoff, DKKLM/DCHLRR,
+ uniform-fraction, positive-source or general outer-law gaps.
+ [Wave 61](WAVE61.md) verifies **625 modules / 423 audits**, with 239 new full
+ declaration audits. `thm:main` and `qip` remain unproved.
+

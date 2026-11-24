@@ -1,0 +1,88 @@
+import SquareIce.Probability.QuenchedJ1GlobalLaw
+
+open Filter Function MeasureTheory ProbabilityTheory Set Topology
+open scoped BigOperators ENNReal NNReal Interval Topology RealInnerProductSpace
+
+namespace SquareIce.FullPlaneWalk.QuenchedJ1
+
+open InfiniteVolume
+
+#check @PlanarBrownianIndex
+#print axioms PlanarBrownianIndex
+
+#check @StandardPlanarBrownianModel.jointTrajectory
+#print axioms StandardPlanarBrownianModel.jointTrajectory
+
+#check @StandardPlanarBrownianModel.finiteTrajectory
+#print axioms StandardPlanarBrownianModel.finiteTrajectory
+
+#check @StandardPlanarBrownianModel.jointFiniteLaw
+#print axioms StandardPlanarBrownianModel.jointFiniteLaw
+
+#check @StandardPlanarBrownianModel.jointPathLaw
+#print axioms StandardPlanarBrownianModel.jointPathLaw
+
+#check @StandardPlanarBrownianModel.measurableCoordinate
+#print axioms StandardPlanarBrownianModel.measurableCoordinate
+
+#check @StandardPlanarBrownianModel.measurable_measurableCoordinate
+#print axioms StandardPlanarBrownianModel.measurable_measurableCoordinate
+
+#check @StandardPlanarBrownianModel.measurableCoordinate_ae_eq
+#print axioms StandardPlanarBrownianModel.measurableCoordinate_ae_eq
+
+#check @exists_denseNNReal_sequence_tendsto
+#print axioms exists_denseNNReal_sequence_tendsto
+
+#check @denseNNRealIndexSequence
+#print axioms denseNNRealIndexSequence
+
+#check @tendsto_denseNNRealIndexSequence
+#print axioms tendsto_denseNNRealIndexSequence
+
+#check @StandardPlanarBrownianModel.measurableTrajectory
+#print axioms StandardPlanarBrownianModel.measurableTrajectory
+
+#check @StandardPlanarBrownianModel.measurable_measurableTrajectory_coordinate
+#print axioms StandardPlanarBrownianModel.measurable_measurableTrajectory_coordinate
+
+#check @StandardPlanarBrownianModel.measurable_measurableTrajectory
+#print axioms StandardPlanarBrownianModel.measurable_measurableTrajectory
+
+#check @StandardPlanarBrownianModel.measurableTrajectory_ae_eq
+#print axioms StandardPlanarBrownianModel.measurableTrajectory_ae_eq
+
+#check @StandardPlanarBrownianModel.aemeasurable_jointTrajectory
+#print axioms StandardPlanarBrownianModel.aemeasurable_jointTrajectory
+
+#check @StandardPlanarBrownianModel.aemeasurable_finiteTrajectory
+#print axioms StandardPlanarBrownianModel.aemeasurable_finiteTrajectory
+
+#check @StandardPlanarBrownianModel.isProbabilityMeasure_jointFiniteLaw
+#print axioms StandardPlanarBrownianModel.isProbabilityMeasure_jointFiniteLaw
+
+#check @StandardPlanarBrownianModel.isProbabilityMeasure_jointPathLaw
+#print axioms StandardPlanarBrownianModel.isProbabilityMeasure_jointPathLaw
+
+#check @StandardPlanarBrownianModel.isProjectiveMeasureFamily_jointFiniteLaw
+#print axioms StandardPlanarBrownianModel.isProjectiveMeasureFamily_jointFiniteLaw
+
+#check @StandardPlanarBrownianModel.jointFiniteLaw_eq
+#print axioms StandardPlanarBrownianModel.jointFiniteLaw_eq
+
+#check @StandardPlanarBrownianModel.isProjectiveLimit_jointPathLaw
+#print axioms StandardPlanarBrownianModel.isProjectiveLimit_jointPathLaw
+
+#check @StandardPlanarBrownianModel.eq_jointPathLaw_of_isProjectiveLimit
+#print axioms StandardPlanarBrownianModel.eq_jointPathLaw_of_isProjectiveLimit
+
+#check @StandardPlanarBrownianModel.jointPathLaw_eq
+#print axioms StandardPlanarBrownianModel.jointPathLaw_eq
+
+#check @StandardPlanarBrownianModel.jointPathLaw_cylinder
+#print axioms StandardPlanarBrownianModel.jointPathLaw_cylinder
+
+#check @StandardPlanarBrownianModel.jointPathLaw_map_eval
+#print axioms StandardPlanarBrownianModel.jointPathLaw_map_eval
+
+end SquareIce.FullPlaneWalk.QuenchedJ1

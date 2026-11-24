@@ -476,6 +476,14 @@ AUDITS = [
     "ReversibleSourceResponseWindowAudit.lean",
     "QuenchedJ1RestrictionAudit.lean",
     "WiredPivotalResidualMassBoundAudit.lean",
+    "BoundaryInsertionOuterMomentFourTorusAudit.lean",
+    "TiledCorrectorQjumpFixedFieldStatisticsAudit.lean",
+    "ContinuousCorrectedNaturalTwoTimeAudit.lean",
+    "QuenchedJ1GlobalLawAudit.lean",
+    "FullPlaneActualSignStationarityAudit.lean",
+    "PhysicalOccupationBracketAudit.lean",
+    "WiredPivotalOptimalResidualAudit.lean",
+    "ReversibleSourceVanishingAudit.lean",
     "IntegratedAudit.lean",
 ]
 env = os.environ.copy()
