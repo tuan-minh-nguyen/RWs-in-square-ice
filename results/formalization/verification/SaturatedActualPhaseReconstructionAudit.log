@@ -1,0 +1,210 @@
+@complementComponent_eq_of_mem : ∀ {h : InfiniteVolume.Lattice → ℤ} {seed v : InfiniteVolume.Lattice},
+  v ∈ complementComponent h seed → complementComponent h v = complementComponent h seed
+@finiteComponent_iff_of_mem : ∀ {h : InfiniteVolume.Lattice → ℤ} {seed v : InfiniteVolume.Lattice},
+  v ∈ complementComponent h seed → ((complementComponent h v).Finite ↔ (complementComponent h seed).Finite)
+@componentPotential_eq_of_mem : ∀ {h : InfiniteVolume.Lattice → ℤ} {seed v : InfiniteVolume.Lattice},
+  v ∈ complementComponent h seed →
+    ∀ (hCv : (complementComponent h v).Finite) (hCs : (complementComponent h seed).Finite),
+      componentPotential h v hCv = componentPotential h seed hCs
+@componentPotentialOrZero_eq_of_mem : ∀ {h : InfiniteVolume.Lattice → ℤ} {seed v : InfiniteVolume.Lattice},
+  v ∈ complementComponent h seed →
+    ∀ (x : InfiniteVolume.Lattice), componentPotentialOrZero h v x = componentPotentialOrZero h seed x
+@oddIndexOfMem : {h : InfiniteVolume.Lattice → ℤ} →
+  {seed v : InfiniteVolume.Lattice} → OddFace seed → v ∈ complementComponent h seed → OddFaceIndex
+@componentSeeds : {h : InfiniteVolume.Lattice → ℤ} →
+  {seed : InfiniteVolume.Lattice} → OddFace seed → (complementComponent h seed).Finite → Finset OddFaceIndex
+@mem_componentSeeds : ∀ {h : InfiniteVolume.Lattice → ℤ} {seed : InfiniteVolume.Lattice} (hseed : OddFace seed)
+  (hC : (complementComponent h seed).Finite) (i : OddFaceIndex),
+  i ∈ componentSeeds hseed hC ↔ ↑i ∈ complementComponent h seed
+@saturatedSummand_eq_of_mem : ∀ {ω : Environment} {seed v : InfiniteVolume.Lattice} (hseed : OddFace seed)
+  (hv : v ∈ complementComponent (normalizedHeight ω) seed) (x : InfiniteVolume.Lattice),
+  AEActualBandData.saturatedSummand (oddIndexOfMem hseed hv) x ω = AEActualBandData.saturatedSummand ⟨seed, hseed⟩ x ω
+@completeCylinder_componentSeeds : ∀ {ω : Environment} {seed : InfiniteVolume.Lattice} (hseed : OddFace seed)
+  (hC : (complementComponent (normalizedHeight ω) seed).Finite) (x : InfiniteVolume.Lattice),
+  AEActualBandData.completeCylinder (componentSeeds hseed hC) x ω =
+    ↑(componentSeeds hseed hC).card * AEActualBandData.saturatedSummand ⟨seed, hseed⟩ x ω
+@componentSeeds_card_pos : ∀ {h : InfiniteVolume.Lattice → ℤ} {seed : InfiniteVolume.Lattice} (hseed : OddFace seed)
+  (hC : (complementComponent h seed).Finite), 0 < (componentSeeds hseed hC).card
+@height_sub_eq_saturatedSummand_sub : ∀ {ω : Environment} {seed u v : InfiniteVolume.Lattice} (hseed : OddFace seed),
+  (complementComponent (normalizedHeight ω) seed).Finite →
+    Adjacent u v →
+      EvenFace u →
+        v ∈ complementComponent (normalizedHeight ω) seed →
+          ↑(normalizedHeight ω v - normalizedHeight ω u) =
+            AEActualBandData.saturatedSummand ⟨seed, hseed⟩ v ω - AEActualBandData.saturatedSummand ⟨seed, hseed⟩ u ω
+@completeCylinder_sub_componentSeeds : ∀ {ω : Environment} {seed u v : InfiniteVolume.Lattice} (hseed : OddFace seed)
+  (hC : (complementComponent (normalizedHeight ω) seed).Finite),
+  Adjacent u v →
+    EvenFace u →
+      v ∈ complementComponent (normalizedHeight ω) seed →
+        AEActualBandData.completeCylinder (componentSeeds hseed hC) v ω -
+            AEActualBandData.completeCylinder (componentSeeds hseed hC) u ω =
+          ↑(componentSeeds hseed hC).card * ↑(normalizedHeight ω v - normalizedHeight ω u)
+@height_sub_eq_invCard_mul_completeCylinder_sub : ∀ {ω : Environment} {seed u v : InfiniteVolume.Lattice}
+  (hseed : OddFace seed) (hC : (complementComponent (normalizedHeight ω) seed).Finite),
+  Adjacent u v →
+    EvenFace u →
+      v ∈ complementComponent (normalizedHeight ω) seed →
+        ↑(normalizedHeight ω v - normalizedHeight ω u) =
+          (↑(componentSeeds hseed hC).card)⁻¹ *
+            (AEActualBandData.completeCylinder (componentSeeds hseed hC) v ω -
+              AEActualBandData.completeCylinder (componentSeeds hseed hC) u ω)
+@height_sub_eq_invCard_mul_dyadicPartial_sub : ∀ {D : InfiniteVolume.StationaryModel}
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) {ω : Environment}
+  {seed u v : InfiniteVolume.Lattice} (hseed : OddFace seed)
+  (hC : (complementComponent (normalizedHeight ω) seed).Finite),
+  Adjacent u v →
+    EvenFace u →
+      v ∈ complementComponent (normalizedHeight ω) seed →
+        ∀ (N : ℕ),
+          AEActualBandData.CylinderExhausted D hfinite N (componentSeeds hseed hC) v ω →
+            AEActualBandData.CylinderExhausted D hfinite N (componentSeeds hseed hC) u ω →
+              ↑(normalizedHeight ω v - normalizedHeight ω u) =
+                (↑(componentSeeds hseed hC).card)⁻¹ *
+                  (AEActualBandData.dyadicPartialCylinder D hfinite N (componentSeeds hseed hC) v ω -
+                    AEActualBandData.dyadicPartialCylinder D hfinite N (componentSeeds hseed hC) u ω)
+@value_shiftedSeeds_of_isSeedSaturated : ∀ {D : InfiniteVolume.StationaryModel} (B : AEActualBandData D OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (z : InfiniteVolume.Lattice) (hz : EvenFace z) (x : InfiniteVolume.Lattice) (ω : Environment),
+      (B.shiftedSeeds z hz).value x ω = B.value x ω
+@value_phaseTranslatedData_of_isSeedSaturated : ∀ {D : InfiniteVolume.StationaryModel}
+  (B : AEActualBandData D OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (σ : InfiniteVolume.PhaseAugmented.Phase) (z y : InfiniteVolume.Lattice) (ω : Environment),
+      (B.phaseTranslatedData σ z).value y ω = B.value y ω
+@phaseValue_phaseTranslatedData_of_isSeedSaturated : ∀ {D : InfiniteVolume.StationaryModel}
+  (B : AEActualBandData D OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (τ σ : InfiniteVolume.PhaseAugmented.Phase) (z x : InfiniteVolume.Lattice) (ω : Environment),
+      (B.phaseTranslatedData σ z).phaseValue τ x ω = B.phaseValue τ x ω
+@phaseValue_translate_of_isSeedSaturated : ∀ {D : InfiniteVolume.StationaryModel} (B : AEActualBandData D OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (σ : InfiniteVolume.PhaseAugmented.Phase) (z x : InfiniteVolume.Lattice) (ω : Environment),
+      B.phaseValue (σ + InfiniteVolume.PhaseAugmented.phaseIncrement z) x (SquareIce.translate z ω) =
+        B.phaseValue σ (x + z) ω
+BoundedCovariantPhaseFaceField : Type
+BoundedCovariantPhaseFaceField.mk : (toFun :
+    InfiniteVolume.PhaseAugmented.Phase → Environment → InfiniteVolume.Lattice → ℝ) →
+  (∀ (σ : InfiniteVolume.PhaseAugmented.Phase) (x : InfiniteVolume.Lattice), Measurable fun ω => toFun σ ω x) →
+    (bound : ℝ) →
+      (∀ (σ : InfiniteVolume.PhaseAugmented.Phase) (ω : Environment) (x : InfiniteVolume.Lattice),
+          ‖toFun σ ω x‖ ≤ bound) →
+        (∀ (σ : InfiniteVolume.PhaseAugmented.Phase) (z : InfiniteVolume.Lattice) (ω : Environment)
+            (x : InfiniteVolume.Lattice),
+            toFun (σ + InfiniteVolume.PhaseAugmented.phaseIncrement z) (SquareIce.translate z ω) x =
+              toFun σ ω (x + z)) →
+          BoundedCovariantPhaseFaceField
+BoundedCovariantPhaseFaceField.toFun : BoundedCovariantPhaseFaceField →
+  InfiniteVolume.PhaseAugmented.Phase → Environment → InfiniteVolume.Lattice → ℝ
+BoundedCovariantPhaseFaceField.measurable_toFun : ∀ (self : BoundedCovariantPhaseFaceField)
+  (σ : InfiniteVolume.PhaseAugmented.Phase) (x : InfiniteVolume.Lattice), Measurable fun ω => self.toFun σ ω x
+BoundedCovariantPhaseFaceField.bound : BoundedCovariantPhaseFaceField → ℝ
+BoundedCovariantPhaseFaceField.norm_le : ∀ (self : BoundedCovariantPhaseFaceField)
+  (σ : InfiniteVolume.PhaseAugmented.Phase) (ω : Environment) (x : InfiniteVolume.Lattice),
+  ‖self.toFun σ ω x‖ ≤ self.bound
+BoundedCovariantPhaseFaceField.covariant : ∀ (self : BoundedCovariantPhaseFaceField)
+  (σ : InfiniteVolume.PhaseAugmented.Phase) (z : InfiniteVolume.Lattice) (ω : Environment) (x : InfiniteVolume.Lattice),
+  self.toFun (σ + InfiniteVolume.PhaseAugmented.phaseIncrement z) (SquareIce.translate z ω) x = self.toFun σ ω (x + z)
+@toBoundedCovariantPhaseFaceField : {D : InfiniteVolume.StationaryModel} →
+  (B : AEActualBandData D OddFaceIndex) → B.IsSeedSaturated → BoundedCovariantPhaseFaceField
+@toBoundedCovariantPhaseFaceField_apply : ∀ {D : InfiniteVolume.StationaryModel} (B : AEActualBandData D OddFaceIndex)
+  (hs : B.IsSeedSaturated) (σ : InfiniteVolume.PhaseAugmented.Phase) (ω : Environment) (x : InfiniteVolume.Lattice),
+  (toBoundedCovariantPhaseFaceField B hs).toFun σ ω x = B.phaseValue σ x ω
+dyadicPhaseField : (D : InfiniteVolume.StationaryModel) →
+  (∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) → ℕ → BoundedCovariantPhaseFaceField
+dyadicPhaseField_one : ∀ (D : InfiniteVolume.StationaryModel)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) (n : ℕ)
+  (x : InfiniteVolume.Lattice) (ω : Environment),
+  (dyadicPhaseField D hfinite n).toFun 1 ω x =
+    (AEActualBandData.dyadicBand D hfinite n).value (x - phaseOneAnchor) (SquareIce.translate phaseOneAnchor ω)
+augmented_covariant : ∀ (F : BoundedCovariantPhaseFaceField) (z x : InfiniteVolume.Lattice)
+  (a : InfiniteVolume.PhaseAugmented.Ω),
+  F.toFun (InfiniteVolume.PhaseAugmented.augTranslate z a).2 (InfiniteVolume.PhaseAugmented.augTranslate z a).1 x =
+    F.toFun a.2 a.1 (x + z)
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.complementComponent_eq_of_mem' depends on axioms: [propext,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.finiteComponent_iff_of_mem' depends on axioms: [propext, Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.componentPotential_eq_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.componentPotentialOrZero_eq_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.oddIndexOfMem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.componentSeeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.mem_componentSeeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.saturatedSummand_eq_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.completeCylinder_componentSeeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.componentSeeds_card_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.height_sub_eq_saturatedSummand_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.completeCylinder_sub_componentSeeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.height_sub_eq_invCard_mul_completeCylinder_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.height_sub_eq_invCard_mul_dyadicPartial_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.Fields.value_shiftedSeeds_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.Fields.value_phaseTranslatedData_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.Fields.phaseValue_phaseTranslatedData_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.Fields.phaseValue_translate_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField.mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField.toFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField.measurable_toFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField.norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField.covariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.Fields.toBoundedCovariantPhaseFaceField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.Fields.toBoundedCovariantPhaseFaceField_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.Fields.dyadicPhaseField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.Fields.dyadicPhaseField_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.SaturatedActualPhase.augmented_covariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

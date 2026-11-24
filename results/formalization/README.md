@@ -156,23 +156,21 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **650 Lean files** and all
-**447 registered audits**, as recorded in [WAVE64.md](WAVE64.md). Audited
+The latest **completed global pipeline** checked **658 Lean files** and all
+**455 registered audits**, as recorded in [WAVE65.md](WAVE65.md). Audited
 declarations use only `propext`, `Classical.choice`, and `Quot.sound`. This is
 a verification claim about mathematical fragments and model interfaces, not a
 proof of the full paper. Eight new source modules and eight audit files cover
-**177 declarations**.
+**238 declarations**.
 
-Wave 64 proves both Hermitian cross-block orientations at three times and an
-exact two-time age/density/residue bridge; seed-saturated even-covariant actual
-dyadic bands with exact finite-cylinder exhaustion; complete one-/two-arrow
-laws; all-positive-mass skew-range positivity; two-way fixed-rate logarithmic
-response transfer; original old-law origin-neighbour comparisons; finite-grid
-Doob increment control; and changing-field quenched fourth-jump/maximal-jump
-transfer. The actual Gibbs/sign/tail/cell statistics, normalized natural
-bracket, terminal residue control, tightness, general insertion covariance and
-small-mass physical response remain open. A moment corollary consumes the
-actual scaled-response gate as a premise; neither faithful target is proved.
+Wave 65 adds full checkerboard covariance, multiplicity-correct dyadic height
+reconstruction, actual flat-star conditional sign laws, exact finite-mesh and
+three-time covariation, endpoint transport, a two-torus source obstruction,
+quartic changing-cell estimates, continuous-time maximal corridors and a genuine
+nonempty-boundary reversal of a proposed universal insertion order. External
+terms supplied as hypotheses remain conditional rather than native proofs.
+NguyenQ is not in the external-dependency bundle. The faithful `qip` and
+`MainMomentStatement` are not established.
 
 **Strong marked-band caveat.** The accepted `smwrit12l/m2` counterexample
 constructs, for every odd seed, an actual full-plane ice environment whose
@@ -271,13 +269,13 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 650 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 658 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All 447 registered audit files passed, and audited declarations use only
+All 455 registered audit files passed, and audited declarations use only
 `propext`, `Classical.choice`, and `Quot.sound`. The retained logs are
-`BUILD_650.log` and `verification/run-650.log`. See [WAVE64.md](WAVE64.md) and
+`BUILD_658.log` and `verification/run-658.log`. See [WAVE65.md](WAVE65.md) and
 the preceding checkpoints for the integration history. Only the eight new
-Wave 64 source modules and the aggregate were freshly elaborated in this
+Wave 65 source modules and the aggregate were freshly elaborated in this
 checkpoint; no from-empty-cache rebuild is claimed. Main probabilistic inputs
 remain undischarged.
 
@@ -288,7 +286,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_650.log` and `verification/run-650.log`.
+checks are `BUILD_658.log` and `verification/run-658.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

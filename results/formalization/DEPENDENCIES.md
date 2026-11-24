@@ -300,3 +300,58 @@ groups. All eight new sources and the aggregate were freshly elaborated; the
 641 other baseline modules reused verified cache. No from-empty rebuild is
 claimed. There is no demonstrated counterexample to the paper, and both
 faithful targets remain unproved.
+
+**Status correction after Wave 65.** The eight
+checked mechanisms are now integrated: seed-saturated phase covariance,
+actual flat-star sign laws, three-time covariance, `J₁` endpoint transport,
+quartic cell error, a period-two source obstruction, nonempty-boundary insertion
+reversal and corrected continuous-time maximal control. Their precise remaining
+statistics stay separate:
+
+* **Multiplicity:** complement representatives are independent of the selected
+  seed, and each signed raw saturated sum is its marked-face cardinality `m`
+  times the one-seed summand. Thus normalized-height increments require the
+  factor `m⁻¹`. Full two-phase covariance does not generate globally finite
+  range or a `FiniteRangeFaceField` argument.
+* **Local signs:** a flat star gives singleton actual complementary geometry.
+  Periodized physical flips give four correctly equinumerous actual odd-spin
+  fibres. Cofinal zero-winding cluster transfer and a conditional balanced form
+  hold, but flat-sector positivity, global DKKLM conditioning, nested selected
+  signs and radius tails remain pending inputs rather than consequences.
+* **Mesh and endpoints:** covariation telescopes exactly on ordered finite
+  meshes and at three times, with mixed same-block terms retained. Endpoint
+  transport works by the genuine `J₁` metric because time changes fix horizons;
+  do not infer conditional density adaptation, second-moment convergence or
+  tightness from it.
+* **Quartic estimate:** the quartic nonconstant-competitor field bound uses the exact
+  two constants rather than an octic weakening. Its scalar and paper-scale
+  reductions still need an actual bounded changing field, scale/radius inputs
+  and no continuous-time raw-path claim.
+* **Bounded obstructions:** the uniform `2 × 2` lift has nonzero original drift
+  but zero skew generator, zero reversible source and zero response defect.
+  This is not a claim about the full Gibbs state. The initial singleton-wired
+  four-torus has separately normalized
+  `156/148 = 39/37 < 23/21 = 92/84`, negating arbitrary-boundary original
+  insertion order without touching the existing empty-boundary theorem. Both
+  are domain-specific modeling caveats, not counterexamples to the paper.
+* **Corridors:** right-continuity and terminal dyadic exhaustion give one entire
+  corrected-path interval-crossing inequality, including off-grid jumps and
+  endpoints. A remaining terminal normalized second moment/meshlessness of
+  tightness/raw displacement are not supplied by the corridor.
+
+The root accepts **658 modules / 455 audits**, **587 aggregate imports**, **238**
+new declaration audits and **7,977** permitted axiom groups, only the three
+usual logical axioms. The new groups number 230; eight declarations use no
+axioms. There are **850** artifacts including every baseline sidecar. This is an
+incremental 649-cache-plus-nine-fresh checkpoint, not a from-empty build.
+
+The scoped current target is **conditional QIP from precisely transcribed cited
+inputs**. Near-proved external results are admissible as conditional inputs after
+an exact transcription/applicability audit. The remaining external emphasis is
+Ray--Spinka mixing, general Mikhlin, augmented transference, Ransford's
+two-constants theorem, Freedman and Whitt, with small native mechanisms
+preferred when that is practical. **NguyenQ must not be used as an external
+hypothesis:** its arguments are internal adaptation work. The physical source,
+cell moments, normalized bracket and corrector/tightness proofs must not be
+relabelled external results by this conditional programme. Full unconditioned
+`thm:main` and `qip` remain open.

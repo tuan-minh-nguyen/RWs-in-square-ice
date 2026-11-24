@@ -508,6 +508,14 @@ AUDITS = [
     "BoundaryInsertionOuterMomentOriginNeighboursAudit.lean",
     "NormalizedFiniteGridMaximalAudit.lean",
     "QuenchedChangingFieldFourthJumpAudit.lean",
+    "SaturatedActualPhaseReconstructionAudit.lean",
+    "FlatStarComponentSignsAudit.lean",
+    "JointNormalizedMeshCovariationAudit.lean",
+    "QuenchedJ1EndpointTransportAudit.lean",
+    "TwoTorusPhysicalSourceObstructionAudit.lean",
+    "TiledCorrectorQjumpQuarticStatisticsAudit.lean",
+    "BoundaryInsertionOuterMomentNonemptyBoundaryCounterexampleAudit.lean",
+    "NormalizedContinuousTimeMaximalAudit.lean",
     "IntegratedAudit.lean",
 ]
 env = os.environ.copy()

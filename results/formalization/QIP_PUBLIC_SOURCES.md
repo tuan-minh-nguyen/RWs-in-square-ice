@@ -353,3 +353,97 @@ For the records of the accepted per-direction source and checking scripts,
 see the individual Wave 64 integrity entries. External toolchains remain
 references only, not dependencies of the pinned root build. These mechanisms
 carry no completion claim for `thm:main` or `qip`.
+
+## Supplied NguyenQ manuscript (October 2026)
+
+The complete NguyenQ source is now supplied by the user as
+`attachments/autoformalise-the-lean-code-rnuv/main-2.tex`, SHA-256
+`767aac5ebea1feaffbd749f0010f31aa29a83fc9b02eff830625eb003b0cf4b8`.
+The supplied PDF is
+`attachments/autoformalise-the-lean-code-rnuv/Quenched_invariance_principle_for_random_walks_divergence_free_environments.pdf`,
+SHA-256
+`efd15d2d43a942e015f8bc88072e37504d91a1e663b5e4ac9533a96e165b6b73`.
+It is a 59-page manuscript, dated October 21, 2026, with source title
+*Superdiffusive invariance principles for the three-dimensional Manhattan walk
+and Matheron–de Marsily model*.
+
+The authoritative nested structure to use when resolving the square-ice
+citations is: Section 4 “Effective diffusivity”, Section 4.2 “A deterministic
+energy estimate”, Section 4.4 “Spatial iteration and the original rate”,
+Section 5.1 “Maximum estimates”, and Section 6.1 “Additive functionals of the
+environment process”. Its Section 2 contains the weighted rectangular geometry,
+potential/solenoidal definitions and gluing identity whose boundary-half
+weights $w_Q(e)$ are explicitly retained. Coarse-grained matrices, their dual
+formula and unique minimizers are not interchangeable with the square-ice
+full/comparison/minimizer or reversible response statements.
+
+Section 3.2, `Proposition 3.1`, is a joint moment comparison with the explicit
+operator bounds (39)--(40), the cancelled coarse/Fourier coefficient relation,
+bounded-square-summable arrays and a Gaussian polynomial input. It is not a
+blanket independence assertion between old and new line variables. One-oriented-
+direction conclusions use a separate direct Fourier/random-scenery argument;
+GPS2014 Theorem 2.1 is cited there additionally, not as part of the direct
+proof retained to establish the joint formulation and covariances.
+
+These documents describe proofs of statements, not imported artifacts. They do
+not make the square-ice Gibbs state, its conditional signs, cutoff fields,
+small-mass response or QIP automatically true. **NguyenQ is not an external
+input to the conditional campaign.** Its statements and mechanisms are read as
+data for native ling proofs and proof checking, not as premises to place behind
+`CitedExternalInputs`. Any missing adaptation must be formalized locally, and
+its global line-environment QIP is neither imported nor asserted about square
+ice. This does not license assuming `qip` itself, the physical response gate,
+tightness, corrector removal or other paper-specific core conclusions.
+
+
+## Wave 65: exact local geometry, signs and path-measure mechanisms
+
+The new mechanisms were freshly elaborated natively. Full immutable bodies were
+reviewed for the generic constructions they use; they do not supply any
+square-ice posterior input or replace the main theorem.
+
+* The two-phase band uses finite Finset reindexing, component equality and
+  transport of finite-component proofs. Odd-seed multiplicity is literally
+  `m`, not an estimate inferred from project continuity or sign labels.
+* The flat-star proof supplies its own actual `OddOpenStep` exclusion and
+  periodic height/flip construction. FiniteSignAction computes four physical
+  sign fibres in the zero-winding sector; clopen finite indicators and ordinary
+  limits transport it through a weak cluster. It does not supply that sector's
+  limiting probability or a global conditional sign theorem.
+* Joint mesh and endpoint covariance proofs use exact
+  `condExp_bilin_of_stronglyMeasurable_left/right`, `condExp_smul` and tower/
+  `integral_condExp` bodies at pinned `0df444a360eaa60ab8c11dca51a86af692955474`. These bodies' hypotheses are locally checked and are not axes
+  independence, finite-time tightness or residue convergence.
+* Bounded `J₁` endpoint proof uses increasing order-isomorphism endpoint
+  preservation and bounded distortion, then ordinary continuous mapping in
+  distribution. This does not lower any actual square-ice whole-path premise to
+  finite marginals.
+* The period-two source obstruction uses an ordinary kernel enumeration of the
+  existing `TwoByTwo.Raw` family and its proved raw-equivalence; the separate
+  skew-derived positive-mass result was checked to have a different premise.
+  Source defect/minimizer forms retain the distinction between full and
+  reversible resolvents. No general positivity or period window is claimed.
+* Quartic statistics reuse the previously read
+  `scottnarmstrong/CoarseGraining` at
+  `310d1a6bab3ba2d398cdaffec32f3c9d4b5a24be`, with complete first-variation and affine minimum
+  bodies in `Homogenization/CoarseGraining/HilbertMinimization.lean`
+  (SHA-256 `3b11f4c3f843314ab25679eea5583eb3bb9f895b082892c8e67b110f5db2a041`).
+  The native proof keeps exponent 4 rather than the older discarded exponent
+  8, retaining the actual family, scale comparison and Tonelli event. The
+  original affine and L2/Hilbert bodies do not prove square ice's changing-cell
+  geometry, DKKLM radius law or any Moser iteration.
+* The nonempty-boundary counterexample uses complete explicit-list/data map
+  equivalence with structural duplicate freeness. The tiny `ZMod 4` checks only
+  separate geometry; the actual sector filter/numerator uses ordinary `decide
+  +kernel`, not native evaluation. It checks that 92*148 - 156*84 = 512 > 0, i.e. a normalized reversal
+  rather than an unnormalized difference. The full
+  empty-boundary order for the same pair is explicitly preserved.
+* `NormalizedContinuousTimeMaximal` uses right-continuity of the corrected path
+  and `Monotone.measure_iUnion`, not a weaker grid-level bound summed over
+  countably many meshes. It uses complete public finite-grid Doob + conditional
+  Jensen already recorded. Its full interval event, positivity and amplitude
+  arithmetic were elaborated locally.
+
+These scoped sources do not supersede original research. Full plane DKKLM/DCHLRR
+statistics, actual response/cell estimates or FCLT remain obligations. Project
+outcomes still use only the logical axioms stated in the root verifier.

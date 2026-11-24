@@ -1,0 +1,460 @@
+SquareIce.TorusLimit.FlatStar.FlatStarAt : (SquareIce.InfiniteVolume.Lattice → ℤ) →
+  SquareIce.InfiniteVolume.Lattice → Prop
+'SquareIce.TorusLimit.FlatStar.FlatStarAt' does not depend on any axioms
+@SquareIce.TorusLimit.FlatStar.FlatStarAt.add_x : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {seed : SquareIce.InfiniteVolume.Lattice}, SquareIce.TorusLimit.FlatStar.FlatStarAt h seed → h (seed + (1, 0)) = 0
+'SquareIce.TorusLimit.FlatStar.FlatStarAt.add_x' does not depend on any axioms
+@SquareIce.TorusLimit.FlatStar.FlatStarAt.sub_x : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {seed : SquareIce.InfiniteVolume.Lattice}, SquareIce.TorusLimit.FlatStar.FlatStarAt h seed → h (seed - (1, 0)) = 0
+'SquareIce.TorusLimit.FlatStar.FlatStarAt.sub_x' does not depend on any axioms
+@SquareIce.TorusLimit.FlatStar.FlatStarAt.add_y : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {seed : SquareIce.InfiniteVolume.Lattice}, SquareIce.TorusLimit.FlatStar.FlatStarAt h seed → h (seed + (0, 1)) = 0
+'SquareIce.TorusLimit.FlatStar.FlatStarAt.add_y' does not depend on any axioms
+@SquareIce.TorusLimit.FlatStar.FlatStarAt.sub_y : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {seed : SquareIce.InfiniteVolume.Lattice}, SquareIce.TorusLimit.FlatStar.FlatStarAt h seed → h (seed - (0, 1)) = 0
+'SquareIce.TorusLimit.FlatStar.FlatStarAt.sub_y' does not depend on any axioms
+@SquareIce.TorusLimit.FlatStar.FlatStarAt.zero_left_of_adjacent : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {seed u : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatStarAt h seed → SquareIce.Adjacent u seed → h u = 0
+'SquareIce.TorusLimit.FlatStar.FlatStarAt.zero_left_of_adjacent' depends on axioms: [propext, Quot.sound]
+@SquareIce.TorusLimit.FlatStar.FlatStarAt.zero_right_of_adjacent : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {seed v : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatStarAt h seed → SquareIce.Adjacent seed v → h v = 0
+'SquareIce.TorusLimit.FlatStar.FlatStarAt.zero_right_of_adjacent' depends on axioms: [propext, Quot.sound]
+@SquareIce.TorusLimit.FlatStar.evenSpin_of_eq_zero : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {u : SquareIce.InfiniteVolume.Lattice}, h u = 0 → SquareIce.evenSpin h u = 1
+'SquareIce.TorusLimit.FlatStar.evenSpin_of_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.FlatStar.evenSpin_eq_one_left_of_flatStar : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {seed u : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatStarAt h seed → SquareIce.Adjacent u seed → SquareIce.evenSpin h u = 1
+'SquareIce.TorusLimit.FlatStar.evenSpin_eq_one_left_of_flatStar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.not_oddOpenStep_left_of_flatStar : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {seed w : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatStarAt h seed → ¬SquareIce.OddOpenStep h seed w
+'SquareIce.TorusLimit.FlatStar.not_oddOpenStep_left_of_flatStar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.not_oddOpenStep_right_of_flatStar : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {seed v : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatStarAt h seed → ¬SquareIce.OddOpenStep h v seed
+'SquareIce.TorusLimit.FlatStar.not_oddOpenStep_right_of_flatStar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.complementComponent_eq_singleton_of_flatStar : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → ℤ} {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatStarAt h seed → SquareIce.complementComponent h seed = {seed}
+'SquareIce.TorusLimit.FlatStar.complementComponent_eq_singleton_of_flatStar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.flatStar_finiteComponent : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatStarAt h seed → (SquareIce.complementComponent h seed).Finite
+'SquareIce.TorusLimit.FlatStar.flatStar_finiteComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.flatStarAt_of_vertexMod_eq : ∀ (n : ℕ) {h : SquareIce.TorusLimit.TorusHeight n}
+  {seed x : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.vertexMod n x = SquareIce.TorusLimit.vertexMod n seed →
+    SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed → SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) x
+'SquareIce.TorusLimit.FlatStar.flatStarAt_of_vertexMod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.flatStar_residue_ne_of_eq_zero : ∀ (n : ℕ) {h : SquareIce.TorusLimit.TorusHeight n}
+  {seed u : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed →
+    ↑↑h u = 0 → SquareIce.TorusLimit.vertexMod n u ≠ SquareIce.TorusLimit.vertexMod n seed
+'SquareIce.TorusLimit.FlatStar.flatStar_residue_ne_of_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.flatStar_residue_ne_of_adjacent : ∀ (n : ℕ) {h : SquareIce.TorusLimit.TorusHeight n}
+  {seed u : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed →
+    SquareIce.Adjacent u seed → SquareIce.TorusLimit.vertexMod n u ≠ SquareIce.TorusLimit.vertexMod n seed
+'SquareIce.TorusLimit.FlatStar.flatStar_residue_ne_of_adjacent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.negateResidue : (n : ℕ) →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.TorusLimit.TorusHeight n → SquareIce.InfiniteVolume.Lattice → ℤ
+'SquareIce.TorusLimit.FlatStar.negateResidue' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.FlatStar.vertexMod_add_horizontal_period : ∀ (n : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.TorusLimit.vertexMod n (x + (↑n, 0)) = SquareIce.TorusLimit.vertexMod n x
+'SquareIce.TorusLimit.FlatStar.vertexMod_add_horizontal_period' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.FlatStar.vertexMod_add_vertical_period : ∀ (n : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.TorusLimit.vertexMod n (x + (0, ↑n)) = SquareIce.TorusLimit.vertexMod n x
+'SquareIce.TorusLimit.FlatStar.vertexMod_add_vertical_period' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.FlatStar.flatStarAt_negateResidue : ∀ (n : ℕ) {h : SquareIce.TorusLimit.TorusHeight n}
+  {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed →
+    SquareIce.TorusLimit.FlatStar.FlatStarAt (SquareIce.TorusLimit.FlatStar.negateResidue n seed h) seed
+'SquareIce.TorusLimit.FlatStar.flatStarAt_negateResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.flatStarAt_negateResidue_of_ne : ∀ (n : ℕ) {h : SquareIce.TorusLimit.TorusHeight n}
+  {seed other : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed →
+    SquareIce.TorusLimit.vertexMod n other ≠ SquareIce.TorusLimit.vertexMod n seed →
+      SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) other →
+        SquareIce.TorusLimit.FlatStar.FlatStarAt (SquareIce.TorusLimit.FlatStar.negateResidue n seed h) other
+'SquareIce.TorusLimit.FlatStar.flatStarAt_negateResidue_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar : (n : ℕ) →
+  {h : SquareIce.TorusLimit.TorusHeight n} →
+    {seed : SquareIce.InfiniteVolume.Lattice} →
+      SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed → SquareIce.TorusLimit.TorusHeight n
+'SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar_apply : ∀ (n : ℕ) {h : SquareIce.TorusLimit.TorusHeight n}
+  {seed : SquareIce.InfiniteVolume.Lattice} (hs : SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  ↑↑(SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar n hs) x = SquareIce.TorusLimit.FlatStar.negateResidue n seed h x
+'SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar_involutive : ∀ (n : ℕ) {h : SquareIce.TorusLimit.TorusHeight n}
+  {seed : SquareIce.InfiniteVolume.Lattice} (hs : SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed),
+  SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar n ⋯ = h
+'SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.oddSpin_negateAtOfFlatStar : ∀ (n : ℕ) {h : SquareIce.TorusLimit.TorusHeight n}
+  {seed : SquareIce.InfiniteVolume.Lattice} (hs : SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed),
+  SquareIce.oddSpin (↑↑(SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar n hs)) seed = -SquareIce.oddSpin (↑↑h) seed
+'SquareIce.TorusLimit.FlatStar.oddSpin_negateAtOfFlatStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.oddSpin_negateAtOfFlatStar_of_ne : ∀ (n : ℕ) {h : SquareIce.TorusLimit.TorusHeight n}
+  {seed other : SquareIce.InfiniteVolume.Lattice} (hs : SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed),
+  SquareIce.TorusLimit.vertexMod n other ≠ SquareIce.TorusLimit.vertexMod n seed →
+    SquareIce.oddSpin (↑↑(SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar n hs)) other = SquareIce.oddSpin (↑↑h) other
+'SquareIce.TorusLimit.FlatStar.oddSpin_negateAtOfFlatStar_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.flatStarAt_negateAtOfFlatStar : ∀ (n : ℕ) {h : SquareIce.TorusLimit.TorusHeight n}
+  {seed : SquareIce.InfiniteVolume.Lattice} (hs : SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed),
+  SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑(SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar n hs)) seed
+'SquareIce.TorusLimit.FlatStar.flatStarAt_negateAtOfFlatStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.flatStarAt_negateAtOfFlatStar_of_ne : ∀ (n : ℕ) {h : SquareIce.TorusLimit.TorusHeight n}
+  {seed other : SquareIce.InfiniteVolume.Lattice} (hs : SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) seed),
+  SquareIce.TorusLimit.vertexMod n other ≠ SquareIce.TorusLimit.vertexMod n seed →
+    SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑h) other →
+      SquareIce.TorusLimit.FlatStar.FlatStarAt (↑↑(SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar n hs)) other
+'SquareIce.TorusLimit.FlatStar.flatStarAt_negateAtOfFlatStar_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment : (n : ℕ) →
+  [NeZero n] → SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → Type
+'SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.flipFirst : (n : ℕ) →
+  [inst : NeZero n] →
+    {x y : SquareIce.InfiniteVolume.Lattice} →
+      SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y →
+        SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y
+'SquareIce.TorusLimit.FlatStar.flipFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.flipSecond : (n : ℕ) →
+  [inst : NeZero n] →
+    {x y : SquareIce.InfiniteVolume.Lattice} →
+      SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y →
+        SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y
+'SquareIce.TorusLimit.FlatStar.flipSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.zeroWindingHeight_flipFirst : ∀ (n : ℕ) [inst : NeZero n]
+  {x y : SquareIce.InfiniteVolume.Lattice} (ω : SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y),
+  SquareIce.TorusLimit.zeroWindingHeight ↑(SquareIce.TorusLimit.FlatStar.flipFirst n ω) =
+    SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar n ⋯
+'SquareIce.TorusLimit.FlatStar.zeroWindingHeight_flipFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.zeroWindingHeight_flipSecond : ∀ (n : ℕ) [inst : NeZero n]
+  {x y : SquareIce.InfiniteVolume.Lattice} (ω : SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y),
+  SquareIce.TorusLimit.zeroWindingHeight ↑(SquareIce.TorusLimit.FlatStar.flipSecond n ω) =
+    SquareIce.TorusLimit.FlatStar.negateAtOfFlatStar n ⋯
+'SquareIce.TorusLimit.FlatStar.zeroWindingHeight_flipSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.flipFirst_involutive : ∀ (n : ℕ) [inst : NeZero n]
+  {x y : SquareIce.InfiniteVolume.Lattice} (ω : SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y),
+  SquareIce.TorusLimit.FlatStar.flipFirst n (SquareIce.TorusLimit.FlatStar.flipFirst n ω) = ω
+'SquareIce.TorusLimit.FlatStar.flipFirst_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.flipSecond_involutive : ∀ (n : ℕ) [inst : NeZero n]
+  {x y : SquareIce.InfiniteVolume.Lattice} (ω : SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y),
+  SquareIce.TorusLimit.FlatStar.flipSecond n (SquareIce.TorusLimit.FlatStar.flipSecond n ω) = ω
+'SquareIce.TorusLimit.FlatStar.flipSecond_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.physicalSign : (n : ℕ) →
+  [inst : NeZero n] →
+    {x y : SquareIce.InfiniteVolume.Lattice} → SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y → Bool → Bool
+'SquareIce.TorusLimit.FlatStar.physicalSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.FlatStar.spinBool_oddSpin_neg : ∀ {h : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.HeightEnsemble.spinBool (-SquareIce.oddSpin h seed) =
+    !SquareIce.HeightEnsemble.spinBool (SquareIce.oddSpin h seed)
+'SquareIce.TorusLimit.FlatStar.spinBool_oddSpin_neg' depends on axioms: [propext]
+SquareIce.TorusLimit.FlatStar.physicalSign_flipFirst_true : ∀ (n : ℕ) [inst : NeZero n]
+  {x y : SquareIce.InfiniteVolume.Lattice} (ω : SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y),
+  SquareIce.TorusLimit.FlatStar.physicalSign n (SquareIce.TorusLimit.FlatStar.flipFirst n ω) true =
+    !SquareIce.TorusLimit.FlatStar.physicalSign n ω true
+'SquareIce.TorusLimit.FlatStar.physicalSign_flipFirst_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.physicalSign_flipFirst_false : ∀ (n : ℕ) [inst : NeZero n]
+  {x y : SquareIce.InfiniteVolume.Lattice} (ω : SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y),
+  SquareIce.TorusLimit.FlatStar.physicalSign n (SquareIce.TorusLimit.FlatStar.flipFirst n ω) false =
+    SquareIce.TorusLimit.FlatStar.physicalSign n ω false
+'SquareIce.TorusLimit.FlatStar.physicalSign_flipFirst_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.physicalSign_flipSecond_true : ∀ (n : ℕ) [inst : NeZero n]
+  {x y : SquareIce.InfiniteVolume.Lattice} (ω : SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y),
+  SquareIce.TorusLimit.FlatStar.physicalSign n (SquareIce.TorusLimit.FlatStar.flipSecond n ω) true =
+    SquareIce.TorusLimit.FlatStar.physicalSign n ω true
+'SquareIce.TorusLimit.FlatStar.physicalSign_flipSecond_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.physicalSign_flipSecond_false : ∀ (n : ℕ) [inst : NeZero n]
+  {x y : SquareIce.InfiniteVolume.Lattice} (ω : SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y),
+  SquareIce.TorusLimit.FlatStar.physicalSign n (SquareIce.TorusLimit.FlatStar.flipSecond n ω) false =
+    !SquareIce.TorusLimit.FlatStar.physicalSign n ω false
+'SquareIce.TorusLimit.FlatStar.physicalSign_flipSecond_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.twoFlatStarSignData : (n : ℕ) →
+  [inst : NeZero n] →
+    (x y : SquareIce.InfiniteVolume.Lattice) →
+      SquareIce.FiniteSignAction.Data Bool (SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y)
+'SquareIce.TorusLimit.FlatStar.twoFlatStarSignData' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.PhysicalSignsAt : (SquareIce.InfiniteVolume.Lattice → ℤ) →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → Bool → Bool
+'SquareIce.TorusLimit.FlatStar.PhysicalSignsAt' depends on axioms: [propext]
+SquareIce.TorusLimit.FlatStar.FlatPairCertificateAt : ℕ →
+  (SquareIce.InfiniteVolume.Lattice → ℤ) → SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → Prop
+'SquareIce.TorusLimit.FlatStar.FlatPairCertificateAt' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.FlatStar.FlatSignedCertificateAt : ℕ →
+  (SquareIce.InfiniteVolume.Lattice → ℤ) →
+    SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → (Bool → Bool) → Prop
+'SquareIce.TorusLimit.FlatStar.FlatSignedCertificateAt' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.FlatStar.card_twoFlatStar_eq_four_mul_signFiber : ∀ (n : ℕ) [inst : NeZero n]
+  (x y : SquareIce.InfiniteVolume.Lattice) (s : Bool → Bool),
+  Fintype.card (SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y) =
+    4 * Fintype.card { ω // (SquareIce.TorusLimit.FlatStar.twoFlatStarSignData n x y).sign ω = s }
+'SquareIce.TorusLimit.FlatStar.card_twoFlatStar_eq_four_mul_signFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.card_zeroWinding_flatPair_eq_four_mul_flatSigned : ∀ (n : ℕ) [inst : NeZero n]
+  (x y : SquareIce.InfiniteVolume.Lattice) (s : Bool → Bool),
+  Fintype.card (SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment n x y) =
+    4 *
+      Fintype.card
+        { ω //
+          SquareIce.TorusLimit.FlatStar.FlatSignedCertificateAt n (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω)) x y s }
+'SquareIce.TorusLimit.FlatStar.card_zeroWinding_flatPair_eq_four_mul_flatSigned' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.sum_ite_one_eq_card_subtype : ∀ {α : Type u_1} [inst : Fintype α] (P : α → Prop)
+  [inst_1 : DecidablePred P], (∑ a, if P a then 1 else 0) = ↑(Fintype.card { a // P a })
+'SquareIce.TorusLimit.FlatStar.sum_ite_one_eq_card_subtype' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.sum_zeroWinding_flatSigned_eq_quarter_flatPair : ∀ (n : ℕ) [inst : NeZero n]
+  (x y : SquareIce.InfiniteVolume.Lattice) (s : Bool → Bool),
+  (∑ ω,
+      if
+          SquareIce.TorusLimit.FlatStar.FlatSignedCertificateAt n (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω)) x y
+            s then
+        1
+      else 0) =
+    1 / 4 * ∑ _ω, 1
+'SquareIce.TorusLimit.FlatStar.sum_zeroWinding_flatSigned_eq_quarter_flatPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.flatStarAt_flatOddHeight : ∀ {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed → SquareIce.TorusLimit.FlatStar.FlatStarAt SquareIce.TorusLimit.flatOddHeight seed
+'SquareIce.TorusLimit.FlatStar.flatStarAt_flatOddHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.nonempty_twoFlatStarEnvironment_flatOdd : ∀ (m : ℕ) [inst : NeZero (2 * m)]
+  {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x →
+    SquareIce.OddFace y →
+      SquareIce.TorusLimit.vertexMod (2 * m) x ≠ SquareIce.TorusLimit.vertexMod (2 * m) y →
+        Nonempty (SquareIce.TorusLimit.FlatStar.TwoFlatStarEnvironment (2 * m) x y)
+'SquareIce.TorusLimit.FlatStar.nonempty_twoFlatStarEnvironment_flatOdd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.sum_ite_one_eq_sum_subtype_one : ∀ {α : Type u_1} [inst : Fintype α] (P : α → Prop)
+  [inst_1 : DecidablePred P], (∑ a, if P a then 1 else 0) = ∑ _a, 1
+'SquareIce.TorusLimit.FlatStar.sum_ite_one_eq_sum_subtype_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.sum_zeroWinding_flatSigned_eq_quarter_flatPair_ambient : ∀ (n : ℕ) [inst : NeZero n]
+  (x y : SquareIce.InfiniteVolume.Lattice) (s : Bool → Bool),
+  (∑ ω,
+      if
+          SquareIce.TorusLimit.FlatStar.FlatSignedCertificateAt n (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω)) x y
+            s then
+        1
+      else 0) =
+    1 / 4 *
+      ∑ ω,
+        if SquareIce.TorusLimit.FlatStar.FlatPairCertificateAt n (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω)) x y then
+          1
+        else 0
+'SquareIce.TorusLimit.FlatStar.sum_zeroWinding_flatSigned_eq_quarter_flatPair_ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.StarCoordinates : SquareIce.InfiniteVolume.Lattice →
+  Finset SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.FlatStar.StarCoordinates' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.FlatStar.PairCoordinates : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → Finset SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.FlatStar.PairCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.FlatStar.flatStarAt_congr_of_eqOn_stars : ∀ {ω η : SquareIce.Environment}
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  (∀ z ∈ SquareIce.TorusLimit.FlatStar.StarCoordinates seed,
+      SquareIce.normalizedHeight η z = SquareIce.normalizedHeight ω z) →
+    (SquareIce.TorusLimit.FlatStar.FlatStarAt (SquareIce.normalizedHeight η) seed ↔
+      SquareIce.TorusLimit.FlatStar.FlatStarAt (SquareIce.normalizedHeight ω) seed)
+'SquareIce.TorusLimit.FlatStar.flatStarAt_congr_of_eqOn_stars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.physicalSignsAt_congr_of_eqOn_pair : ∀ {ω η : SquareIce.Environment}
+  (x y : SquareIce.InfiniteVolume.Lattice),
+  (∀ z ∈ SquareIce.TorusLimit.FlatStar.PairCoordinates x y,
+      SquareIce.normalizedHeight η z = SquareIce.normalizedHeight ω z) →
+    SquareIce.TorusLimit.FlatStar.PhysicalSignsAt (SquareIce.normalizedHeight η) x y =
+      SquareIce.TorusLimit.FlatStar.PhysicalSignsAt (SquareIce.normalizedHeight ω) x y
+'SquareIce.TorusLimit.FlatStar.physicalSignsAt_congr_of_eqOn_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.isClopen_of_fixedOn_heights : ∀ (I : Finset SquareIce.InfiniteVolume.Lattice)
+  (P : SquareIce.Environment → Prop),
+  (∀ (ω η : SquareIce.Environment),
+      (∀ z ∈ I, SquareIce.normalizedHeight η z = SquareIce.normalizedHeight ω z) → (P η ↔ P ω)) →
+    IsClopen {ω | P ω}
+'SquareIce.TorusLimit.FlatStar.isClopen_of_fixedOn_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.FlatPairAtHeight : (SquareIce.InfiniteVolume.Lattice → ℤ) →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → Prop
+'SquareIce.TorusLimit.FlatStar.FlatPairAtHeight' does not depend on any axioms
+SquareIce.TorusLimit.FlatStar.FlatSignedAtHeight : (SquareIce.InfiniteVolume.Lattice → ℤ) →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → (Bool → Bool) → Prop
+'SquareIce.TorusLimit.FlatStar.FlatSignedAtHeight' depends on axioms: [propext]
+SquareIce.TorusLimit.FlatStar.FlatPairEvent : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → Set SquareIce.Environment
+'SquareIce.TorusLimit.FlatStar.FlatPairEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.FlatSignedEvent : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → (Bool → Bool) → Set SquareIce.Environment
+'SquareIce.TorusLimit.FlatStar.FlatSignedEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.FiniteFlatPairEvent : ℕ →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → Set SquareIce.Environment
+'SquareIce.TorusLimit.FlatStar.FiniteFlatPairEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.FiniteFlatSignedEvent : ℕ →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → (Bool → Bool) → Set SquareIce.Environment
+'SquareIce.TorusLimit.FlatStar.FiniteFlatSignedEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.isClopen_flatPairEvent : ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+  IsClopen (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y)
+'SquareIce.TorusLimit.FlatStar.isClopen_flatPairEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.isClopen_flatSignedEvent : ∀ (x y : SquareIce.InfiniteVolume.Lattice) (s : Bool → Bool),
+  IsClopen (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s)
+'SquareIce.TorusLimit.FlatStar.isClopen_flatSignedEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatPairEvent : ∀ (n : ℕ) (x y : SquareIce.InfiniteVolume.Lattice),
+  IsClopen (SquareIce.TorusLimit.FlatStar.FiniteFlatPairEvent n x y)
+'SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatPairEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatSignedEvent : ∀ (n : ℕ) (x y : SquareIce.InfiniteVolume.Lattice)
+  (s : Bool → Bool), IsClopen (SquareIce.TorusLimit.FlatStar.FiniteFlatSignedEvent n x y s)
+'SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatSignedEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.normalizedHeight_periodicLift_eq_zeroWindingHeight : ∀ (n : ℕ) [inst : NeZero n]
+  (ω : SquareIce.TorusLimit.ZeroWindingEnvironment n),
+  SquareIce.normalizedHeight (SquareIce.TorusLimit.periodicLift ↑ω) = ↑↑(SquareIce.TorusLimit.zeroWindingHeight ω)
+'SquareIce.TorusLimit.FlatStar.normalizedHeight_periodicLift_eq_zeroWindingHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.periodicLift_mem_finiteFlatPairEvent_iff : ∀ (n : ℕ) [inst : NeZero n]
+  (x y : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.TorusLimit.ZeroWindingEnvironment n),
+  SquareIce.TorusLimit.periodicLift ↑ω ∈ SquareIce.TorusLimit.FlatStar.FiniteFlatPairEvent n x y ↔
+    SquareIce.TorusLimit.FlatStar.FlatPairCertificateAt n (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω)) x y
+'SquareIce.TorusLimit.FlatStar.periodicLift_mem_finiteFlatPairEvent_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.periodicLift_mem_finiteFlatSignedEvent_iff : ∀ (n : ℕ) [inst : NeZero n]
+  (x y : SquareIce.InfiniteVolume.Lattice) (s : Bool → Bool) (ω : SquareIce.TorusLimit.ZeroWindingEnvironment n),
+  SquareIce.TorusLimit.periodicLift ↑ω ∈ SquareIce.TorusLimit.FlatStar.FiniteFlatSignedEvent n x y s ↔
+    SquareIce.TorusLimit.FlatStar.FlatSignedCertificateAt n (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω)) x y s
+'SquareIce.TorusLimit.FlatStar.periodicLift_mem_finiteFlatSignedEvent_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.finiteFlatPairObservable : ℕ →
+  SquareIce.InfiniteVolume.Lattice →
+    SquareIce.InfiniteVolume.Lattice → BoundedContinuousFunction SquareIce.Environment ℝ
+'SquareIce.TorusLimit.FlatStar.finiteFlatPairObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.finiteFlatSignedObservable : ℕ →
+  SquareIce.InfiniteVolume.Lattice →
+    SquareIce.InfiniteVolume.Lattice → (Bool → Bool) → BoundedContinuousFunction SquareIce.Environment ℝ
+'SquareIce.TorusLimit.FlatStar.finiteFlatSignedObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.flatPairObservable : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → BoundedContinuousFunction SquareIce.Environment ℝ
+'SquareIce.TorusLimit.FlatStar.flatPairObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.flatSignedObservable : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → (Bool → Bool) → BoundedContinuousFunction SquareIce.Environment ℝ
+'SquareIce.TorusLimit.FlatStar.flatSignedObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.finiteFlatPairObservable_lift : ∀ (n : ℕ) [inst : NeZero n]
+  (x y : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.TorusLimit.ZeroWindingEnvironment n),
+  (SquareIce.TorusLimit.FlatStar.finiteFlatPairObservable n x y) (SquareIce.TorusLimit.periodicLift ↑ω) =
+    if SquareIce.TorusLimit.FlatStar.FlatPairCertificateAt n (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω)) x y then 1
+    else 0
+'SquareIce.TorusLimit.FlatStar.finiteFlatPairObservable_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.FlatStar.finiteFlatSignedObservable_lift : ∀ (n : ℕ) [inst : NeZero n]
+  (x y : SquareIce.InfiniteVolume.Lattice) (s : Bool → Bool) (ω : SquareIce.TorusLimit.ZeroWindingEnvironment n),
+  (SquareIce.TorusLimit.FlatStar.finiteFlatSignedObservable n x y s) (SquareIce.TorusLimit.periodicLift ↑ω) =
+    if SquareIce.TorusLimit.FlatStar.FlatSignedCertificateAt n (↑↑(SquareIce.TorusLimit.zeroWindingHeight ω)) x y s then
+      1
+    else 0
+'SquareIce.TorusLimit.FlatStar.finiteFlatSignedObservable_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_finiteFlatSigned_eq_quarter_flatPair : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)] (x y : SquareIce.InfiniteVolume.Lattice)
+  (s : Bool → Bool),
+  (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n).real
+      (SquareIce.TorusLimit.FlatStar.FiniteFlatSignedEvent n x y s) =
+    1 / 4 *
+      (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n).real
+        (SquareIce.TorusLimit.FlatStar.FiniteFlatPairEvent n x y)
+'SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_finiteFlatSigned_eq_quarter_flatPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.ResidueDifferenceBound : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → ℕ
+'SquareIce.TorusLimit.FlatStar.ResidueDifferenceBound' does not depend on any axioms
+@SquareIce.TorusLimit.FlatStar.vertexMod_ne_of_residueDifferenceBound_lt : ∀ {n : ℕ}
+  {x y : SquareIce.InfiniteVolume.Lattice},
+  x ≠ y →
+    SquareIce.TorusLimit.FlatStar.ResidueDifferenceBound x y < n →
+      SquareIce.TorusLimit.vertexMod n x ≠ SquareIce.TorusLimit.vertexMod n y
+'SquareIce.TorusLimit.FlatStar.vertexMod_ne_of_residueDifferenceBound_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.eventually_vertexMod_ne : ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+  x ≠ y →
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      SquareIce.TorusLimit.vertexMod (2 * (k + 1)) x ≠ SquareIce.TorusLimit.vertexMod (2 * (k + 1)) y
+'SquareIce.TorusLimit.FlatStar.eventually_vertexMod_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_eq_quarter_flatPair_of_zeroWinding_cluster : ∀
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto φ Filter.atTop Filter.atTop →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+        x ≠ y →
+          ∀ (s : Bool → Bool),
+            (↑π).real (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s) =
+              1 / 4 * (↑π).real (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y)
+'SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_eq_quarter_flatPair_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_div_flatPair_of_zeroWinding_cluster : ∀
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto φ Filter.atTop Filter.atTop →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+        x ≠ y →
+          ∀ (s : Bool → Bool),
+            0 < (↑π).real (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y) →
+              (↑π).real (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s) /
+                  (↑π).real (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y) =
+                1 / 4
+'SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_div_flatPair_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_eq_quarter_flatPair_of_balanced_mixing : ∀
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  Filter.Tendsto SquareIce.TorusLimit.balancedProbability Filter.atTop (nhds π) →
+    ∀ {p : ℝ},
+      Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds p) →
+        p ≠ 0 →
+          (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+              Filter.Tendsto
+                (fun k =>
+                  SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                    (↑(SquareIce.TorusLimit.balancedProbability k)).real C *
+                      SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)
+                Filter.atTop (nhds 0)) →
+            ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+              x ≠ y →
+                ∀ (s : Bool → Bool),
+                  (↑π).real (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s) =
+                    1 / 4 * (↑π).real (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y)
+'SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_eq_quarter_flatPair_of_balanced_mixing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

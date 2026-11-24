@@ -1,0 +1,198 @@
+# Conditional QIP campaign target
+
+## Decision and trust boundary
+
+The current goal is to formalise **the literal square-ice `qip` conditional on
+external results cited by the paper**. Later work may discharge those external
+inputs themselves. The unconditional version remains open and is not replaced
+by this conditional programme.
+
+This is a declaration of the campaign target, not a claim that the conditional
+theorem has already been formalised.
+
+The existing faithful definition in
+`SquareIce/Probability/QuenchedJ1Statement.lean` remains unchanged: it requires
+the genuine bounded-horizon `J₁` quenched limit to standard planar Brownian
+motion, its annealed counterpart, and the normalized identity covariance with
+the paper's `bar{s}_{sqrt T}` scale. No finite-dimensional convergence,
+covariance-only version, or conditional proposition with a weakened conclusion
+will be substituted for `qip` itself.
+
+The intended final form of each principal theorem is
+
+```lean
+theorem principal_conditional_qip
+    (D : StationaryModel) (sbar : ℝ → ℝ)
+    (external : CitedExternalInputs D sbar) :
+    qip D sbar
+```
+
+with the external input structure split into meaningful named contracts rather
+than one opaque proposition. Every field has to correspond to a correctly
+specialized result cited in the paper. The corresponding moment target will be
+assembled separately as
+`CitedExternalInputs ... → MainMomentStatement (fullPlaneAnnealedSecondMoment ...)`,
+if established through the actual Green--Kubo/response/Tauberian bridge; it is
+not yet an automatic corollary of the QIP.
+
+The external structure is still to be defined. No such principal conditional
+theorem exists yet, and this document does not assert its truth. Existing
+parameterized conditional reductions do not complete this target. NguyenQ is
+**not** a conditional external dependency: its mechanisms relevant to the QIP
+are internal adaptation obligations. The supplied manuscript and the native
+statements rooted at `attachments/autoformalise-the-lean-code-rnuv/main-2.tex`
+are used to check those arguments, never to turn them into substitute
+hypotheses when they remain unfinished. The conditional external-input list is
+limited to the other exact sourced results transcribed below.
+
+## External inputs to transcribe and consume
+
+The paper's own statements and their cited provenance are authoritative inputs
+to the transcription process. The corresponding *original sources* must also
+be read before claiming transcription fidelity. Used snippets alone are not
+sufficient to introduce an assumption. These are ordinary named theorem
+hypotheses, not new Lean axioms and not external compiled artifacts.
+
+| Input | Source requirement | Native interface it feeds |
+|---|---|---|
+| E1: full-plane Gibbs state | DKKLM Theorem 2.2 and discussion after (6), restricted to square ice: the actual balanced-torus weak limit, its arrow marginal, translation, lattice-isometry and reversal symmetries | `StationaryModel` identification and all the actual marked AE events; do not replace it with an arbitrary stationary measure |
+| E2: logarithmic height variance | DCHLRR Theorem 1.1, applied uniformly on tori and transferred through E1 to local full-plane moments with the literal sign and normalization | `bar{s}_r`/height-energy moments and subsequent cutoff comparisons; the transfer argument is native work |
+| E3: conditional component signs | DKKLM Definitions 14.4-14.5, Theorem 17.1(i)-(ii), Lemma 14.7, Lemma 18.7(iii): bounded components and conditional independent symmetric signs given the selected field, including pinning | literal `normalizedHeight` components, the conditional finite-sign products used by Khintchine, and countable intersections of AE events |
+| E4: nested boundaries and selected signs | DKKLM Definition 20.1 and Lemma 20.4(iv), with Theorem 17.1 convergence: external boundaries, nesting and alternating selected signs | selected-circuit/nesting and exact reconstruction arguments, not a free arbitrary-sign model |
+| E5: rectangle/arm/radius tails | DKKLM Lemma 19.1, Theorem 19.7 and Corollary 16.6/Theorem 17.1(vi): crossing, arm, radius and circuit probability estimates with correct exponents and normalization | `componentRadiusTop`/`saturatedOfDKKLMRadiusTail`, arm residuals and positive-circuit lower bounds; the paper's native radius conversion has to be preserved |
+| E6: colouring/mixing dictionary | Ray--Spinka Section 3.1, Proposition 2.2, Theorem 3.1 and Section 4.2 (4.7)-(4.8): proper-colouring correspondences and separated-region coupling | height/colour identification and bounded/conditional local mixing used in cells; not a substitute for a cell-response estimate |
+| E7: multiplier transference | Amri--Kerfaf Theorem 2.8 and Calderon--Coifman--Weiss transference for the literal augmented measure-preserving action | Mikhlin/transference wrappers for `mul1`/`mul2`, after native symbol/non-degeneracy/derivative checks; not an unsupported generic multiplier applied to a wrong action |
+| E8: analytical/probabilistic inequalities | Conditional Khintchine, Moser iteration, Wu's stationary forward/backward decomposition, Freedman's tail inequality and Whitt's martingale FCLT (Theorem 2.1(ii)) | band moments, finite-cell iteration, occupation and bracket estimates, and the final martingale limit after its own premises have been verified |
+
+The DKKLM global GFF theorem for the other parameter range is not to be dragged
+in as an irrelevant blanket axiom. Nor may standard theorems be assumed in a
+stronger version than cited. In particular Whitt's FCLT requires bracket and
+jump conditions; Freedman needs bounded-jump/truncation control; Moser needs
+literal finite-graph cell equations and all their geometric hypotheses. Each
+such check remains native formalisation work.
+
+### External-input packaging rule
+
+A cited-input field may be a proposition directly matching a specialized
+cited theorem or a small proposition whose proof is already formalised from
+that theorem. It must not be an unproved core consequence desired from the
+paper's argument. A convenient `FiniteRangeFaceField`, a supplied `D` renamed
+as the Gibbs law, or a general stationary model with no actual conditional
+component sign law is insufficient.
+
+Externally sourced data must be simultaneous on one compatible full-plane
+model, with their countable AE handling and signs explicit. The false
+all-environment `ActualBandData` carrier remains excluded. Hypothesis bundles
+must track the exact normalization of `sbar` as the paper's actual cutoff height
+energy/variance, not an arbitrary free function.
+
+## Paper-specific obligations that remain
+
+External results alone do not solve the QIP. The following remain to be proved
+from them in the Lean development:
+
+1. exact checkerboard/saturated cutoff construction, its local height identity
+   and its relation to the literal physical stream;
+2. radius counts, local reconstruction and covariance insertion comparisons
+   with correct original versus insertion-tilted normalizations;
+3. square-ice symbol/cell identities, coarse-graining comparisons, Moser and
+   fourth-moment/area estimates in the actual changing-cell family;
+4. the full-plane physical source and one-/two-sided small-mass logarithmic
+   response, including the conditions consumed by
+   `mainMomentStatement_fullPlane_of_scaledSmallMassResponse_actual`;
+5. normalized joint bracket convergence with the same-block mixed terms and
+   terminal residue explicitly controlled;
+6. maximal-path/J1 tightness and spatial corrector removal under the change of
+   physical scale, followed by covariance identification and annealing;
+7. the final theorem whose conclusion is exactly the existing `qip`.
+
+The already proved conditional reductions are useful bridges here, not the
+external hypotheses themselves. In particular
+`SmallMassScaledMassiveResponseLogBounds`, `SmallMassMassiveResponseLogBounds`
+and `MainMomentStatement` are paper-specific response obligations, **not**
+external theorems we cite. Likewise desired qbrack/qerr/qjump sums,
+corrector-supremum limits, same-block bracket identification and tightness must
+not be renamed `ExternalInputs` merely to make the final theorem conditional.
+
+The nonempty-boundary four-torus counterexample accepted in this wave restricts
+a proposed insertion argument. It does not refute the published paper: any
+conditional proof must preserve the paper's actual boundary/tilt assumptions and
+must not add a universal original old-law order over arbitrary initial
+boundaries.
+
+## Working plan
+
+The currently running native-work wave remains useful and is not being
+restarted. Its accepted components and docs are to be integrated after their
+individual scoped reviews. The next conditional-assembly directions are to
+consume precisely the external clauses above instead of trying to re-prove all
+DKKLM/DCHLRR mathematics:
+
+- actual stationary Gibbs/dyadic field and its local height identity;
+- conditional-sign/count/radius moment laws and their measurable AE events;
+- external couplings plus original cell/CBC comparison;
+- square-ice symbol/operator/cell and fourth-moment estimates;
+- the physical small-mass response chain;
+- natural joint bracket and current/residue control;
+- maximal/J1 tightness and removal of truncated correctors;
+- final `CitedExternalInputs → qip` assembly and the corresponding main-moment
+  bridge.
+
+Every new external assumption must carry a source citation, exact theorem and
+statement scope, its original-source verification, where it is consumed and
+which native lemmas discharge the bridge. Acceptance of the final conditional
+theorem requires that its conclusion refers to `qip` unchanged, its assumptions
+are all tagged to those cited external inputs, every other premise has actually
+been discharged by native proofs, and the axiom audit reports only `propext`,
+`Classical.choice` and `Quot.sound` (no custom axioms or proof placeholders).
+Compiled public statements can be used as named hypotheses; compiled
+unconditional claims cannot be claimed without discharging the corresponding
+original assumptions in Lean.
+
+## Status now
+
+This documents a **new scoped campaign goal**, not completion. The root baseline
+and the currently verified 650-module/447-audit fragments remain valid. No
+weakening of `qip`, unconditional completion claim, pushed branch or GitHub
+synchronization has been made. The expected deliverable is a checked
+conditional assembly followed by an expansion that replaces sourced premises
+one by one with actual native proofs.
+
+
+## Narrowed dependency partition after the source availability update
+
+Near-proved external inputs are now admissible as accurately transcribed named
+hypotheses, with their original theorem applicability checked. They need not be
+reproved merely for completion if that would be disproportionate. **This does
+not turn them into completed native proofs.** The external-input structure
+must retain the field that makes their conditional assumptions visible.
+
+NguyenQ is excluded from this conditional dependency scheme. All its adapted
+arguments are native formalisation obligations, even though the complete draft
+is available for reference. It is not a global QIP result for square ice.
+
+### Pending external candidates
+
+Six external items remain pending proof formalisation, and can remain
+externally sourced assumptions under the scoped goal if chosen:
+
+1. Ray--Spinka separated-region coupling in Section 4.2, equations
+   (4.7)--(4.8), with its exploration/independence and limiting conditions;
+2. Amri--Kerfaf's discrete Mikhlin theorem with its actual scope;
+3. Calderón--Coifman--Weiss transference for the exact augmented action;
+4. Ransford's two constants/subharmonic maximum-principle input on the
+   disk/slit used to return from the symmetric coefficient;
+5. the exact bounded-jump Freedman tail theorem used by the truncated current
+   estimate;
+6. Whitt's martingale FCLT in the form in Theorem 2.1(ii).
+
+Prioritize small, genuinely checked mechanisms where they strengthen this
+conditional target. The bounded increment Freedman mechanism and the
+holomorphic/two-constants mechanism are natural small candidates. A large
+generic theorem not yet needed in full generality should not be imported as
+an opaque placeholder, nor restated under a new name implying completion.
+
+In particular, the actual physical response, cell statistics, natural bracket,
+correctors and tightness remain native work. They are not additional external
+results merely because the project is now conditional on citations. Near-proved
+local evidence may inform them but does not discharge their hypotheses.

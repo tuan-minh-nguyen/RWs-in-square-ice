@@ -14,26 +14,29 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **650 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 447 audit files**. All audited declarations use only the expected
-`propext`, `Classical.choice`, and `Quot.sound` axioms. Wave 64 integrates eight
-independently reviewed mechanisms: joint Hermitian cross-block covariation,
-seed-saturated even-covariant dyadic fields, exact arrow marginal laws, an
-all-positive-mass skew-range criterion, two-way scaled small-mass transfer,
-original old-law origin-neighbour comparisons, finite-grid maximal increments,
-and quenched changing-field fourth-jump transfer. The **8 new source modules and
-audit files cover 177 declarations**. Their exact scopes and remaining
-obligations are in
-[`results/formalization/WAVE64.md`](results/formalization/WAVE64.md), following
-[`results/formalization/WAVE63.md`](results/formalization/WAVE63.md).
+The current checked scope is **658 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 455 audit files**. All audited declarations use only the expected
+`propext`, `Classical.choice`, and `Quot.sound` axioms. Wave 65 integrates eight
+independently reviewed mechanisms: full checkerboard phase covariance and
+multiplicity-correct height reconstruction, actual flat-star sign laws, normalized
+mesh covariation, endpoint transport, a two-torus physical source obstruction,
+quartic changing-cell moments, a nonempty-boundary covariance obstruction, and
+continuous-time maximal control. The **8 new source modules and audit files cover
+238 declarations**. Their exact scopes are in
+[`results/formalization/WAVE65.md`](results/formalization/WAVE65.md), following
+[`results/formalization/WAVE64.md`](results/formalization/WAVE64.md).
 
-Actual full-plane Gibbs signs and DKKLM/DCHLRR inputs, nonadjacent original
-old-law order, changing cutoff statistics, normalized joint covariation,
-corrector removal, tightness/FCLT and a small-mass logarithmic response remain
-open. Finite-volume positivity and bounded tail/scalar mechanisms do not prove
-those conclusions. `qip` and `thm:main` remain unproved. See
-[`results/formalization/DEPENDENCIES.md`](results/formalization/DEPENDENCIES.md)
-and [`results/formalization/README.md`](results/formalization/README.md).
+The current goal is **conditional QIP from precisely cited external results**.
+Near-proved external inputs can remain sourced hypotheses once transcribed with
+their exact assumptions. Pending external emphasis is narrowed to Ray--Spinka
+mixing, discrete Mikhlin, Coifman--Weiss transference, Ransford two constants,
+Freedman and Whitt. NguyenQ remains a native obligation. General cutoff/cell
+statistics, normalized brackets, physical response, tightness and corrector
+removal remain internal work, not hidden external premises. `qip` and
+`MainMomentStatement` remain unproved. See
+[`results/formalization/QIP_CONDITIONAL_TARGET.md`](results/formalization/QIP_CONDITIONAL_TARGET.md),
+[`results/formalization/QIP_EXTERNAL_REMAINING.md`](results/formalization/QIP_EXTERNAL_REMAINING.md)
+and [`results/formalization/DEPENDENCIES.md`](results/formalization/DEPENDENCIES.md).
 
 ## Dependencies
 
@@ -70,10 +73,10 @@ unsafe declarations. It checks mathematical fragments, not the still-unproved
 paper propositions.
 
 The current successful reference logs are
-[`BUILD_650.log`](results/formalization/BUILD_650.log) and
-[`verification/run-650.log`](results/formalization/verification/run-650.log).
+[`BUILD_658.log`](results/formalization/BUILD_658.log) and
+[`verification/run-658.log`](results/formalization/verification/run-658.log).
 They record a complete root build/audit pass using the verified cache for the
-641 eligible unchanged baseline modules. The eight Wave 64 source modules and
+649 eligible unchanged baseline modules. The eight Wave 65 source modules and
 the aggregate were freshly elaborated; this was not a from-empty-cache rebuild
 of every module.
 File-level integrity records are under
