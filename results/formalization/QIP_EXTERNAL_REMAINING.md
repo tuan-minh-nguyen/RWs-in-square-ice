@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 70 scope has 701 modules and 497 registered audits. Status
+The current Wave 71 scope has 709 modules and 505 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -138,3 +138,15 @@ status. The reciprocal-sheet result has no raw/phase norm-limit identification,
 and reversible curvature does not change the physical small-mass gate. Joint
 integrated cell energy remains a fixed-band/fixed-cell result rather than the
 desired scale-moment series or DKKLM instantiation.
+
+## Native Wave 71 boundaries
+
+The full-response defect telescope does not establish a positive floor or
+logarithmic growth, and the global reciprocal sheet has no raw/phase norm-limit
+identification. Compact cell-law envelopes leave rectangle Fubini and native
+slit smallness open. The weighted dyadic scale sum is explicitly not the paper's
+unweighted normalized series. Remote signs and loop success retain their
+unsigned positivity and certificate inputs; neither supplies full-plane DLR or
+all-region mixing. Deterministic compensators and spatially invariant
+correctors do not construct the actual random bracket or oscillating-corrector
+Aldous estimate.

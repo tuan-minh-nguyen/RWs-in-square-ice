@@ -1,0 +1,25 @@
+import SquareIce.TorusLimit.ZeroWindingRemoteSignSupport
+
+set_option pp.universes true
+set_option pp.fullNames true
+
+#check @SquareIce.TorusLimit.RemoteHeightCylinder
+#print axioms SquareIce.TorusLimit.RemoteHeightCylinder
+
+#check @SquareIce.TorusLimit.remoteHeightCylinders
+#print axioms SquareIce.TorusLimit.remoteHeightCylinders
+
+#check @SquareIce.TorusLimit.remoteHeightMeasurableSpace
+#print axioms SquareIce.TorusLimit.remoteHeightMeasurableSpace
+
+#check @SquareIce.TorusLimit.measureReal_flatSigned_inter_of_remoteMeasurable
+#print axioms SquareIce.TorusLimit.measureReal_flatSigned_inter_of_remoteMeasurable
+
+#check @SquareIce.TorusLimit.measureReal_flatSigned_remote_conditional_independence_of_measurable
+#print axioms SquareIce.TorusLimit.measureReal_flatSigned_remote_conditional_independence_of_measurable
+
+#check @SquareIce.TorusLimit.measureReal_flatSigned_inter_pos_iff_of_remoteMeasurable
+#print axioms SquareIce.TorusLimit.measureReal_flatSigned_inter_pos_iff_of_remoteMeasurable
+
+#check @SquareIce.TorusLimit.measureReal_flatSigned_inter_pos_of_remoteMeasurable
+#print axioms SquareIce.TorusLimit.measureReal_flatSigned_inter_pos_of_remoteMeasurable

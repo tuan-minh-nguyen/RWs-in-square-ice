@@ -1,0 +1,91 @@
+@SquareIce.Analysis.DissipativeSkewPair.resolventQuadratic_sub_eq_dualEnergy_sub_add_defect_sub : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (P : SquareIce.Analysis.DissipativeSkewPair E) {lambda mu : ℝ} (hlambda : 0 < lambda) (hmu : 0 < mu) (V : E),
+  P.resolventQuadratic hmu V - P.resolventQuadratic hlambda V =
+    P.dualEnergyAtMass V mu - P.dualEnergyAtMass V lambda + P.responseMinimizerDefect hlambda V -
+      P.responseMinimizerDefect hmu V
+@SquareIce.Analysis.DissipativeSkewPair.resolventQuadratic_sub_eq_rightRectangle_add_transition_add_defect_sub : ∀
+  {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (P : SquareIce.Analysis.DissipativeSkewPair E) {lambda mu : ℝ} (hlambda : 0 < lambda) (hmu : 0 < mu) (V : E),
+  P.resolventQuadratic hmu V - P.resolventQuadratic hlambda V =
+    (lambda - mu) * ‖(P.dualResolvent lambda) V‖ ^ 2 +
+          P.hEnergy mu ((P.dualResolvent mu) V - (P.dualResolvent lambda) V) +
+        P.responseMinimizerDefect hlambda V -
+      P.responseMinimizerDefect hmu V
+@SquareIce.Analysis.DissipativeSkewPair.resolventQuadratic_add_quadratic_left_increment_add_defect_sub_le : ∀
+  {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (P : SquareIce.Analysis.DissipativeSkewPair E) {lambda mu : ℝ} (hlambda : 0 < lambda) (hmu : 0 < mu),
+  mu < lambda →
+    ∀ {V : E},
+      V ≠ 0 →
+        P.resolventQuadratic hlambda V + (lambda - mu) * (P.dualEnergyAtMass V lambda ^ 2 / ‖V‖ ^ 2) +
+              P.responseMinimizerDefect hlambda V -
+            P.responseMinimizerDefect hmu V ≤
+          P.resolventQuadratic hmu V
+SquareIce.InfiniteVolume.StationaryModel.massiveResponse_add_two_quadratic_left_increment_add_two_defect_sub_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda mu : ℝ} (hlambda : 0 < lambda) (hmu : 0 < mu),
+  mu < lambda →
+    ∀ {V : ↥D.H},
+      V ≠ 0 →
+        have P := D.dissipativeSkewPair;
+        D.massiveResponse hlambda V + 2 * (lambda - mu) * (P.dualEnergyAtMass V lambda ^ 2 / ‖V‖ ^ 2) +
+              2 * P.responseMinimizerDefect hlambda V -
+            2 * P.responseMinimizerDefect hmu V ≤
+          D.massiveResponse hmu V
+SquareIce.InfiniteVolume.StationaryModel.massiveResponse_add_responseSq_left_increment_add_two_defect_sub_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda mu : ℝ} (hlambda : 0 < lambda) (hmu : 0 < mu),
+  mu < lambda →
+    ∀ {V : ↥D.H},
+      V ≠ 0 →
+        have P := D.dissipativeSkewPair;
+        D.massiveResponse hlambda V + (lambda - mu) / 2 * (D.massiveResponse hlambda V ^ 2 / ‖V‖ ^ 2) +
+              2 * P.responseMinimizerDefect hlambda V -
+            2 * P.responseMinimizerDefect hmu V ≤
+          D.massiveResponse hmu V
+SquareIce.InfiniteVolume.StationaryModel.massiveResponse_add_responseSq_left_increment_le_of_defect_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda mu : ℝ} (hlambda : 0 < lambda) (hmu : 0 < mu),
+  mu < lambda →
+    ∀ {V : ↥D.H},
+      V ≠ 0 →
+        D.dissipativeSkewPair.responseMinimizerDefect hmu V ≤ D.dissipativeSkewPair.responseMinimizerDefect hlambda V →
+          D.massiveResponse hlambda V + (lambda - mu) / 2 * (D.massiveResponse hlambda V ^ 2 / ‖V‖ ^ 2) ≤
+            D.massiveResponse hmu V
+SquareIce.InfiniteVolume.StationaryModel.original_dyadic_massiveResponse_step_of_openPos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) [D.π.IsOpenPosMeasure] (n : ℕ),
+  have P := D.dissipativeSkewPair;
+  D.massiveResponse ⋯ (D.phi 0) + SquareIce.FullPlaneWalk.dyadicResponseMass n / 4 * D.massiveResponse ⋯ (D.phi 0) ^ 2 +
+        2 * P.responseMinimizerDefect ⋯ (D.phi 0) -
+      2 * P.responseMinimizerDefect ⋯ (D.phi 0) ≤
+    D.massiveResponse ⋯ (D.phi 0)
+SquareIce.InfiniteVolume.StationaryModel.original_dyadic_massiveResponse_sum_of_openPos : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) [D.π.IsOpenPosMeasure] (N : ℕ),
+  have P := D.dissipativeSkewPair;
+  D.massiveResponse ⋯ (D.phi 0) +
+          ∑ n ∈ Finset.range N, SquareIce.FullPlaneWalk.dyadicResponseMass n / 4 * D.massiveResponse ⋯ (D.phi 0) ^ 2 +
+        2 * P.responseMinimizerDefect ⋯ (D.phi 0) -
+      2 * P.responseMinimizerDefect ⋯ (D.phi 0) ≤
+    D.massiveResponse ⋯ (D.phi 0)
+'SquareIce.Analysis.DissipativeSkewPair.resolventQuadratic_sub_eq_dualEnergy_sub_add_defect_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.DissipativeSkewPair.resolventQuadratic_sub_eq_rightRectangle_add_transition_add_defect_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.DissipativeSkewPair.resolventQuadratic_add_quadratic_left_increment_add_defect_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.massiveResponse_add_two_quadratic_left_increment_add_two_defect_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.massiveResponse_add_responseSq_left_increment_add_two_defect_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.massiveResponse_add_responseSq_left_increment_le_of_defect_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.original_dyadic_massiveResponse_step_of_openPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.StationaryModel.original_dyadic_massiveResponse_sum_of_openPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

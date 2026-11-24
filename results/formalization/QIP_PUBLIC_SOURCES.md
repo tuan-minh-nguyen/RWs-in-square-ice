@@ -629,3 +629,57 @@ domain–Markov disintegration, an explicit finite ice configuration, resolvent
 self-adjointness and one-row reciprocal estimates. The finite-grid,
 finite-volume, finite-support, reversible and candidate-bracket boundaries are
 recorded in `WAVE70.md`; none is presented as external QIP completion.
+
+## Wave 71: new external Lean source review
+
+The next native steps were chosen after new targeted GitHub searches and
+inspection of complete proof bodies. These checkouts are read-only source
+provenance, not project dependencies. Their toolchains differ from our fixed
+Lean 4.33.1, so no foreign `.olean` was imported.
+
+### De Giorgi–Nash–Moser
+
+- **Repository:** [`scottnarmstrong/DeGiorgi`](https://github.com/scottnarmstrong/DeGiorgi)
+- **Commit:** `6614c52af7b7c136c576cde543e9c352a575ab39`
+- **Toolchain:** `leanprover/lean4:v4.29.0-rc6`; Apache-2.0.
+- **Relevant files:** `DeGiorgi/DeGiorgiIteration/Energy.lean`,
+  `Recurrence.lean`, `PreIteration.lean`, `Linfty.lean`, and `BallScaling.lean`.
+- **Paper/version evidence:** arXiv:2604.05984v1 identifies the same research
+  version and toolchain. Review included weighted Caccioppoli, absorption,
+  pre-iteration, nonlinear recurrence/vanishing and rescaling bodies.
+
+The reviewed energy/recurrence mechanisms guided evaluation of discrete cell
+work. They do not establish finite-cell graph equations, the native slit
+estimate, qhtail, scale-series statistics or square-ice minimizer bounds.
+Continuous PDE assumptions were not imported into candidate theorems.
+
+### General Gibbs specifications
+
+- **Repository:** [`YaelDillies/gibbs-measure`](https://github.com/YaelDillies/gibbs-measure)
+- **Commit:** `fffe01e3a5d783fbe95b629cd34b97d50939b42b`
+- **Toolchain:** `leanprover/lean4:v4.36.0-rc2`; Apache-2.0.
+- **Relevant files:** `GibbsMeasure/Specification.lean` and filtration/kernel
+  consistency/properness prerequisites.
+
+Review covered `IsConsistent`, proper specifications, `IsGibbsMeasure`, and
+`isGibbsMeasure_iff_forall_bind_eq` / `..._frequently_bind_eq`. These are
+finite-measure conditional-kernel/bind assertions, not weak-limit closedness,
+full-plane open support, loop success or DKKLM identification. Actual Wave 71
+DLR/sign results use the native zero-winding cluster and finite-measure π–λ
+extension, not the external specification as an assumed theorem.
+
+### Additional exact inspection records
+
+Members also reviewed, with full 40-character commits, paths, licences and
+toolchains: `scottnarmstrong/CoarseGraining` (`310d1a6bab3ba2d398cdaffec32f3c9d4b5a24be`),
+`scottnarmstrong/SuperdiffusionCLT` (`86a3370af08834e804bbb307b6f10e9157036dbe`),
+`nitromannitol/Centrally-Excited-Random-Walk`
+(`20b9f57dff29d5f1194ab02ea3f6da3a663b6988`),
+`nitromannitol/critical-long-range-conductance` (`1b03d9726a19c6e6c7bdb09891aecf6858083dee`),
+and `nitromannitol/Lattice-Probability`
+(`0b6994229ccf31047ae7b654ecbec59496594700`). Their minimization,
+telescoping, bracket, Aldous and resolvent proof bodies were inspected for
+mechanism/hypothesis fidelity. No square-ice statistical conclusion or generic
+Coifman–Weiss theorem was inferred from repository names or search snippets.
+Any actual reuse remains source-level and was freshly elaborated locally; many
+of these reviews were deliberately inspection-only.

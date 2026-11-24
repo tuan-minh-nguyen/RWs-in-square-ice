@@ -558,6 +558,14 @@ AUDITS = [
     "NormalizedDyadicChangingCellIntegrationAudit.lean",
     "ReversibleSmallMassCurvatureAudit.lean",
     "ReciprocalSheetStrongApproximationAudit.lean",
+    "FiniteGridInvariantCorrectorSmallLagAudit.lean",
+    "ZeroWindingRemoteSignSupportAudit.lean",
+    "NormalizedDyadicCellScaleSeriesAudit.lean",
+    "NormalizedDyadicCellEnvelopesAudit.lean",
+    "FullResponseSmallMassDefectAudit.lean",
+    "RaySpinkaAdaptiveLoopSuccessProbabilityAudit.lean",
+    "DeterministicNaturalTimeGridRestrictionAudit.lean",
+    "ReciprocalSheetGlobalRowApproximationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

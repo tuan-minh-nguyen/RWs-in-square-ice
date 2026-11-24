@@ -502,3 +502,23 @@ height marginal and success probability, full-plane open support, pointwise
 slit statistics and scale sums, full-minimizer/logarithmic response, and global
 raw/phase approximation remain open. Literal `qip`, conditional QIP and
 `MainMomentStatement` are not proved.
+
+**Status correction after Wave 71.** Eight bounded modules and audits are
+integrated: **709 modules / 505 audits / 638 aggregate imports**, **67** new
+declarations/groups, **8,686 permitted axiom groups**, **43 axiom-free
+declarations**, and **901 artifacts**. Full-response increments now retain the
+minimizer-defect terms exactly along the physical dyadic ladder. Orthogonal
+rows define global reciprocal operators and a summable-energy strong limit,
+while raw masses provably diverge. Actual sampled cell laws have compact-local
+statistical envelopes, and normalized dyadic moments have an explicitly
+weighted finite series. Zero-winding clusters have a remote four-sign law and
+support propagation. One-step loop success has a certificate-dependent positive
+lower bound. Deterministic compensators restrict exactly to real-time grids,
+and a proved nonconstant invariant observable supplies another small-lag case.
+
+Missing are defect control or divergence, raw/phase norm limits, native slit and
+rectangle-Fubini statistics, unweighted/paper-normalized moment series,
+full-plane open support and DLR, first post-splice marginal and unconditional
+success probabilities, random continuous brackets, and oscillating-corrector/
+mesh-uniform Aldous control. Literal `qip`, conditional QIP and
+`MainMomentStatement` are not proved.

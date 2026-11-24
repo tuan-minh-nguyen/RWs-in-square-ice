@@ -153,7 +153,7 @@ original assumptions in Lean.
 
 This documents a **scoped campaign goal**, not completion. The successive
 verified fragment checkpoints remain valid, but do not prove this goal; the
-current integrated scope is recorded in `WAVE70.md`. No weakening of `qip`,
+current integrated scope is recorded in `WAVE71.md`. No weakening of `qip`,
 unconditional completion claim, pushed branch or GitHub synchronization has
 been made. The expected deliverable is a checked conditional assembly followed
 by an expansion that replaces sourced premises one by one with actual native
@@ -232,6 +232,15 @@ pattern coupling leaves the first post-splice height marginal and success
 probability open; zero-winding band support remains finite-volume; and the
 curvature and reciprocal-sheet results retain their reversible and finite-
 support/raw-limit boundaries.
+
+Wave 71 connects reversible curvature to full nonreversible response with both
+minimizer defects retained. It also constructs global reciprocal row operators
+with restricted summable-energy strong convergence, actual compact cell-law
+envelopes and weighted dyadic scale sums. None establishes defect-controlled
+logarithmic response, raw/phase Cauchy convergence, unweighted paper moments,
+slit/Fubini statistics or scale-smallness. The remote sign law, loop-success
+bound and deterministic compensator restriction retain their cluster,
+certificate and deterministic-candidate premises.
 
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the

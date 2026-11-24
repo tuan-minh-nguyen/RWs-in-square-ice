@@ -1,0 +1,150 @@
+DiscreteMikhlin.SingularSheetGlobalApproximation.RowFamilyLp : AddSubgroup.{0}
+  (PreLp.{0, 0} fun x => ↥DiscreteMikhlin.SingularSheetApproximation.RowLp)
+'DiscreteMikhlin.SingularSheetGlobalApproximation.RowFamilyLp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.sheetOfRowFamily : ↥DiscreteMikhlin.SingularSheetGlobalApproximation.RowFamilyLp →
+  ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp
+'DiscreteMikhlin.SingularSheetGlobalApproximation.sheetOfRowFamily' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.sheetOfRowFamily_apply : ∀
+  (v : ↥DiscreteMikhlin.SingularSheetGlobalApproximation.RowFamilyLp) (z : SquareIce.MassiveMultiplier.TwoIndex),
+  Eq.{1} (↑(DiscreteMikhlin.SingularSheetGlobalApproximation.sheetOfRowFamily v) z) (↑(↑v (z 1)) (z 0))
+'DiscreteMikhlin.SingularSheetGlobalApproximation.sheetOfRowFamily_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.rowFamilyOfSheet : ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp →
+  ↥DiscreteMikhlin.SingularSheetGlobalApproximation.RowFamilyLp
+'DiscreteMikhlin.SingularSheetGlobalApproximation.rowFamilyOfSheet' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.rowFamilyOfSheet_apply : ∀
+  (a : ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp) (y x : ℤ),
+  Eq.{1} (↑(↑(DiscreteMikhlin.SingularSheetGlobalApproximation.rowFamilyOfSheet a) y) x)
+    (↑a (DiscreteMikhlin.SingularSheetApproximation.sheetPoint x y))
+'DiscreteMikhlin.SingularSheetGlobalApproximation.rowFamilyOfSheet_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.sheetRowEquiv : LinearIsometryEquiv.{0, 0, 0, 0} (RingHom.id.{0} ℂ)
+  ↥DiscreteMikhlin.SingularSheetGlobalApproximation.RowFamilyLp ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp
+'DiscreteMikhlin.SingularSheetGlobalApproximation.sheetRowEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.sheetRowEquiv_apply : ∀
+  (v : ↥DiscreteMikhlin.SingularSheetGlobalApproximation.RowFamilyLp),
+  Eq.{1} (DiscreteMikhlin.SingularSheetGlobalApproximation.sheetRowEquiv v)
+    (DiscreteMikhlin.SingularSheetGlobalApproximation.sheetOfRowFamily v)
+'DiscreteMikhlin.SingularSheetGlobalApproximation.sheetRowEquiv_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.sheetRowEquiv_symm_apply : ∀
+  (a : ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp),
+  Eq.{1} ((LinearIsometryEquiv.symm.{0, 0, 0, 0} DiscreteMikhlin.SingularSheetGlobalApproximation.sheetRowEquiv) a)
+    (DiscreteMikhlin.SingularSheetGlobalApproximation.rowFamilyOfSheet a)
+'DiscreteMikhlin.SingularSheetGlobalApproximation.sheetRowEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.tendsto_truncatedSheetMass_atTop : Filter.Tendsto.{0, 0}
+  (fun N =>
+    ∑' (n : SquareIce.MassiveMultiplier.TwoIndex),
+      norm.{0} (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N n))
+  Filter.atTop.{0} Filter.atTop.{0}
+'DiscreteMikhlin.SingularSheetGlobalApproximation.tendsto_truncatedSheetMass_atTop' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.partialGlobalSheetOperator : ℕ →
+  ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp
+    ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp
+'DiscreteMikhlin.SingularSheetGlobalApproximation.partialGlobalSheetOperator' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.singularGlobalSheetOperator : ContinuousLinearMap.{0, 0, 0, 0}
+  (RingHom.id.{0} ℂ) ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp
+  ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp
+'DiscreteMikhlin.SingularSheetGlobalApproximation.singularGlobalSheetOperator' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.partialGlobalSheetOperator_apply : ∀ (N : ℕ)
+  (a : ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp) (z : SquareIce.MassiveMultiplier.TwoIndex),
+  Eq.{1} (↑((DiscreteMikhlin.SingularSheetGlobalApproximation.partialGlobalSheetOperator N) a) z)
+    (↑((DiscreteMikhlin.SingularApproximation.partialReciprocalOperator N)
+          (↑(DiscreteMikhlin.SingularSheetGlobalApproximation.rowFamilyOfSheet a) (z 1)))
+      (z 0))
+'DiscreteMikhlin.SingularSheetGlobalApproximation.partialGlobalSheetOperator_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.singularGlobalSheetOperator_apply : ∀
+  (a : ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp) (z : SquareIce.MassiveMultiplier.TwoIndex),
+  Eq.{1} (↑(DiscreteMikhlin.SingularSheetGlobalApproximation.singularGlobalSheetOperator a) z)
+    (↑(DiscreteMikhlin.reciprocalOperator
+          (↑(DiscreteMikhlin.SingularSheetGlobalApproximation.rowFamilyOfSheet a) (z 1)))
+      (z 0))
+'DiscreteMikhlin.SingularSheetGlobalApproximation.singularGlobalSheetOperator_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass : Finset.{0} ℤ →
+  (SquareIce.MassiveMultiplier.TwoIndex → ℂ) → ℤ → ℝ
+'DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.globalRowL1Energy : Finset.{0} ℤ →
+  (SquareIce.MassiveMultiplier.TwoIndex → ℂ) → ℝ
+'DiscreteMikhlin.SingularSheetGlobalApproximation.globalRowL1Energy' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.rectangularRowFamily : (s : Finset.{0} ℤ) →
+  (a : SquareIce.MassiveMultiplier.TwoIndex → ℂ) →
+    (Summable.{0, 0} fun y =>
+        HPow.hPow.{0, 0, 0} (DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass s a y) 2) →
+      ↥DiscreteMikhlin.SingularSheetGlobalApproximation.RowFamilyLp
+'DiscreteMikhlin.SingularSheetGlobalApproximation.rectangularRowFamily' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.rectangularRowFamily_apply : ∀ (s : Finset.{0} ℤ)
+  (a : SquareIce.MassiveMultiplier.TwoIndex → ℂ)
+  (h :
+    Summable.{0, 0} fun y => HPow.hPow.{0, 0, 0} (DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass s a y) 2)
+  (y : ℤ),
+  Eq.{1} (↑(DiscreteMikhlin.SingularSheetGlobalApproximation.rectangularRowFamily s a h) y)
+    (DiscreteMikhlin.SingularSheetApproximation.rectangularRowInput s a y)
+'DiscreteMikhlin.SingularSheetGlobalApproximation.rectangularRowFamily_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.norm_partialGlobalSheet_sub_singular_le : ∀ (N : ℕ) (s : Finset.{0} ℤ)
+  (a : SquareIce.MassiveMultiplier.TwoIndex → ℂ)
+  (h :
+    Summable.{0, 0} fun y => HPow.hPow.{0, 0, 0} (DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass s a y) 2),
+  LE.le.{0}
+    (norm.{0}
+      (HSub.hSub.{0, 0, 0}
+        ((DiscreteMikhlin.SingularSheetGlobalApproximation.partialGlobalSheetOperator N)
+          (DiscreteMikhlin.SingularSheetGlobalApproximation.sheetOfRowFamily
+            (DiscreteMikhlin.SingularSheetGlobalApproximation.rectangularRowFamily s a h)))
+        (DiscreteMikhlin.SingularSheetGlobalApproximation.singularGlobalSheetOperator
+          (DiscreteMikhlin.SingularSheetGlobalApproximation.sheetOfRowFamily
+            (DiscreteMikhlin.SingularSheetGlobalApproximation.rectangularRowFamily s a h)))))
+    (HMul.hMul.{0, 0, 0} (√(DiscreteMikhlin.SingularSheetGlobalApproximation.globalRowL1Energy s a))
+      (norm.{0}
+        (HSub.hSub.{0, 0, 0} (DiscreteMikhlin.SingularApproximation.truncatedSawtoothL2 N)
+          DiscreteMikhlin.SingularApproximation.singularSawtoothL2)))
+'DiscreteMikhlin.SingularSheetGlobalApproximation.norm_partialGlobalSheet_sub_singular_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+DiscreteMikhlin.SingularSheetGlobalApproximation.tendsto_partialGlobalSheet_rectangular : ∀ (s : Finset.{0} ℤ)
+  (a : SquareIce.MassiveMultiplier.TwoIndex → ℂ)
+  (h :
+    Summable.{0, 0} fun y => HPow.hPow.{0, 0, 0} (DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass s a y) 2),
+  Filter.Tendsto.{0, 0}
+    (fun N =>
+      (DiscreteMikhlin.SingularSheetGlobalApproximation.partialGlobalSheetOperator N)
+        (DiscreteMikhlin.SingularSheetGlobalApproximation.sheetOfRowFamily
+          (DiscreteMikhlin.SingularSheetGlobalApproximation.rectangularRowFamily s a h)))
+    Filter.atTop.{0}
+    (nhds.{0}
+      (DiscreteMikhlin.SingularSheetGlobalApproximation.singularGlobalSheetOperator
+        (DiscreteMikhlin.SingularSheetGlobalApproximation.sheetOfRowFamily
+          (DiscreteMikhlin.SingularSheetGlobalApproximation.rectangularRowFamily s a h))))
+'DiscreteMikhlin.SingularSheetGlobalApproximation.tendsto_partialGlobalSheet_rectangular' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

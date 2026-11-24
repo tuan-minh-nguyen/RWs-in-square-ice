@@ -1,0 +1,90 @@
+SquareIce.TorusLimit.RemoteHeightCylinder : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → Set.{0} SquareIce.Environment → Prop
+'SquareIce.TorusLimit.RemoteHeightCylinder' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.remoteHeightCylinders : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → Set.{0} (Set.{0} SquareIce.Environment)
+'SquareIce.TorusLimit.remoteHeightCylinders' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.remoteHeightMeasurableSpace : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → MeasurableSpace.{0} SquareIce.Environment
+'SquareIce.TorusLimit.remoteHeightMeasurableSpace' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.measureReal_flatSigned_inter_of_remoteMeasurable : ∀
+  {π : MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto.{0, 0} φ Filter.atTop.{0} Filter.atTop.{0} →
+    Filter.Tendsto.{0, 0} (Function.comp.{1, 1, 1} SquareIce.TorusLimit.zeroWindingProbability φ) Filter.atTop.{0}
+        (nhds.{0} π) →
+      ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+        Ne.{1} x y →
+          ∀ (s : Bool → Bool) {C : Set.{0} SquareIce.Environment},
+            MeasurableSet.{0} C →
+              Eq.{1}
+                (MeasureTheory.Measure.real.{0} (↑π)
+                  (Inter.inter.{0} (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s) C))
+                (HMul.hMul.{0, 0, 0} (1 / 4)
+                  (MeasureTheory.Measure.real.{0} (↑π)
+                    (Inter.inter.{0} (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y) C)))
+'SquareIce.TorusLimit.measureReal_flatSigned_inter_of_remoteMeasurable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.measureReal_flatSigned_remote_conditional_independence_of_measurable : ∀
+  {π : MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto.{0, 0} φ Filter.atTop.{0} Filter.atTop.{0} →
+    Filter.Tendsto.{0, 0} (Function.comp.{1, 1, 1} SquareIce.TorusLimit.zeroWindingProbability φ) Filter.atTop.{0}
+        (nhds.{0} π) →
+      ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+        Ne.{1} x y →
+          ∀ (s : Bool → Bool) {C : Set.{0} SquareIce.Environment},
+            MeasurableSet.{0} C →
+              LT.lt.{0} 0 (MeasureTheory.Measure.real.{0} (↑π) (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y)) →
+                Eq.{1}
+                  (HDiv.hDiv.{0, 0, 0}
+                    (MeasureTheory.Measure.real.{0} (↑π)
+                      (Inter.inter.{0} (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s) C))
+                    (MeasureTheory.Measure.real.{0} (↑π) (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y)))
+                  (HMul.hMul.{0, 0, 0}
+                    (HDiv.hDiv.{0, 0, 0}
+                      (MeasureTheory.Measure.real.{0} (↑π) (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s))
+                      (MeasureTheory.Measure.real.{0} (↑π) (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y)))
+                    (HDiv.hDiv.{0, 0, 0}
+                      (MeasureTheory.Measure.real.{0} (↑π)
+                        (Inter.inter.{0} (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y) C))
+                      (MeasureTheory.Measure.real.{0} (↑π) (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y))))
+'SquareIce.TorusLimit.measureReal_flatSigned_remote_conditional_independence_of_measurable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.measureReal_flatSigned_inter_pos_iff_of_remoteMeasurable : ∀
+  {π : MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto.{0, 0} φ Filter.atTop.{0} Filter.atTop.{0} →
+    Filter.Tendsto.{0, 0} (Function.comp.{1, 1, 1} SquareIce.TorusLimit.zeroWindingProbability φ) Filter.atTop.{0}
+        (nhds.{0} π) →
+      ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+        Ne.{1} x y →
+          ∀ (s : Bool → Bool) {C : Set.{0} SquareIce.Environment},
+            MeasurableSet.{0} C →
+              (LT.lt.{0} 0
+                  (MeasureTheory.Measure.real.{0} (↑π)
+                    (Inter.inter.{0} (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s) C)) ↔
+                LT.lt.{0} 0
+                  (MeasureTheory.Measure.real.{0} (↑π)
+                    (Inter.inter.{0} (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y) C)))
+'SquareIce.TorusLimit.measureReal_flatSigned_inter_pos_iff_of_remoteMeasurable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.measureReal_flatSigned_inter_pos_of_remoteMeasurable : ∀
+  {π : MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto.{0, 0} φ Filter.atTop.{0} Filter.atTop.{0} →
+    Filter.Tendsto.{0, 0} (Function.comp.{1, 1, 1} SquareIce.TorusLimit.zeroWindingProbability φ) Filter.atTop.{0}
+        (nhds.{0} π) →
+      ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+        Ne.{1} x y →
+          ∀ {C : Set.{0} SquareIce.Environment},
+            MeasurableSet.{0} C →
+              LT.lt.{0} 0
+                  (MeasureTheory.Measure.real.{0} (↑π)
+                    (Inter.inter.{0} (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y) C)) →
+                ∀ (s : Bool → Bool),
+                  LT.lt.{0} 0
+                    (MeasureTheory.Measure.real.{0} (↑π)
+                      (Inter.inter.{0} (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s) C))
+'SquareIce.TorusLimit.measureReal_flatSigned_inter_pos_of_remoteMeasurable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

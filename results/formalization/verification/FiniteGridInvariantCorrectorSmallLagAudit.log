@@ -1,0 +1,92 @@
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectorValue_of_translate_invariant : ∀
+  (F : SquareIce.FullPlaneWalk.BoundedObservable),
+  (∀ (z : Prod.{0, 0} ℤ ℤ) (η : SquareIce.Environment), Eq.{1} (F.toFun (SquareIce.translate z η)) (F.toFun η)) →
+    ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal)
+      (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      Eq.{1} (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectorValue F ω start s z)
+        (F.toFun (SquareIce.translate start ω))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectorValue_of_translate_invariant' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridCorrectorIncrement_eq_zero_of_translate_invariant : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable),
+  (∀ (z : Prod.{0, 0} ℤ ℤ) (η : SquareIce.Environment), Eq.{1} (F.toFun (SquareIce.translate z η)) (F.toFun η)) →
+    ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (A : Set.{0} ℂ) (S : NNReal)
+      (grid : Finset.{0} NNReal) (δ : NNReal),
+      Eq.{1}
+        (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridCorrectorIncrement i F ω start A S grid
+          δ)
+        0
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridCorrectorIncrement_eq_zero_of_translate_invariant' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_normSq_correctedFiniteGridStoppedIncrement_le_of_translate_invariant : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable),
+  (∀ (z : Prod.{0, 0} ℤ ℤ) (η : SquareIce.Environment), Eq.{1} (F.toFun (SquareIce.translate z η)) (F.toFun η)) →
+    ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (A : Set.{0} ℂ),
+      MeasurableSet.{0} A →
+        ∀ (S : NNReal) (grid : Finset.{0} NNReal) (δ : NNReal),
+          LE.le.{0}
+            (∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+              Complex.normSq
+                (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedIncrement i F ω start A S
+                  grid δ z) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+            (HMul.hMul.{0, 0, 0} 3
+              (HAdd.hAdd.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (↑(Finset.card.{0} (Insert.insert.{0, 0} S grid)))
+                  (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑δ) 2) (HMul.hMul.{0, 0, 0} 2 ↑δ)))
+                (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 8 F.bound)) 2)
+                  (HPow.hPow.{0, 0, 0} (↑δ) 2))))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_normSq_correctedFiniteGridStoppedIncrement_le_of_translate_invariant' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_integral_normSq_correctedFiniteGridStoppedIncrement_of_translate_invariant : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable),
+  (∀ (z : Prod.{0, 0} ℤ ℤ) (η : SquareIce.Environment), Eq.{1} (F.toFun (SquareIce.translate z η)) (F.toFun η)) →
+    ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (A : Set.{0} ℂ),
+      MeasurableSet.{0} A →
+        ∀ (S : NNReal) (grid : Finset.{0} NNReal),
+          Filter.Tendsto.{0, 0}
+            (fun δ =>
+              ∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                Complex.normSq
+                  (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedIncrement i F ω start A
+                    S grid δ z) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+            (nhdsWithin.{0} 0 (Set.Ioi.{0} 0)) (nhds.{0} 0)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_integral_normSq_correctedFiniteGridStoppedIncrement_of_translate_invariant' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.FullPlaneWalk.BoundedObservable
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable_translate_invariant : ∀
+  (p z : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  Eq.{1} ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable p).toFun (SquareIce.translate z ω))
+    ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable p).toFun ω)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable_translate_invariant' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable_vertical_nonconstant : ∃ η ξ,
+  Ne.{1} ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable (Prod.mk.{0, 0} 0 1)).toFun η)
+    ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable (Prod.mk.{0, 0} 0 1)).toFun ξ)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable_vertical_nonconstant' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_integral_normSq_correctedFiniteGridStoppedIncrement_verticalPeriodClass : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (A : Set.{0} ℂ),
+  MeasurableSet.{0} A →
+    ∀ (S : NNReal) (grid : Finset.{0} NNReal),
+      Filter.Tendsto.{0, 0}
+        (fun δ =>
+          ∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+            Complex.normSq
+              (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedIncrement i
+                (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable (Prod.mk.{0, 0} 0 1)) ω start
+                A S grid δ z) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+        (nhdsWithin.{0} 0 (Set.Ioi.{0} 0)) (nhds.{0} 0)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_integral_normSq_correctedFiniteGridStoppedIncrement_verticalPeriodClass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

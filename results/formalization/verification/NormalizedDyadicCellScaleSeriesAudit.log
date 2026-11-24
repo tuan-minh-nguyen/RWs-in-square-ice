@@ -1,0 +1,67 @@
+SquareIce.ComponentBandBridge.ComponentNormalized.dyadicIntegratedFourthMoment : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    SquareIce.CellGrid.Rect → SquareIce.InfiniteVolume.Axis → ℕ → ℝ
+'SquareIce.ComponentBandBridge.ComponentNormalized.dyadicIntegratedFourthMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.dyadicFourthMomentWeight : ℕ → ℝ
+'SquareIce.ComponentBandBridge.ComponentNormalized.dyadicFourthMomentWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude_le_eighteen_two_pow_three_mul : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ), SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude D hfinite n ≤ 18 * 2 ^ (3 * n)
+'SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude_le_eighteen_two_pow_three_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.dyadicIntegratedFourthMoment_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect) (i : SquareIce.InfiniteVolume.Axis) (n : ℕ),
+  0 ≤ SquareIce.ComponentBandBridge.ComponentNormalized.dyadicIntegratedFourthMoment D hfinite U i n
+'SquareIce.ComponentBandBridge.ComponentNormalized.dyadicIntegratedFourthMoment_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.dyadicIntegratedFourthMoment_le_geometric : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect) (i : SquareIce.InfiniteVolume.Axis) (n : ℕ),
+  SquareIce.ComponentBandBridge.ComponentNormalized.dyadicIntegratedFourthMoment D hfinite U i n ≤
+    50 * U.area * 18 ^ 4 * 2 ^ (12 * n)
+'SquareIce.ComponentBandBridge.ComponentNormalized.dyadicIntegratedFourthMoment_le_geometric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.summable_weighted_dyadicIntegratedFourthMoment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect) (i : SquareIce.InfiniteVolume.Axis),
+  Summable fun n =>
+    SquareIce.ComponentBandBridge.ComponentNormalized.dyadicFourthMomentWeight n *
+      SquareIce.ComponentBandBridge.ComponentNormalized.dyadicIntegratedFourthMoment D hfinite U i n
+'SquareIce.ComponentBandBridge.ComponentNormalized.summable_weighted_dyadicIntegratedFourthMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.tsum_weighted_dyadicIntegratedFourthMoment_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (U : SquareIce.CellGrid.Rect) (i : SquareIce.InfiniteVolume.Axis),
+  ∑' (n : ℕ),
+      SquareIce.ComponentBandBridge.ComponentNormalized.dyadicFourthMomentWeight n *
+        SquareIce.ComponentBandBridge.ComponentNormalized.dyadicIntegratedFourthMoment D hfinite U i n ≤
+    50 * U.area * 18 ^ 4 * 2
+'SquareIce.ComponentBandBridge.ComponentNormalized.tsum_weighted_dyadicIntegratedFourthMoment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
