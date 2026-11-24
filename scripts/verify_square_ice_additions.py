@@ -492,6 +492,14 @@ AUDITS = [
     "TiledCorrectorQjumpChangingFieldStatisticsAudit.lean",
     "QuenchedJ1BoundedLawAudit.lean",
     "ReversibleSourceSpectralFloorAudit.lean",
+    "BoundaryInsertionOuterMomentGeneralZeroAdjacentAudit.lean",
+    "JointCorrectedNaturalMartingaleAudit.lean",
+    "FullPlaneActualGeometryAudit.lean",
+    "ReversibleSourceLargeMassFloorAudit.lean",
+    "ActualCylinderRadiusMomentsAudit.lean",
+    "DeterministicTimePredictableOccupationAudit.lean",
+    "TiledCorrectorPaperScaleSummabilityAudit.lean",
+    "NormalizedMaximalSquaredJumpAudit.lean",
     "IntegratedAudit.lean",
 ]
 env = os.environ.copy()

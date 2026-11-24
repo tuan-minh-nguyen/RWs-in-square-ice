@@ -1,0 +1,286 @@
+realizedPhysicalJumpBracketDensity : InfiniteVolume.Axis →
+  BoundedObservable → Environment → InfiniteVolume.Lattice → NNReal → RealTimeCountDeconditioning.QuenchedSpace → ℝ
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.realizedPhysicalJumpBracketDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+predictableCurrentJumpPhysicalBracketOccupation : InfiniteVolume.Axis →
+  BoundedObservable → Environment → InfiniteVolume.Lattice → NNReal → RealTimeCountDeconditioning.QuenchedSpace → ℝ
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.predictableCurrentJumpPhysicalBracketOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+realizedPhysicalJumpBracketDensity_eq_of_mem_goodStratum : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal} {k : ℕ}
+  {z : RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ RealTimeCountDeconditioning.goodRealTimeStratum s k →
+    realizedPhysicalJumpBracketDensity i F ω start s z =
+      PhysicalOccupationBracket.physicalJumpBracketDensity i F ω start k z
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.realizedPhysicalJumpBracketDensity_eq_of_mem_goodStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+predictableCurrentJumpPhysicalBracketOccupation_eq_of_mem_goodStratum : ∀ (i : InfiniteVolume.Axis)
+  (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal} {k : ℕ}
+  {z : RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ RealTimeCountDeconditioning.goodRealTimeStratum s k →
+    predictableCurrentJumpPhysicalBracketOccupation i F ω start s z =
+      1 / 2 * PhysicalOccupationBracket.physicalJumpBracketDensity i F ω start k z
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.predictableCurrentJumpPhysicalBracketOccupation_eq_of_mem_goodStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+currentJumpPhysicalBracketOccupation_eq_overshoot_mul_density_of_mem_goodStratum : ∀ (i : InfiniteVolume.Axis)
+  (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal} {k : ℕ}
+  {z : RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ RealTimeCountDeconditioning.goodRealTimeStratum s k →
+    DeterministicTimePhysicalOccupation.currentJumpPhysicalBracketOccupation i F ω start s z =
+      DeterministicTime.quenchedOvershoot (↑s) k z *
+        PhysicalOccupationBracket.physicalJumpBracketDensity i F ω start k z
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.currentJumpPhysicalBracketOccupation_eq_overshoot_mul_density_of_mem_goodStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+realTimePastPhysicalDensity : InfiniteVolume.Axis →
+  BoundedObservable →
+    Environment → InfiniteVolume.Lattice → {a : ℕ} → (↥(Finset.range (a + 1)) → ℝ) × (↥(Finset.Iic a) → Choice) → ℝ
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.realTimePastPhysicalDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+measurable_realTimePastPhysicalDensity : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (a : ℕ), Measurable (realTimePastPhysicalDensity i F ω start)
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.measurable_realTimePastPhysicalDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+realTimePastPhysicalDensity_realTimePast : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (a : ℕ) (z : RealTimeCountDeconditioning.QuenchedSpace),
+  realTimePastPhysicalDensity i F ω start (RealTimeStrongMarkov.realTimePast a z) =
+    PhysicalOccupationBracket.physicalJumpBracketDensity i F ω start (a + 1) z
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.realTimePastPhysicalDensity_realTimePast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+realTimeOvershootDensityProduct : InfiniteVolume.Axis →
+  BoundedObservable →
+    Environment →
+      InfiniteVolume.Lattice → {a : ℕ} → ((↥(Finset.range (a + 1)) → ℝ) × (↥(Finset.Iic a) → Choice)) × ℝ × Choice → ℝ
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.realTimeOvershootDensityProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+stronglyMeasurable_realTimeOvershootDensityProduct : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {a : ℕ},
+  MeasureTheory.StronglyMeasurable (realTimeOvershootDensityProduct i F ω start)
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.stronglyMeasurable_realTimeOvershootDensityProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+realTimeOvershootDensityProduct_apply : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {s : ℝ} (a : ℕ) (z : RealTimeCountDeconditioning.QuenchedSpace),
+  realTimeOvershootDensityProduct i F ω start
+      (RealTimeStrongMarkov.realTimePast a z, RealTimeStrongMarkov.realTimeNext s a z) =
+    DeterministicTime.quenchedOvershoot s (a + 1) z *
+      PhysicalOccupationBracket.physicalJumpBracketDensity i F ω start (a + 1) z
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.realTimeOvershootDensityProduct_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_realTimeOvershootDensityProduct : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {a : ℕ} (p : (↥(Finset.range (a + 1)) → ℝ) × (↥(Finset.Iic a) → Choice)),
+  ∫ (y : ℝ × Choice),
+      realTimeOvershootDensityProduct i F ω start (p, y) ∂(RealTimeStrongMarkov.realTimeNextKernel ω start a) p =
+    1 / 2 * realTimePastPhysicalDensity i F ω start p
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.integral_realTimeOvershootDensityProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+stronglyMeasurable_physicalJumpBracketDensity_stratumPast : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (k : ℕ),
+  MeasureTheory.StronglyMeasurable (PhysicalOccupationBracket.physicalJumpBracketDensity i F ω start k)
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.stronglyMeasurable_physicalJumpBracketDensity_stratumPast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+measurable_realizedPhysicalJumpBracketDensity : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (s : NNReal), Measurable (realizedPhysicalJumpBracketDensity i F ω start s)
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.measurable_realizedPhysicalJumpBracketDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+measurable_predictableCurrentJumpPhysicalBracketOccupation : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (s : NNReal),
+  Measurable (predictableCurrentJumpPhysicalBracketOccupation i F ω start s)
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.measurable_predictableCurrentJumpPhysicalBracketOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+measurable_predictableCurrentJumpPhysicalBracketOccupation_preStopping : ∀ (i : InfiniteVolume.Axis)
+  (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) (s : NNReal),
+  Measurable (predictableCurrentJumpPhysicalBracketOccupation i F ω start s)
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.measurable_predictableCurrentJumpPhysicalBracketOccupation_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+realizedPhysicalJumpBracketDensity_nonneg : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (s : NNReal) (z : RealTimeCountDeconditioning.QuenchedSpace),
+  0 ≤ realizedPhysicalJumpBracketDensity i F ω start s z
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.realizedPhysicalJumpBracketDensity_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_realizedPhysicalJumpBracketDensity_le : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (s : NNReal) (z : RealTimeCountDeconditioning.QuenchedSpace),
+  ‖realizedPhysicalJumpBracketDensity i F ω start s z‖ ≤
+    2 * CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.norm_realizedPhysicalJumpBracketDensity_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_predictableCurrentJumpPhysicalBracketOccupation : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (s : NNReal),
+  MeasureTheory.Integrable (predictableCurrentJumpPhysicalBracketOccupation i F ω start s)
+    (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.integrable_predictableCurrentJumpPhysicalBracketOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_overshoot_mul_density_cond : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      MeasureTheory.Integrable
+        (fun z =>
+          DeterministicTime.quenchedOvershoot (↑s) k z *
+            PhysicalOccupationBracket.physicalJumpBracketDensity i F ω start k z)
+        (independentQuenchedLaw ω start)[|DeterministicTime.quenchedStraddle (↑s) k]
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.integrable_overshoot_mul_density_cond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+condExp_overshoot_mul_density_stratum : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (k : ℕ),
+      (independentQuenchedLaw ω start)[|DeterministicTime.quenchedStraddle (↑s) k][fun z =>
+          DeterministicTime.quenchedOvershoot (↑s) k z *
+            PhysicalOccupationBracket.physicalJumpBracketDensity i F ω start k z |
+          RealTimeCountDeconditioning.realTimeStratumPast
+            k] =ᵐ[(independentQuenchedLaw ω start)[|DeterministicTime.quenchedStraddle (↑s) k]]
+        fun z => 1 / 2 * PhysicalOccupationBracket.physicalJumpBracketDensity i F ω start k z
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.condExp_overshoot_mul_density_stratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+setIntegral_quenchedStraddle_inter_eq_measureReal_mul_cond_real : ∀ (ω : Environment) (start : InfiniteVolume.Lattice)
+  (s : NNReal) (k : ℕ) (B : Set RealTimeCountDeconditioning.QuenchedSpace),
+  MeasurableSet B →
+    ∀ (f : RealTimeCountDeconditioning.QuenchedSpace → ℝ),
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)) in DeterministicTime.quenchedStraddle (↑s) k ∩ B,
+          f z ∂independentQuenchedLaw ω start =
+        (independentQuenchedLaw ω start).real (DeterministicTime.quenchedStraddle (↑s) k) •
+          ∫ (z : RateTwoClockSpace × (ℕ → Choice)) in B,
+            f z ∂(independentQuenchedLaw ω start)[|DeterministicTime.quenchedStraddle (↑s) k]
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.setIntegral_quenchedStraddle_inter_eq_measureReal_mul_cond_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+setIntegral_predictable_eq_current_on_goodStratum : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ {A : Set RealTimeCountDeconditioning.QuenchedSpace},
+      MeasurableSet A →
+        ∀ (k : ℕ),
+          ∫ (z : RateTwoClockSpace × (ℕ → Choice)) in A ∩ RealTimeCountDeconditioning.goodRealTimeStratum s k,
+              predictableCurrentJumpPhysicalBracketOccupation i F ω start s z ∂independentQuenchedLaw ω start =
+            ∫ (z : RateTwoClockSpace × (ℕ → Choice)) in A ∩ RealTimeCountDeconditioning.goodRealTimeStratum s k,
+              DeterministicTimePhysicalOccupation.currentJumpPhysicalBracketOccupation i F ω start s
+                z ∂independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.setIntegral_predictable_eq_current_on_goodStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+setIntegral_predictable_eq_current_of_preStopping : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ {A : Set RealTimeCountDeconditioning.QuenchedSpace},
+      MeasurableSet A →
+        ∫ (z : RateTwoClockSpace × (ℕ → Choice)) in A,
+            predictableCurrentJumpPhysicalBracketOccupation i F ω start s z ∂independentQuenchedLaw ω start =
+          ∫ (z : RateTwoClockSpace × (ℕ → Choice)) in A,
+            DeterministicTimePhysicalOccupation.currentJumpPhysicalBracketOccupation i F ω start s
+              z ∂independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.setIntegral_predictable_eq_current_of_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+condExp_currentJumpPhysicalBracketOccupation_preStopping : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    (independentQuenchedLaw ω
+          start)[DeterministicTimePhysicalOccupation.currentJumpPhysicalBracketOccupation i F ω start s |
+        RealTimeCountDeconditioning.realTimePreStoppingMeasurableSpace s] =ᵐ[independentQuenchedLaw ω start]
+      predictableCurrentJumpPhysicalBracketOccupation i F ω start s
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.condExp_currentJumpPhysicalBracketOccupation_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+condExp_const_mul_currentJumpPhysicalBracketOccupation_preStopping : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (c : ℝ),
+      (independentQuenchedLaw ω start)[fun z =>
+          c * DeterministicTimePhysicalOccupation.currentJumpPhysicalBracketOccupation i F ω start s z |
+          RealTimeCountDeconditioning.realTimePreStoppingMeasurableSpace s] =ᵐ[independentQuenchedLaw ω start]
+        fun z => c * predictableCurrentJumpPhysicalBracketOccupation i F ω start s z
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.condExp_const_mul_currentJumpPhysicalBracketOccupation_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+currentJumpPhysicalBracketOccupationConditionalDefect : InfiniteVolume.Axis →
+  BoundedObservable → Environment → InfiniteVolume.Lattice → NNReal → RealTimeCountDeconditioning.QuenchedSpace → ℝ
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.currentJumpPhysicalBracketOccupationConditionalDefect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+condExp_currentJumpPhysicalBracketOccupationConditionalDefect : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    (independentQuenchedLaw ω start)[currentJumpPhysicalBracketOccupationConditionalDefect i F ω start s |
+        RealTimeCountDeconditioning.realTimePreStoppingMeasurableSpace s] =ᵐ[independentQuenchedLaw ω start]
+      0
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.condExp_currentJumpPhysicalBracketOccupationConditionalDefect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_currentJumpPhysicalBracketOccupation_eq_predictable : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+        DeterministicTimePhysicalOccupation.currentJumpPhysicalBracketOccupation i F ω start s
+          z ∂independentQuenchedLaw ω start =
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+        predictableCurrentJumpPhysicalBracketOccupation i F ω start s z ∂independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.integral_currentJumpPhysicalBracketOccupation_eq_predictable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_predictableCurrentJumpPhysicalBracketOccupation_eq_half_density : ∀ (i : InfiniteVolume.Axis)
+  (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) (s : NNReal),
+  ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+      predictableCurrentJumpPhysicalBracketOccupation i F ω start s z ∂independentQuenchedLaw ω start =
+    1 / 2 *
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+        realizedPhysicalJumpBracketDensity i F ω start s z ∂independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.integral_predictableCurrentJumpPhysicalBracketOccupation_eq_half_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_normSq_realizedContinuousCorrectedProcess_eq_fixedTime_occupation_add_predictable_add_residue : ∀
+  (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+        Complex.normSq
+          (continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑s) ∂independentQuenchedLaw ω start =
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+            DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s
+              z ∂independentQuenchedLaw ω start +
+          ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+            predictableCurrentJumpPhysicalBracketOccupation i F ω start s z ∂independentQuenchedLaw ω start +
+        ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+          CompletedArrival.OptionalL2.unfinishedSecondMomentResidue
+            (MeasureTheory.stoppedValue (completedJumpRawProcess i F ω start) (CompletedArrival.firstArrivalAfter ↑s) z)
+            (DeterministicTime.realizedUnfinishedCorrection i F ω start s z) ∂independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.integral_normSq_realizedContinuousCorrectedProcess_eq_fixedTime_occupation_add_predictable_add_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_normSq_realizedContinuousCorrectedProcess_eq_fixedTime_occupation_add_half_density_add_residue : ∀
+  (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+        Complex.normSq
+          (continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑s) ∂independentQuenchedLaw ω start =
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+            DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s
+              z ∂independentQuenchedLaw ω start +
+          1 / 2 *
+            ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+              realizedPhysicalJumpBracketDensity i F ω start s z ∂independentQuenchedLaw ω start +
+        ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+          CompletedArrival.OptionalL2.unfinishedSecondMomentResidue
+            (MeasureTheory.stoppedValue (completedJumpRawProcess i F ω start) (CompletedArrival.firstArrivalAfter ↑s) z)
+            (DeterministicTime.realizedUnfinishedCorrection i F ω start s z) ∂independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.DeterministicTimePredictableOccupation.integral_normSq_realizedContinuousCorrectedProcess_eq_fixedTime_occupation_add_half_density_add_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

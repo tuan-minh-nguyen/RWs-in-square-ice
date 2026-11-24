@@ -1,0 +1,219 @@
+SquareIce.ComponentBandBridge.cappedAbsolutePotential : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → ℝ → SquareIce.Environment → ℝ
+SquareIce.ComponentBandBridge.cappedAbsolutePotential_nonneg : ∀ (seed x : SquareIce.InfiniteVolume.Lattice) {K : ℝ},
+  0 ≤ K → ∀ (ω : SquareIce.Environment), 0 ≤ SquareIce.ComponentBandBridge.cappedAbsolutePotential seed x K ω
+SquareIce.ComponentBandBridge.measurable_cappedAbsolutePotential : ∀ (seed x : SquareIce.InfiniteVolume.Lattice)
+  (K : ℝ), Measurable (SquareIce.ComponentBandBridge.cappedAbsolutePotential seed x K)
+SquareIce.ComponentBandBridge.cappedAbsolutePotential_le_cappedRadius : ∀ (seed x : SquareIce.InfiniteVolume.Lattice)
+  {K : ℝ},
+  0 ≤ K →
+    ∀ (ω : SquareIce.Environment),
+      SquareIce.ComponentBandBridge.cappedAbsolutePotential seed x K ω ≤
+        SquareIce.ComponentBandBridge.cappedComponentRadius seed K ω
+SquareIce.ComponentBandBridge.cappedAbsolutePotential_le : ∀ (seed x : SquareIce.InfiniteVolume.Lattice) {K : ℝ},
+  0 ≤ K → ∀ (ω : SquareIce.Environment), SquareIce.ComponentBandBridge.cappedAbsolutePotential seed x K ω ≤ K
+@SquareIce.ComponentBandBridge.integrable_cappedAbsolutePotential_pow : ∀
+  {μ : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsProbabilityMeasure μ]
+  (seed x : SquareIce.InfiniteVolume.Lattice) (N p : ℕ),
+  MeasureTheory.Integrable (fun ω => SquareIce.ComponentBandBridge.cappedAbsolutePotential seed x (2 ^ N) ω ^ p) μ
+@SquareIce.ComponentBandBridge.integrable_cappedComponentRadius_pow : ∀
+  {μ : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsProbabilityMeasure μ]
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (N p : ℕ),
+      MeasureTheory.Integrable (fun ω => SquareIce.ComponentBandBridge.cappedComponentRadius seed (2 ^ N) ω ^ p) μ
+@SquareIce.ComponentBandBridge.integral_cappedRadius_pow_le_tsum_of_tail : ∀
+  {μ : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsProbabilityMeasure μ]
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          ↑p < β →
+            (∀ L ≥ 1, μ (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+              ∀ (N : ℕ),
+                ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.cappedComponentRadius seed (2 ^ N) ω ^ p ∂μ ≤
+                  1 + ∑' (n : ℕ), C * 2 ^ ((n + 1) * p) * (2 ^ n) ^ (-β)
+@SquareIce.ComponentBandBridge.integral_cappedAbsolutePotential_pow_le_tsum_of_large_tail : ∀
+  {μ : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsProbabilityMeasure μ]
+  (seed x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          ↑p < β →
+            (∀ L ≥ 64, μ (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+              ∀ (N : ℕ),
+                ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.cappedAbsolutePotential seed x (2 ^ N) ω ^ p ∂μ ≤
+                  1 + ∑' (n : ℕ), (C + 64 ^ β) * 2 ^ ((n + 1) * p) * (2 ^ n) ^ (-β)
+@SquareIce.ComponentBandBridge.lintegral_abs_componentPotentialOrZero_pow_lt_top_of_large_tail : ∀
+  {μ : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsProbabilityMeasure μ]
+  (seed x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          ↑p < β →
+            (∀ L ≥ 64, μ (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+              ∫⁻ (ω : SquareIce.Environment),
+                  ENNReal.ofReal
+                    (|↑(SquareIce.ComponentBandBridge.componentPotentialOrZero (SquareIce.normalizedHeight ω) seed x)| ^
+                      p) ∂μ <
+                ⊤
+@SquareIce.ComponentBandBridge.integrable_abs_componentPotentialOrZero_pow_of_large_tail : ∀
+  {μ : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsProbabilityMeasure μ]
+  (seed x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          ↑p < β →
+            (∀ L ≥ 64, μ (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+              MeasureTheory.Integrable
+                (fun ω =>
+                  |↑(SquareIce.ComponentBandBridge.componentPotentialOrZero (SquareIce.normalizedHeight ω) seed x)| ^ p)
+                μ
+@SquareIce.ComponentBandBridge.memLp_componentPotentialOrZero_of_large_tail : ∀
+  {μ : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsProbabilityMeasure μ]
+  (seed x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          0 < p →
+            ↑p < β →
+              (∀ L ≥ 64, μ (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+                MeasureTheory.MemLp
+                  (fun ω =>
+                    ↑(SquareIce.ComponentBandBridge.componentPotentialOrZero (SquareIce.normalizedHeight ω) seed x))
+                  (↑p) μ
+@SquareIce.ComponentBandBridge.memLp_abs_componentPotentialOrZero_of_large_tail : ∀
+  {μ : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsProbabilityMeasure μ]
+  (seed x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          0 < p →
+            ↑p < β →
+              (∀ L ≥ 64, μ (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+                MeasureTheory.MemLp
+                  (fun ω =>
+                    |↑(SquareIce.ComponentBandBridge.componentPotentialOrZero (SquareIce.normalizedHeight ω) seed x)|)
+                  (↑p) μ
+@SquareIce.ComponentBandBridge.AEActualBandData.memLp_cylinderDominant_of_large_tail : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (C β : ℝ),
+  0 ≤ C →
+    ∀ (p : ℕ),
+      0 < p →
+        ↑p < β →
+          (∀ (i : ι),
+              ∀ L ≥ 64,
+                D.π (SquareIce.ComponentBandBridge.componentRadiusTail (B.seed i) L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+            ∀ (s : Finset ι) (x : SquareIce.InfiniteVolume.Lattice),
+              MeasureTheory.MemLp (B.cylinderDominant s x) (↑p)
+                (SquareIce.ComponentBandBridge.environmentCylinderMeasure D s)
+@SquareIce.ComponentBandBridge.AEActualBandData.memLp_restrictedDominant_of_large_tail : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (C β : ℝ),
+  0 ≤ C →
+    ∀ (p : ℕ),
+      0 < p →
+        ↑p < β →
+          (∀ (i : ι),
+              ∀ L ≥ 64,
+                D.π (SquareIce.ComponentBandBridge.componentRadiusTail (B.seed i) L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+            ∀ (s : Finset ι) (x : SquareIce.InfiniteVolume.Lattice),
+              MeasureTheory.MemLp (B.restrictedDominant s x) (↑p)
+                (SquareIce.ComponentBandBridge.environmentJointMeasure D ι)
+@SquareIce.ComponentBandBridge.AEActualBandData.memLp_cylinderDominant_two_of_large_tail : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (C β : ℝ),
+  0 ≤ C →
+    2 < β →
+      (∀ (i : ι),
+          ∀ L ≥ 64,
+            D.π (SquareIce.ComponentBandBridge.componentRadiusTail (B.seed i) L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+        ∀ (s : Finset ι) (x : SquareIce.InfiniteVolume.Lattice),
+          MeasureTheory.MemLp (B.cylinderDominant s x) 2 (SquareIce.ComponentBandBridge.environmentCylinderMeasure D s)
+@SquareIce.ComponentBandBridge.AEActualBandData.tendsto_integral_cutoffEnergy_of_large_tail : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (C β : ℝ),
+  0 ≤ C →
+    2 < β →
+      (∀ (i : ι),
+          ∀ L ≥ 64,
+            D.π (SquareIce.ComponentBandBridge.componentRadiusTail (B.seed i) L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+        ∀ (s : Finset ι) (x : SquareIce.InfiniteVolume.Lattice),
+          Filter.Tendsto (fun L => ∫ (ω : SquareIce.Environment), B.cutoffEnergy s L x ω ∂D.π) Filter.atTop
+            (nhds (∫ (ω : SquareIce.Environment), B.fullEnergy s x ω ∂D.π))
+@SquareIce.ComponentBandBridge.AEActualBandData.tendsto_variance_restrictedCutoff_of_large_tail : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [DecidableEq ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (C β : ℝ),
+  0 ≤ C →
+    2 < β →
+      (∀ (i : ι),
+          ∀ L ≥ 64,
+            D.π (SquareIce.ComponentBandBridge.componentRadiusTail (B.seed i) L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+        ∀ (s : Finset ι) (x : SquareIce.InfiniteVolume.Lattice),
+          Filter.Tendsto
+            (fun L =>
+              ProbabilityTheory.variance (B.restrictedCutoff s L x)
+                (SquareIce.ComponentBandBridge.environmentJointMeasure D ι))
+            Filter.atTop
+            (nhds
+              (ProbabilityTheory.variance (B.restrictedFull s x)
+                (SquareIce.ComponentBandBridge.environmentJointMeasure D ι)))
+'SquareIce.ComponentBandBridge.cappedAbsolutePotential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.cappedAbsolutePotential_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.measurable_cappedAbsolutePotential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.cappedAbsolutePotential_le_cappedRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.cappedAbsolutePotential_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.integrable_cappedAbsolutePotential_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.integrable_cappedComponentRadius_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.integral_cappedRadius_pow_le_tsum_of_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.integral_cappedAbsolutePotential_pow_le_tsum_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.lintegral_abs_componentPotentialOrZero_pow_lt_top_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.integrable_abs_componentPotentialOrZero_pow_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.memLp_componentPotentialOrZero_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.memLp_abs_componentPotentialOrZero_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.memLp_cylinderDominant_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.memLp_restrictedDominant_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.memLp_cylinderDominant_two_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.tendsto_integral_cutoffEnergy_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.tendsto_variance_restrictedCutoff_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

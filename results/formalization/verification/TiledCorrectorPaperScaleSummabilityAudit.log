@@ -1,0 +1,69 @@
+SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio : (ℕ → ℝ) → (ℝ → ℝ) → ℕ → ℝ
+'SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio_eq : ∀ (sCell : ℕ → ℝ) (sbar : ℝ → ℝ),
+  (∀ (n : ℕ), 0 < sbar √(2 ^ n)) →
+    ∀ (n : ℕ), SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio sCell sbar n = sCell n / sbar √(2 ^ n)
+'SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.exists_paper_amplitude_scale_comparison : ∀ (sCell : ℕ → ℝ) (sbar : ℝ → ℝ),
+  (∀ (n : ℕ), 0 ≤ sCell n) →
+    (∀ (n : ℕ), 0 < sbar √(2 ^ n)) →
+      Filter.Tendsto (SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio sCell sbar) Filter.atTop (nhds 1) →
+        ∃ Cscale, ∀ (n : ℕ), sCell n ^ 2 ≤ Cscale * sbar √(2 ^ n) ^ 2
+'SquareIce.FullPlaneWalk.exists_paper_amplitude_scale_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.summable_one_div_nat_add_one_pow : ∀ {k : ℕ}, 1 < k → Summable fun n => 1 / (↑n + 1) ^ k
+'SquareIce.FullPlaneWalk.summable_one_div_nat_add_one_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.summable_paperQjumpScaleTerm_of_radius_decay : ∀ (N : ℕ → ℕ) (sCell : ℕ → ℝ) (C radiusC : ℝ)
+  (k : ℕ),
+  2 ≤ k →
+    0 ≤ C →
+      0 < radiusC →
+        (∀ (n : ℕ), 0 < sCell n) →
+          (∀ (n : ℕ), ↑(N n) ^ 2 / 2 ^ n ≤ C * (sCell n ^ (2 * (k + 3)))⁻¹) →
+            (∀ (n : ℕ), radiusC * (↑n + 1) ≤ sCell n ^ 2) → Summable fun n => ↑(N n) ^ 2 * sCell n ^ 6 / 2 ^ n
+'SquareIce.FullPlaneWalk.summable_paperQjumpScaleTerm_of_radius_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_of_paperScaleInputs : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (N : ℕ → ℕ) (hN : ∀ (n : ℕ), 0 < N n)
+  (sCell : ℕ → ℝ) (sbar : ℝ → ℝ) (C radiusC : ℝ) (k : ℕ) (K : ℝ),
+  2 ≤ k →
+    0 ≤ K →
+      0 ≤ C →
+        0 < radiusC →
+          (∀ (n : ℕ), 0 < sCell n) →
+            (∀ (n : ℕ), 0 < sbar √(2 ^ n)) →
+              (∀ (n : ℕ),
+                  SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n)
+                      (SquareIce.CelisoReflection.GridTranspose.squareRect (N n) ⋯) 1 ⋯ 0
+                      (sCell n • EuclideanSpace.single 0 1) ≤
+                    K * ↑(N n) ^ 2 * sCell n ^ 8) →
+                (∀ (n : ℕ),
+                    SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n)
+                        (SquareIce.CelisoReflection.GridTranspose.squareRect (N n) ⋯) 1 ⋯ 1
+                        (sCell n • EuclideanSpace.single 1 1) ≤
+                      K * ↑(N n) ^ 2 * sCell n ^ 8) →
+                  ∀ (start : SquareIce.InfiniteVolume.Lattice) {m : ℝ},
+                    0 ≤ m →
+                      Filter.Tendsto (SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio sCell sbar) Filter.atTop
+                          (nhds 1) →
+                        (∀ (n : ℕ), ↑(N n) ^ 2 / 2 ^ n ≤ C * (sCell n ^ (2 * (k + 3)))⁻¹) →
+                          (∀ (n : ℕ), radiusC * (↑n + 1) ≤ sCell n ^ 2) →
+                            ∃ Cscale,
+                              Summable
+                                  (SquareIce.FullPlaneWalk.dyadicChangingFieldCoordinateCorrectedFourthJumpError D G
+                                    (fun n => SquareIce.CelisoReflection.GridTranspose.squareRect (N n) ⋯) (fun x => 1)
+                                    ⋯ (fun n => sCell n • EuclideanSpace.single 0 1)
+                                    (fun n => sCell n • EuclideanSpace.single 1 1) start (fun n => sbar √(2 ^ n)) m) ∧
+                                ∑' (n : ℕ),
+                                    SquareIce.FullPlaneWalk.dyadicChangingFieldCoordinateCorrectedFourthJumpError D G
+                                      (fun n => SquareIce.CelisoReflection.GridTranspose.squareRect (N n) ⋯)
+                                      (fun x => 1) ⋯ (fun n => sCell n • EuclideanSpace.single 0 1)
+                                      (fun n => sCell n • EuclideanSpace.single 1 1) start (fun n => sbar √(2 ^ n)) m
+                                      n ≤
+                                  16 * m * K * Cscale * ∑' (n : ℕ), ↑(N n) ^ 2 * sCell n ^ 6 / 2 ^ n
+'SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_of_paperScaleInputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

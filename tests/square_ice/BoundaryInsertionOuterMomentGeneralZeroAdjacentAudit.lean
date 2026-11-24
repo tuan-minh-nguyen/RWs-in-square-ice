@@ -1,0 +1,59 @@
+import SquareIce.TorusLimit.BoundaryInsertionOuterMomentGeneralZeroAdjacent
+
+namespace SquareIce.TorusLimit.GeneralZeroAdjacent
+
+#check @positiveBoundaryHeightRestrict
+#print axioms positiveBoundaryHeightRestrict
+
+#check @positiveBoundaryHeightAverage_eq_zero_of_isEmpty
+#print axioms positiveBoundaryHeightAverage_eq_zero_of_isEmpty
+
+#check @positiveBoundaryHeightAverage_nonneg
+#print axioms positiveBoundaryHeightAverage_nonneg
+
+#check @positiveBoundaryHeightAverage_differenceSq_nonneg
+#print axioms positiveBoundaryHeightAverage_differenceSq_nonneg
+
+#check @abs_torusHeightAt_adj
+#print axioms abs_torusHeightAt_adj
+
+#check @boundaryHeightDifferenceSq_eq_one_of_adj
+#print axioms boundaryHeightDifferenceSq_eq_one_of_adj
+
+#check @positiveBoundaryHeightAverage_eq_one_of_adj
+#print axioms positiveBoundaryHeightAverage_eq_one_of_adj
+
+#check @positiveBoundaryHeightAverage_doubleWiring_le_old_of_adj
+#print axioms positiveBoundaryHeightAverage_doubleWiring_le_old_of_adj
+
+#check @positiveBoundaryHeightAverage_doubleWiring_eq_old_iff_nonempty_of_adj
+#print axioms positiveBoundaryHeightAverage_doubleWiring_eq_old_iff_nonempty_of_adj
+
+#check @positiveBoundaryHeightAverage_doubleWiring_lt_old_of_adj_of_isEmpty
+#print axioms positiveBoundaryHeightAverage_doubleWiring_lt_old_of_adj_of_isEmpty
+
+#check @torusHeightAt_normalizedOrigin
+#print axioms torusHeightAt_normalizedOrigin
+
+#check @isEmpty_positiveBoundaryHeight_doubleWiring_left_origin
+#print axioms isEmpty_positiveBoundaryHeight_doubleWiring_left_origin
+
+#check @isEmpty_positiveBoundaryHeight_doubleWiring_right_origin
+#print axioms isEmpty_positiveBoundaryHeight_doubleWiring_right_origin
+
+#check @positiveBoundaryHeightAverage_doubleWiring_le_old_of_left_origin
+#print axioms positiveBoundaryHeightAverage_doubleWiring_le_old_of_left_origin
+
+#check @positiveBoundaryHeightAverage_doubleWiring_le_old_of_right_origin
+#print axioms positiveBoundaryHeightAverage_doubleWiring_le_old_of_right_origin
+
+#check @boundaryHeightDifferenceSq_self
+#print axioms boundaryHeightDifferenceSq_self
+
+#check @positiveBoundaryHeightAverage_self
+#print axioms positiveBoundaryHeightAverage_self
+
+#check @positiveBoundaryHeightAverage_doubleWiring_eq_old_self
+#print axioms positiveBoundaryHeightAverage_doubleWiring_eq_old_self
+
+end SquareIce.TorusLimit.GeneralZeroAdjacent

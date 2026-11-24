@@ -1,0 +1,19 @@
+import SquareIce.Probability.TiledCorrectorPaperScaleSummability
+
+#check @SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio
+#print axioms SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio
+
+#check @SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio_eq
+#print axioms SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio_eq
+
+#check @SquareIce.FullPlaneWalk.exists_paper_amplitude_scale_comparison
+#print axioms SquareIce.FullPlaneWalk.exists_paper_amplitude_scale_comparison
+
+#check @SquareIce.FullPlaneWalk.summable_one_div_nat_add_one_pow
+#print axioms SquareIce.FullPlaneWalk.summable_one_div_nat_add_one_pow
+
+#check @SquareIce.FullPlaneWalk.summable_paperQjumpScaleTerm_of_radius_decay
+#print axioms SquareIce.FullPlaneWalk.summable_paperQjumpScaleTerm_of_radius_decay
+
+#check @SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_of_paperScaleInputs
+#print axioms SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_of_paperScaleInputs

@@ -245,3 +245,17 @@ physical nonzero source and logarithmic response remain open.
 [Wave 62](WAVE62.md) verifies **634 modules / 431 audits**, with 204 new full
 declaration audits. Both faithful targets remain unproved.
 
+**Status correction after Wave 63.** The actual two-axis corrected vector has
+a common natural-filtration martingale and exact mixed Hermitian moments; the
+off-diagonal increment remains to be normalized and identified. Current
+occupation has a conditional mean one-half times outgoing physical density at
+positive times. Marked components have simultaneous AE finiteness and literal
+geometry, with tail-dependent finite-cylinder Lp and variance limits. The non-
+vacuous but radius-tail, sharp-moment and positivity inputs remain necessary:
+large-mass periodic source positivity does not give the full-plane log window,
+and general old-law comparison is proved only for adjacent, origin and diagonal
+pairs. Maximal-jump and scalar-scale estimates do not yet establish commuting
+brackets, changing-cutoff corrector estimates or tightness/FCLT.
+[Wave 63](WAVE63.md) verifies **642 modules / 439 audits**, including 159 new
+full declaration audits. Both faithful targets remain unproved.
+

@@ -230,3 +230,51 @@ arithmetic and structural duplicate-free enumeration, not `native_decide`.
 The correlated gaps remain genuine: full-plane mode nondegeneracy, actual
 cutoff/moment inputs, normalized two-time brackets, tightness and final qip/
 moment assembly. No external body was used to assert them.
+
+## Wave 63: joint filtrations, scale series and tail-to-moment transfer
+
+The joint two-axis and predictable-occupation work used pinned Mathlib proof
+bodies for conditional-expectation tower/pull-out, complex-coordinate transport,
+Borel `WithLp` integration, residual product measures and exponential moments.
+The $L^2$-product and mixed Hermitian increment remain explicit. Atlas exponential
+moments were inspected only as documentation for $E[X]=r^{-1}$, with its source
+notice retained; the candidate consumes the separately pinned root rate-two
+result. No external square-ice martingale or covariation theorem is inferred.
+
+The simultaneous marked geometry uses complete public bodies for countable AE
+intersection, arbitrary-index projective products and map restriction. These
+validate simultaneous marked finiteness and exact sign-cylinder transport, not
+physical DKKLM/Gibbs geometry or sign alternation. The old `ActualBandData` variant
+remains excluded by the actual infinite-component counterexample.
+
+The radius-moment construction uses complete public monotone-convergence,
+`MemLp` finite-sum, product projection, measure-preserving composition and
+`integrable_norm_rpow_iff` bodies. The square-ice work itself handles finite-
+component potential bounds, zero-on-infinite and a strict $0<p<\beta$ radius
+tail. No public DKKLM tail, endpoint moment, DCHLRR bound or infinite-family
+moment is supplied.
+
+For large-mass source windowing, `scottnarmstrong/MarkovProcess` at
+`666cda029098a1106914fc9fa7abd1727573284a` supplied contractive-resolvent
+normalization bodies, while `nitromannitol/Lattice-Probability` at
+`0b6994229ccf31047ae7b654ecbec59496594700` supplied the coercive/skew context.
+The new direct source-norm and threshold estimates were elaborated natively,
+and an actual $3\times3$ band proves the skew drift. These sources do not transport
+nonvanishing through a balanced-torus limit or yield the large-/small-mass log law.
+
+The scalar scale package uses pinned Cauchy--Schlömilch condensation and index
+reindexing for $p$-series, plus bounded-range-of-a-convergent-sequence proofs.
+Those ratios and exact series inputs are used only under the stated sharp cell
+moments. Continued affine-minimization review from `scottnarmstrong/CoarseGraining`
+at `310d1a6bab3ba2d398cdaffec32f3c9d4b5a24be` explains only the earlier constant
+competitor, not the actual nonconstant changing-cutoff field, Moser iteration,
+or DKKLM/DCHLRR estimates.
+
+Finally, finite-expectation conventions and positive-boundary normalization
+were revisited through pinned `Finset.expect` and finite-cardinality bodies:
+`0/0` empty-sector conventions and nonemptiness-dependent constant averages
+are not interchanged. Those mechanisms substantiate adjacent/origin cases, but
+do not supply the nonadjacent covariance. Maximal-jump proofs use finite
+supremum and Bochner $L^1/L^2$ comparisons rather than a Whitt/Freedman or
+tightness assertion. No foreign artifact or unproved model parameter enters
+the integrated root.
