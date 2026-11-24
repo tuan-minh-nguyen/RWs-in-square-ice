@@ -1,0 +1,101 @@
+@gridPredictableQuadraticVariation.{u_1} : {Ω : Type u_1} →
+  {m0 : MeasurableSpace.{u_1} Ω} →
+    MeasureTheory.Measure.{u_1} Ω → MeasureTheory.Filtration.{u_1, 0} ℕ m0 → (ℕ → Ω → ℝ) → ℕ → Ω → ℝ
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.gridPredictableQuadraticVariation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@gridVariationExceeds.{u_1} : {Ω : Type u_1} →
+  {m0 : MeasurableSpace.{u_1} Ω} →
+    {P : MeasureTheory.Measure.{u_1} Ω} →
+      {N : MeasureTheory.Filtration.{u_1, 0} ℕ m0} → {X : ℕ → Ω → ℝ} → ℝ → Ω → WithTop.{0} ℕ
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.gridVariationExceeds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+normalizedContinuousWindowGridRealPath : ℝ →
+  ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) ℂ ℝ →
+    SquareIce.InfiniteVolume.Axis →
+      SquareIce.FullPlaneWalk.BoundedObservable →
+        SquareIce.Environment →
+          SquareIce.InfiniteVolume.Lattice →
+            NNReal → NNReal → ℕ → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℝ
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.normalizedContinuousWindowGridRealPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+normalizedContinuousWindowGridRealPredictableVariation : ℝ →
+  ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) ℂ ℝ →
+    SquareIce.InfiniteVolume.Axis →
+      SquareIce.FullPlaneWalk.BoundedObservable →
+        SquareIce.Environment →
+          SquareIce.InfiniteVolume.Lattice →
+            NNReal → NNReal → ℕ → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℝ
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.normalizedContinuousWindowGridRealPredictableVariation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+martingale_normalizedContinuousWindowGridRealPath : ∀ (a : ℝ)
+  (L : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) ℂ ℝ) (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (s δ : NNReal),
+  MeasureTheory.Martingale.{0, 0, 0} (normalizedContinuousWindowGridRealPath a L i F ω start s δ)
+    (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridFiltration F ω start s δ)
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.martingale_normalizedContinuousWindowGridRealPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+memLp_normalizedContinuousWindowGridRealPath_two : ∀ (a : ℝ)
+  (L : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) ℂ ℝ) (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (s δ : NNReal) (n : ℕ),
+  MeasureTheory.MemLp.{0, 0} (normalizedContinuousWindowGridRealPath a L i F ω start s δ n) 2
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.memLp_normalizedContinuousWindowGridRealPath_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+normalizedContinuousWindowGridRealPath_sub : ∀ (a : ℝ) (L : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) ℂ ℝ)
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s δ : NNReal) (n : ℕ)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  Eq.{1}
+    (HSub.hSub.{0, 0, 0} (normalizedContinuousWindowGridRealPath a L i F ω start s δ (HAdd.hAdd.{0, 0, 0} n 1) z)
+      (normalizedContinuousWindowGridRealPath a L i F ω start s δ n z))
+    (L
+      (HMul.hMul.{0, 0, 0} (Inv.inv.{0} ↑a)
+        (WithLp.ofLp.{0}
+          (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start
+            (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ n)
+            (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ (HAdd.hAdd.{0, 0, 0} n 1)) z)
+          i)))
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.normalizedContinuousWindowGridRealPath_sub' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+integral_sq_stopped_normalizedContinuousWindowGridRealPath_le : ∀ (a : ℝ)
+  (L : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) ℂ ℝ) (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (s δ : NNReal) (M n : ℕ),
+  LE.le.{0}
+    (∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+      HPow.hPow.{0, 0, 0}
+        (MeasureTheory.stoppedProcess.{0, 0, 0} (normalizedContinuousWindowGridRealPath a L i F ω start s δ)
+          (gridVariationExceeds.{0} (HAdd.hAdd.{0, 0, 0} (↑M) 1)) n z)
+        2 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+    (HAdd.hAdd.{0, 0, 0}
+      (∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+        HPow.hPow.{0, 0, 0} (normalizedContinuousWindowGridRealPath a L i F ω start s δ 0 z)
+          2 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+      (HAdd.hAdd.{0, 0, 0} (↑M) 1))
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.integral_sq_stopped_normalizedContinuousWindowGridRealPath_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ae_tendsto_normalizedContinuousWindowGridRealPath_on_finiteVariationEnvelope : ∀ (a : ℝ)
+  (L : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) ℂ ℝ) (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (s δ : NNReal),
+  ∀ᵐ (z :
+    SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+      start,
+    (∃ M, ∀ (n : ℕ), LE.le.{0} (normalizedContinuousWindowGridRealPredictableVariation a L i F ω start s δ n z) ↑M) →
+      ∃ l,
+        Filter.Tendsto.{0, 0} (fun n => normalizedContinuousWindowGridRealPath a L i F ω start s δ n z) Filter.atTop.{0}
+          (nhds.{0} l)
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.ae_tendsto_normalizedContinuousWindowGridRealPath_on_finiteVariationEnvelope' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

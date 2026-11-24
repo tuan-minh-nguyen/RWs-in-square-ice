@@ -252,6 +252,18 @@ bound. None closes the remaining physical logarithmic response, raw/phase
 transference, native slit/scale statistics, first post-splice marginal,
 full-plane DLR, arbitrary random bracket or mesh-uniform tightness gap.
 
+Wave 73 adds exact hitting-fibre corrector budgets, weighted adjacent-scale
+regret, Fubini-free actual sampled-cell coefficient-one return, defect/energy
+caps, finite post-splice coordinate laws and a local graph cutoff step. The
+actual normalized grid's finite conditional-variation envelope yields almost-
+everywhere convergence for a real CLM observation, but no continuous bracket,
+mesh/FCLT or physical covariance limit. The abandoned raw/phase direction was
+not promoted: its completed witness proves sharp reciprocal cutoffs are not
+operator-norm Cauchy, excluding one approximation strategy rather than
+supplying positive raw convergence. None closes the remaining physical
+logarithmic response, slit/scale statistics, original full post-splice law,
+actual future independence, mesh-uniform tightness or final QIP.
+
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the
 holomorphic/two-constants mechanism are natural small candidates. A large

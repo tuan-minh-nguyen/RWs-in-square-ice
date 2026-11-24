@@ -1,0 +1,61 @@
+SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantRateOneOuterErrorBound : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.ComponentBandBridge.BoundedCovariantFaceField →
+    SquareIce.CellGrid.Rect →
+      SquareIce.InfiniteVolume.Lattice →
+        (SquareIce.ComponentBandBridge.ComponentNormalized.gridDatumIndex✝ → ℝ) →
+          SquareIce.ComponentBandBridge.ComponentNormalized.gridDatumIndex✝ →
+            SquareIce.ComponentBandBridge.ComponentNormalized.gridDatumIndex✝ → ℝ
+SquareIce.ComponentBandBridge.ComponentNormalized.normalizedExpectedGridCoarseMatrix_rate_one_entry_norm_sub_one_le_boundedCovariantCellLaw : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (x : SquareIce.InfiniteVolume.Lattice)
+  (w : SquareIce.ComponentBandBridge.ComponentNormalized.gridDatumIndex✝ → ℝ)
+  (i j : SquareIce.ComponentBandBridge.ComponentNormalized.gridDatumIndex✝) {ε : ℝ},
+  (∀ y ∈ SquareIce.Analysis.JoukowskiTwoConstants.focalSlit (8 / 3) (1 / 2),
+      ∀ (hy : 0 < y) (h : U.Face → ℝ),
+        |w i *
+                  SquareIce.FiniteCell.coarseMatrix
+                    (stdOrthonormalBasis ℝ (SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2)))) y hy
+                    (U.streamOperator h) (SquareIce.FiniteCell.Grid.datumConstant U) U.potZero U.solZero i j *
+                w j -
+              1 i j| ≤
+          ε) →
+    ‖(SquareIce.Analysis.NormalizedExpectedCellContinuation.normalizedExpectedGridCoarseMatrix U
+              (SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellLaw D G U x) w 1 -
+            1)
+          i j‖ ≤
+      ε ^ (1 - Real.log 3 / Real.log (7 / 2)) *
+        SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantRateOneOuterErrorBound D G U x w i j ^
+          (Real.log 3 / Real.log (7 / 2))
+SquareIce.ComponentBandBridge.ComponentNormalized.normalizedExpectedGridCoarseMatrix_rate_one_entry_norm_sub_one_le_dyadicNormalizedCellLaw : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ) (U : SquareIce.CellGrid.Rect) (w : SquareIce.ComponentBandBridge.ComponentNormalized.gridDatumIndex✝ → ℝ)
+  (i j : SquareIce.ComponentBandBridge.ComponentNormalized.gridDatumIndex✝) {ε : ℝ},
+  (∀ y ∈ SquareIce.Analysis.JoukowskiTwoConstants.focalSlit (8 / 3) (1 / 2),
+      ∀ (hy : 0 < y) (h : U.Face → ℝ),
+        |w i *
+                  SquareIce.FiniteCell.coarseMatrix
+                    (stdOrthonormalBasis ℝ (SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2)))) y hy
+                    (U.streamOperator h) (SquareIce.FiniteCell.Grid.datumConstant U) U.potZero U.solZero i j *
+                w j -
+              1 i j| ≤
+          ε) →
+    ‖(SquareIce.Analysis.NormalizedExpectedCellContinuation.normalizedExpectedGridCoarseMatrix U
+              (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedCellLaw D hfinite n U) w 1 -
+            1)
+          i j‖ ≤
+      ε ^ (1 - Real.log 3 / Real.log (7 / 2)) *
+        SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantRateOneOuterErrorBound D
+            (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField D hfinite n) U 0 w i j ^
+          (Real.log 3 / Real.log (7 / 2))
+'SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantRateOneOuterErrorBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.normalizedExpectedGridCoarseMatrix_rate_one_entry_norm_sub_one_le_boundedCovariantCellLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.normalizedExpectedGridCoarseMatrix_rate_one_entry_norm_sub_one_le_dyadicNormalizedCellLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

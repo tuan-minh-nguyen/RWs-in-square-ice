@@ -726,3 +726,42 @@ Gibbs, Lattice-Probability and harmonic-analysis proof bodies. Any actual
 argument was freshly re-elaborated locally; all unrelated source inspection
 remains explicitly labelled inspection-only. The eight Wave 72 exports use
 only the standard logical axioms, with boundaries in `WAVE72.md`.
+
+## Wave 73: stopping, finite Gibbs and cutoff reviews
+
+At `facebookresearch/atlas-lean` PR 380 the finite predictable-variation
+stopping proof was read at `99015e812c8e83220704d76859a416a3ff6b1e47`, Lean
+4.35.0. Its separate usage restriction followed by Apache-2.0 text is recorded.
+Mathematical stopping/energy-review did not create an external bracket theorem
+or a copied dependency. The native real-time-grid theorem and its finite-time
+`L²`, truncated-energy and uniform-integrability proofs were locally elaborated.
+
+`mrdouglasny/lgt` at `b8793ccf6a51e00e9e2b1685ba191b8626e37137`, Lean 4.30.0,
+Apache-2.0, provided inspection of exact finite-link gluing, product/Haar
+integrals, normalized conditional measures and exterior support. These are not
+full-plane square-ice DLR, sign law or open support. TauCeti PR 2685 was inspected
+as a roadmap with explicit `sorry` heads and FCLT out of scope, not as a source
+theorem. TauCeti PR 42083 at `375a276f19e26ebb0c67add274ba390e221b3d9c`, Lean
+4.37.0-rc1, Apache-2.0, supplied inspection of continuous either-sign mass
+Caccioppoli/local boundedness. Its assumptions and geometry do not transfer to
+the discrete graph, and its PR was closed/unmerged when checked. All relevant
+native proofs use pinned Mathlib APIs or independently proved finite formulas.
+No external artifact or new named target hypothesis was imported.
+
+The abandoned raw/phase candidate was corrected in scope by its own
+counterexample: operator-norm cutoff convergence is false, not an unresolved
+positivity condition. The completed two-theorem obstruction is native; the
+unfinished raw bridge is not counted as progress. This avoids treating the
+scalar bounded-energy sheet estimates as an operator-norm Cauchy statement.
+
+During integration, `TBUGTB/brownian-motion` at
+`4b4a72c5ef0048f3cf804407886b9c782c8b5a0d`, Lean 4.30.0-rc1, Apache-2.0,
+was also reviewed for a subsequent Brownian-law direction. Its
+`BrownianMotion/Gaussian/BrownianMotion.lean` body constructs `brownian` and
+`wienerMeasure`, proves finite marginal Gaussian laws and uncurry measurability,
+and places the Brownian continuous path in a measurable space of continuous
+functions. Other files in that checkout contain unfinished stochastic-integral
+and capacity proofs, so there is no repository-wide completeness claim. Most
+importantly this construction is not a martingale FCLT, J1-tightness theorem,
+normalized continuous bracket or square-ice identification. It is inspection
+provenance only, not a newly imported dependency.

@@ -543,3 +543,26 @@ post-splice random marginal and global mixing, full-plane DLR/DKKLM/open support
 arbitrary continuous-time random brackets, growing-grid Aldous/tightness, final
 FCLT/J1 assembly, and both literal targets. No solved board or count discharges
 those obligations.
+
+**Status correction after Wave 73.** Seven accepted `smwva1qxe` modules and one
+coordinator-reviewed counterexample are integrated: **725 modules / 521 audits /
+654 aggregate imports**, **55 new declarations**, **8,844 log-level permitted
+axiom groups**, **43 axiom-free declarations**, and **917 artifacts**. Stopped
+correctors have an exact first-bridge budget, adjacent dyadic-cell energies have
+a weighted shifted-regret bound, and actual sampled-cell coefficient-one return
+no longer assumes rectangle Fubini. The response defect satisfies `λg≤R` and
+has a coercive finite-window energy cap. Explicit post-splice centre and exterior
+coordinate laws are proved. The joined graph has cutoff localization and an
+exact ordinary-Dirichlet/half-power dictionary. Actual real-time-grid real
+observations have stopped second-moment control and convergence on their finite
+conditional-variation envelope. Finally, separated phased unit blocks prove
+the sharp reciprocal cutoffs are not operator-norm Cauchy.
+
+These results do not make that envelope nonzero or continuous, do not remove
+the mesh loss without actual future/path independence, and do not prove positive
+raw/phase convergence. The retained comparable-defect, pointwise focal-slit,
+`hfinite`, graph-source and finite-loop hypotheses remain explicit. Original
+full post-splice output laws, physical logarithmic response, native slit and
+scale estimates, genuine all-time normalized brackets and tightness, and both
+literal `qip` and `MainMomentStatement` remain open. One board direction ended
+without a solution; its unfinished raw-bridge portion was not integrated.

@@ -1,0 +1,34 @@
+import SquareIce.Analysis.CellJoinedCutoffSobolev
+
+set_option pp.universes true
+set_option pp.fullNames true
+
+#check @SquareIce.CellGrid.Rect.conductanceDegree
+#print axioms SquareIce.CellGrid.Rect.conductanceDegree
+
+#check @SquareIce.CellGrid.Rect.orderedVertexMoment
+#print axioms SquareIce.CellGrid.Rect.orderedVertexMoment
+
+#check @SquareIce.CellGrid.Rect.orderedCutoffDrift_le_degree_moment
+#print axioms SquareIce.CellGrid.Rect.orderedCutoffDrift_le_degree_moment
+
+#check @SquareIce.CellGrid.Rect.orderedDirichletEnergy_cutoff_le_degree_moment
+#print axioms SquareIce.CellGrid.Rect.orderedDirichletEnergy_cutoff_le_degree_moment
+
+#check @SquareIce.CellGrid.Rect.joinedFiniteDegreeMassConstant
+#print axioms SquareIce.CellGrid.Rect.joinedFiniteDegreeMassConstant
+
+#check @SquareIce.CellGrid.Rect.joinedDegree_le_finiteDegreeMassConstant_mul_weight
+#print axioms SquareIce.CellGrid.Rect.joinedDegree_le_finiteDegreeMassConstant_mul_weight
+
+#check @SquareIce.CellGrid.Rect.joinedDirichletEnergy_cutoff_le_degree_moment
+#print axioms SquareIce.CellGrid.Rect.joinedDirichletEnergy_cutoff_le_degree_moment
+
+#check @SquareIce.CellGrid.Rect.joinedDirichletEnergy_cutoff_le_finiteDegreeMassConstant
+#print axioms SquareIce.CellGrid.Rect.joinedDirichletEnergy_cutoff_le_finiteDegreeMassConstant
+
+#check @SquareIce.CellGrid.Rect.orderedDirichletEnergy_joined_halfPower
+#print axioms SquareIce.CellGrid.Rect.orderedDirichletEnergy_joined_halfPower
+
+#check @SquareIce.CellGrid.Rect.orderedDirichletEnergy_joined_halfPower_le_sixteen_source_sq_mul_lowerMoment
+#print axioms SquareIce.CellGrid.Rect.orderedDirichletEnergy_joined_halfPower_le_sixteen_source_sq_mul_lowerMoment
