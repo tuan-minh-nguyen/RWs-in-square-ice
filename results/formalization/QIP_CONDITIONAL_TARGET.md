@@ -198,6 +198,13 @@ Corrector removal via the literal `J₁` metric is proved conditionally, but
 Whitt's bracket/jump/tightness theorem and its square-ice application remain
 open.
 
+Wave 67 adds finite-prefix running-max Freedman, norm-closure of augmented
+transference, actual finite-cell holomorphic continuation, a normalized
+terminal diagonal expectation interface, and the process-jump half of Whitt's
+input. These narrow or eliminate concrete interfaces. They do not replace the
+full CCW/Mikhlin approximation, normalized natural predictable bracket,
+tightness, or complete martingale FCLT.
+
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the
 holomorphic/two-constants mechanism are natural small candidates. A large

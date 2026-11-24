@@ -14,18 +14,18 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **666 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 463 audit files**, with **595 unique aggregate imports**. All
+The current checked scope is **675 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 471 audit files**, with **604 unique aggregate imports**. All
 audited declarations use only the expected `propext`, `Classical.choice`, and
-`Quot.sound` axioms. The eight review-accepted modules and audits in Wave 66
-cover **206 declarations**. They add fixed-terminal Freedman, Joukowski--Hadamard
-two constants, one-copy normalized changing bands, regular periodic-symbol
-actual-action `L²` transference, physical terminal second-moment envelopes,
-flat-star remote expected-law independence, literal bounded-horizon corrector
-removal, and a period-four physical source/response example. Their exact bounded
-scopes and remaining inputs are recorded in
-[`results/formalization/WAVE66.md`](results/formalization/WAVE66.md), following
-[`results/formalization/WAVE65.md`](results/formalization/WAVE65.md).
+`Quot.sound` axioms. Wave 67 adds nine source modules and eight audit files,
+covering **115 declarations** in **111 ordinary axiom groups** plus four
+axiom-free declarations. They provide completed-arrival stopped modulus,
+running-maximum Freedman, actual finite-cell complex continuation, normalized
+diagonal expectation limits, global one-copy gradient reconstruction,
+norm-closure transference, continuous-time Whitt jump inputs, and positive-
+witness large-mass response. Their exact bounded scopes and remaining inputs
+are recorded in [`results/formalization/WAVE67.md`](results/formalization/WAVE67.md),
+following [`results/formalization/WAVE66.md`](results/formalization/WAVE66.md).
 
 The current goal is **conditional QIP from precisely cited external results**.
 Near-proved external inputs can remain sourced hypotheses once transcribed with
@@ -75,12 +75,13 @@ unsafe declarations. It checks mathematical fragments, not the still-unproved
 paper propositions.
 
 The current successful reference logs are
-[`BUILD_666.log`](results/formalization/BUILD_666.log) and
-[`verification/run-666.log`](results/formalization/verification/run-666.log).
+[`BUILD_675.log`](results/formalization/BUILD_675.log) and
+[`verification/run-675.log`](results/formalization/verification/run-675.log).
 They record a complete root build/audit pass using the verified cache for the
-657 eligible unchanged baseline modules. The eight Wave 66 source modules and
-the aggregate were freshly elaborated; this was not a from-empty-cache rebuild
-of every module. The verifier reports **8,183** permitted axiom groups.
+665 eligible baseline non-aggregate modules. The nine Wave 67 source modules
+and the aggregate were freshly elaborated during integration; the final warning
+cleanup re-elaborated the affected grid module. This is not a from-empty-cache
+rebuild. The verifier reports **8,294** permitted axiom groups.
 File-level integrity records are under
 [`verification`](results/formalization/verification/).
 

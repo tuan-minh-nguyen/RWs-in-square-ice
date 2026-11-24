@@ -1,0 +1,47 @@
+import SquareIce.Components.ComponentNormalizedGlobalGradient
+
+open SquareIce ComponentBandBridge ComponentNormalized
+
+#check @globalNormalizedGradient
+#check @globalNormalizedGradient_eq_componentSeeds
+#check @summable_normalizedSummand_sub
+#check @summable_norm_normalizedSummand_sub
+#check @height_sub_eq_globalNormalizedGradient
+#check @globalNormalizedBandGradient
+#check @summable_globalNormalizedBandGradient
+#check @globalNormalizedBandGradient_eq_dichotomy
+#check @globalNormalizedBandGradient_eq_masked_height
+#check @ae_globalNormalizedDyadicBandGradient_eq_masked_height
+#check @globalNormalizedGradient_swap
+#check @height_sub_eq_globalNormalizedGradient_of_adjacent
+#check @ComponentFacePath
+#check @ComponentFacePath.refl
+#check @ComponentFacePath.tail
+#check @ComponentFacePath.rec
+#check @globalNormalizedPathSum
+#check @globalNormalizedPathSum_refl
+#check @height_sub_eq_globalNormalizedPathSum
+#check @ae_height_sub_eq_globalNormalizedPathSum
+#check @globalNormalizedGradient_translate_even
+
+#print axioms globalNormalizedGradient
+#print axioms globalNormalizedGradient_eq_componentSeeds
+#print axioms summable_normalizedSummand_sub
+#print axioms summable_norm_normalizedSummand_sub
+#print axioms height_sub_eq_globalNormalizedGradient
+#print axioms globalNormalizedBandGradient
+#print axioms summable_globalNormalizedBandGradient
+#print axioms globalNormalizedBandGradient_eq_dichotomy
+#print axioms globalNormalizedBandGradient_eq_masked_height
+#print axioms ae_globalNormalizedDyadicBandGradient_eq_masked_height
+#print axioms globalNormalizedGradient_swap
+#print axioms height_sub_eq_globalNormalizedGradient_of_adjacent
+#print axioms ComponentFacePath
+#print axioms ComponentFacePath.refl
+#print axioms ComponentFacePath.tail
+#print axioms ComponentFacePath.rec
+#print axioms globalNormalizedPathSum
+#print axioms globalNormalizedPathSum_refl
+#print axioms height_sub_eq_globalNormalizedPathSum
+#print axioms ae_height_sub_eq_globalNormalizedPathSum
+#print axioms globalNormalizedGradient_translate_even

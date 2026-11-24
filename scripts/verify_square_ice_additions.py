@@ -524,6 +524,14 @@ AUDITS = [
     "FlatStarRemoteIndependenceAudit.lean",
     "QuenchedJ1CorrectorRemovalAudit.lean",
     "RowBandPhysicalResponseAudit.lean",
+    "CompletedArrivalStoppedModulusAudit.lean",
+    "BoundedFreedmanRunningMaximumAudit.lean",
+    "ComplexCellContinuationAudit.lean",
+    "PhysicalNormalizedDiagonalBracketAudit.lean",
+    "ComponentNormalizedGlobalGradientAudit.lean",
+    "PhaseNormClosureTransferenceAudit.lean",
+    "WhittCorrectedContinuousJumpAudit.lean",
+    "FullPlaneBandCylinderSourceAudit.lean",
     "IntegratedAudit.lean",
 ]
 env = os.environ.copy()

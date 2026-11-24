@@ -516,3 +516,58 @@ adaptation, especially its two-constants, current/martingale and corrector
 arguments. It is not an external hypothesis or a theorem about square ice. No
 foreign compiled artifact was added to the root, and no toolchain or dependency
 was changed.
+
+## Wave 67: process jumps and a new Aldous source survey
+
+The new continuous-time jump package used complete pinned Mathlib bodies for
+`Ioo_mem_nhdsLT`, primitive interval continuity and ordinary limit theorems.
+Its mathematical scope was checked against Whitt's primary source arXiv v2
+`0712.1929v2`, complete source archive SHA-256
+`ae8c9f31c531b980c35b265b81d6b5227b4a7bb0fd752b2a2beb2439c4ed45b7`; the
+extracted `ps_2007_122.tex` has SHA-256
+`ae6098f181279f7c73e077337f75930adf78efc2b2831c6bbfcbb975a6201f61`.
+Whitt Theorem 2.1(ii) still requires bracket jumps, maximal squared process
+jumps and predictable-covariation convergence. Only the process-jump interface
+is proved locally; the root does not import Whitt as a conclusion.
+
+The other new mechanisms use native optional sampling, grid/matrix analysis,
+component gradients, norm closures and local AE positive witnesses, together
+with full proof bodies at the same pinned Mathlib revision. A user-directed
+survey then found the following additional related Lean project not previously
+in the ledger:
+
+* Repository: `https://github.com/nitromannitol/critical-long-range-conductance`.
+* Immutable reviewed checkout: `1b03d9726a19c6e6c7bdb09891aecf6858083dee`.
+* Licence: Apache 2.0, LICENSE SHA-256
+  `b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1`.
+* Toolchain: Lean 4.35.0-rc2. Its manifest pins Lattice-Probability
+  `721505023bc12a20241c73449ec33339fcf4555f` and Mathlib
+  `065356127b1dc0016f66b7283ce0ce2c4055aa55`, not the root's fixed versions.
+* `LongRange/Support/Prob/Cadlag/HalfLine/AldousFinite.lean`, SHA-256
+  `e46e7d745ea219c641abf999b6df813a8dc4b84414e4e5400a9ede2877c97b55`.
+  Finite raw-natural stopping control transports to the half-line, extracts a
+  uniform late-index window, and assembles tightness from marginal tightness
+  with explicit Ethier--Kurtz and Polish hypotheses.
+* `LongRange/Support/Prob/Cadlag/HalfLine/AldousHalfLine.lean`, SHA-256
+  `a48da007ea7dff91504abf13347580422a223abc68ec28c500a905ba208c1961`.
+  The full-sequence stopping-increment condition implies oscillation limits;
+  compactness again invokes a named EK criterion. Its complete dependent-
+  choice and expectation bounds were inspected.
+* `LongRangeHeat/Aldous.lean`, SHA-256
+  `33727545c01af495c1faf4c933f93392f19b58af7df1dc4868d0df1f0e1a04d7`.
+  Dyadic-grid stopping indices produce deterministic-lag displacement bounds
+  and right-continuity at arbitrary stopping times, with the literal raw
+  filtration/measurability requirement.
+* `LongRangeHeat/InvariancePrincipleProved.lean`, SHA-256
+  `c14e0617a16e9600b2ad691482514230d5ab0e39943b99f5cca4d8a1aaea54cc`.
+  Displacement estimates yield linear-in-delta stopped-increment bounds,
+  compactness and conditional annealed invariance. Its EK/convergence-from-
+  FDD and Nash--Davies hypotheses remain explicit.
+
+This is a **research source for the next bounded bridge**, not a repository
+claim imported as proof. Its model, filtration and metric are not square ice's.
+Any adaptation must identify the actual corrected stopping times and normalized
+lag, then re-elaborate on Lean 4.33.1 with a full axiom/model-fidelity audit. No
+file from this project was imported or locally re-elaborated yet. The separate
+Einstein-relation search result could not be acquired: the clone asked for
+authentication and the public URL returns 404. It is not used as evidence.

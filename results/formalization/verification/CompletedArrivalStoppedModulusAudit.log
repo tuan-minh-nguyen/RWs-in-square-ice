@@ -1,0 +1,167 @@
+integral_completedJumpTerminalRawProcess_mul_conj_left_eq_initial : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {σ τ : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → WithTop ℕ},
+  IsStoppingTime SquareIce.FullPlaneWalk.completedJumpFiltration σ →
+    IsStoppingTime SquareIce.FullPlaneWalk.completedJumpFiltration τ →
+      σ ≤ τ →
+        (∀ᵐ (z :
+            (ℕ → ℝ) ×
+              (ℕ → SquareIce.FullPlaneWalk.Choice)) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start,
+            τ z ≠ ⊤) →
+          (Summable fun k => (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start).real {z | ↑k < σ z}) →
+            (Summable fun k => (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start).real {z | ↑k < τ z}) →
+              ∫ (z : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                  SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalRawProcess i F ω start τ z *
+                    (starRingEnd ℂ)
+                      (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalRawProcess i F ω start σ
+                        z) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start =
+                ↑(∫ (z : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                    Complex.normSq
+                      (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalRawProcess i F ω start σ
+                        z) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start)
+'SquareIce.FullPlaneWalk.CompletedArrival.StoppedModulus.integral_completedJumpTerminalRawProcess_mul_conj_left_eq_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_normSq_completedJumpTerminalIncrement_eq_bracket_sub : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {σ τ : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → WithTop ℕ},
+  IsStoppingTime SquareIce.FullPlaneWalk.completedJumpFiltration σ →
+    IsStoppingTime SquareIce.FullPlaneWalk.completedJumpFiltration τ →
+      σ ≤ τ →
+        (∀ᵐ (z :
+            (ℕ → ℝ) ×
+              (ℕ → SquareIce.FullPlaneWalk.Choice)) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start,
+            τ z ≠ ⊤) →
+          (Summable fun k => (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start).real {z | ↑k < σ z}) →
+            (Summable fun k => (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start).real {z | ↑k < τ z}) →
+              ∫ (z : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                  Complex.normSq
+                    (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalRawProcess i F ω start τ
+                        z -
+                      SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalRawProcess i F ω start σ
+                        z) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start =
+                ∫ (z : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                  SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalBracket i F ω start τ z -
+                    SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalBracket i F ω start σ
+                      z ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start
+'SquareIce.FullPlaneWalk.CompletedArrival.StoppedModulus.integral_normSq_completedJumpTerminalIncrement_eq_bracket_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_normSq_completedJumpTerminalIncrement_le_energyCap_mul : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {σ τ : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → WithTop ℕ},
+  IsStoppingTime SquareIce.FullPlaneWalk.completedJumpFiltration σ →
+    IsStoppingTime SquareIce.FullPlaneWalk.completedJumpFiltration τ →
+      σ ≤ τ →
+        (∀ᵐ (z :
+            (ℕ → ℝ) ×
+              (ℕ → SquareIce.FullPlaneWalk.Choice)) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start,
+            τ z ≠ ⊤) →
+          (Summable fun k => (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start).real {z | ↑k < σ z}) →
+            (Summable fun k => (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start).real {z | ↑k < τ z}) →
+              ∀ {k : ℕ},
+                (∀ (z : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice)), (τ z).untopA ≤ (σ z).untopA + k) →
+                  ∫ (z : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                      Complex.normSq
+                        (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalRawProcess i F ω start
+                            τ z -
+                          SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalRawProcess i F ω
+                            start σ z) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start ≤
+                    SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start * ↑k
+'SquareIce.FullPlaneWalk.CompletedArrival.StoppedModulus.integral_normSq_completedJumpTerminalIncrement_le_energyCap_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+completedJumpArrivalLag : ((ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → WithTop ℕ) →
+  ((ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → WithTop ℕ) → (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ
+'SquareIce.FullPlaneWalk.CompletedArrival.StoppedModulus.completedJumpArrivalLag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_normSq_completedJumpTerminalIncrement_le_energyCap_integral_lag : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {σ τ : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → WithTop ℕ},
+  IsStoppingTime SquareIce.FullPlaneWalk.completedJumpFiltration σ →
+    IsStoppingTime SquareIce.FullPlaneWalk.completedJumpFiltration τ →
+      σ ≤ τ →
+        (∀ᵐ (z :
+            (ℕ → ℝ) ×
+              (ℕ → SquareIce.FullPlaneWalk.Choice)) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start,
+            τ z ≠ ⊤) →
+          (Summable fun k => (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start).real {z | ↑k < σ z}) →
+            (Summable fun k => (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start).real {z | ↑k < τ z}) →
+              Integrable (fun z => ↑(completedJumpArrivalLag σ τ z))
+                  (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start) →
+                ∫ (z : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                    Complex.normSq
+                      (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalRawProcess i F ω start τ
+                          z -
+                        SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalRawProcess i F ω start
+                          σ z) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start ≤
+                  SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start *
+                    ∫ (z : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                      ↑(completedJumpArrivalLag σ τ z) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start
+'SquareIce.FullPlaneWalk.CompletedArrival.StoppedModulus.integral_normSq_completedJumpTerminalIncrement_le_energyCap_integral_lag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_normSq_completedArrivalStoppedProcess_sub_le_two_energyCap_mul : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {r t : ℝ≥0},
+  r ≤ t →
+    ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+        Complex.normSq
+          (SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalStoppedProcess i F ω start t z -
+            SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalStoppedProcess i F ω start r
+              z) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+      SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start * (2 * ↑(t - r))
+'SquareIce.FullPlaneWalk.CompletedArrival.StoppedModulus.integral_normSq_completedArrivalStoppedProcess_sub_le_two_energyCap_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+measureReal_normalized_completedJumpTerminalIncrement_le_energyCap_mul : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {σ τ : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice) → WithTop ℕ},
+  IsStoppingTime SquareIce.FullPlaneWalk.completedJumpFiltration σ →
+    IsStoppingTime SquareIce.FullPlaneWalk.completedJumpFiltration τ →
+      σ ≤ τ →
+        (∀ᵐ (z :
+            (ℕ → ℝ) ×
+              (ℕ → SquareIce.FullPlaneWalk.Choice)) ∂SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start,
+            τ z ≠ ⊤) →
+          (Summable fun k => (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start).real {z | ↑k < σ z}) →
+            (Summable fun k => (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start).real {z | ↑k < τ z}) →
+              ∀ {k : ℕ},
+                (∀ (z : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice)), (τ z).untopA ≤ (σ z).untopA + k) →
+                  ∀ {a ε : ℝ},
+                    0 < a →
+                      0 < ε →
+                        (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start).real
+                            {z |
+                              ε ≤
+                                ‖SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalRawProcess i F
+                                          ω start τ z -
+                                        SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpTerminalRawProcess
+                                          i F ω start σ z‖ ^
+                                    2 /
+                                  a ^ 2} ≤
+                          SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start * ↑k /
+                            (ε * a ^ 2)
+'SquareIce.FullPlaneWalk.CompletedArrival.StoppedModulus.measureReal_normalized_completedJumpTerminalIncrement_le_energyCap_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+measureReal_normalized_completedArrivalStoppedProcess_sub_le_two_energyCap_mul : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {r t : ℝ≥0},
+  r ≤ t →
+    ∀ {a ε : ℝ},
+      0 < a →
+        0 < ε →
+          (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start).real
+              {z |
+                ε ≤
+                  ‖SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalStoppedProcess i F ω start t z -
+                          SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalStoppedProcess i F ω start r z‖ ^
+                      2 /
+                    a ^ 2} ≤
+            SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start * (2 * ↑(t - r)) /
+              (ε * a ^ 2)
+'SquareIce.FullPlaneWalk.CompletedArrival.StoppedModulus.measureReal_normalized_completedArrivalStoppedProcess_sub_le_two_energyCap_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -391,3 +391,39 @@ baseline groups plus 206 new groups), only `propext`, `Classical.choice` and
 `Quot.sound`. There are **858 artifacts**: 666 `.olean` files and 192 retained
 sidecars. Both unconditional faithful targets and the proposed final
 `CitedExternalInputs → qip` theorem remain unproved.
+
+**Status correction after Wave 67.** Nine bounded modules are now integrated
+with **675 modules / 471 audits**, **604 aggregate imports** and **115 new
+declaration audits**, giving **111 new standard axiom groups** and four
+axiom-free declarations. The completed-arrival skeleton has a genuine stopped
+bracket/count-lag modulus. Discrete Freedman now controls every finite prefix.
+Actual finite cells have a complex normal-equation continuation and exact real-
+rate energy fit. The normalized physical diagonal has an expectation-limit
+bridge after eliminating current and unfinished residues. Global normalized
+edge gradients reconstruct physical heights along arbitrary finite paths.
+Raw norm convergence lifts to augmented-action operator limits. Corrected
+continuous-time jumps fit Whitt's process-jump input. A positive local cylinder
+forces original source positivity at large mass.
+
+The remaining gaps are more specific, not closed:
+
+* the modulus is completed-arrival only; arbitrary continuous-time natural-path
+  stopping, unfinished current control and genuine Aldous/J1 tightness remain;
+* normalized diagonal terminal expectations are not normalized quenched
+  predictable-bracket convergence or off-diagonal covariance control;
+* global gradient reconstruction does not give ungradiented value summability,
+  finite range, changing-cell minimizers or their moment series;
+* norm closure needs raw summable approximants and is not general Mikhlin/CCW
+  completed as a theorem;
+* finite-cell complex continuation is not yet normalized expected `C_r(z)` or
+  real coarse/minimizer identification with the required uniform slit errors;
+* the Whitt process-jump condition is established, but normalized predictable
+  covariation, tightness and FCLT remain;
+* positive-witness original `phi 0` response at large mass is not a full-plane
+  Gibbs finite-energy/positive-cylinder theorem or a small-mass response window.
+
+The full verifier reports **8,294 permitted axiom groups** (8,183 baseline plus
+111 new) and **43 axiom-free declarations**, only `propext`,
+`Classical.choice` and `Quot.sound` in the new groups. There are **867**
+artifacts. Literal `qip`, conditional QIP and `MainMomentStatement` remain
+open.

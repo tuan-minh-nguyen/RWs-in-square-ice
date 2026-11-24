@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 66 scope has 666 modules and 463 registered audits. Status
+The current Wave 67 scope has 675 modules and 471 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -61,9 +61,9 @@ or separated-region coupling, and does not change the coupling status above.
 | cited input | local status | what is actually established, and what is not |
 |---|---|---|
 | Amri–Kerfaf Theorem 2.8: discrete Mikhlin multiplier theorem | **Not yet proved anything** | The repository has square-ice-specific symbol/derivative and some exact multiplier estimates, but not the general discrete singular Mikhlin theorem in the correct generality. |
-| Calderón–Coifman–Weiss transference, for the required augmented measure-preserving action | **Not yet proved anything** | Exact constant-one/unit or finite-support special cases and action-transfer mechanisms exist. They do not prove the needed general augmented-action transference theorem. |
+| Calderón–Coifman–Weiss transference, for the required augmented measure-preserving action | **Partial proved** | `InfiniteVolume/PhaseNormClosureTransference.lean` proves exact individual raw-norm transfer and a genuine norm-closure extension using differences of summable kernels and completeness. The literal augmented-action dictionary is retained. It does not establish raw singular approximants or the complete general CCW theorem, and it supplies no non-summable pointwise kernel representation. |
 | Moser iteration on the finite cell graph, together with both adjoint cell equations | **Partial proved** | Cell-minimizer adjoint/duality and source-absorption identities exist. The full local iteration and corresponding uniform cutoff estimate have not been proved. |
-| Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Partial proved** | `Analysis/JoukowskiTwoConstants.lean` proves a vector-valued Hadamard--Joukowski estimate on an ellipse/focal slit, both real-target directions, a positive exponent and the vanishing-slit-error limit. The actual square-ice holomorphic continuation, compact outer bounds, real-slit errors and geometric containment still have to be supplied. This does not prove the general Ransford harmonic-measure theorem or the complete return to coefficient one. |
+| Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Partial proved** | `Analysis/JoukowskiTwoConstants.lean` proves a vector-valued Hadamard--Joukowski estimate on an ellipse/focal slit, both real-target directions, a positive exponent and the vanishing-slit-error limit. Wave 67 adds literal complex normal-equation and actual-grid continuations with nonsingularity, exact real-rate energy fit, local bounds and margin containment. Normalized expected-cell/Morera/statistical identification, real coarse/minimizer matching and uniform slit errors remain missing. This is not the general Ransford theorem or complete rate-one return. |
 NguyenQ Sections 4.2, 4.4, 5.1 and 6.1 are deliberately absent from this
 external table: despite their partial native progress, they are not to be
 handled by bibliographic assumption. The required finite-cell, common-cutoff,
@@ -78,8 +78,8 @@ paper-specific obligations rather than an external ABK theorem.
 | cited input | local status | what is actually established, and what is not |
 |---|---|---|
 | Wu: stationary forward/backward additive-functional decomposition, in the required jump-current form | **Partial proved** | There are genuine forward natural-filtration and stratified/current-occupation martingale statements. The full reversible forward/backward pair with two-time brackets and residual-current control is not yet proved. |
-| Freedman: bounded-jump martingale tail inequality, with the truncation argument actually used | **Partial proved** | `Probability/BoundedFreedmanExponential.lean` proves the genuine discrete-time fixed-terminal, two-sided bounded-increment theorem with predictable bracket truncation and all 33 declarations audited. It still does not supply physical bounded jumps/brackets, a running-maximum or continuous-time version, or the paper's two-direction truncated-current estimate. |
-| Whitt Theorem 2.1(ii): martingale functional central limit theorem | **Not yet proved anything** | Canonical continuous/J1 Brownian path laws, restrictions and Gaussian-cylinder/path identifications exist. They do not establish Whitt's FCLT theorem, its tightness under bracket hypotheses, or square-ice weak convergence from moment outputs alone. |
+| Freedman: bounded-jump martingale tail inequality, with the truncation argument actually used | **Partial proved** | `Probability/BoundedFreedmanExponential.lean` proves the discrete fixed-terminal two-sided theorem with predictable bracket truncation. `Probability/BoundedFreedmanRunningMaximum.lean` upgrades it to every finite prefix `0,…,n`, with the same exponent and no `n+1` factor, via optional sampling and exponential Doob. It still does not supply physical bounded jumps/brackets or the continuous-time/two-direction truncated-current estimate. |
+| Whitt Theorem 2.1(ii): martingale functional central limit theorem | **Partial proved** | `Probability/WhittCorrectedContinuousJump.lean` constructs the corrected real-time càdlàg path and proves exact arrival jumps and negligible expected maximal squared jumps from the native fourth-moment inputs. It discharges a genuine process-jump interface, not Whitt's bracket/tightness theorem. Predictable-covariation convergence, normalized natural brackets, tightness and the full FCLT remain open. |
 
 ## Explicitly not left as an external hypothesis
 

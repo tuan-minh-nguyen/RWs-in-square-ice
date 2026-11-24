@@ -1,0 +1,48 @@
+import SquareIce.Probability.PhysicalNormalizedDiagonalBracket
+
+open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory Set
+open scoped BigOperators ENNReal NNReal Topology ProbabilityTheory ComplexConjugate
+
+open SquareIce.FullPlaneWalk.PhysicalNormalizedDiagonalBracket
+
+#check @normalizedFixedTimePhysicalOccupation
+#print axioms normalizedFixedTimePhysicalOccupation
+
+#check @normalizedIntegratedPhysicalDensity
+#print axioms normalizedIntegratedPhysicalDensity
+
+#check @normalizedPhysicalBudget
+#print axioms normalizedPhysicalBudget
+
+#check @normalizedUnfinishedResidue
+#print axioms normalizedUnfinishedResidue
+
+#check @normalizedCorrectedSecondMoment
+#print axioms normalizedCorrectedSecondMoment
+
+#check @normalizedPhysicalBudget_eq_occupation_add_half_density
+#print axioms normalizedPhysicalBudget_eq_occupation_add_half_density
+
+#check @normalizedCorrectedSecondMoment_eq_budget_add_residue
+#print axioms normalizedCorrectedSecondMoment_eq_budget_add_residue
+
+#check @tendsto_normalizedIntegratedPhysicalDensity
+#print axioms tendsto_normalizedIntegratedPhysicalDensity
+
+#check @tendsto_normalizedCorrectedSecondMoment_of_occupation
+#print axioms tendsto_normalizedCorrectedSecondMoment_of_occupation
+
+#check @normalizedDiagonalIncrementCovariance_eq_ofReal_integral_normSq
+#print axioms normalizedDiagonalIncrementCovariance_eq_ofReal_integral_normSq
+
+#check @normalizedDiagonalIncrementCovariance_eq_physical_residue_sub
+#print axioms normalizedDiagonalIncrementCovariance_eq_physical_residue_sub
+
+#check @normalizedDiagonalIncrementCovariance_zero_left
+#print axioms normalizedDiagonalIncrementCovariance_zero_left
+
+#check @tendsto_normalizedDiagonalIncrementCovariance_zero_left_of_occupation
+#print axioms tendsto_normalizedDiagonalIncrementCovariance_zero_left_of_occupation
+
+#check @normalizedDiagonalIncrementCovariance_mesh_eq_physical_residue
+#print axioms normalizedDiagonalIncrementCovariance_mesh_eq_physical_residue

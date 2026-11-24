@@ -1,0 +1,250 @@
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorState : (SquareIce.Environment →
+    WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) →
+  SquareIce.Environment →
+    SquareIce.InfiniteVolume.Lattice → (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorState' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorPath : (SquareIce.Environment →
+    WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) →
+  (ℝ → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) →
+    SquareIce.FullPlaneWalk.JumpClock →
+      SquareIce.Environment →
+        SquareIce.InfiniteVolume.Lattice → (ℕ → SquareIce.FullPlaneWalk.Choice) → ℝ → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousOccupationCompensator.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} E] →
+    [inst_1 : MeasurableSpace.{u_1} E] →
+      [OpensMeasurableSpace.{u_1} E] →
+        [SecondCountableTopology.{u_1} E] →
+          [NormedSpace.{0, u_1} ℝ E] → [CompleteSpace.{u_1} E] → SquareIce.FullPlaneWalk.JumpClock → (ℕ → E) → ℝ → E
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousOccupationCompensator' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuous_continuousOccupationCompensator.{u_1} : ∀
+  {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : MeasurableSpace.{u_1} E]
+  [inst_2 : OpensMeasurableSpace.{u_1} E] [inst_3 : SecondCountableTopology.{u_1} E] [inst_4 : NormedSpace.{0, u_1} ℝ E]
+  [inst_5 : CompleteSpace.{u_1} E] (clock : SquareIce.FullPlaneWalk.JumpClock) (A : ℕ → E),
+  Continuous.{0, u_1}
+    (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousOccupationCompensator.{u_1} clock A)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuous_continuousOccupationCompensator' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorLeftLimit : (SquareIce.Environment →
+    WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) →
+  (ℝ → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) →
+    SquareIce.FullPlaneWalk.JumpClock →
+      SquareIce.Environment →
+        SquareIce.InfiniteVolume.Lattice → (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorLeftLimit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorJump : (SquareIce.Environment →
+    WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) →
+  SquareIce.Environment →
+    SquareIce.InfiniteVolume.Lattice → (ℕ → SquareIce.FullPlaneWalk.Choice) → ℕ → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorJump' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.isCadlagPath_continuousCorrectedVectorPath : ∀
+  (u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) {H : ℝ → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)},
+  Continuous.{0, 0} H →
+    ∀ (clock : SquareIce.FullPlaneWalk.JumpClock) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+      (C : ℕ → SquareIce.FullPlaneWalk.Choice),
+      SquareIce.FullPlaneWalk.JumpClock.IsCadlagPath.{0}
+        (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorPath u H clock ω start C)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.isCadlagPath_continuousCorrectedVectorPath' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousAt_continuousCorrectedVectorPath_of_ne_jumpTime : ∀
+  (u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) {H : ℝ → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)},
+  Continuous.{0, 0} H →
+    ∀ (clock : SquareIce.FullPlaneWalk.JumpClock) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+      (C : ℕ → SquareIce.FullPlaneWalk.Choice) {t : ℝ},
+      (∀ (k : ℕ), Ne.{1} t (clock.jumpTime k)) →
+        ContinuousAt.{0, 0}
+          (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorPath u H clock ω start C) t
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousAt_continuousCorrectedVectorPath_of_ne_jumpTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.tendsto_continuousCorrectedVectorPath_nhdsLT_jumpTime : ∀
+  (u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) {H : ℝ → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)},
+  Continuous.{0, 0} H →
+    ∀ (clock : SquareIce.FullPlaneWalk.JumpClock) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+      (C : ℕ → SquareIce.FullPlaneWalk.Choice) (k : ℕ),
+      Filter.Tendsto.{0, 0}
+        (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorPath u H clock ω start C)
+        (nhdsWithin.{0} (clock.jumpTime k) (Set.Iio.{0} (clock.jumpTime k)))
+        (nhds.{0}
+          (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorLeftLimit u H clock ω start C
+            k))
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.tendsto_continuousCorrectedVectorPath_nhdsLT_jumpTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorPath_jumpTime : ∀
+  (u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) (H : ℝ → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ))
+  (clock : SquareIce.FullPlaneWalk.JumpClock) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (C : ℕ → SquareIce.FullPlaneWalk.Choice) (k : ℕ),
+  Eq.{1}
+    (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorPath u H clock ω start C
+      (clock.jumpTime k))
+    (HAdd.hAdd.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0}
+        (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorState u ω start C
+          (HAdd.hAdd.{0, 0, 0} k 1))
+        (u (SquareIce.FullPlaneWalk.environmentSeen ω start C 0)))
+      (H (clock.jumpTime k)))
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorPath_jumpTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorPath_sub_leftLimit : ∀
+  (u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) (H : ℝ → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ))
+  (clock : SquareIce.FullPlaneWalk.JumpClock) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (C : ℕ → SquareIce.FullPlaneWalk.Choice) (k : ℕ),
+  Eq.{1}
+    (HSub.hSub.{0, 0, 0}
+      (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorPath u H clock ω start C
+        (clock.jumpTime k))
+      (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorLeftLimit u H clock ω start C k))
+    (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorJump u ω start C k)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorPath_sub_leftLimit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorJump_eq_correctedSkeletonJump : ∀
+  (u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (C : ℕ → SquareIce.FullPlaneWalk.Choice) (k : ℕ),
+  Eq.{1} (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorJump u ω start C k)
+    (SquareIce.FullPlaneWalk.correctedSkeletonJump u ω start C k)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousCorrectedVectorJump_eq_correctedSkeletonJump' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousMaxSquaredJump : (SquareIce.Environment →
+    WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) →
+  SquareIce.FullPlaneWalk.JumpClock →
+    SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → (ℕ → SquareIce.FullPlaneWalk.Choice) → ℝ → ℝ
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousMaxSquaredJump' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousMaxSquaredJump_eq_maxSquaredJump : ∀
+  (u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) (clock : SquareIce.FullPlaneWalk.JumpClock)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (C : ℕ → SquareIce.FullPlaneWalk.Choice)
+  (t : ℝ),
+  Eq.{1} (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousMaxSquaredJump u clock ω start C t)
+    (SquareIce.FullPlaneWalk.CorrectedMaximalSquaredJump.maxSquaredJump u ω start (Prod.mk.{0, 0} (clock.count t) C))
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousMaxSquaredJump_eq_maxSquaredJump' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump : (SquareIce.Environment →
+    WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) →
+  SquareIce.Environment →
+    SquareIce.InfiniteVolume.Lattice →
+      ℝ → ℝ → Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice) → ℝ
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousMaxSquaredJump_nonneg : ∀
+  (u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) (clock : SquareIce.FullPlaneWalk.JumpClock)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (C : ℕ → SquareIce.FullPlaneWalk.Choice)
+  (t : ℝ),
+  LE.le.{0} 0 (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousMaxSquaredJump u clock ω start C t)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.continuousMaxSquaredJump_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump_nonneg : ∀
+  (u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (t a : ℝ)
+  (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  LE.le.{0} 0
+    (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump u ω start t a z)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump_eq_skeleton_of_count : ∀
+  (u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (t a : ℝ)
+  (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  Eq.{1} (SquareIce.FullPlaneWalk.RealizedTrajectory.Canonical.realCount z.1 t)
+      ((SquareIce.FullPlaneWalk.realizedJumpClock z.1).count t) →
+    Eq.{1}
+      (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump u ω start t a z)
+      (SquareIce.FullPlaneWalk.CorrectedMaximalSquaredJump.canonicalNormalizedMaxSquaredJump u ω start t a z)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump_eq_skeleton_of_count' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.ae_canonicalNormalizedContinuousMaxSquaredJump_eq_skeleton : ∀
+  (u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (t a : ℝ),
+  (fun z =>
+      SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump u ω start t a
+        z) =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+    fun z => SquareIce.FullPlaneWalk.CorrectedMaximalSquaredJump.canonicalNormalizedMaxSquaredJump u ω start t a z
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.ae_canonicalNormalizedContinuousMaxSquaredJump_eq_skeleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.integrable_and_integral_canonicalNormalizedContinuousMaxSquaredJump_le_sqrt : ∀
+  {u : SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)},
+  Measurable.{0, 0} u →
+    ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (t a : ℝ),
+      LE.le.{0} 0 t →
+        MeasureTheory.Integrable.{0, 0} (fun q => SquareIce.FullPlaneWalk.correctorFourthJumpEnergy u ω start q)
+            (SquareIce.FullPlaneWalk.jointClockSkeletonLaw ω start (SquareIce.TorusWalk.timeCut t) ⋯) →
+          MeasureTheory.Integrable.{0, 0}
+              (SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump u ω
+                start t a)
+              (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) ∧
+            LE.le.{0}
+              (∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump u ω
+                  start t a z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+              √(HDiv.hDiv.{0, 0, 0} (SquareIce.FullPlaneWalk.fullPlaneQuenchedCorrectedFourthJumpMoment u ω start t)
+                  (HPow.hPow.{0, 0, 0} a 4))
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.integrable_and_integral_canonicalNormalizedContinuousMaxSquaredJump_le_sqrt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.tendsto_integral_canonicalNormalizedContinuousMaxSquaredJump : ∀
+  (U : ℕ → SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ)),
+  (∀ (n : ℕ), Measurable.{0, 0} (U n)) →
+    ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (t a : ℕ → ℝ),
+      (∀ (n : ℕ), LE.le.{0} 0 (t n)) →
+        (∀ (n : ℕ),
+            MeasureTheory.Integrable.{0, 0} (fun q => SquareIce.FullPlaneWalk.correctorFourthJumpEnergy (U n) ω start q)
+              (SquareIce.FullPlaneWalk.jointClockSkeletonLaw ω start (SquareIce.TorusWalk.timeCut (t n)) ⋯)) →
+          Filter.Tendsto.{0, 0}
+              (fun n =>
+                HDiv.hDiv.{0, 0, 0}
+                  (SquareIce.FullPlaneWalk.fullPlaneQuenchedCorrectedFourthJumpMoment (U n) ω start (t n))
+                  (HPow.hPow.{0, 0, 0} (a n) 4))
+              Filter.atTop.{0} (nhds.{0} 0) →
+            Filter.Tendsto.{0, 0}
+              (fun n =>
+                ∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                  SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump (U n)
+                    ω start (t n) (a n) z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+              Filter.atTop.{0} (nhds.{0} 0)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.tendsto_integral_canonicalNormalizedContinuousMaxSquaredJump' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.ae_tendsto_integral_canonicalNormalizedContinuousMaxSquaredJump_of_annealed : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (U : ℕ → SquareIce.Environment → WithLp.{0} 2 (Prod.{0, 0} ℝ ℝ))
+  (B : ℕ → ℝ),
+  (∀ (n : ℕ), Measurable.{0, 0} (U n)) →
+    (∀ (n : ℕ), LE.le.{0} 0 (B n)) →
+      (∀ (n : ℕ) (ω : SquareIce.Environment), LE.le.{0} (norm.{0} (U n ω)) (B n)) →
+        ∀ (start : SquareIce.InfiniteVolume.Lattice) (t a : ℕ → ℝ),
+          (∀ (n : ℕ), LE.le.{0} 0 (t n)) →
+            (Summable.{0, 0} fun n =>
+                HDiv.hDiv.{0, 0, 0}
+                  (SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D (U n) start (t n))
+                  (HPow.hPow.{0, 0, 0} (a n) 4)) →
+              ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+                Filter.Tendsto.{0, 0}
+                  (fun n =>
+                    ∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                      SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.canonicalNormalizedContinuousMaxSquaredJump
+                        (U n) ω start (t n) (a n) z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+                  Filter.atTop.{0} (nhds.{0} 0)
+'SquareIce.FullPlaneWalk.WhittCorrectedContinuousJump.ae_tendsto_integral_canonicalNormalizedContinuousMaxSquaredJump_of_annealed' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

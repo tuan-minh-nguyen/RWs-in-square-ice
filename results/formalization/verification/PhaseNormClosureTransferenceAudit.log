@@ -1,0 +1,79 @@
+norm_phaseSeriesLpOperator_le_rawConvolutionOperator : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal)
+  [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+      Summable K →
+        ‖SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.phaseSeriesLpOperator D p K‖ ≤
+          ‖SquareIce.Transference.Untruncated.rawConvolutionOperator (↑p) K‖
+norm_phaseSeriesLpOperator_limit_le_of_tendsto_raw : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal)
+  [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {K : ℕ → SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+      (∀ (n : ℕ), Summable (K n)) →
+        ∀ {A : ↥(SquareIce.Transference.Untruncated.RawLp ↑p) →L[ℂ] ↥(SquareIce.Transference.Untruncated.RawLp ↑p)}
+          {B :
+            ↥(MeasureTheory.Lp ℂ (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)) →L[ℂ]
+              ↥(MeasureTheory.Lp ℂ (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D))},
+          Filter.Tendsto (fun n => SquareIce.Transference.Untruncated.rawConvolutionOperator (↑p) (K n)) Filter.atTop
+              (nhds A) →
+            Filter.Tendsto
+                (fun n => SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.phaseSeriesLpOperator D p (K n))
+                Filter.atTop (nhds B) →
+              ‖B‖ ≤ ‖A‖
+exists_phaseSeriesLpOperator_limit_of_tendsto_raw : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal)
+  [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {K : ℕ → SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+      (∀ (n : ℕ), Summable (K n)) →
+        ∀ {A : ↥(SquareIce.Transference.Untruncated.RawLp ↑p) →L[ℂ] ↥(SquareIce.Transference.Untruncated.RawLp ↑p)},
+          Filter.Tendsto (fun n => SquareIce.Transference.Untruncated.rawConvolutionOperator (↑p) (K n)) Filter.atTop
+              (nhds A) →
+            ∃ B,
+              Filter.Tendsto
+                  (fun n => SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.phaseSeriesLpOperator D p (K n))
+                  Filter.atTop (nhds B) ∧
+                ‖B‖ ≤ ‖A‖
+exists_convolutionOperator_limit_of_tendsto_raw : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal)
+  [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {K : ℕ → SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+      (∀ (n : ℕ), Summable (K n)) →
+        ∀ (KLat : ℕ → SquareIce.InfiniteVolume.Lattice → ℂ),
+          (∀ (n : ℕ) (z : SquareIce.InfiniteVolume.Lattice), KLat n z = K n ((finTwoArrowEquiv ℤ).symm z)) →
+            ∀ {A : ↥(SquareIce.Transference.Untruncated.RawLp ↑p) →L[ℂ] ↥(SquareIce.Transference.Untruncated.RawLp ↑p)},
+              Filter.Tendsto (fun n => SquareIce.Transference.Untruncated.rawConvolutionOperator (↑p) (K n))
+                  Filter.atTop (nhds A) →
+                ∃ B,
+                  Filter.Tendsto (fun n => SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D (↑p) (KLat n))
+                      Filter.atTop (nhds B) ∧
+                    ‖B‖ ≤ ‖A‖
+norm_phaseSeriesLpOperator_limit_apply_le_of_tendsto_raw : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (p : NNReal)
+  [inst : Fact (1 ≤ ↑p)],
+  p ≠ 0 →
+    ∀ {K : ℕ → SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+      (∀ (n : ℕ), Summable (K n)) →
+        ∀ {A : ↥(SquareIce.Transference.Untruncated.RawLp ↑p) →L[ℂ] ↥(SquareIce.Transference.Untruncated.RawLp ↑p)}
+          {B :
+            ↥(MeasureTheory.Lp ℂ (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D)) →L[ℂ]
+              ↥(MeasureTheory.Lp ℂ (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D))},
+          Filter.Tendsto (fun n => SquareIce.Transference.Untruncated.rawConvolutionOperator (↑p) (K n)) Filter.atTop
+              (nhds A) →
+            Filter.Tendsto
+                (fun n => SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.phaseSeriesLpOperator D p (K n))
+                Filter.atTop (nhds B) →
+              ∀ (v : ↥(MeasureTheory.Lp ℂ (↑p) (SquareIce.InfiniteVolume.PhaseAugmented.law D))), ‖B v‖ ≤ ‖A‖ * ‖v‖
+'SquareIce.InfiniteVolume.PhaseAugmented.NormClosureTransference.norm_phaseSeriesLpOperator_le_rawConvolutionOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.NormClosureTransference.norm_phaseSeriesLpOperator_limit_le_of_tendsto_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.NormClosureTransference.exists_phaseSeriesLpOperator_limit_of_tendsto_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.NormClosureTransference.exists_convolutionOperator_limit_of_tendsto_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.NormClosureTransference.norm_phaseSeriesLpOperator_limit_apply_le_of_tendsto_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
