@@ -153,7 +153,7 @@ original assumptions in Lean.
 
 This documents a **scoped campaign goal**, not completion. The successive
 verified fragment checkpoints remain valid, but do not prove this goal; the
-current integrated scope is recorded in `WAVE66.md`. No weakening of `qip`,
+current integrated scope is recorded in `WAVE69.md`. No weakening of `qip`,
 unconditional completion claim, pushed branch or GitHub synchronization has
 been made. The expected deliverable is a checked conditional assembly followed
 by an expansion that replaces sourced premises one by one with actual native
@@ -213,6 +213,16 @@ not advance the nested coupling to global power law, establish Gibbs open
 support, prove DLR `IsOpenPosMeasure`, or deliver normalized natural brackets
 and QIP. The finite Aldous modulus is not itself a tightness theorem or its
 source stopping hypothesis.
+
+Wave 69 constructs predictable covariations at completed arrivals and exact raw
+nonterminal-lag identities on the actual continuous path, but not the continuous
+natural normalized bracket or Aldous vanishing condition. It proves deterministic
+nested loop splices, not probabilistic separated-region mixing; finite DLR and
+`3 × 3` open support, not full-plane open support; pointwise changing-cell
+quartic bounds, not integrated scale statistics; dense sharp-kernel `L²`
+approximation, not the raw transference input; and finite-mass original response,
+not the small-mass logarithmic gate. Its concrete normalized coefficient-one
+return retains all outer/slit statistical hypotheses.
 
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the

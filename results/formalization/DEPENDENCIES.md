@@ -461,3 +461,24 @@ The full verifier reports **8,294 permitted axiom groups** (8,183 baseline plus
 `Classical.choice` and `Quot.sound` in the new groups. There are **867**
 artifacts. Literal `qip`, conditional QIP and `MainMomentStatement` remain
 open.
+
+**Status correction after Wave 69.** Nine bounded modules and audits are
+integrated: **693 modules / 489 audits / 622 aggregate imports**, with **134**
+new declarations, no new axiom-free declaration, **8,520 permitted axiom
+groups** and **885 artifacts**. Completed-arrival Hermitian and real angle
+covariations are now constructed by Doob decomposition with martingale,
+predictability, integrability and initialization proofs. Sharp reciprocal
+cutoffs strongly approximate on every finite-support input. The continuous
+corrected path has a genuine finite-grid stopping time and exact nonterminal raw
+lag identity. Literal normalized changing fields have pointwise actual-
+minimizer quartic cell bounds. Finite DLR fibre support and the positive `3 × 3`
+band cylinder are proved. Nested common-interior splices preserve heights and
+colours. A concrete normalized coefficient-one Joukowski estimate and an
+explicit finite-mass original-response window are also present.
+
+The principal gaps are sharpened, not removed: continuous natural-time brackets,
+raw two-dimensional singular-kernel approximation, Aldous vanishing/tightness,
+joint minimizer measurability and integrated scale moments, full-plane DLR/open
+support, probabilistic loop coupling/mixing, all outer/slit statistics and the
+small-mass logarithmic response remain open. Literal `qip`, conditional QIP and
+`MainMomentStatement` are not proved.

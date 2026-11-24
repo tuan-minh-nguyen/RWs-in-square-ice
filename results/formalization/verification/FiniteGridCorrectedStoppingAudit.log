@@ -1,0 +1,194 @@
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime.{u_1} : {Ω : Sort u_1} →
+  (NNReal → Ω → ℂ) → Set.{0} ℂ → NNReal → Finset.{0} NNReal → Ω → WithTop.{0} NNReal
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime_le.{u_1} : ∀ {Ω : Sort u_1}
+  (X : NNReal → Ω → ℂ) (A : Set.{0} ℂ) (T : NNReal) (grid : Finset.{0} NNReal) (z : Ω),
+  LE.le.{0} (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime.{u_1} X A T grid z) ↑T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime_eq_of_forall_not_mem.{u_1} : ∀ {Ω : Sort u_1}
+  (X : NNReal → Ω → ℂ) (A : Set.{0} ℂ) (T : NNReal) (grid : Finset.{0} NNReal) (z : Ω),
+  (∀ (s : NNReal), Membership.mem.{0, 0} grid s → X s z ∉ A) →
+    Eq.{1} (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime.{u_1} X A T grid z) ↑T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime_eq_of_forall_not_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime_le_of_mem.{u_1} : ∀ {Ω : Sort u_1}
+  (X : NNReal → Ω → ℂ) (A : Set.{0} ℂ) (T : NNReal) {grid : Finset.{0} NNReal} {s : NNReal},
+  Membership.mem.{0, 0} grid s →
+    ∀ {z : Ω},
+      Membership.mem.{0, 0} A (X s z) →
+        LE.le.{0} (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime.{u_1} X A T grid z) ↑s
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime_le_of_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime_ne_of_mem_of_forall_not_mem.{u_1} : ∀
+  {Ω : Sort u_1} (X : NNReal → Ω → ℂ) (A : Set.{0} ℂ) (T : NNReal) {grid : Finset.{0} NNReal} {s : NNReal},
+  Membership.mem.{0, 0} grid s →
+    ∀ {z w : Ω},
+      Membership.mem.{0, 0} A (X s z) →
+        (∀ (r : NNReal), Membership.mem.{0, 0} grid r → X r w ∉ A) →
+          LT.lt.{0} s T →
+            Ne.{1} (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime.{u_1} X A T grid z)
+              (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime.{u_1} X A T grid w)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime_ne_of_mem_of_forall_not_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime_le_iff.{u_1} : ∀ {Ω : Sort u_1}
+  (X : NNReal → Ω → ℂ) (A : Set.{0} ℂ) (T : NNReal) (grid : Finset.{0} NNReal) (z : Ω) (t : NNReal),
+  LE.le.{0} (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime.{u_1} X A T grid z) ↑t ↔
+    LE.le.{0} ↑T ↑t ∨ ∃ s, Membership.mem.{0, 0} grid s ∧ LE.le.{0} ↑s ↑t ∧ Membership.mem.{0, 0} A (X s z)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime_le_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.countable_range_finiteGridHittingTime.{u_1} : ∀ {Ω : Sort u_1}
+  (X : NNReal → Ω → ℂ) (A : Set.{0} ℂ) (T : NNReal) (grid : Finset.{0} NNReal),
+  Set.Countable.{0}
+    (Set.range.{0, u_1} (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime.{u_1} X A T grid))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.countable_range_finiteGridHittingTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.isStoppingTime_finiteGridHittingTime.{u_1} : ∀ {Ω : Type u_1}
+  {m : MeasurableSpace.{u_1} Ω} {ℱ : MeasureTheory.Filtration.{u_1, 0} NNReal m} (X : NNReal → Ω → ℂ),
+  MeasureTheory.StronglyAdapted.{u_1, 0, 0} ℱ X →
+    ∀ (A : Set.{0} ℂ),
+      MeasurableSet.{0} A →
+        ∀ (T : NNReal) (grid : Finset.{0} NNReal),
+          MeasureTheory.IsStoppingTime.{u_1, 0} ℱ
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHittingTime.{u_1 + 1} X A T grid)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.isStoppingTime_finiteGridHittingTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@MeasureTheory.IsStoppingTime.add_nnreal.{u_1} : ∀ {Ω : Type u_1} {m : MeasurableSpace.{u_1} Ω}
+  {ℱ : MeasureTheory.Filtration.{u_1, 0} NNReal m} {τ : Ω → WithTop.{0} NNReal},
+  MeasureTheory.IsStoppingTime.{u_1, 0} ℱ τ →
+    ∀ (δ : NNReal), MeasureTheory.IsStoppingTime.{u_1, 0} ℱ fun z => HAdd.hAdd.{0, 0, 0} (τ z) ↑δ
+'MeasureTheory.IsStoppingTime.add_nnreal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice →
+        Set.{0} ℂ →
+          NNReal →
+            Finset.{0} NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop.{0} NNReal
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.isStoppingTime_correctedFiniteGridHittingTime : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (A : Set.{0} ℂ),
+  MeasurableSet.{0} A →
+    ∀ (T : NNReal) (grid : Finset.{0} NNReal),
+      MeasureTheory.IsStoppingTime.{0, 0}
+        (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start)
+        (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A T grid)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.isStoppingTime_correctedFiniteGridHittingTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.countable_range_correctedFiniteGridHittingTime : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (A : Set.{0} ℂ) (T : NNReal) (grid : Finset.{0} NNReal),
+  Set.Countable.{0}
+    (Set.range.{0, 1}
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A T grid))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.countable_range_correctedFiniteGridHittingTime' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (A : Set.{0} ℂ) (T : NNReal) (grid : Finset.{0} NNReal)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  LE.le.{0} (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A T grid z)
+    ↑T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_normSq_correctedFiniteGridHitting_add : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (A : Set.{0} ℂ),
+  MeasurableSet.{0} A →
+    ∀ (S : NNReal) (grid : Finset.{0} NNReal) (δ T : NNReal),
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} S δ) T →
+        Eq.{1}
+          (∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+            Complex.normSq
+              (HSub.hSub.{0, 0, 0}
+                (MeasureTheory.stoppedValue.{0, 0, 0}
+                  (fun t z =>
+                    SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i
+                      F ω start z.2 ↑t)
+                  (fun z =>
+                    HAdd.hAdd.{0, 0, 0}
+                      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A
+                        S grid z)
+                      ↑δ)
+                  z)
+                (MeasureTheory.stoppedValue.{0, 0, 0}
+                  (fun t z =>
+                    SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i
+                      F ω start z.2 ↑t)
+                  (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A S
+                    grid)
+                  z)) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+          (HSub.hSub.{0, 0, 0}
+            (∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+              Complex.normSq
+                (MeasureTheory.stoppedValue.{0, 0, 0}
+                  (fun t z =>
+                    SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i
+                      F ω start z.2 ↑t)
+                  (fun z =>
+                    HAdd.hAdd.{0, 0, 0}
+                      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A
+                        S grid z)
+                      ↑δ)
+                  z) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+            (∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+              Complex.normSq
+                (MeasureTheory.stoppedValue.{0, 0, 0}
+                  (fun t z =>
+                    SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i
+                      F ω start z.2 ↑t)
+                  (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A S
+                    grid)
+                  z) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_normSq_correctedFiniteGridHitting_add' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_normSq_correctedFiniteGridHitting_add_le_terminal : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (A : Set.{0} ℂ),
+  MeasurableSet.{0} A →
+    ∀ (S : NNReal) (grid : Finset.{0} NNReal) (δ T : NNReal),
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} S δ) T →
+        LE.le.{0}
+          (∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+            Complex.normSq
+              (HSub.hSub.{0, 0, 0}
+                (MeasureTheory.stoppedValue.{0, 0, 0}
+                  (fun t z =>
+                    SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i
+                      F ω start z.2 ↑t)
+                  (fun z =>
+                    HAdd.hAdd.{0, 0, 0}
+                      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A
+                        S grid z)
+                      ↑δ)
+                  z)
+                (MeasureTheory.stoppedValue.{0, 0, 0}
+                  (fun t z =>
+                    SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i
+                      F ω start z.2 ↑t)
+                  (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A S
+                    grid)
+                  z)) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+          (∫ (z : Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (ℕ → SquareIce.FullPlaneWalk.Choice)),
+            Complex.normSq
+              (SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω
+                start z.2 ↑T) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_normSq_correctedFiniteGridHitting_add_le_terminal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

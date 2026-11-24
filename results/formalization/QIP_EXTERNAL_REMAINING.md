@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 68 scope has 684 modules and 480 registered audits. Status
+The current Wave 69 scope has 693 modules and 489 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -63,7 +63,7 @@ or separated-region coupling, and does not change the coupling status above.
 | Amri–Kerfaf Theorem 2.8: discrete Mikhlin multiplier theorem | **Not yet proved anything** | The repository has square-ice-specific symbol/derivative and some exact multiplier estimates, but not the general discrete singular Mikhlin theorem in the correct generality. |
 | Calderón–Coifman–Weiss transference, for the required augmented measure-preserving action | **Partial proved** | `InfiniteVolume/PhaseNormClosureTransference.lean` proves exact individual raw-norm transfer and a genuine norm-closure extension using differences of summable kernels and completeness. The literal augmented-action dictionary is retained. It does not establish raw singular approximants or the complete general CCW theorem, and it supplies no non-summable pointwise kernel representation. |
 | Moser iteration on the finite cell graph, together with both adjoint cell equations | **Partial proved** | Cell-minimizer adjoint/duality and source-absorption identities exist. The full local iteration and corresponding uniform cutoff estimate have not been proved. |
-| Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Partial proved** | `Analysis/JoukowskiTwoConstants.lean` proves a vector-valued Hadamard--Joukowski estimate on an ellipse/focal slit and vanishing slit-error limits. Wave 68 additionally identifies the real positive-rate coarse/minimizer matrix uniquely through the normal equation and proves a genuine normalized expected Morera/Fubini theorem with compact envelopes. It does not provide a general Ransford theorem, scale-uniform normalized `C_r(z)`, real-slit errors or complete rate-one return. |
+| Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Partial proved** | `Analysis/JoukowskiTwoConstants.lean` proves a vector-valued Hadamard--Joukowski estimate on an ellipse/focal slit and vanishing slit-error limits. Wave 68 identifies the real positive-rate coarse/minimizer matrix and proves normalized expected Morera/Fubini continuation. Wave 69 applies these at one explicit radius-three coefficient-one geometry and proves the normalized-entry return, including a native real coarse-matrix slit version. The measure/cell remain fixed/arbitrary and the measurability, envelopes, Fubini and literal outer/slit errors remain premises. This is not a general Ransford theorem, scale-uniform normalized `C_r(z)`, statistical real-slit estimate or original-unit physical rate-one response. |
 NguyenQ Sections 4.2, 4.4, 5.1 and 6.1 are deliberately absent from this
 external table: despite their partial native progress, they are not to be
 handled by bibliographic assumption. The required finite-cell, common-cutoff,
@@ -113,3 +113,16 @@ The accepted m7 four-torus nonempty-initial-boundary counterexample is not yet
 integrated into this root; it narrows an internal insertion proof strategy and
 does not add another external theorem to this list. Neither the conditional
 assembly nor an unconditional principal QIP proof is currently claimed.
+
+## Native Wave 69 boundaries
+
+The new completed-arrival covariation is a genuine Doob predictable-part
+construction, but the Whitt row still requires the continuous natural-time
+bracket, normalized convergence and tightness. The sharp reciprocal-kernel
+approximation proves dense strong `L²` convergence on finite-support inputs; it
+does not produce the two-dimensional raw-norm approximants needed to change the
+CCW/Mikhlin statuses. Nested deterministic height splices do not change the
+Ray–Spinka probabilistic coupling status. Finite DLR fibre support and positive
+`3 × 3` cylinders do not change the full-plane DKKLM/DLR status. Pointwise
+changing-cell quartic bounds and finite-mass response propagation similarly
+leave their integrated statistical and small-mass gates open.

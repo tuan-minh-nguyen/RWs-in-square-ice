@@ -1,0 +1,58 @@
+@SquareIce.TorusLimit.pmf_apply_mul_inv_card_le_of_bind_uniformRelationFiberLaw : ∀ {α : Type u_1} [inst : Fintype α]
+  [inst_1 : MeasurableSpace α] [MeasurableSingletonClass α] (p : PMF α) {r : α → α → Prop} (hrefl : ∀ (x : α), r x x),
+  (∀ {x y : α}, r x y → r y x) →
+    (∀ {x y z : α}, r x y → r y z → r x z) →
+      p.bind (SquareIce.TorusLimit.uniformRelationFiberLaw r hrefl) = p →
+        ∀ {x z : α}, r z x → p x * (↑(Fintype.card (SquareIce.TorusLimit.RelationFiber r z)))⁻¹ ≤ p z
+'SquareIce.TorusLimit.pmf_apply_mul_inv_card_le_of_bind_uniformRelationFiberLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.pmf_apply_pos_of_bind_uniformRelationFiberLaw : ∀ {α : Type u_1} [inst : Fintype α]
+  [inst_1 : MeasurableSpace α] [MeasurableSingletonClass α] (p : PMF α) {r : α → α → Prop} (hrefl : ∀ (x : α), r x x),
+  (∀ {x y : α}, r x y → r y x) →
+    (∀ {x y z : α}, r x y → r y z → r x z) →
+      p.bind (SquareIce.TorusLimit.uniformRelationFiberLaw r hrefl) = p → ∀ {x z : α}, r z x → 0 < p x → 0 < p z
+'SquareIce.TorusLimit.pmf_apply_pos_of_bind_uniformRelationFiberLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw_pos_of_sameExterior : ∀ {n : ℕ} [inst : NeZero n]
+  (D : Set SquareIce.InfiniteVolume.Lattice) {ω η : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+  SquareIce.TorusLimit.SameZeroWindingExterior D η ω →
+    0 < (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw n D ω) η
+'SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw_pos_of_sameExterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.pmf_zeroWinding_apply_pos_of_exteriorDLR : ∀ {n : ℕ} [inst : NeZero n]
+  (p : PMF (SquareIce.TorusLimit.ZeroWindingEnvironment n)) (D : Set SquareIce.InfiniteVolume.Lattice),
+  p.bind (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw n D) = p →
+    ∀ {ω η : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+      SquareIce.TorusLimit.SameZeroWindingExterior D η ω → 0 < p ω → 0 < p η
+'SquareIce.TorusLimit.pmf_zeroWinding_apply_pos_of_exteriorDLR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.uniformMeasure_pos_of_nonempty : ∀ (n : ℕ) [inst : NeZero n]
+  {U : Set (SquareIce.Environment.Torus.IceEnvironment n)}, U.Nonempty → 0 < (SquareIce.TorusLimit.uniformMeasure n) U
+'SquareIce.TorusLimit.uniformMeasure_pos_of_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.uniformMeasure_isOpenPosMeasure : ∀ (n : ℕ) [inst : NeZero n]
+  (τ : TopologicalSpace (SquareIce.Environment.Torus.IceEnvironment n)),
+  (SquareIce.TorusLimit.uniformMeasure n).IsOpenPosMeasure
+'SquareIce.TorusLimit.uniformMeasure_isOpenPosMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.finiteVolumeMeasure_pos_of_periodicLift_mem : ∀ (n : ℕ) [inst : NeZero n]
+  {C : Set SquareIce.Environment},
+  MeasurableSet C →
+    ∀ {ω : SquareIce.Environment.Torus.IceEnvironment n},
+      SquareIce.TorusLimit.periodicLift ω ∈ C → 0 < (SquareIce.TorusLimit.finiteVolumeMeasure n) C
+'SquareIce.TorusLimit.finiteVolumeMeasure_pos_of_periodicLift_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.finiteVolumeMeasure_three_bandSkewCylinder_pos : 0 <
+  (SquareIce.TorusLimit.finiteVolumeMeasure 3) SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder
+'SquareIce.TorusLimit.finiteVolumeMeasure_three_bandSkewCylinder_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.finiteVolumeMeasure_three_directSkewEvent_pos : 0 <
+  (SquareIce.TorusLimit.finiteVolumeMeasure 3)
+    {ω | SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift 0 ω ≠ 0}
+'SquareIce.TorusLimit.finiteVolumeMeasure_three_directSkewEvent_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

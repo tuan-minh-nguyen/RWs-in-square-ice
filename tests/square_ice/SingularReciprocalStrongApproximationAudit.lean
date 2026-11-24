@@ -1,0 +1,37 @@
+import SquareIce.Analysis.SingularReciprocalStrongApproximation
+
+open scoped BigOperators Topology ENNReal
+open Filter MeasureTheory
+
+#check @DiscreteMikhlin.SingularApproximation.frequencyWindow
+#print axioms DiscreteMikhlin.SingularApproximation.frequencyWindow
+
+#check @DiscreteMikhlin.SingularApproximation.truncatedReciprocalKernel
+#print axioms DiscreteMikhlin.SingularApproximation.truncatedReciprocalKernel
+
+#check @DiscreteMikhlin.SingularApproximation.truncatedSawtoothL2
+#print axioms DiscreteMikhlin.SingularApproximation.truncatedSawtoothL2
+
+#check @DiscreteMikhlin.SingularApproximation.singularSawtoothL2
+#print axioms DiscreteMikhlin.SingularApproximation.singularSawtoothL2
+
+#check @DiscreteMikhlin.SingularApproximation.partialReciprocalOperator
+#print axioms DiscreteMikhlin.SingularApproximation.partialReciprocalOperator
+
+#check @DiscreteMikhlin.SingularApproximation.partialReciprocalOperator_single
+#print axioms DiscreteMikhlin.SingularApproximation.partialReciprocalOperator_single
+
+#check @DiscreteMikhlin.SingularApproximation.summable_truncatedReciprocalKernel
+#print axioms DiscreteMikhlin.SingularApproximation.summable_truncatedReciprocalKernel
+
+#check @DiscreteMikhlin.SingularApproximation.tsum_norm_truncatedReciprocalKernel
+#print axioms DiscreteMikhlin.SingularApproximation.tsum_norm_truncatedReciprocalKernel
+
+#check @DiscreteMikhlin.SingularApproximation.partialReciprocalOperator_finiteSupportVector
+#print axioms DiscreteMikhlin.SingularApproximation.partialReciprocalOperator_finiteSupportVector
+
+#check @DiscreteMikhlin.SingularApproximation.norm_partialReciprocalOperator_sub_finiteSupportVector_le
+#print axioms DiscreteMikhlin.SingularApproximation.norm_partialReciprocalOperator_sub_finiteSupportVector_le
+
+#check @DiscreteMikhlin.SingularApproximation.tendsto_partialReciprocalOperator_finiteSupportVector
+#print axioms DiscreteMikhlin.SingularApproximation.tendsto_partialReciprocalOperator_finiteSupportVector

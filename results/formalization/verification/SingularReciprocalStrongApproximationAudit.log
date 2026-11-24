@@ -1,0 +1,57 @@
+DiscreteMikhlin.SingularApproximation.frequencyWindow : ℕ → Finset ℤ
+'DiscreteMikhlin.SingularApproximation.frequencyWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiscreteMikhlin.SingularApproximation.truncatedReciprocalKernel : ℕ → ℤ → ℂ
+'DiscreteMikhlin.SingularApproximation.truncatedReciprocalKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularApproximation.truncatedSawtoothL2 : ℕ → ↥(Lp ℂ 2 AddCircle.haarAddCircle)
+'DiscreteMikhlin.SingularApproximation.truncatedSawtoothL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiscreteMikhlin.SingularApproximation.singularSawtoothL2 : ↥(Lp ℂ 2 AddCircle.haarAddCircle)
+'DiscreteMikhlin.SingularApproximation.singularSawtoothL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiscreteMikhlin.SingularApproximation.partialReciprocalOperator : ℕ → ↥(lp (fun x => ℂ) 2) →L[ℂ] ↥(lp (fun x => ℂ) 2)
+'DiscreteMikhlin.SingularApproximation.partialReciprocalOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularApproximation.partialReciprocalOperator_single : ∀ (N : ℕ) (n m : ℤ),
+  ↑((DiscreteMikhlin.SingularApproximation.partialReciprocalOperator N) (lp.single 2 m 1)) n =
+    DiscreteMikhlin.SingularApproximation.truncatedReciprocalKernel N (n - m)
+'DiscreteMikhlin.SingularApproximation.partialReciprocalOperator_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularApproximation.summable_truncatedReciprocalKernel : ∀ (N : ℕ),
+  Summable (DiscreteMikhlin.SingularApproximation.truncatedReciprocalKernel N)
+'DiscreteMikhlin.SingularApproximation.summable_truncatedReciprocalKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularApproximation.tsum_norm_truncatedReciprocalKernel : ∀ (N : ℕ),
+  ∑' (n : ℤ), ‖DiscreteMikhlin.SingularApproximation.truncatedReciprocalKernel N n‖ =
+    ∑ n ∈ DiscreteMikhlin.SingularApproximation.frequencyWindow N, ‖↑(DiscreteMikhlin.reciprocalKernel n)‖
+'DiscreteMikhlin.SingularApproximation.tsum_norm_truncatedReciprocalKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularApproximation.partialReciprocalOperator_finiteSupportVector : ∀ (N : ℕ) (s : Finset ℤ)
+  (a : ℤ → ℂ) (n : ℤ),
+  ↑((DiscreteMikhlin.SingularApproximation.partialReciprocalOperator N) (DiscreteMikhlin.finiteSupportVector s a)) n =
+    ∑ m ∈ s, DiscreteMikhlin.SingularApproximation.truncatedReciprocalKernel N (n - m) * a m
+'DiscreteMikhlin.SingularApproximation.partialReciprocalOperator_finiteSupportVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularApproximation.norm_partialReciprocalOperator_sub_finiteSupportVector_le : ∀ (N : ℕ)
+  (s : Finset ℤ) (a : ℤ → ℂ),
+  ‖(DiscreteMikhlin.SingularApproximation.partialReciprocalOperator N) (DiscreteMikhlin.finiteSupportVector s a) -
+        DiscreteMikhlin.reciprocalOperator (DiscreteMikhlin.finiteSupportVector s a)‖ ≤
+    (∑ m ∈ s, ‖a m‖) *
+      ‖DiscreteMikhlin.SingularApproximation.truncatedSawtoothL2 N -
+          DiscreteMikhlin.SingularApproximation.singularSawtoothL2‖
+'DiscreteMikhlin.SingularApproximation.norm_partialReciprocalOperator_sub_finiteSupportVector_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularApproximation.tendsto_partialReciprocalOperator_finiteSupportVector : ∀ (s : Finset ℤ)
+  (a : ℤ → ℂ),
+  Tendsto
+    (fun N =>
+      (DiscreteMikhlin.SingularApproximation.partialReciprocalOperator N) (DiscreteMikhlin.finiteSupportVector s a))
+    atTop (𝓝 (DiscreteMikhlin.reciprocalOperator (DiscreteMikhlin.finiteSupportVector s a)))
+'DiscreteMikhlin.SingularApproximation.tendsto_partialReciprocalOperator_finiteSupportVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

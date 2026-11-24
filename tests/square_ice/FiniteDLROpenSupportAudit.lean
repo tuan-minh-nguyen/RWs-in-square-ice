@@ -1,0 +1,28 @@
+import SquareIce.TorusLimit.FiniteDLROpenSupport
+
+#check @SquareIce.TorusLimit.pmf_apply_mul_inv_card_le_of_bind_uniformRelationFiberLaw
+#print axioms SquareIce.TorusLimit.pmf_apply_mul_inv_card_le_of_bind_uniformRelationFiberLaw
+
+#check @SquareIce.TorusLimit.pmf_apply_pos_of_bind_uniformRelationFiberLaw
+#print axioms SquareIce.TorusLimit.pmf_apply_pos_of_bind_uniformRelationFiberLaw
+
+#check @SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw_pos_of_sameExterior
+#print axioms SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw_pos_of_sameExterior
+
+#check @SquareIce.TorusLimit.pmf_zeroWinding_apply_pos_of_exteriorDLR
+#print axioms SquareIce.TorusLimit.pmf_zeroWinding_apply_pos_of_exteriorDLR
+
+#check @SquareIce.TorusLimit.uniformMeasure_pos_of_nonempty
+#print axioms SquareIce.TorusLimit.uniformMeasure_pos_of_nonempty
+
+#check @SquareIce.TorusLimit.uniformMeasure_isOpenPosMeasure
+#print axioms SquareIce.TorusLimit.uniformMeasure_isOpenPosMeasure
+
+#check @SquareIce.TorusLimit.finiteVolumeMeasure_pos_of_periodicLift_mem
+#print axioms SquareIce.TorusLimit.finiteVolumeMeasure_pos_of_periodicLift_mem
+
+#check @SquareIce.TorusLimit.finiteVolumeMeasure_three_bandSkewCylinder_pos
+#print axioms SquareIce.TorusLimit.finiteVolumeMeasure_three_bandSkewCylinder_pos
+
+#check @SquareIce.TorusLimit.finiteVolumeMeasure_three_directSkewEvent_pos
+#print axioms SquareIce.TorusLimit.finiteVolumeMeasure_three_directSkewEvent_pos

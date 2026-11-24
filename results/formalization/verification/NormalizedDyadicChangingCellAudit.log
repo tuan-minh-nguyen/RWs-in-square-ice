@@ -1,0 +1,201 @@
+SquareIce.ComponentBandBridge.ComponentNormalized.toBoundedCovariantFaceField : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField →
+  SquareIce.ComponentBandBridge.BoundedCovariantFaceField
+SquareIce.ComponentBandBridge.ComponentNormalized.toBoundedCovariantFaceField_apply : ∀
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField) (ω : SquareIce.Environment)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.ComponentBandBridge.ComponentNormalized.toBoundedCovariantFaceField F).toFun ω x =
+    F.toFun (SquareIce.InfiniteVolume.PhaseAugmented.phaseIncrement x) ω x
+SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData : SquareIce.ComponentBandBridge.BoundedCovariantFaceField →
+  (U : SquareIce.CellGrid.Rect) →
+    SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+      SquareIce.InfiniteVolume.Lattice → U.Face → ℝ
+SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData_toFun : ∀
+  (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField) (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (f : U.Face),
+  SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData G U a x f =
+    G.toFun a.1 (SquareIce.InfiniteVolume.StationaryCellTrial.cellAnchor U a.2 x + (↑↑f.1, ↑↑f.2))
+SquareIce.ComponentBandBridge.ComponentNormalized.measurable_boundedCovariantCellFaceData_fixedOffset : ∀
+  (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField) (U : SquareIce.CellGrid.Rect)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (x : SquareIce.InfiniteVolume.Lattice),
+  Measurable fun ω => SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData G U (ω, θ) x
+SquareIce.ComponentBandBridge.ComponentNormalized.abs_boundedCovariantCellFaceData_le : ∀
+  (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField) (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice) (f : U.Face),
+  |SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData G U a x f| ≤ G.bound
+SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData_translate : ∀
+  (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField) (U : SquareIce.CellGrid.Rect)
+  (z x : SquareIce.InfiniteVolume.Lattice)
+  (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U),
+  SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData G U
+      (SquareIce.InfiniteVolume.StationaryCellTrial.jointTranslate U z a) (x - z) =
+    SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData G U a x
+SquareIce.ComponentBandBridge.ComponentNormalized.fourthEnergy_boundedCovariantCellData_at_one_le_fifty_sq : ∀
+  (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField) (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (i : SquareIce.InfiniteVolume.Axis) (s : ℝ),
+  1 ≤ s →
+    2 * G.bound ≤ s →
+      U.fourthEnergy
+          (SquareIce.InfiniteVolume.StationaryCellTrial.localGradient U 1 ⋯
+            (SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData G U a 0)
+            (SquareIce.FullPlaneWalk.coordinateDatum i (s • EuclideanSpace.single i 1))) ≤
+        50 * U.area * s ^ 4
+SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → SquareIce.ComponentBandBridge.BoundedCovariantFaceField
+SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField_apply : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ) (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField D hfinite n).toFun ω x =
+    SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n)
+      (SquareIce.InfiniteVolume.PhaseAugmented.phaseIncrement x) x ω
+SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField_zero : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ) (ω : SquareIce.Environment),
+  (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField D hfinite n).toFun ω 0 =
+    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) 0 ω
+SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ),
+  (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField D hfinite n).bound =
+    (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).sameScaleValueBound
+SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → ℝ
+SquareIce.ComponentBandBridge.ComponentNormalized.one_le_dyadicCellAmplitude : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ), 1 ≤ SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude D hfinite n
+SquareIce.ComponentBandBridge.ComponentNormalized.two_mul_bound_le_dyadicCellAmplitude : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ),
+  2 * (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField D hfinite n).bound ≤
+    SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude D hfinite n
+SquareIce.ComponentBandBridge.ComponentNormalized.fourthEnergy_dyadicNormalizedCellData_at_one_le_fifty_sq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ) (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (i : SquareIce.InfiniteVolume.Axis) (s : ℝ),
+  1 ≤ s →
+    2 * (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).sameScaleValueBound ≤ s →
+      U.fourthEnergy
+          (SquareIce.InfiniteVolume.StationaryCellTrial.localGradient U 1 ⋯
+            (SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData
+              (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField D hfinite n) U a 0)
+            (SquareIce.FullPlaneWalk.coordinateDatum i (s • EuclideanSpace.single i 1))) ≤
+        50 * U.area * s ^ 4
+SquareIce.ComponentBandBridge.ComponentNormalized.fourthEnergy_dyadicNormalizedCellData_canonicalAmplitude : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ) (U : SquareIce.CellGrid.Rect)
+  (a : SquareIce.Environment × SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (i : SquareIce.InfiniteVolume.Axis),
+  U.fourthEnergy
+      (SquareIce.InfiniteVolume.StationaryCellTrial.localGradient U 1 ⋯
+        (SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData
+          (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField D hfinite n) U a 0)
+        (SquareIce.FullPlaneWalk.coordinateDatum i
+          (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude D hfinite n •
+            EuclideanSpace.single i 1))) ≤
+    50 * U.area * SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude D hfinite n ^ 4
+SquareIce.ComponentBandBridge.ComponentNormalized.fourthEnergy_dyadicNormalizedSquareCell_canonicalAmplitude : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n N : ℕ) (hN : 0 < N)
+  (a :
+    SquareIce.Environment ×
+      SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset
+        (SquareIce.CelisoReflection.GridTranspose.squareRect N hN))
+  (i : SquareIce.InfiniteVolume.Axis),
+  (SquareIce.CelisoReflection.GridTranspose.squareRect N hN).fourthEnergy
+      (SquareIce.InfiniteVolume.StationaryCellTrial.localGradient
+        (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) 1 ⋯
+        (SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData
+          (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField D hfinite n)
+          (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) a 0)
+        (SquareIce.FullPlaneWalk.coordinateDatum i
+          (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude D hfinite n •
+            EuclideanSpace.single i 1))) ≤
+    50 * ↑N ^ 2 * SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude D hfinite n ^ 4
+'SquareIce.ComponentBandBridge.ComponentNormalized.toBoundedCovariantFaceField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.toBoundedCovariantFaceField_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData_toFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.measurable_boundedCovariantCellFaceData_fixedOffset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.abs_boundedCovariantCellFaceData_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.fourthEnergy_boundedCovariantCellData_at_one_le_fifty_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.one_le_dyadicCellAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.two_mul_bound_le_dyadicCellAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.fourthEnergy_dyadicNormalizedCellData_at_one_le_fifty_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.fourthEnergy_dyadicNormalizedCellData_canonicalAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.ComponentNormalized.fourthEnergy_dyadicNormalizedSquareCell_canonicalAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

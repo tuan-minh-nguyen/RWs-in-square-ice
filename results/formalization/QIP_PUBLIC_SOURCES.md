@@ -607,3 +607,15 @@ Similarly, adaptive exterior independence is a finite exact first-step coupling
 All of these results are independently elaborated on the unchanged root
 4.33.1 toolchain against Wave 68's complete private artifact mirror. No code
 from inaccessible sources is used.
+
+## Wave 69: native applications without new external dependencies
+
+The nine new modules introduce no new bibliographic assumption or imported
+artifact. They use Mathlib Doob decomposition, the native reciprocal Fourier
+operator, countable natural optional sampling, actual changing-cell minimizers,
+finite DLR fibres, certified loop geometry, the native Joukowski theorem and the
+exact two-mass resolvent identity. Every proof was independently re-elaborated
+on Lean 4.33.1 and every new declaration audited with only the standard logical
+axioms. The finite-arrival, finite-support, finite-volume, deterministic-splice
+and finite-mass boundaries remain explicit in `WAVE69.md`; none is an external
+QIP theorem hidden under a new name.

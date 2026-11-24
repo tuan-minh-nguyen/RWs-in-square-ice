@@ -541,8 +541,18 @@ AUDITS = [
     "WhittCoordinateJumpAudit.lean",
     "WhittCorrectedBrownianApplicationAudit.lean",
     "FiniteAldousStoppingWindowAudit.lean",
+    "CompletedJumpPredictableCovariationAudit.lean",
+    "CompletedJumpRealPredictableCovariationAudit.lean",
+    "SingularReciprocalStrongApproximationAudit.lean",
+    "FiniteGridCorrectedStoppingAudit.lean",
+    "NormalizedDyadicChangingCellAudit.lean",
+    "FiniteDLROpenSupportAudit.lean",
+    "RaySpinkaNestedLoopSpliceAudit.lean",
+    "NormalizedGridRateOneReturnAudit.lean",
+    "ReversibleSourceMassPerturbationAudit.lean",
     "IntegratedAudit.lean",
 ]
+assert len(AUDITS) == len(set(AUDITS))
 env = os.environ.copy()
 env["LEAN_PATH"] = str(ROOT / ".lake/build/lib/lean") + os.pathsep + env.get("LEAN_PATH", "")
 allowed = {"propext", "Classical.choice", "Quot.sound"}
