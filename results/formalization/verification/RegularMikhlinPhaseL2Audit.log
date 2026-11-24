@@ -1,0 +1,93 @@
+periodicLatticeKernel : (ℝ → ℝ → ℂ) → SquareIce.InfiniteVolume.Lattice → ℂ
+periodicLatticeKernel_apply : ∀ (m : ℝ → ℝ → ℂ) (z : SquareIce.InfiniteVolume.Lattice),
+  periodicLatticeKernel m z = DiscreteMikhlin.periodicKernel2 m ((finTwoArrowEquiv ℤ).symm z)
+@summable_periodicLatticeKernel : ∀ {m : ℝ → ℝ → ℂ},
+  Summable (DiscreteMikhlin.periodicKernel2 m) → Summable (periodicLatticeKernel m)
+norm_convolutionOperator_periodicLatticeKernel_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (m : ℝ → ℝ → ℂ),
+  Continuous (Function.uncurry m) →
+    Summable (DiscreteMikhlin.periodicKernel2 m) →
+      ∀ (B : NNReal),
+        (∀ x ∈ Set.uIoc 0 1, ∀ y ∈ Set.uIoc 0 1, ‖m x y‖ ≤ ↑B) →
+          ‖SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D 2 (periodicLatticeKernel m)‖ ≤ ↑B
+norm_convolutionOperator_periodicLatticeKernel_apply_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (m : ℝ → ℝ → ℂ),
+  Continuous (Function.uncurry m) →
+    Summable (DiscreteMikhlin.periodicKernel2 m) →
+      ∀ (B : NNReal),
+        (∀ x ∈ Set.uIoc 0 1, ∀ y ∈ Set.uIoc 0 1, ‖m x y‖ ≤ ↑B) →
+          ∀ (v : ↥(MeasureTheory.Lp ℂ 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+            ‖(SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D 2 (periodicLatticeKernel m)) v‖ ≤ ↑B * ‖v‖
+coeFn_convolutionOperator_periodicLatticeKernel : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (m : ℝ → ℝ → ℂ),
+  Summable (DiscreteMikhlin.periodicKernel2 m) →
+    ∀ (v : ↥(MeasureTheory.Lp ℂ 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+      ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D 2 (periodicLatticeKernel m))
+              v) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+        fun x =>
+        ∑' (z : SquareIce.InfiniteVolume.Lattice),
+          DiscreteMikhlin.periodicKernel2 m ((finTwoArrowEquiv ℤ).symm z) *
+            ↑↑v (SquareIce.InfiniteVolume.PhaseAugmented.augTranslate z x)
+norm_convolutionOperator_periodicLatticeKernel_le_of_periodicMixedThird : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {m mx1 mx2 mx3 my1 my2 my3 mxy1 mxy2 mxy3 : ℝ → ℝ → ℂ},
+  DiscreteMikhlin.PeriodicMixedThird m mx1 mx2 mx3 my1 my2 my3 mxy1 mxy2 mxy3 →
+    ∀ (Cx Cy Cxy : ℝ),
+      (∀ x ∈ Set.uIoc 0 1, ∀ y ∈ Set.uIoc 0 1, ‖mx3 x y‖ ≤ Cx) →
+        (∀ x ∈ Set.uIoc 0 1, ∀ y ∈ Set.uIoc 0 1, ‖my3 x y‖ ≤ Cy) →
+          (∀ x ∈ Set.uIoc 0 1, ∀ y ∈ Set.uIoc 0 1, ‖mxy3 x y‖ ≤ Cxy) →
+            ∀ (B : NNReal),
+              (∀ x ∈ Set.uIoc 0 1, ∀ y ∈ Set.uIoc 0 1, ‖m x y‖ ≤ ↑B) →
+                ‖SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D 2 (periodicLatticeKernel m)‖ ≤ ↑B
+norm_convolutionOperator_b1A2LowModelZero_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ‖SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D 2
+          (periodicLatticeKernel (SquareIce.MassiveMultiplier.b1A2LowModelZero μ))‖ ≤
+      2
+norm_convolutionOperator_b1A2LowModelX_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ‖SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D 2
+          (periodicLatticeKernel (SquareIce.MassiveMultiplier.b1A2LowModelX μ))‖ ≤
+      2
+norm_convolutionOperator_b1A2LowModelY_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ‖SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D 2
+          (periodicLatticeKernel (SquareIce.MassiveMultiplier.b1A2LowModelY μ))‖ ≤
+      1
+norm_convolutionOperator_b1A2LowModelZero_apply_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {μ : ℝ},
+  0 < μ →
+    ∀ (v : ↥(MeasureTheory.Lp ℂ 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.convolutionOperator D 2
+              (periodicLatticeKernel (SquareIce.MassiveMultiplier.b1A2LowModelZero μ)))
+            v‖ ≤
+        2 * ‖v‖
+'SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin.periodicLatticeKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin.periodicLatticeKernel_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin.summable_periodicLatticeKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin.norm_convolutionOperator_periodicLatticeKernel_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin.norm_convolutionOperator_periodicLatticeKernel_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin.coeFn_convolutionOperator_periodicLatticeKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin.norm_convolutionOperator_periodicLatticeKernel_le_of_periodicMixedThird' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin.norm_convolutionOperator_b1A2LowModelZero_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin.norm_convolutionOperator_b1A2LowModelX_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin.norm_convolutionOperator_b1A2LowModelY_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin.norm_convolutionOperator_b1A2LowModelZero_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

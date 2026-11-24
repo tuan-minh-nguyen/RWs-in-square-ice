@@ -516,6 +516,14 @@ AUDITS = [
     "TiledCorrectorQjumpQuarticStatisticsAudit.lean",
     "BoundaryInsertionOuterMomentNonemptyBoundaryCounterexampleAudit.lean",
     "NormalizedContinuousTimeMaximalAudit.lean",
+    "BoundedFreedmanExponentialAudit.lean",
+    "JoukowskiTwoConstantsAudit.lean",
+    "ComponentNormalizedSaturatedBandAudit.lean",
+    "RegularMikhlinPhaseL2Audit.lean",
+    "PhysicalSecondMomentEnvelopeAudit.lean",
+    "FlatStarRemoteIndependenceAudit.lean",
+    "QuenchedJ1CorrectorRemovalAudit.lean",
+    "RowBandPhysicalResponseAudit.lean",
     "IntegratedAudit.lean",
 ]
 env = os.environ.copy()

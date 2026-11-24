@@ -18,8 +18,9 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current project root is the completed 650-module/447-audit checkpoint.
-Accepted live-wave fragments not yet integrated are identified separately.
+The current Wave 66 scope has 666 modules and 463 registered audits. Status
+below still refers to the exact external clause and its intended application,
+not to whether a useful bounded fragment has been integrated.
 
 ## DKKLM — full-plane law, geometry, signs and arms
 
@@ -50,7 +51,10 @@ specialization is asserted as an extra external dependency.
 
 The deterministic lattice colouring dictionary is therefore **not** to be
 retained as an external hypothesis; only the probabilistic law and mixing are
-not yet discharged.
+not yet discharged. `TorusLimit/FlatStarRemoteIndependence.lean` separately
+proves exact sign/remote-height-cylinder factorization on its two-flat-star
+sector. That is an expected-law local sector result, not the cited exploration
+or separated-region coupling, and does not change the coupling status above.
 
 ## Other analytic inputs actually used in the square ice argument
 
@@ -59,7 +63,7 @@ not yet discharged.
 | Amri–Kerfaf Theorem 2.8: discrete Mikhlin multiplier theorem | **Not yet proved anything** | The repository has square-ice-specific symbol/derivative and some exact multiplier estimates, but not the general discrete singular Mikhlin theorem in the correct generality. |
 | Calderón–Coifman–Weiss transference, for the required augmented measure-preserving action | **Not yet proved anything** | Exact constant-one/unit or finite-support special cases and action-transfer mechanisms exist. They do not prove the needed general augmented-action transference theorem. |
 | Moser iteration on the finite cell graph, together with both adjoint cell equations | **Partial proved** | Cell-minimizer adjoint/duality and source-absorption identities exist. The full local iteration and corresponding uniform cutoff estimate have not been proved. |
-| Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Not yet proved anything** | No harmonic-measure/two-constants or complete holomorphic return-to-coefficient-one proof is in the project. This source also appears in Section 4.4 of the paper's return from the symmetric rate, and cannot be omitted from the external list. |
+| Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Partial proved** | `Analysis/JoukowskiTwoConstants.lean` proves a vector-valued Hadamard--Joukowski estimate on an ellipse/focal slit, both real-target directions, a positive exponent and the vanishing-slit-error limit. The actual square-ice holomorphic continuation, compact outer bounds, real-slit errors and geometric containment still have to be supplied. This does not prove the general Ransford harmonic-measure theorem or the complete return to coefficient one. |
 NguyenQ Sections 4.2, 4.4, 5.1 and 6.1 are deliberately absent from this
 external table: despite their partial native progress, they are not to be
 handled by bibliographic assumption. The required finite-cell, common-cutoff,
@@ -74,7 +78,7 @@ paper-specific obligations rather than an external ABK theorem.
 | cited input | local status | what is actually established, and what is not |
 |---|---|---|
 | Wu: stationary forward/backward additive-functional decomposition, in the required jump-current form | **Partial proved** | There are genuine forward natural-filtration and stratified/current-occupation martingale statements. The full reversible forward/backward pair with two-time brackets and residual-current control is not yet proved. |
-| Freedman: bounded-jump martingale tail inequality, with the truncation argument actually used | **Not yet proved anything** | Finite-grid weak Doob and fourth-moment specialized jump estimates exist, but not the required bounded-increment Freedman tail theorem or the two-direction/truncated-current estimate. |
+| Freedman: bounded-jump martingale tail inequality, with the truncation argument actually used | **Partial proved** | `Probability/BoundedFreedmanExponential.lean` proves the genuine discrete-time fixed-terminal, two-sided bounded-increment theorem with predictable bracket truncation and all 33 declarations audited. It still does not supply physical bounded jumps/brackets, a running-maximum or continuous-time version, or the paper's two-direction truncated-current estimate. |
 | Whitt Theorem 2.1(ii): martingale functional central limit theorem | **Not yet proved anything** | Canonical continuous/J1 Brownian path laws, restrictions and Gaussian-cylinder/path identifications exist. They do not establish Whitt's FCLT theorem, its tightness under bracket hypotheses, or square-ice weak convergence from moment outputs alone. |
 
 ## Explicitly not left as an external hypothesis

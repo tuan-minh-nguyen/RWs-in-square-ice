@@ -151,12 +151,13 @@ original assumptions in Lean.
 
 ## Status now
 
-This documents a **new scoped campaign goal**, not completion. The root baseline
-and the currently verified 650-module/447-audit fragments remain valid. No
-weakening of `qip`, unconditional completion claim, pushed branch or GitHub
-synchronization has been made. The expected deliverable is a checked
-conditional assembly followed by an expansion that replaces sourced premises
-one by one with actual native proofs.
+This documents a **scoped campaign goal**, not completion. The successive
+verified fragment checkpoints remain valid, but do not prove this goal; the
+current integrated scope is recorded in `WAVE66.md`. No weakening of `qip`,
+unconditional completion claim, pushed branch or GitHub synchronization has
+been made. The expected deliverable is a checked conditional assembly followed
+by an expansion that replaces sourced premises one by one with actual native
+proofs.
 
 
 ## Narrowed dependency partition after the source availability update
@@ -185,6 +186,17 @@ externally sourced assumptions under the scoped goal if chosen:
 5. the exact bounded-jump Freedman tail theorem used by the truncated current
    estimate;
 6. Whitt's martingale FCLT in the form in Theorem 2.1(ii).
+
+The list records completion and applicability of the actual cited inputs, not
+absence of every related native mechanism. The new reviewed Wave 66 fragments
+prove the discrete fixed-terminal Freedman theorem and a Joukowski--Hadamard
+elliptical two-constants estimate. They do not supply the continuous-time
+current estimate or all square-ice holomorphic application premises. The new
+regular-symbol `L²` multiplier and sector-restricted flat-star sign result are
+also narrower than the general Mikhlin theorem and separated-region coupling.
+Corrector removal via the literal `J₁` metric is proved conditionally, but
+Whitt's bracket/jump/tightness theorem and its square-ice application remain
+open.
 
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the

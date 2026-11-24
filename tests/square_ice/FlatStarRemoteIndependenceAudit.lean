@@ -1,0 +1,99 @@
+import SquareIce.TorusLimit.FlatStarRemoteIndependence
+
+-- Full signatures and axiom reports for all 32 exported declarations.
+
+#check @SquareIce.TorusLimit.FlatStar.FiniteSignAction.invariant_transform
+#print axioms SquareIce.TorusLimit.FlatStar.FiniteSignAction.invariant_transform
+
+#check @SquareIce.TorusLimit.FlatStar.FiniteSignAction.invariant_flipBetween
+#print axioms SquareIce.TorusLimit.FlatStar.FiniteSignAction.invariant_flipBetween
+
+#check @SquareIce.TorusLimit.FlatStar.FiniteSignAction.invariantSignFiberEquiv
+#print axioms SquareIce.TorusLimit.FlatStar.FiniteSignAction.invariantSignFiberEquiv
+
+#check @SquareIce.TorusLimit.FlatStar.FiniteSignAction.card_invariantSignFiber_eq
+#print axioms SquareIce.TorusLimit.FlatStar.FiniteSignAction.card_invariantSignFiber_eq
+
+#check @SquareIce.TorusLimit.FlatStar.FiniteSignAction.card_invariant_signFiber_decomposition
+#print axioms SquareIce.TorusLimit.FlatStar.FiniteSignAction.card_invariant_signFiber_decomposition
+
+#check @SquareIce.TorusLimit.FlatStar.FiniteSignAction.card_invariant_eq_four_mul_signFiber
+#print axioms SquareIce.TorusLimit.FlatStar.FiniteSignAction.card_invariant_eq_four_mul_signFiber
+
+#check @SquareIce.TorusLimit.FlatStar.eventually_residueAvoidance
+#print axioms SquareIce.TorusLimit.FlatStar.eventually_residueAvoidance
+
+#check @SquareIce.TorusLimit.FlatStar.normalizedHeight_periodicLift_flipFirst_eqOn
+#print axioms SquareIce.TorusLimit.FlatStar.normalizedHeight_periodicLift_flipFirst_eqOn
+
+#check @SquareIce.TorusLimit.FlatStar.normalizedHeight_periodicLift_flipSecond_eqOn
+#print axioms SquareIce.TorusLimit.FlatStar.normalizedHeight_periodicLift_flipSecond_eqOn
+
+#check @SquareIce.TorusLimit.FlatStar.mem_flipFirst_remote_iff
+#print axioms SquareIce.TorusLimit.FlatStar.mem_flipFirst_remote_iff
+
+#check @SquareIce.TorusLimit.FlatStar.mem_flipSecond_remote_iff
+#print axioms SquareIce.TorusLimit.FlatStar.mem_flipSecond_remote_iff
+
+#check @SquareIce.TorusLimit.FlatStar.twoFlatStarSignData_sign_apply
+#print axioms SquareIce.TorusLimit.FlatStar.twoFlatStarSignData_sign_apply
+
+#check @SquareIce.TorusLimit.FlatStar.physicalSign_eq_PhysicalSignsAt
+#print axioms SquareIce.TorusLimit.FlatStar.physicalSign_eq_PhysicalSignsAt
+
+#check @SquareIce.TorusLimit.FlatStar.sum_zeroWinding_flatSigned_remote_eq_quarter_flatPair_remote
+#print axioms SquareIce.TorusLimit.FlatStar.sum_zeroWinding_flatSigned_remote_eq_quarter_flatPair_remote
+
+#check @SquareIce.TorusLimit.FlatStar.FiniteFlatSignedRemoteEvent
+#print axioms SquareIce.TorusLimit.FlatStar.FiniteFlatSignedRemoteEvent
+
+#check @SquareIce.TorusLimit.FlatStar.FiniteFlatPairRemoteEvent
+#print axioms SquareIce.TorusLimit.FlatStar.FiniteFlatPairRemoteEvent
+
+#check @SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatSignedRemoteEvent
+#print axioms SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatSignedRemoteEvent
+
+#check @SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatPairRemoteEvent
+#print axioms SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatPairRemoteEvent
+
+#check @SquareIce.TorusLimit.FlatStar.finiteFlatSignedRemoteObservable
+#print axioms SquareIce.TorusLimit.FlatStar.finiteFlatSignedRemoteObservable
+
+#check @SquareIce.TorusLimit.FlatStar.finiteFlatPairRemoteObservable
+#print axioms SquareIce.TorusLimit.FlatStar.finiteFlatPairRemoteObservable
+
+#check @SquareIce.TorusLimit.FlatStar.finiteFlatSignedRemoteObservable_lift
+#print axioms SquareIce.TorusLimit.FlatStar.finiteFlatSignedRemoteObservable_lift
+
+#check @SquareIce.TorusLimit.FlatStar.finiteFlatPairRemoteObservable_lift
+#print axioms SquareIce.TorusLimit.FlatStar.finiteFlatPairRemoteObservable_lift
+
+#check @SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_finiteFlatSignedRemote_eq_quarter_flatPairRemote
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_finiteFlatSignedRemote_eq_quarter_flatPairRemote
+
+#check @SquareIce.TorusLimit.FlatStar.tendsto_measureReal_of_isClopen
+#print axioms SquareIce.TorusLimit.FlatStar.tendsto_measureReal_of_isClopen
+
+#check @SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_inter_remote_eq_quarter_flatPair_inter_remote
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_inter_remote_eq_quarter_flatPair_inter_remote
+
+#check @SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_remote_conditional_independence
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_remote_conditional_independence
+
+#check @SquareIce.TorusLimit.FlatStar.normalizedHeightCylinder
+#print axioms SquareIce.TorusLimit.FlatStar.normalizedHeightCylinder
+
+#check @SquareIce.TorusLimit.FlatStar.normalizedHeightCylinder_mem_finiteHeightCylinders
+#print axioms SquareIce.TorusLimit.FlatStar.normalizedHeightCylinder_mem_finiteHeightCylinders
+
+#check @SquareIce.TorusLimit.FlatStar.isClopen_normalizedHeightCylinder
+#print axioms SquareIce.TorusLimit.FlatStar.isClopen_normalizedHeightCylinder
+
+#check @SquareIce.TorusLimit.FlatStar.mem_normalizedHeightCylinder_iff_of_eqOn
+#print axioms SquareIce.TorusLimit.FlatStar.mem_normalizedHeightCylinder_iff_of_eqOn
+
+#check @SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_inter_normalizedHeightCylinder
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_inter_normalizedHeightCylinder
+
+#check @SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_inter_normalizedHeightCylinder_of_balanced_mixing
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_flatSigned_inter_normalizedHeightCylinder_of_balanced_mixing

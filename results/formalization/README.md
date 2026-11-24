@@ -156,20 +156,23 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **658 Lean files** and all
-**455 registered audits**, as recorded in [WAVE65.md](WAVE65.md). Audited
+The latest **completed global pipeline** checked **666 Lean files** and all
+**463 registered audits**, as recorded in [WAVE66.md](WAVE66.md). Audited
 declarations use only `propext`, `Classical.choice`, and `Quot.sound`. This is
 a verification claim about mathematical fragments and model interfaces, not a
 proof of the full paper. Eight new source modules and eight audit files cover
-**238 declarations**.
+**206 declarations** and **206 axiom groups**, none axiom-free.
 
-Wave 65 adds full checkerboard covariance, multiplicity-correct dyadic height
-reconstruction, actual flat-star conditional sign laws, exact finite-mesh and
-three-time covariation, endpoint transport, a two-torus source obstruction,
-quartic changing-cell estimates, continuous-time maximal corridors and a genuine
-nonempty-boundary reversal of a proposed universal insertion order. External
-terms supplied as hypotheses remain conditional rather than native proofs.
-NguyenQ is not in the external-dependency bundle. The faithful `qip` and
+Wave 66 adds a fixed-terminal bounded-increment Freedman theorem with predictable
+stopping, native Joukowski--Hadamard two-constants estimates, one-copy normalized
+changing bands, regular periodic-symbol `L²` transference, explicit physical
+terminal-moment envelopes for continuous-time corridors, expected-law remote
+independence on the flat-star sector, literal bounded-horizon corrector removal,
+and an actual period-four model with positive original physical response. Their
+precise bounded scopes are in [WAVE66.md](WAVE66.md). External terms supplied as
+hypotheses remain conditional rather than native proofs; general Mikhlin, CCW,
+Whitt and separated-region coupling are not discharged. NguyenQ is not in the
+external-dependency bundle. The faithful `qip`, conditional QIP and
 `MainMomentStatement` are not established.
 
 **Strong marked-band caveat.** The accepted `smwrit12l/m2` counterexample
@@ -269,15 +272,16 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 658 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 666 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All 455 registered audit files passed, and audited declarations use only
-`propext`, `Classical.choice`, and `Quot.sound`. The retained logs are
-`BUILD_658.log` and `verification/run-658.log`. See [WAVE65.md](WAVE65.md) and
+All **463** registered audit files passed, with **8,183** permitted axiom groups
+and only `propext`, `Classical.choice`, and `Quot.sound`. The retained logs are
+`BUILD_666.log` and `verification/run-666.log`. See [WAVE66.md](WAVE66.md) and
 the preceding checkpoints for the integration history. Only the eight new
-Wave 65 source modules and the aggregate were freshly elaborated in this
-checkpoint; no from-empty-cache rebuild is claimed. Main probabilistic inputs
-remain undischarged.
+Wave 66 source modules and the aggregate were freshly elaborated in this
+checkpoint; the 657 unchanged baseline modules reused verified cache. No
+from-empty-cache rebuild is claimed. Main probabilistic inputs remain
+undischarged.
 
 An actual full-plane quenched skeleton and annealed joint law now exist for any
 supplied `StationaryModel`; ordinary full-plane tilt/moment identities and
@@ -286,7 +290,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_658.log` and `verification/run-658.log`.
+checks are `BUILD_666.log` and `verification/run-666.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

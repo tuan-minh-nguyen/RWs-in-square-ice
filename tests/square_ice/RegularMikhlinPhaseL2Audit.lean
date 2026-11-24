@@ -1,0 +1,27 @@
+import SquareIce.Analysis.RegularMikhlinPhaseL2
+
+open SquareIce.InfiniteVolume.PhaseAugmented.RegularMikhlin
+
+#check @periodicLatticeKernel
+#check @periodicLatticeKernel_apply
+#check @summable_periodicLatticeKernel
+#check @norm_convolutionOperator_periodicLatticeKernel_le
+#check @norm_convolutionOperator_periodicLatticeKernel_apply_le
+#check @coeFn_convolutionOperator_periodicLatticeKernel
+#check @norm_convolutionOperator_periodicLatticeKernel_le_of_periodicMixedThird
+#check @norm_convolutionOperator_b1A2LowModelZero_le
+#check @norm_convolutionOperator_b1A2LowModelX_le
+#check @norm_convolutionOperator_b1A2LowModelY_le
+#check @norm_convolutionOperator_b1A2LowModelZero_apply_le
+
+#print axioms periodicLatticeKernel
+#print axioms periodicLatticeKernel_apply
+#print axioms summable_periodicLatticeKernel
+#print axioms norm_convolutionOperator_periodicLatticeKernel_le
+#print axioms norm_convolutionOperator_periodicLatticeKernel_apply_le
+#print axioms coeFn_convolutionOperator_periodicLatticeKernel
+#print axioms norm_convolutionOperator_periodicLatticeKernel_le_of_periodicMixedThird
+#print axioms norm_convolutionOperator_b1A2LowModelZero_le
+#print axioms norm_convolutionOperator_b1A2LowModelX_le
+#print axioms norm_convolutionOperator_b1A2LowModelY_le
+#print axioms norm_convolutionOperator_b1A2LowModelZero_apply_le

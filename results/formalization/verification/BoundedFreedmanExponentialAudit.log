@@ -1,0 +1,224 @@
+two_mul_three_pow_le_factorial : ∀ (n : ℕ), 2 * 3 ^ n ≤ (n + 2).factorial
+exp_le_one_add_add_sq_div : ∀ (θ u : ℝ), θ < 1 → |u| ≤ 3 * θ → Real.exp u ≤ 1 + u + u ^ 2 / (2 * (1 - θ))
+@condExp_one_add_linear_quadratic : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  {m : MeasurableSpace Ω},
+  m ≤ m0 →
+    ∀ [MeasureTheory.IsFiniteMeasure P] {X : Ω → ℝ},
+      MeasureTheory.Integrable X P →
+        MeasureTheory.Integrable (fun ω => X ω ^ 2) P →
+          P[X | m] =ᵐ[P] 0 →
+            ∀ (lam C : ℝ),
+              P[fun ω => 1 + (lam * X ω + C * X ω ^ 2) | m] =ᵐ[P] fun ω => 1 + C * P[fun ω => X ω ^ 2 | m] ω
+@condExp_exp_le : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {m : MeasurableSpace Ω},
+  m ≤ m0 →
+    ∀ [MeasureTheory.IsFiniteMeasure P] {X : Ω → ℝ},
+      Measurable X →
+        ∀ {b : ℝ},
+          (∀ (ω : Ω), |X ω| ≤ b) →
+            P[X | m] =ᵐ[P] 0 →
+              ∀ {lam : ℝ},
+                0 < lam →
+                  lam * b < 3 →
+                    P[fun ω => Real.exp (lam * X ω) | m] ≤ᵐ[P] fun ω =>
+                      Real.exp (lam ^ 2 / (2 * (1 - lam * b / 3)) * P[fun ω => X ω ^ 2 | m] ω)
+@condQvar : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℕ m0 → (ℕ → Ω → ℝ) → ℕ → Ω → ℝ
+@condQvar_succ : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} (P : MeasureTheory.Measure Ω)
+  (ℱ : MeasureTheory.Filtration ℕ m0) (M : ℕ → Ω → ℝ) (k : ℕ) (ω : Ω),
+  condQvar P ℱ M (k + 1) ω = condQvar P ℱ M k ω + P[fun ω' => (M (k + 1) ω' - M k ω') ^ 2 | ↑ℱ k] ω
+@condQvar_nonneg : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} (P : MeasureTheory.Measure Ω)
+  (ℱ : MeasureTheory.Filtration ℕ m0) (M : ℕ → Ω → ℝ) (k : ℕ), 0 ≤ᵐ[P] condQvar P ℱ M k
+@measurable_condQvar : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} (P : MeasureTheory.Measure Ω)
+  (ℱ : MeasureTheory.Filtration ℕ m0) (M : ℕ → Ω → ℝ) (k : ℕ), Measurable (condQvar P ℱ M k)
+@stronglyMeasurable_condQvar : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} (P : MeasureTheory.Measure Ω)
+  (ℱ : MeasureTheory.Filtration ℕ m0) (M : ℕ → Ω → ℝ) (k j : ℕ),
+  k ≤ j + 1 → MeasureTheory.StronglyMeasurable (condQvar P ℱ M k)
+@abs_le_of_increments : ∀ {Ω : Type u_1} {M : ℕ → Ω → ℝ},
+  (∀ (ω : Ω), M 0 ω = 0) →
+    ∀ {b : ℝ} {n : ℕ}, (∀ i < n, ∀ (ω : Ω), |M (i + 1) ω - M i ω| ≤ b) → ∀ j ≤ n, ∀ (ω : Ω), |M j ω| ≤ ↑j * b
+@integral_exp_sub_condQvar_le_one : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m0} [MeasureTheory.IsProbabilityMeasure P] {M : ℕ → Ω → ℝ},
+  MeasureTheory.Martingale M ℱ P →
+    (∀ (ω : Ω), M 0 ω = 0) →
+      ∀ {b : ℝ} {n : ℕ},
+        (∀ i < n, ∀ (ω : Ω), |M (i + 1) ω - M i ω| ≤ b) →
+          ∀ {lam : ℝ},
+            0 < lam →
+              lam * b < 3 →
+                ∀ k ≤ n,
+                  ∫ (ω : Ω), Real.exp (lam * M k ω - lam ^ 2 / (2 * (1 - lam * b / 3)) * condQvar P ℱ M k ω) ∂P ≤ 1
+@freedman_upper_of_pos : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m0} [MeasureTheory.IsProbabilityMeasure P] {M : ℕ → Ω → ℝ},
+  MeasureTheory.Martingale M ℱ P →
+    (∀ (ω : Ω), M 0 ω = 0) →
+      ∀ {b v : ℝ} {n : ℕ},
+        0 < b →
+          0 < v →
+            (∀ i < n, ∀ (ω : Ω), |M (i + 1) ω - M i ω| ≤ b) →
+              (∀ᵐ (ω : Ω) ∂P, condQvar P ℱ M n ω ≤ v) →
+                ∀ {r : ℝ}, 0 ≤ r → (P {ω | r ≤ M n ω}).toReal ≤ Real.exp (-(r ^ 2 / (2 * (v + b * r / 3))))
+@freedman_upper : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m0} [MeasureTheory.IsProbabilityMeasure P] {M : ℕ → Ω → ℝ},
+  MeasureTheory.Martingale M ℱ P →
+    (∀ (ω : Ω), M 0 ω = 0) →
+      ∀ {b v : ℝ} {n : ℕ},
+        0 < b →
+          0 ≤ v →
+            (∀ i < n, ∀ (ω : Ω), |M (i + 1) ω - M i ω| ≤ b) →
+              (∀ᵐ (ω : Ω) ∂P, condQvar P ℱ M n ω ≤ v) →
+                ∀ {r : ℝ}, 0 ≤ r → (P {ω | r ≤ M n ω}).toReal ≤ Real.exp (-(r ^ 2 / (2 * (v + b * r / 3))))
+@freedman : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {n : ℕ} {ℱ : MeasureTheory.Filtration ℕ m0} {M : ℕ → Ω → ℝ},
+  MeasureTheory.Martingale M ℱ P →
+    M 0 = 0 →
+      ∀ {b v : ℝ},
+        0 < b →
+          0 ≤ v →
+            (∀ i < n, ∀ (ω : Ω), |M (i + 1) ω - M i ω| ≤ b) →
+              (∀ᵐ (ω : Ω) ∂P, ∑ i ∈ Finset.range n, P[fun ω' => (M (i + 1) ω' - M i ω') ^ 2 | ↑ℱ i] ω ≤ v) →
+                ∀ (r : ℝ), 0 ≤ r → (P {ω | M n ω ≤ -r}).toReal ≤ Real.exp (-(r ^ 2 / (2 * (v + b * r / 3))))
+@bracketIndicator : {Ω : Type u_1} → (ℕ → Ω → ℝ) → ℝ → ℕ → Ω → ℝ
+@predictableStop : {Ω : Type u_1} → (ℕ → Ω → ℝ) → (ℕ → Ω → ℝ) → ℝ → ℕ → Ω → ℝ
+@bracketIndicator_nonneg : ∀ {Ω : Type u_1} (V : ℕ → Ω → ℝ) (v : ℝ) (k : ℕ) (ω : Ω), 0 ≤ bracketIndicator V v k ω
+@bracketIndicator_le_one : ∀ {Ω : Type u_1} (V : ℕ → Ω → ℝ) (v : ℝ) (k : ℕ) (ω : Ω), bracketIndicator V v k ω ≤ 1
+@bracketIndicator_mul_self : ∀ {Ω : Type u_1} (V : ℕ → Ω → ℝ) (v : ℝ) (k : ℕ) (ω : Ω),
+  bracketIndicator V v k ω * bracketIndicator V v k ω = bracketIndicator V v k ω
+@bracketIndicator_of_le : ∀ {Ω : Type u_1} {V : ℕ → Ω → ℝ} {v : ℝ} {k : ℕ} {ω : Ω},
+  V (k + 1) ω ≤ v → bracketIndicator V v k ω = 1
+@bracketIndicator_of_lt : ∀ {Ω : Type u_1} {V : ℕ → Ω → ℝ} {v : ℝ} {k : ℕ} {ω : Ω},
+  v < V (k + 1) ω → bracketIndicator V v k ω = 0
+@stronglyMeasurable_bracketIndicator : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {ℱ : MeasureTheory.Filtration ℕ m0}
+  {V : ℕ → Ω → ℝ} {v : ℝ},
+  (∀ (k : ℕ), MeasureTheory.StronglyMeasurable (V (k + 1))) →
+    ∀ (k : ℕ), MeasureTheory.StronglyMeasurable (bracketIndicator V v k)
+@predictableStop_zero : ∀ {Ω : Type u_1} (M V : ℕ → Ω → ℝ) (v : ℝ) (ω : Ω), predictableStop M V v 0 ω = 0
+@predictableStop_succ_sub : ∀ {Ω : Type u_1} (M V : ℕ → Ω → ℝ) (v : ℝ) (k : ℕ) (ω : Ω),
+  predictableStop M V v (k + 1) ω - predictableStop M V v k ω = bracketIndicator V v k ω * (M (k + 1) ω - M k ω)
+@predictableStop_eq_of_le : ∀ {Ω : Type u_1} {M V : ℕ → Ω → ℝ} {v : ℝ},
+  (∀ (ω : Ω), M 0 ω = 0) →
+    (∀ (k : ℕ) (ω : Ω), V k ω ≤ V (k + 1) ω) → ∀ {n : ℕ} {ω : Ω}, V n ω ≤ v → predictableStop M V v n ω = M n ω
+@sum_bracketIndicator_mul_le : ∀ {Ω : Type u_1} {V : ℕ → Ω → ℝ} {v : ℝ},
+  0 ≤ v →
+    (∀ (ω : Ω), V 0 ω = 0) →
+      (∀ (k : ℕ) (ω : Ω), V k ω ≤ V (k + 1) ω) →
+        ∀ (ω : Ω) (n : ℕ),
+          ∑ j ∈ Finset.range n, bracketIndicator V v j ω * (V (j + 1) ω - V j ω) ≤ v ∧
+            ∑ j ∈ Finset.range n, bracketIndicator V v j ω * (V (j + 1) ω - V j ω) ≤ V n ω
+@condExp_increment_eq_zero : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m0} [MeasureTheory.IsFiniteMeasure P] {M : ℕ → Ω → ℝ},
+  MeasureTheory.Martingale M ℱ P → ∀ (k : ℕ), P[fun ω => M (k + 1) ω - M k ω | ↑ℱ k] =ᵐ[P] 0
+@integrable_predictableStop : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m0} [MeasureTheory.IsFiniteMeasure P] {M V : ℕ → Ω → ℝ} {v : ℝ},
+  MeasureTheory.Martingale M ℱ P →
+    (∀ (k : ℕ), MeasureTheory.StronglyMeasurable (V (k + 1))) →
+      ∀ (k : ℕ), MeasureTheory.Integrable (predictableStop M V v k) P
+@stronglyAdapted_predictableStop : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m0} {M V : ℕ → Ω → ℝ} {v : ℝ},
+  MeasureTheory.Martingale M ℱ P →
+    (∀ (k : ℕ), MeasureTheory.StronglyMeasurable (V (k + 1))) → MeasureTheory.StronglyAdapted ℱ (predictableStop M V v)
+@martingale_predictableStop : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m0} [MeasureTheory.IsFiniteMeasure P] {M V : ℕ → Ω → ℝ} {v : ℝ},
+  MeasureTheory.Martingale M ℱ P →
+    (∀ (k : ℕ), MeasureTheory.StronglyMeasurable (V (k + 1))) → MeasureTheory.Martingale (predictableStop M V v) ℱ P
+@abs_predictableStop_succ_sub_le : ∀ {Ω : Type u_1} {M V : ℕ → Ω → ℝ} {v b : ℝ} {n : ℕ},
+  (∀ i < n, ∀ (ω : Ω), |M (i + 1) ω - M i ω| ≤ b) →
+    ∀ i < n, ∀ (ω : Ω), |predictableStop M V v (i + 1) ω - predictableStop M V v i ω| ≤ b
+@condQvar_predictableStop_le : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m0} [MeasureTheory.IsProbabilityMeasure P] {M V : ℕ → Ω → ℝ} {v b : ℝ} {n : ℕ},
+  MeasureTheory.Martingale M ℱ P →
+    (∀ (k : ℕ), MeasureTheory.StronglyMeasurable (V (k + 1))) →
+      (∀ (ω : Ω), V 0 ω = 0) →
+        (∀ (k : ℕ) (ω : Ω), V k ω ≤ V (k + 1) ω) →
+          (∀ (k : ℕ), P[fun ω => (M (k + 1) ω - M k ω) ^ 2 | ↑ℱ k] ≤ᵐ[P] fun ω => V (k + 1) ω - V k ω) →
+            (∀ i < n, ∀ (ω : Ω), |M (i + 1) ω - M i ω| ≤ b) →
+              0 ≤ v → ∀ᵐ (ω : Ω) ∂P, condQvar P ℱ (predictableStop M V v) n ω ≤ v
+@measure_le_abs_and_le : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration ℕ m0} {M V : ℕ → Ω → ℝ},
+  MeasureTheory.Martingale M ℱ P →
+    (∀ (ω : Ω), M 0 ω = 0) →
+      (∀ (k : ℕ), MeasureTheory.StronglyMeasurable (V (k + 1))) →
+        (∀ (ω : Ω), V 0 ω = 0) →
+          (∀ (k : ℕ) (ω : Ω), V k ω ≤ V (k + 1) ω) →
+            (∀ (k : ℕ), P[fun ω => (M (k + 1) ω - M k ω) ^ 2 | ↑ℱ k] ≤ᵐ[P] fun ω => V (k + 1) ω - V k ω) →
+              ∀ {b : ℝ},
+                0 < b →
+                  ∀ (n : ℕ),
+                    (∀ i < n, ∀ (ω : Ω), |M (i + 1) ω - M i ω| ≤ b) →
+                      ∀ {v t : ℝ},
+                        0 ≤ v →
+                          0 ≤ t →
+                            P {ω | t ≤ |M n ω| ∧ V n ω ≤ v} ≤
+                              ENNReal.ofReal (2 * Real.exp (-(t ^ 2 / (2 * (v + b * t / 3)))))
+'SquareIce.Probability.BoundedFreedman.two_mul_three_pow_le_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.exp_le_one_add_add_sq_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.condExp_one_add_linear_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.condExp_exp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.condQvar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.condQvar_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.condQvar_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.measurable_condQvar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.stronglyMeasurable_condQvar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.abs_le_of_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.integral_exp_sub_condQvar_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.freedman_upper_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.freedman_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.freedman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.bracketIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.predictableStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.bracketIndicator_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.bracketIndicator_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.bracketIndicator_mul_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.bracketIndicator_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.bracketIndicator_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.stronglyMeasurable_bracketIndicator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.predictableStop_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Probability.BoundedFreedman.predictableStop_succ_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.predictableStop_eq_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.sum_bracketIndicator_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.condExp_increment_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.integrable_predictableStop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.stronglyAdapted_predictableStop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.martingale_predictableStop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.abs_predictableStop_succ_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.condQvar_predictableStop_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Probability.BoundedFreedman.measure_le_abs_and_le' depends on axioms: [propext, Classical.choice, Quot.sound]

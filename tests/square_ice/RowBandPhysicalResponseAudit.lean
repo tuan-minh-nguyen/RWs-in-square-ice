@@ -1,0 +1,95 @@
+import SquareIce.Analysis.RowBandPhysicalResponse
+
+/-! Full signatures and axiom audit for every exported declaration. -/
+
+open SquareIce.Analysis.RowBandPhysicalResponse
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowBandConfiguration
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowBandConfiguration
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.ice_rowBandConfiguration
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.ice_rowBandConfiguration
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowBandEnvironment
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowBandEnvironment
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowSampleEnv
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowSampleEnv
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowValue
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowValue
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.arrow_rowSampleEnv
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.arrow_rowSampleEnv
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.translate_rowSampleEnv
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.translate_rowSampleEnv
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.drift_rowSampleEnv
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.drift_rowSampleEnv
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.directSkewDrift_rowSampleEnv
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.directSkewDrift_rowSampleEnv
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.directSkewDrift_rowBandEnvironment
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.directSkewDrift_rowBandEnvironment
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitUniform
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitUniform
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitUniform_isProbability
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitUniform_isProbability
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.measurable_rowSampleEnv
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.measurable_rowSampleEnv
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure_isProbability
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure_isProbability
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure_map_translate
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure_map_translate
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowModel
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowModel
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.directSymmetricDrift
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.directSymmetricDrift
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.measurable_directSymmetricDrift
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.measurable_directSymmetricDrift
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.coeFn_symmetricPart_phi
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.coeFn_symmetricPart_phi
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowValue_neighbour_cancel
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowValue_neighbour_cancel
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.directSymmetricDrift_rowSampleEnv
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.directSymmetricDrift_rowSampleEnv
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure_base_pos
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure_base_pos
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowModel_skewPart_phi_zero_ne_zero
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowModel_skewPart_phi_zero_ne_zero
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowModel_symmetricPart_phi_zero
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowModel_symmetricPart_phi_zero
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowModel_hInverse_phi_zero
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowModel_hInverse_phi_zero
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowModel_phi_zero_ne_zero
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowModel_phi_zero_ne_zero
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowModel_original_reversibleSource_ne_zero
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowModel_original_reversibleSource_ne_zero
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowModel_original_dualSkewEnergy_pos
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowModel_original_dualSkewEnergy_pos
+
+#check @SquareIce.Analysis.RowBandPhysicalResponse.rowModel_original_responseAmplitude_pos
+#print axioms SquareIce.Analysis.RowBandPhysicalResponse.rowModel_original_responseAmplitude_pos

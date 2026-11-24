@@ -1,0 +1,126 @@
+rowBandConfiguration : SquareIce.Environment.Torus.Configuration 4
+'SquareIce.Analysis.RowBandPhysicalResponse.rowBandConfiguration' depends on axioms: [propext, Quot.sound]
+ice_rowBandConfiguration : SquareIce.Environment.Torus.IceConfiguration rowBandConfiguration
+'SquareIce.Analysis.RowBandPhysicalResponse.ice_rowBandConfiguration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rowBandEnvironment : SquareIce.Environment.Torus.IceEnvironment 4
+'SquareIce.Analysis.RowBandPhysicalResponse.rowBandEnvironment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rowSampleEnv : SquareIce.Environment.Torus.Vertex 4 → SquareIce.Environment
+'SquareIce.Analysis.RowBandPhysicalResponse.rowSampleEnv' depends on axioms: [propext, Classical.choice, Quot.sound]
+rowValue : ZMod 4 → ℤ
+'SquareIce.Analysis.RowBandPhysicalResponse.rowValue' depends on axioms: [propext, Quot.sound]
+arrow_rowSampleEnv : ∀ (z : SquareIce.Environment.Torus.Vertex 4) (i : SquareIce.InfiniteVolume.Axis)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.InfiniteVolume.arrow i (rowSampleEnv z) x =
+    if i = 0 then rowValue (SquareIce.TorusLimit.vertexMod 4 x + z).2 else -1
+'SquareIce.Analysis.RowBandPhysicalResponse.arrow_rowSampleEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+translate_rowSampleEnv : ∀ (w : SquareIce.InfiniteVolume.Lattice) (z : SquareIce.Environment.Torus.Vertex 4),
+  SquareIce.translate w (rowSampleEnv z) = rowSampleEnv (SquareIce.TorusLimit.vertexMod 4 w + z)
+'SquareIce.Analysis.RowBandPhysicalResponse.translate_rowSampleEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+drift_rowSampleEnv : ∀ (z : SquareIce.Environment.Torus.Vertex 4),
+  SquareIce.InfiniteVolume.StationaryModel.drift 0 (rowSampleEnv z) = ↑(rowValue z.2)
+'SquareIce.Analysis.RowBandPhysicalResponse.drift_rowSampleEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+directSkewDrift_rowSampleEnv : ∀ (z : SquareIce.Environment.Torus.Vertex 4),
+  SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift 0 (rowSampleEnv z) =
+    ↑(rowValue (z.2 - 1) - rowValue (z.2 + 1)) / 2
+'SquareIce.Analysis.RowBandPhysicalResponse.directSkewDrift_rowSampleEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+directSkewDrift_rowBandEnvironment : SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift 0 (rowSampleEnv 0) =
+  -1
+'SquareIce.Analysis.RowBandPhysicalResponse.directSkewDrift_rowBandEnvironment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rowOrbitUniform : MeasureTheory.Measure (SquareIce.Environment.Torus.Vertex 4)
+'SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+rowOrbitUniform_isProbability : MeasureTheory.IsProbabilityMeasure rowOrbitUniform
+'SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitUniform_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+measurable_rowSampleEnv : Measurable rowSampleEnv
+'SquareIce.Analysis.RowBandPhysicalResponse.measurable_rowSampleEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rowOrbitMeasure : MeasureTheory.Measure SquareIce.Environment
+'SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+rowOrbitMeasure_isProbability : MeasureTheory.IsProbabilityMeasure rowOrbitMeasure
+'SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rowOrbitMeasure_map_translate : ∀ (w : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Measure.map (SquareIce.translate w) rowOrbitMeasure = rowOrbitMeasure
+'SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure_map_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rowModel : SquareIce.InfiniteVolume.StationaryModel
+'SquareIce.Analysis.RowBandPhysicalResponse.rowModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+directSymmetricDrift : SquareIce.InfiniteVolume.Axis → SquareIce.Environment → ℂ
+'SquareIce.Analysis.RowBandPhysicalResponse.directSymmetricDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+measurable_directSymmetricDrift : ∀ (i : SquareIce.InfiniteVolume.Axis), Measurable (directSymmetricDrift i)
+'SquareIce.Analysis.RowBandPhysicalResponse.measurable_directSymmetricDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+coeFn_symmetricPart_phi : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (i : SquareIce.InfiniteVolume.Axis),
+  ↑↑(D.symmetricPart (D.phi i)) =ᵐ[D.π] directSymmetricDrift i
+'SquareIce.Analysis.RowBandPhysicalResponse.coeFn_symmetricPart_phi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rowValue_neighbour_cancel : ∀ (r : ZMod 4), rowValue (r + 1) + rowValue (r - 1) = 0
+'SquareIce.Analysis.RowBandPhysicalResponse.rowValue_neighbour_cancel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+directSymmetricDrift_rowSampleEnv : ∀ (z : SquareIce.Environment.Torus.Vertex 4),
+  directSymmetricDrift 0 (rowSampleEnv z) = -SquareIce.InfiniteVolume.StationaryModel.drift 0 (rowSampleEnv z)
+'SquareIce.Analysis.RowBandPhysicalResponse.directSymmetricDrift_rowSampleEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rowOrbitMeasure_base_pos : 0 < rowOrbitMeasure {rowSampleEnv 0}
+'SquareIce.Analysis.RowBandPhysicalResponse.rowOrbitMeasure_base_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rowModel_skewPart_phi_zero_ne_zero : rowModel.skewPart (rowModel.phi 0) ≠ 0
+'SquareIce.Analysis.RowBandPhysicalResponse.rowModel_skewPart_phi_zero_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rowModel_symmetricPart_phi_zero : rowModel.symmetricPart (rowModel.phi 0) = -rowModel.phi 0
+'SquareIce.Analysis.RowBandPhysicalResponse.rowModel_symmetricPart_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rowModel_hInverse_phi_zero : ∀ {lambda : ℝ} (hlambda : 0 < lambda),
+  (rowModel.dissipativeSkewPair.hEquiv hlambda).symm (rowModel.phi 0) = (↑(lambda + 1))⁻¹ • rowModel.phi 0
+'SquareIce.Analysis.RowBandPhysicalResponse.rowModel_hInverse_phi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rowModel_phi_zero_ne_zero : rowModel.phi 0 ≠ 0
+'SquareIce.Analysis.RowBandPhysicalResponse.rowModel_phi_zero_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rowModel_original_reversibleSource_ne_zero : ∀ {lambda : ℝ} (hlambda : 0 < lambda),
+  rowModel.skewPart ((rowModel.dissipativeSkewPair.hEquiv hlambda).symm (rowModel.phi 0)) ≠ 0
+'SquareIce.Analysis.RowBandPhysicalResponse.rowModel_original_reversibleSource_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rowModel_original_dualSkewEnergy_pos : ∀ {lambda : ℝ} (hlambda : 0 < lambda),
+  0 < rowModel.dissipativeSkewPair.dualSkewEnergy hlambda (rowModel.phi 0)
+'SquareIce.Analysis.RowBandPhysicalResponse.rowModel_original_dualSkewEnergy_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rowModel_original_responseAmplitude_pos : ∀ {lambda : ℝ} (hlambda : 0 < lambda),
+  0 <
+    2 * rowModel.dissipativeSkewPair.hMinusEnergy hlambda (rowModel.phi 0) /
+        rowModel.massiveResponse hlambda (rowModel.phi 0) -
+      1
+'SquareIce.Analysis.RowBandPhysicalResponse.rowModel_original_responseAmplitude_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

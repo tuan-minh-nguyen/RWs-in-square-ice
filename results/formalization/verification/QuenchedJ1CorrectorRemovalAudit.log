@@ -1,0 +1,117 @@
+@MeasureTheory.TendstoDistInMeasure : {ι : Type u_1} →
+  {E : Type u_2} →
+    {Ω : Type u_3} →
+      [PseudoMetricSpace E] →
+        {x : MeasurableSpace Ω} →
+          (μ : MeasureTheory.Measure Ω) →
+            [MeasureTheory.IsFiniteMeasure μ] → (ι → Ω → E) → (ι → Ω → E) → Filter ι → Prop
+'MeasureTheory.TendstoDistInMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MeasureTheory.tendstoInDistribution_of_tendstoDistInMeasure : ∀ {ι : Type u_1} {E : Type u_2} {Ω' : Type u_3}
+  {Ω'' : Type u_4} {m'' : MeasurableSpace Ω''} {μ'' : MeasureTheory.Measure Ω''}
+  [inst : MeasureTheory.IsProbabilityMeasure μ''] {m' : MeasurableSpace Ω'} {μ' : MeasureTheory.Measure Ω'}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ'] {mE : MeasurableSpace E} [inst_2 : PseudoMetricSpace E]
+  [SecondCountableTopology E] [inst_4 : BorelSpace E] {l : Filter ι} [l.IsCountablyGenerated] {X : ι → Ω'' → E}
+  (Y : ι → Ω'' → E) (Z : Ω' → E),
+  MeasureTheory.TendstoInDistribution X l Z (fun x => μ'') μ' →
+    MeasureTheory.TendstoDistInMeasure μ'' Y X l →
+      (∀ (i : ι), AEMeasurable (Y i) μ'') → MeasureTheory.TendstoInDistribution Y l Z (fun x => μ'') μ'
+'MeasureTheory.tendstoInDistribution_of_tendstoDistInMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@j1EDist_le_one : ∀ {U : NNReal} {E : Type u_1} [inst : PseudoEMetricSpace E] (x y : CadlagInterval U E),
+  j1EDist x y ≤ 1
+'SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@j1Dist : {U : NNReal} → {E : Type u_1} → [inst : PseudoEMetricSpace E] → CadlagInterval U E → CadlagInterval U E → ℝ
+'SquareIce.FullPlaneWalk.QuenchedJ1.j1Dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@j1Dist_nonneg : ∀ {U : NNReal} {E : Type u_1} [inst : PseudoEMetricSpace E] (x y : CadlagInterval U E), 0 ≤ j1Dist x y
+'SquareIce.FullPlaneWalk.QuenchedJ1.j1Dist_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@j1Dist_self : ∀ {U : NNReal} {E : Type u_1} [inst : PseudoEMetricSpace E] (x : CadlagInterval U E), j1Dist x x = 0
+'SquareIce.FullPlaneWalk.QuenchedJ1.j1Dist_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@j1Dist_le_one : ∀ {U : NNReal} {E : Type u_1} [inst : PseudoEMetricSpace E] (x y : CadlagInterval U E), j1Dist x y ≤ 1
+'SquareIce.FullPlaneWalk.QuenchedJ1.j1Dist_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tendstoInDistribution_j1_of_tendstoDistInMeasure : ∀ {ι : Type u_1} {E : Type u_2} {Ω' : Type u_3} {Ω'' : Type u_4}
+  {U : NNReal} [inst : PseudoMetricSpace E] [inst_1 : MeasurableSpace E] [BorelSpace E] {m'' : MeasurableSpace Ω''}
+  {μ'' : MeasureTheory.Measure Ω''} [inst_3 : MeasureTheory.IsProbabilityMeasure μ''] {m' : MeasurableSpace Ω'}
+  {μ' : MeasureTheory.Measure Ω'} [inst_4 : MeasureTheory.IsProbabilityMeasure μ'] {l : Filter ι}
+  [l.IsCountablyGenerated] {X : ι → Ω'' → CadlagInterval U E} (Y : ι → Ω'' → CadlagInterval U E)
+  (Z : Ω' → CadlagInterval U E),
+  SecondCountableTopology (CadlagInterval U E) →
+    MeasureTheory.TendstoInDistribution X l Z (fun x => μ'') μ' →
+      (∀ (ε : ℝ), 0 < ε → Filter.Tendsto (fun i => μ''.real {ω | ε ≤ j1Dist (Y i ω) (X i ω)}) l (nhds 0)) →
+        (∀ (i : ι), AEMeasurable (Y i) μ'') → MeasureTheory.TendstoInDistribution Y l Z (fun x => μ'') μ'
+'SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_j1_of_tendstoDistInMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@tendstoInDistribution_scaledSquareIcePath_of_corrected : ∀ {Ω' : Type u_1} {U : NNReal} {m' : MeasurableSpace Ω'}
+  {μ' : MeasureTheory.Measure Ω'} [inst : MeasureTheory.IsProbabilityMeasure μ'] (sbar : ℝ → ℝ) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (X : NNReal → RateTwoClockSpace × (ℕ → Choice) → CadlagInterval U (WithLp 2 (ℝ × ℝ)))
+  (Z : Ω' → CadlagInterval U (WithLp 2 (ℝ × ℝ))),
+  SecondCountableTopology (CadlagInterval U (WithLp 2 (ℝ × ℝ))) →
+    MeasureTheory.TendstoInDistribution X Filter.atTop Z (fun x => independentQuenchedLaw ω start) μ' →
+      (∀ (T : NNReal),
+          AEMeasurable (scaledSquareIcePath U T (paperSpatialScale sbar T) start) (independentQuenchedLaw ω start)) →
+        (∀ (ε : ℝ),
+            0 < ε →
+              Filter.Tendsto
+                (fun T =>
+                  (independentQuenchedLaw ω start).real
+                    {z | ε ≤ j1Dist (scaledSquareIcePath U T (paperSpatialScale sbar T) start z) (X T z)})
+                Filter.atTop (nhds 0)) →
+          MeasureTheory.TendstoInDistribution (fun T z => scaledSquareIcePath U T (paperSpatialScale sbar T) start z)
+            Filter.atTop Z (fun x => independentQuenchedLaw ω start) μ'
+'SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_scaledSquareIcePath_of_corrected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@identityPathDist : {U : NNReal} →
+  {E : Type u_1} → [inst : PseudoEMetricSpace E] → CadlagInterval U E → CadlagInterval U E → ℝ
+'SquareIce.FullPlaneWalk.QuenchedJ1.identityPathDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@identityPathDist_self : ∀ {U : NNReal} {E : Type u_1} [inst : PseudoEMetricSpace E] (x : CadlagInterval U E),
+  identityPathDist x x = 0
+'SquareIce.FullPlaneWalk.QuenchedJ1.identityPathDist_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pathDistortion_le_one : ∀ {U : NNReal} {E : Type u_1} [inst : PseudoEMetricSpace E] (x y : CadlagInterval U E)
+  (e : TimeChange U), pathDistortion x y e ≤ 1
+'SquareIce.FullPlaneWalk.QuenchedJ1.pathDistortion_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@j1Dist_le_identityPathDist : ∀ {U : NNReal} {E : Type u_1} [inst : PseudoEMetricSpace E] (x y : CadlagInterval U E),
+  j1Dist x y ≤ identityPathDist x y
+'SquareIce.FullPlaneWalk.QuenchedJ1.j1Dist_le_identityPathDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@tendstoInDistribution_scaledSquareIcePath_of_identityCorrection : ∀ {Ω' : Type u_1} {U : NNReal}
+  {m' : MeasurableSpace Ω'} {μ' : MeasureTheory.Measure Ω'} [inst : MeasureTheory.IsProbabilityMeasure μ']
+  (sbar : ℝ → ℝ) (ω : Environment) (start : InfiniteVolume.Lattice)
+  (X : NNReal → RateTwoClockSpace × (ℕ → Choice) → CadlagInterval U (WithLp 2 (ℝ × ℝ)))
+  (Z : Ω' → CadlagInterval U (WithLp 2 (ℝ × ℝ))),
+  SecondCountableTopology (CadlagInterval U (WithLp 2 (ℝ × ℝ))) →
+    MeasureTheory.TendstoInDistribution X Filter.atTop Z (fun x => independentQuenchedLaw ω start) μ' →
+      (∀ (T : NNReal),
+          AEMeasurable (scaledSquareIcePath U T (paperSpatialScale sbar T) start) (independentQuenchedLaw ω start)) →
+        (∀ (ε : ℝ),
+            0 < ε →
+              Filter.Tendsto
+                (fun T =>
+                  (independentQuenchedLaw ω start).real
+                    {z | ε ≤ identityPathDist (scaledSquareIcePath U T (paperSpatialScale sbar T) start z) (X T z)})
+                Filter.atTop (nhds 0)) →
+          MeasureTheory.TendstoInDistribution (fun T z => scaledSquareIcePath U T (paperSpatialScale sbar T) start z)
+            Filter.atTop Z (fun x => independentQuenchedLaw ω start) μ'
+'SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_scaledSquareIcePath_of_identityCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+quenchedLocalJ1Convergence_of_identityCorrection : ∀ (D : InfiniteVolume.StationaryModel) (sbar : ℝ → ℝ)
+  (M : StandardPlanarBrownianModel) (ω : Environment) (start : InfiniteVolume.Lattice)
+  (X : (U : NNReal) → NNReal → RateTwoClockSpace × (ℕ → Choice) → CadlagInterval U (WithLp 2 (ℝ × ℝ))),
+  (∀ (U : NNReal), SecondCountableTopology (CadlagInterval U (WithLp 2 (ℝ × ℝ)))) →
+    (∀ (U : NNReal),
+        MeasureTheory.TendstoInDistribution (X U) Filter.atTop (StandardPlanarBrownianModel.path U M)
+          (fun x => independentQuenchedLaw ω start) M.P) →
+      (∀ (U T : NNReal),
+          AEMeasurable (scaledSquareIcePath U T (paperSpatialScale sbar T) start) (independentQuenchedLaw ω start)) →
+        (∀ (U : NNReal) (ε : ℝ),
+            0 < ε →
+              Filter.Tendsto
+                (fun T =>
+                  (independentQuenchedLaw ω start).real
+                    {z | ε ≤ identityPathDist (scaledSquareIcePath U T (paperSpatialScale sbar T) start z) (X U T z)})
+                Filter.atTop (nhds 0)) →
+          QuenchedLocalJ1Convergence D sbar M ω start
+'SquareIce.FullPlaneWalk.QuenchedJ1.quenchedLocalJ1Convergence_of_identityCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

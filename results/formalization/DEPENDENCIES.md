@@ -355,3 +355,39 @@ hypothesis:** its arguments are internal adaptation work. The physical source,
 cell moments, normalized bracket and corrector/tightness proofs must not be
 relabelled external results by this conditional programme. Full unconditioned
 `thm:main` and `qip` remain open.
+
+**Status correction after Wave 66.** Eight bounded mechanisms are now integrated
+with **666 modules / 463 audits**, **595 aggregate imports** and **206 new
+full declaration audits**. They add a genuine fixed-terminal Freedman package,
+an explicit Joukowski--Hadamard two-constants theorem, one-copy inverse-
+cardinality changing bands, regular-symbol actual-action `L²` transference,
+physical terminal second-moment envelopes for the full continuous-time
+corridor, sector-restricted flat-star remote independence, literal bounded-
+horizon `J₁` corrector removal, and a period-four original-response positive
+example.
+
+The mathematical boundary does not move merely from these additions:
+
+* physical current jumps/brackets, the running-max/continuous-time Freedman
+  application and Whitt FCLT are still missing;
+* square-ice holomorphic continuation, compact bounds and the final rate-one
+  return still have to be constructed before the two-constants estimate applies;
+* changing-scale covariant fields do not yet give global height reconstruction,
+  finite range, changing-cell minimizers or the needed scale-moment series;
+* the regular scalar `L²` estimate is not general singular Mikhlin or augmented-
+  action CCW;
+* the retained unfinished self/cross residue yields an explicit terminal
+  envelope, not normalized bracket convergence, modulus or tightness;
+* exact conditional independence on the flat-pair sector is not separated-
+  region Ray--Spinka coupling or the global DKKLM conditional sign law;
+* literal corrector removal begins with an already supplied corrected whole-
+  path limit, so it proves neither Brownian convergence nor its bracket/jump
+  hypotheses;
+* positive original `phi 0` response on one periodic stationary orbit does not
+  identify the full-plane Gibbs law or a logarithmic small-mass response gate.
+
+The integrated reports contain **8,183 permitted axiom groups** (7,977
+baseline groups plus 206 new groups), only `propext`, `Classical.choice` and
+`Quot.sound`. There are **858 artifacts**: 666 `.olean` files and 192 retained
+sidecars. Both unconditional faithful targets and the proposed final
+`CitedExternalInputs → qip` theorem remain unproved.

@@ -1,0 +1,164 @@
+joukowski : ℝ → ℝ → ℂ → ℂ
+radialLayer : ℝ → Set ℂ
+joukowskiLayer : ℝ → ℝ → ℝ → Set ℂ
+focalSlit : ℝ → ℝ → Set ℝ
+@exp_mem_radialLayer : ∀ {Q : ℝ}, 0 < Q → ∀ {z : ℂ}, z.re ∈ Set.Icc 0 (Real.log Q) → Complex.exp z ∈ radialLayer Q
+differentiable_joukowski_comp_exp : ∀ (c L : ℝ), Differentiable ℂ fun z => joukowski c L (Complex.exp z)
+joukowski_of_norm_one : ∀ (c L : ℝ) {w : ℂ}, ‖w‖ = 1 → joukowski c L w = ↑(c + 2 * L * w.re)
+joukowski_of_norm_one_mem_focalSlit : ∀ (c L : ℝ), 0 ≤ L → ∀ {w : ℂ}, ‖w‖ = 1 → c + 2 * L * w.re ∈ focalSlit c L
+exists_norm_one_joukowski_eq_ofReal : ∀ (c L : ℝ),
+  0 ≤ L → ∀ {y : ℝ}, y ∈ focalSlit c L → ∃ w, ‖w‖ = 1 ∧ joukowski c L w = ↑y
+@ofReal_mem_joukowskiLayer : ∀ {c L Q y : ℝ}, 0 ≤ L → 1 ≤ Q → y ∈ focalSlit c L → ↑y ∈ joukowskiLayer c L Q
+@norm_joukowski_of_norm_one_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {f : ℂ → E} {c L ε : ℝ},
+  0 ≤ L → (∀ x ∈ focalSlit c L, ‖f ↑x‖ ≤ ε) → ∀ {w : ℂ}, ‖w‖ = 1 → ‖f (joukowski c L w)‖ ≤ ε
+@norm_joukowski_exp_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℂ → E}
+  {c L ε M Q : ℝ},
+  1 < Q →
+    0 ≤ L →
+      DiffContOnCl ℂ f (joukowskiLayer c L Q) →
+        (∀ w ∈ radialLayer Q, ‖f (joukowski c L w)‖ ≤ M) →
+          (∀ x ∈ focalSlit c L, ‖f ↑x‖ ≤ ε) →
+            ∀ {z : ℂ},
+              z.re ∈ Set.Icc 0 (Real.log Q) →
+                ‖f (joukowski c L (Complex.exp z))‖ ≤ ε ^ (1 - z.re / Real.log Q) * M ^ (z.re / Real.log Q)
+@diffContOnCl_joukowskiLayer_of_differentiableOn : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {f : ℂ → E} {U : Set ℂ} {c L Q : ℝ},
+  DifferentiableOn ℂ f U → closure (joukowskiLayer c L Q) ⊆ U → DiffContOnCl ℂ f (joukowskiLayer c L Q)
+joukowskiRadius : ℝ → ℝ
+@one_lt_joukowskiRadius : ∀ {t : ℝ}, 2 < t → 1 < joukowskiRadius t
+@joukowskiRadius_spec : ∀ {t : ℝ}, 2 < t → joukowskiRadius t + (joukowskiRadius t)⁻¹ = t
+joukowski_ofReal : ∀ (c L q : ℝ), joukowski c L ↑q = ↑(c + L * (q + q⁻¹))
+joukowski_neg_ofReal : ∀ (c L q : ℝ), joukowski c L (-↑q) = ↑(c - L * (q + q⁻¹))
+joukowski_joukowskiRadius : ∀ (c L : ℝ) {t : ℝ}, 2 < t → joukowski c L ↑(joukowskiRadius t) = ↑(c + L * t)
+joukowski_neg_joukowskiRadius : ∀ (c L : ℝ) {t : ℝ}, 2 < t → joukowski c L (-↑(joukowskiRadius t)) = ↑(c - L * t)
+@slitWeight_pos : ∀ {q Q : ℝ}, 1 < q → q < Q → 0 < 1 - Real.log q / Real.log Q
+@norm_joukowskiRadius_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℂ → E}
+  {c L ε M Q t : ℝ},
+  0 ≤ L →
+    2 < t →
+      joukowskiRadius t < Q →
+        DiffContOnCl ℂ f (joukowskiLayer c L Q) →
+          (∀ w ∈ radialLayer Q, ‖f (joukowski c L w)‖ ≤ M) →
+            (∀ x ∈ focalSlit c L, ‖f ↑x‖ ≤ ε) →
+              ‖f ↑(c + L * t)‖ ≤
+                ε ^ (1 - Real.log (joukowskiRadius t) / Real.log Q) * M ^ (Real.log (joukowskiRadius t) / Real.log Q)
+@norm_neg_joukowskiRadius_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℂ → E}
+  {c L ε M Q t : ℝ},
+  0 ≤ L →
+    2 < t →
+      joukowskiRadius t < Q →
+        DiffContOnCl ℂ f (joukowskiLayer c L Q) →
+          (∀ w ∈ radialLayer Q, ‖f (joukowski c L w)‖ ≤ M) →
+            (∀ x ∈ focalSlit c L, ‖f ↑x‖ ≤ ε) →
+              ‖f ↑(c - L * t)‖ ≤
+                ε ^ (1 - Real.log (joukowskiRadius t) / Real.log Q) * M ^ (Real.log (joukowskiRadius t) / Real.log Q)
+@norm_ofReal_left_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℂ → E}
+  {c L ε M Q x : ℝ},
+  0 < L →
+    x < c - 2 * L →
+      joukowskiRadius ((c - x) / L) < Q →
+        DiffContOnCl ℂ f (joukowskiLayer c L Q) →
+          (∀ w ∈ radialLayer Q, ‖f (joukowski c L w)‖ ≤ M) →
+            (∀ y ∈ focalSlit c L, ‖f ↑y‖ ≤ ε) →
+              ‖f ↑x‖ ≤
+                ε ^ (1 - Real.log (joukowskiRadius ((c - x) / L)) / Real.log Q) *
+                  M ^ (Real.log (joukowskiRadius ((c - x) / L)) / Real.log Q)
+@norm_ofReal_right_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℂ → E}
+  {c L ε M Q x : ℝ},
+  0 < L →
+    c + 2 * L < x →
+      joukowskiRadius ((x - c) / L) < Q →
+        DiffContOnCl ℂ f (joukowskiLayer c L Q) →
+          (∀ w ∈ radialLayer Q, ‖f (joukowski c L w)‖ ≤ M) →
+            (∀ y ∈ focalSlit c L, ‖f ↑y‖ ≤ ε) →
+              ‖f ↑x‖ ≤
+                ε ^ (1 - Real.log (joukowskiRadius ((x - c) / L)) / Real.log Q) *
+                  M ^ (Real.log (joukowskiRadius ((x - c) / L)) / Real.log Q)
+@norm_ofReal_left_le_of_differentiableOn : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {f : ℂ → E} {U : Set ℂ} {c L ε M Q x : ℝ},
+  0 < L →
+    x < c - 2 * L →
+      joukowskiRadius ((c - x) / L) < Q →
+        closure (joukowskiLayer c L Q) ⊆ U →
+          DifferentiableOn ℂ f U →
+            (∀ z ∈ joukowskiLayer c L Q, ‖f z‖ ≤ M) →
+              (∀ y ∈ focalSlit c L, ‖f ↑y‖ ≤ ε) →
+                ‖f ↑x‖ ≤
+                  ε ^ (1 - Real.log (joukowskiRadius ((c - x) / L)) / Real.log Q) *
+                    M ^ (Real.log (joukowskiRadius ((c - x) / L)) / Real.log Q)
+@tendsto_norm_ofReal_left : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {ι : Type u_2}
+  {l : Filter ι} {f : ι → ℂ → E} {ε : ι → ℝ} {c L M Q x : ℝ},
+  Filter.Tendsto ε l (nhds 0) →
+    0 < L →
+      x < c - 2 * L →
+        joukowskiRadius ((c - x) / L) < Q →
+          (∀ (n : ι), DiffContOnCl ℂ (f n) (joukowskiLayer c L Q)) →
+            (∀ (n : ι), ∀ w ∈ radialLayer Q, ‖f n (joukowski c L w)‖ ≤ M) →
+              (∀ (n : ι), ∀ y ∈ focalSlit c L, ‖f n ↑y‖ ≤ ε n) → Filter.Tendsto (fun n => ‖f n ↑x‖) l (nhds 0)
+'SquareIce.Analysis.JoukowskiTwoConstants.joukowski' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.radialLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.joukowskiLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.focalSlit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.exp_mem_radialLayer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.differentiable_joukowski_comp_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.joukowski_of_norm_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.joukowski_of_norm_one_mem_focalSlit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.exists_norm_one_joukowski_eq_ofReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.ofReal_mem_joukowskiLayer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.norm_joukowski_of_norm_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.norm_joukowski_exp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.diffContOnCl_joukowskiLayer_of_differentiableOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.joukowskiRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.one_lt_joukowskiRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.joukowskiRadius_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.joukowski_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.joukowski_neg_ofReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.joukowski_joukowskiRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.joukowski_neg_joukowskiRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.slitWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.norm_joukowskiRadius_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.norm_neg_joukowskiRadius_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.norm_ofReal_left_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.norm_ofReal_right_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.norm_ofReal_left_le_of_differentiableOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.Analysis.JoukowskiTwoConstants.tendsto_norm_ofReal_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

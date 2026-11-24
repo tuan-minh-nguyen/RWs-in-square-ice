@@ -14,26 +14,28 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **658 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 455 audit files**. All audited declarations use only the expected
-`propext`, `Classical.choice`, and `Quot.sound` axioms. Wave 65 integrates eight
-independently reviewed mechanisms: full checkerboard phase covariance and
-multiplicity-correct height reconstruction, actual flat-star sign laws, normalized
-mesh covariation, endpoint transport, a two-torus physical source obstruction,
-quartic changing-cell moments, a nonempty-boundary covariance obstruction, and
-continuous-time maximal control. The **8 new source modules and audit files cover
-238 declarations**. Their exact scopes are in
-[`results/formalization/WAVE65.md`](results/formalization/WAVE65.md), following
-[`results/formalization/WAVE64.md`](results/formalization/WAVE64.md).
+The current checked scope is **666 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 463 audit files**, with **595 unique aggregate imports**. All
+audited declarations use only the expected `propext`, `Classical.choice`, and
+`Quot.sound` axioms. The eight review-accepted modules and audits in Wave 66
+cover **206 declarations**. They add fixed-terminal Freedman, Joukowski--Hadamard
+two constants, one-copy normalized changing bands, regular periodic-symbol
+actual-action `L²` transference, physical terminal second-moment envelopes,
+flat-star remote expected-law independence, literal bounded-horizon corrector
+removal, and a period-four physical source/response example. Their exact bounded
+scopes and remaining inputs are recorded in
+[`results/formalization/WAVE66.md`](results/formalization/WAVE66.md), following
+[`results/formalization/WAVE65.md`](results/formalization/WAVE65.md).
 
 The current goal is **conditional QIP from precisely cited external results**.
 Near-proved external inputs can remain sourced hypotheses once transcribed with
-their exact assumptions. Pending external emphasis is narrowed to Ray--Spinka
-mixing, discrete Mikhlin, Coifman--Weiss transference, Ransford two constants,
-Freedman and Whitt. NguyenQ remains a native obligation. General cutoff/cell
-statistics, normalized brackets, physical response, tightness and corrector
-removal remain internal work, not hidden external premises. `qip` and
-`MainMomentStatement` remain unproved. See
+their exact assumptions. General singular Mikhlin, augmented CCW, full Whitt
+FCLT and separated-region Ray--Spinka coupling remain open; the new Freedman and
+Joukowski mechanisms are narrower than their intended applications. NguyenQ
+remains a native obligation. Full-plane physical response, global cell
+statistics, normalized brackets, Brownian corrected-path convergence, tightness
+and complete spatial corrector removal remain internal work, not hidden external
+premises. `qip`, conditional QIP and `MainMomentStatement` remain unproved. See
 [`results/formalization/QIP_CONDITIONAL_TARGET.md`](results/formalization/QIP_CONDITIONAL_TARGET.md),
 [`results/formalization/QIP_EXTERNAL_REMAINING.md`](results/formalization/QIP_EXTERNAL_REMAINING.md)
 and [`results/formalization/DEPENDENCIES.md`](results/formalization/DEPENDENCIES.md).
@@ -73,12 +75,12 @@ unsafe declarations. It checks mathematical fragments, not the still-unproved
 paper propositions.
 
 The current successful reference logs are
-[`BUILD_658.log`](results/formalization/BUILD_658.log) and
-[`verification/run-658.log`](results/formalization/verification/run-658.log).
+[`BUILD_666.log`](results/formalization/BUILD_666.log) and
+[`verification/run-666.log`](results/formalization/verification/run-666.log).
 They record a complete root build/audit pass using the verified cache for the
-649 eligible unchanged baseline modules. The eight Wave 65 source modules and
+657 eligible unchanged baseline modules. The eight Wave 66 source modules and
 the aggregate were freshly elaborated; this was not a from-empty-cache rebuild
-of every module.
+of every module. The verifier reports **8,183** permitted axiom groups.
 File-level integrity records are under
 [`verification`](results/formalization/verification/).
 

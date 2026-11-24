@@ -447,3 +447,72 @@ square-ice posterior input or replace the main theorem.
 These scoped sources do not supersede original research. Full plane DKKLM/DCHLRR
 statistics, actual response/cell estimates or FCLT remain obligations. Project
 outcomes still use only the logical axioms stated in the root verifier.
+
+## Wave 66: adapted proof bodies and exact scope
+
+All eight accepted modules were freshly re-elaborated independently on Lean
+4.33.1 before integration. The following public inputs were actually read and
+used; a passing axiom list is not treated as a model-fidelity argument.
+
+* **Fixed-terminal Freedman.** Complete Apache-2.0 source bodies came from
+  `nitromannitol/Lattice-Probability`, commit
+  `424de9b04279b9aa58364ab227b44c8007e0b5ba`, files `Prob/Bernstein.lean`
+  (SHA-256 `a17d1e97673f074fc8f6c1310c4dfa55f1cad4883cade7bb8d14c8b064f154ca`)
+  and `Prob/Freedman.lean`
+  (`e9fafaa818f323e503ef2f71e18238ebeaa363bdc6cf8c2874c26120c428a997`), and
+  from `nitromannitol/Centrally-Excited-Random-Walk`, commit
+  `20b9f57dff29d5f1194ab02ea3f6da3a663b6988`, file
+  `CERW/Generic/Martingale/FreedmanEvent.lean`
+  (`57334fbcab2980161b19d7ec00cc5f031a190b2df1455a633587c9dc44815244`).
+  These provide the conditional mgf/bracket/tail and predictable-stop mechanisms.
+  They were source-adapted from Lean 4.32 and re-elaborated locally; no foreign
+  artifact or model law was imported. The result remains discrete terminal-time,
+  not continuous-time/running-max/truncated square-ice current control.
+* **Joukowski--Hadamard two constants.** Pinned Mathlib commit
+  `0df444a360eaa60ab8c11dca51a86af692955474`, file
+  `Mathlib/Analysis/Complex/Hadamard.lean`
+  (`fa390c823cb1159cd4e5e03807246a033236c31132b9c68724ed0f16f79ce9cc`), supplies
+  `norm_le_interp_of_mem_verticalClosedStrip'` with its zero-boundary handling.
+  `PhragmenLindelof.lean`
+  (`bfc7d04dc63ca19ed4545a59fba533ea80883bea0414bc6411704f0a29463c78`) and
+  `Pow/Continuity.lean`
+  (`954afcfdbbc1ad9a7f52b8e6d726f21eb2b78bcab182cae499fac27350831afb`) were
+  inspected at the same immutable revision, with sources byte-compared to the
+  installed pinned files. Joukowski geometry and both real-target reductions are
+  native. The complete Ransford book was not available; no general transcription
+  is claimed, and the square-ice holomorphic inputs remain open.
+* **Regular scalar `L²` transference.** No new foreign package is imported. Complete
+  proof bodies in the local `LowModelL2`, `LowModelEndpoints`,
+  `B1A2LowReduction`, `GeneralPPhaseConvolutionTransference` and `PhaseAugmented`
+  modules at root commit `3e39cec27917624e013a707812a9103a6e5a738a` were used,
+  with their hashes recorded in the member handoff. The direct generic library
+  mechanisms are pinned `Equiv.summable_iff` and `ContinuousLinearMap.le_of_opNorm_le`.
+  Amri--Kerfaf Theorem 2.8 and CCW remain research context, not discharged inputs.
+* **Ray--Spinka scope check.** The complete arXiv-v1 source for Ray--Spinka was
+  inspected at `https://arxiv.org/src/2004.00028v1`, archive SHA-256
+  `49704367ab0f0a6a108e1617ddd22ba7e0548dc407f086413bb08b37d6f89169`,
+  with `3color_bernoulli.tex` SHA-256
+  `8377cfa9135753e04da7dcacd9e6479830f563ba8513b5e773f4c8738760219a`.
+  Its nested exploration, exterior independence, exponential radius decrement and
+  two-iteration success argument are not recreated by the flat-star theorem.
+  The new local sign/cylinder factorization uses only the project's actual flips,
+  finite equivalences and clopen weak-limit bodies; it is not that coupling.
+* **Whitt and corrector removal.** Whitt's primary source, arXiv `0712.1929`,
+  Theorem 2.1(ii) was independently read: it requires locally square-integrable
+  local martingales, asymptotically negligible expected maximal jumps of each
+  predictable covariation and maximal squared jumps of each martingale, plus
+  predictable-covariation convergence to `c_{ij}t` at each `t`. The new generic
+  Slutsky/corrector result uses pinned convergence-in-distribution, bounded-
+  Lipschitz Portmanteau, pseudo-metric and distance-measurability proof bodies.
+  It is not a Whitt theorem and does not establish any of those square-ice inputs.
+* **Changing fields, second moments and row response.** These are native model
+  constructions using complete local component, occupation/martingale, periodic-
+  lift and reversible-resolvent proof bodies. No external square-ice finiteness,
+  conditional sign, cell moment, source positivity or small-mass response is
+  postulated. Their bounded scopes are recorded in `WAVE66.md`.
+
+The complete supplied NguyenQ draft remains a reference for native mathematical
+adaptation, especially its two-constants, current/martingale and corrector
+arguments. It is not an external hypothesis or a theorem about square ice. No
+foreign compiled artifact was added to the root, and no toolchain or dependency
+was changed.

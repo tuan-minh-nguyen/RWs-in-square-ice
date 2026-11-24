@@ -1,0 +1,54 @@
+import SquareIce.Probability.PhysicalSecondMomentEnvelope
+
+open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory Set
+open scoped BigOperators ENNReal NNReal Topology ProbabilityTheory ComplexConjugate
+
+open SquareIce.FullPlaneWalk.PhysicalSecondMomentEnvelope
+
+#check @integral_normSq_firstArrival_le_two_add_two_unfinishedBound
+#print axioms integral_normSq_firstArrival_le_two_add_two_unfinishedBound
+
+#check @abs_integral_unfinishedResidue_le
+#print axioms abs_integral_unfinishedResidue_le
+
+#check @correctedTerminalSecondMoment
+#print axioms correctedTerminalSecondMoment
+
+#check @physicalCurrentSecondMomentBudget
+#print axioms physicalCurrentSecondMomentBudget
+
+#check @secondMoment_le_two_budget_add_eleven_of_quadratic_residue
+#print axioms secondMoment_le_two_budget_add_eleven_of_quadratic_residue
+
+#check @correctedTerminalSecondMoment_le_two_budget_add_eleven
+#print axioms correctedTerminalSecondMoment_le_two_budget_add_eleven
+
+#check @fixedTimePhysicalBracketOccupation_le_two_energyCap_mul
+#print axioms fixedTimePhysicalBracketOccupation_le_two_energyCap_mul
+
+#check @physicalCurrentSecondMomentBudget_le_affine
+#print axioms physicalCurrentSecondMomentBudget_le_affine
+
+#check @correctedCoordinateSecondMomentEnvelope
+#print axioms correctedCoordinateSecondMomentEnvelope
+
+#check @correctedTerminalSecondMoment_le_coordinateEnvelope
+#print axioms correctedTerminalSecondMoment_le_coordinateEnvelope
+
+#check @integral_normSq_realizedCorrectedIncrement_le_coordinateEnvelope
+#print axioms integral_normSq_realizedCorrectedIncrement_le_coordinateEnvelope
+
+#check @norm_sq_realizedCorrectedVectorIncrement_eq_sum
+#print axioms norm_sq_realizedCorrectedVectorIncrement_eq_sum
+
+#check @correctedVectorSecondMomentEnvelope
+#print axioms correctedVectorSecondMomentEnvelope
+
+#check @integral_normSq_realizedCorrectedVectorIncrement_le_vectorEnvelope
+#print axioms integral_normSq_realizedCorrectedVectorIncrement_le_vectorEnvelope
+
+#check @measureReal_correctedIntervalCrossing_le_vectorEnvelope
+#print axioms measureReal_correctedIntervalCrossing_le_vectorEnvelope
+
+#check @measureReal_normalizedCorrectedIntervalCrossing_le_vectorEnvelope
+#print axioms measureReal_normalizedCorrectedIntervalCrossing_le_vectorEnvelope
