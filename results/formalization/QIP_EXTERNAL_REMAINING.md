@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 71 scope has 709 modules and 505 registered audits. Status
+The current Wave 72 scope has 717 modules and 513 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -62,8 +62,8 @@ or separated-region coupling, and does not change the coupling status above.
 |---|---|---|
 | Amri–Kerfaf Theorem 2.8: discrete Mikhlin multiplier theorem | **Not yet proved anything** | The repository has square-ice-specific symbol/derivative and some exact multiplier estimates, but not the general discrete singular Mikhlin theorem in the correct generality. |
 | Calderón–Coifman–Weiss transference, for the required augmented measure-preserving action | **Partial proved** | `InfiniteVolume/PhaseNormClosureTransference.lean` proves exact individual raw-norm transfer and a genuine norm-closure extension using differences of summable kernels and completeness. The literal augmented-action dictionary is retained. It does not establish raw singular approximants or the complete general CCW theorem, and it supplies no non-summable pointwise kernel representation. |
-| Moser iteration on the finite cell graph, together with both adjoint cell equations | **Partial proved** | Cell-minimizer adjoint/duality and source-absorption identities exist. The full local iteration and corresponding uniform cutoff estimate have not been proved. |
-| Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Partial proved** | `Analysis/JoukowskiTwoConstants.lean` proves a vector-valued Hadamard--Joukowski estimate on an ellipse/focal slit and vanishing slit-error limits. Wave 68 identifies the real positive-rate coarse/minimizer matrix and proves normalized expected Morera/Fubini continuation. Wave 69 applies these at one explicit radius-three coefficient-one geometry and proves the normalized-entry return, including a native real coarse-matrix slit version. The measure/cell remain fixed/arbitrary and the measurability, envelopes, Fubini and literal outer/slit errors remain premises. This is not a general Ransford theorem, scale-uniform normalized `C_r(z)`, statistical real-slit estimate or original-unit physical rate-one response. |
+| Moser iteration on the finite cell graph, together with both adjoint cell equations | **Partial proved** | Cell-minimizer adjoint/duality and source-absorption identities exist. Wave 72 adds the literal joined-conductance cutoff identity and a concrete lower-exponent bond-moment inequality. The full local iteration and corresponding uniform cutoff estimate have not been proved. |
+| Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Partial proved** | `Analysis/JoukowskiTwoConstants.lean` proves a vector-valued Hadamard--Joukowski estimate on an ellipse/focal slit and vanishing slit-error limits. Wave 68 identifies the real positive-rate coarse/minimizer matrix and proves normalized expected Morera/Fubini continuation. Wave 69 applies these at one explicit radius-three coefficient-one geometry and proves the normalized-entry return, including a native real coarse-matrix slit version. Wave 72 proves native sampled-cell rectangle Fubini and differentiability from joint continuity and compact-local envelopes. The cell/statistical scale and literal outer/slit errors remain premises. This is not a general Ransford theorem, scale-uniform normalized `C_r(z)`, statistical real-slit estimate or original-unit physical rate-one response. |
 NguyenQ Sections 4.2, 4.4, 5.1 and 6.1 are deliberately absent from this
 external table: despite their partial native progress, they are not to be
 handled by bibliographic assumption. The required finite-cell, common-cutoff,
@@ -150,3 +150,17 @@ unsigned positivity and certificate inputs; neither supplies full-plane DLR or
 all-region mixing. Deterministic compensators and spatially invariant
 correctors do not construct the actual random bracket or oscillating-corrector
 Aldous estimate.
+
+## Native Wave 72 boundaries
+
+The new defect bound does not control it uniformly as mass decreases, and the
+uniform global sheet approximation is restricted to common bounded row energy.
+The explicit finite diamond does not change the Ray--Spinka random first-
+marginal/mixing status, nor the conditional remote sign law the full-plane DLR
+status. The joined-cell Caccioppoli theorem leaves full Moser iteration and
+statistical moments open. The native sampled-cell rectangle Fubini result
+eliminates that prior analytic hypothesis but not the native slit or scale
+estimates. Bounded-corrector grid estimates retain common finite cardinality,
+and the separable initial-measurable compensator theorem constructs neither
+the actual arbitrary random continuous-time bracket nor its convergence.
+Accordingly the corresponding external rows retain their incomplete status.

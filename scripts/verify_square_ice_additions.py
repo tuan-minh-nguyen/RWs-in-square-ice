@@ -566,6 +566,14 @@ AUDITS = [
     "RaySpinkaAdaptiveLoopSuccessProbabilityAudit.lean",
     "DeterministicNaturalTimeGridRestrictionAudit.lean",
     "ReciprocalSheetGlobalRowApproximationAudit.lean",
+    "FullResponseDefectUpperBoundAudit.lean",
+    "ReciprocalSheetUniformRowApproximationAudit.lean",
+    "RaySpinkaAdaptiveConcreteLoopProbabilityAudit.lean",
+    "CellJoinedCaccioppoliAudit.lean",
+    "FiniteGridBoundedCorrectorSmallLagAudit.lean",
+    "NormalizedDyadicCellRectangleFubiniAudit.lean",
+    "ZeroWindingRemoteConditionalSignLawAudit.lean",
+    "InitialMeasurableRandomCompensatorAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

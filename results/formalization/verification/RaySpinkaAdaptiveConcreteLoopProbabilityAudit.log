@@ -1,0 +1,53 @@
+SquareIce.RaySpinka.DiamondLoopSuccessState : SquareIce.RaySpinka.AdaptiveLoopState 0
+'SquareIce.RaySpinka.DiamondLoopSuccessState' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.DiamondLoopGoodColoring : SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel → Prop
+'SquareIce.RaySpinka.DiamondLoopGoodColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondSampledHeight : SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel → ℤ × ℤ → ℤ
+'SquareIce.RaySpinka.diamondSampledHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondSampledHeight_isHeight : ∀
+  (c : SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel),
+  SquareIce.IsHeight (SquareIce.RaySpinka.diamondSampledHeight c)
+'SquareIce.RaySpinka.diamondSampledHeight_isHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondSampledHeight_commonZeroLoop_of_good : ∀
+  (c d : SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel),
+  SquareIce.RaySpinka.DiamondLoopGoodColoring c →
+    SquareIce.RaySpinka.DiamondLoopGoodColoring d →
+      SquareIce.RaySpinka.CommonZeroHeightLoop SquareIce.RaySpinka.DiamondLoopSuccessState
+        (SquareIce.RaySpinka.diamondSampledHeight c) (SquareIce.RaySpinka.diamondSampledHeight d)
+'SquareIce.RaySpinka.diamondSampledHeight_commonZeroLoop_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.three_le_diamondColoring_card : 3 ≤
+  Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)
+'SquareIce.RaySpinka.three_le_diamondColoring_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.adaptiveDiamondGoodPair_outerMeasure : (SquareIce.RaySpinka.adaptiveCommonInteriorCoupling
+        SquareIce.RaySpinka.diamondModel (fun x e => e.elim) fun x => ()).toOuterMeasure
+    {q | SquareIce.RaySpinka.DiamondLoopGoodColoring q.2.1 ∧ SquareIce.RaySpinka.DiamondLoopGoodColoring q.2.2} =
+  4 /
+    (↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)) *
+      ↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)))
+'SquareIce.RaySpinka.adaptiveDiamondGoodPair_outerMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.adaptiveDiamondLoopSuccess_lowerBound : 4 /
+    (↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)) *
+      ↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel))) ≤
+  (SquareIce.RaySpinka.adaptiveCommonZeroHeightSplice SquareIce.RaySpinka.diamondModel (fun x e => e.elim) (fun x => ())
+        (fun x => SquareIce.RaySpinka.DiamondLoopSuccessState) SquareIce.RaySpinka.diamondSampledHeight
+        SquareIce.RaySpinka.diamondSampledHeight).toOuterMeasure
+    {q | q.1 = true}
+'SquareIce.RaySpinka.adaptiveDiamondLoopSuccess_lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.adaptiveDiamondGoodPair_pos : 0 <
+  (SquareIce.RaySpinka.adaptiveCommonInteriorCoupling SquareIce.RaySpinka.diamondModel (fun x e => e.elim) fun x =>
+        ()).toOuterMeasure
+    {q | SquareIce.RaySpinka.DiamondLoopGoodColoring q.2.1 ∧ SquareIce.RaySpinka.DiamondLoopGoodColoring q.2.2}
+'SquareIce.RaySpinka.adaptiveDiamondGoodPair_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.adaptiveDiamondGoodPair_lt_one : (SquareIce.RaySpinka.adaptiveCommonInteriorCoupling
+        SquareIce.RaySpinka.diamondModel (fun x e => e.elim) fun x => ()).toOuterMeasure
+    {q | SquareIce.RaySpinka.DiamondLoopGoodColoring q.2.1 ∧ SquareIce.RaySpinka.DiamondLoopGoodColoring q.2.2} <
+  1
+'SquareIce.RaySpinka.adaptiveDiamondGoodPair_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.adaptiveDiamondLoopSuccess_pos : 0 <
+  (SquareIce.RaySpinka.adaptiveCommonZeroHeightSplice SquareIce.RaySpinka.diamondModel (fun x e => e.elim) (fun x => ())
+        (fun x => SquareIce.RaySpinka.DiamondLoopSuccessState) SquareIce.RaySpinka.diamondSampledHeight
+        SquareIce.RaySpinka.diamondSampledHeight).toOuterMeasure
+    {q | q.1 = true}
+'SquareIce.RaySpinka.adaptiveDiamondLoopSuccess_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

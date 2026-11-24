@@ -1,0 +1,24 @@
+import SquareIce.Probability.RaySpinkaAdaptiveConcreteLoopProbability
+
+#check @SquareIce.RaySpinka.DiamondLoopSuccessState
+#print axioms SquareIce.RaySpinka.DiamondLoopSuccessState
+#check @SquareIce.RaySpinka.DiamondLoopGoodColoring
+#print axioms SquareIce.RaySpinka.DiamondLoopGoodColoring
+#check @SquareIce.RaySpinka.diamondSampledHeight
+#print axioms SquareIce.RaySpinka.diamondSampledHeight
+#check @SquareIce.RaySpinka.diamondSampledHeight_isHeight
+#print axioms SquareIce.RaySpinka.diamondSampledHeight_isHeight
+#check @SquareIce.RaySpinka.diamondSampledHeight_commonZeroLoop_of_good
+#print axioms SquareIce.RaySpinka.diamondSampledHeight_commonZeroLoop_of_good
+#check @SquareIce.RaySpinka.three_le_diamondColoring_card
+#print axioms SquareIce.RaySpinka.three_le_diamondColoring_card
+#check @SquareIce.RaySpinka.adaptiveDiamondGoodPair_outerMeasure
+#print axioms SquareIce.RaySpinka.adaptiveDiamondGoodPair_outerMeasure
+#check @SquareIce.RaySpinka.adaptiveDiamondLoopSuccess_lowerBound
+#print axioms SquareIce.RaySpinka.adaptiveDiamondLoopSuccess_lowerBound
+#check @SquareIce.RaySpinka.adaptiveDiamondGoodPair_pos
+#print axioms SquareIce.RaySpinka.adaptiveDiamondGoodPair_pos
+#check @SquareIce.RaySpinka.adaptiveDiamondGoodPair_lt_one
+#print axioms SquareIce.RaySpinka.adaptiveDiamondGoodPair_lt_one
+#check @SquareIce.RaySpinka.adaptiveDiamondLoopSuccess_pos
+#print axioms SquareIce.RaySpinka.adaptiveDiamondLoopSuccess_pos

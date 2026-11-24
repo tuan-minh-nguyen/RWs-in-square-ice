@@ -522,3 +522,24 @@ full-plane open support and DLR, first post-splice marginal and unconditional
 success probabilities, random continuous brackets, and oscillating-corrector/
 mesh-uniform Aldous control. Literal `qip`, conditional QIP and
 `MainMomentStatement` are not proved.
+
+**Status correction after Wave 72.** Eight bounded modules and audits are
+integrated: **717 modules / 513 audits / 646 aggregate imports**, **48** new
+declarations/groups, **8,734 permitted axiom groups**, **43 axiom-free
+declarations**, and **909 artifacts**. Minimizer-defect upper bounds and an
+explicit full-response floor are proved, but not small-mass logarithmic
+asymptotics. Uniform bounded-energy reciprocal-sheet estimates are not
+operator-norm/raw/phase convergence. The explicit finite diamond computes a
+positive splice probability, and joined-cell Caccioppoli gives a new endpoint
+moment bound. Oscillating bounded correctors now have a common-cardinality grid
+small-lag estimate; genuine sampled-cell rectangle Fubini removes the old
+continuation premise. Remote flat-pair conditioning gives exact quarter sign
+masses. Random initial-history separable compensators restrict to real-time
+grids under their predictability and martingale hypotheses.
+
+Still open are the physical logarithmic response/unit return, general augmented
+transference, native slit and changing-cell scale/Moser estimates, first
+post-splice random marginal and global mixing, full-plane DLR/DKKLM/open support,
+arbitrary continuous-time random brackets, growing-grid Aldous/tightness, final
+FCLT/J1 assembly, and both literal targets. No solved board or count discharges
+those obligations.

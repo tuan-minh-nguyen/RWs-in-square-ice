@@ -156,22 +156,23 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **709 Lean files** and all
-**505 registered audits**, as recorded in [WAVE71.md](WAVE71.md). Audited
+The latest **completed global pipeline** checked **717 Lean files** and all
+**513 registered audits**, as recorded in [WAVE72.md](WAVE72.md). Audited
 declarations use only `propext`, `Classical.choice`, and `Quot.sound`. This is
 a verification claim about mathematical fragments and model interfaces, not a
-proof of the full paper. Eight new source modules and eight audits cover **67**
-declarations and **67 ordinary axiom groups**, with no new axiom-free ones.
+proof of the full paper. Eight new source modules and eight audits cover **48**
+declarations and **48 ordinary axiom groups**, with no new axiom-free ones.
 
-Wave 71 adds full-response defect increments, global orthogonal-row reciprocal
-approximation, actual compact cell-law envelopes, weighted dyadic scale
-moments, remote cluster sign laws, quantitative one-step loop success,
-deterministic compensator restriction, and a nonconstant invariant-corrector
-limit. Their bounded scopes are in [WAVE71.md](WAVE71.md). Defect terms, raw
-mass divergence, slit/Fubini statistics, full first-marginal and success
-probabilities, random brackets and genuinely oscillating correctors remain
-native work. The faithful `qip`, conditional QIP and `MainMomentStatement` are
-not established.
+Wave 72 adds full-response defect upper bounds, uniform global reciprocal-row
+approximation, an explicit finite loop event and its exact probability,
+discrete joined-cell Caccioppoli estimates, oscillating bounded-corrector grid
+bounds, native cell rectangle Fubini, a conditional remote sign law and random
+initial-history compensator restriction. Their bounded scopes are in
+[WAVE72.md](WAVE72.md). Physical logarithmic response, general raw/phase
+transference, native slit and changing-cell statistics, the first post-splice
+random marginal, full-plane DLR, arbitrary random continuous brackets and
+mesh-uniform tightness remain native work. The faithful `qip`, conditional QIP
+and `MainMomentStatement` are not established.
 
 **Strong marked-band caveat.** The accepted `smwrit12l/m2` counterexample
 constructs, for every odd seed, an actual full-plane ice environment whose
@@ -270,12 +271,12 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 709 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 717 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **505** registered audit files passed, with **8,686** permitted axiom groups
+All **513** registered audit files passed, with **8,734** permitted axiom groups
 and only `propext`, `Classical.choice`, and `Quot.sound`. The retained logs are
-`BUILD_709.log` and `verification/run-709.log`. See [WAVE71.md](WAVE71.md) and
-the preceding checkpoints for the integration history. The eight new Wave 71
+`BUILD_717.log` and `verification/run-717.log`. See [WAVE72.md](WAVE72.md) and
+the preceding checkpoints for the integration history. The eight new Wave 72
 source modules and aggregate were freshly elaborated during integration;
 unchanged baseline modules reused verified cache. No from-empty-cache rebuild
 is claimed. Main probabilistic inputs remain undischarged.
@@ -287,7 +288,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_709.log` and `verification/run-709.log`.
+checks are `BUILD_717.log` and `verification/run-717.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

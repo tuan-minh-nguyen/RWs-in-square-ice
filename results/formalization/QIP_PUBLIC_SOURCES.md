@@ -683,3 +683,46 @@ mechanism/hypothesis fidelity. No square-ice statistical conclusion or generic
 Coifman–Weiss theorem was inferred from repository names or search snippets.
 Any actual reuse remains source-level and was freshly elaborated locally; many
 of these reviews were deliberately inspection-only.
+
+## Wave 72: conditional-fibre DLR and multiplier reviews
+
+Further public GitHub Lean code was searched and complete relevant proof bodies
+were inspected before choosing native targets. These remain read-only sources,
+not dependencies or external theorem assumptions.
+
+### Conditional fibres and Gibbs specifications
+
+- **Repository:** [`or4nge19/markov-semigroups`](https://github.com/or4nge19/markov-semigroups)
+- **Commit:** `0b5dd80ad918f7e8ab23bb2fac5eb9c7d373a795`
+- **Toolchain:** `leanprover/lean4:v4.30.0`; Apache-2.0.
+- **Relevant files:** `MarkovSemigroups/Dobrushin/Specification.lean` and
+  `MarkovSemigroups/Dobrushin/CondKernelDLR.lean`.
+
+The review covered `GibbsSpec`, `IsGibbsMeasure`, conditional-fibre measures,
+disintegration and `fiberMeasure_dlr_ae`, together with the stronger Dobrushin
+and coupling hypotheses of `condKernel_ae_bound`. It did not establish
+square-ice weak-limit DLR/open support or DKKLM geometry. The native Wave 72
+conditional four-sign law is instead proved from the existing remote law and
+`ProbabilityTheory.cond`; no Dobrushin radius result is assumed.
+
+### Harmonic analysis and transference
+
+- **Repository:** [`vltanh/lean4-harmonic-analysis`](https://github.com/vltanh/lean4-harmonic-analysis)
+- **Commit:** `4c9fb088fe3ed7452430f825730e3d23fa4d0a6a`
+- **Toolchain:** `leanprover/lean4:v4.36.0-rc2`; Apache-2.0.
+- **Relevant files:** `HarmonicAnalysis/Transference/ContinuousSymbol.lean`,
+  `HarmonicAnalysis/Transference/Homogeneous.lean`, and
+  `HarmonicAnalysis/VectorValued/Transference.lean`.
+
+The reviewed scalar degree-zero and vector-valued estimates retain their own
+symbol, action, `Lᵖ` and limiting hypotheses. They are not the required
+augmented-action CCW theorem and do not supply raw/phase Cauchy convergence.
+The new uniform bounded-energy reciprocal-sheet theorem is native and uses no
+incompatible artifact. Atlas PR #380 was also located, but its discrete
+quadratic-variation mechanism is not existence of the continuous square-ice
+bracket. No result was credited from a repository description or PR summary.
+Members additionally reviewed exact DeGiorgi, Atlas, CERW, CoarseGraining,
+Gibbs, Lattice-Probability and harmonic-analysis proof bodies. Any actual
+argument was freshly re-elaborated locally; all unrelated source inspection
+remains explicitly labelled inspection-only. The eight Wave 72 exports use
+only the standard logical axioms, with boundaries in `WAVE72.md`.

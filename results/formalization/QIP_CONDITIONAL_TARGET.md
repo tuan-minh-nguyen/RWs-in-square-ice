@@ -242,6 +242,16 @@ slit/Fubini statistics or scale-smallness. The remote sign law, loop-success
 bound and deterministic compensator restriction retain their cluster,
 certificate and deterministic-candidate premises.
 
+Wave 72 bounds the full-response minimizer defect, gives uniform bounded-energy
+sheet approximation, constructs one explicit finite successful loop, and proves
+a discrete joined-cell Caccioppoli identity. Sampled-cell rectangle Fubini now
+removes its former premise, a remote common-fibre conditional quarter law is
+proved, and random initial-history separable compensators restrict to real-time
+grids. The bounded-corrector small-lag estimate retains a common grid-cardinality
+bound. None closes the remaining physical logarithmic response, raw/phase
+transference, native slit/scale statistics, first post-splice marginal,
+full-plane DLR, arbitrary random bracket or mesh-uniform tightness gap.
+
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the
 holomorphic/two-constants mechanism are natural small candidates. A large
