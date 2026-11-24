@@ -14,17 +14,18 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **642 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 439 audit files**. All audited declarations use only the expected
-`propext`, `Classical.choice`, and `Quot.sound` axioms. Wave 63 integrates eight
-independently reviewed mechanisms: a joint corrected two-axis martingale and
-Hermitian bridge, predictable remaining-current occupation, maximal normalized
-squared-jump bounds, simultaneous AE marked geometry, radius-tail Lp moments,
-paper-scale summability, large-mass periodic source positivity, and all-modulus
-adjacent/origin/diagonal comparisons. The **8 new source modules and audit files
-cover 159 declarations**. Their exact scopes and remaining obligations are in
-[`results/formalization/WAVE63.md`](results/formalization/WAVE63.md), following
-[`results/formalization/WAVE62.md`](results/formalization/WAVE62.md).
+The current checked scope is **650 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 447 audit files**. All audited declarations use only the expected
+`propext`, `Classical.choice`, and `Quot.sound` axioms. Wave 64 integrates eight
+independently reviewed mechanisms: joint Hermitian cross-block covariation,
+seed-saturated even-covariant dyadic fields, exact arrow marginal laws, an
+all-positive-mass skew-range criterion, two-way scaled small-mass transfer,
+original old-law origin-neighbour comparisons, finite-grid maximal increments,
+and quenched changing-field fourth-jump transfer. The **8 new source modules and
+audit files cover 177 declarations**. Their exact scopes and remaining
+obligations are in
+[`results/formalization/WAVE64.md`](results/formalization/WAVE64.md), following
+[`results/formalization/WAVE63.md`](results/formalization/WAVE63.md).
 
 Actual full-plane Gibbs signs and DKKLM/DCHLRR inputs, nonadjacent original
 old-law order, changing cutoff statistics, normalized joint covariation,
@@ -69,11 +70,12 @@ unsafe declarations. It checks mathematical fragments, not the still-unproved
 paper propositions.
 
 The current successful reference logs are
-[`BUILD_642.log`](results/formalization/BUILD_642.log) and
-[`verification/run-642.log`](results/formalization/verification/run-642.log).
-They record a complete root build/audit pass using the verified cache for
-eligible unchanged modules. The eight Wave 63 source modules and the aggregate
-were freshly elaborated; this was not a from-empty-cache rebuild of every module.
+[`BUILD_650.log`](results/formalization/BUILD_650.log) and
+[`verification/run-650.log`](results/formalization/verification/run-650.log).
+They record a complete root build/audit pass using the verified cache for the
+641 eligible unchanged baseline modules. The eight Wave 64 source modules and
+the aggregate were freshly elaborated; this was not a from-empty-cache rebuild
+of every module.
 File-level integrity records are under
 [`verification`](results/formalization/verification/).
 

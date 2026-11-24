@@ -156,21 +156,23 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **642 Lean files** and all
-**439 registered audits**, as recorded in [WAVE63.md](WAVE63.md). Audited
+The latest **completed global pipeline** checked **650 Lean files** and all
+**447 registered audits**, as recorded in [WAVE64.md](WAVE64.md). Audited
 declarations use only `propext`, `Classical.choice`, and `Quot.sound`. This is
 a verification claim about mathematical fragments and model interfaces, not a
-proof of the full paper. Both retained source and audit totals match; the eight
-new source modules and eight audit files cover **159 declarations**.
+proof of the full paper. Eight new source modules and eight audit files cover
+**177 declarations**.
 
-Wave 63 proves the joint corrected vector process is a martingale for the
-literal joint natural filtration, retaining exact mixed Hermitian increments.
-It also gives predictable current occupation, maximal-jump/fourth-jump bounds,
-simultaneous AE marked geometry, radius-tail dominant moments, paper-scale
-qjump summability, a large-mass periodic source mode and modulus-independent
-adjacent/origin comparisons. Full-plane Gibbs/tail statistics, nonadjacent
-old-law covariance, small-mass response, changing-cutoff fields, normalized
-covariation and tightness/FCLT remain open. `thm:main` and `qip` are not proved.
+Wave 64 proves both Hermitian cross-block orientations at three times and an
+exact two-time age/density/residue bridge; seed-saturated even-covariant actual
+dyadic bands with exact finite-cylinder exhaustion; complete one-/two-arrow
+laws; all-positive-mass skew-range positivity; two-way fixed-rate logarithmic
+response transfer; original old-law origin-neighbour comparisons; finite-grid
+Doob increment control; and changing-field quenched fourth-jump/maximal-jump
+transfer. The actual Gibbs/sign/tail/cell statistics, normalized natural
+bracket, terminal residue control, tightness, general insertion covariance and
+small-mass physical response remain open. A moment corollary consumes the
+actual scaled-response gate as a premise; neither faithful target is proved.
 
 **Strong marked-band caveat.** The accepted `smwrit12l/m2` counterexample
 constructs, for every odd seed, an actual full-plane ice environment whose
@@ -269,13 +271,13 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 642 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 650 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All 439 registered audit files passed, and audited declarations use only
+All 447 registered audit files passed, and audited declarations use only
 `propext`, `Classical.choice`, and `Quot.sound`. The retained logs are
-`BUILD_642.log` and `verification/run-642.log`. See [WAVE63.md](WAVE63.md) and
+`BUILD_650.log` and `verification/run-650.log`. See [WAVE64.md](WAVE64.md) and
 the preceding checkpoints for the integration history. Only the eight new
-Wave 63 source modules and the aggregate were freshly elaborated in this
+Wave 64 source modules and the aggregate were freshly elaborated in this
 checkpoint; no from-empty-cache rebuild is claimed. Main probabilistic inputs
 remain undischarged.
 
@@ -286,7 +288,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_642.log` and `verification/run-642.log`.
+checks are `BUILD_650.log` and `verification/run-650.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

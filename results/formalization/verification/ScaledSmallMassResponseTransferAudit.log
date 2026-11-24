@@ -1,0 +1,115 @@
+scaledMassiveResponseTrace : SquareIce.InfiniteVolume.StationaryModel →
+  {nu : ℝ} → LE.le.{0} 0 nu → {lambda : ℝ} → LT.lt.{0} 0 lambda → ℝ
+SmallMassScaledMassiveResponseLogBounds : SquareIce.InfiniteVolume.StationaryModel →
+  {nu : ℝ} → LE.le.{0} 0 nu → ℝ → ℝ → Prop
+scaledMassiveResponseTrace_one : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {lambda : ℝ}
+  (hlambda : LT.lt.{0} 0 lambda), Eq.{1} (scaledMassiveResponseTrace D ⋯ hlambda) (massiveResponseTrace D hlambda)
+smallMassScaledMassiveResponseLogBounds_one_iff : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (C lambda0 : ℝ),
+  SmallMassScaledMassiveResponseLogBounds D ⋯ C lambda0 ↔ SmallMassMassiveResponseLogBounds D C lambda0
+@log_inv_div_of_pos : ∀ {lambda nu : ℝ},
+  LT.lt.{0} 0 lambda →
+    LT.lt.{0} 0 nu →
+      Eq.{1} (Real.log (Inv.inv.{0} (HDiv.hDiv.{0, 0, 0} lambda nu)))
+        (HAdd.hAdd.{0, 0, 0} (Real.log (Inv.inv.{0} lambda)) (Real.log nu))
+@one_le_log_inv_of_le_exp_neg_one : ∀ {lambda : ℝ},
+  LT.lt.{0} 0 lambda → LE.le.{0} lambda (Real.exp (-1)) → LE.le.{0} 1 (Real.log (Inv.inv.{0} lambda))
+@sqrt_add_le_one_add_sqrt_mul_sqrt : ∀ {L t : ℝ},
+  LE.le.{0} 1 L →
+    LE.le.{0} 0 t → LE.le.{0} (√(HAdd.hAdd.{0, 0, 0} L t)) (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 √t) √L)
+scaledMassiveResponseTrace_base_sandwich : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {nu lambda : ℝ}
+  (hnu : LE.le.{0} 1 nu) (hlambda : LT.lt.{0} 0 lambda),
+  have hnu0 := ⋯;
+  have hmu := ⋯;
+  LE.le.{0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} nu) (massiveResponseTrace D hmu))
+      (scaledMassiveResponseTrace D ⋯ hlambda) ∧
+    LE.le.{0} (scaledMassiveResponseTrace D ⋯ hlambda) (HMul.hMul.{0, 0, 0} nu (massiveResponseTrace D hmu))
+@scaledResponseLogConstant_properties : ∀ {nu C : ℝ},
+  LE.le.{0} 1 nu →
+    LT.lt.{0} 1 C →
+      LT.lt.{0} 1 (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} nu C) (HAdd.hAdd.{0, 0, 0} 1 √(Real.log nu))) ∧
+        LE.le.{0} (HMul.hMul.{0, 0, 0} nu C)
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} nu C) (HAdd.hAdd.{0, 0, 0} 1 √(Real.log nu)))
+smallMassScaledMassiveResponseLogBounds_of_unit : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {nu C lambda0 : ℝ}
+  (hnu : LE.le.{0} 1 nu),
+  LT.lt.{0} 1 C →
+    LT.lt.{0} 0 lambda0 →
+      SmallMassMassiveResponseLogBounds D C lambda0 →
+        LT.lt.{0} 0 (min.{0} lambda0 (Real.exp (-1))) ∧
+          SmallMassScaledMassiveResponseLogBounds D ⋯
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} nu C) (HAdd.hAdd.{0, 0, 0} 1 √(Real.log nu)))
+            (min.{0} lambda0 (Real.exp (-1)))
+@log_inv_mul_of_pos : ∀ {nu lambda : ℝ},
+  LT.lt.{0} 0 nu →
+    LT.lt.{0} 0 lambda →
+      Eq.{1} (Real.log (Inv.inv.{0} (HMul.hMul.{0, 0, 0} nu lambda)))
+        (HSub.hSub.{0, 0, 0} (Real.log (Inv.inv.{0} lambda)) (Real.log nu))
+@two_mul_log_le_log_inv_of_le_exp : ∀ {nu lambda : ℝ},
+  LT.lt.{0} 0 lambda →
+    LE.le.{0} lambda (Real.exp (Neg.neg.{0} (HMul.hMul.{0, 0, 0} 2 (Real.log nu)))) →
+      LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (Real.log nu)) (Real.log (Inv.inv.{0} lambda))
+@inv_sqrt_two_mul_sqrt_le_sqrt_sub_log : ∀ {nu L : ℝ},
+  LE.le.{0} 0 (Real.log nu) →
+    LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (Real.log nu)) L →
+      LE.le.{0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} √2) √L) √(HSub.hSub.{0, 0, 0} L (Real.log nu))
+@scaledResponseReverseLogConstant_properties : ∀ {nu C : ℝ},
+  LE.le.{0} 1 nu →
+    LT.lt.{0} 1 C →
+      LT.lt.{0} 1 (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (√2) nu) C) ∧
+        LE.le.{0} (HMul.hMul.{0, 0, 0} nu C) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (√2) nu) C)
+smallMassMassiveResponseLogBounds_of_scaled : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) {nu C lambda0 : ℝ}
+  (hnu : LE.le.{0} 1 nu),
+  LT.lt.{0} 1 C →
+    LT.lt.{0} 0 lambda0 →
+      SmallMassScaledMassiveResponseLogBounds D ⋯ C lambda0 →
+        LT.lt.{0} 0
+            (min.{0} (HDiv.hDiv.{0, 0, 0} lambda0 nu) (Real.exp (Neg.neg.{0} (HMul.hMul.{0, 0, 0} 2 (Real.log nu))))) ∧
+          SmallMassMassiveResponseLogBounds D (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (√2) nu) C)
+            (min.{0} (HDiv.hDiv.{0, 0, 0} lambda0 nu) (Real.exp (Neg.neg.{0} (HMul.hMul.{0, 0, 0} 2 (Real.log nu)))))
+mainMomentStatement_fullPlane_of_scaledSmallMassResponse_actual : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (start : SquareIce.InfiniteVolume.Lattice) {nu C lambda0 : ℝ} (hnu : LE.le.{0} 1 nu),
+  LT.lt.{0} 1 C →
+    LT.lt.{0} 0 lambda0 →
+      SmallMassScaledMassiveResponseLogBounds D ⋯ C lambda0 →
+        SquareIce.MainMomentStatement (fullPlaneAnnealedSecondMoment D start)
+'SquareIce.FullPlaneWalk.scaledMassiveResponseTrace' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.SmallMassScaledMassiveResponseLogBounds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.scaledMassiveResponseTrace_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.smallMassScaledMassiveResponseLogBounds_one_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.log_inv_div_of_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.one_le_log_inv_of_le_exp_neg_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.sqrt_add_le_one_add_sqrt_mul_sqrt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.scaledMassiveResponseTrace_base_sandwich' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.scaledResponseLogConstant_properties' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.smallMassScaledMassiveResponseLogBounds_of_unit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.log_inv_mul_of_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.two_mul_log_le_log_inv_of_le_exp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.inv_sqrt_two_mul_sqrt_le_sqrt_sub_log' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.scaledResponseReverseLogConstant_properties' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.smallMassMassiveResponseLogBounds_of_scaled' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.mainMomentStatement_fullPlane_of_scaledSmallMassResponse_actual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

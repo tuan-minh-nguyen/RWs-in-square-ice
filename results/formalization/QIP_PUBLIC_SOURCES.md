@@ -278,3 +278,78 @@ do not supply the nonadjacent covariance. Maximal-jump proofs use finite
 supremum and Bochner $L^1/L^2$ comparisons rather than a Whitt/Freedman or
 tightness assertion. No foreign artifact or unproved model parameter enters
 the integrated root.
+
+
+## Wave 64: covariation, actual arrow projections and quenched transfer
+
+Each of the eight directions inspected complete substantive Lean proof bodies
+at immutable revisions, recorded toolchain and licence details, and
+re-elaborated the relevant mechanisms locally. Generic bodies are not cited as
+proofs of square-ice statistical inputs, and no external compiled artifact is
+added to the root. Search for a matching faithful square-ice implementation did
+not produce a substitute native proof; that query outcome is not an assertion
+of nonexistence.
+
+* **A, joint Hermitian increments:** pinned Mathlib
+  `0df444a360eaa60ab8c11dca51a86af692955474` supplied complete conditional-
+  expectation pull-out, tower/scalar and `integral_ofReal` bodies. Their source
+  hashes were checked and all three files byte-match the pinned local sources.
+  CERW `nitromannitol/Centrally-Excited-Random-Walk`
+  `20b9f57dff29d5f1194ab02ea3f6da3a663b6988`,
+  `CERW/Support/Norm/QuadraticProcessMartingale.lean` (SHA-256
+  `391770b9eb819e5ac3f9c55431fa05849cd0bb225f4028a56ab6561da05febb8`)
+  was inspected for actual adaptation and martingale congruence. Its Lean 4.32
+  model supplies no square-ice Hermitian law or QIP. The actual past factor,
+  product integrability and conditional density are retained natively.
+* **B, saturated components:** complete pinned `Finset` equivalence/coercion/
+  supremum and neighborhood bodies were inspected at the same Mathlib commit,
+  with hashes and byte comparisons. They support only relabeling and explicit
+  eventual constancy. The odd-seed equivalence, zero-on-infinite geometry,
+  radius-one dyadic partition and unique activation are native. They provide
+  no DKKLM/Gibbs law, physical alternating signs or global moment bound.
+* **C, actual arrow marginals:** complete Bochner integration and
+  measure-preserving map bodies on the pinned Mathlib commit were byte-matched
+  to the installed sources. They justify reversal/translation/transposition
+  transfer and the covariance-extreme AE conclusions, not independent arrows,
+  a balanced transpose law, component fair signs or full-plane Gibbs tails.
+  Winding sums were recomputed directly on the literal torus measures.
+* **D, skew-range sources:** `nitromannitol/Lattice-Probability`
+  `0b6994229ccf31047ae7b654ecbec59496594700`, file
+  `LatticeProb/Analysis/DissipativeSkewOperator.lean` (SHA-256
+  `91ac217febe4291bb974414a1fbe64b6e650bcbd9926a96c74d2cf2afa14c243`),
+  was inspected in its Lean 4.32 environment for the coercive/skew machinery.
+  Complete pinned Mathlib adjoint and Cauchy--Schwarz bodies were also read.
+  The local proof preserves the potential `W` and its forcing `AW`; it neither
+  invents a square-ice `W` for `phi i` nor replaces the full and reversible
+  resolvent minimizers.
+* **E, scaled response:** pinned logarithm and square-root bodies were inspected
+  and locally re-elaborated with the actual mass substitutions.
+  `scottnarmstrong/SuperdiffusionCLT`, commit
+  `86a3370af08834e804bbb307b6f10e9157036dbe`, supplied full response-energy
+  comparison and iteration-telescope bodies for mechanism review. That Lean
+  4.35-rc2 project has shell-sequence/cube assumptions, not square-ice ones;
+  neither its model nor its artifacts was imported. The actual physical trace
+  gate remains unproved.
+* **F, original origin-neighbour comparison:** complete pinned finite-average
+  arithmetic, nonnegative/strict finite expectation and finite-sum reordering
+  bodies were checked. The distinct old/new sectors retain their literal
+  normalizations and empty average. The actual height step and four-torus
+  nonadjacency witness are native computations, not an imported CBC theorem or
+  replacement insertion-tilted average.
+* **G, finite-grid maximal increments:** complete pinned `maximal_ineq`,
+  conditional-Jensen and martingale-subtraction bodies were inspected and
+  byte-matched. The candidate freshly proves sampling, random-base subtraction
+  and the exact normalization. No all-time `J₁`, corrector-removal or
+  square-ice normalized terminal-moment result was attributed to them.
+* **H, quenched changing-field jumps:** complete pinned dominated-convergence,
+  `lintegral_tsum` and ENNReal-toReal summability bodies were inspected and
+  byte-matched to the installed source. The generic Tonelli step was
+  re-elaborated to AE summability, not just termwise convergence. Environment
+  measurability/integrability, the changing `G_n/U_n` family and its eventual
+  governing moment series remain genuine square-ice obligations. No public
+  repository supplied the faithful full-plane fourth-jump or QIP transfer.
+
+For the records of the accepted per-direction source and checking scripts,
+see the individual Wave 64 integrity entries. External toolchains remain
+references only, not dependencies of the pinned root build. These mechanisms
+carry no completion claim for `thm:main` or `qip`.

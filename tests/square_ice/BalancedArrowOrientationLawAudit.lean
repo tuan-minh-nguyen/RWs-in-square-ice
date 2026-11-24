@@ -1,0 +1,130 @@
+import SquareIce.TorusLimit.BalancedArrowOrientationLaw
+
+#check @SquareIce.TorusLimit.integrable_arrow_test
+#print axioms SquareIce.TorusLimit.integrable_arrow_test
+
+#check @SquareIce.TorusLimit.integrable_arrow_test₂
+#print axioms SquareIce.TorusLimit.integrable_arrow_test₂
+
+#check @SquareIce.TorusLimit.integral_arrow_test_of_reversal
+#print axioms SquareIce.TorusLimit.integral_arrow_test_of_reversal
+
+#check @SquareIce.TorusLimit.integral_arrow_eq_zero_of_reversal
+#print axioms SquareIce.TorusLimit.integral_arrow_eq_zero_of_reversal
+
+#check @SquareIce.TorusLimit.integral_arrow_sq_eq_one_of_reversal
+#print axioms SquareIce.TorusLimit.integral_arrow_sq_eq_one_of_reversal
+
+#check @SquareIce.TorusLimit.arrowCovariance
+#print axioms SquareIce.TorusLimit.arrowCovariance
+
+#check @SquareIce.TorusLimit.integrable_arrowCovariance_integrand
+#print axioms SquareIce.TorusLimit.integrable_arrowCovariance_integrand
+
+#check @SquareIce.TorusLimit.arrowCovariance_self
+#print axioms SquareIce.TorusLimit.arrowCovariance_self
+
+#check @SquareIce.TorusLimit.integral_arrow_test₂_of_reversal
+#print axioms SquareIce.TorusLimit.integral_arrow_test₂_of_reversal
+
+#check @SquareIce.TorusLimit.integral_arrow_same_indicator_of_reversal
+#print axioms SquareIce.TorusLimit.integral_arrow_same_indicator_of_reversal
+
+#check @SquareIce.TorusLimit.integral_arrow_opposite_indicator_of_reversal
+#print axioms SquareIce.TorusLimit.integral_arrow_opposite_indicator_of_reversal
+
+#check @SquareIce.TorusLimit.arrowCovariance_bounds
+#print axioms SquareIce.TorusLimit.arrowCovariance_bounds
+
+#check @SquareIce.TorusLimit.ae_arrow_eq_of_covariance_eq_one
+#print axioms SquareIce.TorusLimit.ae_arrow_eq_of_covariance_eq_one
+
+#check @SquareIce.TorusLimit.ae_arrow_eq_neg_of_covariance_eq_neg_one
+#print axioms SquareIce.TorusLimit.ae_arrow_eq_neg_of_covariance_eq_neg_one
+
+#check @SquareIce.TorusLimit.arrow_transposeEnvironment
+#print axioms SquareIce.TorusLimit.arrow_transposeEnvironment
+
+#check @SquareIce.TorusLimit.arrowCovariance_translate
+#print axioms SquareIce.TorusLimit.arrowCovariance_translate
+
+#check @SquareIce.TorusLimit.arrowCovariance_transpose
+#print axioms SquareIce.TorusLimit.arrowCovariance_transpose
+
+#check @SquareIce.TorusLimit.measurePreserving_reverse_balancedFiniteVolume
+#print axioms SquareIce.TorusLimit.measurePreserving_reverse_balancedFiniteVolume
+
+#check @SquareIce.TorusLimit.measurePreserving_reverse_zeroWindingFiniteVolume
+#print axioms SquareIce.TorusLimit.measurePreserving_reverse_zeroWindingFiniteVolume
+
+#check @SquareIce.TorusLimit.integral_arrow_test_finiteVolume
+#print axioms SquareIce.TorusLimit.integral_arrow_test_finiteVolume
+
+#check @SquareIce.TorusLimit.integral_arrow_test₂_finiteVolume
+#print axioms SquareIce.TorusLimit.integral_arrow_test₂_finiteVolume
+
+#check @SquareIce.TorusLimit.integral_arrow_test_balancedFiniteVolume
+#print axioms SquareIce.TorusLimit.integral_arrow_test_balancedFiniteVolume
+
+#check @SquareIce.TorusLimit.integral_arrow_test₂_balancedFiniteVolume
+#print axioms SquareIce.TorusLimit.integral_arrow_test₂_balancedFiniteVolume
+
+#check @SquareIce.TorusLimit.integral_arrow_test_zeroWindingFiniteVolume
+#print axioms SquareIce.TorusLimit.integral_arrow_test_zeroWindingFiniteVolume
+
+#check @SquareIce.TorusLimit.integral_arrow_test₂_zeroWindingFiniteVolume
+#print axioms SquareIce.TorusLimit.integral_arrow_test₂_zeroWindingFiniteVolume
+
+#check @SquareIce.TorusLimit.integral_arrow_test_of_torus_cluster
+#print axioms SquareIce.TorusLimit.integral_arrow_test_of_torus_cluster
+
+#check @SquareIce.TorusLimit.integral_arrow_test₂_of_torus_cluster
+#print axioms SquareIce.TorusLimit.integral_arrow_test₂_of_torus_cluster
+
+#check @SquareIce.TorusLimit.integral_arrow_test_of_balanced_cluster
+#print axioms SquareIce.TorusLimit.integral_arrow_test_of_balanced_cluster
+
+#check @SquareIce.TorusLimit.integral_arrow_test₂_of_balanced_cluster
+#print axioms SquareIce.TorusLimit.integral_arrow_test₂_of_balanced_cluster
+
+#check @SquareIce.TorusLimit.integral_arrow_test_of_zeroWinding_cluster
+#print axioms SquareIce.TorusLimit.integral_arrow_test_of_zeroWinding_cluster
+
+#check @SquareIce.TorusLimit.integral_arrow_test₂_of_zeroWinding_cluster
+#print axioms SquareIce.TorusLimit.integral_arrow_test₂_of_zeroWinding_cluster
+
+#check @SquareIce.TorusLimit.arrowCovariance_stationaryModel_translate
+#print axioms SquareIce.TorusLimit.arrowCovariance_stationaryModel_translate
+
+#check @SquareIce.TorusLimit.arrowCovariance_finiteVolume_transpose
+#print axioms SquareIce.TorusLimit.arrowCovariance_finiteVolume_transpose
+
+#check @SquareIce.TorusLimit.arrowCovariance_zeroWindingFiniteVolume_transpose
+#print axioms SquareIce.TorusLimit.arrowCovariance_zeroWindingFiniteVolume_transpose
+
+#check @SquareIce.TorusLimit.arrowCovariance_of_torus_cluster_transpose
+#print axioms SquareIce.TorusLimit.arrowCovariance_of_torus_cluster_transpose
+
+#check @SquareIce.TorusLimit.arrowCovariance_of_zeroWinding_cluster_transpose
+#print axioms SquareIce.TorusLimit.arrowCovariance_of_zeroWinding_cluster_transpose
+
+#check @SquareIce.TorusLimit.balancedTorusArrowCovariance
+#print axioms SquareIce.TorusLimit.balancedTorusArrowCovariance
+
+#check @SquareIce.TorusLimit.balanced_column_torusArrowCovariance_sum
+#print axioms SquareIce.TorusLimit.balanced_column_torusArrowCovariance_sum
+
+#check @SquareIce.TorusLimit.arrowCovariance_balancedFiniteVolume_eq_torus
+#print axioms SquareIce.TorusLimit.arrowCovariance_balancedFiniteVolume_eq_torus
+
+#check @SquareIce.TorusLimit.zeroWindingTorusArrowCovariance
+#print axioms SquareIce.TorusLimit.zeroWindingTorusArrowCovariance
+
+#check @SquareIce.TorusLimit.arrowCovariance_zeroWindingFiniteVolume_eq_torus
+#print axioms SquareIce.TorusLimit.arrowCovariance_zeroWindingFiniteVolume_eq_torus
+
+#check @SquareIce.TorusLimit.zeroWinding_column_torusArrowCovariance_sum
+#print axioms SquareIce.TorusLimit.zeroWinding_column_torusArrowCovariance_sum
+
+#check @SquareIce.TorusLimit.zeroWinding_row_torusArrowCovariance_sum
+#print axioms SquareIce.TorusLimit.zeroWinding_row_torusArrowCovariance_sum

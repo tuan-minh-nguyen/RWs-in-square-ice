@@ -500,6 +500,14 @@ AUDITS = [
     "DeterministicTimePredictableOccupationAudit.lean",
     "TiledCorrectorPaperScaleSummabilityAudit.lean",
     "NormalizedMaximalSquaredJumpAudit.lean",
+    "JointHermitianCovariationBridgeAudit.lean",
+    "SaturatedActualDyadicBandAudit.lean",
+    "BalancedArrowOrientationLawAudit.lean",
+    "SkewRangeSourcePositiveMassAudit.lean",
+    "ScaledSmallMassResponseTransferAudit.lean",
+    "BoundaryInsertionOuterMomentOriginNeighboursAudit.lean",
+    "NormalizedFiniteGridMaximalAudit.lean",
+    "QuenchedChangingFieldFourthJumpAudit.lean",
     "IntegratedAudit.lean",
 ]
 env = os.environ.copy()

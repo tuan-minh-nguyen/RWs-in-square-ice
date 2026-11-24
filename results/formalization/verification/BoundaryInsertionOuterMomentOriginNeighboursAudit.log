@@ -1,0 +1,107 @@
+@abs_torusHeightAt_eq_one_of_adj_origin : ∀ {n : ℕ} [NeZero n] (h : TorusHeight n) {u : Environment.Torus.Vertex n},
+  (torusGraph n).Adj u 0 → |torusHeightAt h u| = 1
+'SquareIce.TorusLimit.OriginNeighbours.abs_torusHeightAt_eq_one_of_adj_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@torusHeightAt_eq_one_or_neg_one_of_adj_origin : ∀ {n : ℕ} [NeZero n] (h : TorusHeight n)
+  {u : Environment.Torus.Vertex n}, (torusGraph n).Adj u 0 → torusHeightAt h u = 1 ∨ torusHeightAt h u = -1
+'SquareIce.TorusLimit.OriginNeighbours.torusHeightAt_eq_one_or_neg_one_of_adj_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@torusHeightAt_eq_one_of_pos_of_adj_origin : ∀ {n : ℕ} [NeZero n] (h : TorusHeight n) {u : Environment.Torus.Vertex n},
+  (torusGraph n).Adj u 0 → 0 < torusHeightAt h u → torusHeightAt h u = 1
+'SquareIce.TorusLimit.OriginNeighbours.torusHeightAt_eq_one_of_pos_of_adj_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@boundaryHeightDifferenceSq_eq_zero_of_pos_of_adj_origin : ∀ {n : ℕ} [inst : NeZero n] (h : TorusHeight n)
+  (u v : Environment.Torus.Vertex n),
+  (torusGraph n).Adj u 0 →
+    (torusGraph n).Adj v 0 → 0 < torusHeightAt h u → 0 < torusHeightAt h v → boundaryHeightDifferenceSq u v h = 0
+'SquareIce.TorusLimit.OriginNeighbours.boundaryHeightDifferenceSq_eq_zero_of_pos_of_adj_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@boundaryHeightDifferenceSq_eq_four_of_adj_origin_of_ne : ∀ {n : ℕ} [inst : NeZero n] (h : TorusHeight n)
+  (u v : Environment.Torus.Vertex n),
+  (torusGraph n).Adj u 0 →
+    (torusGraph n).Adj v 0 → torusHeightAt h u ≠ torusHeightAt h v → boundaryHeightDifferenceSq u v h = 4
+'SquareIce.TorusLimit.OriginNeighbours.boundaryHeightDifferenceSq_eq_four_of_adj_origin_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@originNeighbourDisagreement : {n : ℕ} →
+  [NeZero n] → Environment.Torus.Vertex n → Environment.Torus.Vertex n → TorusHeight n → ℝ
+'SquareIce.TorusLimit.OriginNeighbours.originNeighbourDisagreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@boundaryHeightDifferenceSq_eq_four_mul_originNeighbourDisagreement : ∀ {n : ℕ} [inst : NeZero n] (h : TorusHeight n)
+  (u v : Environment.Torus.Vertex n),
+  (torusGraph n).Adj u 0 →
+    (torusGraph n).Adj v 0 → boundaryHeightDifferenceSq u v h = 4 * originNeighbourDisagreement u v h
+'SquareIce.TorusLimit.OriginNeighbours.boundaryHeightDifferenceSq_eq_four_mul_originNeighbourDisagreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@positiveBoundaryHeightAverage_doubleWiring_eq_zero_of_adj_origin : ∀ {n : ℕ} [inst : NeZero n]
+  (B : Set (Environment.Torus.Vertex n)) (u v : Environment.Torus.Vertex n),
+  (torusGraph n).Adj u 0 →
+    (torusGraph n).Adj v 0 →
+      (positiveBoundaryHeightAverage (doubleWiredBoundary B u v) fun h => boundaryHeightDifferenceSq u v ↑h) = 0
+'SquareIce.TorusLimit.OriginNeighbours.positiveBoundaryHeightAverage_doubleWiring_eq_zero_of_adj_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@positiveBoundaryHeightAverage_eq_four_mul_disagreement_of_adj_origin : ∀ {n : ℕ} [inst : NeZero n]
+  (B : Set (Environment.Torus.Vertex n)) (u v : Environment.Torus.Vertex n),
+  (torusGraph n).Adj u 0 →
+    (torusGraph n).Adj v 0 →
+      (positiveBoundaryHeightAverage B fun h => boundaryHeightDifferenceSq u v ↑h) =
+        4 * positiveBoundaryHeightAverage B fun h => originNeighbourDisagreement u v ↑h
+'SquareIce.TorusLimit.OriginNeighbours.positiveBoundaryHeightAverage_eq_four_mul_disagreement_of_adj_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@positiveBoundaryHeightAverage_doubleWiring_le_old_of_adj_origin : ∀ {n : ℕ} [inst : NeZero n]
+  (B : Set (Environment.Torus.Vertex n)) (u v : Environment.Torus.Vertex n),
+  (torusGraph n).Adj u 0 →
+    (torusGraph n).Adj v 0 →
+      (positiveBoundaryHeightAverage (doubleWiredBoundary B u v) fun h => boundaryHeightDifferenceSq u v ↑h) ≤
+        positiveBoundaryHeightAverage B fun h => boundaryHeightDifferenceSq u v ↑h
+'SquareIce.TorusLimit.OriginNeighbours.positiveBoundaryHeightAverage_doubleWiring_le_old_of_adj_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@positiveBoundaryHeightAverage_doubleWiring_eq_old_iff_of_adj_origin : ∀ {n : ℕ} [inst : NeZero n]
+  (B : Set (Environment.Torus.Vertex n)) (u v : Environment.Torus.Vertex n),
+  (torusGraph n).Adj u 0 →
+    (torusGraph n).Adj v 0 →
+      (((positiveBoundaryHeightAverage (doubleWiredBoundary B u v) fun h => boundaryHeightDifferenceSq u v ↑h) =
+          positiveBoundaryHeightAverage B fun h => boundaryHeightDifferenceSq u v ↑h) ↔
+        ∀ (h : PositiveBoundaryHeight n B), torusHeightAt (↑h) u = torusHeightAt (↑h) v)
+'SquareIce.TorusLimit.OriginNeighbours.positiveBoundaryHeightAverage_doubleWiring_eq_old_iff_of_adj_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@positiveBoundaryHeightAverage_doubleWiring_lt_old_of_adj_origin_of_exists_ne : ∀ {n : ℕ} [inst : NeZero n]
+  (B : Set (Environment.Torus.Vertex n)) (u v : Environment.Torus.Vertex n),
+  (torusGraph n).Adj u 0 →
+    (torusGraph n).Adj v 0 →
+      (∃ h, torusHeightAt (↑h) u ≠ torusHeightAt (↑h) v) →
+        (positiveBoundaryHeightAverage (doubleWiredBoundary B u v) fun h => boundaryHeightDifferenceSq u v ↑h) <
+          positiveBoundaryHeightAverage B fun h => boundaryHeightDifferenceSq u v ↑h
+'SquareIce.TorusLimit.OriginNeighbours.positiveBoundaryHeightAverage_doubleWiring_lt_old_of_adj_origin_of_exists_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@positiveBoundaryHeightAverage_doubleWiring_lt_old_of_adj_origin_of_free_free : ∀ {n : ℕ} [inst : NeZero n]
+  (B : Set (Environment.Torus.Vertex n)) (u v : Environment.Torus.Vertex n),
+  (torusGraph n).Adj u 0 →
+    (torusGraph n).Adj v 0 →
+      ∀ (ξ : PositiveBoundaryProfile n B) (u' v' : ↑(positiveSupport ↑ξ)),
+        ↑u' = u →
+          ↑v' = v →
+            ¬ComponentTouches (↑ξ) B ((positiveSupportGraph ↑ξ).connectedComponentMk u') →
+              ¬ComponentTouches (↑ξ) B ((positiveSupportGraph ↑ξ).connectedComponentMk v') →
+                (positiveSupportGraph ↑ξ).connectedComponentMk u' ≠ (positiveSupportGraph ↑ξ).connectedComponentMk v' →
+                  (positiveBoundaryHeightAverage (doubleWiredBoundary B u v) fun h =>
+                      boundaryHeightDifferenceSq u v ↑h) <
+                    positiveBoundaryHeightAverage B fun h => boundaryHeightDifferenceSq u v ↑h
+'SquareIce.TorusLimit.OriginNeighbours.positiveBoundaryHeightAverage_doubleWiring_lt_old_of_adj_origin_of_free_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+fourTorus_originNeighbourPair : (1, 0) ≠ 0 ∧
+  (0, 1) ≠ 0 ∧
+    (1, 0) ≠ (0, 1) ∧ ¬(torusGraph 4).Adj (1, 0) (0, 1) ∧ (torusGraph 4).Adj (1, 0) 0 ∧ (torusGraph 4).Adj (0, 1) 0
+'SquareIce.TorusLimit.OriginNeighbours.fourTorus_originNeighbourPair' depends on axioms: [propext, Quot.sound]

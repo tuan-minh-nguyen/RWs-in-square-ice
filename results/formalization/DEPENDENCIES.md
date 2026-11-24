@@ -259,3 +259,44 @@ brackets, changing-cutoff corrector estimates or tightness/FCLT.
 [Wave 63](WAVE63.md) verifies **642 modules / 439 audits**, including 159 new
 full declaration audits. Both faithful targets remain unproved.
 
+
+**Status correction after Wave 64.** Hermitian cross-block increments are proved
+zero in both orientations on the actual joint natural past: the future factor
+is centered by the common martingale and the past factor is pull-out from the
+adapted middle past. This gives exact two-block covariance coalescing, not a
+zero same-block off-diagonal bracket or covariance limit. Two-time diagonal
+moments still subtract both physical occupation and current-residue formulas;
+the outgoing density is not asserted to be natural-past measurable.
+
+The actual saturated dyadic family is even-covariant, bounded at each scale,
+and exhausts each finite signed cylinder exactly. It requires per-odd-seed
+almost-sure component finiteness or the corresponding radius tail; it does not
+establish that statistical input or the odd-phase/global analytic cutoff laws.
+The actual balanced and zero-winding arrow test laws and exact winding column
+and row projections are proved, but are not physical conditional fair signs or
+a uniqueness/tail theorem. Original old-law order is now additionally proved
+when both vertices neighbour the normalized origin, including a genuine
+nonadjacent non-origin witness. General nonadjacent covariance remains open.
+
+For `V=A W`, the all-positive-mass skew-range criterion proves positivity and
+a rational physical response floor, with the torus conclusion for `A(phi 0)`
+rather than the original `phi 0`. A true original-drift skew potential is still
+needed. The two-way symmetric-rate theorem transfers both logarithmic response
+halves between actual fixed-rate responses and gives
+`MainMomentStatement (fullPlaneAnnealedSecondMoment D start)` from precisely
+that actual scaled-response gate. This is a conditional reduction, not an
+unconditional main theorem or positive-response proof.
+
+Changing-field annealed fourth-jump summability transfers to a single
+probability-one quenched event for genuinely varying fields, with expected
+normalized maximal squared skeleton jumps tending to zero under the original
+cell-moment series. Finite-grid Doob control adds a terminal-second-moment
+maximal increment bound. Neither provides continuous-time tightness or
+corrector removal. No cell/statistical estimate is hidden in abstractions.
+
+[Wave 64](WAVE64.md) verifies **650 modules / 447 audits**, **579 aggregate
+imports**, **177** new declaration audits, and **7,747** permitted axiom
+groups. All eight new sources and the aggregate were freshly elaborated; the
+641 other baseline modules reused verified cache. No from-empty rebuild is
+claimed. There is no demonstrated counterexample to the paper, and both
+faithful targets remain unproved.

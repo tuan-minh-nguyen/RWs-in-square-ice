@@ -1,0 +1,207 @@
+condExp_futureIncrement_mul_conj_previousIncrement_jointNatural_zero : ∀ (i j : InfiniteVolume.Axis)
+  (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) {r s t : NNReal},
+  LE.le.{0} r s →
+    LE.le.{0} s t →
+      have P := independentQuenchedLaw ω start;
+      (MeasureTheory.condExp.{0, 0} (↑(ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) s) P
+          fun z =>
+          HMul.hMul.{0, 0, 0}
+            (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start s t z) i)
+            ((starRingEnd.{0} ((fun x => ℂ) j))
+              (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start r s z) j))) =ᵐ[P]
+        0
+'SquareIce.FullPlaneWalk.JointHermitianCovariation.condExp_futureIncrement_mul_conj_previousIncrement_jointNatural_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+integral_futureIncrement_mul_conj_previousIncrement_eq_zero : ∀ (i j : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {r s t : NNReal},
+  LE.le.{0} r s →
+    LE.le.{0} s t →
+      Eq.{1}
+        (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+          HMul.hMul.{0, 0, 0}
+            (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start s t z) i)
+            ((starRingEnd.{0} ((fun x => ℂ) j))
+              (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start r s z)
+                j)) ∂independentQuenchedLaw ω start)
+        0
+'SquareIce.FullPlaneWalk.JointHermitianCovariation.integral_futureIncrement_mul_conj_previousIncrement_eq_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+condExp_previousIncrement_mul_conj_futureIncrement_jointNatural_zero : ∀ (i j : InfiniteVolume.Axis)
+  (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) {r s t : NNReal},
+  LE.le.{0} r s →
+    LE.le.{0} s t →
+      have P := independentQuenchedLaw ω start;
+      (MeasureTheory.condExp.{0, 0} (↑(ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) s) P
+          fun z =>
+          HMul.hMul.{0, 0, 0}
+            (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start r s z) i)
+            ((starRingEnd.{0} ((fun x => ℂ) j))
+              (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start s t z) j))) =ᵐ[P]
+        0
+'SquareIce.FullPlaneWalk.JointHermitianCovariation.condExp_previousIncrement_mul_conj_futureIncrement_jointNatural_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+integral_realizedCorrectedIncrement_twoBlockHermitian_eq_add : ∀ (i j : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {r s t : NNReal},
+  LE.le.{0} r s →
+    LE.le.{0} s t →
+      Eq.{1}
+        (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+          HMul.hMul.{0, 0, 0}
+            (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start r t z) i)
+            ((starRingEnd.{0} ((fun x => ℂ) j))
+              (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start r t z)
+                j)) ∂independentQuenchedLaw ω start)
+        (HAdd.hAdd.{0, 0, 0}
+          (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+            HMul.hMul.{0, 0, 0}
+              (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start r s z) i)
+              ((starRingEnd.{0} ((fun x => ℂ) j))
+                (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start r s z)
+                  j)) ∂independentQuenchedLaw ω start)
+          (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+            HMul.hMul.{0, 0, 0}
+              (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start s t z) i)
+              ((starRingEnd.{0} ((fun x => ℂ) j))
+                (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start s t z)
+                  j)) ∂independentQuenchedLaw ω start))
+'SquareIce.FullPlaneWalk.JointHermitianCovariation.integral_realizedCorrectedIncrement_twoBlockHermitian_eq_add' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+integral_normSq_realizedCorrectedIncrement_eq_moment_sub : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {r t : NNReal},
+  LE.le.{0} r t →
+    Eq.{1}
+      (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+        Complex.normSq
+          (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start r t z)
+            i) ∂independentQuenchedLaw ω start)
+      (HSub.hSub.{0, 0, 0}
+        (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+          Complex.normSq
+            (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start t z)
+              i) ∂independentQuenchedLaw ω start)
+        (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+          Complex.normSq
+            (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start r z)
+              i) ∂independentQuenchedLaw ω start))
+'SquareIce.FullPlaneWalk.JointHermitianCovariation.integral_normSq_realizedCorrectedIncrement_eq_moment_sub' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+integral_normSq_realizedCorrectedIncrement_eq_occupation_density_residue_sub : ∀ (i : InfiniteVolume.Axis)
+  (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) {r t : NNReal},
+  LT.lt.{0} 0 r →
+    LE.le.{0} r t →
+      Eq.{1}
+        (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+          Complex.normSq
+            (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start r t z)
+              i) ∂independentQuenchedLaw ω start)
+        (HSub.hSub.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0}
+              (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+                DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start t
+                  z ∂independentQuenchedLaw ω start)
+              (HMul.hMul.{0, 0, 0} (1 / 2)
+                (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+                  DeterministicTimePredictableOccupation.realizedPhysicalJumpBracketDensity i F ω start t
+                    z ∂independentQuenchedLaw ω start)))
+            (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+              CompletedArrival.OptionalL2.unfinishedSecondMomentResidue
+                (MeasureTheory.stoppedValue.{0, 0, 0} (completedJumpRawProcess i F ω start)
+                  (CompletedArrival.firstArrivalAfter ↑t) z)
+                (DeterministicTime.realizedUnfinishedCorrection i F ω start t z) ∂independentQuenchedLaw ω start))
+          (HAdd.hAdd.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0}
+              (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+                DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start r
+                  z ∂independentQuenchedLaw ω start)
+              (HMul.hMul.{0, 0, 0} (1 / 2)
+                (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+                  DeterministicTimePredictableOccupation.realizedPhysicalJumpBracketDensity i F ω start r
+                    z ∂independentQuenchedLaw ω start)))
+            (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+              CompletedArrival.OptionalL2.unfinishedSecondMomentResidue
+                (MeasureTheory.stoppedValue.{0, 0, 0} (completedJumpRawProcess i F ω start)
+                  (CompletedArrival.firstArrivalAfter ↑r) z)
+                (DeterministicTime.realizedUnfinishedCorrection i F ω start r z) ∂independentQuenchedLaw ω start)))
+'SquareIce.FullPlaneWalk.JointHermitianCovariation.integral_normSq_realizedCorrectedIncrement_eq_occupation_density_residue_sub' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+integral_normSq_inv_smul_realizedCorrectedIncrement_eq_normalized_occupation_density_residue_sub : ∀
+  (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) {r t : NNReal},
+  LT.lt.{0} 0 r →
+    LE.le.{0} r t →
+      ∀ (a : ℝ),
+        Eq.{1}
+          (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+            Complex.normSq
+              (HMul.hMul.{0, 0, 0} (Inv.inv.{0} ↑a)
+                (WithLp.ofLp.{0} (ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start r t z)
+                  i)) ∂independentQuenchedLaw ω start)
+          (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (HPow.hPow.{0, 0, 0} a 2))
+            (HSub.hSub.{0, 0, 0}
+              (HAdd.hAdd.{0, 0, 0}
+                (HAdd.hAdd.{0, 0, 0}
+                  (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+                    DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start t
+                      z ∂independentQuenchedLaw ω start)
+                  (HMul.hMul.{0, 0, 0} (1 / 2)
+                    (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+                      DeterministicTimePredictableOccupation.realizedPhysicalJumpBracketDensity i F ω start t
+                        z ∂independentQuenchedLaw ω start)))
+                (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+                  CompletedArrival.OptionalL2.unfinishedSecondMomentResidue
+                    (MeasureTheory.stoppedValue.{0, 0, 0} (completedJumpRawProcess i F ω start)
+                      (CompletedArrival.firstArrivalAfter ↑t) z)
+                    (DeterministicTime.realizedUnfinishedCorrection i F ω start t z) ∂independentQuenchedLaw ω start))
+              (HAdd.hAdd.{0, 0, 0}
+                (HAdd.hAdd.{0, 0, 0}
+                  (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+                    DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start r
+                      z ∂independentQuenchedLaw ω start)
+                  (HMul.hMul.{0, 0, 0} (1 / 2)
+                    (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+                      DeterministicTimePredictableOccupation.realizedPhysicalJumpBracketDensity i F ω start r
+                        z ∂independentQuenchedLaw ω start)))
+                (∫ (z : Prod.{0, 0} RateTwoClockSpace (ℕ → Choice)),
+                  CompletedArrival.OptionalL2.unfinishedSecondMomentResidue
+                    (MeasureTheory.stoppedValue.{0, 0, 0} (completedJumpRawProcess i F ω start)
+                      (CompletedArrival.firstArrivalAfter ↑r) z)
+                    (DeterministicTime.realizedUnfinishedCorrection i F ω start r z) ∂independentQuenchedLaw ω start))))
+'SquareIce.FullPlaneWalk.JointHermitianCovariation.integral_normSq_inv_smul_realizedCorrectedIncrement_eq_normalized_occupation_density_residue_sub' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+condExp_currentJumpPhysicalBracketOccupation_jointNatural : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  LT.lt.{0} 0 s →
+    have P := independentQuenchedLaw ω start;
+    MeasureTheory.condExp.{0, 0} (↑(ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) s) P
+        (DeterministicTimePhysicalOccupation.currentJumpPhysicalBracketOccupation i F ω start s) =ᵐ[P]
+      fun z =>
+      HMul.hMul.{0, 0, 0} (1 / 2)
+        (MeasureTheory.condExp.{0, 0} (↑(ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) s) P
+          (DeterministicTimePredictableOccupation.realizedPhysicalJumpBracketDensity i F ω start s) z)
+'SquareIce.FullPlaneWalk.JointHermitianCovariation.condExp_currentJumpPhysicalBracketOccupation_jointNatural' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+condExp_const_mul_currentJumpPhysicalBracketOccupation_jointNatural : ∀ (i : InfiniteVolume.Axis)
+  (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) {s : NNReal},
+  LT.lt.{0} 0 s →
+    ∀ (c : ℝ),
+      have P := independentQuenchedLaw ω start;
+      (MeasureTheory.condExp.{0, 0} (↑(ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) s) P
+          fun z =>
+          HMul.hMul.{0, 0, 0} c
+            (DeterministicTimePhysicalOccupation.currentJumpPhysicalBracketOccupation i F ω start s z)) =ᵐ[P]
+        fun z =>
+        HMul.hMul.{0, 0, 0} c
+          (HMul.hMul.{0, 0, 0} (1 / 2)
+            (MeasureTheory.condExp.{0, 0} (↑(ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) s) P
+              (DeterministicTimePredictableOccupation.realizedPhysicalJumpBracketDensity i F ω start s) z))
+'SquareIce.FullPlaneWalk.JointHermitianCovariation.condExp_const_mul_currentJumpPhysicalBracketOccupation_jointNatural' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

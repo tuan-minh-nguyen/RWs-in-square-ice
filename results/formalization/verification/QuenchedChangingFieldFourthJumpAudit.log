@@ -1,0 +1,170 @@
+SquareIce.FullPlaneWalk.QuenchedChangingField.fullPlaneQuenchedCorrectedFourthJumpMoment_nonneg : ∀
+  (u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (t : ℝ), 0 ≤ SquareIce.FullPlaneWalk.fullPlaneQuenchedCorrectedFourthJumpMoment u ω start t
+'SquareIce.FullPlaneWalk.QuenchedChangingField.fullPlaneQuenchedCorrectedFourthJumpMoment_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedChangingField.fullPlaneQuenchedCorrectedFourthJumpMoment_le_of_bounded : ∀
+  {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+            SquareIce.FullPlaneWalk.fullPlaneQuenchedCorrectedFourthJumpMoment u ω start t ≤
+              16 * SquareIce.TorusWalk.timeCut t + 256 * B ^ 4 * SquareIce.TorusWalk.timeCut t
+'SquareIce.FullPlaneWalk.QuenchedChangingField.fullPlaneQuenchedCorrectedFourthJumpMoment_le_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedChangingField.measurable_fullPlaneQuenchedCorrectedFourthJumpMoment : ∀
+  {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ (start : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+            Measurable fun ω => SquareIce.FullPlaneWalk.fullPlaneQuenchedCorrectedFourthJumpMoment u ω start t
+'SquareIce.FullPlaneWalk.QuenchedChangingField.measurable_fullPlaneQuenchedCorrectedFourthJumpMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedChangingField.integrable_fullPlaneQuenchedCorrectedFourthJumpMoment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ (start : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+            MeasureTheory.Integrable
+              (fun ω => SquareIce.FullPlaneWalk.fullPlaneQuenchedCorrectedFourthJumpMoment u ω start t) D.π
+'SquareIce.FullPlaneWalk.QuenchedChangingField.integrable_fullPlaneQuenchedCorrectedFourthJumpMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedChangingField.ae_summable_of_summable_integral_of_nonneg : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {f : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.Integrable (f n) μ) →
+    (∀ (n : ℕ) (x : Ω), 0 ≤ f n x) → (Summable fun n => ∫ (x : Ω), f n x ∂μ) → ∀ᵐ (x : Ω) ∂μ, Summable fun n => f n x
+'SquareIce.FullPlaneWalk.QuenchedChangingField.ae_summable_of_summable_integral_of_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedChangingField.ae_summable_normalized_fullPlaneQuenchedCorrectedFourthJumpMoment : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (U : ℕ → SquareIce.Environment → WithLp 2 (ℝ × ℝ)) (B : ℕ → ℝ),
+  (∀ (n : ℕ), Measurable (U n)) →
+    (∀ (n : ℕ), 0 ≤ B n) →
+      (∀ (n : ℕ) (ω : SquareIce.Environment), ‖U n ω‖ ≤ B n) →
+        ∀ (start : SquareIce.InfiniteVolume.Lattice) (t a : ℕ → ℝ),
+          (Summable fun n =>
+              SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D (U n) start (t n) / a n ^ 4) →
+            ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+              Summable fun n =>
+                SquareIce.FullPlaneWalk.fullPlaneQuenchedCorrectedFourthJumpMoment (U n) ω start (t n) / a n ^ 4
+'SquareIce.FullPlaneWalk.QuenchedChangingField.ae_summable_normalized_fullPlaneQuenchedCorrectedFourthJumpMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedChangingField.ae_tendsto_integral_canonicalNormalizedMaxSquaredJump_of_annealed : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (U : ℕ → SquareIce.Environment → WithLp 2 (ℝ × ℝ)) (B : ℕ → ℝ),
+  (∀ (n : ℕ), Measurable (U n)) →
+    (∀ (n : ℕ), 0 ≤ B n) →
+      (∀ (n : ℕ) (ω : SquareIce.Environment), ‖U n ω‖ ≤ B n) →
+        ∀ (start : SquareIce.InfiniteVolume.Lattice) (t a : ℕ → ℝ),
+          (∀ (n : ℕ), 0 ≤ t n) →
+            (Summable fun n =>
+                SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D (U n) start (t n) / a n ^ 4) →
+              ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+                Filter.Tendsto
+                  (fun n =>
+                    ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                      SquareIce.FullPlaneWalk.CorrectedMaximalSquaredJump.canonicalNormalizedMaxSquaredJump (U n) ω
+                        start (t n) (a n) z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+                  Filter.atTop (nhds 0)
+'SquareIce.FullPlaneWalk.QuenchedChangingField.ae_tendsto_integral_canonicalNormalizedMaxSquaredJump_of_annealed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedChangingField.dyadicChangingFieldQuenchedCorrectedFourthJumpError : SquareIce.InfiniteVolume.StationaryModel →
+  (ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) →
+    (ℕ → SquareIce.CellGrid.Rect) →
+      (ν : ℕ → ℝ) →
+        (∀ (n : ℕ), 0 < ν n) →
+          (ℕ → EuclideanSpace ℝ (Fin 2)) →
+            (ℕ → EuclideanSpace ℝ (Fin 2)) →
+              SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → (ℕ → ℝ) → ℝ → ℕ → ℝ
+'SquareIce.FullPlaneWalk.QuenchedChangingField.dyadicChangingFieldQuenchedCorrectedFourthJumpError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedChangingField.dyadicChangingFieldQuenchedCorrectedFourthJumpError_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2)) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℕ → ℝ) (m : ℝ) (n : ℕ),
+  0 ≤
+    SquareIce.FullPlaneWalk.QuenchedChangingField.dyadicChangingFieldQuenchedCorrectedFourthJumpError D G U ν hν qP qQ ω
+      start s m n
+'SquareIce.FullPlaneWalk.QuenchedChangingField.dyadicChangingFieldQuenchedCorrectedFourthJumpError_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedChangingField.integral_dyadicChangingFieldQuenchedCorrectedFourthJumpError : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2))
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℕ → ℝ) (m : ℝ) (n : ℕ),
+  ∫ (ω : SquareIce.Environment),
+      SquareIce.FullPlaneWalk.QuenchedChangingField.dyadicChangingFieldQuenchedCorrectedFourthJumpError D G U ν hν qP qQ
+        ω start s m n ∂D.π =
+    SquareIce.FullPlaneWalk.dyadicChangingFieldCoordinateCorrectedFourthJumpError D G U ν hν qP qQ start s m n
+'SquareIce.FullPlaneWalk.QuenchedChangingField.integral_dyadicChangingFieldQuenchedCorrectedFourthJumpError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedChangingField.ae_dyadicChangingFieldQuenchedFourthJump_and_maximalJump : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2))
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℕ → ℝ) {m : ℝ},
+  0 ≤ m →
+    Summable
+        (SquareIce.FullPlaneWalk.dyadicChangingFieldCoordinateCorrectedFourthJumpError D G U ν hν qP qQ start s m) →
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+        Summable
+            (SquareIce.FullPlaneWalk.QuenchedChangingField.dyadicChangingFieldQuenchedCorrectedFourthJumpError D G U ν
+              hν qP qQ ω start s m) ∧
+          Filter.Tendsto
+            (fun n =>
+              ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                SquareIce.FullPlaneWalk.CorrectedMaximalSquaredJump.canonicalNormalizedMaxSquaredJump
+                  (SquareIce.FullPlaneWalk.tiledTrialVector D (G n) (U n) (ν n) ⋯
+                    (SquareIce.FullPlaneWalk.coordinateDatum 0 (qP n))
+                    (SquareIce.FullPlaneWalk.coordinateDatum 1 (qQ n)))
+                  ω start (2 ^ n * m) (SquareIce.FullPlaneWalk.qpaperNormalization (2 ^ n) (s n))
+                  z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+            Filter.atTop (nhds 0)
+'SquareIce.FullPlaneWalk.QuenchedChangingField.ae_dyadicChangingFieldQuenchedFourthJump_and_maximalJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedChangingField.ae_dyadicChangingFieldQuenchedFourthJump_and_maximalJump_of_cellMoments : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2))
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℕ → ℝ) {m : ℝ},
+  0 ≤ m →
+    (∀ (n : ℕ), 0 < s n) →
+      (Summable fun n =>
+          SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 0 (qP n) /
+            SquareIce.FullPlaneWalk.dyadicCellDenominator s n) →
+        (Summable fun n =>
+            SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 1 (qQ n) /
+              SquareIce.FullPlaneWalk.dyadicCellDenominator s n) →
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+            Summable
+                (SquareIce.FullPlaneWalk.QuenchedChangingField.dyadicChangingFieldQuenchedCorrectedFourthJumpError D G U
+                  ν hν qP qQ ω start s m) ∧
+              Filter.Tendsto
+                (fun n =>
+                  ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                    SquareIce.FullPlaneWalk.CorrectedMaximalSquaredJump.canonicalNormalizedMaxSquaredJump
+                      (SquareIce.FullPlaneWalk.tiledTrialVector D (G n) (U n) (ν n) ⋯
+                        (SquareIce.FullPlaneWalk.coordinateDatum 0 (qP n))
+                        (SquareIce.FullPlaneWalk.coordinateDatum 1 (qQ n)))
+                      ω start (2 ^ n * m) (SquareIce.FullPlaneWalk.qpaperNormalization (2 ^ n) (s n))
+                      z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+                Filter.atTop (nhds 0)
+'SquareIce.FullPlaneWalk.QuenchedChangingField.ae_dyadicChangingFieldQuenchedFourthJump_and_maximalJump_of_cellMoments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

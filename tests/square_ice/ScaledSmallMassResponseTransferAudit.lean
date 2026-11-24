@@ -1,0 +1,39 @@
+import SquareIce.Analysis.ScaledSmallMassResponseTransfer
+
+set_option pp.universes true
+
+open SquareIce.FullPlaneWalk
+
+#check @scaledMassiveResponseTrace
+#check @SmallMassScaledMassiveResponseLogBounds
+#check @scaledMassiveResponseTrace_one
+#check @smallMassScaledMassiveResponseLogBounds_one_iff
+#check @log_inv_div_of_pos
+#check @one_le_log_inv_of_le_exp_neg_one
+#check @sqrt_add_le_one_add_sqrt_mul_sqrt
+#check @scaledMassiveResponseTrace_base_sandwich
+#check @scaledResponseLogConstant_properties
+#check @smallMassScaledMassiveResponseLogBounds_of_unit
+#check @log_inv_mul_of_pos
+#check @two_mul_log_le_log_inv_of_le_exp
+#check @inv_sqrt_two_mul_sqrt_le_sqrt_sub_log
+#check @scaledResponseReverseLogConstant_properties
+#check @smallMassMassiveResponseLogBounds_of_scaled
+#check @mainMomentStatement_fullPlane_of_scaledSmallMassResponse_actual
+
+#print axioms SquareIce.FullPlaneWalk.scaledMassiveResponseTrace
+#print axioms SquareIce.FullPlaneWalk.SmallMassScaledMassiveResponseLogBounds
+#print axioms SquareIce.FullPlaneWalk.scaledMassiveResponseTrace_one
+#print axioms SquareIce.FullPlaneWalk.smallMassScaledMassiveResponseLogBounds_one_iff
+#print axioms SquareIce.FullPlaneWalk.log_inv_div_of_pos
+#print axioms SquareIce.FullPlaneWalk.one_le_log_inv_of_le_exp_neg_one
+#print axioms SquareIce.FullPlaneWalk.sqrt_add_le_one_add_sqrt_mul_sqrt
+#print axioms SquareIce.FullPlaneWalk.scaledMassiveResponseTrace_base_sandwich
+#print axioms SquareIce.FullPlaneWalk.scaledResponseLogConstant_properties
+#print axioms SquareIce.FullPlaneWalk.smallMassScaledMassiveResponseLogBounds_of_unit
+#print axioms SquareIce.FullPlaneWalk.log_inv_mul_of_pos
+#print axioms SquareIce.FullPlaneWalk.two_mul_log_le_log_inv_of_le_exp
+#print axioms SquareIce.FullPlaneWalk.inv_sqrt_two_mul_sqrt_le_sqrt_sub_log
+#print axioms SquareIce.FullPlaneWalk.scaledResponseReverseLogConstant_properties
+#print axioms SquareIce.FullPlaneWalk.smallMassMassiveResponseLogBounds_of_scaled
+#print axioms SquareIce.FullPlaneWalk.mainMomentStatement_fullPlane_of_scaledSmallMassResponse_actual

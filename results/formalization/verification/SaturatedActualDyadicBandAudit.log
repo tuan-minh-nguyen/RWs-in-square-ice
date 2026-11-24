@@ -1,0 +1,268 @@
+OddFaceIndex : Type
+@reindex : {D : InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} → {κ : Type u_2} → AEActualBandData D ι → κ ≃ ι → AEActualBandData D κ
+@reindex_seed : ∀ {D : InfiniteVolume.StationaryModel} {ι : Type u_1} {κ : Type u_2} (B : AEActualBandData D ι)
+  (e : κ ≃ ι) (j : κ), (B.reindex e).seed j = B.seed (e j)
+@reindex_scale : ∀ {D : InfiniteVolume.StationaryModel} {ι : Type u_1} {κ : Type u_2} (B : AEActualBandData D ι)
+  (e : κ ≃ ι), (B.reindex e).scale = B.scale
+@components_reindex : ∀ {D : InfiniteVolume.StationaryModel} {ι : Type u_1} {κ : Type u_2} (B : AEActualBandData D ι)
+  (e : κ ≃ ι) (x : InfiniteVolume.Lattice) (ω : Environment),
+  Finset.map e.toEmbedding ((B.reindex e).components x ω) = B.components x ω
+@value_reindex : ∀ {D : InfiniteVolume.StationaryModel} {ι : Type u_1} {κ : Type u_2} (B : AEActualBandData D ι)
+  (e : κ ≃ ι) (x : InfiniteVolume.Lattice) (ω : Environment), (B.reindex e).value x ω = B.value x ω
+saturated : (D : InfiniteVolume.StationaryModel) →
+  ℝ →
+    (∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) → AEActualBandData D OddFaceIndex
+saturated_seed : ∀ (D : InfiniteVolume.StationaryModel) (scale : ℝ)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) (i : OddFaceIndex),
+  (saturated D scale hfinite).seed i = ↑i
+@IsSeedSaturated : {D : InfiniteVolume.StationaryModel} → AEActualBandData D OddFaceIndex → Prop
+saturated_isSeedSaturated : ∀ (D : InfiniteVolume.StationaryModel) (scale : ℝ)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω),
+  (saturated D scale hfinite).IsSeedSaturated
+saturatedOfDKKLMRadiusTail : (D : InfiniteVolume.StationaryModel) →
+  ℝ →
+    (C β : ℝ) →
+      0 < β →
+        (∀ (i : OddFaceIndex) (L : ℝ),
+            64 ≤ L →
+              D.π {ω | ENNReal.ofReal L < componentRadiusTop (normalizedHeight ω) ↑i} ≤ ENNReal.ofReal (C * L ^ (-β))) →
+          AEActualBandData D OddFaceIndex
+saturatedOfDKKLMRadiusTail_isSeedSaturated : ∀ (D : InfiniteVolume.StationaryModel) (scale C β : ℝ) (hβ : 0 < β)
+  (htail :
+    ∀ (i : OddFaceIndex) (L : ℝ),
+      64 ≤ L → D.π {ω | ENNReal.ofReal L < componentRadiusTop (normalizedHeight ω) ↑i} ≤ ENNReal.ofReal (C * L ^ (-β))),
+  (saturatedOfDKKLMRadiusTail D scale C β hβ htail).IsSeedSaturated
+oddFaceTranslate : (z : InfiniteVolume.Lattice) → EvenFace z → OddFaceIndex ≃ OddFaceIndex
+@value_translate_of_isSeedSaturated : ∀ {D : InfiniteVolume.StationaryModel} (B : AEActualBandData D OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (z : InfiniteVolume.Lattice),
+      EvenFace z →
+        ∀ (x : InfiniteVolume.Lattice) (ω : Environment), B.value x (SquareIce.translate z ω) = B.value (x + z) ω
+BoundedEvenCovariantFaceField : Type
+BoundedEvenCovariantFaceField.mk : (toFun : Environment → InfiniteVolume.Lattice → ℝ) →
+  (∀ (x : InfiniteVolume.Lattice), Measurable fun ω => toFun ω x) →
+    (bound : ℝ) →
+      (∀ (ω : Environment) (x : InfiniteVolume.Lattice), ‖toFun ω x‖ ≤ bound) →
+        (∀ (z : ℤ × ℤ),
+            EvenFace z →
+              ∀ (ω : Environment) (x : InfiniteVolume.Lattice), toFun (SquareIce.translate z ω) x = toFun ω (x + z)) →
+          BoundedEvenCovariantFaceField
+BoundedEvenCovariantFaceField.toFun : BoundedEvenCovariantFaceField → Environment → InfiniteVolume.Lattice → ℝ
+BoundedEvenCovariantFaceField.measurable_toFun : ∀ (self : BoundedEvenCovariantFaceField) (x : InfiniteVolume.Lattice),
+  Measurable fun ω => self.toFun ω x
+BoundedEvenCovariantFaceField.bound : BoundedEvenCovariantFaceField → ℝ
+BoundedEvenCovariantFaceField.norm_le : ∀ (self : BoundedEvenCovariantFaceField) (ω : Environment)
+  (x : InfiniteVolume.Lattice), ‖self.toFun ω x‖ ≤ self.bound
+BoundedEvenCovariantFaceField.covariant : ∀ (self : BoundedEvenCovariantFaceField) (z : ℤ × ℤ),
+  EvenFace z →
+    ∀ (ω : Environment) (x : InfiniteVolume.Lattice), self.toFun (SquareIce.translate z ω) x = self.toFun ω (x + z)
+@toBoundedEvenCovariantFaceField : {D : InfiniteVolume.StationaryModel} →
+  (B : AEActualBandData D OddFaceIndex) → B.IsSeedSaturated → BoundedEvenCovariantFaceField
+@toBoundedEvenCovariantFaceField_apply : ∀ {D : InfiniteVolume.StationaryModel} (B : AEActualBandData D OddFaceIndex)
+  (hs : B.IsSeedSaturated) (ω : Environment) (x : InfiniteVolume.Lattice),
+  (B.toBoundedEvenCovariantFaceField hs).toFun ω x = B.value x ω
+dyadicScale : ℕ → ℝ
+dyadicScale_pos : ∀ (n : ℕ), 0 < dyadicScale n
+two_mul_dyadicScale : ∀ (n : ℕ), 2 * dyadicScale n = 2 ^ n
+dyadicScale_zero : dyadicScale 0 = 1 / 2
+dyadicScale_succ : ∀ (n : ℕ), dyadicScale (n + 1) = 2 ^ n
+strictMono_dyadicScale : StrictMono dyadicScale
+two_mul_dyadicScale_eq_succ : ∀ (n : ℕ), 2 * dyadicScale n = dyadicScale (n + 1)
+@exists_mem_dyadicScale : ∀ {r : ℝ}, 1 ≤ r → ∃ n, dyadicScale n < r ∧ r ≤ 2 * dyadicScale n
+@mem_dyadicScale_unique : ∀ {r : ℝ} {m n : ℕ},
+  dyadicScale m < r ∧ r ≤ 2 * dyadicScale m → dyadicScale n < r ∧ r ≤ 2 * dyadicScale n → m = n
+dyadicBand : (D : InfiniteVolume.StationaryModel) →
+  (∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) →
+    ℕ → AEActualBandData D OddFaceIndex
+dyadicBand_scale : ∀ (D : InfiniteVolume.StationaryModel)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) (n : ℕ),
+  (dyadicBand D hfinite n).scale = dyadicScale n
+dyadicEvenField : (D : InfiniteVolume.StationaryModel) →
+  (∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) → ℕ → BoundedEvenCovariantFaceField
+exists_isActiveAt_dyadicBand : ∀ (D : InfiniteVolume.StationaryModel)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω)
+  (i x : InfiniteVolume.Lattice) (ω : Environment) (hodd : OddFace i) (hC : FiniteComponentAt i ω),
+  componentPotential (normalizedHeight ω) i hC x ≠ 0 → ∃ n, (dyadicBand D hfinite n).IsActiveAt ⟨i, hodd⟩ x ω
+isActiveAt_dyadicBand_unique : ∀ (D : InfiniteVolume.StationaryModel)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) (i : OddFaceIndex)
+  (x : InfiniteVolume.Lattice) (ω : Environment) {m n : ℕ},
+  (dyadicBand D hfinite m).IsActiveAt i x ω → (dyadicBand D hfinite n).IsActiveAt i x ω → m = n
+saturatedSummand : OddFaceIndex → InfiniteVolume.Lattice → Environment → ℝ
+completeCylinder : Finset OddFaceIndex → InfiniteVolume.Lattice → Environment → ℝ
+actualSigns : (s : Finset OddFaceIndex) → Environment → ↥s → Bool
+@completeCylinder_eq_fullCylinder : ∀ {D : InfiniteVolume.StationaryModel} (B : AEActualBandData D OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (s : Finset OddFaceIndex) (x : InfiniteVolume.Lattice) (ω : Environment),
+      completeCylinder s x ω = B.fullCylinder s x (ω, actualSigns s ω)
+dyadicCylinderBand : (D : InfiniteVolume.StationaryModel) →
+  (∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) →
+    ℕ → Finset OddFaceIndex → InfiniteVolume.Lattice → Environment → ℝ
+dyadicPartialCylinder : (D : InfiniteVolume.StationaryModel) →
+  (∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) →
+    ℕ → Finset OddFaceIndex → InfiniteVolume.Lattice → Environment → ℝ
+CylinderExhausted : (D : InfiniteVolume.StationaryModel) →
+  (∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) →
+    ℕ → Finset OddFaceIndex → InfiniteVolume.Lattice → Environment → Prop
+sum_range_dyadic_eq_summand : ∀ (D : InfiniteVolume.StationaryModel)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) (i : OddFaceIndex)
+  (x : InfiniteVolume.Lattice) (ω : Environment) (N : ℕ),
+  (∀ (n : ℕ), (dyadicBand D hfinite n).IsActiveAt i x ω → n ≤ N) →
+    (∑ n ∈ Finset.range (N + 1), if (dyadicBand D hfinite n).IsActiveAt i x ω then saturatedSummand i x ω else 0) =
+      saturatedSummand i x ω
+dyadicPartialCylinder_eq_complete : ∀ (D : InfiniteVolume.StationaryModel)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) (N : ℕ)
+  (s : Finset OddFaceIndex) (x : InfiniteVolume.Lattice) (ω : Environment),
+  CylinderExhausted D hfinite N s x ω → dyadicPartialCylinder D hfinite N s x ω = completeCylinder s x ω
+activeBandLevel : (D : InfiniteVolume.StationaryModel) →
+  (∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) →
+    OddFaceIndex → InfiniteVolume.Lattice → Environment → ℕ
+activeBandLevel_eq_of_isActiveAt : ∀ (D : InfiniteVolume.StationaryModel)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) (i : OddFaceIndex)
+  (x : InfiniteVolume.Lattice) (ω : Environment) {n : ℕ},
+  (dyadicBand D hfinite n).IsActiveAt i x ω → activeBandLevel D hfinite i x ω = n
+cylinderExhaustionLevel : (D : InfiniteVolume.StationaryModel) →
+  (∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) →
+    Finset OddFaceIndex → InfiniteVolume.Lattice → Environment → ℕ
+cylinderExhausted_exhaustionLevel : ∀ (D : InfiniteVolume.StationaryModel)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) (s : Finset OddFaceIndex)
+  (x : InfiniteVolume.Lattice) (ω : Environment),
+  CylinderExhausted D hfinite (cylinderExhaustionLevel D hfinite s x ω) s x ω
+@CylinderExhausted.mono : ∀ {D : InfiniteVolume.StationaryModel}
+  {hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω} {M N : ℕ}
+  {s : Finset OddFaceIndex} {x : InfiniteVolume.Lattice} {ω : Environment},
+  M ≤ N → CylinderExhausted D hfinite M s x ω → CylinderExhausted D hfinite N s x ω
+tendsto_dyadicPartialCylinder : ∀ (D : InfiniteVolume.StationaryModel)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) (s : Finset OddFaceIndex)
+  (x : InfiniteVolume.Lattice) (ω : Environment),
+  Filter.Tendsto (fun N => dyadicPartialCylinder D hfinite N s x ω) Filter.atTop (nhds (completeCylinder s x ω))
+tendsto_dyadicPartialCylinder_fullCylinder : ∀ (D : InfiniteVolume.StationaryModel)
+  (hfinite : ∀ (seed : OddFaceIndex), ∀ᵐ (ω : Environment) ∂D.π, FiniteComponentAt (↑seed) ω) (s : Finset OddFaceIndex)
+  (x : InfiniteVolume.Lattice) (ω : Environment),
+  Filter.Tendsto (fun N => dyadicPartialCylinder D hfinite N s x ω) Filter.atTop
+    (nhds ((dyadicBand D hfinite 0).fullCylinder s x (ω, actualSigns s ω)))
+'SquareIce.ComponentBandBridge.OddFaceIndex' depends on axioms: [propext]
+'SquareIce.ComponentBandBridge.AEActualBandData.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.reindex_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.reindex_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.components_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.value_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.saturated_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.IsSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.saturated_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.saturatedOfDKKLMRadiusTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.saturatedOfDKKLMRadiusTail_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.oddFaceTranslate' depends on axioms: [propext, Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.value_translate_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.BoundedEvenCovariantFaceField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.BoundedEvenCovariantFaceField.mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.BoundedEvenCovariantFaceField.toFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.BoundedEvenCovariantFaceField.measurable_toFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.BoundedEvenCovariantFaceField.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.BoundedEvenCovariantFaceField.norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.BoundedEvenCovariantFaceField.covariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.toBoundedEvenCovariantFaceField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.toBoundedEvenCovariantFaceField_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.dyadicScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.dyadicScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.two_mul_dyadicScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.dyadicScale_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.dyadicScale_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.strictMono_dyadicScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.two_mul_dyadicScale_eq_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.exists_mem_dyadicScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.mem_dyadicScale_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.dyadicEvenField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.exists_isActiveAt_dyadicBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.isActiveAt_dyadicBand_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.saturatedSummand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.completeCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.actualSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.completeCylinder_eq_fullCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.dyadicCylinderBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.dyadicPartialCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.CylinderExhausted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.sum_range_dyadic_eq_summand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.dyadicPartialCylinder_eq_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.activeBandLevel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.activeBandLevel_eq_of_isActiveAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.cylinderExhaustionLevel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.cylinderExhausted_exhaustionLevel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.CylinderExhausted.mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.tendsto_dyadicPartialCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.ComponentBandBridge.AEActualBandData.tendsto_dyadicPartialCylinder_fullCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
