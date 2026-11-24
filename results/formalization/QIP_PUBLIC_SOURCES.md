@@ -191,3 +191,42 @@ No new foreign package or toolchain was added to the root. The next-arrival
 physical occupation, natural-path conditional residues, fixed-field scalar
 statistics and AE finite-component conventions remain explicitly bounded. In
 particular, none of these references proves `thm:main` or the faithful `qip`.
+
+## Wave 62: natural martingales, path laws and finite certificates
+
+The five probability/analysis directions used complete pinned Mathlib proof
+bodies for conditional-expectation tower/bottom rules; adjacent interval
+integration and endpoint congruence; uniform-integrability/dominated and monotone
+convergence; finite-sum comparison/extremizers; and dissipative/skew resolvent
+energy. All were re-elaborated against the actual model. The natural-path
+martingale still needs the model's raw/unfinished identities, the physical
+occupation keeps its current-jump/residue terms, and spectral lower windows
+retain a nonzero-mode premise. Public bodies do not supply these inputs.
+
+The changing-field work again used `scottnarmstrong/CoarseGraining` at
+`310d1a6bab3ba2d398cdaffec32f3c9d4b5a24be` for affine minimization and pinned
+Mathlib summability mechanisms. It compares a uniform family under explicit
+scale hypotheses; it is not a cross-field minimizer or physical cutoff theorem.
+
+`EtienneC30/mathlib4` commit `6a883677c2c3d58e37635371ab8ee06f558fef7e`
+(mathlib PR 36815), Apache 2.0, Lean 4.34.0-rc2, supplied the complete 192-line
+continuous-map Borel argument and its compact-cover/closure/dense-subset helpers
+for the canonical bounded Brownian path law. Four missing helper bodies were
+backported privately and re-elaborated under Lean 4.33.1. Later compiled
+artifacts were not used or imported. Pinned `Topology/ContinuousMap/Compact`
+and `Topology/CompactOpen` bodies supplied the uniform-distance and restriction
+mechanisms. These results do not imply square-ice tightness or weak convergence;
+the AE Brownian modification and ordinary-function/law transport remain native.
+
+The four-torus direction inspected `nitromannitol/Lattice-Probability` at
+`0b6994229ccf31047ae7b654ecbec59496594700` for complete finite-normalization
+proofs, and pinned Mathlib `Fintype.sum_equiv`, `Fintype.expect_eq_sum_div_card`
+and list-cardinality bodies. These validate separate old/new normalizations,
+including the explicit `0/0` convention on empty origin sectors. They provide
+no general-modulus comparison or geometric fact. Finite `DataAdj`/height
+realization and all 256 pair values were proved locally, with ordinary kernel
+arithmetic and structural duplicate-free enumeration, not `native_decide`.
+
+The correlated gaps remain genuine: full-plane mode nondegeneracy, actual
+cutoff/moment inputs, normalized two-time brackets, tightness and final qip/
+moment assembly. No external body was used to assert them.

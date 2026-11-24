@@ -156,23 +156,22 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **625 Lean files** and all
-**423 registered audits**, as recorded in [WAVE61.md](WAVE61.md). Audited
+The latest **completed global pipeline** checked **634 Lean files** and all
+**431 registered audits**, as recorded in [WAVE62.md](WAVE62.md). Audited
 declarations use only `propext`, `Classical.choice`, and `Quot.sound`. This is
 a verification claim about mathematical fragments and model interfaces, not a
-proof of the full paper. Both retained source and audit totals match; the eight
-new audits cover **239 declarations**.
+proof of the full paper. Both retained source and audit totals match; the nine
+new source modules and eight audit files cover **204 declarations**.
 
-Wave 61 retains the exact continuous-increment residue difference, constructs a
-rate-two next-arrival physical occupation with proved stopped-holding
-cancellation, identifies the global Brownian product-cylinder law, proves the
-fixed-field `50*r^2*s^8` cell bound, and transports AE actual component cutoffs
-by even translation. It also gives exact residual-optimal pivotal packings,
-reversible-source vanishing tests/cubic response windows, and one strict
-original old-law four-torus example. None of these supplies the missing
-zero-residue increment, deterministic-time bracket normalization, topological
-J1 convergence, changing-cutoff statistics, logarithmic source response,
-scale-uniform probability bounds, or full DKKLM/DCHLRR inputs.
+Wave 62 proves the literal corrected process is a coordinatewise natural-path
+martingale, constructs deterministic fixed/current physical occupation, and
+identifies canonical bounded continuous/J1 Brownian laws. It also gives changing-
+field qjump statistics, AE cylinder exhaustion, complete four-torus original
+old-law pair classification, initial residual floors and one-mode reversible
+spectral windows. These results still do not supply normalized multi-axis
+brackets, corrector removal, square-ice tightness, logarithmic response,
+actual cutoff-family statistics, dominant-potential moments, general-modulus
+outer laws or full DKKLM/DCHLRR inputs. `qip` and `thm:main` remain unproved.
 
 **Strong marked-band caveat.** The accepted `smwrit12l/m2` counterexample
 constructs, for every odd seed, an actual full-plane ice environment whose
@@ -271,15 +270,15 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 625 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 634 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All 423 registered audit files passed, and audited declarations use only
+All 431 registered audit files passed, and audited declarations use only
 `propext`, `Classical.choice`, and `Quot.sound`. The retained logs are
-`BUILD_625.log` and `verification/run-625.log`. See [WAVE61.md](WAVE61.md) and
-the preceding checkpoints for the integration history. Only the eight new
-Wave 61 sources and the aggregate were freshly elaborated in this checkpoint;
-no from-empty-cache rebuild is claimed. Main probabilistic inputs remain
-undischarged.
+`BUILD_634.log` and `verification/run-634.log`. See [WAVE62.md](WAVE62.md) and
+the preceding checkpoints for the integration history. Only the nine new
+Wave 62 source modules and the aggregate were freshly elaborated in this
+checkpoint; no from-empty-cache rebuild is claimed. Main probabilistic inputs
+remain undischarged.
 
 An actual full-plane quenched skeleton and annealed joint law now exist for any
 supplied `StationaryModel`; ordinary full-plane tilt/moment identities and
@@ -288,7 +287,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_625.log` and `verification/run-625.log`.
+checks are `BUILD_634.log` and `verification/run-634.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

@@ -484,6 +484,14 @@ AUDITS = [
     "PhysicalOccupationBracketAudit.lean",
     "WiredPivotalOptimalResidualAudit.lean",
     "ReversibleSourceVanishingAudit.lean",
+    "ContinuousCorrectedNaturalMartingaleAudit.lean",
+    "DeterministicTimePhysicalOccupationAudit.lean",
+    "FullPlaneActualSignExhaustionAudit.lean",
+    "WiredPivotalResidualFloorAudit.lean",
+    "BoundaryInsertionOuterMomentFourTorusAllPairsAudit.lean",
+    "TiledCorrectorQjumpChangingFieldStatisticsAudit.lean",
+    "QuenchedJ1BoundedLawAudit.lean",
+    "ReversibleSourceSpectralFloorAudit.lean",
     "IntegratedAudit.lean",
 ]
 env = os.environ.copy()

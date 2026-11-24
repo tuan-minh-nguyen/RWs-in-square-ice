@@ -230,3 +230,18 @@ conversion and final qip/thm:main assembly; both remain unproved.
  [Wave 61](WAVE61.md) verifies **625 modules / 423 audits**, with 239 new full
  declaration audits. `thm:main` and `qip` remain unproved.
 
+**Status correction after Wave 62.** The literal corrected trajectory is now a
+martingale for its coordinate-generated natural filtration, with the previous
+residue difference proved zero. Deterministic occupation splits exactly into
+fixed and remaining-current terms, preserving the self/cross residue. Canonical
+bounded continuous/J1 Brownian laws, exact continuous-path restriction and
+continuous mapping are proved; none supplies square-ice tightness. Changing-
+field qjump bounds require uniform family/scale inputs, and AE cutoff limits
+require the dominant-potential moment for real `Lp` or variance convergence.
+Finite four-torus comparisons cover every ordered pair and its equality cases,
+without giving general-modulus monotonicity. The initial residual floor and
+one-mode source bounds retain their geometric restrictions; the full-plane
+physical nonzero source and logarithmic response remain open.
+[Wave 62](WAVE62.md) verifies **634 modules / 431 audits**, with 204 new full
+declaration audits. Both faithful targets remain unproved.
+

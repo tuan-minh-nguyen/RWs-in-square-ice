@@ -1,0 +1,138 @@
+import SquareIce.Components.FullPlaneActualSignExhaustion
+
+/-! Independent full-signature and axiom audit of all 45 exported declarations. -/
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.fullCylinder
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.fullCylinder
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.restrictedFull
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.restrictedFull
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.fullEnergy
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.fullEnergy
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.cylinderDominant
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.cylinderDominant
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.restrictedDominant
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.restrictedDominant
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.isCutoffActiveAt_mono
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.isCutoffActiveAt_mono
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.cutoffComponents_subset
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.cutoffComponents_subset
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.eventually_cutoffComponents_eq_univ
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.eventually_cutoffComponents_eq_univ
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.cutoffComponents_eq_univ_of_mem
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.cutoffComponents_eq_univ_of_mem
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.tendsto_cylinderCutoff_of_good
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.tendsto_cylinderCutoff_of_good
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.tendsto_cutoffEnergy_of_good
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.tendsto_cutoffEnergy_of_good
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.cutoffEnergy_eq_sum
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.cutoffEnergy_eq_sum
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.measurable_fullCylinder
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.measurable_fullCylinder
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.measurable_restrictedFull
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.measurable_restrictedFull
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.measurable_cutoffEnergy
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.measurable_cutoffEnergy
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.measurable_fullEnergy
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.measurable_fullEnergy
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.measurable_cylinderDominant
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.measurable_cylinderDominant
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.measurable_restrictedDominant
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.measurable_restrictedDominant
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.cylinderDominant_nonneg
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.cylinderDominant_nonneg
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.restrictedDominant_nonneg
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.restrictedDominant_nonneg
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.abs_cylinderCutoff_le_cylinderDominant
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.abs_cylinderCutoff_le_cylinderDominant
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.abs_fullCylinder_le_cylinderDominant
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.abs_fullCylinder_le_cylinderDominant
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.abs_restrictedCutoff_le_restrictedDominant
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.abs_restrictedCutoff_le_restrictedDominant
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.abs_restrictedFull_le_restrictedDominant
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.abs_restrictedFull_le_restrictedDominant
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.cutoffEnergy_mono
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.cutoffEnergy_mono
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.fullEnergy_nonneg
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.fullEnergy_nonneg
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.ae_tendsto_cylinderCutoff
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.ae_tendsto_cylinderCutoff
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.ae_tendsto_restrictedCutoff
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.ae_tendsto_restrictedCutoff
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.ae_tendsto_cutoffEnergy
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.ae_tendsto_cutoffEnergy
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.unifIntegrable_of_memLp_dominates
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.unifIntegrable_of_memLp_dominates
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.tendsto_eLpNorm_atTop_of_memLp_dominates
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.tendsto_eLpNorm_atTop_of_memLp_dominates
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.tendsto_lintegral_cutoffEnergy
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.tendsto_lintegral_cutoffEnergy
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.memLp_restrictedDominant_of_memLp
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.memLp_restrictedDominant_of_memLp
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.tendsto_eLpNorm_cylinderCutoff
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.tendsto_eLpNorm_cylinderCutoff
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.tendsto_eLpNorm_restrictedCutoff
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.tendsto_eLpNorm_restrictedCutoff
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.expect_fullCylinder
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.expect_fullCylinder
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.expect_fullCylinder_sq
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.expect_fullCylinder_sq
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.memLp_fullCylinder
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.memLp_fullCylinder
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.memLp_restrictedFull
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.memLp_restrictedFull
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.integral_restrictedFull
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.integral_restrictedFull
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.integral_restrictedFull_sq
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.integral_restrictedFull_sq
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.variance_restrictedFull
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.variance_restrictedFull
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.tendsto_integral_restrictedCutoff_sq
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.tendsto_integral_restrictedCutoff_sq
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.tendsto_integral_cutoffEnergy
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.tendsto_integral_cutoffEnergy
+
+#check @SquareIce.ComponentBandBridge.AEActualBandData.tendsto_variance_restrictedCutoff
+#print axioms SquareIce.ComponentBandBridge.AEActualBandData.tendsto_variance_restrictedCutoff
