@@ -1,0 +1,57 @@
+SquareIce.TorusLimit.exists_zeroWinding_periodicLift_mem_bandSkewCylinder : ∃ ω,
+  SquareIce.TorusLimit.periodicLift ↑ω ∈ SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder
+'SquareIce.TorusLimit.exists_zeroWinding_periodicLift_mem_bandSkewCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.zeroWindingMeasure_pos_of_nonempty : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)]
+  {U : Set (SquareIce.TorusLimit.ZeroWindingEnvironment n)},
+  U.Nonempty → 0 < (SquareIce.TorusLimit.zeroWindingMeasure n) U
+'SquareIce.TorusLimit.zeroWindingMeasure_pos_of_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.zeroWindingMeasure_singleton : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)]
+  (ω : SquareIce.TorusLimit.ZeroWindingEnvironment n),
+  (SquareIce.TorusLimit.zeroWindingMeasure n) {ω} = (↑(Fintype.card (SquareIce.TorusLimit.ZeroWindingEnvironment n)))⁻¹
+'SquareIce.TorusLimit.zeroWindingMeasure_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_pos_of_periodicLift_mem : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)] {C : Set SquareIce.Environment},
+  MeasurableSet C →
+    ∀ {ω : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+      SquareIce.TorusLimit.periodicLift ↑ω ∈ C → 0 < (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n) C
+'SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_pos_of_periodicLift_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.inv_card_le_zeroWindingFiniteVolumeMeasure_of_periodicLift_mem : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)] {C : Set SquareIce.Environment},
+  MeasurableSet C →
+    ∀ {ω : SquareIce.TorusLimit.ZeroWindingEnvironment n},
+      SquareIce.TorusLimit.periodicLift ↑ω ∈ C →
+        (↑(Fintype.card (SquareIce.TorusLimit.ZeroWindingEnvironment n)))⁻¹ ≤
+          (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n) C
+'SquareIce.TorusLimit.inv_card_le_zeroWindingFiniteVolumeMeasure_of_periodicLift_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_six_bandSkewCylinder_pos : 0 <
+  (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure 6) SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder
+'SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_six_bandSkewCylinder_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.inv_card_le_zeroWindingFiniteVolumeMeasure_six_bandSkewCylinder : (↑(Fintype.card
+        (SquareIce.TorusLimit.ZeroWindingEnvironment 6)))⁻¹ ≤
+  (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure 6) SquareIce.Analysis.FullPlaneLocalBandSource.bandSkewCylinder
+'SquareIce.TorusLimit.inv_card_le_zeroWindingFiniteVolumeMeasure_six_bandSkewCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_six_directSkewEvent_pos : 0 <
+  (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure 6)
+    {ω | SquareIce.Analysis.ReversibleSourceLargeMass.directSkewDrift 0 ω ≠ 0}
+'SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_six_directSkewEvent_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel_six_skewPart_phi_zero_ne_zero : (SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel
+        6).skewPart
+    ((SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel 6).phi 0) ≠
+  0
+'SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel_six_skewPart_phi_zero_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

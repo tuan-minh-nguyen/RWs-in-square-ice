@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 69 scope has 693 modules and 489 registered audits. Status
+The current Wave 70 scope has 701 modules and 497 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -126,3 +126,15 @@ Ray–Spinka probabilistic coupling status. Finite DLR fibre support and positiv
 `3 × 3` cylinders do not change the full-plane DKKLM/DLR status. Pointwise
 changing-cell quartic bounds and finite-mass response propagation similarly
 leave their integrated statistical and small-mass gates open.
+
+## Native Wave 70 boundaries
+
+The real-time grid covariation is not an uncountably indexed Whitt bracket, and
+its sampled-predictability premise for a full candidate remains visible. The
+finite-grid constant-corrector limit does not change the tightness status;
+adaptive common-pattern coupling does not supply separated-region success or
+mixing. The zero-winding six-torus band witness does not change full-plane DLR
+status. The reciprocal-sheet result has no raw/phase norm-limit identification,
+and reversible curvature does not change the physical small-mass gate. Joint
+integrated cell energy remains a fixed-band/fixed-cell result rather than the
+desired scale-moment series or DKKLM instantiation.

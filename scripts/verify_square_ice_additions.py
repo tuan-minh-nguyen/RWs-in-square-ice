@@ -550,6 +550,14 @@ AUDITS = [
     "RaySpinkaNestedLoopSpliceAudit.lean",
     "NormalizedGridRateOneReturnAudit.lean",
     "ReversibleSourceMassPerturbationAudit.lean",
+    "ContinuousNaturalTimeGridCovariationAudit.lean",
+    "FiniteGridSmallLagClockCorrectorAudit.lean",
+    "RaySpinkaAdaptiveCommonInteriorCouplingAudit.lean",
+    "ZeroWindingBandOpenSupportAudit.lean",
+    "NormalizedGridRateOneCellBoundAudit.lean",
+    "NormalizedDyadicChangingCellIntegrationAudit.lean",
+    "ReversibleSmallMassCurvatureAudit.lean",
+    "ReciprocalSheetStrongApproximationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

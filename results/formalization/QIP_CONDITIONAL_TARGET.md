@@ -153,7 +153,7 @@ original assumptions in Lean.
 
 This documents a **scoped campaign goal**, not completion. The successive
 verified fragment checkpoints remain valid, but do not prove this goal; the
-current integrated scope is recorded in `WAVE69.md`. No weakening of `qip`,
+current integrated scope is recorded in `WAVE70.md`. No weakening of `qip`,
 unconditional completion claim, pushed branch or GitHub synchronization has
 been made. The expected deliverable is a checked conditional assembly followed
 by an expansion that replaces sourced premises one by one with actual native
@@ -223,6 +223,15 @@ quartic bounds, not integrated scale statistics; dense sharp-kernel `L²`
 approximation, not the raw transference input; and finite-mass original response,
 not the small-mass logarithmic gate. Its concrete normalized coefficient-one
 return retains all outer/slit statistical hypotheses.
+
+Wave 70 constructs covariation on actual continuous natural-time grids and
+proves joint changing-cell integrated fourth moments. It does not yet obtain a
+single all-real-time predictable bracket or scale-series statistics. The new
+small-lag limit is restricted to constant correctors; probabilistic common-
+pattern coupling leaves the first post-splice height marginal and success
+probability open; zero-winding band support remains finite-volume; and the
+curvature and reciprocal-sheet results retain their reversible and finite-
+support/raw-limit boundaries.
 
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the

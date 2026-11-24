@@ -619,3 +619,13 @@ on Lean 4.33.1 and every new declaration audited with only the standard logical
 axioms. The finite-arrival, finite-support, finite-volume, deterministic-splice
 and finite-mass boundaries remain explicit in `WAVE69.md`; none is an external
 QIP theorem hidden under a new name.
+
+## Wave 70: native real-time, cell and support mechanisms
+
+The eight new modules introduce no external Lean artifact or new named theorem
+hypothesis. Their arguments use pinned Mathlib Doob decomposition and matrix
+continuity, the native deterministic Poisson/martingale interfaces, adaptive
+domain–Markov disintegration, an explicit finite ice configuration, resolvent
+self-adjointness and one-row reciprocal estimates. The finite-grid,
+finite-volume, finite-support, reversible and candidate-bracket boundaries are
+recorded in `WAVE70.md`; none is presented as external QIP completion.

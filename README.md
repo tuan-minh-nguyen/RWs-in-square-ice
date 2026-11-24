@@ -14,19 +14,18 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **693 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 489 audit files**, with **622 unique aggregate imports**. All
+The current checked scope is **701 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 497 audit files**, with **630 unique aggregate imports**. All
 audited declarations use only the expected `propext`, `Classical.choice`, and
-`Quot.sound` axioms. Wave 69 adds nine source modules and nine audit files,
-covering **134 declarations** in **134 ordinary axiom groups**. They provide
-completed-arrival predictable covariation, sharp reciprocal-kernel strong
-approximation, actual natural-path finite-grid stopping, changing-cell
-pointwise quartic minimizer bounds, finite DLR/open support, nested
-common-interior splices, a concrete normalized coefficient-one estimate and
-finite-mass original-source propagation. Their exact bounded scopes and
-remaining statistical inputs are recorded in
-[`results/formalization/WAVE69.md`](results/formalization/WAVE69.md), following
-[`results/formalization/WAVE68.md`](results/formalization/WAVE68.md).
+`Quot.sound` axioms. Wave 70 adds eight source modules and eight audit files,
+covering **99 declarations** in **99 ordinary axiom groups**. They provide
+continuous natural-time grid covariation, small-lag stopped bounds, adaptive
+probabilistic common-interior coupling, zero-winding finite-box support,
+envelope-derived normalized return, joint changing-cell measurability and
+integrated fourth moments, reversible-resolvent curvature, and two-index
+reciprocal-sheet approximation. Their bounded scopes and remaining inputs are
+recorded in [`results/formalization/WAVE70.md`](results/formalization/WAVE70.md),
+following [`results/formalization/WAVE69.md`](results/formalization/WAVE69.md).
 
 The current goal is **conditional QIP from precisely cited external results**.
 Near-proved external inputs can remain sourced hypotheses once transcribed with
@@ -76,12 +75,12 @@ unsafe declarations. It checks mathematical fragments, not the still-unproved
 paper propositions.
 
 The current successful reference logs are
-[`BUILD_693.log`](results/formalization/BUILD_693.log) and
-[`verification/run-693.log`](results/formalization/verification/run-693.log).
+[`BUILD_701.log`](results/formalization/BUILD_701.log) and
+[`verification/run-701.log`](results/formalization/verification/run-701.log).
 They record a complete root build/audit pass using the verified cache for the
-683 eligible baseline non-aggregate modules. The nine Wave 69 source modules
+692 eligible baseline non-aggregate modules. The eight Wave 70 source modules
 and the aggregate were freshly elaborated; this was not a from-empty-cache
-rebuild. The verifier reports **8,520** permitted axiom groups.
+rebuild. The verifier reports **8,619** permitted axiom groups.
 File-level integrity records are under
 [`verification`](results/formalization/verification/).
 

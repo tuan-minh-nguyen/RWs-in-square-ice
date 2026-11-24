@@ -1,0 +1,33 @@
+import SquareIce.TorusLimit.FiniteDLROpenSupport
+import SquareIce.TorusLimit.ZeroWindingAEPhaseCellTranspose
+
+-- Candidate declarations are replayed here after the candidate source is placed
+-- on the source path for the direct/aggregate client checks.
+import SquareIce.TorusLimit.ZeroWindingBandOpenSupport
+
+#check @SquareIce.TorusLimit.exists_zeroWinding_periodicLift_mem_bandSkewCylinder
+#print axioms SquareIce.TorusLimit.exists_zeroWinding_periodicLift_mem_bandSkewCylinder
+
+#check @SquareIce.TorusLimit.zeroWindingMeasure_pos_of_nonempty
+#print axioms SquareIce.TorusLimit.zeroWindingMeasure_pos_of_nonempty
+
+#check @SquareIce.TorusLimit.zeroWindingMeasure_singleton
+#print axioms SquareIce.TorusLimit.zeroWindingMeasure_singleton
+
+#check @SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_pos_of_periodicLift_mem
+#print axioms SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_pos_of_periodicLift_mem
+
+#check @SquareIce.TorusLimit.inv_card_le_zeroWindingFiniteVolumeMeasure_of_periodicLift_mem
+#print axioms SquareIce.TorusLimit.inv_card_le_zeroWindingFiniteVolumeMeasure_of_periodicLift_mem
+
+#check @SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_six_bandSkewCylinder_pos
+#print axioms SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_six_bandSkewCylinder_pos
+
+#check @SquareIce.TorusLimit.inv_card_le_zeroWindingFiniteVolumeMeasure_six_bandSkewCylinder
+#print axioms SquareIce.TorusLimit.inv_card_le_zeroWindingFiniteVolumeMeasure_six_bandSkewCylinder
+
+#check @SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_six_directSkewEvent_pos
+#print axioms SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure_six_directSkewEvent_pos
+
+#check @SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel_six_skewPart_phi_zero_ne_zero
+#print axioms SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel_six_skewPart_phi_zero_ne_zero

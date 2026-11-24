@@ -482,3 +482,23 @@ joint minimizer measurability and integrated scale moments, full-plane DLR/open
 support, probabilistic loop coupling/mixing, all outer/slit statistics and the
 small-mass logarithmic response remain open. Literal `qip`, conditional QIP and
 `MainMomentStatement` are not proved.
+
+**Status correction after Wave 70.** Eight bounded modules and audits are
+integrated: **701 modules / 497 audits / 630 aggregate imports**, **99** new
+declarations and groups, **8,619 permitted axiom groups**, **43 axiom-free
+declarations**, and **893 artifacts**. Actual natural real-time grids now have
+Doob angle covariation and conditional same-block increments. Finite-grid
+stopped second moments have explicit clock/corrector/drift control with a
+constant-corrector zero-lag limit. Adaptive common-pattern coupling preserves
+both exact original marginals. A zero-winding six-torus witness charges the
+literal band cylinder. Envelope-derived normalized outer bounds, joint
+changing-cell minimizer measurability and integrated quartic area estimates,
+reversible-resolvent curvature, and two-index reciprocal-sheet approximation
+are proved.
+
+These are still fragments. A genuine all-real-time predictable bracket,
+mesh-uniform Aldous control and general corrector limit, post-splice first
+height marginal and success probability, full-plane open support, pointwise
+slit statistics and scale sums, full-minimizer/logarithmic response, and global
+raw/phase approximation remain open. Literal `qip`, conditional QIP and
+`MainMomentStatement` are not proved.
