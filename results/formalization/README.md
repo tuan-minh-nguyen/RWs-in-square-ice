@@ -156,24 +156,30 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **777 Lean files** and all
-**573 registered audits**, as recorded in [WAVE80.md](WAVE80.md). Audited
+The latest **completed global pipeline** checked **785 Lean files** and all
+**581 registered audits**, as recorded in [WAVE81.md](WAVE81.md). Audited
 declarations use only `propext`, `Classical.choice`, and `Quot.sound`. This is
 a verification claim about mathematical fragments and model interfaces, not a
-proof of the full paper. Eight new source modules and audits cover **82**
+proof of the full paper. Eight new source modules and audits cover **34**
 declarations, with no new axiom-free ones.
 
-Wave 80 adds general pathwise finite-knot J1 approximation, a finite-arrival
-multi-knot clock/path dictionary, polarized coarse-matrix derivatives,
-absolute mesh covariance variation, fixed-time corrected fourth moments,
-joined-cell shifted-power estimates, a concrete all-exponent Young operator,
-and actual finite-output dependence. General positive-time J1 path
-measurability, physical logarithmic response, native focal-slit smallness,
-normalized random predictable brackets, nested output coupling, terminal
-product uniform integrability, full Moser iteration, general multiplier
-transference, tightness and the main targets remain native work. Their bounded
-scopes are in [WAVE80.md](WAVE80.md).
+Wave 81 proves the exact actual scaled path's strong J1 measurability,
+including terminal arrivals, random finite-grid Hermitian positivity, the
+continuous-bracket Whitt jump hypothesis, genuine joined-cell vertex moments,
+cardinality-free stopped increments, finite-cell normalized-rate derivatives,
+full finite-diamond output laws, and every-input raw `L²` singular convolution.
+Physical logarithmic response, native focal-slit smallness, whole-time
+normalized predictable brackets, changing-cell statistics, terminal product
+uniform integrability, general multiplier transference, tightness and the main
+targets remain native work. Their bounded scopes are in [WAVE81.md](WAVE81.md).
 The faithful `qip`, conditional QIP and `MainMomentStatement` are not established.
+
+For the exact native work orders and cited-input boundaries, see
+[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md). For mechanism-level
+public Lean source reuse, see [PUBLIC_REUSE_PLAYBOOK.md](PUBLIC_REUSE_PLAYBOOK.md)
+and its immutable [PUBLIC_REUSE_RECEIPTS.md](PUBLIC_REUSE_RECEIPTS.md). Those
+source surveys are inspection guidance; they introduce no additional compiled
+proof or theorem hypotheses.
 
 **Strong marked-band caveat.** The accepted `smwrit12l/m2` counterexample
 constructs, for every odd seed, an actual full-plane ice environment whose
@@ -272,19 +278,19 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 777 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 785 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **573** registered audit files passed, with **9,640** permitted axiom groups,
+All **581** registered audit files passed, with **9,706** permitted axiom groups,
 **43 axiom-free declarations**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_777.log` and
-`verification/run-777.log`. See [WAVE80.md](WAVE80.md), [WAVE79.md](WAVE79.md),
-[WAVE78.md](WAVE78.md) and the preceding checkpoints for the integration history.
-The eight new Wave 80 sources and aggregate were freshly elaborated; unchanged
+`Quot.sound`. The retained logs are `BUILD_785.log` and
+`verification/run-785.log`. See [WAVE81.md](WAVE81.md), [WAVE80.md](WAVE80.md),
+[WAVE79.md](WAVE79.md) and the preceding checkpoints for the integration history.
+The eight new Wave 81 sources and aggregate were freshly elaborated; unchanged
 baseline modules reused verified cache. No from-empty-cache rebuild is claimed.
 The verifier accepts `--jobs N`; the complete two-worker timing is retained in
-`run-777.log`. Its matched two-worker controlled benchmark remains in
-[PERFORMANCE_AUDIT_JOBS.md](PERFORMANCE_AUDIT_JOBS.md). The root has 706 aggregate
-imports, 969 artifacts and 532 integrated probes. Main probabilistic inputs
+`run-785.log`. Its matched two-worker controlled benchmark remains in
+[PERFORMANCE_AUDIT_JOBS.md](PERFORMANCE_AUDIT_JOBS.md). The root has 714 aggregate
+imports, 977 artifacts and 566 integrated probes. Main probabilistic inputs
 remain undischarged.
 
 An actual full-plane quenched skeleton and annealed joint law now exist for any
@@ -294,7 +300,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_777.log` and `verification/run-777.log`.
+checks are `BUILD_785.log` and `verification/run-785.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

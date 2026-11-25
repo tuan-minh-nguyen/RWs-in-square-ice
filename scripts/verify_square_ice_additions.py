@@ -637,6 +637,14 @@ AUDITS = [
     "CadlagFiniteKnotApproximationAudit.lean",
     "SingularSawtoothBandRawLpAudit.lean",
     "FiniteCellCoarsePolarizedDerivativeAudit.lean",
+    "ContinuousNaturalGridHermitianPositivityAudit.lean",
+    "ScaledSquareIceArrivalMeasurabilityAudit.lean",
+    "WhittContinuousBracketJumpAudit.lean",
+    "CellJoinedShiftedMomentVertexRecursionAudit.lean",
+    "FiniteGridMeshUniformStoppedIncrementAudit.lean",
+    "FiniteCellNormalizedFluxRateDerivativeAudit.lean",
+    "OriginalFullOutputAudit.lean",
+    "SingularSheetRawConvolutionAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

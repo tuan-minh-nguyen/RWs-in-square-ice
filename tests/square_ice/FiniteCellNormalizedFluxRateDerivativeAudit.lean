@@ -1,0 +1,15 @@
+import SquareIce.Analysis.FiniteCellNormalizedFluxRateDerivative
+
+open SquareIce.FiniteCell.NormalizedFluxRateDerivative
+
+#check @coarseOperator_quadratic_pos_of_ne_zero
+#check @grid_coarseQuadratic_pos_of_ne_zero
+#check @hasDerivAt_grid_coefficientOneNormalizedRate_of_ne_zero
+#check @hasDerivAt_grid_coefficientOneNormalizedRate_at_one_of_ne_zero
+#check @zeroStream_coefficientOneNormalizedRate
+
+#print axioms coarseOperator_quadratic_pos_of_ne_zero
+#print axioms grid_coarseQuadratic_pos_of_ne_zero
+#print axioms hasDerivAt_grid_coefficientOneNormalizedRate_of_ne_zero
+#print axioms hasDerivAt_grid_coefficientOneNormalizedRate_at_one_of_ne_zero
+#print axioms zeroStream_coefficientOneNormalizedRate

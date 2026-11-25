@@ -1,0 +1,30 @@
+originalDiamondStitchedHeight : Coloring diamondModel × Coloring diamondModel → ℤ × ℤ → ℤ
+originalDiamondSplicedFirstHeight_eq_stitched : ∀ (q : Unit × Coloring diamondModel × Coloring diamondModel),
+  originalDiamondSplicedFirstHeight q = originalDiamondStitchedHeight q.2
+originalDiamondOutputHeightLaw : PMF (ℤ × ℤ → ℤ)
+originalDiamondPairLaw_map_splicedFirstHeight : PMF.map originalDiamondSplicedFirstHeight originalDiamondPairLaw =
+  originalDiamondOutputHeightLaw
+adaptiveDiamondOriginalSplice_map_firstHeight : PMF.map (fun q => q.2.2.1)
+    (adaptiveCommonZeroHeightSplice diamondModel (fun x e => e.elim) (fun x => ()) (fun x => DiamondLoopSuccessState)
+      diamondSampledHeight diamondSampledHeight) =
+  originalDiamondOutputHeightLaw
+originalDiamondOutputHeightLaw_eq_uniform_map : originalDiamondOutputHeightLaw =
+  PMF.map originalDiamondStitchedHeight (PMF.uniformOfFintype (Coloring diamondModel × Coloring diamondModel))
+originalDiamondOutputHeightLaw_apply : ∀ (h : ℤ × ℤ → ℤ),
+  originalDiamondOutputHeightLaw h =
+    ∑ p,
+      if h = originalDiamondStitchedHeight p then (↑(Fintype.card (Coloring diamondModel × Coloring diamondModel)))⁻¹
+      else 0
+'SquareIce.RaySpinka.originalDiamondSplicedFirstHeight_eq_stitched' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.originalDiamondPairLaw_map_splicedFirstHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.adaptiveDiamondOriginalSplice_map_firstHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.originalDiamondOutputHeightLaw_eq_uniform_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.originalDiamondOutputHeightLaw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -152,9 +152,8 @@ original assumptions in Lean.
 
 This documents a **scoped campaign goal**, not completion. The successive
 verified fragment checkpoints remain valid, but do not prove this goal; the
-current integrated scope is recorded in `WAVE80.md`. No weakening of `qip`,
-unconditional completion claim, pushed branch or GitHub synchronization of Wave 80
-has yet been made. The expected deliverable is a checked conditional assembly
+current integrated scope is recorded in `WAVE81.md`. No weakening of `qip`
+or unconditional completion claim has been made. The expected deliverable is a checked conditional assembly
 followed by an expansion that replaces sourced premises one by one with actual
 native proofs.
 
@@ -380,3 +379,25 @@ explicitly time/scale-dependent. The shifted-power Poincaré defect, band
 convolution and original centre/east independence counterexample are finite
 mechanisms only, not global Moser, CCW or Ray--Spinka coupling. Literal `qip`,
 conditional QIP and `MainMomentStatement` remain unproved.
+
+## Wave 81 boundary update
+
+The actual scaled square-ice path now has unconditional strong `J₁`
+measurability, including terminal arrivals, arbitrary start and arbitrary real
+spatial scale. The old positive-time `hpath` input is therefore discharged,
+but no quenched limit (`hquenched`) follows. This supports annealing while
+leaving normalized brackets, tightness and product UI separate.
+
+Random finite-grid Hermitian positivity supplies quadratic-form identities and
+nonnegativity, without an all-real-time predictable bracket or mesh limit.
+The continuous-bracket characterization discharges bracket jumps only after a
+real continuous `B` is supplied. Joined-cell and stopped-moment improvements are
+finite mechanisms: no mixed lower-power normalization, full Moser iteration,
+general stopping-time supremum or growing-ball corrector maximum follows.
+
+Fixed-cell reciprocal derivatives are not a small-mass physical response
+window. The exact full finite-diamond output is not nested Ray--Spinka mixing;
+the all-input raw `L²` singular convolution is not phase/CCW transfer. Literal
+`qip`, conditional QIP and `MainMomentStatement` remain unproved. The precise
+obligations and permitted external-input domains are itemized in
+`REMAINING_OBLIGATIONS.md`.

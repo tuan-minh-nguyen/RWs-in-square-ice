@@ -1,0 +1,20 @@
+DiscreteMikhlin.SingularSheetRawConvolution.summable_norm_rawReciprocalSheetConvolution : ∀
+  (v : ↥(SquareIce.Transference.Untruncated.RawLp 2)) (n : SquareIce.MassiveMultiplier.TwoIndex),
+  Summable fun m => ‖DiscreteMikhlin.SingularSheetApproximation.reciprocalSheetKernel (n - m) * ↑↑v m‖
+DiscreteMikhlin.SingularSheetRawConvolution.summable_rawReciprocalSheetConvolution : ∀
+  (v : ↥(SquareIce.Transference.Untruncated.RawLp 2)) (n : SquareIce.MassiveMultiplier.TwoIndex),
+  Summable fun m => DiscreteMikhlin.SingularSheetApproximation.reciprocalSheetKernel (n - m) * ↑↑v m
+DiscreteMikhlin.SingularSheetRawConvolution.rawSingularGlobalSheetOperator_eq_kernelConvolution : ∀
+  (v : ↥(SquareIce.Transference.Untruncated.RawLp 2)) (n : SquareIce.MassiveMultiplier.TwoIndex),
+  ↑↑(DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator v) n =
+    SquareIce.MassiveMultiplier.kernelConvolution DiscreteMikhlin.SingularSheetApproximation.reciprocalSheetKernel
+      (fun m => ↑↑v m) n
+'DiscreteMikhlin.SingularSheetRawConvolution.summable_norm_rawReciprocalSheetConvolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.SingularSheetRawConvolution.summable_rawReciprocalSheetConvolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiscreteMikhlin.SingularSheetRawConvolution.rawSingularGlobalSheetOperator_eq_kernelConvolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

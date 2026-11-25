@@ -14,20 +14,23 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **777 local `SquareIce`/`Carleson`/`JordanPick`
-files and 573 audit files**, with **706 unique aggregate imports**. All
+The current checked scope is **785 local `SquareIce`/`Carleson`/`JordanPick`
+files and 581 audit files**, with **714 unique aggregate imports**. All
 audited declarations use only the expected `propext`, `Classical.choice`, and
-`Quot.sound` axioms. Wave 80 integrates eight accepted source modules and eight
-audit files, covering **82 declarations**. They provide general pathwise
-finite-knot J1 approximation, a finite-arrival multi-knot clock/path dictionary,
-polarized positive-mass coarse derivatives, normalized covariance variation,
-corrected fixed-time fourth moments, fixed-cell shifted-power estimates, a
-concrete all-exponent Young operator, and actual finite-output dependence.
-General positive-time `hpath`, random bracket convergence and terminal product
-uniform integrability remain open. The eight accepted directions have bounded
-scopes; they are not completion of the principal targets. See
-[`results/formalization/WAVE80.md`](results/formalization/WAVE80.md),
-following [`results/formalization/WAVE79.md`](results/formalization/WAVE79.md).
+`Quot.sound` axioms. Wave 81 integrates eight accepted source modules and eight
+audit files, covering **34 declarations**. They prove strong J1 measurability of
+the literal scaled path, including terminal arrivals, plus random finite-grid
+Hermitian positivity, continuous Whitt bracket-jump support, fixed-cell
+vertex-moment and normalized-rate steps, cardinality-free spatial-hitting
+moments, a full finite-diamond output-height law, and an every-input raw `L²`
+singular-sheet convolution.
+Normalized random predictable bracket convergence, changing-cell statistics,
+physical logarithmic response and tightness remain open. The eight accepted
+directions have genuinely different bounded scopes; they do not complete the
+principal targets. The old `hpath` obligation is discharged, but quenched J1
+convergence is still its own required input. See
+[`results/formalization/WAVE81.md`](results/formalization/WAVE81.md),
+following [`results/formalization/WAVE80.md`](results/formalization/WAVE80.md).
 
 The current goal is **conditional QIP from precisely cited external results**.
 Near-proved external inputs can remain sourced hypotheses once transcribed with
@@ -41,6 +44,19 @@ premises. `qip`, conditional QIP and `MainMomentStatement` remain unproved. See
 [`results/formalization/QIP_CONDITIONAL_TARGET.md`](results/formalization/QIP_CONDITIONAL_TARGET.md),
 [`results/formalization/QIP_EXTERNAL_REMAINING.md`](results/formalization/QIP_EXTERNAL_REMAINING.md)
 and [`results/formalization/DEPENDENCIES.md`](results/formalization/DEPENDENCIES.md).
+
+## Detailed remaining work and public source reuse
+
+[`REMAINING_OBLIGATIONS.md`](results/formalization/REMAINING_OBLIGATIONS.md)
+lists each native proof obligation, its current interface, the missing
+mathematical step and a useful bounded next target. The accompanying public
+source map has checked proof bodies rather than repository-title matches:
+[`PUBLIC_REUSE_PLAYBOOK.md`](results/formalization/PUBLIC_REUSE_PLAYBOOK.md)
+maps usable mechanisms and rejected routes, while
+[`PUBLIC_REUSE_RECEIPTS.md`](results/formalization/PUBLIC_REUSE_RECEIPTS.md)
+records immutable source revisions, licences, toolchains, selected hashes and
+inspection limits. These are engineering guides, not additional theorem
+hypotheses or a newer completion claim.
 
 ## Dependencies
 
@@ -80,16 +96,16 @@ pressure. The matched two-worker experiment and full validation are documented i
 [`PERFORMANCE_AUDIT_JOBS.md`](results/formalization/PERFORMANCE_AUDIT_JOBS.md).
 
 The current successful reference logs are
-[`BUILD_777.log`](results/formalization/BUILD_777.log) and
-[`verification/run-777.log`](results/formalization/verification/run-777.log).
-They record a complete root build and all **573/573** registered audits, using
-verified cache for eligible baseline modules. The eight Wave 80 source modules
+[`BUILD_785.log`](results/formalization/BUILD_785.log) and
+[`verification/run-785.log`](results/formalization/verification/run-785.log).
+They record a complete root build and all **581/581** registered audits, using
+verified cache for eligible baseline modules. The eight Wave 81 source modules
 and aggregate were freshly elaborated; this was not from-empty. The verifier
-reports **9,640** permitted axiom groups, including repeated integrated probes,
-and **43 axiom-free declarations**. The root has **969 artifacts** and **532**
+reports **9,706** permitted axiom groups, including repeated integrated probes,
+and **43 axiom-free declarations**. The root has **977 artifacts** and **566**
 integrated probes. File-level integrity records are under
 [`verification`](results/formalization/verification/). The two-worker audit
-timing is retained in `run-777.log`; the matched benchmark remains in
+timing is retained in `run-785.log`; the matched benchmark remains in
 `PERFORMANCE_AUDIT_JOBS.md`.
 
 ## Provenance and licensing

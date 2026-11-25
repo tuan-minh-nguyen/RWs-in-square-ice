@@ -1,0 +1,47 @@
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_realizedCount_correctedFiniteGridStoppedLag_sq_eq_rateTwoSecondMoment : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (A : Set ℂ),
+  MeasurableSet A →
+    ∀ (S : NNReal) (grid : Finset NNReal) (δ : NNReal),
+      have τ := fun z =>
+        SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A S grid z;
+      ∫ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+          ↑(SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 ((τ z).untopA + δ) -
+                SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 (τ z).untopA) ^
+            2 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+        (2 * ↑δ) ^ 2 + 2 * ↑δ
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_normSq_correctedFiniteGridStoppedIncrement_le_meshUniform : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (A : Set ℂ),
+  MeasurableSet A →
+    ∀ (S : NNReal) (grid : Finset NNReal) (δ : NNReal),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+          Complex.normSq
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedIncrement i F ω start A S
+              grid δ z) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+        3 * ((1 + (2 * F.bound) ^ 2) * ((2 * ↑δ) ^ 2 + 2 * ↑δ) + (1 + 8 * F.bound) ^ 2 * ↑δ ^ 2)
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.eventually_integral_normSq_correctedFiniteGridStoppedIncrement_le_meshUniform_family : ∀
+  {ι : Type u_1} (i : SquareIce.InfiniteVolume.Axis) (F : ι → SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (A : ι → Set ℂ),
+  (∀ (j : ι), MeasurableSet (A j)) →
+    ∀ (S : ι → NNReal) (grid : ι → Finset NNReal) (B : ℝ),
+      0 ≤ B →
+        (∀ (j : ι), (F j).bound ≤ B) →
+          ∀ {ε : ℝ},
+            0 < ε →
+              ∀ᶠ (δ : NNReal) in nhdsWithin 0 (Set.Ioi 0),
+                ∀ (j : ι),
+                  ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                      Complex.normSq
+                        (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedIncrement i (F j)
+                          ω start (A j) (S j) (grid j) δ z) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+                    ε
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_realizedCount_correctedFiniteGridStoppedLag_sq_eq_rateTwoSecondMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_normSq_correctedFiniteGridStoppedIncrement_le_meshUniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.eventually_integral_normSq_correctedFiniteGridStoppedIncrement_le_meshUniform_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

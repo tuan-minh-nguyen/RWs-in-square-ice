@@ -1,0 +1,17 @@
+realPathMaxJump_eq_zero_of_continuous : ∀ (X : ℝ≥0 → ℝ) (T : ℝ≥0), Continuous X → realPathMaxJump X T = 0
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.realPathMaxJump_eq_zero_of_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+realPathMaxJump_eq_zero_of_continuousWithinAt : ∀ (X : ℝ≥0 → ℝ) (T : ℝ≥0),
+  (∀ (t : ℝ≥0), ContinuousWithinAt X (Iic t) t) → realPathMaxJump X T = 0
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.realPathMaxJump_eq_zero_of_continuousWithinAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+correctedBracketJumpCondition_of_continuous : ∀
+  (B : ℕ → InfiniteVolume.Axis → InfiniteVolume.Axis → ℝ≥0 → RateTwoClockSpace × (ℕ → Choice) → ℝ)
+  (P : Measure (RateTwoClockSpace × (ℕ → Choice))),
+  (∀ (n : ℕ) (i j : InfiniteVolume.Axis) (z : RateTwoClockSpace × (ℕ → Choice)), Continuous fun t => B n i j t z) →
+    CorrectedBracketJumpCondition B P
+'SquareIce.FullPlaneWalk.WhittCorrectedBrownianApplication.correctedBracketJumpCondition_of_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

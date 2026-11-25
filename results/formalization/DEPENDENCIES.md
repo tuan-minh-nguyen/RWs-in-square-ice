@@ -718,3 +718,32 @@ and values are not selected measurably. Nor do they supply a normalized random
 predictable bracket, terminal product UI, full Moser iteration, general discrete
 Mikhlin/CCW transfer or principal theorem. The completed 573-audit scope must not
 be read as a proof of `qip`, conditional QIP or `MainMomentStatement`.
+
+**Status correction after Wave 81.** Eight accepted `smwvnf4jw` fragments are
+integrated: **785 modules / 581 audits / 714 aggregate imports**, **34 new public
+ declarations**, **9,706 permitted axiom groups**, **43 axiom-free declarations**,
+**566 integrated probes**, and **977 artifacts**.
+
+The literal scaled square-ice path is now **strongly measurable in every bounded
+J1 horizon, for every spatial scale and start**, including fallback clocks and
+terminal arrivals. This discharges the old positive-time `hpath` obligation;
+the separate quenched convergence input remains open. One compiler-artifact
+manifest defect was rejected and repaired before integration. An instance-name
+collision and a member-private aggregate-import error were also corrected
+without changing mathematical statements. Both defective logs are preserved
+separately from the new complete replay.
+
+Hermitian positivity, continuous Whitt bracket jumps, endpoint-to-vertex
+moment reduction, stopped small-lag control without grid-cardinality loss,
+positive-mass reciprocal-rate differentiation, full finite-diamond output laws
+and every-input raw `L²` singular convolution are meaningful local advances.
+They are not normalized natural bracket convergence, changing-cell statistics,
+full Whitt/FCLT/tightness, source positivity, general Moser iteration,
+raw-to-phase norm approximation or the actual small-mass physical response.
+
+The finite original first-height law applies only to the prescribed sampled
+diamond, not nested or infinite-volume Ray--Spinka mixing. The full physical
+response gate and both leading moment bounds **remain open**. Source positivity,
+cell-scale statistics and response-logarithm estimates do not follow from a
+fixed-cell coarse-ratio derivative. Read [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md)
+for precise native work orders and the external-input separation.

@@ -715,3 +715,13 @@ import SquareIce.Probability.ContinuousCorrectedEndpointFourth
 import SquareIce.Probability.CadlagFiniteKnotApproximation
 import SquareIce.Analysis.SingularSawtoothBandRawLp
 import SquareIce.Analysis.FiniteCellCoarsePolarizedDerivative
+
+-- Wave 81: actual path measurability, predictable positivity and cell/moment advances.
+import SquareIce.Probability.ContinuousNaturalGridHermitianPositivity
+import SquareIce.Probability.ScaledSquareIceArrivalMeasurability
+import SquareIce.Probability.WhittContinuousBracketJump
+import SquareIce.Analysis.CellJoinedShiftedMomentVertexRecursion
+import SquareIce.Probability.FiniteGridMeshUniformStoppedIncrement
+import SquareIce.Analysis.FiniteCellNormalizedFluxRateDerivative
+import SquareIce.Probability.RaySpinkaAdaptiveOriginalFullOutput
+import SquareIce.Analysis.SingularSheetRawConvolution

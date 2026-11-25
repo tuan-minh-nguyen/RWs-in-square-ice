@@ -100,3 +100,65 @@ baseline. Reconcile any tempting periodization or graph-energy reference with
 the actual native weights and precise external hypotheses. The abandoned actual-
 clock finite-arrival route, terminal paper-scale UI, full Moser and general
 multiplier transfer are open, not solved by the bounded Wave 79 fragments.
+
+## Wave 80–81 execution checks actually completed
+
+The pre-board fresh searches and source receipts for Waves 80–81 were performed
+before `smwvmflpx` and `smwvnf4jw`, respectively. The original receipts are
+`.scratch/public-review/WAVE80_SOURCES.md` and the Wave-79/80 native ledgers.
+There was no upgrade to Lean 4.33.1 or its pinned Mathlib. Each accepted
+fragment's reproducer and each whole-root gate was rerun. The Wave 81 hpath
+result was accepted after its complete module and endpoint/count analysis,
+not from the finite-arrival claim alone. One packaging-only m1 manifest
+failure was rejected and subsequently repaired without changing its proof.
+
+## Wave 82 fresh search and mechanism review receipt
+
+Before `smwvpd50h`, three new Ceramic searches returned no useful results.
+These were not used as negative existence evidence. Three focused Linkup
+searches then located current candidates including IDLA-Cylinder-GFF,
+critical-long-range-conductance and HighContrastHomogenization. The run was
+explicitly given the added mandate to look for similar proof principles, not
+only identical statements.
+
+Eight directions were accepted only after coordinator inspection and independent
+reproduction: conditional variance, Lenglart and Aldous; spatial maxima/exit;
+discrete Moser/Sobolev; cell homogenization/response; singular Wiener/Fejér;
+spatial localization; geometric signs/coupling; and resolvent/response algebra.
+All eight immutable checkouts, source-hash lists, exact native probe files and
+logs were inspected and their corresponding replay steps run. Their findings
+are bounded mechanisms and counterexamples, not claimed solutions of the
+paper's main missing probabilistic gates.
+
+Durable outputs:
+
+- `PUBLIC_REUSE_PLAYBOOK.md`: native mappings, staged construction and source
+  caveats for each useful mechanism and the routes that must be abandoned.
+- `PUBLIC_REUSE_RECEIPTS.md`: immutable revisions, licences, toolchains,
+  concrete source declarations, hashes, and native/inspection boundaries.
+- `REMAINING_OBLIGATIONS.md`: the native work orders those references address.
+
+Important negative updates recorded there include: no summable-kernel operator
+norm approximation to the sawtooth at p=2; the focal slit [5/3,11/3] is disjoint
+from unit transport [1/2,3/2]; generic predQuadVariation/doob_meyer wrappers
+are sorry-backed; finite vertical half-filling constrains only horizontal
+winding, not balancedness; and generic continuous/homogenization hypotheses
+do not automatically hold for the joined weighted cell or changing fields.
+
+The new source receipt also distinguishes native probes from inspection-only
+findings. FejerProject does elaborate under native 4.33.1 with only permitted
+axioms. Actual joint natural right continuation and set-integral compensation,
+plus generic localization, also passed native checks. None is already a physical
+bracket or a QIP conclusion. Any later source-adapted expression still needs
+its proper licence/notice, full native proof declaration and full root audit.
+
+## Required persistence for future source recommendations
+
+New reuse recommendations must identify whether they are native probes,
+inspection-only mechanisms, or rejected routes. Preserve exact repository and
+dependency revision, source path and statement/body read, license or missing
+licence, upstream toolchain/source pin, file hash, model/hypothesis mismatches,
+and the specific next faithful native lemma and its acceptance check.
+A solution direction being accepted by the coordinator does not change the
+proof status of `thm:main`, `MainMomentStatement`, conditional QIP or literal
+`qip`.

@@ -1,0 +1,12 @@
+import SquareIce
+
+open scoped BigOperators Topology ENNReal
+open MeasureTheory
+
+#check @DiscreteMikhlin.SingularSheetRawConvolution.summable_norm_rawReciprocalSheetConvolution
+#check @DiscreteMikhlin.SingularSheetRawConvolution.summable_rawReciprocalSheetConvolution
+#check @DiscreteMikhlin.SingularSheetRawConvolution.rawSingularGlobalSheetOperator_eq_kernelConvolution
+
+#print axioms DiscreteMikhlin.SingularSheetRawConvolution.summable_norm_rawReciprocalSheetConvolution
+#print axioms DiscreteMikhlin.SingularSheetRawConvolution.summable_rawReciprocalSheetConvolution
+#print axioms DiscreteMikhlin.SingularSheetRawConvolution.rawSingularGlobalSheetOperator_eq_kernelConvolution

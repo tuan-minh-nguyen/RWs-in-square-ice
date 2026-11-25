@@ -1058,3 +1058,74 @@ All eight accepted Wave 80 modules are native root proofs. Foreign compiled
 artifacts, new dependencies and toolchain substitutions were not used. The
 individual `BACKGROUND.md` records distinguish inspection-only mechanisms from
 native work; acceptance covers the stated finite fragments only.
+
+## Wave 81 native additions, and subsequent mechanism-level research
+
+Wave 81 adds no external dependency. Positive-time scaled-path strong
+measurability, real-time finite-grid Hermitian positivity, continuous bracket
+jumps, endpoint-to-vertex shift moments, stopped increments on spatial hitting
+fibres, positive reciprocal-rate differentiation, full finite-diamond first
+height marginal, and all-input raw `L²` reciprocal convolution were proved
+natively and integrated. Copies of accepted private modules and full root
+verification form its receipt, not external CI.
+
+Later source review before `smwvpd50h` used fresh Ceramic and Linkup searches
+and exact public checkouts. The durable coordinator-curated records are
+`PUBLIC_REUSE_PLAYBOOK.md` and
+`PUBLIC_REUSE_RECEIPTS.md`. They give actual theorem statements and bodies,
+whole 40-character commits, Lean/mathlib/toolchain pins, licences,
+source-file hashes, applicability failures and independent replay results.
+Their recommendations concern proof principles and limited applicability, not
+new theorem assumptions on the square-ice model.
+
+Notable new positive mechanisms:
+
+- Atlas `47c3de095f794cbbc4a749c1cacedb091bee7fe2`: conditional-variance CLT,
+  Lenglart and step-J1/FDD assembly beyond the older iid-focused survey.
+- IDLA-Cylinder-GFF `0fd17de…`, with actual Lattice-Probability dependency
+  `fcfd4332…`: McLeish predictable truncation and bounded discrete
+  Freedman mathematics, distinct from full square-ice random brackets.
+- FejerProject `339e782…`: a full source/axiom probe genuinely elaborating
+  under Lean 4.33.1 and using only propext, Classical.choice, Quot.sound.
+- Percolation-Cluster-Homogenization `14d0d209…`: reflected triple-cube Sobolev,
+  to be translated between actual joined duplicate weights and boundaries,
+  rather than assumed from Euclidean lattice Boolean conventions.
+- LevyStochCalc `59d2f3a…`: right-L1 filtration continuation and a checked
+  set-integral compensation criterion, both privately re-elaborated.
+- critical-long-range `a1c5ccd…`: localized killing and large-ball
+  concentration patterns, conditional on model-specific statistics already
+  proved or separately constructed rather than adopted globally.
+- HighContrastHomogenization and SuperdiffusionCLT: independent-shell,
+  recurrence/energy examples whose domain assumptions do not transport without
+  a full square-ice statistical dictionary.
+
+Negative and narrowing results included in that receipt:
+
+1. **Wiener-symbol conclusion:** a summable kernel gives a continuous symbol,
+   whose operator norm is a sup norm. The native sawtooth's two one-sided
+   limits ±πi force at least π operator distance from any continuous
+   approximant. No arbitrary summable approximants can converge to the singular
+   sawtooth at p=2. Fejér has a positive regular C² counterpart, but never
+   supplies this singular approximation or direct augmented CCW.
+2. **Focal-slit correction:** the literal focal slit [5/3,11/3] is disjoint
+   from the unit transport interval [1/2,3/2], and `C_y−C_1` is not `C_y≈I`.
+3. **Class DL warning:** current public class-DL code body is helpful, but the
+   local `DoobMeyer` and predQuadVariation path has actual `sorry` backed
+   definitions/wrappers and optional-sampling dependencies. This cannot be a
+   shortcut to a faithful all-real-time natural bracket.
+4. **Six-vertex restriction:** `Z6Vn 1 n n (n/2)` supplies only vertical
+   half-filling, corresponding to `ZeroHorizontalWinding` and not balancedness,
+   both winding constraints or DKKLM; new six-vertex or ancillary code with an
+   unresolved licence was used only as an explicitly limited inspection input.
+5. **Foundation duplicates:** current MarkovProcess C₀/Feller resolvents and
+   Lightlike Karamata don't bridge the actual response/statistics hole. The
+   native full-plane Green–Kubo identity and Tauberian assembly already exist;
+   importing strong regular variation would be comparing the wrong target.
+
+These conclusions were independently inspected with source hashes and replay
+scripts. They do not close DKKLM/DCHLRR/Ray–Spinka, Amri–Kerfaf/CCW, the
+normalized bracket, changing-cell Moser, source positivity, spatial maxima,
+small-mass response, tightness or MainMomentStatement. No cited external
+result silently entered root code, and no foreign `.olean` or toolchain change
+was made. No update was made to the indispensable original sources or their
+own scope status in the previous receipts.

@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 80 scope has 777 modules and 573 registered audits. Status
+The current Wave 81 scope has 785 modules and 581 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -286,3 +286,23 @@ moments do not become terminal product UI. Cell moment steps and a concrete Youn
 operator do not prove full Moser or discrete Mikhlin. The exact finite donor joint
 PMF dependence result is not nested/separated-region coupling or global mixing.
 Both literal principal targets remain unproved.
+
+## Native Wave 81 boundaries
+
+The original `ScaledSquareIceArrivalMeasurability` gives strong J1 measurability
+of the literal path, so the annealing route no longer adds a desired `hpath`
+premise. This is not the quenched convergence, FCLT or predicted `qip` itself.
+The new continuous-bracket jump result applies only after supplying the
+continuous bracket; it does not construct or normalize it.
+
+Hermitian forms supply random finite-grid positivity; stopped small-lag estimates
+remove grid-cardinality loss; and cell derivative/moment fragments sharpen those
+finite domains. They do not replace normalized predictable brackets, a general
+stopped supremum, actual changing-cell Moser statistics or focal-slit response.
+The finite original full-height marginal goes beyond interior laws but leaves
+Ray--Spinka nested coupling and global mixing open. The all-input raw `L²`
+convolution does not change the singular Mikhlin/CCW status. These conditional
+closures do not discharge any cited external theorem clause.
+Both principal targets and the proposed cited-input conditional QIP remain
+unproved. Detailed obligations and their applicable domains are in
+`REMAINING_OBLIGATIONS.md`.
