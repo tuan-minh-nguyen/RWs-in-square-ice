@@ -863,3 +863,23 @@ import SquareIce.Probability.RaySpinkaAdaptiveTwoStageConditionalClient
 -- Wave 90 coordinator-reviewed late artifact A: bounded countable optional sampling.
 import SquareIce.Probability.CorrectedNaturalFittedOptionalCountable
 import SquareIce.Probability.CorrectedNaturalFittedOptionalCountableClient
+
+-- Wave 91 accepted directions D, H, E, A, G and E: sector/cell/optional/marginal refinements.
+import SquareIce.Analysis.SingularSheetRawPhaseCutoffTwoSectorSaturation
+import SquareIce.Analysis.SingularSheetRawPhaseCutoffTwoSectorSaturationClient
+import SquareIce.TorusLimit.DCHLRRCenteredComparison
+import SquareIce.TorusLimit.DCHLRRCenteredComparisonClient
+import SquareIce.Analysis.CellJoinedBooleanFoldOptimalResponse
+import SquareIce.Analysis.CellJoinedBooleanFoldOptimalResponseClient
+import SquareIce.Probability.CorrectedNaturalFittedOptionalRightContinuous
+import SquareIce.Probability.CorrectedNaturalFittedOptionalRightContinuousClient
+import SquareIce.Probability.RaySpinkaAdaptiveTwoStageMarginal
+import SquareIce.Probability.RaySpinkaAdaptiveTwoStageMarginalClient
+import SquareIce.Analysis.CellJoinedBooleanFoldFullSource
+import SquareIce.Analysis.CellJoinedBooleanFoldFullSourceClient
+
+-- Wave 91 late independently reviewed artifacts F and B; these are not board acceptances.
+import SquareIce.Probability.ChangingFieldWhittPlanarIntervalSup
+import SquareIce.Probability.ChangingFieldWhittPlanarIntervalSupClient
+import SquareIce.Analysis.MassiveResponsePartitionPositiveLimit
+import SquareIce.Analysis.MassiveResponsePartitionPositiveLimitClient

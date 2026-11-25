@@ -1,0 +1,147 @@
+joinedFoldRowPrefix : (U : Rect) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → Fin U.m → Fin (U.n + 1) → ℝ
+'SquareIce.CellGrid.Rect.joinedFoldRowPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFoldRowMass : (U : Rect) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → Fin (U.n + 1) → ℝ
+'SquareIce.CellGrid.Rect.joinedFoldRowMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFoldRightSource : (U : Rect) → (U.Vertex → ℝ) → U.Vertex → ℝ
+'SquareIce.CellGrid.Rect.joinedFoldRightSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFoldHorizontalDual : (U : Rect) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → ℝ
+'SquareIce.CellGrid.Rect.joinedFoldHorizontalDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFoldRightBoundaryDual : (U : Rect) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → ℝ
+'SquareIce.CellGrid.Rect.joinedFoldRightBoundaryDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFold_responseDifference_eq_horizontalDual_add_rightBoundary : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  U.vertexInner fminus s - U.vertexInner fplus s =
+    2 * (U.joinedFoldHorizontalDual fminus fplus s + U.joinedFoldRightBoundaryDual fminus fplus s)
+'SquareIce.CellGrid.Rect.joinedFold_responseDifference_eq_horizontalDual_add_rightBoundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+joinedFold_responseDifference_rightCorrected_eq_horizontalDual : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  ((U.vertexInner fminus fun x => s x - U.joinedFoldRightSource s x) -
+      U.vertexInner fplus fun x => s x - U.joinedFoldRightSource s x) =
+    2 * U.joinedFoldHorizontalDual fminus fplus s
+'SquareIce.CellGrid.Rect.joinedFold_responseDifference_rightCorrected_eq_horizontalDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+joinedFold_rightCorrected_response_sq_le_four_width_sq_energy : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  U.BoundaryAgree fminus fplus →
+    (2 * U.joinedFoldHorizontalDual fminus fplus s) ^ 2 ≤
+      4 * ↑U.m ^ 2 *
+          U.edgeInner (U.gradient (U.joinedFoldDifference fminus fplus))
+            (U.gradient (U.joinedFoldDifference fminus fplus)) *
+        U.vertexInner (fun x => s x - U.joinedFoldRightSource s x) fun x => s x - U.joinedFoldRightSource s x
+'SquareIce.CellGrid.Rect.joinedFold_rightCorrected_response_sq_le_four_width_sq_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_fullSource_mean_corner : rect22.joinedFoldMean SquareIce.CellGrid.Rect.fullSourceMinus✝
+    SquareIce.CellGrid.Rect.fullSourcePlus✝ corner22 =
+  3
+'SquareIce.CellGrid.Rect.rect22_fullSource_mean_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_fullSource_difference_center : rect22.joinedFoldDifference SquareIce.CellGrid.Rect.fullSourceMinus✝
+    SquareIce.CellGrid.Rect.fullSourcePlus✝ center22 =
+  -2
+'SquareIce.CellGrid.Rect.rect22_fullSource_difference_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_fullSource_middleRowMass : rect22.joinedFoldRowMass SquareIce.CellGrid.Rect.fullSourceMinus✝
+    SquareIce.CellGrid.Rect.fullSourcePlus✝ 1 =
+  -2
+'SquareIce.CellGrid.Rect.rect22_fullSource_middleRowMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_fullSource_rightBoundaryDual : rect22.joinedFoldRightBoundaryDual SquareIce.CellGrid.Rect.fullSourceMinus✝
+    SquareIce.CellGrid.Rect.fullSourcePlus✝ SquareIce.CellGrid.Rect.horizontalSource✝ =
+  -1
+'SquareIce.CellGrid.Rect.rect22_fullSource_rightBoundaryDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_fullSource_horizontalDual : rect22.joinedFoldHorizontalDual SquareIce.CellGrid.Rect.fullSourceMinus✝
+    SquareIce.CellGrid.Rect.fullSourcePlus✝ SquareIce.CellGrid.Rect.horizontalSource✝ =
+  1 / 2
+'SquareIce.CellGrid.Rect.rect22_fullSource_horizontalDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_fullSource_responseDifference : rect22.vertexInner SquareIce.CellGrid.Rect.fullSourceMinus✝
+      SquareIce.CellGrid.Rect.horizontalSource✝ -
+    rect22.vertexInner SquareIce.CellGrid.Rect.fullSourcePlus✝ SquareIce.CellGrid.Rect.horizontalSource✝ =
+  -1
+'SquareIce.CellGrid.Rect.rect22_fullSource_responseDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_fullSource_gradientOnly_ne_response : 2 *
+    rect22.joinedFoldHorizontalDual SquareIce.CellGrid.Rect.fullSourceMinus✝ SquareIce.CellGrid.Rect.fullSourcePlus✝
+      SquareIce.CellGrid.Rect.horizontalSource✝ ≠
+  rect22.vertexInner SquareIce.CellGrid.Rect.fullSourceMinus✝ SquareIce.CellGrid.Rect.horizontalSource✝ -
+    rect22.vertexInner SquareIce.CellGrid.Rect.fullSourcePlus✝ SquareIce.CellGrid.Rect.horizontalSource✝
+'SquareIce.CellGrid.Rect.rect22_fullSource_gradientOnly_ne_response' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_fullSource_rightCorrected_response : ((rect22.vertexInner SquareIce.CellGrid.Rect.fullSourceMinus✝ fun x =>
+      SquareIce.CellGrid.Rect.horizontalSource✝ x -
+        rect22.joinedFoldRightSource SquareIce.CellGrid.Rect.horizontalSource✝ x) -
+    rect22.vertexInner SquareIce.CellGrid.Rect.fullSourcePlus✝ fun x =>
+      SquareIce.CellGrid.Rect.horizontalSource✝ x -
+        rect22.joinedFoldRightSource SquareIce.CellGrid.Rect.horizontalSource✝ x) =
+  1
+'SquareIce.CellGrid.Rect.rect22_fullSource_rightCorrected_response' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_fullSource_differenceEnergy_pos : 0 <
+  rect22.edgeInner
+    (rect22.gradient
+      (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.fullSourceMinus✝ SquareIce.CellGrid.Rect.fullSourcePlus✝))
+    (rect22.gradient
+      (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.fullSourceMinus✝ SquareIce.CellGrid.Rect.fullSourcePlus✝))
+'SquareIce.CellGrid.Rect.rect22_fullSource_differenceEnergy_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_fullSource_rightCorrected_sourceNorm : (rect22.vertexInner
+    (fun x =>
+      SquareIce.CellGrid.Rect.horizontalSource✝ x -
+        rect22.joinedFoldRightSource SquareIce.CellGrid.Rect.horizontalSource✝ x)
+    fun x =>
+    SquareIce.CellGrid.Rect.horizontalSource✝ x -
+      rect22.joinedFoldRightSource SquareIce.CellGrid.Rect.horizontalSource✝ x) =
+  3 / 2
+'SquareIce.CellGrid.Rect.rect22_fullSource_rightCorrected_sourceNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_fullSource_rightCorrected_squared_lhs : (2 *
+      rect22.joinedFoldHorizontalDual SquareIce.CellGrid.Rect.fullSourceMinus✝ SquareIce.CellGrid.Rect.fullSourcePlus✝
+        SquareIce.CellGrid.Rect.horizontalSource✝) ^
+    2 =
+  1
+'SquareIce.CellGrid.Rect.rect22_fullSource_rightCorrected_squared_lhs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_fullSource_rightCorrected_squared_rhs_pos : 0 <
+  4 * 2 ^ 2 *
+      rect22.edgeInner
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.fullSourceMinus✝
+            SquareIce.CellGrid.Rect.fullSourcePlus✝))
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.fullSourceMinus✝
+            SquareIce.CellGrid.Rect.fullSourcePlus✝)) *
+    rect22.vertexInner
+      (fun x =>
+        SquareIce.CellGrid.Rect.horizontalSource✝ x -
+          rect22.joinedFoldRightSource SquareIce.CellGrid.Rect.horizontalSource✝ x)
+      fun x =>
+      SquareIce.CellGrid.Rect.horizontalSource✝ x -
+        rect22.joinedFoldRightSource SquareIce.CellGrid.Rect.horizontalSource✝ x
+'SquareIce.CellGrid.Rect.rect22_fullSource_rightCorrected_squared_rhs_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_fullSource_rightCorrected_bound : (2 *
+      rect22.joinedFoldHorizontalDual SquareIce.CellGrid.Rect.fullSourceMinus✝ SquareIce.CellGrid.Rect.fullSourcePlus✝
+        SquareIce.CellGrid.Rect.horizontalSource✝) ^
+    2 ≤
+  4 * 2 ^ 2 *
+      rect22.edgeInner
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.fullSourceMinus✝
+            SquareIce.CellGrid.Rect.fullSourcePlus✝))
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.fullSourceMinus✝
+            SquareIce.CellGrid.Rect.fullSourcePlus✝)) *
+    rect22.vertexInner
+      (fun x =>
+        SquareIce.CellGrid.Rect.horizontalSource✝ x -
+          rect22.joinedFoldRightSource SquareIce.CellGrid.Rect.horizontalSource✝ x)
+      fun x =>
+      SquareIce.CellGrid.Rect.horizontalSource✝ x -
+        rect22.joinedFoldRightSource SquareIce.CellGrid.Rect.horizontalSource✝ x
+'SquareIce.CellGrid.Rect.rect22_fullSource_rightCorrected_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current scope after Wave 90 has 899 modules and 651 registered audits. Status
+The current scope after Wave 91 has 915 modules and 659 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -320,3 +320,20 @@ the exact average is one; this is preserved as a source-fidelity obligation,
 not suppressed and not rejected as an unconditional disproof of the cited
 asymptotic. DKKLM, balanced/Gibbs convergence and the remaining full-plane
 identification are not supplied by this conversion.
+
+## Wave 91 centred-input and marginal boundary
+
+The new reversal calculation makes the actual torus first average zero and
+identifies explicitly centred and raw second moments. It therefore sharpens the
+native interface consuming the externally supplied positive-log DCHLRR input;
+it does **not** prove E2, validate its bounded-distance convention, identify E1,
+or replace balanced/AE/full-plane conditional sign obligations. A concrete
+fixed-east fibre has centred second moment 8/9 rather than the global 4/3,
+so the new equality must not be applied at arbitrary conditional fibres.
+
+The exact adaptive two-stage retained-pair/third-coordinate marginals and
+charged-fibre conditional tower are finite PMF facts. They do not supply the
+nested two-region coupling, limiting power law or original-cell statistics of
+E6. Likewise, the new positive-limit mass-partition result is not the native
+small-mass logarithmic gate, which is not an external citation. No external
+clause has been discharged merely by these additions.

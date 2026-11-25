@@ -1,0 +1,122 @@
+summable_and_tsum_abs_massiveResponse_sub_tail_mul_floor_sq_le : ∀ (D : StationaryModel) (V : ↥D.H) (m : ℕ → ℝ)
+  (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ {ell : ℝ},
+      Tendsto m atTop (𝓝 ell) →
+        0 < ell →
+          ∀ (N : ℕ),
+            (Summable fun n => |D.massiveResponse ⋯ V - D.massiveResponse ⋯ V|) ∧
+              ell ^ 2 * ∑' (n : ℕ), |D.massiveResponse ⋯ V - D.massiveResponse ⋯ V| ≤ 2 * (m N - ell) * ‖V‖ ^ 2
+'SquareIce.InfiniteVolume.StationaryModel.summable_and_tsum_abs_massiveResponse_sub_tail_mul_floor_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+summable_cauchySeq_tendsto_massiveResponse_of_positive_limit : ∀ (D : StationaryModel) (V : ↥D.H) (m : ℕ → ℝ)
+  (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ {ell : ℝ},
+      Tendsto m atTop (𝓝 ell) →
+        ∀ (hell : 0 < ell),
+          (Summable fun n => D.massiveResponse ⋯ V - D.massiveResponse ⋯ V) ∧
+            (CauchySeq fun n => D.massiveResponse ⋯ V) ∧
+              Tendsto (fun n => D.massiveResponse ⋯ V) atTop (𝓝 (D.massiveResponse hell V)) ∧
+                ∀ (N : ℕ),
+                  D.massiveResponse hell V - D.massiveResponse ⋯ V =
+                    ∑' (n : ℕ), (D.massiveResponse ⋯ V - D.massiveResponse ⋯ V)
+'SquareIce.InfiniteVolume.StationaryModel.summable_cauchySeq_tendsto_massiveResponse_of_positive_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+abs_massiveResponse_limit_sub_mul_floor_sq_le_mass_gap : ∀ (D : StationaryModel) (V : ↥D.H) (m : ℕ → ℝ)
+  (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ {ell : ℝ},
+      Tendsto m atTop (𝓝 ell) →
+        ∀ (hell : 0 < ell) (N : ℕ),
+          ell ^ 2 * |D.massiveResponse hell V - D.massiveResponse ⋯ V| ≤ 2 * (m N - ell) * ‖V‖ ^ 2
+'SquareIce.InfiniteVolume.StationaryModel.abs_massiveResponse_limit_sub_mul_floor_sq_le_mass_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+summable_and_tsum_abs_massiveResponseTrace_sub_tail_mul_floor_sq_le : ∀ (D : InfiniteVolume.StationaryModel) (m : ℕ → ℝ)
+  (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ {ell : ℝ},
+      Tendsto m atTop (𝓝 ell) →
+        0 < ell →
+          ∀ (N : ℕ),
+            (Summable fun n => |massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯|) ∧
+              ell ^ 2 * ∑' (n : ℕ), |massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯| ≤
+                2 * (m N - ell) * (‖D.phi 0‖ ^ 2 + ‖D.phi 1‖ ^ 2)
+'SquareIce.FullPlaneWalk.summable_and_tsum_abs_massiveResponseTrace_sub_tail_mul_floor_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+summable_cauchySeq_tendsto_massiveResponseTrace_of_positive_limit : ∀ (D : InfiniteVolume.StationaryModel) (m : ℕ → ℝ)
+  (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ {ell : ℝ},
+      Tendsto m atTop (𝓝 ell) →
+        ∀ (hell : 0 < ell),
+          (Summable fun n => massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯) ∧
+            (CauchySeq fun n => massiveResponseTrace D ⋯) ∧
+              Tendsto (fun n => massiveResponseTrace D ⋯) atTop (𝓝 (massiveResponseTrace D hell)) ∧
+                ∀ (N : ℕ),
+                  massiveResponseTrace D hell - massiveResponseTrace D ⋯ =
+                    ∑' (n : ℕ), (massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯)
+'SquareIce.FullPlaneWalk.summable_cauchySeq_tendsto_massiveResponseTrace_of_positive_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+abs_massiveResponseTrace_limit_sub_mul_floor_sq_le_mass_gap : ∀ (D : InfiniteVolume.StationaryModel) (m : ℕ → ℝ)
+  (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ {ell : ℝ},
+      Tendsto m atTop (𝓝 ell) →
+        ∀ (hell : 0 < ell) (N : ℕ),
+          ell ^ 2 * |massiveResponseTrace D hell - massiveResponseTrace D ⋯| ≤
+            2 * (m N - ell) * (‖D.phi 0‖ ^ 2 + ‖D.phi 1‖ ^ 2)
+'SquareIce.FullPlaneWalk.abs_massiveResponseTrace_limit_sub_mul_floor_sq_le_mass_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+wave91TwoTorusSourcePath : ℕ → ℝ
+'wave91TwoTorusSourcePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave91TwoTorusTracePath : ℕ → ℝ
+'wave91TwoTorusTracePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave91TwoTorusSourceEndpoint : ℝ
+'wave91TwoTorusSourceEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave91TwoTorusTraceEndpoint : ℝ
+'wave91TwoTorusTraceEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave91TwoTorus_nonzero_positive_endpoint : (SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0 ≠ 0 ∧
+  0 < wave91TwoTorusSourceEndpoint
+'wave91TwoTorus_nonzero_positive_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave91TwoTorus_floored_unweighted_source_variation : (Summable fun n =>
+    |wave91TwoTorusSourcePath (2 + n + 1) - wave91TwoTorusSourcePath (2 + n)|) ∧
+  1 ^ 2 * ∑' (n : ℕ), |wave91TwoTorusSourcePath (2 + n + 1) - wave91TwoTorusSourcePath (2 + n)| ≤
+    10 / 7 * ‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0‖ ^ 2
+'wave91TwoTorus_floored_unweighted_source_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave91TwoTorus_floored_unweighted_trace_variation : (Summable fun n =>
+    |wave91TwoTorusTracePath (2 + n + 1) - wave91TwoTorusTracePath (2 + n)|) ∧
+  1 ^ 2 * ∑' (n : ℕ), |wave91TwoTorusTracePath (2 + n + 1) - wave91TwoTorusTracePath (2 + n)| ≤
+    10 / 7 *
+      (‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0‖ ^ 2 +
+        ‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 1‖ ^ 2)
+'wave91TwoTorus_floored_unweighted_trace_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave91TwoTorus_floored_source_endpoint_limit : (Summable fun n =>
+    wave91TwoTorusSourcePath (n + 1) - wave91TwoTorusSourcePath n) ∧
+  CauchySeq wave91TwoTorusSourcePath ∧
+    Tendsto wave91TwoTorusSourcePath atTop (𝓝 wave91TwoTorusSourceEndpoint) ∧
+      wave91TwoTorusSourceEndpoint - wave91TwoTorusSourcePath 1 =
+        ∑' (n : ℕ), (wave91TwoTorusSourcePath (1 + n + 1) - wave91TwoTorusSourcePath (1 + n))
+'wave91TwoTorus_floored_source_endpoint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave91TwoTorus_floored_trace_endpoint_limit : (Summable fun n =>
+    wave91TwoTorusTracePath (n + 1) - wave91TwoTorusTracePath n) ∧
+  CauchySeq wave91TwoTorusTracePath ∧
+    Tendsto wave91TwoTorusTracePath atTop (𝓝 wave91TwoTorusTraceEndpoint) ∧
+      wave91TwoTorusTraceEndpoint - wave91TwoTorusTracePath 1 =
+        ∑' (n : ℕ), (wave91TwoTorusTracePath (1 + n + 1) - wave91TwoTorusTracePath (1 + n))
+'wave91TwoTorus_floored_trace_endpoint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave91TwoTorus_floored_source_endpoint_remainder : |wave91TwoTorusSourceEndpoint - wave91TwoTorusSourcePath 2| ≤
+  10 / 7 * ‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0‖ ^ 2
+'wave91TwoTorus_floored_source_endpoint_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave91TwoTorus_floored_trace_endpoint_remainder : |wave91TwoTorusTraceEndpoint - wave91TwoTorusTracePath 2| ≤
+    10 / 7 *
+      (‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0‖ ^ 2 +
+        ‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 1‖ ^ 2) ∧
+  |wave91TwoTorusTraceEndpoint - wave91TwoTorusTracePath 2| ≤ 20 / 7
+'wave91TwoTorus_floored_trace_endpoint_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]

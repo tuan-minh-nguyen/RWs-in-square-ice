@@ -1,0 +1,88 @@
+import SquareIce.TorusLimit.DCHLRRCenteredComparisonClient
+
+/-! Full schemas and axiom reports for the centred DCHLRR package. -/
+set_option pp.proofs true
+set_option pp.deepTerms true
+
+open scoped BigOperators ENNReal ProbabilityTheory
+open Filter MeasureTheory ProbabilityTheory Set TopologicalSpace Topology
+open SquareIce Environment Environment.Torus
+namespace SquareIce.TorusLimit
+open InfiniteVolume EnvironmentCompact
+
+#check @SquareIce.TorusLimit.torusHeightFirstFunction
+#print axioms SquareIce.TorusLimit.torusHeightFirstFunction
+
+#check @SquareIce.TorusLimit.torusHeightFirstAverage
+#print axioms SquareIce.TorusLimit.torusHeightFirstAverage
+
+#check @SquareIce.TorusLimit.torusHeightFirstFunction_reverse
+#print axioms SquareIce.TorusLimit.torusHeightFirstFunction_reverse
+
+#check @SquareIce.TorusLimit.torusHeightFirstAverage_eq_zero
+#print axioms SquareIce.TorusLimit.torusHeightFirstAverage_eq_zero
+
+#check @SquareIce.TorusLimit.torusHeightSecondAverage_eq_integral
+#print axioms SquareIce.TorusLimit.torusHeightSecondAverage_eq_integral
+
+#check @SquareIce.TorusLimit.torusHeightCenteredSecondAverage
+#print axioms SquareIce.TorusLimit.torusHeightCenteredSecondAverage
+
+#check @SquareIce.TorusLimit.torusHeightCenteredSecondAverage_eq_raw
+#print axioms SquareIce.TorusLimit.torusHeightCenteredSecondAverage_eq_raw
+
+#check @SquareIce.TorusLimit.torusHeightCenteredSecondAverage_regularized_of_dchlrr
+#print axioms SquareIce.TorusLimit.torusHeightCenteredSecondAverage_regularized_of_dchlrr
+
+#check @SquareIce.TorusLimit.centeredHeightSecondMoment
+#print axioms SquareIce.TorusLimit.centeredHeightSecondMoment
+
+#check @SquareIce.TorusLimit.centeredHeightSecondMoment_eq_raw
+#print axioms SquareIce.TorusLimit.centeredHeightSecondMoment_eq_raw
+
+#check @SquareIce.TorusLimit.zeroWinding_log_centeredHeightSecondMoment_of_dchlrr_of_cluster
+#print axioms SquareIce.TorusLimit.zeroWinding_log_centeredHeightSecondMoment_of_dchlrr_of_cluster
+
+#check @SquareIce.TorusLimit.centeredTwoTorusOrigin
+#print axioms SquareIce.TorusLimit.centeredTwoTorusOrigin
+
+#check @SquareIce.TorusLimit.centeredTwoTorusAntipode
+#print axioms SquareIce.TorusLimit.centeredTwoTorusAntipode
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalFourthAverage
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalFourthAverage
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalEastOneCenteredSecond
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalEastOneCenteredSecond
+
+#check @SquareIce.TorusLimit.centeredTwoTorusAntipodalDistance
+#print axioms SquareIce.TorusLimit.centeredTwoTorusAntipodalDistance
+
+#check @SquareIce.TorusLimit.centeredTwoTorusAntipodalMean
+#print axioms SquareIce.TorusLimit.centeredTwoTorusAntipodalMean
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalSecondAverage
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalSecondAverage
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalCenteredSecondAverage
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalCenteredSecondAverage
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalFourthAverage_eq
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalFourthAverage_eq
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalMomentRatio
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalMomentRatio
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalEastOneRawSecond
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalEastOneRawSecond
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalEastOneCenteredSecond_eq
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalEastOneCenteredSecond_eq
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalEastOneCenteredSecond_lt_global
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalEastOneCenteredSecond_lt_global
+
+#check @SquareIce.TorusLimit.twoTorusAntipodal_dchlrr_constant_constraints
+#print axioms SquareIce.TorusLimit.twoTorusAntipodal_dchlrr_constant_constraints
+
+end SquareIce.TorusLimit

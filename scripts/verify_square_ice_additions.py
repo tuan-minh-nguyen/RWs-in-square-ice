@@ -715,6 +715,14 @@ AUDITS = [
     "CellJoinedBooleanFoldDualResponseAudit.lean",
     "RaySpinkaAdaptiveTwoStageConditionalAudit.lean",
     "CorrectedNaturalFittedOptionalCountableAudit.lean",
+    "SingularSheetRawPhaseCutoffTwoSectorSaturationAudit.lean",
+    "DCHLRRCenteredComparisonAudit.lean",
+    "CellJoinedBooleanFoldOptimalResponseAudit.lean",
+    "CorrectedNaturalFittedOptionalRightContinuousAudit.lean",
+    "RaySpinkaAdaptiveTwoStageMarginalAudit.lean",
+    "CellJoinedBooleanFoldFullSourceAudit.lean",
+    "ChangingFieldWhittPlanarIntervalSupAudit.lean",
+    "MassiveResponsePartitionPositiveLimitAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **899 local modules / 651 registered audits / 828
-aggregate imports / 1,091 artifacts**. The complete combined scan uses only
+Current verified root: **915 local modules / 659 registered audits / 844
+aggregate imports / 1,107 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,6 +21,9 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
+- `WAVE91.md`, six accepted native mechanisms and two independently reviewed
+  late artifacts on positive-endpoint limits and summed planar suprema; the two
+  abandoned directions are not retroactively counted as accepted;
 - `WAVE90.md`, seven accepted native mechanisms and one separately reviewed
   optional-sampling late artifact, with precise bounded scopes and the source
   normalization warning retained;
@@ -748,3 +751,16 @@ the pinned Lean 4.33.1 environment and has a fresh axiom report.
 | `CellJoinedBooleanFoldDualResponse` and client | Normalized weighted source/response Cauchy and Young bounds keeping arbitrary symmetric fold boundary. Not literal coefficient-128 recurrence, source minimization, Moser or changing-cell statistics. |
 | `RaySpinkaAdaptiveTwoStageConditional` and client | A genuine second-stage PMF with conditional normalized triple points N⁻¹E₂⁻¹ν and exact off-fibre zero. Not global spatial independence, nested-loop power law or a common-interior splice theorem. |
 | `CorrectedNaturalFittedOptionalCountable` and client (late independently reviewed artifact) | Entire-residue compensated square is integrable at every bounded countable optional value, with optional sampling, terminal mean preservation and full fixed-horizon L1 UI for the countable family. Not arbitrary-real stopping, all-time UI, O-alone bracket or projection regularity. |
+
+### Wave 91 finite/conditional mechanisms and what they do not discharge
+
+| Mechanism now proved | Boundary and remaining obligations |
+|---|---|
+| `SingularSheetRawPhaseCutoffTwoSectorSaturation` and client | Under literal T₂v=-v, long=0 and short=2T₁v; each actual even/odd output independently has squared norm 4‖v‖², with a nonzero period-four client. No cutoff-one/higher-cutoff, untruncated approximation or transference claim. |
+| `DCHLRRCenteredComparison` and client | Reversal gives zero genuine finite-uniform mean and equality of explicitly centred/raw second moments, with positive-log DCHLRR/weak-cluster premises separate. Antipodal values 4/3,16/3 and conditional 8/9 prevent arbitrary-fibre promotion. Analytic DCHLRR and balanced/Gibbs identification remain open. |
+| `CellJoinedBooleanFoldOptimalResponse` and client | Retains vertical energy: r²≤4m²(E−V)S, with unique positive scalar minimizer m√S/√H and all degeneracies covered. Nonzero closed-cell client has 2√2<3<4. This is not a physical minimizer, changing-cell, Moser or small-mass result. |
+| `CorrectedNaturalFittedOptionalRightContinuous` and client | Full fitted square is right-continuous iff its complete projected current/unfinished residue is, under occupation right-continuity. Pointwise hAcont and hPcont yield arbitrary-range bounded optional sampling and fixed-horizon L1 UI; AE continuity is not promoted to an every-path modification. No càdlàg construction, normalized bracket or all-time UI. |
+| `RaySpinkaAdaptiveTwoStageMarginal` and client | Retained-pair PMF/expectations and untouched third marginal are exactly preserved; charged retained points give the selected conditional fibre for arbitrary real tests. Nonuniform 1/3,2/3 client has explicit off-support zeros. No equal first/middle law, spatial independence or separated-region mixing follows. |
+| `CellJoinedBooleanFoldFullSource` and client | Summation by parts gives response=2(H+B) with complete row-mass/right-boundary B; correcting the source gives response=2H. Nonzero client proves dropping B is false (1≠−1). No coefficient-128 closure, Moser iteration or changing-cell statistic. |
+| `ChangingFieldWhittPlanarIntervalSup` and client (late independently reviewed artifact, no verdict) | Separate axis maxima give sharp M²≤2E and exact positive-endpoint/quenched/annealed bounds. Orthogonal unit jumps attain equality. Dyadic majorant √(2Cq)(1/√2)^n yields summability. No joint-jump supremum identification, Aldous/tightness or corrector removal. |
+| `MassiveResponsePartitionPositiveLimit` and client (late independently reviewed artifact, no verdict) | Positive endpoint ell>0 gives ell²-unweighted variation, absolute summability, Cauchy limits and exact endpoint remainders for source and two-axis trace. Mass 12/7 client has 10/7 coefficient and 20/7 trace bound. No mass-zero asymptotic, monotonicity or physical logarithm. |

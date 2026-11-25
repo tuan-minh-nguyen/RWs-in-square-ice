@@ -1,0 +1,208 @@
+joinedFoldHorizontalEnergy : (U : Rect) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → ℝ
+'SquareIce.CellGrid.Rect.joinedFoldHorizontalEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFoldVerticalEnergy : (U : Rect) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → ℝ
+'SquareIce.CellGrid.Rect.joinedFoldVerticalEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFold_edgeEnergy_eq_horizontal_add_vertical : ∀ (U : Rect) (fminus fplus : U.Vertex → ℝ),
+  U.edgeInner (U.gradient (U.joinedFoldDifference fminus fplus)) (U.gradient (U.joinedFoldDifference fminus fplus)) =
+    U.joinedFoldHorizontalEnergy fminus fplus + U.joinedFoldVerticalEnergy fminus fplus
+'SquareIce.CellGrid.Rect.joinedFold_edgeEnergy_eq_horizontal_add_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+joinedFoldHorizontalEnergy_nonneg : ∀ (U : Rect) (fminus fplus : U.Vertex → ℝ),
+  0 ≤ U.joinedFoldHorizontalEnergy fminus fplus
+'SquareIce.CellGrid.Rect.joinedFoldHorizontalEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFoldVerticalEnergy_nonneg : ∀ (U : Rect) (fminus fplus : U.Vertex → ℝ),
+  0 ≤ U.joinedFoldVerticalEnergy fminus fplus
+'SquareIce.CellGrid.Rect.joinedFoldVerticalEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFoldDifference_norm_sq_le_width_sq_horizontalEnergy : ∀ (U : Rect) (fminus fplus : U.Vertex → ℝ),
+  U.BoundaryAgree fminus fplus →
+    U.vertexInner (U.joinedFoldDifference fminus fplus) (U.joinedFoldDifference fminus fplus) ≤
+      ↑U.m ^ 2 * U.joinedFoldHorizontalEnergy fminus fplus
+'SquareIce.CellGrid.Rect.joinedFoldDifference_norm_sq_le_width_sq_horizontalEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+joinedFold_responseDifference_sq_le_four_width_sq_horizontalEnergy : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  U.BoundaryAgree fminus fplus →
+    (U.vertexInner fminus s - U.vertexInner fplus s) ^ 2 ≤
+      4 * ↑U.m ^ 2 * U.joinedFoldHorizontalEnergy fminus fplus * U.vertexInner s s
+'SquareIce.CellGrid.Rect.joinedFold_responseDifference_sq_le_four_width_sq_horizontalEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+joinedFold_responseDifference_sq_le_four_width_sq_edgeEnergy_sub_vertical : ∀ (U : Rect)
+  (fminus fplus s : U.Vertex → ℝ),
+  U.BoundaryAgree fminus fplus →
+    (U.vertexInner fminus s - U.vertexInner fplus s) ^ 2 ≤
+      4 * ↑U.m ^ 2 *
+          (U.edgeInner (U.gradient (U.joinedFoldDifference fminus fplus))
+              (U.gradient (U.joinedFoldDifference fminus fplus)) -
+            U.joinedFoldVerticalEnergy fminus fplus) *
+        U.vertexInner s s
+'SquareIce.CellGrid.Rect.joinedFold_responseDifference_sq_le_four_width_sq_edgeEnergy_sub_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+abs_joinedFold_responseDifference_le_scaled_horizontalEnergy_add_source : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  U.BoundaryAgree fminus fplus →
+    ∀ {ε : ℝ},
+      0 < ε →
+        |U.vertexInner fminus s - U.vertexInner fplus s| ≤
+          ε * U.joinedFoldHorizontalEnergy fminus fplus + ↑U.m ^ 2 / ε * U.vertexInner s s
+'SquareIce.CellGrid.Rect.abs_joinedFold_responseDifference_le_scaled_horizontalEnergy_add_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+joinedFoldOptimalEpsilon : (U : Rect) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → ℝ
+'SquareIce.CellGrid.Rect.joinedFoldOptimalEpsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFoldOptimalDualValue : (U : Rect) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → (U.Vertex → ℝ) → ℝ
+'SquareIce.CellGrid.Rect.joinedFoldOptimalDualValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFoldOptimalEpsilon_pos : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  0 < U.joinedFoldHorizontalEnergy fminus fplus → 0 < U.vertexInner s s → 0 < U.joinedFoldOptimalEpsilon fminus fplus s
+'SquareIce.CellGrid.Rect.joinedFoldOptimalEpsilon_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFold_optimal_absorption_value : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  0 < U.joinedFoldHorizontalEnergy fminus fplus →
+    0 < U.vertexInner s s →
+      U.joinedFoldOptimalEpsilon fminus fplus s * U.joinedFoldHorizontalEnergy fminus fplus +
+          ↑U.m ^ 2 / U.joinedFoldOptimalEpsilon fminus fplus s * U.vertexInner s s =
+        U.joinedFoldOptimalDualValue fminus fplus s
+'SquareIce.CellGrid.Rect.joinedFold_optimal_absorption_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFold_optimal_absorption_le : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ) {ε : ℝ},
+  0 < ε →
+    U.joinedFoldOptimalDualValue fminus fplus s ≤
+      ε * U.joinedFoldHorizontalEnergy fminus fplus + ↑U.m ^ 2 / ε * U.vertexInner s s
+'SquareIce.CellGrid.Rect.joinedFold_optimal_absorption_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+joinedFold_absorption_eq_optimal_iff : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  0 < U.joinedFoldHorizontalEnergy fminus fplus →
+    0 < U.vertexInner s s →
+      ∀ {ε : ℝ},
+        0 < ε →
+          (ε * U.joinedFoldHorizontalEnergy fminus fplus + ↑U.m ^ 2 / ε * U.vertexInner s s =
+              U.joinedFoldOptimalDualValue fminus fplus s ↔
+            ε = U.joinedFoldOptimalEpsilon fminus fplus s)
+'SquareIce.CellGrid.Rect.joinedFold_absorption_eq_optimal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+abs_joinedFold_responseDifference_le_optimalDualValue : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  U.BoundaryAgree fminus fplus →
+    0 < U.joinedFoldHorizontalEnergy fminus fplus →
+      0 < U.vertexInner s s →
+        |U.vertexInner fminus s - U.vertexInner fplus s| ≤ U.joinedFoldOptimalDualValue fminus fplus s
+'SquareIce.CellGrid.Rect.abs_joinedFold_responseDifference_le_optimalDualValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+joinedFold_no_positive_absorption_minimizer_of_sourceNorm_zero : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  0 < U.joinedFoldHorizontalEnergy fminus fplus →
+    U.vertexInner s s = 0 →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∃ δ,
+            0 < δ ∧
+              δ * U.joinedFoldHorizontalEnergy fminus fplus + ↑U.m ^ 2 / δ * U.vertexInner s s <
+                ε * U.joinedFoldHorizontalEnergy fminus fplus + ↑U.m ^ 2 / ε * U.vertexInner s s
+'SquareIce.CellGrid.Rect.joinedFold_no_positive_absorption_minimizer_of_sourceNorm_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+joinedFold_no_positive_absorption_minimizer_of_horizontalEnergy_zero : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  U.joinedFoldHorizontalEnergy fminus fplus = 0 →
+    0 < U.vertexInner s s →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∃ δ,
+            0 < δ ∧
+              δ * U.joinedFoldHorizontalEnergy fminus fplus + ↑U.m ^ 2 / δ * U.vertexInner s s <
+                ε * U.joinedFoldHorizontalEnergy fminus fplus + ↑U.m ^ 2 / ε * U.vertexInner s s
+'SquareIce.CellGrid.Rect.joinedFold_no_positive_absorption_minimizer_of_horizontalEnergy_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+joinedFold_absorption_eq_zero_of_both_zero : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  U.joinedFoldHorizontalEnergy fminus fplus = 0 →
+    U.vertexInner s s = 0 →
+      ∀ (ε : ℝ), ε * U.joinedFoldHorizontalEnergy fminus fplus + ↑U.m ^ 2 / ε * U.vertexInner s s = 0
+'SquareIce.CellGrid.Rect.joinedFold_absorption_eq_zero_of_both_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_optClient_mean_corner : rect22.joinedFoldMean SquareIce.CellGrid.Rect.optClientMinus✝
+    SquareIce.CellGrid.Rect.optClientPlus✝ corner22 =
+  3
+'SquareIce.CellGrid.Rect.rect22_optClient_mean_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_optClient_difference_center : rect22.joinedFoldDifference SquareIce.CellGrid.Rect.optClientMinus✝
+    SquareIce.CellGrid.Rect.optClientPlus✝ center22 =
+  -2
+'SquareIce.CellGrid.Rect.rect22_optClient_difference_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_optClient_responseDifference : rect22.vertexInner SquareIce.CellGrid.Rect.optClientMinus✝
+      SquareIce.CellGrid.Rect.optClientSource✝ -
+    rect22.vertexInner SquareIce.CellGrid.Rect.optClientPlus✝ SquareIce.CellGrid.Rect.optClientSource✝ =
+  -1
+'SquareIce.CellGrid.Rect.rect22_optClient_responseDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_optClient_sourceNorm : rect22.vertexInner SquareIce.CellGrid.Rect.optClientSource✝
+    SquareIce.CellGrid.Rect.optClientSource✝ =
+  1 / 4
+'SquareIce.CellGrid.Rect.rect22_optClient_sourceNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_optClient_horizontalEnergy : rect22.joinedFoldHorizontalEnergy SquareIce.CellGrid.Rect.optClientMinus✝
+    SquareIce.CellGrid.Rect.optClientPlus✝ =
+  2
+'SquareIce.CellGrid.Rect.rect22_optClient_horizontalEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_optClient_verticalEnergy : rect22.joinedFoldVerticalEnergy SquareIce.CellGrid.Rect.optClientMinus✝
+    SquareIce.CellGrid.Rect.optClientPlus✝ =
+  2
+'SquareIce.CellGrid.Rect.rect22_optClient_verticalEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_optClient_fullEnergy : rect22.edgeInner
+    (rect22.gradient
+      (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.optClientMinus✝ SquareIce.CellGrid.Rect.optClientPlus✝))
+    (rect22.gradient
+      (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.optClientMinus✝ SquareIce.CellGrid.Rect.optClientPlus✝)) =
+  4
+'SquareIce.CellGrid.Rect.rect22_optClient_fullEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_optClient_horizontalEnergy_pos : 0 <
+  rect22.joinedFoldHorizontalEnergy SquareIce.CellGrid.Rect.optClientMinus✝ SquareIce.CellGrid.Rect.optClientPlus✝
+'SquareIce.CellGrid.Rect.rect22_optClient_horizontalEnergy_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_optClient_sourceNorm_pos : 0 <
+  rect22.vertexInner SquareIce.CellGrid.Rect.optClientSource✝ SquareIce.CellGrid.Rect.optClientSource✝
+'SquareIce.CellGrid.Rect.rect22_optClient_sourceNorm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_optClient_optimalEpsilon : rect22.joinedFoldOptimalEpsilon SquareIce.CellGrid.Rect.optClientMinus✝
+    SquareIce.CellGrid.Rect.optClientPlus✝ SquareIce.CellGrid.Rect.optClientSource✝ =
+  1 / √2
+'SquareIce.CellGrid.Rect.rect22_optClient_optimalEpsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_optClient_optimalDualValue : rect22.joinedFoldOptimalDualValue SquareIce.CellGrid.Rect.optClientMinus✝
+    SquareIce.CellGrid.Rect.optClientPlus✝ SquareIce.CellGrid.Rect.optClientSource✝ =
+  2 * √2
+'SquareIce.CellGrid.Rect.rect22_optClient_optimalDualValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_optClient_optimized_response_bound : |rect22.vertexInner SquareIce.CellGrid.Rect.optClientMinus✝
+        SquareIce.CellGrid.Rect.optClientSource✝ -
+      rect22.vertexInner SquareIce.CellGrid.Rect.optClientPlus✝ SquareIce.CellGrid.Rect.optClientSource✝| ≤
+  2 * √2
+'SquareIce.CellGrid.Rect.rect22_optClient_optimized_response_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_optClient_corrected_at_half : 1 / 2 *
+      rect22.joinedFoldHorizontalEnergy SquareIce.CellGrid.Rect.optClientMinus✝ SquareIce.CellGrid.Rect.optClientPlus✝ +
+    2 ^ 2 / (1 / 2) *
+      rect22.vertexInner SquareIce.CellGrid.Rect.optClientSource✝ SquareIce.CellGrid.Rect.optClientSource✝ =
+  3
+'SquareIce.CellGrid.Rect.rect22_optClient_corrected_at_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_optClient_uncorrected_at_half : 1 / 2 *
+      rect22.edgeInner
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.optClientMinus✝ SquareIce.CellGrid.Rect.optClientPlus✝))
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.optClientMinus✝
+            SquareIce.CellGrid.Rect.optClientPlus✝)) +
+    2 ^ 2 / (1 / 2) *
+      rect22.vertexInner SquareIce.CellGrid.Rect.optClientSource✝ SquareIce.CellGrid.Rect.optClientSource✝ =
+  4
+'SquareIce.CellGrid.Rect.rect22_optClient_uncorrected_at_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_optClient_optimal_lt_corrected_at_half : rect22.joinedFoldOptimalDualValue
+    SquareIce.CellGrid.Rect.optClientMinus✝ SquareIce.CellGrid.Rect.optClientPlus✝
+    SquareIce.CellGrid.Rect.optClientSource✝ <
+  3
+'SquareIce.CellGrid.Rect.rect22_optClient_optimal_lt_corrected_at_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_optClient_optimal_lt_uncorrected_at_half : rect22.joinedFoldOptimalDualValue
+    SquareIce.CellGrid.Rect.optClientMinus✝ SquareIce.CellGrid.Rect.optClientPlus✝
+    SquareIce.CellGrid.Rect.optClientSource✝ <
+  4
+'SquareIce.CellGrid.Rect.rect22_optClient_optimal_lt_uncorrected_at_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1072,3 +1072,40 @@ client-import failure is separately preserved and repaired only in audit
 packaging. Analytic DCHLRR, full Gibbs inputs, normalized brackets, changing-cell
 statistics, complete Moser/Sobolev, actual J1/FCLT/tightness and both principal
 targets remain open.
+
+**Status correction after Wave 91.** Six accepted `smww5e29d` directions and
+two independently reproduced late artifacts are integrated: **915 modules /
+659 audits / 844 aggregate imports**, **178 new declarations across 356
+per-module and integrated axiom groups**, **11,937 permitted axiom groups**,
+**43 axiom-free declarations**, **1,680 integrated probes** and **1,107
+artifacts**. Directions B and F abandoned without reports and are not counted
+as accepted solutions.
+
+Sector saturation under `T₂v=-v` gives two independent actual cutoff-two
+norm identities; centred height second moments equal raw moments by genuine
+reversal reindexing but preserve `PositiveLogTorusDCHLRRInput` and weak-cluster
+premises. Positive-endpoint response partitions give unweighted Cauchy limits,
+not mass-zero asymptotics. Boolean-fold refinements prove a vertical-corrected
+scalar optimum and an exact full-source/right-boundary dual; neither closes
+changing-cell Sobolev/Moser statistics. Two-stage retained-pair marginals and
+charged-fibre towers are finite PMF laws, not nested separated-region mixing.
+
+The complete fitted compensated square has arbitrary-range bounded optional
+sampling and fixed-horizon L1 UI only under explicit pointwise occupation and
+full projected-residue right continuity. No càdlàg modification, predictable
+normalized bracket or defect-negligibility theorem is supplied. Sharp separate-
+axis bounded suprema have equality clients and summable dyadic majorants, but
+no Aldous/tightness/corrector-removal result. Positive-log DCHLRR, Gibbs/DKKLM,
+spatial coupling, small-mass logarithmic response and both faithful targets
+remain open.
+
+The accepted directions contribute 135 direct and 135 integrated declarations;
+late F/B contribute 43 of each. Every accepted submission and both late
+artifacts were independently read and replayed. The intermediate D/H build
+was temporarily staged away to restore the clean baseline needed by the
+endpoint-tail reproducer and was then reintegrated; it is not the final gate.
+The authoritative full build and audit are [`BUILD_915.log`](BUILD_915.log) and
+[`verification/run-915.log`](verification/run-915.log), with hashes in
+`verification/run-915-checkpoint.sha256` and the 24-file source/audit manifest
+`verification/wave91-sources-and-audits.sha256`. See [`WAVE91.md`](WAVE91.md)
+for the exact statements, source scopes and late-artifact boundaries.

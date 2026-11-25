@@ -530,3 +530,28 @@ successful nested Ray–Spinka power-law mix. Weighted dual fold/source response
 have finer finite estimates but do not complete coefficient-128 recurrence,
 external Sobolev transport or Moser iteration. Conditional QIP, `qip` and
 `MainMomentStatement` remain open.
+
+## Wave 91 boundary update
+
+Explicitly centred zero-winding torus and full-plane second moments now equal
+raw second moments by reversal, and the positive-log DCHLRR premise transports
+to supplied weak clusters in that centred form. The analytic input remains a
+named hypothesis; balancedness is not zero winding and no DKKLM/Gibbs cluster
+has been selected. The nonzero two-torus/conditional calculations preserve the
+bounded-distance and conditional-fibre distinctions.
+
+The entire fitted compensated square admits arbitrary-range bounded optional
+sampling and fixed-horizon L1 UI **only under** its pointwise occupation and
+projected-residue right-continuity premises. The exact `K` right-continuity iff
+`P` right-continuity statement isolates, but does not discharge, the outstanding
+modification problem. AE occupation continuity has not been strengthened to an
+every-path or càdlàg version. Normalized predictable covariation and all-time
+UI/tightness remain open.
+
+Positive-mass endpoints now give unweighted response Cauchy limits, but not
+mass-zero asymptotics. Finite two-stage marginal laws do not give nested spatial
+mixing; fixed-cell scalar optimizations do not give changing-cell statistics;
+and cutoff-two/planar interval-supremum refinements do not give singular
+transference or tightness. Conditional QIP, literal `qip` and
+`MainMomentStatement` remain unproved. Directions B/F are integrated only as
+late independently reviewed artifacts, not accepted board solutions.
