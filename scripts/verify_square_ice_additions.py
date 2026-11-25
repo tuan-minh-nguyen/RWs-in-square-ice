@@ -683,6 +683,14 @@ AUDITS = [
     "SixVertexBothWindingTwoPointCovarianceAudit.lean",
     "ChangingFieldQuenchedMaximalJumpAudit.lean",
     "CorrectedNaturalOccupationAdaptationAudit.lean",
+    "SixVertexBothWindingConditionalReversalAudit.lean",
+    "MassiveResponseLowerContinuityAudit.lean",
+    "ChangingFieldRealPathMaxJumpAudit.lean",
+    "PhysicalCurrentResidueIntegratedControlAudit.lean",
+    "CellJoinedBoundaryResidualTranslationObstructionAudit.lean",
+    "SingularSheetRawPhaseDictionaryAudit.lean",
+    "CorrectedNaturalJointRawExitStoppedAudit.lean",
+    "CorrectedNaturalContinuousOccupationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

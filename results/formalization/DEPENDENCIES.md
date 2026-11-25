@@ -915,3 +915,41 @@ logs are [`BUILD_836.log`](BUILD_836.log) and
 [WAVE86.md](WAVE86.md) for exact boundaries and reproduction/source receipts;
 sharp statistics, residual smallness, nonzero-corrector reconstruction,
 small-mass response, tightness and both faithful targets remain open.
+
+**Status correction after Wave 87.** Seven accepted `smwvyv13q` directions and
+one separately reviewed late continuous-occupation artifact are integrated in
+**16 source modules / 8 new audits**, leaving **852 modules / 627 audits / 781
+aggregate imports**, **1,081 integrated probes**, **10,739 permitted axiom
+groups** and **1,044 artifacts**. The abandoned occupation direction is not
+counted as an eighth acceptance; the initially rejected residual successor is
+not integrated.
+
+The real vector now has arbitrary-range bounded sampling, stopped joint
+martingale and joint optional class DL on its literal raw natural filtration,
+with the exact factor-four Euclidean fourth-power budget. Continuous maximal
+jumps of the accelerated corrected path are exactly indexed by arrivals, with
+quenched tail and vanishing consequences. Current/residue integral absolute
+control preserves self/cross terms. Finite both-winding conditional reversal
+and positive-mass lower response continuity are proved. The translation
+obstruction preserves gradient source and bound while making the *majorant*
+gap unbounded, not the physical residual. Sharp cutoff raw/phase dictionaries
+and cutoff-one sector norm compatibility are proved but no untruncated norm
+approximation or general transference follows.
+
+Under explicit prefix reconstruction, genuine supergeometric dilation gives
+summable UniformLimit errors. The late artifact then selects a strongly
+adapted, almost-surely continuous occupation version AE-indistinguishable from
+the literal occupation at all times, with actual uniform convergence of the
+dilations. That does not discharge the square-ice reconstruction, natural
+strong predictability, product compensation or normalized covariation. Closed,
+unmerged TauCeti PR32745 is natively re-elaborated with full attribution and
+licence; its missing-document reproduction failure is retained separately.
+
+All accepted reproducers, the independently checked late work, the cache-
+assisted root build, all 627 audits and all 1,081 integrated probes passed. The
+remaining scans contain only `propext`, `Classical.choice` and `Quot.sound`.
+See [WAVE87.md](WAVE87.md), [`BUILD_852.log`](BUILD_852.log) and
+[`verification/run-852.log`](verification/run-852.log). Source pins, warning
+logs and the UniformLimit adaptation receipt are included. The principal
+moment, QIP, physical statistics, nonzero-corrector visibility, small-mass
+logarithmic response and normalized bracket remain open.

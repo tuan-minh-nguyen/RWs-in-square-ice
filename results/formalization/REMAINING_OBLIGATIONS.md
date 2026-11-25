@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **836 local modules / 619 registered audits / 765
-aggregate imports / 1,028 artifacts**. The complete combined scan uses only
+Current verified root: **852 local modules / 627 registered audits / 781
+aggregate imports / 1,044 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,10 +21,10 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
-- `WAVE86.md`, seven accepted native mechanisms and one abandoned residue
-  direction, with their exact conditional and bounded scopes, following
-  `WAVE85.md` and its seven accepted mechanisms plus separately reviewed late
-  conditional-defect artifact;
+- `WAVE87.md`, seven accepted native mechanisms and one separately reviewed
+  continuous-occupation artifact, with exact conditional and bounded scopes,
+  following `WAVE86.md` and its seven accepted mechanisms and abandoned
+  direction;
 - `PUBLIC_REUSE_PLAYBOOK.md`, source-level mechanism surveys. That document is
   a *review map*, not a list of missing assumptions to add.
 
@@ -97,6 +97,14 @@ Reusing them avoids the recurring error of re-proving them under a new name.
 | `CellJoinedBoundaryResidualShiftControl` | Exact S(2q)−b^(2q)−D(q)=2b^q(S(q)−b^q) controls but never deletes the residual. Coefficient 128 and every baseline/energy term survive. The nonconstant example has gap 62, not residual smallness or iteration. |
 | `SixVertexBothWindingTwoPointCovariance` and client | The six-state cylinder expectation yields explicitly centred covariances 1/3 and 2/3, transported through the actual Z6Vn/horizontal weight. These are finite nonconstant two-torus results, not asymptotic Gibbs covariances. |
 | `MassiveResponseEndpointWindow` | The nonmonotone Schur sandwich gives an endpoint-max response increment bound and arbitrary-mass coercive source/trace windows. This is a sharper finite-mass remainder, not a logarithmic response limit. |
+| `MassiveResponseLowerContinuity` | Arbitrary-mass coercivity gives lower-mass Iic/Iio continuity at each fixed positive endpoint for source and anisotropic trace. No zero-mass limit or small-mass log asymptotic follows. |
+| `ChangingFieldRealPathMaxJump` and client | The literal Whitt strict-left maximum jump of the accelerated corrected coordinate is exactly the square root of the finite arrival maximum. Quenched annealed summability gives common-event shifted jump tails and vanishing on the common event, without tightness. |
+| `PhysicalCurrentResidueIntegratedControl` and client | Positive-time integral absolute control of the full remaining-current occupation plus unfinished self/cross residue, with exact half outgoing density, L² self and Cauchy–Schwarz terms. Not conditional negligibility or an O-alone compensator. |
+| `CellJoinedBoundaryResidualTranslationObstruction` and client | Source-invariant common translation leaves the gradient and bound fixed but increases the residual-majorant gap by 8*area*b*c, so no source-dependent uniform cap exists. This comparison gap is not the physical residual itself. |
+| `SingularSheetRawPhaseDictionary` and client | Sharp finite cutoffs are exact augmented-translation sums. At cutoff one the sector norms match and the raw singleton gives a fixed lower bound sqrt2. No untruncated norm approximation or higher-cutoff compatibility follows. |
+| `CorrectedNaturalJointRawExitStopped` and client | The actual vector is progressive and has arbitrary bounded sampling/stopped martingale/joint optional class DL on the raw joint natural filtration. Its fourth-moment constant is exactly four from the Euclidean sum. Raw exits retain zero-corrector/constant drift reconstruction. |
+| `SixVertexBothWindingConditionalReversal` and client | Fixed-east conditional cylinders have mass 1/2, exact full reversal and conditional covariance 4/9 about conditional means. Horizontal Z6Vn weights and finite vertices are retained; no torus limit follows. |
+| `CorrectedNaturalContinuousOccupation` and client, `TauCetiUniformLimit` (late independently reviewed artifact) | Given explicit prefix reconstruction, supergeometric dilation gives exact summable UniformLimit errors. The selection is strongly adapted and AE continuous, AE identifies the literal occupation at all times, and is a uniform limit of genuine approximants. Not unconditional reconstruction, strong predictability or covariation. |
 | `ContinuousCorrectedCountablePathMaxFourth` | The refined real iSup equals the actual corrected-path maximum over every t≤T and has the same terminal fourth budget with no cardinal factor, including T=0. No all-time maximum or tightness follows. |
 | `NaturalPhysicalOccupationCandidate` | The actual diagonal physical occupation has exact continuous monotone local variation and energy-cap increment bounds; realPathMaxJump=0 on every fibre. It does not prove strong predictability or the product-minus-occupation martingale property. |
 | `CellJoinedBoundaryResidualRecursion` | Common nonzero boundary defects have left-anchor and successor recurrences retaining the 128 coefficient and 2A boundary residual. Residual smallness, physical minimizing pairs and full Moser/statistical iteration remain open. |
@@ -354,15 +362,18 @@ all other sides honestly retained. Each is part of O4, not its completion.
 ### O5 — Actual continuous-natural predictable covariation and normalized convergence
 
 **Status: arbitrary corrected-natural stopping times give a stopped-process
-martingale at deterministic observation times and genuine fixed-horizon
-optional class-DL families indexed by all random optional times. On the larger
-completed-arrival filtration, the stopped square/holding difference is also a
-real-time martingale, retaining remaining-current occupation and the full
-unfinished self/cross residue. Explicit prefix reconstruction produces a
-natural-adapted occupation version; exact literal occupation adaptation still
-requires that reconstruction and natural null completion, neither of which has
-been established for the square-ice model. The all-real-time predictable
-covariation family and normalized convergence remain open.**
+martingale and genuine fixed-horizon optional class-DL families. The actual
+joint corrected vector now also has arbitrary bounded sampling, a stopped
+joint martingale on its raw natural filtration, factor-four fourth-moment
+control and joint optional class DL. On completed arrivals, the stopped
+square/holding difference is a martingale, with integrated absolute control,
+not conditional negligibility, of remaining-current occupation and unfinished
+residue. Explicit prefix reconstruction, genuine supergeometric dilation and
+the uniform-limit mechanism now yield a strongly adapted continuous occupation
+version which is AE-indistinguishable from the literal continuous occupation.
+The actual model-level reconstruction and unconditional natural strong
+predictability are still open, as are the product compensator, full normalized
+predictable covariation and bracket convergence.**
 
 Exact required object: `B` in
 `CorrectedPredictableCovariationCondition` with, for every `n,i,j`:

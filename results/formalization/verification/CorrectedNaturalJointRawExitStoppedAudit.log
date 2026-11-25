@@ -1,0 +1,263 @@
+continuousWithinAt_realizedCorrectedVectorProcess_Ici_jointExit : ∀ (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (z : RealTimeCountDeconditioning.QuenchedSpace) (t : NNReal),
+  ContinuousWithinAt (fun s => ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s z) (Set.Ici t) t
+isStronglyProgressive_realizedCorrectedVectorProcess_jointExit : ∀ (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice),
+  MeasureTheory.IsStronglyProgressive (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+    (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start)
+stoppedValue_realizedCorrectedVectorProcess_ae_eq_condExp_jointExit : ∀ (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {τ : RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal}
+  (hτ : MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ)
+  {T : NNReal},
+  (∀ (z : RealTimeCountDeconditioning.QuenchedSpace), τ z ≤ ↑T) →
+    MeasureTheory.stoppedValue (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start)
+        τ =ᵐ[independentQuenchedLaw ω start]
+      (independentQuenchedLaw ω start)[ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start T |
+        hτ.measurableSpace]
+stoppedValue_realizedCorrectedVectorProcess_ae_eq_condExp_stoppedValue_jointExit : ∀ (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {σ τ : RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal}
+  (hσ : MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) σ),
+  MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ →
+    σ ≤ τ →
+      ∀ {T : NNReal},
+        (∀ (z : RealTimeCountDeconditioning.QuenchedSpace), τ z ≤ ↑T) →
+          MeasureTheory.stoppedValue (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start)
+              σ =ᵐ[independentQuenchedLaw ω start]
+            (independentQuenchedLaw ω
+                start)[MeasureTheory.stoppedValue (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start)
+                τ |
+              hσ.measurableSpace]
+martingale_stoppedProcess_realizedCorrectedVectorProcess_jointExit : ∀ (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {τ : RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ →
+    MeasureTheory.Martingale
+      (MeasureTheory.stoppedProcess (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start) τ)
+      (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) (independentQuenchedLaw ω start)
+stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_jointExit : ∀ (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {σ τ : RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal} {T : NNReal},
+  (∀ (z : RealTimeCountDeconditioning.QuenchedSpace), σ z ≤ ↑T) →
+    ∀ (z : RealTimeCountDeconditioning.QuenchedSpace),
+      MeasureTheory.stoppedValue
+          (MeasureTheory.stoppedProcess (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start) τ) σ z =
+        MeasureTheory.stoppedValue (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start)
+          (fun z => min (σ z) (τ z)) z
+JointCorrectedNaturalBoundedStoppingTime : BoundedObservable → Environment → InfiniteVolume.Lattice → NNReal → Type
+aestronglyMeasurable_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_jointExit : ∀ (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {σ τ : RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) σ →
+    MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ →
+      ∀ {T : NNReal},
+        (∀ (z : RealTimeCountDeconditioning.QuenchedSpace), σ z ≤ ↑T) →
+          MeasureTheory.AEStronglyMeasurable
+            (MeasureTheory.stoppedValue
+              (MeasureTheory.stoppedProcess (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start) τ) σ)
+            (independentQuenchedLaw ω start)
+norm_stoppedValue_realizedCorrectedVectorProcess_pow_four_le_jointExit : ∀ (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {τ : RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal} {T : NNReal},
+  (∀ (z : RealTimeCountDeconditioning.QuenchedSpace), τ z ≤ ↑T) →
+    ∀ (z : RealTimeCountDeconditioning.QuenchedSpace),
+      ‖MeasureTheory.stoppedValue (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start) τ z‖ ^ 4 ≤
+        4 * ContinuousNaturalFiltration.continuousCorrectedTerminalFourthMajorant F T z
+norm_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_pow_four_le_jointExit : ∀ (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {σ τ : RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal}
+  {T : NNReal},
+  (∀ (z : RealTimeCountDeconditioning.QuenchedSpace), σ z ≤ ↑T) →
+    ∀ (z : RealTimeCountDeconditioning.QuenchedSpace),
+      ‖MeasureTheory.stoppedValue
+              (MeasureTheory.stoppedProcess (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start) τ) σ
+              z‖ ^
+          4 ≤
+        4 * ContinuousNaturalFiltration.continuousCorrectedTerminalFourthMajorant F T z
+integrable_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_fourth_jointExit : ∀ (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {σ τ : RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) σ →
+    MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ →
+      ∀ {T : NNReal},
+        (∀ (z : RealTimeCountDeconditioning.QuenchedSpace), σ z ≤ ↑T) →
+          MeasureTheory.Integrable
+            (fun z =>
+              ‖MeasureTheory.stoppedValue
+                    (MeasureTheory.stoppedProcess (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start)
+                      τ)
+                    σ z‖ ^
+                4)
+            (independentQuenchedLaw ω start)
+integral_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_fourth_le_jointExit : ∀ (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {σ τ : RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) σ →
+    MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ →
+      ∀ {T : NNReal},
+        (∀ (z : RealTimeCountDeconditioning.QuenchedSpace), σ z ≤ ↑T) →
+          ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+              ‖MeasureTheory.stoppedValue
+                    (MeasureTheory.stoppedProcess (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start)
+                      τ)
+                    σ z‖ ^
+                4 ∂independentQuenchedLaw ω start ≤
+            4 * ContinuousNaturalFiltration.continuousCorrectedFourthMomentBudget F T
+uniformIntegrable_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_jointExit : ∀ (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {τ : RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ →
+    ∀ (T : NNReal),
+      MeasureTheory.UniformIntegrable
+        (fun σ z =>
+          MeasureTheory.stoppedValue
+            (MeasureTheory.stoppedProcess (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start) τ) (↑σ)
+            z)
+        1 (independentQuenchedLaw ω start)
+martingale_stoppedProcess_realizedCorrectedVectorProcess_jointExit_and_classDL : ∀ (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {τ : RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ →
+    ∀ (T : NNReal),
+      MeasureTheory.Martingale
+          (MeasureTheory.stoppedProcess (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start) τ)
+          (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) (independentQuenchedLaw ω start) ∧
+        MeasureTheory.UniformIntegrable
+          (fun σ z =>
+            MeasureTheory.stoppedValue
+              (MeasureTheory.stoppedProcess (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start) τ)
+              (↑σ) z)
+          1 (independentQuenchedLaw ω start)
+@martingale_stoppedProcess_realizedCorrectedVectorProcess_rawExit_jointExit : ∀ {a : ℝ},
+  0 < a →
+    ∀ (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) (v : InfiniteVolume.Axis → ℂ),
+      CorrectedNaturalRawExitVisibility.ZeroCorrectorConstantDriftReconstruction F ω start v →
+        MeasureTheory.Martingale
+          (MeasureTheory.stoppedProcess (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start)
+            (rawFirstExitRealTime a start))
+          (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) (independentQuenchedLaw ω start)
+@stoppedValue_realizedCorrectedVectorProcess_rawExitCap_ae_eq_condExp_jointExit : ∀ {a : ℝ} (ha : 0 < a)
+  (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) (v : InfiniteVolume.Axis → ℂ)
+  (h : CorrectedNaturalRawExitVisibility.ZeroCorrectorConstantDriftReconstruction F ω start v) (T : NNReal),
+  have τ := fun z => min (rawFirstExitRealTime a start z) ↑T;
+  MeasureTheory.stoppedValue (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start)
+      τ =ᵐ[independentQuenchedLaw ω start]
+    (independentQuenchedLaw ω start)[ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start T |
+      ⋯.measurableSpace]
+@uniformIntegrable_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_rawExit_jointExit : ∀ {a : ℝ},
+  0 < a →
+    ∀ (F : BoundedObservable) (ω : Environment) (start : InfiniteVolume.Lattice) (v : InfiniteVolume.Axis → ℂ),
+      CorrectedNaturalRawExitVisibility.ZeroCorrectorConstantDriftReconstruction F ω start v →
+        ∀ (T : NNReal),
+          MeasureTheory.UniformIntegrable
+            (fun σ z =>
+              MeasureTheory.stoppedValue
+                (MeasureTheory.stoppedProcess (ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start)
+                  (rawFirstExitRealTime a start))
+                (↑σ) z)
+            1 (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.continuousWithinAt_realizedCorrectedVectorProcess_Ici_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.isStronglyProgressive_realizedCorrectedVectorProcess_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.stoppedValue_realizedCorrectedVectorProcess_ae_eq_condExp_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.stoppedValue_realizedCorrectedVectorProcess_ae_eq_condExp_stoppedValue_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.martingale_stoppedProcess_realizedCorrectedVectorProcess_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.JointCorrectedNaturalBoundedStoppingTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.aestronglyMeasurable_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.norm_stoppedValue_realizedCorrectedVectorProcess_pow_four_le_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.norm_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_pow_four_le_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.integrable_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_fourth_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.integral_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_fourth_le_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.uniformIntegrable_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.martingale_stoppedProcess_realizedCorrectedVectorProcess_jointExit_and_classDL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.martingale_stoppedProcess_realizedCorrectedVectorProcess_rawExit_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.stoppedValue_realizedCorrectedVectorProcess_rawExitCap_ae_eq_condExp_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStopped.uniformIntegrable_stoppedValue_stoppedProcess_realizedCorrectedVectorProcess_rawExit_jointExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@diagonal_zeroCorrector_rawExit_jointStoppedMartingale : ∀ {a : ℝ},
+  0 < a →
+    ∀ (start : InfiniteVolume.Lattice),
+      MeasureTheory.Martingale
+        (MeasureTheory.stoppedProcess
+          (ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+            CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+            CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+          (rawFirstExitRealTime a start))
+        (ContinuousNaturalFiltration.jointCorrectedNaturalFiltration
+          CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+          CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+        (independentQuenchedLaw CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+@diagonal_zeroCorrector_rawExitCap_optionalSampling : ∀ {a : ℝ} (ha : 0 < a) (start : InfiniteVolume.Lattice)
+  (T : NNReal),
+  have τ := fun z => min (rawFirstExitRealTime a start z) ↑T;
+  MeasureTheory.stoppedValue
+      (ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+        CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+        CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+      τ =ᵐ[independentQuenchedLaw CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start]
+    (independentQuenchedLaw CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+        start)[ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+        CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+        CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start T |
+      ⋯.measurableSpace]
+@diagonal_zeroCorrector_rawExit_optionalClassDL : ∀ {a : ℝ},
+  0 < a →
+    ∀ (start : InfiniteVolume.Lattice) (T : NNReal),
+      MeasureTheory.UniformIntegrable
+        (fun σ z =>
+          MeasureTheory.stoppedValue
+            (MeasureTheory.stoppedProcess
+              (ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+                CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+              (rawFirstExitRealTime a start))
+            (↑σ) z)
+        1 (independentQuenchedLaw CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+@diagonal_zeroCorrector_rawExitCap_fourthBudget : ∀ {a : ℝ},
+  0 < a →
+    ∀ (start : InfiniteVolume.Lattice) (T : NNReal),
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+          ‖MeasureTheory.stoppedValue
+                (ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+                  CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                  CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+                (fun z => min (rawFirstExitRealTime a start z) ↑T) z‖ ^
+            4 ∂independentQuenchedLaw CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start ≤
+        4 *
+          ContinuousNaturalFiltration.continuousCorrectedFourthMomentBudget
+            CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable T
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStoppedClient.diagonal_zeroCorrector_rawExit_jointStoppedMartingale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStoppedClient.diagonal_zeroCorrector_rawExitCap_optionalSampling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStoppedClient.diagonal_zeroCorrector_rawExit_optionalClassDL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointRawExitStoppedClient.diagonal_zeroCorrector_rawExitCap_fourthBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
