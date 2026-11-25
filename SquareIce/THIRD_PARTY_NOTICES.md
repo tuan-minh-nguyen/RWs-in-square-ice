@@ -44,3 +44,26 @@ unmerged; these are source-level ports, not a claim about its base branch or
 upstream proofs of square-ice theorems. All square-ice filtrations, moment
 estimates and path/right-continuity evidential steps are native root arguments.
 No foreign compiled artifacts or toolchain dependencies were added.
+
+# Additional Wave 78 source-level adaptation
+
+`Probability/CorrectedArrivalJumpDictionary.lean` natively re-elaborates the
+finite-window monotone-arrival enumeration mechanism reviewed in
+`LevyStochCalc/Poisson/JumpTimes.lean` from
+<https://github.com/cgarryZA/LevyStochCalc>, immutable commit
+`59d2f3a8da3b6bb807e595b26721177099622dc3`, source SHA-256
+`9d24dfeaafaa38933c5271462af30abcfeb5c6588bbdc888a0e1ed39c9087466`.
+Copyright Christian Garry, Apache License 2.0, upstream toolchain 4.32.0.
+The source header preserves that attribution. The choice-free `Fin` indexing,
+all count/window arithmetic and the complete corrected-path discontinuity
+results were elaborated here under 4.33.1. No upstream compiled artifact,
+stopping conclusion or spatial-future independence theorem was imported.
+
+The same repository's cadlag-jump, finite-jump-sum and modified-martingale
+bodies, and `chenle02/LeanLevy/Processes/Cadlag.lean` at commit
+`7e73fd9b23ad52956ec2756a815889a783131ce4` (MIT, LeanLevy Contributors,
+Lean 4.32.0), were inspection-only for this wave. No code was copied from the
+MIT file and no uniform-limit or filtration-right-continuity premise was
+inferred from it. The seven other new modules and the late corrected-
+right-continuity artifact use the native root and pinned Mathlib arguments
+described in their source comments and `results/formalization/WAVE78.md`.

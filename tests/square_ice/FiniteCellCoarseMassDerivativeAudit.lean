@@ -1,0 +1,13 @@
+import SquareIce.Analysis.FiniteCellCoarseMassDerivative
+
+set_option pp.universes true
+set_option pp.fullNames true
+
+#check @SquareIce.FiniteCell.MassDerivative.coarseQuadraticAtUnitExtension
+#print axioms SquareIce.FiniteCell.MassDerivative.coarseQuadraticAtUnitExtension
+
+#check @SquareIce.FiniteCell.MassDerivative.hasDerivAt_coarseQuadraticAtUnitExtension
+#print axioms SquareIce.FiniteCell.MassDerivative.hasDerivAt_coarseQuadraticAtUnitExtension
+
+#check @SquareIce.FiniteCell.MassDerivative.hasDerivAt_grid_coarseQuadraticAtUnitExtension
+#print axioms SquareIce.FiniteCell.MassDerivative.hasDerivAt_grid_coarseQuadraticAtUnitExtension

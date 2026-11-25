@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 77 scope has 754 modules and 550 registered audits. Status
+The current Wave 78 scope has 762 modules and 558 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -244,3 +244,19 @@ retains its source hypotheses and is not Moser or focal-slit response. Adaptive
 centre/east laws are conditioned on the four-pair good event only. Realized
 finite disjoint-Ioc laws extend to the quenched product, not to spatial restart.
 Full output/mixing, physical response, tightness and literal targets remain open.
+
+## Native Wave 78 boundaries
+
+Measurable finite-grid paths and an exact corrected arrival/discontinuity
+dictionary remove specific measurability subproblems but do not prove the
+mesh-to-J1 limit or general positive-time `hpath`. The scalar in-measure/L2
+right-continuity and deterministic-cutoff L2-sup controls are not a joint-
+natural filtration modification, normalized bracket, pathwise-uniform or
+tightness result. The finite-cell two-step recurrence and unit-mass coarse
+derivative do not supply full Moser iteration, slit smallness, scale statistics
+or the small-mass response law. Terminal clipped-product convergence is not
+unbounded covariance convergence; the latter retains explicit product UI or
+fourth-moment hypotheses. The full interior output law stays on its normalized
+four-pair event and is not separated-region coupling or Ray–Spinka global
+mixing. Consequently every external and native row above retains its
+incomplete status; no new premise has been silently discharged or imported.

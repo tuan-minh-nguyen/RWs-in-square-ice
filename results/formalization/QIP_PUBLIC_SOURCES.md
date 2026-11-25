@@ -909,3 +909,56 @@ finite-large-jump source comment. No foreign package, compiled artifact,
 Mathlib upgrade or new external premise was introduced. The integrated root
 build and 550-audit check, not external declarations by name, establish the
 bounded declarations listed in `WAVE77.md`.
+
+## Wave 78 — pre-board GitHub search and exact bodies (applied 2026-11-25)
+
+The pre-wave coordinator review is `.scratch/public-review/WAVE78_SOURCES.md`.
+It was performed before `smwvjv4at` and was followed by complete source reads,
+not merely repository suggestions. Head commits and hashes below were measured
+from the actual preserved text. Use under the newer Lean 4.32 toolchains is
+inspection/re-elaboration only; the root's 4.33.1 and pinned Mathlib remained
+unchanged, and no upstream artifacts entered the build.
+
+### Christian Garry / `cgarryZA/LevyStochCalc`
+
+- Immutable commit: `59d2f3a8da3b6bb807e595b26721177099622dc3`.
+- Licence: Apache-2.0, Christian Garry; toolchain Lean 4.32.0.
+- `LevyStochCalc/Analysis/CadlagJumps.lean`, SHA-256
+  `80aefd60764dd9d5d1edc2042e881dfba15df50b6dd452520e9938b2233a6eae`.
+  Inspected in full: isolating radii, countable left-jump sets and AE
+  left-limit equality. Inspection only; no positive-time hpath supplied.
+- `LevyStochCalc/Poisson/JumpTimes.lean`, SHA-256
+  `9d24dfeaafaa38933c5271462af30abcfeb5c6588bbdc888a0e1ed39c9087466`.
+  Inspected in full: rational-measurable events, arrival stopping times and
+  finite-window monotone enumeration. The finite-window mechanism was
+  **natively re-elaborated** in the choice-free `JumpClock.arrivalIocEnum`
+  dictionary and credited in the source header and `THIRD_PARTY_NOTICES.md`.
+  No spatial-future/filtration stopping result is imported.
+- `LevyStochCalc/Martingale/CadlagModification.lean`, SHA-256
+  `9d2309b42ae13c80802f46963122cc59aab44a494e88de6a1acac55c8d569b12`.
+  Inspected in full. Its right-continuous-filtration hypothesis and
+  in-measure/L2 requirements were kept explicit. The new square-ice
+  right-continuity results do not discharge the filtration gate.
+- `LevyStochCalc/Analysis/FiniteJumpSum.lean`, SHA-256
+  `e4c5d9b2a40d1c3a2def02b6083a9253cd81271da87ec450118d2d3350dd532d`.
+  Inspected in full, inspection-only: finite jump sums and dyadic Riemann-sum
+  mechanisms. No actual J1 or independent-future limit follows.
+
+Selected files contained no scanned forbidden proof placeholder. This does
+not imply completeness of the whole external repository or compatibility with
+the root's pinned Lean dependencies.
+
+### LeanLevy contributors / `chenle02/LeanLevy`
+
+- Immutable commit: `7e73fd9b23ad52956ec2756a815889a783131ce4`.
+- Licence: **MIT**, LeanLevy Contributors; toolchain Lean 4.32.0.
+- Exact complete body: `LeanLevy/Processes/Cadlag.lean`, SHA-256
+  `2f3a92745aa8e09fd326b014d6bdcc1d46af37273d9262269e91834236e1cee6`.
+- Scope: Nat-valued left limits, right-continuous step indicators, admission of
+  locally uniform cadlag limits and NNReal composition. Inspection-only here;
+  no actual mesh-to-J1 limit or strong-measurability result is claimed. No code
+  from this MIT file was embedded, and no licence was replaced by Apache text.
+
+The older Remy/TauCeti/Percolation boundaries in the Wave 77 receipt still
+apply. Statements proved in native root sources are Lean-checked results;
+these external bodies do not discharge any remaining QIP or main-target input.

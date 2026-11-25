@@ -1,0 +1,81 @@
+SquareIce.RaySpinka.OriginalDiamondInterior : Type
+'SquareIce.RaySpinka.OriginalDiamondInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondInteriorCentre : SquareIce.RaySpinka.OriginalDiamondInterior
+'SquareIce.RaySpinka.originalDiamondInteriorCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondInteriorEast : SquareIce.RaySpinka.OriginalDiamondInterior
+'SquareIce.RaySpinka.originalDiamondInteriorEast' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondSplicedFirstVector : Unit ×
+    SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel →
+  SquareIce.RaySpinka.OriginalDiamondInterior → ℤ
+'SquareIce.RaySpinka.originalDiamondSplicedFirstVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodPlusVector : SquareIce.RaySpinka.OriginalDiamondInterior → ℤ
+'SquareIce.RaySpinka.originalDiamondGoodPlusVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodMinusVector : SquareIce.RaySpinka.OriginalDiamondInterior → ℤ
+'SquareIce.RaySpinka.originalDiamondGoodMinusVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondVectorCentre : (SquareIce.RaySpinka.OriginalDiamondInterior → ℤ) → ℤ
+'SquareIce.RaySpinka.originalDiamondVectorCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondVectorEast : (SquareIce.RaySpinka.OriginalDiamondInterior → ℤ) → ℤ
+'SquareIce.RaySpinka.originalDiamondVectorEast' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondVectorCentreEast : (SquareIce.RaySpinka.OriginalDiamondInterior → ℤ) → ℤ × ℤ
+'SquareIce.RaySpinka.originalDiamondVectorCentreEast' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondSplicedFirstVector_of_good : ∀ q ∈ SquareIce.RaySpinka.originalDiamondGoodEvent,
+  SquareIce.RaySpinka.originalDiamondSplicedFirstVector q = fun z => SquareIce.RaySpinka.diamondSampledHeight q.2.2 ↑z
+'SquareIce.RaySpinka.originalDiamondSplicedFirstVector_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodVectorLaw : PMF (SquareIce.RaySpinka.OriginalDiamondInterior → ℤ)
+'SquareIce.RaySpinka.originalDiamondGoodVectorLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodVectorLaw_apply : ∀ (v : SquareIce.RaySpinka.OriginalDiamondInterior → ℤ),
+  SquareIce.RaySpinka.originalDiamondGoodVectorLaw v =
+    (if v = SquareIce.RaySpinka.originalDiamondGoodPlusVector then 1 / 2 else 0) +
+      if v = SquareIce.RaySpinka.originalDiamondGoodMinusVector then 1 / 2 else 0
+'SquareIce.RaySpinka.originalDiamondGoodVectorLaw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedFirstVector : PMF.map
+    SquareIce.RaySpinka.originalDiamondSplicedFirstVector SquareIce.RaySpinka.originalDiamondGoodPairLaw =
+  SquareIce.RaySpinka.originalDiamondGoodVectorLaw
+'SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedFirstVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.originalDiamondSplicedFirstVector_centre : ∀
+  (q :
+    Unit ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+        SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel),
+  SquareIce.RaySpinka.originalDiamondVectorCentre (SquareIce.RaySpinka.originalDiamondSplicedFirstVector q) =
+    SquareIce.RaySpinka.originalDiamondSplicedCentre q
+'SquareIce.RaySpinka.originalDiamondSplicedFirstVector_centre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.originalDiamondSplicedFirstVector_east : ∀
+  (q :
+    Unit ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+        SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel),
+  SquareIce.RaySpinka.originalDiamondVectorEast (SquareIce.RaySpinka.originalDiamondSplicedFirstVector q) =
+    SquareIce.RaySpinka.originalDiamondSplicedEast q
+'SquareIce.RaySpinka.originalDiamondSplicedFirstVector_east' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondSplicedFirstVector_centreEast : ∀
+  (q :
+    Unit ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+        SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel),
+  SquareIce.RaySpinka.originalDiamondVectorCentreEast (SquareIce.RaySpinka.originalDiamondSplicedFirstVector q) =
+    SquareIce.RaySpinka.originalDiamondSplicedCentreEast q
+'SquareIce.RaySpinka.originalDiamondSplicedFirstVector_centreEast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_centre : PMF.map SquareIce.RaySpinka.originalDiamondVectorCentre
+    SquareIce.RaySpinka.originalDiamondGoodVectorLaw =
+  SquareIce.RaySpinka.originalDiamondGoodCentreLaw
+'SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_east : PMF.map SquareIce.RaySpinka.originalDiamondVectorEast
+    SquareIce.RaySpinka.originalDiamondGoodVectorLaw =
+  SquareIce.RaySpinka.originalDiamondGoodEastLaw
+'SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_east' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_centreEast : PMF.map
+    SquareIce.RaySpinka.originalDiamondVectorCentreEast SquareIce.RaySpinka.originalDiamondGoodVectorLaw =
+  SquareIce.RaySpinka.originalDiamondGoodCentreEastLaw
+'SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_centreEast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,40 @@
+import SquareIce.Probability.RaySpinkaAdaptiveOriginalGoodFullVector
+
+#check @SquareIce.RaySpinka.OriginalDiamondInterior
+#print axioms SquareIce.RaySpinka.OriginalDiamondInterior
+#check @SquareIce.RaySpinka.originalDiamondInteriorCentre
+#print axioms SquareIce.RaySpinka.originalDiamondInteriorCentre
+#check @SquareIce.RaySpinka.originalDiamondInteriorEast
+#print axioms SquareIce.RaySpinka.originalDiamondInteriorEast
+#check @SquareIce.RaySpinka.originalDiamondSplicedFirstVector
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedFirstVector
+#check @SquareIce.RaySpinka.originalDiamondGoodPlusVector
+#print axioms SquareIce.RaySpinka.originalDiamondGoodPlusVector
+#check @SquareIce.RaySpinka.originalDiamondGoodMinusVector
+#print axioms SquareIce.RaySpinka.originalDiamondGoodMinusVector
+#check @SquareIce.RaySpinka.originalDiamondVectorCentre
+#print axioms SquareIce.RaySpinka.originalDiamondVectorCentre
+#check @SquareIce.RaySpinka.originalDiamondVectorEast
+#print axioms SquareIce.RaySpinka.originalDiamondVectorEast
+#check @SquareIce.RaySpinka.originalDiamondVectorCentreEast
+#print axioms SquareIce.RaySpinka.originalDiamondVectorCentreEast
+#check @SquareIce.RaySpinka.originalDiamondSplicedFirstVector_of_good
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedFirstVector_of_good
+#check @SquareIce.RaySpinka.originalDiamondGoodVectorLaw
+#print axioms SquareIce.RaySpinka.originalDiamondGoodVectorLaw
+#check @SquareIce.RaySpinka.originalDiamondGoodVectorLaw_apply
+#print axioms SquareIce.RaySpinka.originalDiamondGoodVectorLaw_apply
+#check @SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedFirstVector
+#print axioms SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedFirstVector
+#check @SquareIce.RaySpinka.originalDiamondSplicedFirstVector_centre
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedFirstVector_centre
+#check @SquareIce.RaySpinka.originalDiamondSplicedFirstVector_east
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedFirstVector_east
+#check @SquareIce.RaySpinka.originalDiamondSplicedFirstVector_centreEast
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedFirstVector_centreEast
+#check @SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_centre
+#print axioms SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_centre
+#check @SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_east
+#print axioms SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_east
+#check @SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_centreEast
+#print axioms SquareIce.RaySpinka.originalDiamondGoodVectorLaw_map_centreEast

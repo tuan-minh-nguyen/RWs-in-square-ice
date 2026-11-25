@@ -14,16 +14,20 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **754 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 550 audit files**, with **683 unique aggregate imports**. All
+The current checked scope is **762 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 558 audit files**, with **691 unique aggregate imports**. All
 audited declarations use only the expected `propext`, `Classical.choice`, and
-`Quot.sound` axioms. Wave 77 adds eight source modules and eight audit files,
-covering **48 declarations**. They provide finite realized-count product laws,
-continuous-time maximal L², grid Cauchy–Schwarz bounds, annealed endpoint
-convergence, infinite weighted radius moments, a joined-cell energy recurrence,
-finite large-jump geometry and the coupled original centre/east output law.
-Their bounded scopes are in [`results/formalization/WAVE77.md`](results/formalization/WAVE77.md),
-following [`results/formalization/WAVE76.md`](results/formalization/WAVE76.md).
+`Quot.sound` axioms. Wave 78 integrates eight source modules and eight audit
+files, covering **68 declarations**. They provide measurable finite-grid J1
+step paths, an exact corrected arrival/discontinuity dictionary, scalar
+right-continuity and deterministic-cutoff L2-sup estimates, a two-step cell
+defect recurrence, the genuine unit-mass coarse derivative, clipped and
+conditional-uniformly-integrable terminal moments, and the full interior
+output-vector law on the four-pair good event. Seven fragments were accepted
+by the swarm; the corrected right-continuity artifact was instead independently
+reviewed after its direction ended without submission. Their bounded scopes are
+in [`results/formalization/WAVE78.md`](results/formalization/WAVE78.md),
+following [`results/formalization/WAVE77.md`](results/formalization/WAVE77.md).
 
 The current goal is **conditional QIP from precisely cited external results**.
 Near-proved external inputs can remain sourced hypotheses once transcribed with
@@ -76,16 +80,16 @@ pressure. The matched two-worker experiment and full validation are documented i
 [`PERFORMANCE_AUDIT_JOBS.md`](results/formalization/PERFORMANCE_AUDIT_JOBS.md).
 
 The current successful reference logs are
-[`BUILD_754.log`](results/formalization/BUILD_754.log) and
-[`verification/run-754.log`](results/formalization/verification/run-754.log).
-They record a complete root build and all **550/550** registered audits, using
-verified cache for eligible baseline modules. The eight Wave 77 source modules and
-aggregate were freshly elaborated; this was not from-empty. The verifier reports
-**9,234** permitted axiom groups, including repeated integrated probes.
+[`BUILD_762.log`](results/formalization/BUILD_762.log) and
+[`verification/run-762.log`](results/formalization/verification/run-762.log).
+They record a complete root build and all **558/558** registered audits, using
+verified cache for eligible baseline modules. The eight Wave 78 source modules
+and aggregate were freshly elaborated; this was not from-empty. The verifier
+reports **9,370** permitted axiom groups, including repeated integrated probes.
 File-level integrity records are under
 [`verification`](results/formalization/verification/). The earlier two-worker
 benchmark remains in `PERFORMANCE_AUDIT_JOBS.md`; this run used two workers and
-finished its audit in 665.01 seconds.
+finished its audit in 659.60 seconds.
 
 ## Provenance and licensing
 

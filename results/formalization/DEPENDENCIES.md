@@ -646,3 +646,30 @@ four-pair good event, not independent or globally known. Realized finite
 interval products now hold on clock and every independent quenched law. Physical
 logarithmic response, full output/mixing, positive-time J1 measurability, tightness
 and both literal targets remain open.
+
+**Status correction after Wave 78.** Seven accepted `smwvjv4at` fragments plus
+one late independently reviewed m2 artifact are integrated: **762 modules / 558
+audits / 691 aggregate imports**, **68 new declarations**, **9,370 permitted
+axiom groups**, **43 axiom-free declarations**, **397 integrated probes**, and
+**954 artifacts**. The late right-continuity artifact was not submitted and is
+not an eighth accepted swarm solution.
+
+Actual finite-grid step paths are strongly J1-measurable, but the new
+full-path result retains its mesh-to-J1 convergence premise. Arrival times,
+fixed-window arrival events and nonzero corrected-discontinuity events now
+have explicit measurable dictionaries. Corrected real observations have true
+right-continuity-in-measure/L2 and deterministic-stopped L2-sup convergence;
+neither gives pathwise-uniform/J1 convergence or filtration right-continuity.
+The unit-mass coarse quadratic has the genuine potential-minus-raw-residual
+derivative. The joined-cell defect recurrence now retains both previous
+energies. Hard-clipped terminal products converge and unbounded covariance
+follows only under explicit UI or product-square domination, not merely the
+older maximal-L2 estimate. The complete interior vector law on the four-pair
+good event is projected to its centre/east marginals without coordinate
+independence.
+
+No mesh convergence, terminal fourth-moment/UI bound, normalized physical
+bracket, tightness, FCLT, full Ray–Spinka mixing, small-mass response window,
+general singular Mikhlin theorem, augmented-action CCW completion or final
+moment bound is thereby established. Literal `qip`, conditional QIP and
+`MainMomentStatement` remain unproved.

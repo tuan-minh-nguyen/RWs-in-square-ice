@@ -315,6 +315,27 @@ finite PMF is still only the four-pair good event. Positive-U/T J1 strong
 measurability, physical response, global output/mixing and both main targets
 remain outstanding.
 
+## Wave 78 boundary update
+
+Finite-grid step paths are genuinely strongly measurable for the project's J1
+Borel structure, and actual corrected arrivals/discontinuities have an explicit
+finite-window dictionary. The general path-valued statement still needs its
+mesh-to-J1 approximation; the new conditional theorem leaves that premise
+explicit. Corrected real observations have native right-continuity in measure
+and L2 and deterministic-cutoff L2-sup convergence, without implying natural-
+filtration right-continuity, pathwise-uniform convergence or tightness.
+
+Annealed terminal product distributions and their hard-clipped expectations
+now transport correctly, and the standard Brownian covariance is evaluated.
+Unbounded square-ice covariance convergence requires the explicit product-UI
+or product-square domination hypotheses stated in
+`QuenchedJ1AnnealedEndpointMoments.lean`; no fourth-moment bound has been
+supplied by the older maximal-L2 theorem. A genuine finite-cell unit-mass
+derivative, the full four-pair interior vector PMF and a defect-retaining
+two-step energy recurrence remain bounded mechanisms, not focal-slit,
+global-mixing or physical-response completion. `qip`, conditional QIP and
+`MainMomentStatement` remain unproved.
+
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the
 holomorphic/two-constants mechanism are natural small candidates. A large

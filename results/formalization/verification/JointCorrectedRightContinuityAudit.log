@@ -1,0 +1,59 @@
+SquareIce.FullPlaneWalk.ContinuousCorrectedRightContinuity.tendstoInMeasure_realizedCorrectedVectorProcess_right : ∀
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (t : NNReal),
+  MeasureTheory.TendstoInMeasure.{0, 0, 0} (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+    (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start)
+    (nhdsWithin.{0} t (Set.Ioi.{0} t))
+    (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start t)
+SquareIce.FullPlaneWalk.ContinuousCorrectedRightContinuity.tendsto_eLpNorm_two_realObservation_right : ∀ (a : ℝ)
+  (L : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) ℂ ℝ) (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (s t : NNReal),
+  Filter.Tendsto.{0, 0}
+    (fun r =>
+      MeasureTheory.eLpNorm.{0, 0}
+        (HSub.hSub.{0, 0, 0}
+          (fun z =>
+            HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} a)
+              (L
+                (WithLp.ofLp.{0}
+                  (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start s
+                    (HAdd.hAdd.{0, 0, 0} s r) z)
+                  i)))
+          fun z =>
+          HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} a)
+            (L
+              (WithLp.ofLp.{0}
+                (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start s
+                  (HAdd.hAdd.{0, 0, 0} s t) z)
+                i)))
+        2 (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start))
+    (nhdsWithin.{0} t (Set.Ioi.{0} t)) (nhds.{0} 0)
+SquareIce.FullPlaneWalk.ContinuousCorrectedRightContinuity.tendstoInMeasure_realObservation_right : ∀ (a : ℝ)
+  (L : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) ℂ ℝ) (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (s t : NNReal),
+  MeasureTheory.TendstoInMeasure.{0, 0, 0} (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+    (fun r z =>
+      HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} a)
+        (L
+          (WithLp.ofLp.{0}
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start s
+              (HAdd.hAdd.{0, 0, 0} s r) z)
+            i)))
+    (nhdsWithin.{0} t (Set.Ioi.{0} t)) fun z =>
+    HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} a)
+      (L
+        (WithLp.ofLp.{0}
+          (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start s
+            (HAdd.hAdd.{0, 0, 0} s t) z)
+          i))
+'SquareIce.FullPlaneWalk.ContinuousCorrectedRightContinuity.tendstoInMeasure_realizedCorrectedVectorProcess_right' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.ContinuousCorrectedRightContinuity.tendsto_eLpNorm_two_realObservation_right' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.ContinuousCorrectedRightContinuity.tendstoInMeasure_realObservation_right' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

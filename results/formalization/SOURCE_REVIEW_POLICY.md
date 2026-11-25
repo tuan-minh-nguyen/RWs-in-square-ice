@@ -63,3 +63,22 @@ policy as proof that a current search has happened. Record actual search results
 and newly reviewed files, even if the conclusion is that only previously pinned
 sources are applicable. Source root commits, tool trees and hashes must be
 remeasured rather than quoted from a stale handoff.
+
+## Wave 78 source receipt and the next check
+
+The required fresh Wave 78 search was actually performed before `smwvjv4at`.
+Its coordinator receipt is `.scratch/public-review/WAVE78_SOURCES.md`, and the
+durable source record is the Wave 78 section of `QIP_PUBLIC_SOURCES.md`.
+The inspected immutable inputs were Christian Garry's `LevyStochCalc` at
+`59d2f3a8da3b6bb807e595b26721177099622dc3` (Apache-2.0, Lean 4.32) and
+`chenle02/LeanLevy` at `7e73fd9b23ad52956ec2756a815889a783131ce4`
+(MIT, Lean 4.32). Only the finite-window arrival mechanism was re-elaborated,
+with its source/notice retained; the other bodies remained inspection-only
+within the exact recorded boundaries. Root integration at 762 modules/558
+audits added no foreign artifact, dependency or new external assumption.
+
+Before **Wave 79** this must be repeated from the new 762-module baseline,
+with fresh actual searches and complete source bodies. A reference to this
+receipt does not replace that new search, and no result which was left as a
+candidate gap (mesh-to-J1 convergence, terminal-product UI, filtration right
+continuity, physical response) may be relabelled as proved in its task text.
