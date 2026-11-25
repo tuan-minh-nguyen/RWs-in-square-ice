@@ -1,0 +1,96 @@
+SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment : ℝ →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → NNReal → NNReal → ℝ
+SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment_nonneg : ∀ (a : ℝ)
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s t : NNReal),
+  LE.le.{0} 0
+    (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment a i F ω start s
+      t)
+SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance_diag_eq_ofReal_secondMoment : ∀
+  (a : ℝ) (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (s t : NNReal),
+  Eq.{1}
+    (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i i F ω start s
+      t)
+    ↑(SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment a i F ω start
+        s t)
+SquareIce.FullPlaneWalk.JointNormalizedCovariation.norm_normalizedRealizedCorrectedIncrementCovariance_sq_le : ∀ (a : ℝ)
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s t : NNReal),
+  LE.le.{0}
+    (HPow.hPow.{0, 0, 0}
+      (norm.{0}
+        (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i j F ω
+          start s t))
+      2)
+    (HMul.hMul.{0, 0, 0}
+      (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment a i F ω start
+        s t)
+      (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment a j F ω start
+        s t))
+SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment_mesh : ∀ (a : ℝ)
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (q : ℕ → NNReal),
+  (∀ (k : ℕ), LE.le.{0} (q k) (q (HAdd.hAdd.{0, 0, 0} k 1))) →
+    ∀ (n : ℕ),
+      Eq.{1}
+        (∑ k,
+          SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment a i F ω
+            start (q ↑k) (q (HAdd.hAdd.{0, 0, 0} (↑k) 1)))
+        (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment a i F ω
+          start (q 0) (q n))
+SquareIce.FullPlaneWalk.JointNormalizedCovariation.sum_norm_normalizedRealizedCorrectedIncrementCovariance_mesh_sq_le : ∀
+  (a : ℝ) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (q : ℕ → NNReal),
+  (∀ (k : ℕ), LE.le.{0} (q k) (q (HAdd.hAdd.{0, 0, 0} k 1))) →
+    ∀ (n : ℕ),
+      LE.le.{0}
+        (HPow.hPow.{0, 0, 0}
+          (∑ k,
+            norm.{0}
+              (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i j F
+                ω start (q ↑k) (q (HAdd.hAdd.{0, 0, 0} (↑k) 1))))
+          2)
+        (HMul.hMul.{0, 0, 0}
+          (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment a i F ω
+            start (q 0) (q n))
+          (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment a j F ω
+            start (q 0) (q n)))
+SquareIce.FullPlaneWalk.JointNormalizedCovariation.sum_norm_normalizedRealizedCorrectedIncrementCovariance_mesh_le : ∀
+  (a : ℝ) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (q : ℕ → NNReal),
+  (∀ (k : ℕ), LE.le.{0} (q k) (q (HAdd.hAdd.{0, 0, 0} k 1))) →
+    ∀ (n : ℕ),
+      LE.le.{0}
+        (∑ k,
+          norm.{0}
+            (SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance a i j F ω
+              start (q ↑k) (q (HAdd.hAdd.{0, 0, 0} (↑k) 1))))
+        (HMul.hMul.{0, 0, 0}
+          √(SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment a i F ω
+              start (q 0) (q n))
+          √(SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment a j F ω
+              start (q 0) (q n)))
+'SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementCovariance_diag_eq_ofReal_secondMoment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.JointNormalizedCovariation.norm_normalizedRealizedCorrectedIncrementCovariance_sq_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.JointNormalizedCovariation.normalizedRealizedCorrectedIncrementSecondMoment_mesh' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.JointNormalizedCovariation.sum_norm_normalizedRealizedCorrectedIncrementCovariance_mesh_sq_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.JointNormalizedCovariation.sum_norm_normalizedRealizedCorrectedIncrementCovariance_mesh_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

@@ -122,11 +122,10 @@ boundaries.
 
 ## Working plan
 
-The currently running native-work wave remains useful and is not being
-restarted. Its accepted components and docs are to be integrated after their
-individual scoped reviews. The next conditional-assembly directions are to
-consume precisely the external clauses above instead of trying to re-prove all
-DKKLM/DCHLRR mathematics:
+The native-work waves supply bounded components for integration only after
+their individual scoped reviews and reproducers have passed. The next
+conditional-assembly directions are to consume precisely the external clauses
+above instead of trying to re-prove all DKKLM/DCHLRR mathematics:
 
 - actual stationary Gibbs/dyadic field and its local height identity;
 - conditional-sign/count/radius moment laws and their measurable AE events;
@@ -153,11 +152,11 @@ original assumptions in Lean.
 
 This documents a **scoped campaign goal**, not completion. The successive
 verified fragment checkpoints remain valid, but do not prove this goal; the
-current integrated scope is recorded in `WAVE77.md`. No weakening of `qip`,
-unconditional completion claim, pushed branch or GitHub synchronization has
-been made. The expected deliverable is a checked conditional assembly followed
-by an expansion that replaces sourced premises one by one with actual native
-proofs.
+current integrated scope is recorded in `WAVE80.md`. No weakening of `qip`,
+unconditional completion claim, pushed branch or GitHub synchronization of Wave 80
+has yet been made. The expected deliverable is a checked conditional assembly
+followed by an expansion that replaces sourced premises one by one with actual
+native proofs.
 
 
 ## Narrowed dependency partition after the source availability update
@@ -363,4 +362,21 @@ arrival hpath attempt was not submitted, leaving general positive-time path
 measurability open despite the new one-knot estimate. A joined weighted Poincare
 inequality and a concrete quadratic-decay Fourier band are checked mechanisms,
 not uniform Moser iteration or general multiplier transference. `qip`,
+conditional QIP and `MainMomentStatement` remain unproved.
+
+## Wave 80 boundary update
+
+General finite-knot càdlàg paths in J1 now exist for arbitrary finite horizons,
+but their choice does not discharge the strongly measurable approximation premise
+used for quenched-to-annealed mixing. The literal scaled square-ice path has an
+exact multi-arrival representation only on supplied finite-arrival conditions;
+global measurable count fibres, endpoint collision handling and infinite-jump
+limits are still open.
+
+Coarse bilinear and matrix derivatives add an exact polarized formula, not a
+physical diffusivity calculation. Hermitian mesh variation remains expected
+covariance information, not a random bracket. Terminal moment estimates remain
+explicitly time/scale-dependent. The shifted-power Poincaré defect, band
+convolution and original centre/east independence counterexample are finite
+mechanisms only, not global Moser, CCW or Ray--Spinka coupling. Literal `qip`,
 conditional QIP and `MainMomentStatement` remain unproved.

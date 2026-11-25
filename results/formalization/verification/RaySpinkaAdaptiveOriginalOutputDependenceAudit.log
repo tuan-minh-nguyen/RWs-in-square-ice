@@ -1,0 +1,97 @@
+SquareIce.RaySpinka.originalDiamondDonorVector_plus_centre : SquareIce.RaySpinka.originalDiamondVectorCentre
+    (SquareIce.RaySpinka.originalDiamondDonorVector SquareIce.RaySpinka.diamondPlus_finite) =
+  2
+'SquareIce.RaySpinka.originalDiamondDonorVector_plus_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondDonorVector_minus_centre : SquareIce.RaySpinka.originalDiamondVectorCentre
+    (SquareIce.RaySpinka.originalDiamondDonorVector SquareIce.RaySpinka.diamondMinus_finite) =
+  -2
+'SquareIce.RaySpinka.originalDiamondDonorVector_minus_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondDonorVector_plus_east : SquareIce.RaySpinka.originalDiamondVectorEast
+    (SquareIce.RaySpinka.originalDiamondDonorVector SquareIce.RaySpinka.diamondPlus_finite) =
+  1
+'SquareIce.RaySpinka.originalDiamondDonorVector_plus_east' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondDonorVector_minus_east : SquareIce.RaySpinka.originalDiamondVectorEast
+    (SquareIce.RaySpinka.originalDiamondDonorVector SquareIce.RaySpinka.diamondMinus_finite) =
+  -1
+'SquareIce.RaySpinka.originalDiamondDonorVector_minus_east' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputCentreLaw : PMF ℤ
+'SquareIce.RaySpinka.originalDiamondOutputCentreLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputEastLaw : PMF ℤ
+'SquareIce.RaySpinka.originalDiamondOutputEastLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw : PMF (ℤ × ℤ)
+'SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondIndependentCentreEastLaw : PMF (ℤ × ℤ)
+'SquareIce.RaySpinka.originalDiamondIndependentCentreEastLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputCentreLaw_eq_map : SquareIce.RaySpinka.originalDiamondOutputCentreLaw =
+  PMF.map (fun d => SquareIce.RaySpinka.originalDiamondVectorCentre (SquareIce.RaySpinka.originalDiamondDonorVector d))
+    (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel))
+'SquareIce.RaySpinka.originalDiamondOutputCentreLaw_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputEastLaw_eq_map : SquareIce.RaySpinka.originalDiamondOutputEastLaw =
+  PMF.map (fun d => SquareIce.RaySpinka.originalDiamondVectorEast (SquareIce.RaySpinka.originalDiamondDonorVector d))
+    (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel))
+'SquareIce.RaySpinka.originalDiamondOutputEastLaw_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw_eq_map : SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw =
+  PMF.map
+    (fun d => SquareIce.RaySpinka.originalDiamondVectorCentreEast (SquareIce.RaySpinka.originalDiamondDonorVector d))
+    (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel))
+'SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw_eq_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.originalDiamondPairLaw_map_outputCentre : PMF.map SquareIce.RaySpinka.originalDiamondSplicedCentre
+    SquareIce.RaySpinka.originalDiamondPairLaw =
+  SquareIce.RaySpinka.originalDiamondOutputCentreLaw
+'SquareIce.RaySpinka.originalDiamondPairLaw_map_outputCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondPairLaw_map_outputEast : PMF.map SquareIce.RaySpinka.originalDiamondSplicedEast
+    SquareIce.RaySpinka.originalDiamondPairLaw =
+  SquareIce.RaySpinka.originalDiamondOutputEastLaw
+'SquareIce.RaySpinka.originalDiamondPairLaw_map_outputEast' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondPairLaw_map_outputCentreEast : PMF.map
+    SquareIce.RaySpinka.originalDiamondSplicedCentreEast SquareIce.RaySpinka.originalDiamondPairLaw =
+  SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw
+'SquareIce.RaySpinka.originalDiamondPairLaw_map_outputCentreEast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputCentreLaw_apply : ∀ (z : ℤ),
+  SquareIce.RaySpinka.originalDiamondOutputCentreLaw z =
+    ∑ d,
+      if z = SquareIce.RaySpinka.originalDiamondVectorCentre (SquareIce.RaySpinka.originalDiamondDonorVector d) then
+        (↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)))⁻¹
+      else 0
+'SquareIce.RaySpinka.originalDiamondOutputCentreLaw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputEastLaw_apply : ∀ (z : ℤ),
+  SquareIce.RaySpinka.originalDiamondOutputEastLaw z =
+    ∑ d,
+      if z = SquareIce.RaySpinka.originalDiamondVectorEast (SquareIce.RaySpinka.originalDiamondDonorVector d) then
+        (↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)))⁻¹
+      else 0
+'SquareIce.RaySpinka.originalDiamondOutputEastLaw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw_apply : ∀ (z : ℤ × ℤ),
+  SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw z =
+    ∑ d,
+      if z = SquareIce.RaySpinka.originalDiamondVectorCentreEast (SquareIce.RaySpinka.originalDiamondDonorVector d) then
+        (↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)))⁻¹
+      else 0
+'SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.originalDiamondIndependentCentreEastLaw_apply : ∀ (z : ℤ × ℤ),
+  SquareIce.RaySpinka.originalDiamondIndependentCentreEastLaw z =
+    SquareIce.RaySpinka.originalDiamondOutputCentreLaw z.1 * SquareIce.RaySpinka.originalDiamondOutputEastLaw z.2
+'SquareIce.RaySpinka.originalDiamondIndependentCentreEastLaw_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputCentreLaw_two_pos : 0 < SquareIce.RaySpinka.originalDiamondOutputCentreLaw 2
+'SquareIce.RaySpinka.originalDiamondOutputCentreLaw_two_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputEastLaw_negOne_pos : 0 < SquareIce.RaySpinka.originalDiamondOutputEastLaw (-1)
+'SquareIce.RaySpinka.originalDiamondOutputEastLaw_negOne_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw_two_negOne : SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw
+    (2, -1) =
+  0
+'SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw_two_negOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw_ne_independent : SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw ≠
+  SquareIce.RaySpinka.originalDiamondIndependentCentreEastLaw
+'SquareIce.RaySpinka.originalDiamondOutputCentreEastLaw_ne_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

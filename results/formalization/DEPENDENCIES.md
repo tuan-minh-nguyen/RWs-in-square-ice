@@ -696,3 +696,25 @@ Positive-time hpath, its model count-fibre/multi-knot/infinite-jump treatment,
 terminal scale-uniform fourth moments, natural filtration modification, full
 Moser iteration, genuine continuous-to-discrete multiplier transfer and both
 literal principal targets remain open. No new external premise is discharged.
+
+**Status correction after Wave 80.** Eight accepted `smwvmflpx` fragments are
+integrated: **777 modules / 573 audits / 706 aggregate imports**, **82 new
+ declarations**, **9,640 permitted axiom groups**, **43 axiom-free declarations**,
+**532 integrated probes**, and **969 artifacts**.
+
+Every CadlagInterval path now admits finite-knot approximants in the genuine J1
+topology, and arbitrary multi-knot finite-arrival paths have exact distortion,
+joint formation continuity and finite-family strong measurability. Coarse
+bilinear/matrix entries admit arbitrary-positive-mass derivatives, while
+Hermitian corrected covariance has finite-grid absolute total-variation bounds.
+Shifted-power defects provide weighted fixed-cell moment control. Exact fourth
+moments for the actual corrected coordinate separate walker, corrector and drift
+terms. The concrete endpoint-flat band has a genuine all-p Young operator, and
+the finite output centre/east marginals have an explicit product-law counterexample.
+
+None of these supplies global measurable knot selection or full positive-time
+hpath. General shrinking-jump J1 approximation is pathwise, but its chosen knots
+and values are not selected measurably. Nor do they supply a normalized random
+predictable bracket, terminal product UI, full Moser iteration, general discrete
+Mikhlin/CCW transfer or principal theorem. The completed 573-audit scope must not
+be read as a proof of `qip`, conditional QIP or `MainMomentStatement`.

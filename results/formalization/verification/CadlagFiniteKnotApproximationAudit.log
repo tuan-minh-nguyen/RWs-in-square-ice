@@ -1,0 +1,80 @@
+@SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath : {U : NNReal} →
+  {E : Type u_1} →
+    [inst : TopologicalSpace E] →
+      E →
+        List (↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) × E) →
+          SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E
+'SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath_nil_apply : ∀ {U : NNReal} {E : Type u_1} [inst : TopologicalSpace E]
+  (l : E) (t : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)),
+  ↑(SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath l []) t = l
+'SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath_nil_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath_cons_apply : ∀ {U : NNReal} {E : Type u_1}
+  [inst : TopologicalSpace E] (p : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)) (l r : E)
+  (zs : List (↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) × E))
+  (t : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)),
+  ↑(SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath l ((p, r) :: zs)) t =
+    if t < p then l else ↑(SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath r zs) t
+'SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath_cons_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.FiniteKnotCellBound : {U : NNReal} →
+  {E : Type u_1} →
+    [inst : PseudoEMetricSpace E] →
+      SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E →
+        E → List (↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) × E) → ENNReal → Prop
+'SquareIce.FullPlaneWalk.QuenchedJ1.FiniteKnotCellBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_finiteKnotPath_le : ∀ {U : NNReal} {E : Type u_1}
+  [inst : PseudoEMetricSpace E] (x : SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E) (l : E)
+  (zs : List (↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) × E)) (η : ENNReal),
+  SquareIce.FullPlaneWalk.QuenchedJ1.FiniteKnotCellBound x l zs η →
+    SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist x (SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath l zs) ≤ η
+'SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_finiteKnotPath_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.sampledFiniteKnotPath : {U : NNReal} →
+  {E : Type u_1} →
+    [inst : TopologicalSpace E] →
+      SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E →
+        List ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) → SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E
+'SquareIce.FullPlaneWalk.QuenchedJ1.sampledFiniteKnotPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_sampledFiniteKnotPath_le : ∀ {U : NNReal} {E : Type u_1}
+  [inst : PseudoEMetricSpace E] (x : SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E)
+  (ps : List ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)) (η : ENNReal),
+  SquareIce.FullPlaneWalk.QuenchedJ1.FiniteKnotCellBound x (↑x ⟨0, ⋯⟩) (List.map (fun p => (p, ↑x p)) ps) η →
+    SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist x (SquareIce.FullPlaneWalk.QuenchedJ1.sampledFiniteKnotPath x ps) ≤ η
+'SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_sampledFiniteKnotPath_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_finiteKnotPath_of_cellBound : ∀ {U : NNReal} {E : Type u_1}
+  [inst : PseudoEMetricSpace E] (x : SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E) (l : ℕ → E)
+  (zs : ℕ → List (↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) × E)) (η : ℕ → ENNReal),
+  (∀ (n : ℕ), SquareIce.FullPlaneWalk.QuenchedJ1.FiniteKnotCellBound x (l n) (zs n) (η n)) →
+    Filter.Tendsto η Filter.atTop (nhds 0) →
+      Filter.Tendsto (fun n => SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath (l n) (zs n)) Filter.atTop (nhds x)
+'SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_finiteKnotPath_of_cellBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_sampledFiniteKnotPath_of_cellBound : ∀ {U : NNReal} {E : Type u_1}
+  [inst : PseudoEMetricSpace E] (x : SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E)
+  (ps : ℕ → List ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)) (η : ℕ → ENNReal),
+  (∀ (n : ℕ),
+      SquareIce.FullPlaneWalk.QuenchedJ1.FiniteKnotCellBound x (↑x ⟨0, ⋯⟩) (List.map (fun p => (p, ↑x p)) (ps n))
+        (η n)) →
+    Filter.Tendsto η Filter.atTop (nhds 0) →
+      Filter.Tendsto (fun n => SquareIce.FullPlaneWalk.QuenchedJ1.sampledFiniteKnotPath x (ps n)) Filter.atTop (nhds x)
+'SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_sampledFiniteKnotPath_of_cellBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.exists_finiteKnotCellBound : ∀ {U : NNReal} {E : Type u_1}
+  [inst : PseudoEMetricSpace E] (x : SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E) {η : ENNReal},
+  0 < η → ∃ l zs, SquareIce.FullPlaneWalk.QuenchedJ1.FiniteKnotCellBound x l zs η
+'SquareIce.FullPlaneWalk.QuenchedJ1.exists_finiteKnotCellBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.exists_tendsto_finiteKnotPath : ∀ {U : NNReal} {E : Type u_1}
+  [inst : PseudoEMetricSpace E] (x : SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E),
+  ∃ l zs, Filter.Tendsto (fun n => SquareIce.FullPlaneWalk.QuenchedJ1.finiteKnotPath (l n) (zs n)) Filter.atTop (nhds x)
+'SquareIce.FullPlaneWalk.QuenchedJ1.exists_tendsto_finiteKnotPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

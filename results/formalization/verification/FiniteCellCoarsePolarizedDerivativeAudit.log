@@ -1,0 +1,143 @@
+@SquareIce.FiniteCell.PolarizedMassDerivative.hasDerivAt_coarseBilinearExtension_of_pos.{u_1,
+    u_2} : ∀ {E : Type u_1} {D : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [inst_2 : FiniteDimensional.{0, u_1} ℝ E] [inst_3 : NormedAddCommGroup.{u_2} D]
+  [inst_4 : InnerProductSpace.{0, u_2} ℝ D] [inst_5 : FiniteDimensional.{0, u_2} ℝ D]
+  (K : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) E E) (c : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) D E)
+  (U S : Submodule.{0, u_1} ℝ E) (P Q : SquareIce.FiniteCell.PairSpace.{u_2} D) {ν₀ : ℝ} (hν₀ : LT.lt.{0} 0 ν₀),
+  HasDerivAt.{0, 0}
+    (fun ν =>
+      if hν : LT.lt.{0} 0 ν then
+        Inner.inner.{0, u_2} ℝ P ((SquareIce.FiniteCell.coarseOperator.{u_1, u_2} ν hν K c U S) Q)
+      else 0)
+    (HSub.hSub.{0, 0, 0}
+      (Inner.inner.{0, u_1} ℝ (WithLp.fst.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S P))
+        (WithLp.fst.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S Q)))
+      (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (HPow.hPow.{0, 0, 0} ν₀ 2))
+        (Inner.inner.{0, u_1} ℝ
+          (HSub.hSub.{u_1, u_1, u_1}
+            (WithLp.snd.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S P))
+            (K (WithLp.fst.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S P))))
+          (HSub.hSub.{u_1, u_1, u_1}
+            (WithLp.snd.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S Q))
+            (K (WithLp.fst.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S Q)))))))
+    ν₀
+'SquareIce.FiniteCell.PolarizedMassDerivative.hasDerivAt_coarseBilinearExtension_of_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FiniteCell.PolarizedMassDerivative.hasDerivAt_coarseMatrixEntryExtension_of_pos.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {D : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [inst_2 : FiniteDimensional.{0, u_1} ℝ E] [inst_3 : NormedAddCommGroup.{u_2} D]
+  [inst_4 : InnerProductSpace.{0, u_2} ℝ D] [inst_5 : FiniteDimensional.{0, u_2} ℝ D] {ι : Type u_3}
+  [inst_6 : Fintype.{u_3} ι] (b : OrthonormalBasis.{u_3, 0, u_2} ι ℝ (SquareIce.FiniteCell.PairSpace.{u_2} D))
+  (K : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) E E) (c : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) D E)
+  (U S : Submodule.{0, u_1} ℝ E) (i j : ι) {ν₀ : ℝ} (hν₀ : LT.lt.{0} 0 ν₀),
+  HasDerivAt.{0, 0}
+    (fun ν => if hν : LT.lt.{0} 0 ν then SquareIce.FiniteCell.coarseMatrix.{u_1, u_2, u_3} b ν hν K c U S i j else 0)
+    (HSub.hSub.{0, 0, 0}
+      (Inner.inner.{0, u_1} ℝ
+        (WithLp.fst.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S (b i)))
+        (WithLp.fst.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S (b j))))
+      (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (HPow.hPow.{0, 0, 0} ν₀ 2))
+        (Inner.inner.{0, u_1} ℝ
+          (HSub.hSub.{u_1, u_1, u_1}
+            (WithLp.snd.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S (b i)))
+            (K (WithLp.fst.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S (b i)))))
+          (HSub.hSub.{u_1, u_1, u_1}
+            (WithLp.snd.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S (b j)))
+            (K (WithLp.fst.{u_1, u_1} (SquareIce.FiniteCell.primalMinimizer.{u_1, u_2} ν₀ hν₀ K c U S (b j))))))))
+    ν₀
+'SquareIce.FiniteCell.PolarizedMassDerivative.hasDerivAt_coarseMatrixEntryExtension_of_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.PolarizedMassDerivative.hasDerivAt_grid_coarseBilinearExtension_of_pos : ∀
+  (R : SquareIce.CellGrid.Rect) (h : R.Face → ℝ)
+  (P Q : SquareIce.FiniteCell.PairSpace.{0} (EuclideanSpace.{0, 0} ℝ (Fin 2))) {ν₀ : ℝ} (hν₀ : LT.lt.{0} 0 ν₀),
+  HasDerivAt.{0, 0}
+    (fun ν =>
+      if hν : LT.lt.{0} 0 ν then
+        Inner.inner.{0, 0} ℝ P
+          ((SquareIce.FiniteCell.coarseOperator.{0, 0} ν hν (R.streamOperator h)
+              (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero)
+            Q)
+      else 0)
+    (HSub.hSub.{0, 0, 0}
+      (Inner.inner.{0, 0} ℝ
+        (WithLp.fst.{0, 0}
+          (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+            (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero P))
+        (WithLp.fst.{0, 0}
+          (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+            (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero Q)))
+      (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (HPow.hPow.{0, 0, 0} ν₀ 2))
+        (Inner.inner.{0, 0} ℝ
+          (HSub.hSub.{0, 0, 0}
+            (WithLp.snd.{0, 0}
+              (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+                (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero P))
+            ((R.streamOperator h)
+              (WithLp.fst.{0, 0}
+                (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+                  (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero P))))
+          (HSub.hSub.{0, 0, 0}
+            (WithLp.snd.{0, 0}
+              (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+                (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero Q))
+            ((R.streamOperator h)
+              (WithLp.fst.{0, 0}
+                (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+                  (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero Q)))))))
+    ν₀
+'SquareIce.FiniteCell.PolarizedMassDerivative.hasDerivAt_grid_coarseBilinearExtension_of_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.PolarizedMassDerivative.hasDerivAt_grid_coarseMatrixEntryExtension_of_pos : ∀
+  (R : SquareIce.CellGrid.Rect) (h : R.Face → ℝ)
+  (i j : Fin (Module.finrank.{0, 0} ℝ (SquareIce.FiniteCell.PairSpace.{0} (EuclideanSpace.{0, 0} ℝ (Fin 2))))) {ν₀ : ℝ}
+  (hν₀ : LT.lt.{0} 0 ν₀),
+  HasDerivAt.{0, 0}
+    (fun ν =>
+      if hν : LT.lt.{0} 0 ν then
+        SquareIce.FiniteCell.coarseMatrix.{0, 0, 0}
+          (stdOrthonormalBasis.{0, 0} ℝ (SquareIce.FiniteCell.PairSpace.{0} (EuclideanSpace.{0, 0} ℝ (Fin 2)))) ν hν
+          (R.streamOperator h) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero i j
+      else 0)
+    (HSub.hSub.{0, 0, 0}
+      (Inner.inner.{0, 0} ℝ
+        (WithLp.fst.{0, 0}
+          (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+            (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero
+            ((stdOrthonormalBasis.{0, 0} ℝ (SquareIce.FiniteCell.PairSpace.{0} (EuclideanSpace.{0, 0} ℝ (Fin 2)))) i)))
+        (WithLp.fst.{0, 0}
+          (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+            (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero
+            ((stdOrthonormalBasis.{0, 0} ℝ (SquareIce.FiniteCell.PairSpace.{0} (EuclideanSpace.{0, 0} ℝ (Fin 2)))) j))))
+      (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (HPow.hPow.{0, 0, 0} ν₀ 2))
+        (Inner.inner.{0, 0} ℝ
+          (HSub.hSub.{0, 0, 0}
+            (WithLp.snd.{0, 0}
+              (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+                (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero
+                ((stdOrthonormalBasis.{0, 0} ℝ (SquareIce.FiniteCell.PairSpace.{0} (EuclideanSpace.{0, 0} ℝ (Fin 2))))
+                  i)))
+            ((R.streamOperator h)
+              (WithLp.fst.{0, 0}
+                (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+                  (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero
+                  ((stdOrthonormalBasis.{0, 0} ℝ (SquareIce.FiniteCell.PairSpace.{0} (EuclideanSpace.{0, 0} ℝ (Fin 2))))
+                    i)))))
+          (HSub.hSub.{0, 0, 0}
+            (WithLp.snd.{0, 0}
+              (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+                (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero
+                ((stdOrthonormalBasis.{0, 0} ℝ (SquareIce.FiniteCell.PairSpace.{0} (EuclideanSpace.{0, 0} ℝ (Fin 2))))
+                  j)))
+            ((R.streamOperator h)
+              (WithLp.fst.{0, 0}
+                (SquareIce.FiniteCell.primalMinimizer.{0, 0} ν₀ hν₀ (R.streamOperator h)
+                  (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero
+                  ((stdOrthonormalBasis.{0, 0} ℝ (SquareIce.FiniteCell.PairSpace.{0} (EuclideanSpace.{0, 0} ℝ (Fin 2))))
+                    j))))))))
+    ν₀
+'SquareIce.FiniteCell.PolarizedMassDerivative.hasDerivAt_grid_coarseMatrixEntryExtension_of_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

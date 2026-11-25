@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 79 scope has 769 modules and 565 registered audits. Status
+The current Wave 80 scope has 777 modules and 573 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -273,3 +273,16 @@ the regular fallback is not off-event success in nested actual exploration.
 The one-knot J1 theorem leaves multi-knot and shrinking-jump obstacles untouched.
 The concrete smoothed band does not change the general discrete Mikhlin/CCW
 status. Actual-clock hpath and both literal principal targets remain open.
+
+## Native Wave 80 boundaries
+
+The general finite-knot J1 approximation theorem applies to arbitrary pseudoEMetric
+value spaces but uses selected knots/values (possibly left limits), not a
+measurable square-ice selection or the existing scaled grid. The literal finite-
+arrival dictionary also omits global count/fibre selection and limiting collisions;
+positive-time hpath remains missing. Corrected covariance mesh bounds do not prove
+random predictable bracket convergence. Fourth-time corrected coordinates' finite
+moments do not become terminal product UI. Cell moment steps and a concrete Young
+operator do not prove full Moser or discrete Mikhlin. The exact finite donor joint
+PMF dependence result is not nested/separated-region coupling or global mixing.
+Both literal principal targets remain unproved.

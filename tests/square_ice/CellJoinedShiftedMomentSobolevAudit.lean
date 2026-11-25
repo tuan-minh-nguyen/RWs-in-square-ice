@@ -1,0 +1,28 @@
+import SquareIce.Analysis.CellJoinedShiftedMomentSobolev
+
+#check @SquareIce.CellGrid.Rect.shiftPowerDefect
+#print axioms SquareIce.CellGrid.Rect.shiftPowerDefect
+
+#check @SquareIce.CellGrid.Rect.joinedShiftPowerMoment
+#print axioms SquareIce.CellGrid.Rect.joinedShiftPowerMoment
+
+#check @SquareIce.CellGrid.Rect.joinedZeroBoundary_shiftPowerDefect
+#print axioms SquareIce.CellGrid.Rect.joinedZeroBoundary_shiftPowerDefect
+
+#check @SquareIce.CellGrid.Rect.orderedDirichletEnergy_joined_shiftPowerDefect
+#print axioms SquareIce.CellGrid.Rect.orderedDirichletEnergy_joined_shiftPowerDefect
+
+#check @SquareIce.CellGrid.Rect.orderedVertexMoment_joined_shiftPowerDefect_eq
+#print axioms SquareIce.CellGrid.Rect.orderedVertexMoment_joined_shiftPowerDefect_eq
+
+#check @SquareIce.CellGrid.Rect.orderedVertexMoment_joined_shiftPowerDefect_le_eight_width_sq_source_sq_mul_lowerMoment
+#print axioms SquareIce.CellGrid.Rect.orderedVertexMoment_joined_shiftPowerDefect_le_eight_width_sq_source_sq_mul_lowerMoment
+
+#check @SquareIce.CellGrid.Rect.joinedShiftPowerMoment_two_mul_le_eight_width_sq_source_sq_mul_lowerMoment
+#print axioms SquareIce.CellGrid.Rect.joinedShiftPowerMoment_two_mul_le_eight_width_sq_source_sq_mul_lowerMoment
+
+#check @SquareIce.CellGrid.Rect.orderedVertexMoment_joined_shiftPowerDefect_succ_add_predecessorEnergy_le
+#print axioms SquareIce.CellGrid.Rect.orderedVertexMoment_joined_shiftPowerDefect_succ_add_predecessorEnergy_le
+
+#check @SquareIce.CellGrid.Rect.joinedShiftPowerMoment_two_mul_succ_add_predecessorEnergy_le
+#print axioms SquareIce.CellGrid.Rect.joinedShiftPowerMoment_two_mul_succ_add_predecessorEnergy_le

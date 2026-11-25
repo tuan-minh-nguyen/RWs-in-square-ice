@@ -1,0 +1,21 @@
+periodicKernel_smoothSawtoothBand_zero : periodicKernel smoothSawtoothBand 0 = 0
+'DiscreteMikhlin.periodicKernel_smoothSawtoothBand_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+tsum_norm_periodicKernel_smoothSawtoothBand_le : ∑' (n : ℤ), ‖periodicKernel smoothSawtoothBand n‖ ≤ 9 * π / 2
+'DiscreteMikhlin.tsum_norm_periodicKernel_smoothSawtoothBand_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+smoothSawtoothBandConvolution : (ℤ → ℂ) → ℤ → ℂ
+'DiscreteMikhlin.smoothSawtoothBandConvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+smoothSawtoothBandOperator : (p : ℝ≥0∞) → [inst : Fact (1 ≤ p)] → ↥(Lp ℂ p Measure.count) →L[ℂ] ↥(Lp ℂ p Measure.count)
+'DiscreteMikhlin.smoothSawtoothBandOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+smoothSawtoothBandOperator_apply : ∀ (p : ℝ≥0∞) [inst : Fact (1 ≤ p)] (v : ↥(Lp ℂ p Measure.count)) (n : ℤ),
+  ↑↑((smoothSawtoothBandOperator p) v) n = smoothSawtoothBandConvolution (↑↑v) n
+'DiscreteMikhlin.smoothSawtoothBandOperator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+norm_smoothSawtoothBandOperator_le : ∀ (p : ℝ≥0∞) [inst : Fact (1 ≤ p)], ‖smoothSawtoothBandOperator p‖ ≤ 9 * π / 2
+'DiscreteMikhlin.norm_smoothSawtoothBandOperator_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+norm_smoothSawtoothBandOperator_apply_le : ∀ (p : ℝ≥0∞) [inst : Fact (1 ≤ p)] (v : ↥(Lp ℂ p Measure.count)),
+  ‖(smoothSawtoothBandOperator p) v‖ ≤ 9 * π / 2 * ‖v‖
+'DiscreteMikhlin.norm_smoothSawtoothBandOperator_apply_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+hasStrongType_smoothSawtoothBandConvolution : ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)],
+  HasStrongType smoothSawtoothBandConvolution p p Measure.count Measure.count (ENNReal.ofReal (9 * π / 2))
+'DiscreteMikhlin.hasStrongType_smoothSawtoothBandConvolution' depends on axioms: [propext, Classical.choice, Quot.sound]

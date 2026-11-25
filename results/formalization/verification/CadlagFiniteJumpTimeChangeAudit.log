@@ -1,0 +1,128 @@
+SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots : NNReal → ℕ → Type
+'SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpKnotError : {U : NNReal} →
+  {K : ℕ} →
+    SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K →
+      SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K → ℝ
+'SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpKnotError' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpKnotError_eq_sum_abs : ∀ {U : NNReal} {K : ℕ}
+  (s r : SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K),
+  SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpKnotError s r =
+    ∑ i, |↑r i.succ - ↑r i.castSucc - (↑s i.succ - ↑s i.castSucc)|
+'SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpKnotError_eq_sum_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior : {U : NNReal} →
+  0 < ↑U →
+    {K : ℕ} →
+      (τ : Fin K → ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)) →
+        StrictMono τ →
+          (∀ (k : Fin K), 0 < ↑(τ k)) →
+            (∀ (k : Fin K), ↑(τ k) < ↑U) → SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K
+'SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_zero : ∀ {U : NNReal} (hU : 0 < ↑U) {K : ℕ}
+  (τ : Fin K → ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)) (hτ : StrictMono τ) (hpos : ∀ (k : Fin K), 0 < ↑(τ k))
+  (hlast : ∀ (k : Fin K), ↑(τ k) < ↑U),
+  ↑(SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior hU τ hτ hpos hlast) 0 = 0
+'SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_last : ∀ {U : NNReal} (hU : 0 < ↑U) {K : ℕ}
+  (τ : Fin K → ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)) (hτ : StrictMono τ) (hpos : ∀ (k : Fin K), 0 < ↑(τ k))
+  (hlast : ∀ (k : Fin K), ↑(τ k) < ↑U),
+  ↑(SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior hU τ hτ hpos hlast) (Fin.last (K + 1)) = ↑U
+'SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_internal : ∀ {U : NNReal} (hU : 0 < ↑U) {K : ℕ}
+  (τ : Fin K → ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)) (hτ : StrictMono τ) (hpos : ∀ (k : Fin K), 0 < ↑(τ k))
+  (hlast : ∀ (k : Fin K), ↑(τ k) < ↑U) (k : Fin K),
+  ↑(SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior hU τ hτ hpos hlast) k.castSucc.succ = ↑(τ k)
+'SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_internal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath : {U : NNReal} →
+  {K : ℕ} →
+    {E : Type u_1} →
+      [inst : TopologicalSpace E] →
+        SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K →
+          (Fin (K + 1) → E) → SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E
+'SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_finiteJumpPath_le : ∀ {U : NNReal} {K : ℕ} {E : Type u_1}
+  [inst : PseudoEMetricSpace E] (s r : SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K) (v w : Fin (K + 1) → E),
+  SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist (SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath s v)
+      (SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath r w) ≤
+    max (ENNReal.ofReal (SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpKnotError s r))
+      (∑ k, SquareIce.FullPlaneWalk.QuenchedJ1.boundedEDist (v k) (w k))
+'SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_finiteJumpPath_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_finiteJumpPath_same_values_le : ∀ {U : NNReal} {K : ℕ} {E : Type u_1}
+  [inst : PseudoEMetricSpace E] (s r : SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K) (v : Fin (K + 1) → E),
+  SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist (SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath s v)
+      (SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath r v) ≤
+    ENNReal.ofReal (SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpKnotError s r)
+'SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_finiteJumpPath_same_values_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.continuous_finiteJumpPath : ∀ {U : NNReal} {K : ℕ} {E : Type u_1}
+  [inst : PseudoEMetricSpace E], Continuous fun q => SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath q.1 q.2
+'SquareIce.FullPlaneWalk.QuenchedJ1.continuous_finiteJumpPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_finiteJumpPath : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {U : NNReal} {K : ℕ} {E : Type u_2} [inst_1 : PseudoEMetricSpace E] [inst_2 : MeasurableSpace E]
+  [SecondCountableTopology E] [BorelSpace E] {s : Ω → SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K}
+  {v : Ω → Fin (K + 1) → E},
+  Measurable s →
+    Measurable v →
+      MeasureTheory.StronglyMeasurable fun ω => SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath (s ω) (v ω)
+'SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_finiteJumpPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_apply_zero : ∀ {U : NNReal} {K : ℕ} {E : Type u_1}
+  [inst : TopologicalSpace E] (s : SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K) (v : Fin (K + 1) → E),
+  ↑(SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath s v) ⟨0, ⋯⟩ = v 0
+'SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_apply_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_apply_right : ∀ {U : NNReal} {K : ℕ} {E : Type u_1}
+  [inst : TopologicalSpace E] (s : SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K) (v : Fin (K + 1) → E),
+  ↑(SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath s v) ⟨↑U, ⋯⟩ = v (Fin.last K)
+'SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_apply_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_eq_restrictRealPath : ∀ {U : NNReal} {K : ℕ} {E : Type u_1}
+  [inst : TopologicalSpace E] (c : SquareIce.FullPlaneWalk.JumpClock) (A : ℕ → E)
+  (s : SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K),
+  (∀ (k : Fin K), c.jumpTime ↑k = ↑s k.castSucc.succ) →
+    ↑U < c.jumpTime K →
+      (SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath s fun k => A ↑k) =
+        SquareIce.FullPlaneWalk.QuenchedJ1.restrictRealPath U (fun t => A (c.count t)) ⋯
+'SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_eq_restrictRealPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath_eq_finiteJumpPath_of_arrivals : ∀ (U T : NNReal),
+  0 < ↑T →
+    ∀ (a : ℝ) (start : SquareIce.InfiniteVolume.Lattice)
+      (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) {K : ℕ}
+      (s : SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U K),
+      (∀ (k : Fin K), (SquareIce.FullPlaneWalk.realizedJumpClock z.1).jumpTime ↑k = ↑T * ↑s k.castSucc.succ) →
+        ↑T * ↑U < (SquareIce.FullPlaneWalk.realizedJumpClock z.1).jumpTime K →
+          SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U T a start z =
+            SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath s fun k =>
+              a⁻¹ • SquareIce.euclideanEmbed (SquareIce.FullPlaneWalk.walkState start z.2 ↑k)
+'SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath_eq_finiteJumpPath_of_arrivals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath_time_zero_eq_finiteJumpPath : ∀ (U : NNReal) (a : ℝ)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice))
+  (s : SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots U 0),
+  SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U 0 a start z =
+    SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath s fun x => 0
+'SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath_time_zero_eq_finiteJumpPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

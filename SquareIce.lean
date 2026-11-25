@@ -705,3 +705,13 @@ import SquareIce.Analysis.SingularSawtoothBand
 import SquareIce.Analysis.FiniteCellCoarsePositiveMassDerivative
 import SquareIce.Probability.CadlagSingleJumpTimeChange
 import SquareIce.Probability.RaySpinkaAdaptiveOriginalOutputVector
+
+-- Wave 80: finite-arrival paths, coarse polarization, corrected moments and finite statistics.
+import SquareIce.Probability.RaySpinkaAdaptiveOriginalOutputDependence
+import SquareIce.Probability.CadlagFiniteJumpTimeChange
+import SquareIce.Analysis.CellJoinedShiftedMomentSobolev
+import SquareIce.Probability.NormalizedHermitianMeshTotalVariation
+import SquareIce.Probability.ContinuousCorrectedEndpointFourth
+import SquareIce.Probability.CadlagFiniteKnotApproximation
+import SquareIce.Analysis.SingularSawtoothBandRawLp
+import SquareIce.Analysis.FiniteCellCoarsePolarizedDerivative

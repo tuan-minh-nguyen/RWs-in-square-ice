@@ -14,18 +14,20 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **769 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 565 audit files**, with **698 unique aggregate imports**. All
+The current checked scope is **777 local `SquareIce`/`Carleson`/`JordanPick`
+files and 573 audit files**, with **706 unique aggregate imports**. All
 audited declarations use only the expected `propext`, `Classical.choice`, and
-`Quot.sound` axioms. Wave 79 integrates seven accepted source modules and seven
-audit files, covering **53 declarations**. They provide a one-knot J1 time
-change, genuine corrected-vector L2 right-continuity, an arbitrary-positive-
-mass coarse derivative, exact raw endpoint fourth moments, joined-cell
-Poincare/localized controls, an endpoint-flat summable Fourier band, and the
-finite-diamond unconditioned donor/output law. The actual-clock hpath direction
-was not completed and no late development draft was counted. Their bounded
-scopes are in [`results/formalization/WAVE79.md`](results/formalization/WAVE79.md),
-following [`results/formalization/WAVE78.md`](results/formalization/WAVE78.md).
+`Quot.sound` axioms. Wave 80 integrates eight accepted source modules and eight
+audit files, covering **82 declarations**. They provide general pathwise
+finite-knot J1 approximation, a finite-arrival multi-knot clock/path dictionary,
+polarized positive-mass coarse derivatives, normalized covariance variation,
+corrected fixed-time fourth moments, fixed-cell shifted-power estimates, a
+concrete all-exponent Young operator, and actual finite-output dependence.
+General positive-time `hpath`, random bracket convergence and terminal product
+uniform integrability remain open. The eight accepted directions have bounded
+scopes; they are not completion of the principal targets. See
+[`results/formalization/WAVE80.md`](results/formalization/WAVE80.md),
+following [`results/formalization/WAVE79.md`](results/formalization/WAVE79.md).
 
 The current goal is **conditional QIP from precisely cited external results**.
 Near-proved external inputs can remain sourced hypotheses once transcribed with
@@ -78,16 +80,17 @@ pressure. The matched two-worker experiment and full validation are documented i
 [`PERFORMANCE_AUDIT_JOBS.md`](results/formalization/PERFORMANCE_AUDIT_JOBS.md).
 
 The current successful reference logs are
-[`BUILD_769.log`](results/formalization/BUILD_769.log) and
-[`verification/run-769.log`](results/formalization/verification/run-769.log).
-They record a complete root build and all **565/565** registered audits, using
-verified cache for eligible baseline modules. The seven Wave 79 source modules
+[`BUILD_777.log`](results/formalization/BUILD_777.log) and
+[`verification/run-777.log`](results/formalization/verification/run-777.log).
+They record a complete root build and all **573/573** registered audits, using
+verified cache for eligible baseline modules. The eight Wave 80 source modules
 and aggregate were freshly elaborated; this was not from-empty. The verifier
-reports **9,476** permitted axiom groups, including repeated integrated probes.
-File-level integrity records are under
-[`verification`](results/formalization/verification/). The earlier two-worker
-benchmark remains in `PERFORMANCE_AUDIT_JOBS.md`; this run used two workers and
-finished its audit in 679.05 seconds.
+reports **9,640** permitted axiom groups, including repeated integrated probes,
+and **43 axiom-free declarations**. The root has **969 artifacts** and **532**
+integrated probes. File-level integrity records are under
+[`verification`](results/formalization/verification/). The two-worker audit
+timing is retained in `run-777.log`; the matched benchmark remains in
+`PERFORMANCE_AUDIT_JOBS.md`.
 
 ## Provenance and licensing
 

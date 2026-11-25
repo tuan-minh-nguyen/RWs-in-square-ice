@@ -1008,3 +1008,53 @@ claim under the root 4.33.1 ABI or their dependencies as a whole. TauCeti's
 continuous volume theorem was not used to manufacture an estimate for the new
 concrete bounded Fourier band; that band obtained its estimate natively by
 exact product differentiation and endpoint integration by parts.
+
+## Wave 80 — fresh source inspection and application boundaries
+
+Before `smwvmflpx`, further Ceramic and Linkup searches were made. The queries
+and retained exact text hashes are `.scratch/public-review/WAVE80_SOURCES.md`
+and `.scratch/public-review/wave80/SOURCE_HASHES.sha256`. The source reviews
+below limit mechanisms; none of these external bodies supplies a native missing
+QIP premise or changes the pinned Lean 4.33.1/Mathlib environment.
+
+### Percolation-Rigidity: finite graph estimates
+
+`nitromannitol/Percolation-Rigidity` at
+`0b11e694aaa28b906f7006d3cfe6486bf8ab1828`, Lean 4.32.0, Apache-2.0.
+`Rigidity/Proofs/Poincare/MultiscalePoincareHolds.lean` proves an all-real-
+`q ≥ 2` heat/multiscale box estimate under its own heat kernel, centring and
+graph data. `Rigidity/Proofs/Poincare/BoxMaximal.lean` proves discrete maximal
+estimates for nonnegative summable inputs at `p > 1`. Both bodies were read
+completely. Neither identifies the square-ice doubled joined-Rect weights,
+zero-boundary test class or source terms; no automatic all-scale Moser, focal-
+slit or response consequence was inferred. The new Wave 80 shifted-power
+fragment is a native finite-graph calculation instead.
+
+### Riesz-Gases: periodic Fourier dictionaries, not discrete transference
+
+`matthewrosenzweigwork-max/Riesz-Gases` at
+`5569eefb2686e745f3c425cd7635f30ef9e3d3f3`, Lean 4.34.1, HRS licence retained
+in the review tree. The inspected `HRS/lean/HRS/Torus/Basic.lean` has SHA-256
+`19fe172c269b0ef6f268a685273477067a8f7cb826058ec43ca5c626064b0fa7`.
+It supplies torus lift/periodicity, finite-dimensional Fourier modes and
+orthogonality/Parseval, plus smooth mode/derivative controls using `Lattice.jp`.
+Only these bounded mechanisms were considered. It is not a general discrete
+Mikhlin theorem or an augmented-action CCW transfer. No source body was imported
+or used as a substitute for the native concrete band estimate.
+
+### Atlas and TauCeti rechecked
+
+Atlas at `686c8b885d3a9b48fd60a85e14ed4d1e22a9cc5e`, FunctionalCLT hash
+`9d997af1692691e6aa0d1d6da490feaa64abc09511976ec256cb0723c09c5505`,
+continues to leave J1 separability, Billingsley completeness and Borel=
+projection explicitly unfinished in its own source; no such theorem was
+assumed for the native finite-knot construction. TauCeti at
+`99132078e53b2537807e50bd1835ab67c46ed3e4` was rechecked at the same files and
+hashes listed under Wave 79. Its continuous-volume smooth-away-origin,
+finite-dimensional derivative and temperedness requirements do not become a
+lattice or augmented-action theorem by renaming.
+
+All eight accepted Wave 80 modules are native root proofs. Foreign compiled
+artifacts, new dependencies and toolchain substitutions were not used. The
+individual `BACKGROUND.md` records distinguish inspection-only mechanisms from
+native work; acceptance covers the stated finite fragments only.

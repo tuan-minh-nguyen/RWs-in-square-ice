@@ -1,0 +1,36 @@
+import SquareIce.Probability.CadlagFiniteJumpTimeChange
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.OrderedJumpKnots
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpKnotError
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpKnotError
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpKnotError_eq_sum_abs
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpKnotError_eq_sum_abs
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_zero
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_zero
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_last
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_last
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_internal
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.orderedJumpKnotsOfInterior_apply_internal
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_finiteJumpPath_le
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_finiteJumpPath_le
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_finiteJumpPath_same_values_le
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.j1EDist_finiteJumpPath_same_values_le
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.continuous_finiteJumpPath
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.continuous_finiteJumpPath
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_finiteJumpPath
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_finiteJumpPath
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_apply_zero
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_apply_zero
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_apply_right
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_apply_right
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_eq_restrictRealPath
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.finiteJumpPath_eq_restrictRealPath
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath_eq_finiteJumpPath_of_arrivals
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath_eq_finiteJumpPath_of_arrivals
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath_time_zero_eq_finiteJumpPath
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath_time_zero_eq_finiteJumpPath
