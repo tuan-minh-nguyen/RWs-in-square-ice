@@ -156,23 +156,22 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **732 Lean files** and all
-**528 registered audits**, as recorded in [WAVE74.md](WAVE74.md). Audited
+The latest **completed global pipeline** checked **738 Lean files** and all
+**534 registered audits**, as recorded in [WAVE75.md](WAVE75.md). Audited
 declarations use only `propext`, `Classical.choice`, and `Quot.sound`. This is
 a verification claim about mathematical fragments and model interfaces, not a
-proof of the full paper. Seven new source modules and seven audits cover **64**
+proof of the full paper. Six new source modules and six audits cover **37**
 declarations, with no new axiom-free ones.
 
-Wave 74 adds a spatial hitting-fibre restart and cardinality-free
-clock budget, intrinsic joined-cell degree bounds, finite-cell mass
-perturbation, an exact sheet/raw equivalence and bounded-row raw approximation,
-one-seed-to-family component finiteness, and bounded predictable interpolation.
-Their bounded scopes and the unproved support/splice directions are in
-[WAVE74.md](WAVE74.md). Physical logarithmic response, general phase
-transference, native slit/scale statistics, original output laws, general future
-spatial independence and mesh-uniform tightness, full-plane DLR, arbitrary
-random continuous brackets and the main targets remain native work. The
-faithful `qip`, conditional QIP and `MainMomentStatement` are not established.
+Wave 75 adds compensated-square/Doob identities, fixed-stratum walker second
+moments, the original conditional-good centre, finite component-radius moments,
+finite flat-pair and cylinder positivity, and quenched-to-annealed bounded-
+horizon J1 convergence. Their bounded scopes and unresolved directions are in
+[WAVE75.md](WAVE75.md). Physical logarithmic response, general phase
+transference, native slit/scale statistics, original full output laws, general
+spatial independence and mesh tightness, full-plane DLR, arbitrary random
+continuous brackets and the main targets remain native work. The faithful
+`qip`, conditional QIP and `MainMomentStatement` are not established.
 
 **Strong marked-band caveat.** The accepted `smwrit12l/m2` counterexample
 constructs, for every odd seed, an actual full-plane ice environment whose
@@ -271,12 +270,12 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 732 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 738 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **528** registered audit files passed, with **8,972** permitted axiom groups
+All **534** registered audit files passed, with **9,046** permitted axiom groups
 and only `propext`, `Classical.choice`, and `Quot.sound`. The retained logs are
-`BUILD_732.log` and `verification/run-732.log`. See [WAVE74.md](WAVE74.md) and
-the preceding checkpoints for the integration history. The seven new Wave 74
+`BUILD_738.log` and `verification/run-738.log`. See [WAVE75.md](WAVE75.md) and
+the preceding checkpoints for the integration history. The six new Wave 75
 source modules and aggregate were freshly elaborated; unchanged baseline modules
 reused verified cache. No from-empty-cache rebuild is claimed. Main probabilistic
 inputs remain undischarged.
@@ -288,7 +287,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_732.log` and `verification/run-732.log`.
+checks are `BUILD_738.log` and `verification/run-738.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

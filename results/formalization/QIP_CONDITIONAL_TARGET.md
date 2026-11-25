@@ -276,6 +276,15 @@ independence theorem, continuous bracket normalization, slit estimate or tight
 path limit. Native focal-slit, original output law, positive weak-cluster
 support and both main targets remain open.
 
+Wave 75 establishes compensated-square as a genuine martingale, an exact
+walker/corrector conditional second moment, the original splice's conditional-good
+centre law, uncapped literal radius q-moments, finite flat-pair positivity, and
+quenched-to-annealed bounded-horizon J1 after a strong-measurability premise.
+These provide concrete inputs for the corrected-path chain without
+constructing normalized bracket convergence or spatial independence alone. Weak-
+cluster positivity was obtained only in finite volume; joint Poisson independent
+increments and focal-slit smallness have no accepted proof in this wave.
+
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the
 holomorphic/two-constants mechanism are natural small candidates. A large

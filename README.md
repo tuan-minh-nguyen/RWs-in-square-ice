@@ -14,17 +14,16 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **732 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 528 audit files**, with **661 unique aggregate imports**. All
+The current checked scope is **738 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 534 audit files**, with **667 unique aggregate imports**. All
 audited declarations use only the expected `propext`, `Classical.choice`, and
-`Quot.sound` axioms. Wave 74 adds seven source modules and seven audit files,
-covering **64 declarations**. They provide a spatial hitting-fibre restart and
-cardinality-free clock budget, intrinsic joined-cell degree bounds, explicit
-finite-cell mass perturbation, an exact sheet/raw equivalence and bounded-row raw
-approximation, one-seed-to-family component finiteness, and bounded predictable
-interpolation. Their bounded scopes and the two unproved support/splice
-directions are recorded in [`results/formalization/WAVE74.md`](results/formalization/WAVE74.md),
-following [`results/formalization/WAVE73.md`](results/formalization/WAVE73.md).
+`Quot.sound` axioms. Wave 75 adds six source modules and six audit files,
+covering **37 declarations**. They provide the compensated-square/discrete Doob
+identity, fixed-stratum walker second moments, the original conditional-good
+centre, finite component-radius moments, finite flat-pair and cylinder
+positivity, and quenched-to-annealed bounded-horizon J1 assembly. Their bounded
+scopes are in [`results/formalization/WAVE75.md`](results/formalization/WAVE75.md),
+following [`results/formalization/WAVE74.md`](results/formalization/WAVE74.md).
 
 The current goal is **conditional QIP from precisely cited external results**.
 Near-proved external inputs can remain sourced hypotheses once transcribed with
@@ -74,13 +73,12 @@ unsafe declarations. It checks mathematical fragments, not the still-unproved
 paper propositions.
 
 The current successful reference logs are
-[`BUILD_732.log`](results/formalization/BUILD_732.log) and
-[`verification/run-732.log`](results/formalization/verification/run-732.log).
-They record a complete root build and all **528/528** registered audits, using
-verified cache for eligible baseline modules. The seven Wave 74 source modules
-and aggregate were freshly elaborated; this was not from-empty. The verifier
-reports **8,972** permitted axiom groups, a log-level count including the
-integrated declaration ledger.
+[`BUILD_738.log`](results/formalization/BUILD_738.log) and
+[`verification/run-738.log`](results/formalization/verification/run-738.log).
+They record a complete root build and all **534/534** registered audits, using
+verified cache for eligible baseline modules. The six Wave 75 source modules and
+aggregate were freshly elaborated; this was not from-empty. The verifier reports
+**9,046** permitted axiom groups, including repeated integrated probes.
 File-level integrity records are under
 [`verification`](results/formalization/verification/).
 

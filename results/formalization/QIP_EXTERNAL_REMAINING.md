@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 74 scope has 732 modules and 528 registered audits. Status
+The current Wave 75 scope has 738 modules and 534 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -194,3 +194,12 @@ compensated-product convergence. Weak-cluster positivity and the original
 adaptive-splice interior law remain unsolved, so E1/DKKLM/support, separated-
 region coupling, cell statistics, Whitt assembly and both literal targets
 remain open.
+
+## Native Wave 75 boundaries
+
+Wave 75 strengthens several local walker/Doob interfaces and proves the J1
+mixture convergence for strongly measurable path families. It does not close
+joint Poisson independence, focal-slit errors, weak-cluster infinite support,
+actual normalized FCLT bracket or physical logarithmic response. The original
+full output distribution remains open, and the actual DKKLM family exponent is
+still the needed statistical premise.

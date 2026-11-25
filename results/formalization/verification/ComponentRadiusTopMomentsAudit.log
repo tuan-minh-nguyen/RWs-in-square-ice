@@ -1,0 +1,141 @@
+'SquareIce.ComponentBandBridge.componentRadiusMomentBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.ComponentBandBridge.componentRadiusMomentBound : ℝ → ℝ → ℕ → ℝ
+'SquareIce.ComponentBandBridge.integral_cappedComponentRadius_pow_le_momentBound_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.integral_cappedComponentRadius_pow_le_momentBound_of_large_tail : ∀
+  {μ : MeasureTheory.Measure SquareIce.Environment} [MeasureTheory.IsProbabilityMeasure μ]
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          ↑p < β →
+            (∀ L ≥ 64, μ (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+              ∀ (N : ℕ),
+                ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.cappedComponentRadius seed (2 ^ N) ω ^ p ∂μ ≤
+                  SquareIce.ComponentBandBridge.componentRadiusMomentBound C β p
+'SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_pow_le_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_pow_le_of_large_tail : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          0 < p →
+            ↑p < β →
+              (∀ (L : ℝ),
+                  64 ≤ L →
+                    D.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+                ∫⁻ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed ^ p ∂D.π ≤
+                  ENNReal.ofReal (SquareIce.ComponentBandBridge.componentRadiusMomentBound C β p)
+'SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_pow_lt_top_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_pow_lt_top_of_large_tail : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          0 < p →
+            ↑p < β →
+              (∀ (L : ℝ),
+                  64 ≤ L →
+                    D.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+                ∫⁻ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed ^ p ∂D.π <
+                  ⊤
+'SquareIce.ComponentBandBridge.integrable_componentRadiusTop_toReal_pow_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.integrable_componentRadiusTop_toReal_pow_of_large_tail : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          0 < p →
+            ↑p < β →
+              (∀ (L : ℝ),
+                  64 ≤ L →
+                    D.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+                MeasureTheory.Integrable
+                  (fun ω =>
+                    (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed).toReal ^ p)
+                  D.π
+'SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_pow_le_of_single_dkklmRadiusTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_pow_le_of_single_dkklmRadiusTail : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          0 < p →
+            ↑p < β →
+              (∀ (L : ℝ),
+                  64 ≤ L →
+                    D.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+                ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                  ∫⁻ (ω : SquareIce.Environment),
+                      SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) ↑i ^ p ∂D.π ≤
+                    ENNReal.ofReal (SquareIce.ComponentBandBridge.componentRadiusMomentBound C β p)
+'SquareIce.ComponentBandBridge.componentRadiusRealMomentBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.componentRadiusRealMomentBound : ℝ → ℝ → ℝ → ℝ
+'SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_rpow_le_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_rpow_le_of_large_tail : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β q : ℝ),
+      0 ≤ C →
+        0 < q →
+          q < β →
+            (∀ (L : ℝ),
+                64 ≤ L →
+                  D.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+              ∫⁻ (ω : SquareIce.Environment),
+                  SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed ^ q ∂D.π ≤
+                ENNReal.ofReal (SquareIce.ComponentBandBridge.componentRadiusRealMomentBound C β q)
+'SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_rpow_lt_top_of_large_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_rpow_lt_top_of_large_tail : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β q : ℝ),
+      0 ≤ C →
+        0 < q →
+          q < β →
+            (∀ (L : ℝ),
+                64 ≤ L →
+                  D.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+              ∫⁻ (ω : SquareIce.Environment),
+                  SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed ^ q ∂D.π <
+                ⊤
+'SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_rpow_le_of_single_dkklmRadiusTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_rpow_le_of_single_dkklmRadiusTail : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β q : ℝ),
+      0 ≤ C →
+        0 < q →
+          q < β →
+            (∀ (L : ℝ),
+                64 ≤ L →
+                  D.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+              ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                ∫⁻ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) ↑i ^ q ∂D.π ≤
+                  ENNReal.ofReal (SquareIce.ComponentBandBridge.componentRadiusRealMomentBound C β q)

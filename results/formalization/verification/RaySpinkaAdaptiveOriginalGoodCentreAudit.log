@@ -1,0 +1,32 @@
+SquareIce.RaySpinka.originalDiamondPairLaw : PMF
+  (Unit ×
+    SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)
+'SquareIce.RaySpinka.originalDiamondPairLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondSplicedCentre : Unit ×
+    SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel →
+  ℤ
+'SquareIce.RaySpinka.originalDiamondSplicedCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodSplicedCentre_expect : ∀ (F : ℤ → ℝ),
+  (SquareIce.RaySpinka.Coupling.expect SquareIce.RaySpinka.originalDiamondPairLaw fun q =>
+      if SquareIce.RaySpinka.DiamondLoopGoodColoring q.2.1 ∧ SquareIce.RaySpinka.DiamondLoopGoodColoring q.2.2 then
+        F (SquareIce.RaySpinka.originalDiamondSplicedCentre q)
+      else 0) =
+    4 /
+        (↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)) *
+          ↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel))) *
+      ((F 2 + F (-2)) / 2)
+'SquareIce.RaySpinka.originalDiamondGoodSplicedCentre_expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodSplicedCentre_conditionalExpect : ∀ (F : ℤ → ℝ),
+  (↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)) *
+          ↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)) /
+        4 *
+      SquareIce.RaySpinka.Coupling.expect SquareIce.RaySpinka.originalDiamondPairLaw fun q =>
+        if SquareIce.RaySpinka.DiamondLoopGoodColoring q.2.1 ∧ SquareIce.RaySpinka.DiamondLoopGoodColoring q.2.2 then
+          F (SquareIce.RaySpinka.originalDiamondSplicedCentre q)
+        else 0) =
+    (F 2 + F (-2)) / 2
+'SquareIce.RaySpinka.originalDiamondGoodSplicedCentre_conditionalExpect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

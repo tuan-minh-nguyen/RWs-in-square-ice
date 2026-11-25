@@ -659,3 +659,9 @@ import SquareIce.Analysis.SingularSheetRawStrongApproximation
 import SquareIce.Probability.RestartHittingFibre
 import SquareIce.Analysis.CellJoinedLocalDegree
 import SquareIce.Probability.FiniteGridPredictableCandidate
+import SquareIce.Probability.FiniteGridCompensatedSquare
+import SquareIce.Probability.RealTimeWalkerSecondMoment
+import SquareIce.Probability.RaySpinkaAdaptiveOriginalGoodCentre
+import SquareIce.Components.ComponentRadiusTopMoments
+import SquareIce.TorusLimit.ZeroWindingFlatPairAtomicPositivity
+import SquareIce.Probability.QuenchedJ1Annealing

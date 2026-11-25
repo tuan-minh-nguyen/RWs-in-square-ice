@@ -1,0 +1,66 @@
+SquareIce.TorusLimit.FlatStar.measureReal_zeroWindingFiniteVolumeMeasure_flatPair_pos : ∀ (m : ℕ)
+  [inst : NeZero (2 * m)] [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment (2 * m))]
+  {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x →
+    SquareIce.OddFace y →
+      0 <
+        (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure (2 * m)).real
+          (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y)
+'SquareIce.TorusLimit.FlatStar.measureReal_zeroWindingFiniteVolumeMeasure_flatPair_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.measureReal_balancedFiniteVolumeMeasure_flatPair_pos : ∀ (m : ℕ) [inst : NeZero (2 * m)]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.BalancedEnvironment (2 * m))] {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x →
+    SquareIce.OddFace y →
+      0 <
+        (SquareIce.TorusLimit.balancedFiniteVolumeMeasure (2 * m)).real
+          (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y)
+'SquareIce.TorusLimit.FlatStar.measureReal_balancedFiniteVolumeMeasure_flatPair_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.measureReal_zeroWindingProbability_flatPair_pos : ∀ (k : ℕ)
+  {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x →
+    SquareIce.OddFace y →
+      0 < (↑(SquareIce.TorusLimit.zeroWindingProbability k)).real (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y)
+'SquareIce.TorusLimit.FlatStar.measureReal_zeroWindingProbability_flatPair_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.measureReal_balancedProbability_flatPair_pos : ∀ (k : ℕ)
+  {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x →
+    SquareIce.OddFace y →
+      0 < (↑(SquareIce.TorusLimit.balancedProbability k)).real (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y)
+'SquareIce.TorusLimit.FlatStar.measureReal_balancedProbability_flatPair_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.measureReal_zeroWindingProbability_flatPair_inter_cylinder_pos : ∀ (k : ℕ)
+  (I : Finset SquareIce.InfiniteVolume.Lattice) (S : Set (↥I → ℤ)) {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x →
+    SquareIce.OddFace y →
+      (fun z => SquareIce.TorusLimit.flatOddHeight ↑z) ∈ S →
+        0 <
+          (↑(SquareIce.TorusLimit.zeroWindingProbability k)).real
+            (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y ∩
+              SquareIce.TorusLimit.FlatStar.normalizedHeightCylinder I S)
+'SquareIce.TorusLimit.FlatStar.measureReal_zeroWindingProbability_flatPair_inter_cylinder_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.cond_zeroWindingProbability_flatSigned_of_flatOdd_cylinder : ∀ (k : ℕ)
+  (I : Finset SquareIce.InfiniteVolume.Lattice) (S : Set (↥I → ℤ)) {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x →
+    SquareIce.OddFace y →
+      SquareIce.TorusLimit.vertexMod (2 * (k + 1)) x ≠ SquareIce.TorusLimit.vertexMod (2 * (k + 1)) y →
+        (∀ z ∈ I, SquareIce.TorusLimit.vertexMod (2 * (k + 1)) z ≠ SquareIce.TorusLimit.vertexMod (2 * (k + 1)) x) →
+          (∀ z ∈ I, SquareIce.TorusLimit.vertexMod (2 * (k + 1)) z ≠ SquareIce.TorusLimit.vertexMod (2 * (k + 1)) y) →
+            (fun z => SquareIce.TorusLimit.flatOddHeight ↑z) ∈ S →
+              ∀ (s : Bool → Bool),
+                (↑(SquareIce.TorusLimit.zeroWindingProbability
+                            k))[|SquareIce.TorusLimit.FlatStar.FlatPairEvent x y ∩
+                          SquareIce.TorusLimit.FlatStar.normalizedHeightCylinder I S].real
+                    (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s) =
+                  1 / 4
+'SquareIce.TorusLimit.FlatStar.cond_zeroWindingProbability_flatSigned_of_flatOdd_cylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

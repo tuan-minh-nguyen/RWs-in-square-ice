@@ -316,3 +316,77 @@ import SquareIce
 #print axioms SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.locallyBoundedVariationOn_gridStepProcess
 
 #print axioms SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.ae_locallyBoundedVariationOn_gridPredictableQuadraticVariation
+
+#print axioms SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.condExp_increment_sq
+
+#print axioms SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.gridVariation_eq_predictablePart
+
+#print axioms SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.martingale_sq_sub_gridPredictableQuadraticVariation
+
+#print axioms SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.realTimeNextSecondMoment
+
+#print axioms SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.realTimeNextSecondMoment_nonneg
+
+#print axioms SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.integral_realTimeNextRawInnovation_normSq
+
+#print axioms SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.condExp_normSq_realTimeRawInnovation_succ
+
+#print axioms SquareIce.RaySpinka.originalDiamondPairLaw
+
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedCentre
+
+#print axioms SquareIce.RaySpinka.originalDiamondGoodSplicedCentre_expect
+
+#print axioms SquareIce.RaySpinka.originalDiamondGoodSplicedCentre_conditionalExpect
+
+#print axioms SquareIce.ComponentBandBridge.componentRadiusMomentBound
+
+#print axioms SquareIce.ComponentBandBridge.integral_cappedComponentRadius_pow_le_momentBound_of_large_tail
+
+#print axioms SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_pow_le_of_large_tail
+
+#print axioms SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_pow_lt_top_of_large_tail
+
+#print axioms SquareIce.ComponentBandBridge.integrable_componentRadiusTop_toReal_pow_of_large_tail
+
+#print axioms SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_pow_le_of_single_dkklmRadiusTail
+
+#print axioms SquareIce.ComponentBandBridge.componentRadiusRealMomentBound
+
+#print axioms SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_rpow_le_of_large_tail
+
+#print axioms SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_rpow_lt_top_of_large_tail
+
+#print axioms SquareIce.ComponentBandBridge.lintegral_componentRadiusTop_rpow_le_of_single_dkklmRadiusTail
+
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_zeroWindingFiniteVolumeMeasure_flatPair_pos
+
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_balancedFiniteVolumeMeasure_flatPair_pos
+
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_zeroWindingProbability_flatPair_pos
+
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_balancedProbability_flatPair_pos
+
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_zeroWindingProbability_flatPair_inter_cylinder_pos
+
+#print axioms SquareIce.TorusLimit.FlatStar.cond_zeroWindingProbability_flatSigned_of_flatOdd_cylinder
+
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment
+
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment_apply
+
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.measurable_dropAnnealedEnvironment
+
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel
+
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel_isMarkov
+
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel_apply
+
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.lintegral_quenchedClockSkeletonKernel_apply
+
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.map_dropAnnealedEnvironment_independentAnnealedLaw
+
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealed_scaledPath_test
+
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.annealedLocalJ1Convergence_of_ae_quenched

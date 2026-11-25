@@ -589,6 +589,12 @@ AUDITS = [
     "RestartHittingFibreAudit.lean",
     "CellJoinedLocalDegreeAudit.lean",
     "FiniteGridPredictableCandidateAudit.lean",
+    "FiniteGridCompensatedSquareAudit.lean",
+    "RealTimeWalkerSecondMomentAudit.lean",
+    "RaySpinkaAdaptiveOriginalGoodCentreAudit.lean",
+    "ComponentRadiusTopMomentsAudit.lean",
+    "ZeroWindingFlatPairAtomicPositivityAudit.lean",
+    "QuenchedJ1AnnealingAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

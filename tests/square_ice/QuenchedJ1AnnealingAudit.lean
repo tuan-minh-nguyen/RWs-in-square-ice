@@ -1,0 +1,23 @@
+import SquareIce.Probability.QuenchedJ1Annealing
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment_apply
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.measurable_dropAnnealedEnvironment
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel_isMarkov
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel_apply
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.lintegral_quenchedClockSkeletonKernel_apply
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.map_dropAnnealedEnvironment_independentAnnealedLaw
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealed_scaledPath_test
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.annealedLocalJ1Convergence_of_ae_quenched
+
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment_apply
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.measurable_dropAnnealedEnvironment
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel_isMarkov
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel_apply
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.lintegral_quenchedClockSkeletonKernel_apply
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.map_dropAnnealedEnvironment_independentAnnealedLaw
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealed_scaledPath_test
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.annealedLocalJ1Convergence_of_ae_quenched

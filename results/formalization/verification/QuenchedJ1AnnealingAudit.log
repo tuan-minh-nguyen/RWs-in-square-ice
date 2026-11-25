@@ -1,0 +1,86 @@
+SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment : SquareIce.FullPlaneWalk.RateTwoClockSpace ×
+    SquareIce.Environment × (ℕ → SquareIce.FullPlaneWalk.Choice) →
+  SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)
+SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment_apply : ∀
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × SquareIce.Environment × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment z = (z.1, z.2.2)
+SquareIce.FullPlaneWalk.QuenchedJ1.measurable_dropAnnealedEnvironment : Measurable
+  SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment
+SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel : SquareIce.InfiniteVolume.Lattice →
+  ProbabilityTheory.Kernel SquareIce.Environment
+    (SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice))
+SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel_isMarkov : ∀ (start : SquareIce.InfiniteVolume.Lattice),
+  ProbabilityTheory.IsMarkovKernel (SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel start)
+SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel_apply : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel start) ω =
+    SquareIce.FullPlaneWalk.independentQuenchedLaw ω start
+SquareIce.FullPlaneWalk.QuenchedJ1.lintegral_quenchedClockSkeletonKernel_apply : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (F : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ENNReal),
+  Measurable F →
+    ∫⁻ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+        F z ∂(SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel start) ω =
+      ∫⁻ (g : SquareIce.FullPlaneWalk.RateTwoClockSpace),
+        ∫⁻ (C : ℕ → SquareIce.FullPlaneWalk.Choice),
+          F (g, C) ∂SquareIce.FullPlaneWalk.skeletonLaw ω start ∂SquareIce.FullPlaneWalk.rateTwoGapLaw
+SquareIce.FullPlaneWalk.QuenchedJ1.map_dropAnnealedEnvironment_independentAnnealedLaw : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (start : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Measure.map SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment
+      (SquareIce.FullPlaneWalk.independentAnnealedLaw D start) =
+    D.π.bind ⇑(SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel start)
+SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealed_scaledPath_test : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (sbar : ℝ → ℝ) (U T : NNReal)
+  (f : BoundedContinuousFunction (SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U (WithLp 2 (ℝ × ℝ))) ℝ),
+  MeasureTheory.StronglyMeasurable
+      (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U T
+        (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T) 0) →
+    ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × SquareIce.Environment × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+        f
+          (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U T
+            (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T) 0
+            (SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment
+              z)) ∂SquareIce.FullPlaneWalk.independentAnnealedLaw D 0 =
+      ∫ (ω : SquareIce.Environment),
+        ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+          f
+            (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U T
+              (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T) 0
+              z) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω 0 ∂D.π
+SquareIce.FullPlaneWalk.QuenchedJ1.annealedLocalJ1Convergence_of_ae_quenched : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (sbar : ℝ → ℝ)
+  (M : SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel),
+  (∀ (U T : NNReal),
+      MeasureTheory.StronglyMeasurable
+        (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U T
+          (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T) 0)) →
+    (∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.FullPlaneWalk.QuenchedJ1.QuenchedLocalJ1Convergence D sbar M ω 0) →
+      SquareIce.FullPlaneWalk.QuenchedJ1.AnnealedLocalJ1Convergence D sbar M 0
+'SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.QuenchedJ1.measurable_dropAnnealedEnvironment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel_isMarkov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.QuenchedJ1.quenchedClockSkeletonKernel_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.QuenchedJ1.lintegral_quenchedClockSkeletonKernel_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.QuenchedJ1.map_dropAnnealedEnvironment_independentAnnealedLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealed_scaledPath_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.QuenchedJ1.annealedLocalJ1Convergence_of_ae_quenched' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

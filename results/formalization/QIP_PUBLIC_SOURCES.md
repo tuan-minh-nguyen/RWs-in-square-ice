@@ -796,3 +796,30 @@ DKKLM primary-source review at arXiv 2603.06268v1 records the specific external
 component and arm/radius propositions left as hypotheses. Stationary
 translation per seed and the countable almost-everywhere intersection are native
 proofs, not a purported formal proof of the external statistical tail.
+
+## Wave 75: corrected discrete identities and annealing
+
+Atlas PR877’s exponential-renewal process was read at
+`3dbf7405076b3992348128ca79810c9bb9de39f3`. Its joint Poisson increment proof
+consumes iid exponential gaps at Lean 4.35.0, not native history-dependent
+trajectory independence. Its inspection-only boundary includes a separate usage
+restriction sentence before the Apache notice.
+
+TauCeti PR38585 at `ac4141a517161ce2416ff7c063bfbb5e14e056a0`, Lean 4.37.0-rc1,
+was scoped to scalar stopped event identities using countable fibres and dyadic
+limits. It does not establish spatial skeleton renewal or a square-ice bracket.
+The PR recorded closed/unmerged state when inspected. Its bodies are not root
+dependencies.
+
+CERW, critical-long-range-conductance and TBUGTB/brownian-motion provided useful
+comparison for discrete martingale congruence, annealed mixture notation and
+continuous BM modification. They do not discharge the current square-ice
+regularity or source-mechanics premises. Native reproduction happened under
+pinned Mathlib only, and no foreign artifact was introduced.
+
+Radius-tail moments came from layering with dyadic caps on a proved null event
+of infinite components, not by assigning a zero radius to ∞. The primary DKKLM
+tail hypothesis remains conditional. Finite flat-pair positivity is atomic and
+cannot be extrapolated to weak-cluster support. The annealing theorem preserves
+its explicit path-family strong-measurability premise; its mixture identity is
+proved from the actual measure/clock/skeleton laws, not from a notation match.

@@ -1,0 +1,35 @@
+@SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.condExp_increment_sq : ∀ {Ω : Type u_1}
+  {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+  {N : MeasureTheory.Filtration ℕ m0} {X : ℕ → Ω → ℝ},
+  MeasureTheory.Martingale X N P →
+    (∀ (n : ℕ), MeasureTheory.MemLp (X n) 2 P) →
+      ∀ (n : ℕ), P[fun z => (X (n + 1) z - X n z) ^ 2 | ↑N n] =ᵐ[P] P[fun z => X (n + 1) z ^ 2 - X n z ^ 2 | ↑N n]
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.condExp_increment_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.gridVariation_eq_predictablePart : ∀
+  {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+  {N : MeasureTheory.Filtration ℕ m0} {X : ℕ → Ω → ℝ},
+  MeasureTheory.Martingale X N P →
+    (∀ (n : ℕ), MeasureTheory.MemLp (X n) 2 P) →
+      ∀ (n : ℕ),
+        MeasureTheory.predictablePart (fun n z => X n z ^ 2) N P n =ᵐ[P]
+          SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.gridPredictableQuadraticVariation P N
+            X n
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.gridVariation_eq_predictablePart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.martingale_sq_sub_gridPredictableQuadraticVariation : ∀
+  {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+  {N : MeasureTheory.Filtration ℕ m0} {X : ℕ → Ω → ℝ},
+  MeasureTheory.Martingale X N P →
+    (∀ (n : ℕ), MeasureTheory.MemLp (X n) 2 P) →
+      MeasureTheory.Martingale
+        (fun n z =>
+          X n z ^ 2 -
+            SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.gridPredictableQuadraticVariation P
+              N X n z)
+        N P
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.martingale_sq_sub_gridPredictableQuadraticVariation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,17 @@
+import SquareIce.Probability.RealTimeWalkerSecondMoment
+
+namespace SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment
+
+#check @SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.realTimeNextSecondMoment
+#print axioms SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.realTimeNextSecondMoment
+
+#check @SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.realTimeNextSecondMoment_nonneg
+#print axioms SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.realTimeNextSecondMoment_nonneg
+
+#check @SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.integral_realTimeNextRawInnovation_normSq
+#print axioms SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.integral_realTimeNextRawInnovation_normSq
+
+#check @SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.condExp_normSq_realTimeRawInnovation_succ
+#print axioms SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment.condExp_normSq_realTimeRawInnovation_succ
+
+end SquareIce.FullPlaneWalk.RealTimeWalkerSecondMoment

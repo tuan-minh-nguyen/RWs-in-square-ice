@@ -1,0 +1,10 @@
+import SquareIce.Probability.RaySpinkaAdaptiveOriginalGoodCentre
+
+#check @SquareIce.RaySpinka.originalDiamondPairLaw
+#print axioms SquareIce.RaySpinka.originalDiamondPairLaw
+#check @SquareIce.RaySpinka.originalDiamondSplicedCentre
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedCentre
+#check @SquareIce.RaySpinka.originalDiamondGoodSplicedCentre_expect
+#print axioms SquareIce.RaySpinka.originalDiamondGoodSplicedCentre_expect
+#check @SquareIce.RaySpinka.originalDiamondGoodSplicedCentre_conditionalExpect
+#print axioms SquareIce.RaySpinka.originalDiamondGoodSplicedCentre_conditionalExpect

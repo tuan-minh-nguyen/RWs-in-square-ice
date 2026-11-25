@@ -587,3 +587,21 @@ The weak-cluster positivity and original adaptive-splice directions ended
 without accepted submissions; the coordinator's unfinished original-good repair
 was not integrated. The single-seed DKKLM tail remains an external hypothesis.
 Both literal `qip` and `MainMomentStatement` remain unproved.
+
+**Status correction after Wave 75.** Six accepted `smwvex7eo` modules are
+integrated: **738 modules / 534 audits / 667 aggregate imports**, **37 new
+declarations across 74 per-module and integrated groups**, **9,046 permitted
+axiom groups**, **43 axiom-free declarations**, and **930 artifacts**. Discrete
+squares are compensated by the actual conditional quadratic variation. The raw
+fixed-stratum walker innovation has an explicit second moment. Actual original-
+colouring good splices have a fair ±2 centre after normalization. One stationary
+DKKLM radius tail yields finite uncapped q-moments for all positive q below the
+tail exponent, with no finite value assigned to an infinite radius. Flat-odd
+cylinders have positive finite-torus mass and exact quarter sign fibres.
+Quenched local whole-path J1 convergence anneals under an explicit strong-
+measurability premise.
+
+These inputs do not provide spatial future iid increments, continuous-time
+bracket convergence, normalized covariation, joint Poisson family laws, native
+focal-slit smallness, scale statistics, infinite-volume positivity, or actual
+walker/drift elimination. Literal qip and MainMomentStatement remain unproved.
