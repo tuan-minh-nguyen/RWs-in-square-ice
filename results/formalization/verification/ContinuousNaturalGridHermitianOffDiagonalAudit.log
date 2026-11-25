@@ -1,0 +1,62 @@
+SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.continuousWindowGridCovariation_conj_swap : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s δ : NNReal) (n : ℕ),
+  SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.continuousWindowGridCovariation j i F ω start s δ
+      n =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+    fun z =>
+    (starRingEnd.{0} ℂ)
+      (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.continuousWindowGridCovariation i j F ω start s δ n
+        z)
+SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.continuousWindowGridCovariation_diag_real_nonneg : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s δ : NNReal) (n : ℕ),
+  ∀ᵐ (z :
+    SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+      start,
+    LE.le.{0} 0
+        (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.continuousWindowGridCovariation i i F ω start s δ
+            n z).re ∧
+      Eq.{1}
+        (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.continuousWindowGridCovariation i i F ω start s δ
+            n z).im
+        0
+SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normSq_continuousWindowGridCovariation_le_two : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s δ : NNReal) (n : ℕ),
+  (fun z =>
+      Complex.normSq
+        (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.continuousWindowGridCovariation i j F ω start s δ
+          n z)) ≤ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+    fun z =>
+    HMul.hMul.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} 2
+        (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.continuousWindowGridCovariation i i F ω start s δ
+            n z).re)
+      (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.continuousWindowGridCovariation j j F ω start s δ n
+          z).re
+SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normSq_normalizedContinuousWindowGridCovariation_le_two : ∀
+  (a : ℝ) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (s δ : NNReal) (n : ℕ),
+  (fun z =>
+      Complex.normSq
+        (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normalizedContinuousWindowGridCovariation a i j F
+          ω start s δ n z)) ≤ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+    fun z =>
+    HMul.hMul.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} 2
+        (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normalizedContinuousWindowGridCovariation a i i F
+            ω start s δ n z).re)
+      (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normalizedContinuousWindowGridCovariation a j j F ω
+          start s δ n z).re
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.continuousWindowGridCovariation_conj_swap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.continuousWindowGridCovariation_diag_real_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normSq_continuousWindowGridCovariation_le_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridCovariation.normSq_normalizedContinuousWindowGridCovariation_le_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

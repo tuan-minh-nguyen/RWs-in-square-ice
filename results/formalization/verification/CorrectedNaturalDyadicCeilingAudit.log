@@ -1,0 +1,155 @@
+dyadicCeiling : ℕ → ℝ≥0 → ℝ≥0
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.dyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicFloor : ℕ → ℝ≥0 → ℝ≥0
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.dyadicFloor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+le_dyadicCeiling : ∀ (n : ℕ) (t : ℝ≥0), t ≤ dyadicCeiling n t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.le_dyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicFloor_le : ∀ (n : ℕ) (t : ℝ≥0), dyadicFloor n t ≤ t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.dyadicFloor_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicCeiling_le_add : ∀ (n : ℕ) (t : ℝ≥0), dyadicCeiling n t ≤ t + (2 ^ n)⁻¹
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.dyadicCeiling_le_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicCeiling_le_iff : ∀ (n : ℕ) (t i : ℝ≥0), dyadicCeiling n t ≤ i ↔ t ≤ dyadicFloor n i
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.dyadicCeiling_le_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+antitone_dyadicCeiling : ∀ (t : ℝ≥0), Antitone fun n => dyadicCeiling n t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.antitone_dyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+tendsto_dyadicCeiling : ∀ (t : ℝ≥0), Tendsto (fun n => dyadicCeiling n t) atTop (𝓝 t)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_dyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicGrid : ℕ → ℕ → ℝ≥0
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.dyadicGrid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicCeilingIndex : ℕ → ℝ≥0 → ℕ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.dyadicCeilingIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadicGrid_ceilingIndex : ∀ (n : ℕ) (t : ℝ≥0), dyadicGrid n (dyadicCeilingIndex n t) = dyadicCeiling n t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.dyadicGrid_ceilingIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monotone_dyadicGrid : ∀ (n : ℕ), Monotone (dyadicGrid n)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.monotone_dyadicGrid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+strictMono_dyadicGrid : ∀ (n : ℕ), StrictMono (dyadicGrid n)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.strictMono_dyadicGrid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+countable_range_dyadicCeiling : ∀ (n : ℕ), (range (dyadicCeiling n)).Countable
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.countable_range_dyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@countable_range_dyadicCeiling_comp : ∀ {Omega : Type u_1} (n : ℕ) (T : Omega → ℝ≥0),
+  (range fun omega => dyadicCeiling n (T omega)).Countable
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.countable_range_dyadicCeiling_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@le_dyadicCeiling_comp : ∀ {Omega : Type u_1} (n : ℕ) (T : Omega → ℝ≥0), T ≤ fun omega => dyadicCeiling n (T omega)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.le_dyadicCeiling_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@tendsto_dyadicCeiling_comp : ∀ {Omega : Type u_1} (T : Omega → ℝ≥0) (omega : Omega),
+  Tendsto (fun n => dyadicCeiling n (T omega)) atTop (𝓝 (T omega))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_dyadicCeiling_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@isStoppingTime_dyadicCeiling : ∀ {Omega : Type u_1} {m : MeasurableSpace Omega} {f : Filtration ℝ≥0 m}
+  {T : Omega → ℝ≥0},
+  (IsStoppingTime f fun omega => ↑(T omega)) → ∀ (n : ℕ), IsStoppingTime f fun omega => ↑(dyadicCeiling n (T omega))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.isStoppingTime_dyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+withTopDyadicCeiling : ℕ → WithTop ℝ≥0 → WithTop ℝ≥0
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.withTopDyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@le_withTopDyadicCeiling : ∀ {t : WithTop ℝ≥0} {T : ℝ≥0}, t ≤ ↑T → ∀ (n : ℕ), t ≤ withTopDyadicCeiling n t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.le_withTopDyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@withTopDyadicCeiling_le_add : ∀ {t : WithTop ℝ≥0} {T : ℝ≥0},
+  t ≤ ↑T → ∀ (n : ℕ), withTopDyadicCeiling n t ≤ t + ↑(2 ^ n)⁻¹
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.withTopDyadicCeiling_le_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+antitone_withTopDyadicCeiling : ∀ (t : WithTop ℝ≥0), Antitone fun n => withTopDyadicCeiling n t
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.antitone_withTopDyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@tendsto_withTopDyadicCeiling : ∀ {t : WithTop ℝ≥0} {T : ℝ≥0},
+  t ≤ ↑T → Tendsto (fun n => withTopDyadicCeiling n t) atTop (𝓝 t)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_withTopDyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@countable_range_withTopDyadicCeiling_comp : ∀ {Omega : Type u_1} (n : ℕ) (τ : Omega → WithTop ℝ≥0),
+  (range fun omega => withTopDyadicCeiling n (τ omega)).Countable
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.countable_range_withTopDyadicCeiling_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@isStoppingTime_withTopDyadicCeiling : ∀ {Omega : Type u_1} {m : MeasurableSpace Omega} {f : Filtration ℝ≥0 m}
+  {τ : Omega → WithTop ℝ≥0},
+  IsStoppingTime f τ →
+    ∀ {T : ℝ≥0},
+      (∀ (omega : Omega), τ omega ≤ ↑T) → ∀ (n : ℕ), IsStoppingTime f fun omega => withTopDyadicCeiling n (τ omega)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.isStoppingTime_withTopDyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@withTopDyadicCeiling_le_add_one : ∀ {Omega : Type u_1} {τ : Omega → WithTop ℝ≥0} {T : ℝ≥0},
+  (∀ (omega : Omega), τ omega ≤ ↑T) → ∀ (n : ℕ) (omega : Omega), withTopDyadicCeiling n (τ omega) ≤ ↑(T + 1)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.withTopDyadicCeiling_le_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+correctedNaturalDyadicCeiling : (i : Axis) →
+  (F : BoundedObservable) →
+    (ω : Environment) →
+      (start : InfiniteVolume.Lattice) →
+        {τ : QuenchedSpace → WithTop ℝ≥0} →
+          IsStoppingTime (correctedNaturalFiltration i F ω start) τ →
+            {T : ℝ≥0} →
+              (∀ (z : QuenchedSpace), τ z ≤ ↑T) → ℕ → CorrectedNaturalCountableStoppingTime i F ω start (T + 1)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalDyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+correctedNaturalDyadicCeiling_apply : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {τ : QuenchedSpace → WithTop ℝ≥0}
+  (hτ : IsStoppingTime (correctedNaturalFiltration i F ω start) τ) {T : ℝ≥0} (hτT : ∀ (z : QuenchedSpace), τ z ≤ ↑T)
+  (n : ℕ) (z : QuenchedSpace), ↑(correctedNaturalDyadicCeiling i F ω start hτ hτT n) z = withTopDyadicCeiling n (τ z)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalDyadicCeiling_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+le_correctedNaturalDyadicCeiling : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {τ : QuenchedSpace → WithTop ℝ≥0}
+  (hτ : IsStoppingTime (correctedNaturalFiltration i F ω start) τ) {T : ℝ≥0} (hτT : ∀ (z : QuenchedSpace), τ z ≤ ↑T)
+  (n : ℕ) (z : QuenchedSpace), τ z ≤ ↑(correctedNaturalDyadicCeiling i F ω start hτ hτT n) z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.le_correctedNaturalDyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+antitone_correctedNaturalDyadicCeiling : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {τ : QuenchedSpace → WithTop ℝ≥0}
+  (hτ : IsStoppingTime (correctedNaturalFiltration i F ω start) τ) {T : ℝ≥0} (hτT : ∀ (z : QuenchedSpace), τ z ≤ ↑T)
+  (z : QuenchedSpace), Antitone fun n => ↑(correctedNaturalDyadicCeiling i F ω start hτ hτT n) z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.antitone_correctedNaturalDyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+tendsto_correctedNaturalDyadicCeiling : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {τ : QuenchedSpace → WithTop ℝ≥0}
+  (hτ : IsStoppingTime (correctedNaturalFiltration i F ω start) τ) {T : ℝ≥0} (hτT : ∀ (z : QuenchedSpace), τ z ≤ ↑T)
+  (z : QuenchedSpace), Tendsto (fun n => ↑(correctedNaturalDyadicCeiling i F ω start hτ hτT n) z) atTop (𝓝 (τ z))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_correctedNaturalDyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

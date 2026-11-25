@@ -428,3 +428,32 @@ but does not apply to the sawtooth or TwoIndex/action closure. Consequently
 the physical small-mass response and normalized bracket remain the two major
 native gates, with changing-cell statistics and full tightness still open.
 The exact root checkpoint is `BUILD_793.log` plus `verification/run-793.log`.
+
+## Wave 83 boundary update
+
+Bounded arbitrary corrected-natural stopping times now have dyadic ceilings
+in the exact countable-valued family at common horizon T+1, decreasing to the
+original time. The construction preserves only stopping and time values: a
+stopped-path limit, arbitrary-stopping class-DL or tightness conclusion still
+needs its separate proof. A finite deterministic family of path times has a
+fourth-moment maximum bound with no cardinality factor, but uncountable time
+supremum and normalized Aldous control are not inferred.
+
+Actual-grid Hermitian covariation now has conjugate symmetry, AE real/nonnegative
+diagonals and an off-diagonal normSq bound by twice the diagonal product, scale-
+zero included by ordinary inverse-square conventions. This is not an identity
+bracket/convergence theorem. Raw exits are exact at canonical arrivals under
+supplied finite hitting but are not natural-filtration optional times.
+
+The smooth first-axis embedding has exact l¹ mass and genuine raw/phase
+operator-norm Fejér limit on a supplied stationary model. It applies neither
+to a nonsummable/discontinuous principal symbol nor to full TwoIndex products.
+Weak-L¹ is explicitly distinguished from strong-L¹ by a delta-mass harmonic-tail
+counterexample. The finite horizontal-zero-winding law is normalized exactly
+by source Z6Vn weights, with no Gibbs/sign-limit asserted.
+
+The combined verified checkpoint is now **801 modules / 596 audits / 730
+aggregate imports / 993 artifacts**, with 78 new principal audited declarations
+in this wave. See [WAVE83.md](WAVE83.md), `BUILD_801.log` and
+`verification/run-801.log`. All principal goals remain open at their literal
+physical hypotheses.

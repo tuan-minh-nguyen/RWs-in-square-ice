@@ -652,6 +652,14 @@ AUDITS = [
     "ContinuousCorrectedStoppedFourthAudit.lean",
     "SixVertexWindingDictionaryAudit.lean",
     "RegularFejerRawApproximationAudit.lean",
+    "FiniteGridStoppedWindowUnionAudit.lean",
+    "CorrectedNaturalDyadicCeilingAudit.lean",
+    "ContinuousCorrectedFiniteFamilyFourthAudit.lean",
+    "ContinuousNaturalGridHermitianOffDiagonalAudit.lean",
+    "RawWalkFirstExitArrivalAudit.lean",
+    "RegularFejerOperatorApproximationAudit.lean",
+    "SingularReciprocalStrongL1ObstructionAudit.lean",
+    "SixVertexHorizontalZeroWindingLawAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

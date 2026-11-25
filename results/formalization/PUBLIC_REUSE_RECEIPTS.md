@@ -353,3 +353,17 @@ The fresh bounded-stopping/modification search is recorded in
 with selected source hashes and exact mechanism limitations. These are
 candidate arguments for new native stopping and finite-horizon constructions,
 not additional cited square-ice inputs or completed proofs.
+
+### Outcome of the dyadic candidate
+
+The exact `MarkovProcess/Path/StoppingTimeDyadicCeiling.lean` mechanism was
+subsequently adapted and audited natively in
+`Probability/CorrectedNaturalDyadicCeiling.lean`. The complete finite Real
+arithmetic and stopping preservation, bounded WithTop bridge, common T+1
+horizon and actual corrected-natural constructor were independently re-
+elaborated here with standard-only axioms. The root retains the original Scott
+Armstrong notice and complete upstream Apache 2.0 licence. This proves a
+countable decreasing approximation to bounded optional times, **not** a
+stopped-path limit, fourth-moment extension, class DL or tightness statement.
+No `formal-mathfin` mechanism was imported into the Wave 83 root. See the full
+aggregate gate in `BUILD_801.log` and `verification/run-801.log`.

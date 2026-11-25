@@ -122,3 +122,16 @@ imported. This file is built natively under root Lean 4.33.1 and Mathlib.
 `Analysis/RegularFejerRawApproximation.lean` supplies the square-ice periodic
 kernel/tail application and keeps the smoothness and dimension restrictions
 explicit.
+
+# Wave 83 dyadic-stopping source-level adaptation
+
+`Probability/CorrectedNaturalDyadicCeiling.lean` adapts the finite-NNReal dyadic
+ceiling/floor arithmetic, grid-step bounds, antitonicity, convergence and
+stopping-time preservation from `MarkovProcess/Path/StoppingTimeDyadicCeiling.lean`
+in <https://github.com/scottnarmstrong/MarkovProcess>, immutable commit
+`2486404169c10c774164626503aba4ed7c1f0da5`, upstream Lean 4.35.0 and Apache
+2.0. Copyright (c) 2026 Scott Armstrong. All rights reserved, retained in the
+source header and `LICENSE-MARKOVPROCESS`. The source syntax/namespace was
+adapted to the root Lean 4.33.1 environment; the finite WithTop conversion,
+common T+1 bound and actual corrected-natural constructor are new here.
+No foreign compiled artifact or restart/class-DL/tightness conclusion is used.

@@ -787,3 +787,36 @@ Complete member reproduction and full root registration/build/audit were rerun.
 The verified reference is [WAVE82.md](WAVE82.md), `BUILD_793.log` and
 `verification/run-793.log`; two Fejér linter warnings are disclosed there.
 Literal `qip`, conditional QIP and `MainMomentStatement` remain unproved.
+
+**Status correction after Wave 83.** All eight accepted `smwvsfu4z` directions
+are integrated: **801 modules / 596 audits / 730 aggregate imports**, **78
+principal audited declarations**, **718 integrated probes**, **10,013 permitted
+axiom groups**, **43 axiom-free declarations** and **993 artifacts**. The full
+combined root build and all registered audits passed. Seven previous directions
+are retained byte-for-byte; no contrary strong-endpoint or smooth-axis result is
+mistaken for a singular physics theorem.
+
+The new Lenglart family bound retains the grid-value sum and quadratic family
+cardinality; it does not become an Aldous theorem. Dyadic ceilings preserve
+stopping and countable range and decrease to an arbitrary bounded corrected-
+natural time at horizon T+1, but no stopped-path convergence or class DL is
+claimed. The finite-family maximum fourth moment has exactly the same fixed-
+horizon terminal Poisson/corrector/drift budget without a cardinal factor. It
+still needs the refinement to uncountable times and scaled-corrector proof.
+
+Complex actual-grid covariation has conjugate symmetry, AE real nonnegative
+diagonals, and normSq no more than twice the diagonal product, including the
+zero-scale inverse convention. This is a finite algebraic covariance estimate,
+not qbrack/qbrsum or a compensator. Raw first-exit geometry is now indexed
+exactly at canonical arrivals on good clocks under a finite-exit hypothesis,
+without producing optional time/hitting probability. The one-frequency axis
+embedding has exact l¹ mass and Fejér raw/phase operator-norm convergence;
+the discontinuous or nonsummable singular-symbol question remains separate.
+Horizontal-first zero-winding conditioning is a genuine uniform probability
+law, with balanced reverse conditioning exactly normalized by Z6Vn; full-plane
+winding/Gibbs limits remain outside its scope.
+
+The exact references are [WAVE83.md](WAVE83.md), `BUILD_801.log` and
+`verification/run-801.log`. Primary remaining gaps are still the physical
+small-mass response, changing-cell moment/scale laws, normalized predictable
+covariation, actual tightness/corrector removal and both faithful targets.

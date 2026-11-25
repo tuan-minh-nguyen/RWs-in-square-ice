@@ -1,0 +1,31 @@
+@quenchedContinuousPath_firstExit_arrival : ∀ {a : ℝ},
+  0 < a →
+    ∀ {start : InfiniteVolume.Lattice} {g : RateTwoClockSpace},
+      GoodRateTwoGaps g →
+        ∀ {C : ℕ → Choice} {k : ℕ},
+          rawFirstExit a start C = ↑k →
+            ∃ n,
+              k = n + 1 ∧
+                a ≤
+                    dist (euclideanEmbed (quenchedContinuousPath start (g, C) (arrivalTime g n)))
+                      (euclideanEmbed start) ∧
+                  euclideanEmbed (quenchedContinuousPath start (g, C) (arrivalTime g n)) ∈
+                      Metric.ball (euclideanEmbed start) (a + 1) ∧
+                    ∀ j < n,
+                      dist (euclideanEmbed (quenchedContinuousPath start (g, C) (arrivalTime g j)))
+                          (euclideanEmbed start) <
+                        a
+'SquareIce.FullPlaneWalk.quenchedContinuousPath_firstExit_arrival' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@realizedRawExitEvent_arrival_iff_rawFirstExit : ∀ {a : ℝ},
+  0 < a →
+    ∀ {start : InfiniteVolume.Lattice} {g : RateTwoClockSpace},
+      GoodRateTwoGaps g →
+        ∀ (C : ℕ → Choice) (n : ℕ),
+          ((g, C) ∈ realizedRawExitEvent a start (arrivalTime g n).toNNReal ∧
+              ∀ j < n, (g, C) ∉ realizedRawExitEvent a start (arrivalTime g j).toNNReal) ↔
+            rawFirstExit a start C = ↑(n + 1)
+'SquareIce.FullPlaneWalk.realizedRawExitEvent_arrival_iff_rawFirstExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

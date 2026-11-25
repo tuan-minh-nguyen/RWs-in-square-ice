@@ -735,3 +735,13 @@ import SquareIce.Probability.ContinuousCorrectedStoppedFourth
 import SquareIce.SixVertexWindingDictionary
 import SquareIce.Analysis.FejerCircle
 import SquareIce.Analysis.RegularFejerRawApproximation
+
+-- Wave 83: bounded stopping, exit, covariance, operator and finite-law extensions.
+import SquareIce.Probability.FiniteGridStoppedWindowUnion
+import SquareIce.Probability.CorrectedNaturalDyadicCeiling
+import SquareIce.Probability.ContinuousCorrectedFiniteFamilyFourth
+import SquareIce.Probability.ContinuousNaturalGridHermitianOffDiagonal
+import SquareIce.Probability.RawWalkFirstExitArrival
+import SquareIce.Analysis.RegularFejerOperatorApproximation
+import SquareIce.InfiniteVolume.SingularReciprocalStrongL1Obstruction
+import SquareIce.SixVertexHorizontalZeroWindingLaw

@@ -1,0 +1,58 @@
+continuousCorrectedFourthMomentBudget : BoundedObservable → ℝ≥0 → ℝ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedFourthMomentBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+continuousCorrectedFiniteFamilyMaxNorm : Axis →
+  BoundedObservable → Environment → InfiniteVolume.Lattice → (s : Finset ℝ≥0) → s.Nonempty → QuenchedSpace → ℝ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedFiniteFamilyMaxNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_realizedContinuousCorrectedProcess_pow_four_le_terminal_of_le : ∀ (i : Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {t T : ℝ≥0},
+  t ≤ T →
+    ∀ (z : QuenchedSpace),
+      ‖continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t‖ ^ 4 ≤
+        continuousCorrectedTerminalFourthMajorant F T z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.norm_realizedContinuousCorrectedProcess_pow_four_le_terminal_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+measurable_continuousCorrectedFiniteFamilyMaxNorm : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (s : Finset ℝ≥0) (hs : s.Nonempty),
+  Measurable (continuousCorrectedFiniteFamilyMaxNorm i F ω start s hs)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_continuousCorrectedFiniteFamilyMaxNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+continuousCorrectedFiniteFamilyMaxNorm_pow_four_le_terminal : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {s : Finset ℝ≥0} (hs : s.Nonempty) {T : ℝ≥0},
+  (∀ t ∈ s, t ≤ T) →
+    ∀ (z : QuenchedSpace),
+      continuousCorrectedFiniteFamilyMaxNorm i F ω start s hs z ^ 4 ≤ continuousCorrectedTerminalFourthMajorant F T z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedFiniteFamilyMaxNorm_pow_four_le_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_continuousCorrectedFiniteFamilyMaxNorm_fourth : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {s : Finset ℝ≥0} (hs : s.Nonempty) {T : ℝ≥0},
+  (∀ t ∈ s, t ≤ T) →
+    Integrable (fun z => continuousCorrectedFiniteFamilyMaxNorm i F ω start s hs z ^ 4) (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integrable_continuousCorrectedFiniteFamilyMaxNorm_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_continuousCorrectedFiniteFamilyMaxNorm_fourth_le : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {s : Finset ℝ≥0} (hs : s.Nonempty) {T : ℝ≥0},
+  (∀ t ∈ s, t ≤ T) →
+    ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+        continuousCorrectedFiniteFamilyMaxNorm i F ω start s hs z ^ 4 ∂independentQuenchedLaw ω start ≤
+      continuousCorrectedFourthMomentBudget F T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_continuousCorrectedFiniteFamilyMaxNorm_fourth_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_continuousCorrectedFiniteFamilyMaxNorm_fourth_div_le : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {s : Finset ℝ≥0} (hs : s.Nonempty) {T : ℝ≥0},
+  (∀ t ∈ s, t ≤ T) →
+    ∀ (a : ℝ),
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+          continuousCorrectedFiniteFamilyMaxNorm i F ω start s hs z ^ 4 / a ^ 4 ∂independentQuenchedLaw ω start ≤
+        continuousCorrectedFourthMomentBudget F T / a ^ 4
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_continuousCorrectedFiniteFamilyMaxNorm_fourth_div_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

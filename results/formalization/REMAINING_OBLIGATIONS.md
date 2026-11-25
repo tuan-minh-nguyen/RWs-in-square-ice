@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **793 local modules / 588 registered audits / 722
-aggregate imports / 985 artifacts**. The complete combined scan uses only
+Current verified root: **801 local modules / 596 registered audits / 730
+aggregate imports / 993 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,8 +21,8 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
-- `WAVE82.md`, the seven most recently accepted native mechanisms and proof
-  boundary, following `WAVE81.md`;
+- `WAVE83.md`, the eight most recently accepted native mechanisms and proof
+  boundary, following `WAVE82.md`;
 - `PUBLIC_REUSE_PLAYBOOK.md`, source-level mechanism surveys. That document is
   a *review map*, not a list of missing assumptions to add.
 
@@ -70,6 +70,14 @@ Reusing them avoids the recurring error of re-proving them under a new name.
 | `SingularReciprocalAllWeak11` | On integer/counting L¹, the raw reciprocal series is exactly the radius-1/2 CZ value and has the same literal weak-(1,1) bound on the whole MemLp domain. This does not supply strong L¹→L¹, phase transference or a singular-sawtooth norm limit. |
 | `SixVertexWindingDictionary` | On every even nonzero torus, literal unit-weight vertical half-filling counts horizontal zero winding, via the real ice/row/Fin dictionary; balanced cardinality follows separately by transposition. This is not both-winding or a limiting Gibbs law. |
 | `RegularFejerRawApproximation` and `FejerCircle` | Smooth one-period kernels have explicit finite Fejér means, exact zero mode, true second-derivative error and a complete nonzero-frequency ℓ¹ error limit. It remains one-dimensional and does not apply to the discontinuous sawtooth or TwoIndex phase closure. |
+| `FiniteGridStoppedWindowUnion` | Finite ordered stopping families have a simultaneous bound with explicit grid-value double sum and family-cardinality factor. It is not mesh-uniform Aldous or a common-bracket theorem. |
+| `CorrectedNaturalDyadicCeiling` | Bounded corrected-natural optional times have actual ceiling approximants in the countable-stopping family at common horizon T+1. No stopped-path/moment limit or class DL follows. |
+| `ContinuousCorrectedFiniteFamilyFourth` | A finite deterministic family's maximum has fourth moment at most the exact common terminal budget, without a set-cardinality factor. No continuum-refinement or path-tightness theorem is asserted. |
+| `ContinuousNaturalGridHermitianOffDiagonal` | Actual covariances satisfy conjugate swap, AE diagonal reality/nonnegativity and normSq at most twice the diagonal product, even at zero inverse-square scale. This is not a bracket/covariance limit. |
+| `RawWalkFirstExitArrival` | At a good canonical clock and supplied finite exit, the exit index is n+1 and actual path at arrival n reaches a with unit overshoot; its event is the first realized exit. No optional-time or escape probability is proved. |
+| `RegularFejerOperatorApproximation` | Smooth axis-embedding preserves l¹ exactly and gives explicit raw and phase operator-norm limits for the same summable model. The singular/nonsummable or full two-dimensional target is not treated. |
+| `SingularReciprocalStrongL1Obstruction` | A unit mass at 0 has reciprocal output outside counting L¹. Weak-(1,1) still holds separately; this gives no phase/interpolation theorem. |
+| `SixVertexHorizontalZeroWindingLaw` | Normalized horizontal conditioning has exact inclusion and Z6Vn-normalized event probabilities, with balanced/both-zero conditioning explicit. No Gibbs/torus limit or sign law follows. |
 | Exact torus/full-plane Green--Kubo identities and deterministic Tauberian assembly | Their scopes must be checked at the chosen model. They do not supply the small-mass physical response or cell statistics. |
 
 ## 2. Dependency outline for the actual proof

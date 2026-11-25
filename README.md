@@ -14,25 +14,24 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **793 local `SquareIce`/`Carleson`/`JordanPick`
-files and 588 audit files**, with **722 unique aggregate imports**. All
+The current checked scope is **801 local `SquareIce`/`Carleson`/`JordanPick`
+files and 596 audit files**, with **730 unique aggregate imports**. All
 audited declarations use only the expected `propext`, `Classical.choice`, and
-`Quot.sound` axioms. Wave 82 integrates seven accepted directions in eight
-source modules and seven audit files, covering **74 principal declarations**.
-They prove a discrete Lenglart stopped-window estimate, fixed-horizon stopped
-fourth-moment/square-UI budgets, raw-walk first exit and unit overshoot,
-all-input reciprocal weak-(1,1), an exact original-diamond height marginal,
-a finite six-vertex winding dictionary, and regular one-dimensional Fejér
-kernel approximation. These retain bounded stopping families, finite geometry
-and smooth one-frequency carrier hypotheses rather than silently broadening to
-all-time UI, discontinuous sawtooth norm approximation or augmented-action/CCW
-transference. The Wiener obstruction direction ended without a solution.
-Normalized random predictable bracket convergence, changing-cell statistics,
-physical logarithmic response, growing-corrector removal and tightness remain
-open. See [`results/formalization/WAVE82.md`](results/formalization/WAVE82.md),
-following [`results/formalization/WAVE81.md`](results/formalization/WAVE81.md).
-The old `hpath` obligation is already discharged, but quenched J1 convergence
-is still its own required input.
+`Quot.sound` axioms. Wave 83 integrates eight accepted directions in eight
+source modules and eight audit files, covering **78 principal declarations**.
+They extend the earlier stopped-window/fourth-moment machinery to explicit
+finite families and dyadic stopping ceilings, prove actual-grid Hermitian
+off-diagonal control and canonical-arrival exit dictionaries, and supply
+smooth-axis raw/phase operator limits plus a precise strong-L1 counterexample.
+A normalized finite horizontal-zero-winding law connects balanced conditioning
+to the literal restricted Z6Vn denominator. These results retain finite grids,
+bounded supports, supplied stationary models and geometric hypotheses; they
+are not ClassDL, tightness, singular-sawtooth approximation or full-plane
+statistical laws. The old `hpath` obligation was discharged previously, but
+quenched J1 convergence itself, normalized random predictable brackets,
+changing-cell statistics, physical logarithmic response and growing-corrector
+removal remain open. See [`results/formalization/WAVE83.md`](results/formalization/WAVE83.md),
+following [`results/formalization/WAVE82.md`](results/formalization/WAVE82.md).
 
 The current goal is **conditional QIP from precisely cited external results**.
 Near-proved external inputs can remain sourced hypotheses once transcribed with
@@ -98,13 +97,13 @@ pressure. The matched two-worker experiment and full validation are documented i
 [`PERFORMANCE_AUDIT_JOBS.md`](results/formalization/PERFORMANCE_AUDIT_JOBS.md).
 
 The current successful reference logs are
-[`BUILD_793.log`](results/formalization/BUILD_793.log) and
-[`verification/run-793.log`](results/formalization/verification/run-793.log).
-They record a complete root build and all **588/588** audits, using verified
-cache for eligible baseline modules. The eight Wave 82 source modules and
+[`BUILD_801.log`](results/formalization/BUILD_801.log) and
+[`verification/run-801.log`](results/formalization/verification/run-801.log).
+They record a complete root build and all **596/596** audits, using verified
+cache for eligible baseline modules. The eight Wave 83 source modules and
 aggregate were freshly elaborated; this was not from-empty. The verifier reports
-**9,857** permitted axiom groups, including repeated integrated probes, and
-**43 axiom-free declarations**. The root has **985 artifacts** and **640**
+**10,013** permitted axiom groups, including repeated integrated probes, and
+**43 axiom-free declarations**. The root has **993 artifacts** and **718**
 integrated probes. File-level integrity records are under
 [`verification`](results/formalization/verification/). The matched two-worker
 benchmark remains in `PERFORMANCE_AUDIT_JOBS.md`.

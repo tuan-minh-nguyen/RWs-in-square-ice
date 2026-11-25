@@ -1,0 +1,77 @@
+SquareIce.TorusLimit.horizontalZeroWindingMeasurableSpace : (n : ℕ) →
+  [inst : NeZero n] → MeasurableSpace (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)
+SquareIce.TorusLimit.horizontalZeroWindingMeasurableSingletonClass : ∀ (n : ℕ) [inst : NeZero n],
+  MeasurableSingletonClass (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)
+SquareIce.TorusLimit.horizontalZeroWindingPositiveEvenNonempty : ∀ (k : ℕ),
+  Nonempty (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment (2 * (k + 1)))
+SquareIce.TorusLimit.horizontalZeroWindingMeasure : (n : ℕ) →
+  [inst : NeZero n] →
+    [Nonempty (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)] →
+      MeasureTheory.Measure (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)
+SquareIce.TorusLimit.horizontalZeroWindingMeasure_isProbability : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)],
+  MeasureTheory.IsProbabilityMeasure (SquareIce.TorusLimit.horizontalZeroWindingMeasure n)
+SquareIce.TorusLimit.horizontalZeroWindingMeasure_real_apply_card : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)]
+  (s : Set (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)) [inst_2 : Fintype ↑s],
+  (SquareIce.TorusLimit.horizontalZeroWindingMeasure n).real s =
+    ↑(Fintype.card ↑s) / ↑(Fintype.card (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n))
+SquareIce.TorusLimit.horizontalZeroWindingMeasure_map_val : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)],
+  MeasureTheory.Measure.map (fun ω => ↑ω) (SquareIce.TorusLimit.horizontalZeroWindingMeasure n) =
+    (SquareIce.TorusLimit.uniformMeasure n)[|{ω | SquareIce.TorusLimit.ZeroHorizontalWinding ω}]
+SquareIce.TorusLimit.horizontalZeroWindingMeasure_real_apply_eq_Z6Vn : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)],
+  Even n →
+    ∀ (s : Set (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)) [inst_2 : Fintype ↑s],
+      (SquareIce.TorusLimit.horizontalZeroWindingMeasure n).real s =
+        ↑(Fintype.card ↑s) / SquareIce.Environment.Torus.SixVertexWindingDictionary.Z6Vn 1 n n (n / 2)
+SquareIce.TorusLimit.HorizontalZeroWindingBalancedEnvironment : (n : ℕ) → [NeZero n] → Type
+SquareIce.TorusLimit.horizontalZeroWindingBalancedFintype : (n : ℕ) →
+  [inst : NeZero n] → Fintype (SquareIce.TorusLimit.HorizontalZeroWindingBalancedEnvironment n)
+SquareIce.TorusLimit.horizontalZeroWindingBalancedEquiv : (n : ℕ) →
+  [inst : NeZero n] →
+    SquareIce.TorusLimit.HorizontalZeroWindingBalancedEnvironment n ≃ SquareIce.TorusLimit.ZeroWindingEnvironment n
+SquareIce.TorusLimit.card_horizontalZeroWindingBalancedEnvironment : ∀ (n : ℕ) [inst : NeZero n],
+  Fintype.card (SquareIce.TorusLimit.HorizontalZeroWindingBalancedEnvironment n) =
+    Fintype.card (SquareIce.TorusLimit.ZeroWindingEnvironment n)
+SquareIce.TorusLimit.horizontalConditionedBalancedProbability : (n : ℕ) →
+  [inst : NeZero n] → [Nonempty (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)] → ℝ
+SquareIce.TorusLimit.horizontalConditionedBalancedProbability_eq : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment n)],
+  Even n →
+    SquareIce.TorusLimit.horizontalConditionedBalancedProbability n =
+      ↑(Fintype.card (SquareIce.TorusLimit.ZeroWindingEnvironment n)) /
+        SquareIce.Environment.Torus.SixVertexWindingDictionary.Z6Vn 1 n n (n / 2)
+'SquareIce.TorusLimit.horizontalZeroWindingMeasurableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.horizontalZeroWindingMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.horizontalZeroWindingPositiveEvenNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.horizontalZeroWindingMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.horizontalZeroWindingMeasure_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.horizontalZeroWindingMeasure_real_apply_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.horizontalZeroWindingMeasure_map_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.horizontalZeroWindingMeasure_real_apply_eq_Z6Vn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.HorizontalZeroWindingBalancedEnvironment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.horizontalZeroWindingBalancedFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.horizontalZeroWindingBalancedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.card_horizontalZeroWindingBalancedEnvironment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.horizontalConditionedBalancedProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.horizontalConditionedBalancedProbability_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

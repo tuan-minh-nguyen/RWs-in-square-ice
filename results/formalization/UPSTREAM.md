@@ -174,3 +174,19 @@ logs; this source inventory alone is not a proof claim.
 These three adaptations also have per-member retained source bodies and hashes
 in the `.ultramath/smwvqqtfn` review workspaces. Complete co-elaboration is
 under our Lean 4.33.1/Mathlib pins, not those of the upstream repositories.
+
+## Wave 83 dyadic-ceiling adaptation
+
+`Probability/CorrectedNaturalDyadicCeiling.lean` natively adapts the finite
+NNReal dyadic development from `MarkovProcess/Path/StoppingTimeDyadicCeiling.lean`
+in `scottnarmstrong/MarkovProcess` at revision
+`2486404169c10c774164626503aba4ed7c1f0da5`, upstream Lean 4.35.0 and Apache
+2.0. `SquareIce/LICENSE-MARKOVPROCESS` is the verbatim upstream licence and
+the retained source header credits Scott Armstrong (2026). The finite WithTop
+conversion, common T+1 bound and corrected-natural packaging are new native
+proofs; module/public syntax was adapted to ordinary Lean 4.33 imports and
+native namespaces. No restart or class-DL consequence is inherited. The exact
+chain is re-elaborated and axiom-audited in [WAVE83.md](WAVE83.md); source
+provenance and reproduction material is retained in
+`.ultramath/smwvsfu4z/m6/`. Unrelated `formal-mathfin` mechanisms reviewed
+alongside it remain inspection-only and are not imported.
