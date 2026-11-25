@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 78 scope has 762 modules and 558 registered audits. Status
+The current Wave 79 scope has 769 modules and 565 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -260,3 +260,16 @@ fourth-moment hypotheses. The full interior output law stays on its normalized
 four-pair event and is not separated-region coupling or Ray–Spinka global
 mixing. Consequently every external and native row above retains its
 incomplete status; no new premise has been silently discharged or imported.
+
+## Native Wave 79 boundaries
+
+Vector-valued right-L2 continuity is not right-continuity of the joint natural
+filtration. Arbitrary-positive-mass variational differentiation is not physical
+small-mass asymptotics. Joined-cell Poincare and cutoff localization do not
+complete Moser iteration. The exact terminal fourth moment does not control the
+slowly growing paper scale uniformly and does not infer UI. The original
+unconditioned PMF is only for the prescribed sampled-height diamond wrapper;
+the regular fallback is not off-event success in nested actual exploration.
+The one-knot J1 theorem leaves multi-knot and shrinking-jump obstacles untouched.
+The concrete smoothed band does not change the general discrete Mikhlin/CCW
+status. Actual-clock hpath and both literal principal targets remain open.

@@ -1,0 +1,32 @@
+import SquareIce.Probability.QuenchedJ1AnnealedEndpointFourth
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.tsum_nat_fourth_mul_rateTwoPoissonWeight
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.tsum_nat_fourth_mul_rateTwoPoissonWeight
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.integrable_nat_fourth_clock
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.integrable_nat_fourth_clock
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.integral_nat_fourth_clock
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.integral_nat_fourth_clock
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.integrable_realizedCount_fourth
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.integrable_realizedCount_fourth
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.integral_realizedCount_fourth
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.integral_realizedCount_fourth
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalCross_norm_sq_le
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalCross_norm_sq_le
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.integrable_annealedTerminalCross_norm_sq
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.integrable_annealedTerminalCross_norm_sq
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealedTerminalCross_norm_sq_le
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealedTerminalCross_norm_sq_le
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealedTerminalCross_norm_sq_paper_le
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealedTerminalCross_norm_sq_paper_le
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_integral_annealedTerminalCross_of_uniform_count_bound
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_integral_annealedTerminalCross_of_uniform_count_bound
+

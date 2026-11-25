@@ -962,3 +962,49 @@ the root's pinned Lean dependencies.
 The older Remy/TauCeti/Percolation boundaries in the Wave 77 receipt still
 apply. Statements proved in native root sources are Lean-checked results;
 these external bodies do not discharge any remaining QIP or main-target input.
+
+## Wave 79 — new source search, inspection-only results
+
+Before `smwvl006z`, fresh Ceramic and Linkup GitHub searches were performed;
+`.scratch/public-review/WAVE79_SOURCES.md` and `wave79/SOURCE_HASHES.sha256`
+record actual queries, checkouts, toolchains and immutable hashes. All seven
+accepted new native modules are independent root elaborations; this receipt
+does not represent an external artifact/import or a discharged native premise.
+
+### `facebookresearch/atlas-lean`
+
+`MathlibExt/Probability/Martingale/FunctionalCLT.lean` was read completely at
+`686c8b885d3a9b48fd60a85e14ed4d1e22a9cc5e`, SHA-256
+`9d997af1692691e6aa0d1d6da490feaa64abc09511976ec256cb0723c09c5505`.
+Toolchain 4.36. Meta's repository LICENSE is Apache-2.0 with an additional
+first statement restricting ML training; that full text is retained in the
+review tree. Genuine scalar J1/finite-step/Slutsky and continuous-to-D transfer
+bodies were inspected. Crucially the file *itself* leaves separability,
+Billingsley-metric completeness and Borel=projection unproved; its FCLT covers
+its explicit iid/Bernoulli settings only. No separation or hpath theorem was
+assumed. No code was copied, adapted or imported.
+
+### `TauCetiProject/TauCeti`
+
+The full `Analysis/Fourier/MihlinHormander.lean` was read at
+`99132078e53b2537807e50bd1835ab67c46ed3e4`, SHA-256
+`88992146b89f1dfced05c14fddd3e720cf649e4a1625f5c89bc588e729bc8750`;
+`Analysis/Distribution/Sobolev.lean` at the same revision has SHA-256
+`6336a8c6a46b3f5252704906c1028f750d90709d3ff45e37843da0ef7bb96412`.
+Toolchain 4.37-rc1; The Tau Ceti contributors, Apache-2.0. It proves real
+continuous-volume scalar and operator-valued Mihlin–Hörmander bounds under the
+smooth-away-origin derivative scaling and finite-exponent conditions, with
+temperate growth where used. The Sobolev wrapper's untempered-symbol multiplier
+is the junk value zero; its documentation explicitly excludes origin-singular
+symbols. Neither body gives a lattice Mikhlin theorem or augmented-action
+transfer. Earlier open tauCeti PR heads were resolved as
+`6eee94f69a2f1cb6d8c970aa284c5d2d5e41f1cf` and
+`d7cb0f1b178e8bd1ce8d86b8ed57eac9a393c601`, with Bors-merged PR pages,
+but the described text is the pinned current-main body. No foreign `.olean`,
+dependency or toolchain update was used.
+
+Selected bodies had no proof-placeholder scan hits. This is not a compilation
+claim under the root 4.33.1 ABI or their dependencies as a whole. TauCeti's
+continuous volume theorem was not used to manufacture an estimate for the new
+concrete bounded Fourier band; that band obtained its estimate natively by
+exact product differentiation and endpoint integration by parts.

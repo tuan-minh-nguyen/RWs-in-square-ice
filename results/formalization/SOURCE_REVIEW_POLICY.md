@@ -82,3 +82,21 @@ with fresh actual searches and complete source bodies. A reference to this
 receipt does not replace that new search, and no result which was left as a
 candidate gap (mesh-to-J1 convergence, terminal-product UI, filtration right
 continuity, physical response) may be relabelled as proved in its task text.
+
+## Wave 79 source receipt and Wave 80 requirement
+
+Actual pre-board Wave 79 searches and checkout receipts are in
+`.scratch/public-review/WAVE79_SOURCES.md` and `wave79/SOURCE_HASHES.sha256`.
+The selected Atlas source at `686c8b885d3a9b48fd60a85e14ed4d1e22a9cc5e`
+and TauCeti source family at `99132078e53b2537807e50bd1835ab67c46ed3e4` were
+read in full, with licenses, toolchains and hash distinctions retained. They
+did not supply the open Borel/separability result or discrete-lattice transfer.
+All seven integrated Wave 79 results were independently reviewed native proof
+bodies, with no late artifact included. No foreign dependency or proof premise
+was introduced; no branch/status impression was used in place of current text.
+
+Before Wave 80, perform a fresh search from the verified 769-module/565-audit
+baseline. Reconcile any tempting periodization or graph-energy reference with
+the actual native weights and precise external hypotheses. The abandoned actual-
+clock finite-arrival route, terminal paper-scale UI, full Moser and general
+multiplier transfer are open, not solved by the bounded Wave 79 fragments.

@@ -695,3 +695,13 @@ import SquareIce.Probability.NormalizedContinuousRealObservationCutoff
 import SquareIce.Analysis.FiniteCellCoarseMassDerivative
 import SquareIce.Probability.QuenchedJ1AnnealedEndpointMoments
 import SquareIce.Probability.RaySpinkaAdaptiveOriginalGoodFullVector
+
+-- Wave 79: positive-mass response, joined Poincare, endpoint fourth moments,
+-- corrected-vector right limits, concrete Fourier decay, single-knot J1 and output laws.
+import SquareIce.Probability.QuenchedJ1AnnealedEndpointFourth
+import SquareIce.Analysis.CellJoinedDirichletPoincare
+import SquareIce.Probability.JointCorrectedVectorRightContinuity
+import SquareIce.Analysis.SingularSawtoothBand
+import SquareIce.Analysis.FiniteCellCoarsePositiveMassDerivative
+import SquareIce.Probability.CadlagSingleJumpTimeChange
+import SquareIce.Probability.RaySpinkaAdaptiveOriginalOutputVector

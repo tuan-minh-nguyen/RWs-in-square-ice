@@ -67,3 +67,17 @@ MIT file and no uniform-limit or filtration-right-continuity premise was
 inferred from it. The seven other new modules and the late corrected-
 right-continuity artifact use the native root and pinned Mathlib arguments
 described in their source comments and `results/formalization/WAVE78.md`.
+
+# Wave 79 inspection boundaries (no new adapted text)
+
+The new accepted native modules cite no imported foreign code. The coordinator
+read `Atlas` `MathlibExt/Probability/Martingale/FunctionalCLT.lean` at
+`686c8b885d3a9b48fd60a85e14ed4d1e22a9cc5e` (Meta, Apache-2.0 with its additional
+initial restriction retained in the review tree) and TauCeti's continuous-volume
+`Analysis/Fourier/MihlinHormander.lean` and `Analysis/Distribution/Sobolev.lean`
+at `99132078e53b2537807e50bd1835ab67c46ed3e4` (The Tau Ceti contributors,
+Apache-2.0). Their source bodies and toolchains remain separate. No Atlas/TauCeti
+declaration was integrated to prove the missing J1 Borel identification, discrete
+Mikhlin multiplier or augmented transference theorem, and no foreign artifact
+was used. Exact hashes and native/inspection distinctions are in
+`results/formalization/QIP_PUBLIC_SOURCES.md` and `WAVE79.md`.

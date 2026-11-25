@@ -673,3 +673,26 @@ bracket, tightness, FCLT, full Ray–Spinka mixing, small-mass response window,
 general singular Mikhlin theorem, augmented-action CCW completion or final
 moment bound is thereby established. Literal `qip`, conditional QIP and
 `MainMomentStatement` remain unproved.
+
+**Status correction after Wave 79.** Seven accepted `smwvl006z` fragments are
+integrated: **769 modules / 565 audits / 698 aggregate imports**, **53 new
+declarations**, **9,476 permitted axiom groups**, **43 axiom-free declarations**,
+**450 integrated probes**, and **961 artifacts**. No late artifact was integrated;
+the actual-clock finite-arrival direction abandoned without a solution and its
+private development draft does not count toward these totals.
+
+Genuine finite-dimensional corrected-vector L2 right-continuity and a two-sided
+arbitrary-positive-mass coarse derivative are proved. Joined-cell zero-boundary
+Poincare has constant m²/2 and a signed localized moment estimate. Exact rate-two
+Poisson fourth moments bound terminal product squares, leaving the uniform paper
+scale/UI condition explicit. A one-jump J1 time change does not imply arbitrary
+mesh convergence. The original finite-diamond output now has an unconditioned
+uniform second-donor law because regular sampled heights share the zero circuit;
+its regular sampling fallback is still present and no nested/separated-region
+coupling follows. An endpoint-flat concrete Fourier band has explicit second
+derivatives and quadratic decay, not a general discrete Mikhlin or CCW bridge.
+
+Positive-time hpath, its model count-fibre/multi-knot/infinite-jump treatment,
+terminal scale-uniform fourth moments, natural filtration modification, full
+Moser iteration, genuine continuous-to-discrete multiplier transfer and both
+literal principal targets remain open. No new external premise is discharged.

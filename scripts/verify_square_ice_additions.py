@@ -622,6 +622,13 @@ AUDITS = [
     "FiniteCellCoarseMassDerivativeAudit.lean",
     "QuenchedJ1AnnealedEndpointMomentsAudit.lean",
     "RaySpinkaAdaptiveOriginalGoodFullVectorAudit.lean",
+    "QuenchedJ1AnnealedEndpointFourthAudit.lean",
+    "CellJoinedDirichletPoincareAudit.lean",
+    "JointCorrectedVectorRightContinuityAudit.lean",
+    "SingularSawtoothBandAudit.lean",
+    "FiniteCellCoarsePositiveMassDerivativeAudit.lean",
+    "CadlagSingleJumpTimeChangeAudit.lean",
+    "RaySpinkaAdaptiveOriginalOutputVectorAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

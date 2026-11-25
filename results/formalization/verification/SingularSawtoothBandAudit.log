@@ -1,0 +1,21 @@
+smoothSawtoothBand : ℝ → ℂ
+'DiscreteMikhlin.smoothSawtoothBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+smoothSawtoothBandD1 : ℝ → ℂ
+'DiscreteMikhlin.smoothSawtoothBandD1' depends on axioms: [propext, Classical.choice, Quot.sound]
+smoothSawtoothBandD2 : ℝ → ℂ
+'DiscreteMikhlin.smoothSawtoothBandD2' depends on axioms: [propext, Classical.choice, Quot.sound]
+hasDerivAt_smoothSawtoothBand : ∀ (x : ℝ), HasDerivAt smoothSawtoothBand (smoothSawtoothBandD1 x) x
+'DiscreteMikhlin.hasDerivAt_smoothSawtoothBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+hasDerivAt_smoothSawtoothBandD1 : ∀ (x : ℝ), HasDerivAt smoothSawtoothBandD1 (smoothSawtoothBandD2 x) x
+'DiscreteMikhlin.hasDerivAt_smoothSawtoothBandD1' depends on axioms: [propext, Classical.choice, Quot.sound]
+continuous_smoothSawtoothBandD2 : Continuous smoothSawtoothBandD2
+'DiscreteMikhlin.continuous_smoothSawtoothBandD2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@norm_smoothSawtoothBandD2_le : ∀ {x : ℝ}, x ∈ uIcc 0 1 → ‖smoothSawtoothBandD2 x‖ ≤ 54 * π
+'DiscreteMikhlin.norm_smoothSawtoothBandD2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@norm_periodicKernel_smoothSawtoothBand_le : ∀ {n : ℤ},
+  n ≠ 0 → ‖periodicKernel smoothSawtoothBand n‖ ≤ 54 * π / (2 * π * |↑n|) ^ 2
+'DiscreteMikhlin.norm_periodicKernel_smoothSawtoothBand_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+summable_periodicKernel_smoothSawtoothBand : Summable (periodicKernel smoothSawtoothBand)
+'DiscreteMikhlin.summable_periodicKernel_smoothSawtoothBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+smoothSawtoothBand_one_quarter_ne_zero : smoothSawtoothBand (1 / 4) ≠ 0
+'DiscreteMikhlin.smoothSawtoothBand_one_quarter_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -346,3 +346,21 @@ In particular, the actual physical response, cell statistics, natural bracket,
 correctors and tightness remain native work. They are not additional external
 results merely because the project is now conditional on citations. Near-proved
 local evidence may inform them but does not discharge their hypotheses.
+
+## Wave 79 boundary update
+
+Finite-dimensional corrected vectors now have genuine right-L2 continuity, but
+no associated natural-filtration right-continuity or modified martingale is
+asserted. Terminal product-square moments are controlled exactly by the clock,
+but the resulting raw term grows like 16U⁴T²/sbar², so terminal UI cannot be
+claimed. The coarse quadratic has a potential-minus-inverse-square-residual
+derivative at every positive mass; no zero-mass or coefficient-one physical
+response result follows.
+
+The local original-diamond wrapper has a universal sampled common-zero loop and
+uniform donor output PMF, not a nested Ray--Spinka coupling proof. The finite-
+arrival hpath attempt was not submitted, leaving general positive-time path
+measurability open despite the new one-knot estimate. A joined weighted Poincare
+inequality and a concrete quadratic-decay Fourier band are checked mechanisms,
+not uniform Moser iteration or general multiplier transference. `qip`,
+conditional QIP and `MainMomentStatement` remain unproved.
