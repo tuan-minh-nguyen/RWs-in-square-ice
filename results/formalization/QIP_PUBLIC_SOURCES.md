@@ -765,3 +765,34 @@ and capacity proofs, so there is no repository-wide completeness claim. Most
 importantly this construction is not a martingale FCLT, J1-tightness theorem,
 normalized continuous bracket or square-ice identification. It is inspection
 provenance only, not a newly imported dependency.
+
+## Wave 74: restart, graph and bridge mechanisms
+
+Continued exact public-code review included Atlas stopping-energy at
+`99015e812c8e83220704d76859a416a3ff6b1e47` and finite-link Haar/Gibbs code at
+`b8793ccf6a51e00e9e2b1685ba191b8626e37137`, under the previous scope/licence
+records. Neither is a spatial future strong-Markov theorem for this project.
+
+Continuous either-sign PDE Caccioppoli/local bounds at
+`375a276f19e26ebb0c67add274ba390e221b3d9c` provide comparison for nonnegative
+and signed cutoff/mass terms only, not a finite-cell graph incidence or Moser
+theorem. CoarseGraining and DeGiorgi proof bodies at the already pinned
+immutable revisions were inspected for affine competitor/energy comparisons.
+The endpoint-incidence, mass-perturbation and coordinate formula proofs are
+native finite-dimensional or finite-probability work.
+
+Complete `TBUGTB/brownian-motion` source at
+`4b4a72c5ef0048f3cf804407886b9c782c8b5a0d` supplies continuous Brownian
+modification, marginal Gaussian laws and `wienerMeasure`. It does not provide
+bracket convergence or FCLT, and unfinished stochastic-calculus files elsewhere
+in the checkout remain excluded. Harmonic-analysis at
+`4c9fb088fe3ed7452430f825730e3d23fa4d0a6a` supplies Euclidean/torus multiplier
+comparison, not the counting-measure raw-sheet bridge or augmented CCW action.
+The two-sided raw isometry and bounded-row strong approximation are native,
+freshly elaborated proofs. No foreign code artifacts or dependencies entered
+the root.
+
+DKKLM primary-source review at arXiv 2603.06268v1 records the specific external
+component and arm/radius propositions left as hypotheses. Stationary
+translation per seed and the countable almost-everywhere intersection are native
+proofs, not a purported formal proof of the external statistical tail.

@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 73 scope has 725 modules and 521 registered audits. Status
+The current Wave 74 scope has 732 modules and 528 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -178,3 +178,19 @@ fixed discrete sampling family, and constructs neither a continuous natural
 bracket nor Whitt/J₁ tightness. The sharp-cutoff counterexample does not
 establish positive raw/phase transference or change that external status. The
 corresponding external and native rows therefore remain open.
+
+## Native Wave 74 boundaries
+
+The exact first-bridge clock-budget identity eliminates grid cardinality for
+clock energy, but leaves walker/drift terms and mesh/path tightness open. The
+joined-cell eight-mass bound is only an incidence bound, not full Moser
+iteration. Coarse mass perturbation controls change between positive masses,
+not proximity to identity at the focal slit. Sheet/raw compatibility and raw
+approximation on bounded-row inputs do not imply operator-norm convergence or
+general augmented-action CCW. Single-seed-to-simultaneous finiteness still
+requires the actual odd-seed DKKLM radius-tail hypothesis. The interpolant has
+predictability and path regularity, not continuous bracket normalization or
+compensated-product convergence. Weak-cluster positivity and the original
+adaptive-splice interior law remain unsolved, so E1/DKKLM/support, separated-
+region coupling, cell statistics, Whitt assembly and both literal targets
+remain open.

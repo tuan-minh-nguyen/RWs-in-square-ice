@@ -566,3 +566,24 @@ full post-splice output laws, physical logarithmic response, native slit and
 scale estimates, genuine all-time normalized brackets and tightness, and both
 literal `qip` and `MainMomentStatement` remain open. One board direction ended
 without a solution; its unfinished raw-bridge portion was not integrated.
+
+**Status correction after Wave 74.** Six accepted `smwvcattz` modules and one
+bounded coordinator rescue are integrated: **732 modules / 528 audits / 661
+aggregate imports**, **64 new declarations across 128 per-module and integrated
+axiom groups**, **8,972 permitted groups**, **43 axiom-free declarations**, and
+**924 artifacts**. Actual corrected spatial hitting fibres factor clock lag: the
+first-bridge clock budget is exactly `(2δ)²+2δ`, with no cardinal multiplier.
+The joined-cell degree is at most `8` times joined mass. Finite-cell coarse
+matrices have explicit positive-mass Lipschitz transport. Sheet/raw has a
+two-sided isometry and strong convergence on summable bounded-row inputs; this
+is not operator-norm convergence. One stationary odd-seed radius tail yields
+simultaneous AE finiteness. Bounded grid interpolation is strongly predictable,
+cadlag and locally bounded variation.
+
+These do not supply spatial future independence, continuous bracket
+normalization, native slit smallness, scale-uniform cell statistics, or tightness.
+Walker/drift terms and original full output law still require separate work.
+The weak-cluster positivity and original adaptive-splice directions ended
+without accepted submissions; the coordinator's unfinished original-good repair
+was not integrated. The single-seed DKKLM tail remains an external hypothesis.
+Both literal `qip` and `MainMomentStatement` remain unproved.

@@ -1,0 +1,81 @@
+@SquareIce.ComponentBandBridge.evenFace_sub_of_oddFace : ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x → SquareIce.OddFace y → SquareIce.EvenFace (HSub.hSub.{0, 0, 0} x y)
+'SquareIce.ComponentBandBridge.evenFace_sub_of_oddFace' depends on axioms: [propext, Quot.sound.{u}]
+SquareIce.ComponentBandBridge.dkklmRadiusTail_oddFace_of_single : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      (∀ (L : ℝ),
+          LE.le.{0} 64 L →
+            LE.le.{0}
+              (D.π
+                (Set.ofPred.{0} fun ω =>
+                  LT.lt.{0} (ENNReal.ofReal L)
+                    (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+              (ENNReal.ofReal (HMul.hMul.{0, 0, 0} C (HPow.hPow.{0, 0, 0} L (Neg.neg.{0} β))))) →
+        ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex) (L : ℝ),
+          LE.le.{0} 64 L →
+            LE.le.{0}
+              (D.π
+                (Set.ofPred.{0} fun ω =>
+                  LT.lt.{0} (ENNReal.ofReal L)
+                    (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) ↑i)))
+              (ENNReal.ofReal (HMul.hMul.{0, 0, 0} C (HPow.hPow.{0, 0, 0} L (Neg.neg.{0} β))))
+'SquareIce.ComponentBandBridge.dkklmRadiusTail_oddFace_of_single' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.ae_finiteComponent_oddFaces_of_single_dkklmRadiusTail : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      LT.lt.{0} 0 β →
+        (∀ (L : ℝ),
+            LE.le.{0} 64 L →
+              LE.le.{0}
+                (D.π
+                  (Set.ofPred.{0} fun ω =>
+                    LT.lt.{0} (ENNReal.ofReal L)
+                      (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+                (ENNReal.ofReal (HMul.hMul.{0, 0, 0} C (HPow.hPow.{0, 0, 0} L (Neg.neg.{0} β))))) →
+          ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+            ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω
+'SquareIce.ComponentBandBridge.ae_finiteComponent_oddFaces_of_single_dkklmRadiusTail' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.ae_allOddFacesFinite_of_single_dkklmRadiusTail : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      LT.lt.{0} 0 β →
+        (∀ (L : ℝ),
+            LE.le.{0} 64 L →
+              LE.le.{0}
+                (D.π
+                  (Set.ofPred.{0} fun ω =>
+                    LT.lt.{0} (ENNReal.ofReal L)
+                      (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+                (ENNReal.ofReal (HMul.hMul.{0, 0, 0} C (HPow.hPow.{0, 0, 0} L (Neg.neg.{0} β))))) →
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+            ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω
+'SquareIce.ComponentBandBridge.ae_allOddFacesFinite_of_single_dkklmRadiusTail' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.ae_allFiniteAt_saturated_of_single_dkklmRadiusTail : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (scale : ℝ) (seed : SquareIce.InfiniteVolume.Lattice)
+  (hseed : SquareIce.OddFace seed) (C β : ℝ) (hβ : LT.lt.{0} 0 β)
+  (htail :
+    ∀ (L : ℝ),
+      LE.le.{0} 64 L →
+        LE.le.{0}
+          (D.π
+            (Set.ofPred.{0} fun ω =>
+              LT.lt.{0} (ENNReal.ofReal L)
+                (SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed)))
+          (ENNReal.ofReal (HMul.hMul.{0, 0, 0} C (HPow.hPow.{0, 0, 0} L (Neg.neg.{0} β))))),
+  have hfinite := ⋯;
+  ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+    SquareIce.ComponentBandBridge.AEActualBandData.AllFiniteAt.{0}
+      (SquareIce.ComponentBandBridge.AEActualBandData.saturated D scale hfinite) ω
+'SquareIce.ComponentBandBridge.ae_allFiniteAt_saturated_of_single_dkklmRadiusTail' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

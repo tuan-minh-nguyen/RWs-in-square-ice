@@ -582,6 +582,13 @@ AUDITS = [
     "CellJoinedCutoffSobolevAudit.lean",
     "FiniteGridPredictableVariationConvergenceAudit.lean",
     "SingularSheetRawNormObstructionAudit.lean",
+    "FiniteCellMassPerturbationAudit.lean",
+    "SingleSeedRadiusTailAllFiniteAudit.lean",
+    "SingularSheetRawBridgeAudit.lean",
+    "SingularSheetRawStrongApproximationAudit.lean",
+    "RestartHittingFibreAudit.lean",
+    "CellJoinedLocalDegreeAudit.lean",
+    "FiniteGridPredictableCandidateAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

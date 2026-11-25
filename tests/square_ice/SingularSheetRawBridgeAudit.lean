@@ -1,0 +1,49 @@
+import SquareIce.Analysis.SingularSheetRawBridge
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.sheetToRaw
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.sheetToRaw
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.sheetToRaw_apply
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.sheetToRaw_apply
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.norm_sheetToRaw
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.norm_sheetToRaw
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.sheetRawLinearIsometry
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.sheetRawLinearIsometry
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.rawToSheet
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.rawToSheet
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.rawToSheet_apply
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.rawToSheet_apply
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.rawToSheet_sheetToRaw
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.rawToSheet_sheetToRaw
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.sheetToRaw_rawToSheet
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.sheetToRaw_rawToSheet
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.sheetRawLinearIsometryEquiv
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.sheetRawLinearIsometryEquiv
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.sheetRawLinearIsometryEquiv_apply
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.sheetRawLinearIsometryEquiv_apply
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.sheetRawLinearIsometryEquiv_symm_apply
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.sheetRawLinearIsometryEquiv_symm_apply
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.kernelConvolution_truncatedSheetKernel_eq
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.kernelConvolution_truncatedSheetKernel_eq
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.sheetToRaw_partialGlobal
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.sheetToRaw_partialGlobal
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.sheetRawLinearIsometryEquiv_partialGlobal
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.sheetRawLinearIsometryEquiv_partialGlobal
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.rawConvolutionOperator_truncatedSheetKernel
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.rawConvolutionOperator_truncatedSheetKernel
+
+#check @DiscreteMikhlin.SingularSheetRawBridge.inner_sheetToRaw
+#print axioms DiscreteMikhlin.SingularSheetRawBridge.inner_sheetToRaw

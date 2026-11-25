@@ -1,0 +1,74 @@
+SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.realTimeGridIndex : NNReal → NNReal → NNReal → ℕ
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.realTimeGridIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.gridStepProcess : {Ω : Type u_1} →
+  NNReal → NNReal → (ℕ → Ω → ℝ) → NNReal → Ω → ℝ
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.gridStepProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.realTimeGridIndex_eq_iff : ∀ {s δ t : NNReal},
+  0 < δ →
+    s ≤ t →
+      ∀ (n : ℕ),
+        SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.realTimeGridIndex s δ t = n ↔
+          SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ n ≤ t ∧
+            t < SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ (n + 1)
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.realTimeGridIndex_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.monotone_realTimeGridIndex : ∀ (s δ : NNReal),
+  Monotone (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.realTimeGridIndex s δ)
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.monotone_realTimeGridIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.isStronglyPredictable_gridStepProcess : ∀
+  {Ω : Type u_1} {m0 : MeasurableSpace Ω} (N : MeasureTheory.Filtration NNReal m0) {s δ : NNReal},
+  0 < δ →
+    ∀ {A : ℕ → Ω → ℝ},
+      A 0 = 0 →
+        (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (A (n + 1))) →
+          MeasureTheory.IsStronglyPredictable N
+            (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.gridStepProcess s δ A)
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.isStronglyPredictable_gridStepProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.cadlag_gridStepProcess : ∀ {Ω : Type u_1}
+  {s δ : NNReal},
+  0 < δ →
+    ∀ (A : ℕ → Ω → ℝ) (z : Ω),
+      (∀ (t : NNReal),
+          ContinuousWithinAt
+            (fun u => SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.gridStepProcess s δ A u z)
+            (Set.Ioi t) t) ∧
+        ∀ (t : NNReal),
+          ∃ l,
+            Filter.Tendsto
+              (fun u => SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.gridStepProcess s δ A u z)
+              (nhdsWithin t (Set.Iio t)) (nhds l)
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.cadlag_gridStepProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.locallyBoundedVariationOn_gridStepProcess : ∀
+  {Ω : Type u_1} {s δ : NNReal} {A : ℕ → Ω → ℝ} (z : Ω),
+  (Monotone fun n => A n z) →
+    LocallyBoundedVariationOn
+      (fun t => SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.gridStepProcess s δ A t z)
+      Set.univ
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.locallyBoundedVariationOn_gridStepProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.ae_locallyBoundedVariationOn_gridPredictableQuadraticVariation : ∀
+  {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+  {N : MeasureTheory.Filtration ℕ m0} {X : ℕ → Ω → ℝ} (s δ : NNReal),
+  ∀ᵐ (z : Ω) ∂P,
+    LocallyBoundedVariationOn
+      (fun t =>
+        SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.gridStepProcess s δ
+          (SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.gridPredictableQuadraticVariation P N
+            X)
+          t z)
+      Set.univ
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableCandidate.ae_locallyBoundedVariationOn_gridPredictableQuadraticVariation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

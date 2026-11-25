@@ -264,6 +264,18 @@ supplying positive raw convergence. None closes the remaining physical
 logarithmic response, slit/scale statistics, original full post-splice law,
 actual future independence, mesh-uniform tightness or final QIP.
 
+Wave 74 evaluates the first-bridge clock budget exactly, conditional on the
+actual corrected spatial past, eliminating grid cardinality. The graph degree
+bound is now ≤8 times joined mass, and mass transport is explicit for actual
+finite-cell coarse matrices. Sheet/raw has a two-sided isometry and genuine
+strong raw-`L²` convergence on summable bounded-row inputs. A stationary single
+odd-seed radius tail yields simultaneous AE finiteness for all odd seeds. A
+bounded interpolation from grid conditional variation is strongly predictable,
+cadlag and locally finite variation. Neither gives a spatial future
+independence theorem, continuous bracket normalization, slit estimate or tight
+path limit. Native focal-slit, original output law, positive weak-cluster
+support and both main targets remain open.
+
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the
 holomorphic/two-constants mechanism are natural small candidates. A large

@@ -1,0 +1,100 @@
+DiscreteMikhlin.SingularSheetRawStrongApproximation.rawRectangularGlobalSheetInput : (s : Finset ℤ) →
+  (a : SquareIce.MassiveMultiplier.TwoIndex → ℂ) →
+    (Summable fun y => DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass s a y ^ 2) →
+      ↥(SquareIce.Transference.Untruncated.RawLp 2)
+'DiscreteMikhlin.SingularSheetRawStrongApproximation.rawRectangularGlobalSheetInput' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator : ↥(SquareIce.Transference.Untruncated.RawLp
+      2) →L[ℂ]
+  ↥(SquareIce.Transference.Untruncated.RawLp 2)
+'DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator_sheetToRaw : ∀
+  (a : ↥DiscreteMikhlin.SingularSheetApproximation.SheetLp),
+  DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator
+      (DiscreteMikhlin.SingularSheetRawBridge.sheetToRaw a) =
+    DiscreteMikhlin.SingularSheetRawBridge.sheetToRaw
+      (DiscreteMikhlin.SingularSheetGlobalApproximation.singularGlobalSheetOperator a)
+'DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator_sheetToRaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawStrongApproximation.norm_rawConvolution_sub_rawSingular_le : ∀ (N : ℕ) (s : Finset ℤ)
+  (a : SquareIce.MassiveMultiplier.TwoIndex → ℂ)
+  (h : Summable fun y => DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass s a y ^ 2),
+  ‖(SquareIce.Transference.Untruncated.rawConvolutionOperator 2
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+          (DiscreteMikhlin.SingularSheetRawStrongApproximation.rawRectangularGlobalSheetInput s a h) -
+        DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator
+          (DiscreteMikhlin.SingularSheetRawStrongApproximation.rawRectangularGlobalSheetInput s a h)‖ ≤
+    √(DiscreteMikhlin.SingularSheetGlobalApproximation.globalRowL1Energy s a) *
+      ‖DiscreteMikhlin.SingularApproximation.truncatedSawtoothL2 N -
+          DiscreteMikhlin.SingularApproximation.singularSawtoothL2‖
+'DiscreteMikhlin.SingularSheetRawStrongApproximation.norm_rawConvolution_sub_rawSingular_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DiscreteMikhlin.SingularSheetRawStrongApproximation.norm_rawConvolution_sub_rawSingular_le_of_energy_le : ∀
+  {ι : Type u_1} (s : ι → Finset ℤ) (a : ι → SquareIce.MassiveMultiplier.TwoIndex → ℂ)
+  (h : ∀ (i : ι), Summable fun y => DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass (s i) (a i) y ^ 2)
+  (E : ℝ),
+  (∀ (i : ι), DiscreteMikhlin.SingularSheetGlobalApproximation.globalRowL1Energy (s i) (a i) ≤ E) →
+    ∀ (N : ℕ) (i : ι),
+      ‖(SquareIce.Transference.Untruncated.rawConvolutionOperator 2
+                (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+              (DiscreteMikhlin.SingularSheetRawStrongApproximation.rawRectangularGlobalSheetInput (s i) (a i) ⋯) -
+            DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator
+              (DiscreteMikhlin.SingularSheetRawStrongApproximation.rawRectangularGlobalSheetInput (s i) (a i) ⋯)‖ ≤
+        √E *
+          ‖DiscreteMikhlin.SingularApproximation.truncatedSawtoothL2 N -
+              DiscreteMikhlin.SingularApproximation.singularSawtoothL2‖
+'DiscreteMikhlin.SingularSheetRawStrongApproximation.norm_rawConvolution_sub_rawSingular_le_of_energy_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DiscreteMikhlin.SingularSheetRawStrongApproximation.norm_rawConvolution_sub_rawConvolution_le_of_energy_le : ∀
+  {ι : Type u_1} (s : ι → Finset ℤ) (a : ι → SquareIce.MassiveMultiplier.TwoIndex → ℂ)
+  (h : ∀ (i : ι), Summable fun y => DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass (s i) (a i) y ^ 2)
+  (E : ℝ),
+  (∀ (i : ι), DiscreteMikhlin.SingularSheetGlobalApproximation.globalRowL1Energy (s i) (a i) ≤ E) →
+    ∀ (M N : ℕ) (i : ι),
+      ‖(SquareIce.Transference.Untruncated.rawConvolutionOperator 2
+                (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel M))
+              (DiscreteMikhlin.SingularSheetRawStrongApproximation.rawRectangularGlobalSheetInput (s i) (a i) ⋯) -
+            (SquareIce.Transference.Untruncated.rawConvolutionOperator 2
+                (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+              (DiscreteMikhlin.SingularSheetRawStrongApproximation.rawRectangularGlobalSheetInput (s i) (a i) ⋯)‖ ≤
+        √E *
+          (‖DiscreteMikhlin.SingularApproximation.truncatedSawtoothL2 M -
+                DiscreteMikhlin.SingularApproximation.singularSawtoothL2‖ +
+            ‖DiscreteMikhlin.SingularApproximation.truncatedSawtoothL2 N -
+                DiscreteMikhlin.SingularApproximation.singularSawtoothL2‖)
+'DiscreteMikhlin.SingularSheetRawStrongApproximation.norm_rawConvolution_sub_rawConvolution_le_of_energy_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawStrongApproximation.tendsto_rawConvolution_rectangularGlobalSheetInput : ∀
+  (s : Finset ℤ) (a : SquareIce.MassiveMultiplier.TwoIndex → ℂ)
+  (h : Summable fun y => DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass s a y ^ 2),
+  Filter.Tendsto
+    (fun N =>
+      (SquareIce.Transference.Untruncated.rawConvolutionOperator 2
+          (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+        (DiscreteMikhlin.SingularSheetRawStrongApproximation.rawRectangularGlobalSheetInput s a h))
+    Filter.atTop
+    (nhds
+      (DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator
+        (DiscreteMikhlin.SingularSheetRawStrongApproximation.rawRectangularGlobalSheetInput s a h)))
+'DiscreteMikhlin.SingularSheetRawStrongApproximation.tendsto_rawConvolution_rectangularGlobalSheetInput' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator_apply_rectangular : ∀ (s : Finset ℤ)
+  (a : SquareIce.MassiveMultiplier.TwoIndex → ℂ)
+  (h : Summable fun y => DiscreteMikhlin.SingularSheetGlobalApproximation.rowL1Mass s a y ^ 2)
+  (z : SquareIce.MassiveMultiplier.TwoIndex),
+  ↑↑(DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator
+            (DiscreteMikhlin.SingularSheetRawStrongApproximation.rawRectangularGlobalSheetInput s a h))
+      z =
+    ∑ x ∈ s,
+      ↑(DiscreteMikhlin.reciprocalKernel (z 0 - x)) * a (DiscreteMikhlin.SingularSheetApproximation.sheetPoint x (z 1))
+'DiscreteMikhlin.SingularSheetRawStrongApproximation.rawSingularGlobalSheetOperator_apply_rectangular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
