@@ -1,0 +1,64 @@
+SquareIce.CellGrid.Rect.joinedLeftAnchor : (U : SquareIce.CellGrid.Rect) → (U.JoinedVertex → ℝ) → U.JoinedVertex → ℝ
+SquareIce.CellGrid.Rect.joinedLeftBoundaryMoment : (U : SquareIce.CellGrid.Rect) → (U.JoinedVertex → ℝ) → ℝ
+SquareIce.CellGrid.Rect.orderedVertexMoment_pairToJoined_eq_two_vertexSq : ∀ (U : SquareIce.CellGrid.Rect)
+  (fminus fplus : U.Vertex → ℝ),
+  U.BoundaryAgree fminus fplus →
+    SquareIce.CellGrid.Rect.orderedVertexMoment U.joinedWeight (U.pairToJoined fminus fplus) =
+      SquareIce.FiniteCell.Response.Grid.vertexSq U fminus + SquareIce.FiniteCell.Response.Grid.vertexSq U fplus
+SquareIce.CellGrid.Rect.orderedVertexMoment_joined_sub_leftAnchor_le_half_width_sq_mul_dirichlet : ∀
+  (U : SquareIce.CellGrid.Rect) (f : U.JoinedVertex → ℝ),
+  (SquareIce.CellGrid.Rect.orderedVertexMoment U.joinedWeight fun z => f z - U.joinedLeftAnchor f z) ≤
+    ↑U.m ^ 2 / 2 * SquareIce.CellGrid.Rect.orderedDirichletEnergy U.joinedConductance f
+SquareIce.CellGrid.Rect.orderedVertexMoment_joined_le_width_sq_mul_dirichlet_add_two_leftBoundaryMoment : ∀
+  (U : SquareIce.CellGrid.Rect) (f : U.JoinedVertex → ℝ),
+  SquareIce.CellGrid.Rect.orderedVertexMoment U.joinedWeight f ≤
+    ↑U.m ^ 2 * SquareIce.CellGrid.Rect.orderedDirichletEnergy U.joinedConductance f + 2 * U.joinedLeftBoundaryMoment f
+SquareIce.CellGrid.Rect.orderedVertexMoment_joined_shiftPowerDefect_succ_add_predecessorEnergy_le_vertexMoment_add_leftBoundaryResidual : ∀
+  (U : SquareIce.CellGrid.Rect) (n : ℕ) {b β : ℝ},
+  0 < b →
+    ∀ (f : U.JoinedVertex → ℝ) (B : Bool × U.Edge → ℝ),
+      (∀ (z : Bool × U.Edge), |B z| ≤ β) →
+        -∑ x,
+                U.joinedWeight x * SquareIce.CellMoserConvex.phiDeriv (n + 1) b (f x) *
+                  SquareIce.CellMoserConvex.generatorIncrement U.joinedGenerator f x =
+            U.bondDerivativeSource (n + 1) b f B →
+          ((SquareIce.CellGrid.Rect.orderedVertexMoment U.joinedWeight fun x =>
+                SquareIce.CellGrid.Rect.shiftPowerDefect (n + 1) b (f x)) +
+              2 * ↑U.m ^ 2 * ↑(n + 1) ^ 2 * β ^ 2 *
+                SquareIce.CellGrid.Rect.orderedDirichletEnergy U.joinedConductance fun x =>
+                  SquareIce.CellMoserConvex.shift b (f x) ^ n) ≤
+            128 * ↑U.m ^ 2 * ↑(n + 1) ^ 2 * β ^ 2 * U.joinedShiftPowerMoment (2 * n) b f +
+              2 * U.joinedLeftBoundaryMoment fun x => SquareIce.CellGrid.Rect.shiftPowerDefect (n + 1) b (f x)
+SquareIce.CellGrid.Rect.joinedShiftPowerMoment_two_mul_succ_add_predecessorEnergy_le_vertexMoment_add_leftBoundaryResidual : ∀
+  (U : SquareIce.CellGrid.Rect) (n : ℕ) {b β : ℝ},
+  0 < b →
+    ∀ (f : U.JoinedVertex → ℝ) (B : Bool × U.Edge → ℝ),
+      (∀ (z : Bool × U.Edge), |B z| ≤ β) →
+        -∑ x,
+                U.joinedWeight x * SquareIce.CellMoserConvex.phiDeriv (n + 1) b (f x) *
+                  SquareIce.CellMoserConvex.generatorIncrement U.joinedGenerator f x =
+            U.bondDerivativeSource (n + 1) b f B →
+          (U.joinedShiftPowerMoment (2 * (n + 1)) b f +
+              2 * ↑U.m ^ 2 * ↑(n + 1) ^ 2 * β ^ 2 *
+                SquareIce.CellGrid.Rect.orderedDirichletEnergy U.joinedConductance fun x =>
+                  SquareIce.CellMoserConvex.shift b (f x) ^ n) ≤
+            2 * b ^ (n + 1) * U.joinedShiftPowerMoment (n + 1) b f - 2 * U.area * b ^ (2 * (n + 1)) +
+                128 * ↑U.m ^ 2 * ↑(n + 1) ^ 2 * β ^ 2 * U.joinedShiftPowerMoment (2 * n) b f +
+              2 * U.joinedLeftBoundaryMoment fun x => SquareIce.CellGrid.Rect.shiftPowerDefect (n + 1) b (f x)
+'SquareIce.CellGrid.Rect.joinedLeftAnchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.CellGrid.Rect.joinedLeftBoundaryMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.CellGrid.Rect.orderedVertexMoment_pairToJoined_eq_two_vertexSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.orderedVertexMoment_joined_sub_leftAnchor_le_half_width_sq_mul_dirichlet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.orderedVertexMoment_joined_le_width_sq_mul_dirichlet_add_two_leftBoundaryMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.orderedVertexMoment_joined_shiftPowerDefect_succ_add_predecessorEnergy_le_vertexMoment_add_leftBoundaryResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.joinedShiftPowerMoment_two_mul_succ_add_predecessorEnergy_le_vertexMoment_add_leftBoundaryResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

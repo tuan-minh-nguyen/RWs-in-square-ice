@@ -1,0 +1,125 @@
+SquareIce.FullPlaneWalk.paperQjumpQuarticTailBudget : ℕ → ℝ
+'SquareIce.FullPlaneWalk.paperQjumpQuarticTailBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.paperQjumpQuarticScaleTerm_le_pseries : ∀ (N sCell : ℕ → ℝ) (Cradius radiusC : ℝ) (k : ℕ),
+  0 ≤ Cradius →
+    0 < radiusC →
+      (∀ (n : ℕ), 0 < sCell n) →
+        (∀ (n : ℕ), N n ^ 2 / 2 ^ n ≤ Cradius * (sCell n ^ (2 * (k + 1)))⁻¹) →
+          (∀ (n : ℕ), radiusC * (↑n + 1) ≤ sCell n ^ 2) →
+            ∀ (n : ℕ), N n ^ 2 * sCell n ^ 2 / 2 ^ n ≤ Cradius / radiusC ^ k / ↑(n + 1) ^ k
+'SquareIce.FullPlaneWalk.paperQjumpQuarticScaleTerm_le_pseries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.summable_and_tsum_paperQjumpQuarticScaleTerm_tail_le : ∀ (N sCell : ℕ → ℝ) (Cradius radiusC : ℝ)
+  (k : ℕ),
+  2 ≤ k →
+    0 ≤ Cradius →
+      0 < radiusC →
+        (∀ (n : ℕ), 0 < sCell n) →
+          (∀ (n : ℕ), N n ^ 2 / 2 ^ n ≤ Cradius * (sCell n ^ (2 * (k + 1)))⁻¹) →
+            (∀ (n : ℕ), radiusC * (↑n + 1) ≤ sCell n ^ 2) →
+              ∀ (j : ℕ),
+                (Summable fun n => N (n + j) ^ 2 * sCell (n + j) ^ 2 / 2 ^ (n + j)) ∧
+                  ∑' (n : ℕ), N (n + j) ^ 2 * sCell (n + j) ^ 2 / 2 ^ (n + j) ≤
+                    Cradius / radiusC ^ k * SquareIce.FullPlaneWalk.paperQjumpQuarticTailBudget j
+'SquareIce.FullPlaneWalk.summable_and_tsum_paperQjumpQuarticScaleTerm_tail_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.summable_and_tsum_paperQjumpQuarticScaleTerm_le_pi_sq : ∀ (N sCell : ℕ → ℝ)
+  (Cradius radiusC : ℝ) (k : ℕ),
+  2 ≤ k →
+    0 ≤ Cradius →
+      0 < radiusC →
+        (∀ (n : ℕ), 0 < sCell n) →
+          (∀ (n : ℕ), N n ^ 2 / 2 ^ n ≤ Cradius * (sCell n ^ (2 * (k + 1)))⁻¹) →
+            (∀ (n : ℕ), radiusC * (↑n + 1) ≤ sCell n ^ 2) →
+              (Summable fun n => N n ^ 2 * sCell n ^ 2 / 2 ^ n) ∧
+                ∑' (n : ℕ), N n ^ 2 * sCell n ^ 2 / 2 ^ n ≤ Cradius / radiusC ^ k * (Real.pi ^ 2 / 6)
+'SquareIce.FullPlaneWalk.summable_and_tsum_paperQjumpQuarticScaleTerm_le_pi_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.dyadicChangingFieldError_le_quarticScale : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2))
+  (start : SquareIce.InfiniteVolume.Lattice) (N sCell s : ℕ → ℝ) {K Cscale m : ℝ},
+  0 ≤ K →
+    0 ≤ m →
+      (∀ (n : ℕ), 0 < s n) →
+        (∀ (n : ℕ),
+            SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 0 (qP n) ≤
+              K * N n ^ 2 * sCell n ^ 4) →
+          (∀ (n : ℕ),
+              SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 1 (qQ n) ≤
+                K * N n ^ 2 * sCell n ^ 4) →
+            (∀ (n : ℕ), sCell n ^ 2 ≤ Cscale * s n ^ 2) →
+              ∀ (n : ℕ),
+                SquareIce.FullPlaneWalk.dyadicChangingFieldCoordinateCorrectedFourthJumpError D G U ν hν qP qQ start s m
+                    n ≤
+                  16 * m * K * Cscale * (N n ^ 2 * sCell n ^ 2 / 2 ^ n)
+'SquareIce.FullPlaneWalk.dyadicChangingFieldError_le_quarticScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_tail_le_quarticScale : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2))
+  (start : SquareIce.InfiniteVolume.Lattice) (N sCell s : ℕ → ℝ) {K Cscale Cradius radiusC m : ℝ} (k : ℕ),
+  2 ≤ k →
+    0 ≤ K →
+      0 ≤ m →
+        0 ≤ Cradius →
+          0 < radiusC →
+            (∀ (n : ℕ), 0 < sCell n) →
+              (∀ (n : ℕ), 0 < s n) →
+                (∀ (n : ℕ),
+                    SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 0 (qP n) ≤
+                      K * N n ^ 2 * sCell n ^ 4) →
+                  (∀ (n : ℕ),
+                      SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 1 (qQ n) ≤
+                        K * N n ^ 2 * sCell n ^ 4) →
+                    (∀ (n : ℕ), sCell n ^ 2 ≤ Cscale * s n ^ 2) →
+                      (∀ (n : ℕ), N n ^ 2 / 2 ^ n ≤ Cradius * (sCell n ^ (2 * (k + 1)))⁻¹) →
+                        (∀ (n : ℕ), radiusC * (↑n + 1) ≤ sCell n ^ 2) →
+                          ∀ (j : ℕ),
+                            (Summable fun n =>
+                                SquareIce.FullPlaneWalk.dyadicChangingFieldCoordinateCorrectedFourthJumpError D G U ν hν
+                                  qP qQ start s m (n + j)) ∧
+                              ∑' (n : ℕ),
+                                  SquareIce.FullPlaneWalk.dyadicChangingFieldCoordinateCorrectedFourthJumpError D G U ν
+                                    hν qP qQ start s m (n + j) ≤
+                                16 * m * K * Cscale *
+                                  (Cradius / radiusC ^ k * SquareIce.FullPlaneWalk.paperQjumpQuarticTailBudget j)
+'SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_tail_le_quarticScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_le_quarticScale_pi_sq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2))
+  (start : SquareIce.InfiniteVolume.Lattice) (N sCell s : ℕ → ℝ) {K Cscale Cradius radiusC m : ℝ} (k : ℕ),
+  2 ≤ k →
+    0 ≤ K →
+      0 ≤ m →
+        0 ≤ Cradius →
+          0 < radiusC →
+            (∀ (n : ℕ), 0 < sCell n) →
+              (∀ (n : ℕ), 0 < s n) →
+                (∀ (n : ℕ),
+                    SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 0 (qP n) ≤
+                      K * N n ^ 2 * sCell n ^ 4) →
+                  (∀ (n : ℕ),
+                      SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 1 (qQ n) ≤
+                        K * N n ^ 2 * sCell n ^ 4) →
+                    (∀ (n : ℕ), sCell n ^ 2 ≤ Cscale * s n ^ 2) →
+                      (∀ (n : ℕ), N n ^ 2 / 2 ^ n ≤ Cradius * (sCell n ^ (2 * (k + 1)))⁻¹) →
+                        (∀ (n : ℕ), radiusC * (↑n + 1) ≤ sCell n ^ 2) →
+                          Summable
+                              (SquareIce.FullPlaneWalk.dyadicChangingFieldCoordinateCorrectedFourthJumpError D G U ν hν
+                                qP qQ start s m) ∧
+                            ∑' (n : ℕ),
+                                SquareIce.FullPlaneWalk.dyadicChangingFieldCoordinateCorrectedFourthJumpError D G U ν hν
+                                  qP qQ start s m n ≤
+                              16 * m * K * Cscale * (Cradius / radiusC ^ k * (Real.pi ^ 2 / 6))
+'SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_le_quarticScale_pi_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

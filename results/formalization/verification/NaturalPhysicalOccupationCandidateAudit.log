@@ -1,0 +1,102 @@
+fixedTimePhysicalBracketOccupation_zero : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (z : RealTimeCountDeconditioning.QuenchedSpace),
+  DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start 0 z = 0
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.fixedTimePhysicalBracketOccupation_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+fixedTimePhysicalBracketOccupation_sub : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (s t : NNReal) (z : RealTimeCountDeconditioning.QuenchedSpace),
+  DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start t z -
+      DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s z =
+    ∫ (u : ℝ) in ↑s..↑t,
+      PhysicalOccupationBracket.physicalJumpBracketDensity i F ω start ((realizedJumpClock z.1).count u) z
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.fixedTimePhysicalBracketOccupation_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+continuous_fixedTimePhysicalBracketOccupation : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (z : RealTimeCountDeconditioning.QuenchedSpace),
+  Continuous fun s => DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s z
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.continuous_fixedTimePhysicalBracketOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monotone_fixedTimePhysicalBracketOccupation : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (z : RealTimeCountDeconditioning.QuenchedSpace),
+  Monotone fun s => DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s z
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.monotone_fixedTimePhysicalBracketOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+fixedTimePhysicalBracketOccupation_sub_le_two_energyCap_mul : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s t : NNReal},
+  s ≤ t →
+    ∀ (z : RealTimeCountDeconditioning.QuenchedSpace),
+      DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start t z -
+          DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s z ≤
+        2 * CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start * (↑t - ↑s)
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.fixedTimePhysicalBracketOccupation_sub_le_two_energyCap_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+norm_fixedTimePhysicalBracketOccupation_sub_le : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) {s t : NNReal},
+  s ≤ t →
+    ∀ (z : RealTimeCountDeconditioning.QuenchedSpace),
+      ‖DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start t z -
+            DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s z‖ ≤
+        2 * CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start * (↑t - ↑s)
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.norm_fixedTimePhysicalBracketOccupation_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+eVariationOn_fixedTimePhysicalBracketOccupation : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (s t : NNReal) (z : RealTimeCountDeconditioning.QuenchedSpace),
+  eVariationOn (fun r => DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start r z)
+      (Set.univ ∩ Set.Icc s t) =
+    ENNReal.ofReal
+      (DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start t z -
+        DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s z)
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.eVariationOn_fixedTimePhysicalBracketOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+locallyBoundedVariationOn_fixedTimePhysicalBracketOccupation : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (z : RealTimeCountDeconditioning.QuenchedSpace),
+  LocallyBoundedVariationOn
+    (fun s => DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s z) Set.univ
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.locallyBoundedVariationOn_fixedTimePhysicalBracketOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+eVariationOn_fixedTimePhysicalBracketOccupation_le : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {s t : NNReal},
+  s ≤ t →
+    ∀ (z : RealTimeCountDeconditioning.QuenchedSpace),
+      eVariationOn (fun r => DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start r z)
+          (Set.univ ∩ Set.Icc s t) ≤
+        ENNReal.ofReal (2 * CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start * (↑t - ↑s))
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.eVariationOn_fixedTimePhysicalBracketOccupation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+realPathMaxJump_fixedTimePhysicalBracketOccupation : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (T : NNReal) (z : RealTimeCountDeconditioning.QuenchedSpace),
+  WhittCorrectedBrownianApplication.realPathMaxJump
+      (fun s => DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s z) T =
+    0
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.realPathMaxJump_fixedTimePhysicalBracketOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_realPathMaxJump_fixedTimePhysicalBracketOccupation : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (T : NNReal),
+  MeasureTheory.Integrable
+    (fun z =>
+      WhittCorrectedBrownianApplication.realPathMaxJump
+        (fun s => DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s z) T)
+    (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.integrable_realPathMaxJump_fixedTimePhysicalBracketOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_realPathMaxJump_fixedTimePhysicalBracketOccupation : ∀ (i : InfiniteVolume.Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (T : NNReal),
+  ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+      WhittCorrectedBrownianApplication.realPathMaxJump
+        (fun s => DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start s z)
+        T ∂independentQuenchedLaw ω start =
+    0
+'SquareIce.FullPlaneWalk.NaturalPhysicalOccupationCandidate.integral_realPathMaxJump_fixedTimePhysicalBracketOccupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

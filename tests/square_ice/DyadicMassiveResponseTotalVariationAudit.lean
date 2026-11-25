@@ -1,0 +1,35 @@
+import SquareIce.Analysis.DyadicMassiveResponseTotalVariation
+
+open scoped BigOperators Topology
+
+noncomputable section
+
+namespace SquareIce.InfiniteVolume.StationaryModel
+
+open SquareIce SquareIce.Analysis SquareIce.FullPlaneWalk
+
+#check @abs_massiveResponse_mass_sub_le
+#print axioms abs_massiveResponse_mass_sub_le
+#check @abs_massiveResponse_dyadic_sub_le
+#print axioms abs_massiveResponse_dyadic_sub_le
+#check @dyadic_massSq_abs_massiveResponse_sub_le
+#print axioms dyadic_massSq_abs_massiveResponse_sub_le
+#check @summable_dyadic_massSq_abs_massiveResponse_sub
+#print axioms summable_dyadic_massSq_abs_massiveResponse_sub
+#check @tsum_dyadic_massSq_abs_massiveResponse_sub_le
+#print axioms tsum_dyadic_massSq_abs_massiveResponse_sub_le
+
+end SquareIce.InfiniteVolume.StationaryModel
+
+namespace SquareIce.FullPlaneWalk
+
+open SquareIce InfiniteVolume InfiniteVolume.StationaryModel
+
+#check @dyadic_massSq_abs_massiveResponseTrace_sub_le
+#print axioms dyadic_massSq_abs_massiveResponseTrace_sub_le
+#check @summable_dyadic_massSq_abs_massiveResponseTrace_sub
+#print axioms summable_dyadic_massSq_abs_massiveResponseTrace_sub
+#check @tsum_dyadic_massSq_abs_massiveResponseTrace_sub_le
+#print axioms tsum_dyadic_massSq_abs_massiveResponseTrace_sub_le
+
+end SquareIce.FullPlaneWalk

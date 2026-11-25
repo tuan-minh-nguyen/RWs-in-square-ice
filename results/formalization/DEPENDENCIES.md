@@ -820,3 +820,42 @@ The exact references are [WAVE83.md](WAVE83.md), `BUILD_801.log` and
 `verification/run-801.log`. Primary remaining gaps are still the physical
 small-mass response, changing-cell moment/scale laws, normalized predictable
 covariation, actual tightness/corrector removal and both faithful targets.
+
+
+**Status correction after Wave 84.** Seven accepted directions and one
+independently reproduced late artifact are integrated: **810 modules / 604
+audits / 739 aggregate imports**, **61 principal theorems plus one
+deterministic-pair client**, **780 integrated probes**, **10,137 permitted axiom
+groups**, **43 axiom-free declarations** and **1,002 artifacts**. The abandoned
+optional-sampling direction is not retroactively counted as accepted: late m6
+was checked independently by the coordinator instead.
+
+`CorrectedNaturalArbitraryStoppedFourth` gives arbitrary bounded stopping-time
+fourth and square moment/UI bounds, with exact T rather than T+1 somewhere its
+scope would be wrong. `ContinuousCorrectedNaturalArbitraryOptionalSampling`
+adds genuine right-grid strong progressivity and bounded ordered pair
+conditional sampling on the raw natural filtration. The latter does not prove
+all dynamics, strong predictability or covariation. The true bounded-horizon
+maximum identified by countable dyadic refinement retains the exact terminal
+fourth budget and actual terminal point; it is not all-time control or tight.
+
+Real diagonal physical occupation now has every sample-path regularity of a
+finite-variation càdlàg initial bracket: monotone continuous paths, exact local
+variation, explicit energy increments, and identically zero strict-left jump.
+Strong predictability and the product-minus-occupation martingale property are
+not supplied. The two discrete exit filtrations are proved exactly, but not the
+continuous natural stopping arrival.
+
+Response now has quantitative bounded-ratio absolute remainders and
+mass-squared summability, retaining the entire nonreversible response and
+nonzero trace with no monotonicity claim. Cell recursion now holds with common
+nonzero boundary replaced by an explicit doubled left-boundary residual and
+coefficient 128; that residual is unbounded and the physical minimizer/source
+pair has not been fed. The changing-field Basel tail is quantitative only under
+the sharp cell-moment/radius/scaling inputs, not a full statistical delivery.
+
+An audit-only namespace mistake was corrected and its failed log retained at
+`verification/run-810-audit-namespace-failed.log`, with immediate
+`IntegratedAudit.namespace-failure.log`. The run completes the genuine root gate
+at [WAVE84.md](WAVE84.md), `BUILD_810.log` and `verification/run-810.log`; no
+principal theorem is promoted to proved by these additions.

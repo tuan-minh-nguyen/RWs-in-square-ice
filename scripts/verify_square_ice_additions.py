@@ -660,6 +660,14 @@ AUDITS = [
     "RegularFejerOperatorApproximationAudit.lean",
     "SingularReciprocalStrongL1ObstructionAudit.lean",
     "SixVertexHorizontalZeroWindingLawAudit.lean",
+    "ArbitraryOptionalSamplingAudit.lean",
+    "CorrectedNaturalArbitraryStoppedFourthAudit.lean",
+    "ContinuousCorrectedCountablePathMaxFourthAudit.lean",
+    "NaturalPhysicalOccupationCandidateAudit.lean",
+    "CellJoinedBoundaryResidualRecursionAudit.lean",
+    "DyadicMassiveResponseTotalVariationAudit.lean",
+    "RawWalkFirstExitStoppingAudit.lean",
+    "TiledCorrectorQjumpQuantitativeBudgetAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

@@ -367,3 +367,26 @@ countable decreasing approximation to bounded optional times, **not** a
 stopped-path limit, fourth-moment extension, class DL or tightness statement.
 No `formal-mathfin` mechanism was imported into the Wave 83 root. See the full
 aggregate gate in `BUILD_801.log` and `verification/run-801.log`.
+
+
+## Wave 84 outcome: actual native adoption of the stopping candidates
+
+The pre-board candidates in [WAVE84_SOURCES.md](WAVE84_SOURCES.md) were read
+in full. `Probability/CorrectedNaturalArbitraryStoppedFourth.lean` now uses
+the finite from-above limit from TauCeti PR32193 at
+`94ac3a4f16f080d638dee2403b3e347e22939c61`, specialized to the native
+ℝ≥0 path. Moment-domination, AE measurability, fourth/square budgets and UI
+families at every bounded natural optional time are new root results, not
+merely advertised effects of that PR.
+
+The independently reviewed late
+`ContinuousCorrectedNaturalArbitraryOptionalSampling.lean` implements the
+bounded CE-UI/Vitali and set-integral sampling arguments from TauCeti PR36784
+at `85cb88f567651e41d29f2ac3100d1b3d7ed92b58`. It adds a new right-grid
+countable-fibre strong-progressivity proof for the actual corrected process.
+Its exact bounded sampling and deterministic-pair client passed the whole root
+gate. The m6 direction itself ended abandoned and is **not** relabelled as an
+accepted swarm solution; the artifact was independently reviewed separately.
+Both notices remain retained, as is the complete Apache 2.0 file
+`SquareIce/LICENSE-TA_CETI`. The primary API records closed and unmerged.
+The unverified finite-graph issue candidates are not copied into the root.

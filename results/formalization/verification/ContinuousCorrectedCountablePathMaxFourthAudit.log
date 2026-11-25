@@ -1,0 +1,64 @@
+continuousCorrectedDyadicTimes : ℝ≥0 → ℕ → Finset ℝ≥0
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedDyadicTimes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+continuousCorrectedDyadicTimes_nonempty : ∀ (T : ℝ≥0) (n : ℕ), (continuousCorrectedDyadicTimes T n).Nonempty
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedDyadicTimes_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@le_of_mem_continuousCorrectedDyadicTimes : ∀ {T : ℝ≥0} {n : ℕ} {t : ℝ≥0},
+  t ∈ continuousCorrectedDyadicTimes T n → t ≤ T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.le_of_mem_continuousCorrectedDyadicTimes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+continuousCorrectedBoundedPathMaxNorm : Axis →
+  BoundedObservable → Environment → InfiniteVolume.Lattice → ℝ≥0 → QuenchedSpace → ℝ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedBoundedPathMaxNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+continuousCorrectedBoundedPathMaxNorm_eq_iSup : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (T : ℝ≥0) (z : QuenchedSpace),
+  continuousCorrectedBoundedPathMaxNorm i F ω start T z =
+    ⨆ t, ‖continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑↑t‖
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedBoundedPathMaxNorm_eq_iSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+continuousCorrectedBoundedPathMaxNorm_nonneg : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (T : ℝ≥0) (z : QuenchedSpace),
+  0 ≤ continuousCorrectedBoundedPathMaxNorm i F ω start T z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedBoundedPathMaxNorm_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+measurable_continuousCorrectedBoundedPathMaxNorm : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (T : ℝ≥0), Measurable (continuousCorrectedBoundedPathMaxNorm i F ω start T)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.measurable_continuousCorrectedBoundedPathMaxNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+continuousCorrectedBoundedPathMaxNorm_pow_four_le_terminal : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (T : ℝ≥0) (z : QuenchedSpace),
+  continuousCorrectedBoundedPathMaxNorm i F ω start T z ^ 4 ≤ continuousCorrectedTerminalFourthMajorant F T z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedBoundedPathMaxNorm_pow_four_le_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_continuousCorrectedBoundedPathMaxNorm_fourth : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (T : ℝ≥0),
+  Integrable (fun z => continuousCorrectedBoundedPathMaxNorm i F ω start T z ^ 4) (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integrable_continuousCorrectedBoundedPathMaxNorm_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_continuousCorrectedBoundedPathMaxNorm_fourth_le : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (T : ℝ≥0),
+  ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+      continuousCorrectedBoundedPathMaxNorm i F ω start T z ^ 4 ∂independentQuenchedLaw ω start ≤
+    continuousCorrectedFourthMomentBudget F T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_continuousCorrectedBoundedPathMaxNorm_fourth_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_continuousCorrectedBoundedPathMaxNorm_fourth_div_le : ∀ (i : Axis) (F : BoundedObservable) (ω : Environment)
+  (start : InfiniteVolume.Lattice) (T : ℝ≥0) (a : ℝ),
+  ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+      continuousCorrectedBoundedPathMaxNorm i F ω start T z ^ 4 / a ^ 4 ∂independentQuenchedLaw ω start ≤
+    continuousCorrectedFourthMomentBudget F T / a ^ 4
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_continuousCorrectedBoundedPathMaxNorm_fourth_div_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

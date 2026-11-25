@@ -135,3 +135,30 @@ source header and `LICENSE-MARKOVPROCESS`. The source syntax/namespace was
 adapted to the root Lean 4.33.1 environment; the finite WithTop conversion,
 common T+1 bound and actual corrected-natural constructor are new here.
 No foreign compiled artifact or restart/class-DL/tightness conclusion is used.
+
+# Wave 84 bounded-stopping source-level adaptations
+
+`Probability/CorrectedNaturalArbitraryStoppedFourth.lean` adapts the private
+from-above stopped-value convergence lemma of
+`TauCeti/Probability/Process/StoppingApproximation.lean`, public PR32193 at
+`94ac3a4f16f080d638dee2403b3e347e22939c61`, Lean 4.36.0-rc2 and Apache 2.0,
+specialized to `ℝ≥0`. Its actual càdlàg, moment, UI and arbitrary-bounded-time
+instantiations are new native SquareIce code.
+
+The independently reviewed late file
+`Probability/ContinuousCorrectedNaturalArbitraryOptionalSampling.lean`
+re-elaborates the conditional-expectation UI, capped right-grid stopping,
+set-integral optional sampling and ordered tower arguments of
+`TauCeti/Probability/Martingale/ContinuousStopping.lean`, public PR36784 at
+`85cb88f567651e41d29f2ac3100d1b3d7ed92b58`, Lean 4.36.0-rc2 and Apache 2.0.
+The countable-fibre strong-progressivity construction and literal corrected
+natural-path applications are new here. Its deterministic-pair client in
+`Probability/ArbitraryOptionalSamplingClient.lean` is kept explicitly.
+
+The PR metadata records closed and unmerged status under those titles; the
+public PR refs were nevertheless resolved to the exact commit objects above.
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved, retained in
+the module headers. The full Apache 2.0 licence is retained at `LICENSE-TA_CETI`.
+No foreign `.olean`, unverified PR claim, or dependency replacement is used.
+The optional results remain bounded; neither class DL nor a normalized bracket
+is inherited.

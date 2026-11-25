@@ -457,3 +457,31 @@ aggregate imports / 993 artifacts**, with 78 new principal audited declarations
 in this wave. See [WAVE83.md](WAVE83.md), `BUILD_801.log` and
 `verification/run-801.log`. All principal goals remain open at their literal
 physical hypotheses.
+
+
+## Wave 84 boundary update
+
+Every pointwise bounded natural stopping time now has stopped-value
+measurability, fourth-moment T-budgets and fixed-horizon fourth/square UI.
+Dyadic ceilings converge pathwise under actual càdlàg paths; T+1 is only the
+ceiling majorant. The full horizon maximum is now the literal iSup over every
+time t≤T, established by right rather than left continuity, and has exactly the
+same fourth budget without cardinal factor. These do not give all-time Aldous,
+scale-uniform UI or tightness.
+
+Bounded one-/two-time conditional-expectation optional sampling is now derived
+from a new countable-fibre strong-progressivity proof of the actual corrected
+process, on its uncompleted natural filtration. The abandoned member report is
+not counted as accepted; the coordinator separately reproduced that late
+artifact and preserved its proof boundary. This does not prove the required
+product-compensating covariation or strong predictability of the occupied
+bracket. Its continuity, monotonicity, exact bounded variation and zero
+strict-left jump are steps only.
+
+Response has summable mass-squared trace increments, not monotonicity or a log
+rate. Cells retain a genuine doubled left-boundary residual (coefficient 128),
+with no physical minimizing pair or summable error supplied. The annealed
+fourth-jump Basel tail is conditional on the actual (still unsupplied) sharp
+cell-moment, radius and scale comparisons. Raw exits stop in the two discrete
+skeleton filtrations, not in real time. The verified reference is **810 modules,
+604 audits, 739 imports** in `BUILD_810.log` and `verification/run-810.log`.

@@ -190,3 +190,28 @@ chain is re-elaborated and axiom-audited in [WAVE83.md](WAVE83.md); source
 provenance and reproduction material is retained in
 `.ultramath/smwvsfu4z/m6/`. Unrelated `formal-mathfin` mechanisms reviewed
 alongside it remain inspection-only and are not imported.
+
+
+## Wave 84 bounded-stopping source adaptations
+
+- TauCeti PR32193, exact head `94ac3a4f16f080d638dee2403b3e347e22939c61`,
+  toolchain Lean 4.36.0-rc2, Apache 2.0, copyright The Tau Ceti contributors.
+  `Probability/CorrectedNaturalArbitraryStoppedFourth.lean` adapts the private
+  finite from-above stopped-value convergence argument from
+  `TauCeti/Probability/Process/StoppingApproximation.lean`, specialized to
+  `ℝ≥0`, then adds actual corrected-natural moment and UI consequences.
+- TauCeti PR36784, exact head `85cb88f567651e41d29f2ac3100d1b3d7ed92b58`,
+  toolchain Lean 4.36.0-rc2 and the same upstream Mathlib, Apache 2.0. The
+  independently reviewed late `ContinuousCorrectedNaturalArbitraryOptionalSampling`
+  natively re-elaborates capped stopped-measure convergence, CE-uniform
+  integrability, set-integral optional sampling and the ordered tower argument.
+  Its countable-fibre proof of strong progressivity is new, not a copied theorem.
+  Its deterministic-pair client is retained as `ArbitraryOptionalSamplingClient`.
+
+Both public PR metadata records were explicitly checked as **closed and
+unmerged**, notwithstanding title naming. These exact commit objects and source
+bodies are independently re-elaborated on our Lean 4.33.1 pinned environment.
+The complete licence is retained at `SquareIce/LICENSE-TA_CETI`, and the
+per-member manifests under `.ultramath/smwvtpmd6/` include source body,
+upstream provenance and copyright. No upstream compiled artifact, replacement
+toolchain, normalized covariation or class-DL conclusion is imported.

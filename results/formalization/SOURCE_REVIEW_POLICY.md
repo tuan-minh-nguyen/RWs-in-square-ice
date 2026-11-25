@@ -191,3 +191,28 @@ The failed Wiener direction from `smwvqqtfn` is not restarted unchanged. Every
 subsequent port requires full native `#print axioms`, source attribution and
 root gate; no foreign dependency, artifact or unproved physical statement is
 permitted.
+
+
+## Wave 84 actual source-to-native audit outcome
+
+The exact stopping sources were subsequently re-elaborated at native revision
+`094358e8ce9d24c23b760bb8407ef523b7e104b3`. Both bounded arbitrary-time
+stopped moments and bounded conditional sampling use genuine countable dyadic
+ceilings, càdlàg paths and conditional-expectation integrable limits. The late
+progressivity file was not accepted from the abandoned member report: its
+complete code and reproduction were reviewed separately by the coordinator.
+`TauCeti/Probability/Martingale/ContinuousStopping.lean` and
+`TauCeti/Probability/Process/StoppingApproximation.lean` are retained as
+private source inspection bodies and native re-elaboration evidence at the
+captions named above. The Tau Ceti licence is included in the root as
+`SquareIce/LICENSE-TA_CETI`.
+
+All eight packages newly declare only permitted root axioms in their checked
+statements; namespace/client import normalization occurred while preserving
+the mathematical statements. A coordinator audit-name error was separately
+retained at `verification/run-810-audit-namespace-failed.log`, not hidden by
+asserting verification from the cached old aggregate. The final checkpoint
+was freshly computed and contains 810 local modules/604 audits/739 imports.
+No completed theorem of general class DL, the covariation condition, normalized
+bracket, or principal paper goal is inferred from this source adoption. The
+unverified finite-graph snippets are not treated as finished Lean artifacts.

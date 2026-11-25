@@ -1,0 +1,113 @@
+CorrectedNaturalBoundedStoppingTime : Axis → BoundedObservable → Environment → InfiniteVolume.Lattice → ℝ≥0 → Type
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.CorrectedNaturalBoundedStoppingTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+tendsto_stoppedValue_realizedContinuousCorrectedProcess_dyadicCeiling : ∀ (i : Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {τ : QuenchedSpace → WithTop ℝ≥0}
+  (hτ : IsStoppingTime (correctedNaturalFiltration i F ω start) τ) {T : ℝ≥0} (hτT : ∀ (z : QuenchedSpace), τ z ≤ ↑T)
+  (z : QuenchedSpace),
+  Tendsto
+    (fun n =>
+      stoppedValue (fun t z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t)
+        (↑(correctedNaturalDyadicCeiling i F ω start hτ hτT n)) z)
+    atTop (𝓝 (stoppedValue (fun t z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t) τ z))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_stoppedValue_realizedContinuousCorrectedProcess_dyadicCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+aestronglyMeasurable_stoppedValue_realizedContinuousCorrectedProcess : ∀ (i : Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {τ : QuenchedSpace → WithTop ℝ≥0},
+  IsStoppingTime (correctedNaturalFiltration i F ω start) τ →
+    ∀ {T : ℝ≥0},
+      (∀ (z : QuenchedSpace), τ z ≤ ↑T) →
+        AEStronglyMeasurable
+          (stoppedValue (fun t z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t) τ)
+          (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.aestronglyMeasurable_stoppedValue_realizedContinuousCorrectedProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_arbitraryStoppedValue_realizedContinuousCorrectedProcess_fourth : ∀ (i : Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {τ : QuenchedSpace → WithTop ℝ≥0},
+  IsStoppingTime (correctedNaturalFiltration i F ω start) τ →
+    ∀ {T : ℝ≥0},
+      (∀ (z : QuenchedSpace), τ z ≤ ↑T) →
+        Integrable
+          (fun z =>
+            ‖stoppedValue (fun t z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t) τ z‖ ^ 4)
+          (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integrable_arbitraryStoppedValue_realizedContinuousCorrectedProcess_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_arbitraryStoppedValue_realizedContinuousCorrectedProcess_fourth_le : ∀ (i : Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {τ : QuenchedSpace → WithTop ℝ≥0},
+  IsStoppingTime (correctedNaturalFiltration i F ω start) τ →
+    ∀ {T : ℝ≥0},
+      (∀ (z : QuenchedSpace), τ z ≤ ↑T) →
+        ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+            ‖stoppedValue (fun t z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t) τ z‖ ^
+              4 ∂independentQuenchedLaw ω start ≤
+          continuousCorrectedFourthMomentBudget F T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_arbitraryStoppedValue_realizedContinuousCorrectedProcess_fourth_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_arbitraryStoppedValue_realizedContinuousCorrectedProcess_normSq : ∀ (i : Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {τ : QuenchedSpace → WithTop ℝ≥0},
+  IsStoppingTime (correctedNaturalFiltration i F ω start) τ →
+    ∀ {T : ℝ≥0},
+      (∀ (z : QuenchedSpace), τ z ≤ ↑T) →
+        Integrable
+          (fun z =>
+            Complex.normSq
+              (stoppedValue (fun t z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t) τ z))
+          (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integrable_arbitraryStoppedValue_realizedContinuousCorrectedProcess_normSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_arbitraryStoppedValue_realizedContinuousCorrectedProcess_normSq_le : ∀ (i : Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {τ : QuenchedSpace → WithTop ℝ≥0},
+  IsStoppingTime (correctedNaturalFiltration i F ω start) τ →
+    ∀ {T : ℝ≥0},
+      (∀ (z : QuenchedSpace), τ z ≤ ↑T) →
+        ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+            Complex.normSq
+              (stoppedValue (fun t z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t) τ
+                z) ∂independentQuenchedLaw ω start ≤
+          1 + continuousCorrectedFourthMomentBudget F T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_arbitraryStoppedValue_realizedContinuousCorrectedProcess_normSq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+uniformIntegrable_arbitraryStoppedValue_realizedContinuousCorrectedProcess_fourth : ∀ (i : Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (T : ℝ≥0),
+  UniformIntegrable
+    (fun τ z =>
+      ‖stoppedValue (fun t z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t) (↑τ) z‖ ^ 4)
+    1 (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.uniformIntegrable_arbitraryStoppedValue_realizedContinuousCorrectedProcess_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+uniformIntegrable_arbitraryStoppedValue_realizedContinuousCorrectedProcess_sq : ∀ (i : Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) (T : ℝ≥0),
+  UniformIntegrable
+    (fun τ z =>
+      Complex.normSq
+        (stoppedValue (fun t z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t) (↑τ) z))
+    1 (independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.uniformIntegrable_arbitraryStoppedValue_realizedContinuousCorrectedProcess_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+tendsto_integral_arbitraryStoppedValue_realizedContinuousCorrectedProcess_fourth : ∀ (i : Axis) (F : BoundedObservable)
+  (ω : Environment) (start : InfiniteVolume.Lattice) {τ : QuenchedSpace → WithTop ℝ≥0}
+  (hτ : IsStoppingTime (correctedNaturalFiltration i F ω start) τ) {T : ℝ≥0} (hτT : ∀ (z : QuenchedSpace), τ z ≤ ↑T),
+  Tendsto
+    (fun n =>
+      ∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+        ‖stoppedValue (fun t z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t)
+              (↑(correctedNaturalDyadicCeiling i F ω start hτ hτT n)) z‖ ^
+          4 ∂independentQuenchedLaw ω start)
+    atTop
+    (𝓝
+      (∫ (z : RateTwoClockSpace × (ℕ → Choice)),
+        ‖stoppedValue (fun t z => continuousCorrectedProcess (realizedJumpClock z.1) i F ω start z.2 ↑t) τ z‖ ^
+          4 ∂independentQuenchedLaw ω start))
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_integral_arbitraryStoppedValue_realizedContinuousCorrectedProcess_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,45 @@
+abs_massiveResponse_mass_sub_le : ∀ (D : StationaryModel) {rho lambda mu : ℝ} (hlambda : 0 < lambda) (hrho : 0 < rho),
+  rho ≤ 1 →
+    ∀ (hmass_lower : rho * lambda ≤ mu),
+      mu ≤ lambda →
+        ∀ (V : ↥D.H),
+          have hmu := ⋯;
+          |D.massiveResponse hmu V - D.massiveResponse hlambda V| ≤ (rho⁻¹ - 1) * D.massiveResponse hlambda V
+'SquareIce.InfiniteVolume.StationaryModel.abs_massiveResponse_mass_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+abs_massiveResponse_dyadic_sub_le : ∀ (D : StationaryModel) (V : ↥D.H) (n : ℕ),
+  |D.massiveResponse ⋯ V - D.massiveResponse ⋯ V| ≤ D.massiveResponse ⋯ V
+'SquareIce.InfiniteVolume.StationaryModel.abs_massiveResponse_dyadic_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadic_massSq_abs_massiveResponse_sub_le : ∀ (D : StationaryModel) (V : ↥D.H) (n : ℕ),
+  dyadicResponseMass n ^ 2 * |D.massiveResponse ⋯ V - D.massiveResponse ⋯ V| ≤ 2 * dyadicResponseMass n * ‖V‖ ^ 2
+'SquareIce.InfiniteVolume.StationaryModel.dyadic_massSq_abs_massiveResponse_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+summable_dyadic_massSq_abs_massiveResponse_sub : ∀ (D : StationaryModel) (V : ↥D.H),
+  Summable fun n => dyadicResponseMass n ^ 2 * |D.massiveResponse ⋯ V - D.massiveResponse ⋯ V|
+'SquareIce.InfiniteVolume.StationaryModel.summable_dyadic_massSq_abs_massiveResponse_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+tsum_dyadic_massSq_abs_massiveResponse_sub_le : ∀ (D : StationaryModel) (V : ↥D.H),
+  ∑' (n : ℕ), dyadicResponseMass n ^ 2 * |D.massiveResponse ⋯ V - D.massiveResponse ⋯ V| ≤ 4 * ‖V‖ ^ 2
+'SquareIce.InfiniteVolume.StationaryModel.tsum_dyadic_massSq_abs_massiveResponse_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadic_massSq_abs_massiveResponseTrace_sub_le : ∀ (D : StationaryModel) (n : ℕ),
+  dyadicResponseMass n ^ 2 * |massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯| ≤ 4 * dyadicResponseMass n
+'SquareIce.FullPlaneWalk.dyadic_massSq_abs_massiveResponseTrace_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+summable_dyadic_massSq_abs_massiveResponseTrace_sub : ∀ (D : StationaryModel),
+  Summable fun n => dyadicResponseMass n ^ 2 * |massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯|
+'SquareIce.FullPlaneWalk.summable_dyadic_massSq_abs_massiveResponseTrace_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+tsum_dyadic_massSq_abs_massiveResponseTrace_sub_le : ∀ (D : StationaryModel),
+  ∑' (n : ℕ), dyadicResponseMass n ^ 2 * |massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯| ≤ 8
+'SquareIce.FullPlaneWalk.tsum_dyadic_massSq_abs_massiveResponseTrace_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

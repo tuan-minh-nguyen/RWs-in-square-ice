@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **801 local modules / 596 registered audits / 730
-aggregate imports / 993 artifacts**. The complete combined scan uses only
+Current verified root: **810 local modules / 604 registered audits / 739
+aggregate imports / 1,002 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,8 +21,8 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
-- `WAVE83.md`, the eight most recently accepted native mechanisms and proof
-  boundary, following `WAVE82.md`;
+- `WAVE84.md`, the seven accepted native mechanisms and one separately
+  reviewed late artifact, with their precise boundaries, following `WAVE83.md`;
 - `PUBLIC_REUSE_PLAYBOOK.md`, source-level mechanism surveys. That document is
   a *review map*, not a list of missing assumptions to add.
 
@@ -78,6 +78,14 @@ Reusing them avoids the recurring error of re-proving them under a new name.
 | `RegularFejerOperatorApproximation` | Smooth axis-embedding preserves l¹ exactly and gives explicit raw and phase operator-norm limits for the same summable model. The singular/nonsummable or full two-dimensional target is not treated. |
 | `SingularReciprocalStrongL1Obstruction` | A unit mass at 0 has reciprocal output outside counting L¹. Weak-(1,1) still holds separately; this gives no phase/interpolation theorem. |
 | `SixVertexHorizontalZeroWindingLaw` | Normalized horizontal conditioning has exact inclusion and Z6Vn-normalized event probabilities, with balanced/both-zero conditioning explicit. No Gibbs/torus limit or sign law follows. |
+| `CorrectedNaturalArbitraryStoppedFourth` | Every pointwise bounded corrected-natural optional time has AE measurable stopped values, the exact T-budget fourth moment and fixed-horizon fourth/square UI indexed by all such times. T+1 dominates only ceiling-moment limits. No optional-sigma identity, class DL or tightness is asserted. |
+| `ContinuousCorrectedNaturalArbitraryOptionalSampling` and `ArbitraryOptionalSamplingClient` (late coordinator artifact) | Strong progressivity of the genuine corrected process yields bounded one-time and ordered-pair conditional-expectation identities on the raw natural filtration, without range countability. This is separate from moment budgets and still not a covariation bracket or full dynamics theorem. |
+| `ContinuousCorrectedCountablePathMaxFourth` | The refined real iSup equals the actual corrected-path maximum over every t≤T and has the same terminal fourth budget with no cardinal factor, including T=0. No all-time maximum or tightness follows. |
+| `NaturalPhysicalOccupationCandidate` | The actual diagonal physical occupation has exact continuous monotone local variation and energy-cap increment bounds; realPathMaxJump=0 on every fibre. It does not prove strong predictability or the product-minus-occupation martingale property. |
+| `CellJoinedBoundaryResidualRecursion` | Common nonzero boundary defects have left-anchor and successor recurrences retaining the 128 coefficient and 2A boundary residual. Residual smallness, physical minimizing pairs and full Moser/statistical iteration remain open. |
+| `DyadicMassiveResponseTotalVariation` | Bounded-ratio absolute Schur remainder yields m²-weighted summable response increments with tsum≤4‖V‖² and exact trace increment budget 8. It does not give unweighted summability, monotonicity, response limit or the log response gate. |
+| `TiledCorrectorQjumpQuantitativeBudget` | With the explicit radius/cell-moment hypotheses, typical annealed fourth-jump errors have per-index majorants and shifted Basel-tail budgets, preserving the actual changing-field 2^n normalization. Those statistics and the quenched/physical step remain input work. |
+| `RawWalkFirstExitStopping` | The raw exit is a genuine stopping time for the lattice-position filtration and for completed-choice finite-prefix filtration. This is not yet a real-time corrected-natural optional-time statement. |
 | Exact torus/full-plane Green--Kubo identities and deterministic Tauberian assembly | Their scopes must be checked at the chosen model. They do not supply the small-mass physical response or cell statistics. |
 
 ## 2. Dependency outline for the actual proof
@@ -281,6 +289,9 @@ Already available:
 - finite-torus/full-plane Green--Kubo and massive-response dictionaries verified
   within their exact hypotheses;
 - finite-cell finite-mass coarse-minimizer derivatives and positivity;
+- the absolute bounded-ratio Schur remainder, with geometric/mass-squared
+  summability `tsum m_n² |R_(n+1)−R_n| ≤ 4‖V‖²` and exact two-axes trace
+  budget 8; this is total variation, not a monotonicity or log asymptotic;
 - reversible/source comparison, mass perturbation/curvature and
   defect/floor/window lemmas, all with finite-mass or explicitly bounded
   hypotheses;
@@ -322,8 +333,9 @@ all other sides honestly retained. Each is part of O4, not its completion.
 ### O5 — Actual continuous-natural predictable covariation and normalized convergence
 
 **Status: discrete Lenglart and bounded countable-stopping fourth/UI estimates
-now join the finite-grid martingale infrastructure; the all-real-time bracket
-is open.**
+have been extended to every bounded natural stopping time, with strong
+progressivity and bounded one/two-time optional sampling. The all-real-time
+predictable covariation family is still open.**
 
 Exact required object: `B` in
 `CorrectedPredictableCovariationCondition` with, for every `n,i,j`:
@@ -381,7 +393,8 @@ close only the separate Whitt bracket-jump premise.
 
 ### O6 — qerr, qcur, qjump and normalized changing-cell statistics
 
-**Status: bounded conditional/count-specific pieces, not the source-scale laws.**
+**Status: quantitative conditional annealed tails now exist as well as bounded
+conditional/count-specific pieces, not yet the actual source-scale laws.**
 
 Needed are probabilistic estimates at the changing time-scale `T_n`, actual
 corrector policy and slowly varying scale, not just fixed observation limits.
@@ -417,8 +430,10 @@ new common-fibre or kernel assumption.
 
 ### O7 — Aldous modulus, maximal-path tightness and corrector/J1 conversion
 
-**Status: path measurability is done; tightness and growing-cell maxima are the
-central probability/topology gap.**
+**Status: path measurability is done. There is now a genuine bounded-horizon
+fourth-moment maximum, but neither a normalized Aldous modulus nor tightness;
+growing-cell/maximal-path estimates at the actual scaling remain the central
+probability/topology gap.**
 
 A spatial finite-grid stopped increment is now governed uniformly, but this
 does not give the required quantifier `sup_τ` over stopping times, nor a
