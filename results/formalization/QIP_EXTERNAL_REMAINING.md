@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 75 scope has 738 modules and 534 registered audits. Status
+The current Wave 76 scope has 746 modules and 542 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -199,7 +199,28 @@ remain open.
 
 Wave 75 strengthens several local walker/Doob interfaces and proves the J1
 mixture convergence for strongly measurable path families. It does not close
-joint Poisson independence, focal-slit errors, weak-cluster infinite support,
-actual normalized FCLT bracket or physical logarithmic response. The original
-full output distribution remains open, and the actual DKKLM family exponent is
-still the needed statistical premise.
+focal-slit errors, weak-cluster infinite support, actual normalized FCLT
+bracket or physical logarithmic response. The original full output distribution
+remains open, and the actual DKKLM family exponent is still the needed
+statistical premise.
+
+## Native Wave 76 boundaries
+
+Finite canonical counts now have exact disjoint-Ioc joint product laws, and the
+normalized real grid has both scalar and mixed square/product compensation.
+The two-successor walker cross-moment is now proved on a positive fixed stratum
+from the completed-history centring and set-integral conditioning. These are
+not new global independent increments, a spatial restart, continuous natural
+bracket or Aldous/J1 tightness result.
+
+Coordinate eval measurability and finite-coordinate annealed expectation
+mixtures avoid the old `hpath` premise, and degenerate zero-horizon/time J1 paths
+are strongly measurable. Positive-U/T J1 strong measurability is still unproved;
+it is not implied by ordinary coordinate/product measurability or the Brownian
+construction. The original adaptive PMF computes only the four-pair good filter
+and its fair centre. Finite-cell Lipschitz transport near mass one is not the
+focal-slit error or physical coefficient response. Weighted finite-family radius
+moments still use exactly the single stationary DKKLM tail premise. None of
+these supplies the remaining cell statistics, physical logarithmic response,
+full conditional signs/DLR, separated-region mixing, full output law or literal
+main targets.

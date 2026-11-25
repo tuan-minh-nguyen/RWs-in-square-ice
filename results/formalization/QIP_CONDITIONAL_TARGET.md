@@ -153,7 +153,7 @@ original assumptions in Lean.
 
 This documents a **scoped campaign goal**, not completion. The successive
 verified fragment checkpoints remain valid, but do not prove this goal; the
-current integrated scope is recorded in `WAVE71.md`. No weakening of `qip`,
+current integrated scope is recorded in `WAVE76.md`. No weakening of `qip`,
 unconditional completion claim, pushed branch or GitHub synchronization has
 been made. The expected deliverable is a checked conditional assembly followed
 by an expansion that replaces sourced premises one by one with actual native
@@ -284,6 +284,21 @@ These provide concrete inputs for the corrected-path chain without
 constructing normalized bracket convergence or spatial independence alone. Weak-
 cluster positivity was obtained only in finite volume; joint Poisson independent
 increments and focal-slit smallness have no accepted proof in this wave.
+
+Wave 76 adds exact finite disjoint natural-count product laws, scalar and mixed
+finite-grid Doob compensation, and a two-successor conditional walker cross-moment.
+The original adaptive good event has a genuine filtered PMF with fair `{2,-2}`
+centre; this is not its off-event or full output law. Finite-cell transport near
+mass one gives explicit matrix-entry errors, not focal-slit smallness or coefficient-
+one response. Stationary per-seed radius moments extend to nonnegative weighted
+finite families, under the same single DKKLM tail premise. All of these remain finite
+or conditional mechanisms.
+
+Scaled-path coordinates are now measurable, and finite-coordinate bounded-test
+expectations have an exact annealed mixture without `hpath`. Degenerate `U=0` or
+`T=0` J1 strong measurability is proved. Positive-U/T J1 strong measurability is
+still a separate open obligation: the global `hpath` premise is not discharged,
+nor are normalized continuous brackets, tightness or final FCLT/QIP supplied.
 
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the

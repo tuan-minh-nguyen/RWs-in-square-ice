@@ -2,9 +2,12 @@
 """Compile the integrated audits of the eighth specialist wave.
 
 This checks compiled fragments, not the still-unproved main theorem. Run after
-``python3 scripts/build_square_ice.py`` succeeds.
+``python3 scripts/build_square_ice.py`` succeeds. ``--jobs N`` controls the
+independent Lean invocations; ``--jobs 1`` is the serial compatibility mode.
 """
 from pathlib import Path
+import argparse
+from concurrent.futures import ThreadPoolExecutor
 import os
 import re
 import subprocess
@@ -595,26 +598,52 @@ AUDITS = [
     "ComponentRadiusTopMomentsAudit.lean",
     "ZeroWindingFlatPairAtomicPositivityAudit.lean",
     "QuenchedJ1AnnealingAudit.lean",
+    "RealTimeWalkerTwoStepCrossMomentAudit.lean",
+    "FiniteCellUnitSlitTransportAudit.lean",
+    "FiniteGridNormalizedCompensatedSquareAudit.lean",
+    "ScaledSquareIceEvaluationMeasurabilityAudit.lean",
+    "RaySpinkaAdaptiveOriginalGoodLawAudit.lean",
+    "CanonicalNatDisjointIntervalLawAudit.lean",
+    "ComponentRadiusWeightedFamilyMomentsAudit.lean",
+    "FiniteGridCompensatedProductAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--jobs", type=int, default=2, metavar="N",
+    help="number of independent Lean audit processes (default: 2; use 1 for serial)")
+args = parser.parse_args()
+if args.jobs < 1:
+    parser.error("--jobs must be a positive integer")
+
 env = os.environ.copy()
 env["LEAN_PATH"] = str(ROOT / ".lake/build/lib/lean") + os.pathsep + env.get("LEAN_PATH", "")
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-for name in AUDITS:
+
+
+def run_audit(name):
+    """Elaborate one independent audit; each worker owns only its named log."""
     src = ROOT / "tests/square_ice" / name
     proc = subprocess.run(["lean", str(src)], cwd=ROOT, env=env,
                           text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     (LOGS / f"{name.removesuffix('.lean')}.log").write_text(proc.stdout)
-    print(proc.stdout, end="")
-    if proc.returncode:
-        raise SystemExit(f"Lean failed for {src.relative_to(ROOT)} ({proc.returncode})")
-    if "declaration uses 'sorry'" in proc.stdout:
-        raise SystemExit(f"Placeholder in {src.relative_to(ROOT)}")
-    for group in re.findall(r"depends on axioms: \[(.*?)\]", proc.stdout, re.S):
-        used = {s.strip().removesuffix(".{u}") for s in group.replace("\n", " ").split(",") if s.strip()}
-        if not used <= allowed:
-            raise SystemExit(f"Nonstandard axioms in {name}: {sorted(used - allowed)}")
+    return name, src, proc
+
+
+with ThreadPoolExecutor(max_workers=args.jobs) as workers:
+    # Emit in registration order, not completion order, so the combined record
+    # remains reproducible while independent elaborations overlap.
+    for name, src, proc in workers.map(run_audit, AUDITS):
+        print(proc.stdout, end="")
+        if proc.returncode:
+            raise SystemExit(f"Lean failed for {src.relative_to(ROOT)} ({proc.returncode})")
+        if "declaration uses 'sorry'" in proc.stdout:
+            raise SystemExit(f"Placeholder in {src.relative_to(ROOT)}")
+        for group in re.findall(r"depends on axioms: \[(.*?)\]", proc.stdout, re.S):
+            used = {s.strip().removesuffix(".{u}") for s in group.replace("\n", " ").split(",") if s.strip()}
+            if not used <= allowed:
+                raise SystemExit(f"Nonstandard axioms in {name}: {sorted(used - allowed)}")
 
 sources = [*ROOT.glob("SquareIce/**/*.lean"), *ROOT.glob("Carleson/**/*.lean"),
            *ROOT.glob("JordanPick/**/*.lean"), ROOT / "SquareIce.lean"]

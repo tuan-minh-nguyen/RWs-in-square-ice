@@ -1,0 +1,105 @@
+SquareIce.FullPlaneWalk.QuenchedJ1.quenchedContinuousPath_eq_walkState_realizedCount_of_nonneg : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) {s : ℝ},
+  0 ≤ s →
+    SquareIce.FullPlaneWalk.quenchedContinuousPath start z s =
+      SquareIce.FullPlaneWalk.walkState start z.2 (SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 s.toNNReal)
+'SquareIce.FullPlaneWalk.QuenchedJ1.quenchedContinuousPath_eq_walkState_realizedCount_of_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.measurable_quenchedContinuousPath_of_nonneg : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) {s : ℝ},
+  0 ≤ s → Measurable fun z => SquareIce.FullPlaneWalk.quenchedContinuousPath start z s
+'SquareIce.FullPlaneWalk.QuenchedJ1.measurable_quenchedContinuousPath_of_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.measurable_scaledSquareIcePath_apply : ∀ (U T : NNReal) (a : ℝ)
+  (start : SquareIce.InfiniteVolume.Lattice) (t : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)),
+  Measurable fun z => ↑(SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U T a start z) t
+'SquareIce.FullPlaneWalk.QuenchedJ1.measurable_scaledSquareIcePath_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSquareIcePath_apply : ∀ (U T : NNReal) (a : ℝ)
+  (start : SquareIce.InfiniteVolume.Lattice) (t : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)),
+  MeasureTheory.StronglyMeasurable fun z => ↑(SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U T a start z) t
+'SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSquareIcePath_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceProductTrajectory : (U : NNReal) →
+  NNReal →
+    ℝ →
+      SquareIce.InfiniteVolume.Lattice →
+        SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) →
+          ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U) → WithLp 2 (ℝ × ℝ)
+'SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceProductTrajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceProductTrajectory_apply : ∀ (U T : NNReal) (a : ℝ)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice))
+  (t : ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)),
+  SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceProductTrajectory U T a start z t =
+    ↑(SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U T a start z) t
+'SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceProductTrajectory_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.measurable_scaledSquareIceProductTrajectory : ∀ (U T : NNReal) (a : ℝ)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  Measurable (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceProductTrajectory U T a start)
+'SquareIce.FullPlaneWalk.QuenchedJ1.measurable_scaledSquareIceProductTrajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceEvaluation : {ι : Type u_1} →
+  (U : NNReal) →
+    NNReal →
+      (ι → ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)) →
+        ℝ →
+          SquareIce.InfiniteVolume.Lattice →
+            SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice) → ι → WithLp 2 (ℝ × ℝ)
+'SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceEvaluation_apply : ∀ {ι : Type u_1} (U T : NNReal)
+  (t : ι → ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)) (a : ℝ) (start : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) (i : ι),
+  SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceEvaluation U T t a start z i =
+    ↑(SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U T a start z) (t i)
+'SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceEvaluation_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.measurable_scaledSquareIceEvaluation : ∀ {ι : Type u_1} (U T : NNReal)
+  (t : ι → ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)) (a : ℝ) (start : SquareIce.InfiniteVolume.Lattice),
+  Measurable (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceEvaluation U T t a start)
+'SquareIce.FullPlaneWalk.QuenchedJ1.measurable_scaledSquareIceEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealed_scaledEvaluation_test : ∀ {ι : Type u_1} [Fintype ι]
+  (D : SquareIce.InfiniteVolume.StationaryModel) (sbar : ℝ → ℝ) (U T : NNReal)
+  (t : ι → ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)) (f : BoundedContinuousFunction (ι → WithLp 2 (ℝ × ℝ)) ℝ),
+  ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × SquareIce.Environment × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+      f
+        (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceEvaluation U T t
+          (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T) 0
+          (SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment
+            z)) ∂SquareIce.FullPlaneWalk.independentAnnealedLaw D 0 =
+    ∫ (ω : SquareIce.Environment),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+        f
+          (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceEvaluation U T t
+            (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T) 0
+            z) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω 0 ∂D.π
+'SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealed_scaledEvaluation_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSquareIcePath_time_zero : ∀ (U : NNReal) (a : ℝ)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.StronglyMeasurable (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U 0 a start)
+'SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSquareIcePath_time_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSquareIcePath_horizon_zero : ∀ (T : NNReal) (a : ℝ)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.StronglyMeasurable (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath 0 T a start)
+'SquareIce.FullPlaneWalk.QuenchedJ1.stronglyMeasurable_scaledSquareIcePath_horizon_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

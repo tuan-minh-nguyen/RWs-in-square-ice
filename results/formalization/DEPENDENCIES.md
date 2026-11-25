@@ -605,3 +605,24 @@ These inputs do not provide spatial future iid increments, continuous-time
 bracket convergence, normalized covariation, joint Poisson family laws, native
 focal-slit smallness, scale statistics, infinite-volume positivity, or actual
 walker/drift elimination. Literal qip and MainMomentStatement remain unproved.
+
+**Status correction after Wave 76.** Seven accepted `smwvgcanz` modules and one
+late independently reviewed m2 artifact are integrated: **746 modules / 542
+audits / 675 aggregate imports**, **46 new declarations across 92 per-module and
+integrated groups**, **9,138 permitted axiom groups**, **43 axiom-free
+declarations**, and **938 artifacts**. The two-step walker artifact was not
+submitted before m2 ended and is not counted as an accepted swarm solution.
+
+The finite canonical count now has exact finite pairwise-disjoint natural product
+laws. Actual normalized grid observations have both scalar square and mixed-product
+compensation. Coordinate evaluation and finite-coordinate annealing are proved
+without `hpath`, plus genuine J1 strong measurability only when `U=0` or `T=0`.
+Positive-time J1 strong measurability is still missing. Finite-cell
+nearest-unit matrix transport is explicit but is not focal-slit smallness or a
+unit coarse/physical response. The original adaptive four-pair filter has a fair
+two-point centre, not a full output law. One stationary odd-seed DKKLM tail gives
+nonnegative weighted finite-family moments and normalized mean bounds; the tail
+itself remains external, and no infinite-family moment is asserted. A late
+finite-stratum Hermitian walker cross-moment does not supply continuous brackets,
+mesh elimination or tightness. Literal `qip`, conditional QIP and
+`MainMomentStatement` remain unproved.

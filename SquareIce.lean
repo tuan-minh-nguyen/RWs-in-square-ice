@@ -665,3 +665,13 @@ import SquareIce.Probability.RaySpinkaAdaptiveOriginalGoodCentre
 import SquareIce.Components.ComponentRadiusTopMoments
 import SquareIce.TorusLimit.ZeroWindingFlatPairAtomicPositivity
 import SquareIce.Probability.QuenchedJ1Annealing
+
+-- Wave 76: disjoint counts, cell transport, grid covariation and path evaluation.
+import SquareIce.Analysis.FiniteCellUnitSlitTransport
+import SquareIce.Components.ComponentRadiusWeightedFamilyMoments
+import SquareIce.Probability.CanonicalNatDisjointIntervalLaw
+import SquareIce.Probability.FiniteGridCompensatedProduct
+import SquareIce.Probability.FiniteGridNormalizedCompensatedSquare
+import SquareIce.Probability.RaySpinkaAdaptiveOriginalGoodLaw
+import SquareIce.Probability.RealTimeWalkerTwoStepCrossMoment
+import SquareIce.Probability.ScaledSquareIceEvaluationMeasurability

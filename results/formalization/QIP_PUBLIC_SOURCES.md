@@ -823,3 +823,51 @@ tail hypothesis remains conditional. Finite flat-pair positivity is atomic and
 cannot be extrapolated to weak-cluster support. The annealing theorem preserves
 its explicit path-family strong-measurability premise; its mixture identity is
 proved from the actual measure/clock/skeleton laws, not from a notation match.
+
+## Wave 76: finite laws, real compensation and path measurability
+
+The required external review was again based on complete immutable bodies, not
+on file existence or search excerpts. Atlas PR 877 remains at
+`3dbf7405076b3992348128ca79810c9bb9de39f3` (Lean 4.35), inspected only under its
+recorded usage-restriction + Apache boundary. Its exponential-renewal/Poisson
+increments neither prove disjoint canonical square-ice product laws by
+citation nor imply spatial restart. TauCeti PR38585 remains at
+`ac4141a517161ce2416ff7c063bfbb5e14e056a0` (Lean 4.37.0-rc1, Apache-2.0;
+closed/unmerged when recorded); scalar stopped countable-fibre/dyadic bodies do
+not establish spatial-future independence or arbitrary event-wise conditioning.
+The native finite count laws and m2 cross-moment accommodate those distinctions
+rather than importing a stopped-process theorem.
+
+CERW at `20b9f57dff29d5f1194ab02ea3f6da3a663b6988`, path
+`CERW/Support/Norm/QuadraticProcessMartingale.lean` (SHA-256
+`391770b9eb819e5ac3f9c55431fa05849cd0bb225f4028a56ab6561da05febb8`), Lean 4.32,
+Apache-2.0, was rechecked for genuine `Martingale.congr`/adaptation mechanisms.
+The mixed-product work re-elaborates that argument locally, using pinned Mathlib
+`Mathlib/Probability/Martingale/Centering.lean` and the two process's actual `L²`
+integrability. It does not use CERW's model or claim that CERW supplies square-ice
+covariation. All other imported conditional-expectation, product-kernel and
+filtration facts are from the unchanged root or pinned Mathlib at
+`0df444a360eaa60ab8c11dca51a86af692955474`.
+
+`nitromannitol/Lattice-Probability` at
+`0b6994229ccf31047ae7b654ecbec59496594700`,
+`LatticeProb/Prob/FiniteOutputNormalization.lean` (SHA-256
+`5eda3d70f3bd8682d819b69afe0a8df081bf5cf58a1a31997c75e723753b3838`),
+Lean 4.32, Apache-2.0, was reviewed for finite uniform normalization. The original
+adaptive law derives its filtered point mass from the original adaptive pair
+formula and native four-pair event mass, not from this external theorem or text.
+
+TBUGTB/brownian-motion at
+`4b4a72c5ef0048f3cf804407886b9c782c8b5a0d` continues to provide continuous-BM
+comparison only. It does not supply the scaled square-ice jump path's measurability,
+the custom J1 Borel structure, an approximation theorem or tightness. Wave 76 stops
+at correct finite-coordinate/product measurability plus zero-time/horizon J1 cases.
+Its remaining positive-U/T functional-space problem is explicit rather than
+naming a Brownian theorem as evidence.
+
+All eight new modules are native source using the root and pinned Mathlib.
+No foreign artifact, dependency or new statistical hypothesis was introduced.
+The detailed directions' `BACKGROUND.md` files record exact immutable paths,
+toolchains, licence positions and inspection-only versus actual native mechanism
+use. Coordinator reproduction and the root 542-audit sweep establish only the
+bounded declarations recorded in `WAVE76.md`.

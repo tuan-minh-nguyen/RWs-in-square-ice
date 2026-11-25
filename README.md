@@ -14,16 +14,17 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **738 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 534 audit files**, with **667 unique aggregate imports**. All
+The current checked scope is **746 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 542 audit files**, with **675 unique aggregate imports**. All
 audited declarations use only the expected `propext`, `Classical.choice`, and
-`Quot.sound` axioms. Wave 75 adds six source modules and six audit files,
-covering **37 declarations**. They provide the compensated-square/discrete Doob
-identity, fixed-stratum walker second moments, the original conditional-good
-centre, finite component-radius moments, finite flat-pair and cylinder
-positivity, and quenched-to-annealed bounded-horizon J1 assembly. Their bounded
-scopes are in [`results/formalization/WAVE75.md`](results/formalization/WAVE75.md),
-following [`results/formalization/WAVE74.md`](results/formalization/WAVE74.md).
+`Quot.sound` axioms. Wave 76 adds eight source modules and eight audit files,
+covering **46 declarations**. They provide finite disjoint natural-count product
+laws, finite-cell mass transport, scalar and mixed finite-grid compensation,
+actual scaled-path evaluations with finite-coordinate annealing, a two-successor
+walker cross-moment, an original adaptive conditional centre law, and weighted
+finite-family radius moments. Their bounded scopes are in
+[`results/formalization/WAVE76.md`](results/formalization/WAVE76.md),
+following [`results/formalization/WAVE75.md`](results/formalization/WAVE75.md).
 
 The current goal is **conditional QIP from precisely cited external results**.
 Near-proved external inputs can remain sourced hypotheses once transcribed with
@@ -70,16 +71,20 @@ Mathlib is already supplied on `LEAN_PATH`.
 checking. `verify_square_ice_additions.py` runs every registered `#print axioms`
 audit and scans every local source for `sorry`, `admit`, `axiom`, and prohibited
 unsafe declarations. It checks mathematical fragments, not the still-unproved
-paper propositions.
+paper propositions. The verifier overlaps independent audit processes using two
+workers by default; use `--jobs 1` for serial mode, especially under memory
+pressure. The matched two-worker experiment and full validation are documented in
+[`PERFORMANCE_AUDIT_JOBS.md`](results/formalization/PERFORMANCE_AUDIT_JOBS.md).
 
 The current successful reference logs are
-[`BUILD_738.log`](results/formalization/BUILD_738.log) and
-[`verification/run-738.log`](results/formalization/verification/run-738.log).
-They record a complete root build and all **534/534** registered audits, using
-verified cache for eligible baseline modules. The six Wave 75 source modules and
+[`BUILD_746.log`](results/formalization/BUILD_746.log) and
+[`verification/run-746-jobs2.log`](results/formalization/verification/run-746-jobs2.log).
+They record a complete root build and all **542/542** registered audits, using
+verified cache for eligible baseline modules. The eight Wave 76 source modules and
 aggregate were freshly elaborated; this was not from-empty. The verifier reports
-**9,046** permitted axiom groups, including repeated integrated probes.
-File-level integrity records are under
+**9,138** permitted axiom groups, including repeated integrated probes. Its
+combined audit output and each individual audit log are byte-identical to the
+completed serial sweep. File-level integrity records are under
 [`verification`](results/formalization/verification/).
 
 ## Provenance and licensing

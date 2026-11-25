@@ -1,0 +1,106 @@
+@SquareIce.FiniteCell.UnitSlitTransport.coarseMassTransportBound_unit_le_nine : ∀ {E : Type u_1} {D : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : NormedAddCommGroup D]
+  [inst_3 : InnerProductSpace ℝ D] (ν : ℝ),
+  1 / 2 ≤ ν →
+    ν ≤ 3 / 2 →
+      ∀ (K : E →ₗ[ℝ] E) (c : D →ₗ[ℝ] E) (Q : SquareIce.FiniteCell.PairSpace D),
+        SquareIce.FiniteCell.MassPerturbation.coarseMassTransportBound ν 1 K c Q ≤
+          9 * SquareIce.FiniteCell.streamEnergy 1 K ((SquareIce.FiniteCell.constantMap c) Q)
+'SquareIce.FiniteCell.UnitSlitTransport.coarseMassTransportBound_unit_le_nine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FiniteCell.UnitSlitTransport.coarseQuadratic_abs_sub_unit_le_nine : ∀ {E : Type u_1} {D : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup D] [inst_4 : InnerProductSpace ℝ D] [inst_5 : FiniteDimensional ℝ D] (ν : ℝ)
+  (hν : 0 < ν),
+  1 / 2 ≤ ν →
+    ν ≤ 3 / 2 →
+      ∀ (K : E →ₗ[ℝ] E) (c : D →ₗ[ℝ] E) (U S : Submodule ℝ E) (Q : SquareIce.FiniteCell.PairSpace D),
+        |inner ℝ Q ((SquareIce.FiniteCell.coarseOperator ν hν K c U S) Q) -
+              inner ℝ Q ((SquareIce.FiniteCell.coarseOperator 1 ⋯ K c U S) Q)| ≤
+          9 * |ν - 1| * SquareIce.FiniteCell.streamEnergy 1 K ((SquareIce.FiniteCell.constantMap c) Q)
+'SquareIce.FiniteCell.UnitSlitTransport.coarseQuadratic_abs_sub_unit_le_nine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FiniteCell.UnitSlitTransport.grid_unitEnergy_le_height_bound : ∀ (R : SquareIce.CellGrid.Rect)
+  (h : R.Face → ℝ) {δ : ℝ},
+  (∀ (x : R.Face), |h x| ≤ δ) →
+    ∀ (Q : SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2))),
+      SquareIce.FiniteCell.streamEnergy 1 (R.streamOperator h)
+          ((SquareIce.FiniteCell.constantMap (SquareIce.FiniteCell.Grid.datumConstant R)) Q) ≤
+        (2 + 8 * δ ^ 2) * ‖Q‖ ^ 2
+'SquareIce.FiniteCell.UnitSlitTransport.grid_unitEnergy_le_height_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FiniteCell.UnitSlitTransport.grid_coarseQuadratic_abs_sub_unit_le_height_bound : ∀
+  (R : SquareIce.CellGrid.Rect) (h : R.Face → ℝ) {δ : ℝ},
+  (∀ (x : R.Face), |h x| ≤ δ) →
+    ∀ (ν : ℝ) (hν : 0 < ν),
+      1 / 2 ≤ ν →
+        ν ≤ 3 / 2 →
+          ∀ (Q : SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2))),
+            |inner ℝ Q
+                    ((SquareIce.FiniteCell.coarseOperator ν hν (R.streamOperator h)
+                        (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero)
+                      Q) -
+                  inner ℝ Q
+                    ((SquareIce.FiniteCell.coarseOperator 1 ⋯ (R.streamOperator h)
+                        (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero)
+                      Q)| ≤
+              9 * |ν - 1| * ((2 + 8 * δ ^ 2) * ‖Q‖ ^ 2)
+'SquareIce.FiniteCell.UnitSlitTransport.grid_coarseQuadratic_abs_sub_unit_le_height_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FiniteCell.UnitSlitTransport.grid_coarseMatrix_entry_abs_sub_unit_le_height_bound : ∀
+  (R : SquareIce.CellGrid.Rect) (h : R.Face → ℝ) {δ : ℝ},
+  (∀ (x : R.Face), |h x| ≤ δ) →
+    ∀ (ν : ℝ) (hν : 0 < ν),
+      1 / 2 ≤ ν →
+        ν ≤ 3 / 2 →
+          ∀ (i j : Fin (Module.finrank ℝ (SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2))))),
+            |SquareIce.FiniteCell.coarseMatrix
+                    (stdOrthonormalBasis ℝ (SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2)))) ν hν
+                    (R.streamOperator h) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero i j -
+                  SquareIce.FiniteCell.coarseMatrix
+                    (stdOrthonormalBasis ℝ (SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2)))) 1 ⋯
+                    (R.streamOperator h) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero i j| ≤
+              9 * (2 + 8 * δ ^ 2) * |ν - 1|
+'SquareIce.FiniteCell.UnitSlitTransport.grid_coarseMatrix_entry_abs_sub_unit_le_height_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FiniteCell.UnitSlitTransport.grid_coarseMatrix_entry_abs_sub_unit_le_epsilon : ∀ (R : SquareIce.CellGrid.Rect)
+  (h : R.Face → ℝ) {δ : ℝ},
+  (∀ (x : R.Face), |h x| ≤ δ) →
+    ∀ (ν : ℝ) (hν : 0 < ν),
+      1 / 2 ≤ ν →
+        ν ≤ 3 / 2 →
+          ∀ (i j : Fin (Module.finrank ℝ (SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2))))) (ε : ℝ),
+            0 < ε →
+              |ν - 1| ≤ ε / (9 * (2 + 8 * δ ^ 2) + 1) →
+                |SquareIce.FiniteCell.coarseMatrix
+                        (stdOrthonormalBasis ℝ (SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2)))) ν hν
+                        (R.streamOperator h) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero i j -
+                      SquareIce.FiniteCell.coarseMatrix
+                        (stdOrthonormalBasis ℝ (SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2)))) 1 ⋯
+                        (R.streamOperator h) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero i j| ≤
+                  ε
+'SquareIce.FiniteCell.UnitSlitTransport.grid_coarseMatrix_entry_abs_sub_unit_le_epsilon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FiniteCell.UnitSlitTransport.grid_coarseMatrix_entry_abs_sub_unit_le_epsilon_of_close : ∀
+  (R : SquareIce.CellGrid.Rect) (h : R.Face → ℝ) {δ : ℝ},
+  (∀ (x : R.Face), |h x| ≤ δ) →
+    ∀ (ν : ℝ) (i j : Fin (Module.finrank ℝ (SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2))))) (ε : ℝ),
+      0 < ε →
+        |ν - 1| ≤ min (1 / 2) (ε / (9 * (2 + 8 * δ ^ 2) + 1)) →
+          ∀ (hν : 0 < ν),
+            |SquareIce.FiniteCell.coarseMatrix
+                    (stdOrthonormalBasis ℝ (SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2)))) ν hν
+                    (R.streamOperator h) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero i j -
+                  SquareIce.FiniteCell.coarseMatrix
+                    (stdOrthonormalBasis ℝ (SquareIce.FiniteCell.PairSpace (EuclideanSpace ℝ (Fin 2)))) 1 ⋯
+                    (R.streamOperator h) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero i j| ≤
+              ε
+'SquareIce.FiniteCell.UnitSlitTransport.grid_coarseMatrix_entry_abs_sub_unit_le_epsilon_of_close' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
