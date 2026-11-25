@@ -1,0 +1,74 @@
+horizontalZeroWindingBalancedMeasurableSpace : (n : ℕ) →
+  [inst : NeZero n] → MeasurableSpace (HorizontalZeroWindingBalancedEnvironment n)
+horizontalZeroWindingBalancedMeasurableSingletonClass : ∀ (n : ℕ) [inst : NeZero n],
+  MeasurableSingletonClass (HorizontalZeroWindingBalancedEnvironment n)
+zeroWindingToHorizontalZeroWinding : (n : ℕ) →
+  [inst : NeZero n] → ZeroWindingEnvironment n → HorizontalZeroWindingEnvironment n
+zeroWindingMeasure_map_horizontalZeroWinding : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (HorizontalZeroWindingEnvironment n)] [inst_2 : Nonempty (ZeroWindingEnvironment n)],
+  MeasureTheory.Measure.map (zeroWindingToHorizontalZeroWinding n) (zeroWindingMeasure n) =
+    (horizontalZeroWindingMeasure n)[|{ω | TorusLimit.Balanced ↑ω}]
+bothWindingHorizontalWeight : (n : ℕ) → [inst : NeZero n] → HorizontalZeroWindingEnvironment n → ℝ
+bothWindingHorizontalWeight_nonneg : ∀ (n : ℕ) [inst : NeZero n],
+  Even n →
+    ∀ [Nonempty (HorizontalZeroWindingEnvironment n)] (ω : HorizontalZeroWindingEnvironment n),
+      0 ≤ bothWindingHorizontalWeight n ω
+integral_horizontalZeroWindingMeasure_eq_Z6Vn : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (HorizontalZeroWindingEnvironment n)],
+  Even n →
+    ∀ (f : HorizontalZeroWindingEnvironment n → ℝ),
+      ∫ (ω : HorizontalZeroWindingEnvironment n), f ω ∂horizontalZeroWindingMeasure n = (∑ ω, f ω) / Z6Vn 1 n n (n / 2)
+integral_bothWindingHorizontalWeight : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (HorizontalZeroWindingEnvironment n)] [inst_2 : Nonempty (ZeroWindingEnvironment n)],
+  Even n →
+    ∀ (f : IceEnvironment n → ℝ),
+      ∫ (ω : HorizontalZeroWindingEnvironment n),
+          bothWindingHorizontalWeight n ω * f ↑ω ∂horizontalZeroWindingMeasure n =
+        ∫ (ω : ZeroWindingEnvironment n), f ↑ω ∂zeroWindingMeasure n
+integral_bothWindingHorizontalWeight_one : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (HorizontalZeroWindingEnvironment n)] [Nonempty (ZeroWindingEnvironment n)],
+  Even n →
+    ∫ (ω : HorizontalZeroWindingEnvironment n), bothWindingHorizontalWeight n ω ∂horizontalZeroWindingMeasure n = 1
+horizontalConditionedBalancedProbability_pos : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (HorizontalZeroWindingEnvironment n)] [Nonempty (ZeroWindingEnvironment n)],
+  Even n → 0 < horizontalConditionedBalancedProbability n
+'SquareIce.TorusLimit.horizontalZeroWindingBalancedMeasurableSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.horizontalZeroWindingBalancedMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.zeroWindingToHorizontalZeroWinding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.zeroWindingMeasure_map_horizontalZeroWinding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.bothWindingHorizontalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.bothWindingHorizontalWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.integral_horizontalZeroWindingMeasure_eq_Z6Vn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.integral_bothWindingHorizontalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.integral_bothWindingHorizontalWeight_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.horizontalConditionedBalancedProbability_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+horizontalZeroWinding_two_nonempty_client : Nonempty (HorizontalZeroWindingEnvironment 2)
+twoTorusCentreSq : IceEnvironment 2 → ℝ
+card_zeroWindingEnvironment_two : Fintype.card (ZeroWindingEnvironment 2) = 6
+sum_twoTorusCentreSq : ∑ ω, twoTorusCentreSq ↑ω = 8
+twoTorusCentreSq_expectation : ∫ (ω : ZeroWindingEnvironment 2), twoTorusCentreSq ↑ω ∂zeroWindingMeasure 2 = 4 / 3
+twoTorusCentreSq_horizontal_reweighting : ∫ (ω : HorizontalZeroWindingEnvironment 2),
+    bothWindingHorizontalWeight 2 ω * twoTorusCentreSq ↑ω ∂horizontalZeroWindingMeasure 2 =
+  4 / 3
+'SquareIce.TorusLimit.horizontalZeroWinding_two_nonempty_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusCentreSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.card_zeroWindingEnvironment_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.sum_twoTorusCentreSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusCentreSq_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusCentreSq_horizontal_reweighting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -668,6 +668,14 @@ AUDITS = [
     "DyadicMassiveResponseTotalVariationAudit.lean",
     "RawWalkFirstExitStoppingAudit.lean",
     "TiledCorrectorQjumpQuantitativeBudgetAudit.lean",
+    "ContinuousCorrectedNaturalStoppedMartingaleAudit.lean",
+    "RawWalkFirstExitRealTimeAudit.lean",
+    "PhysicalNaturalPrefixOccupationAudit.lean",
+    "CellJoinedBoundaryResidualNormalizationAudit.lean",
+    "ChangingFieldMaximalJumpBudgetAudit.lean",
+    "SixVertexBothWindingNormalizedBridgeAudit.lean",
+    "DyadicMassiveResponseScaledWindowAudit.lean",
+    "PhysicalOccupationConditionalDefectAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

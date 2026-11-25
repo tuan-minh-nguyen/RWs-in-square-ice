@@ -1,0 +1,176 @@
+SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.annealedNormalizedMaxSquaredJump : SquareIce.InfiniteVolume.StationaryModel →
+  (SquareIce.Environment → WithLp 2 (ℝ × ℝ)) → SquareIce.InfiniteVolume.Lattice → ℝ → ℝ → ℝ
+SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.annealedNormalizedMaxSquaredJump_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (u : SquareIce.Environment → WithLp 2 (ℝ × ℝ))
+  (start : SquareIce.InfiniteVolume.Lattice) (t a : ℝ),
+  0 ≤ SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.annealedNormalizedMaxSquaredJump D u start t a
+SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.integrable_and_annealedNormalizedMaxSquaredJump_le_sqrt : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ (start : SquareIce.InfiniteVolume.Lattice) (t a : ℝ),
+            0 ≤ t →
+              MeasureTheory.Integrable
+                  (fun ω =>
+                    ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                      SquareIce.FullPlaneWalk.CorrectedMaximalSquaredJump.canonicalNormalizedMaxSquaredJump u ω start t
+                        a z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+                  D.π ∧
+                SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.annealedNormalizedMaxSquaredJump D u start t a ≤
+                  √(SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D u start t / a ^ 4)
+SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError : SquareIce.InfiniteVolume.StationaryModel →
+  (ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) →
+    (ℕ → SquareIce.CellGrid.Rect) →
+      (ν : ℕ → ℝ) →
+        (∀ (n : ℕ), 0 < ν n) →
+          (ℕ → EuclideanSpace ℝ (Fin 2)) →
+            (ℕ → EuclideanSpace ℝ (Fin 2)) → SquareIce.InfiniteVolume.Lattice → (ℕ → ℝ) → ℝ → ℕ → ℝ
+SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2))
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℕ → ℝ) (m : ℝ) (n : ℕ),
+  0 ≤
+    SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError D G U ν hν qP qQ
+      start s m n
+SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.integrable_and_dyadicChangingFieldAnnealedMaxSquaredJumpError_le_sqrt : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2))
+  (start : SquareIce.InfiniteVolume.Lattice) (s : ℕ → ℝ) {m : ℝ},
+  0 ≤ m →
+    ∀ (n : ℕ),
+      MeasureTheory.Integrable
+          (fun ω =>
+            ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+              SquareIce.FullPlaneWalk.CorrectedMaximalSquaredJump.canonicalNormalizedMaxSquaredJump
+                (SquareIce.FullPlaneWalk.tiledTrialVector D (G n) (U n) (ν n) ⋯
+                  (SquareIce.FullPlaneWalk.coordinateDatum 0 (qP n)) (SquareIce.FullPlaneWalk.coordinateDatum 1 (qQ n)))
+                ω start (2 ^ n * m) (SquareIce.FullPlaneWalk.qpaperNormalization (2 ^ n) (s n))
+                z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+          D.π ∧
+        SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError D G U ν hν qP qQ
+            start s m n ≤
+          √(SquareIce.FullPlaneWalk.dyadicChangingFieldCoordinateCorrectedFourthJumpError D G U ν hν qP qQ start s m n)
+SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError_le_pseries : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2))
+  (start : SquareIce.InfiniteVolume.Lattice) (N sCell s : ℕ → ℝ) {K Cscale Cradius radiusC m : ℝ} (r : ℕ),
+  0 ≤ K →
+    0 ≤ m →
+      0 ≤ Cradius →
+        0 < radiusC →
+          (∀ (n : ℕ), 0 < sCell n) →
+            (∀ (n : ℕ), 0 < s n) →
+              (∀ (n : ℕ),
+                  SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 0 (qP n) ≤
+                    K * N n ^ 2 * sCell n ^ 4) →
+                (∀ (n : ℕ),
+                    SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 1 (qQ n) ≤
+                      K * N n ^ 2 * sCell n ^ 4) →
+                  (∀ (n : ℕ), sCell n ^ 2 ≤ Cscale * s n ^ 2) →
+                    (∀ (n : ℕ), N n ^ 2 / 2 ^ n ≤ Cradius * (sCell n ^ (2 * (2 * r + 1)))⁻¹) →
+                      (∀ (n : ℕ), radiusC * (↑n + 1) ≤ sCell n ^ 2) →
+                        ∀ (n : ℕ),
+                          SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError
+                              D G U ν hν qP qQ start s m n ≤
+                            √(16 * m * K * Cscale * (Cradius / radiusC ^ (2 * r))) / ↑(n + 1) ^ r
+SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.summable_and_tsum_dyadicChangingFieldAnnealedMaxSquaredJumpError_tail_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2))
+  (start : SquareIce.InfiniteVolume.Lattice) (N sCell s : ℕ → ℝ) {K Cscale Cradius radiusC m : ℝ} (r : ℕ),
+  2 ≤ r →
+    0 ≤ K →
+      0 ≤ m →
+        0 ≤ Cradius →
+          0 < radiusC →
+            (∀ (n : ℕ), 0 < sCell n) →
+              (∀ (n : ℕ), 0 < s n) →
+                (∀ (n : ℕ),
+                    SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 0 (qP n) ≤
+                      K * N n ^ 2 * sCell n ^ 4) →
+                  (∀ (n : ℕ),
+                      SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 1 (qQ n) ≤
+                        K * N n ^ 2 * sCell n ^ 4) →
+                    (∀ (n : ℕ), sCell n ^ 2 ≤ Cscale * s n ^ 2) →
+                      (∀ (n : ℕ), N n ^ 2 / 2 ^ n ≤ Cradius * (sCell n ^ (2 * (2 * r + 1)))⁻¹) →
+                        (∀ (n : ℕ), radiusC * (↑n + 1) ≤ sCell n ^ 2) →
+                          ∀ (j : ℕ),
+                            (Summable fun n =>
+                                SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError
+                                  D G U ν hν qP qQ start s m (n + j)) ∧
+                              ∑' (n : ℕ),
+                                  SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError
+                                    D G U ν hν qP qQ start s m (n + j) ≤
+                                √(16 * m * K * Cscale * (Cradius / radiusC ^ (2 * r))) *
+                                  SquareIce.FullPlaneWalk.paperQjumpQuarticTailBudget j
+SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.summable_and_tsum_dyadicChangingFieldAnnealedMaxSquaredJumpError_le_pi_sq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : ℕ → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : ℕ → SquareIce.CellGrid.Rect)
+  (ν : ℕ → ℝ) (hν : ∀ (n : ℕ), 0 < ν n) (qP qQ : ℕ → EuclideanSpace ℝ (Fin 2))
+  (start : SquareIce.InfiniteVolume.Lattice) (N sCell s : ℕ → ℝ) {K Cscale Cradius radiusC m : ℝ} (r : ℕ),
+  2 ≤ r →
+    0 ≤ K →
+      0 ≤ m →
+        0 ≤ Cradius →
+          0 < radiusC →
+            (∀ (n : ℕ), 0 < sCell n) →
+              (∀ (n : ℕ), 0 < s n) →
+                (∀ (n : ℕ),
+                    SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 0 (qP n) ≤
+                      K * N n ^ 2 * sCell n ^ 4) →
+                  (∀ (n : ℕ),
+                      SquareIce.FullPlaneWalk.coordinateFourthCellMoment D (G n) (U n) (ν n) ⋯ 1 (qQ n) ≤
+                        K * N n ^ 2 * sCell n ^ 4) →
+                    (∀ (n : ℕ), sCell n ^ 2 ≤ Cscale * s n ^ 2) →
+                      (∀ (n : ℕ), N n ^ 2 / 2 ^ n ≤ Cradius * (sCell n ^ (2 * (2 * r + 1)))⁻¹) →
+                        (∀ (n : ℕ), radiusC * (↑n + 1) ≤ sCell n ^ 2) →
+                          Summable
+                              (SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError
+                                D G U ν hν qP qQ start s m) ∧
+                            ∑' (n : ℕ),
+                                SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError
+                                  D G U ν hν qP qQ start s m n ≤
+                              √(16 * m * K * Cscale * (Cradius / radiusC ^ (2 * r))) * (Real.pi ^ 2 / 6)
+SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.not_summable_sqrt_one_div_nat_add_one_sq : ¬Summable fun n =>
+    √(1 / ↑(n + 1) ^ 2)
+'SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.annealedNormalizedMaxSquaredJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.annealedNormalizedMaxSquaredJump_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.integrable_and_annealedNormalizedMaxSquaredJump_le_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.integrable_and_dyadicChangingFieldAnnealedMaxSquaredJumpError_le_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.dyadicChangingFieldAnnealedMaxSquaredJumpError_le_pseries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.summable_and_tsum_dyadicChangingFieldAnnealedMaxSquaredJumpError_tail_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.summable_and_tsum_dyadicChangingFieldAnnealedMaxSquaredJumpError_le_pi_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.not_summable_sqrt_one_div_nat_add_one_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.annealedNormalizedMaxSquaredJump_zero_corrector_unit_budget : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (start : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.annealedNormalizedMaxSquaredJump D (fun x => 0) start 1 1 ≤ 4
+'SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.annealedNormalizedMaxSquaredJump_zero_corrector_unit_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

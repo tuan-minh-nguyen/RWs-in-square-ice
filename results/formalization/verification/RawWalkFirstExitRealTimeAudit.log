@@ -1,0 +1,94 @@
+measurableSet_realizedRawExitEvent_preStopping : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) (t : ℝ≥0),
+  MeasurableSet (realizedRawExitEvent a start t)
+'SquareIce.FullPlaneWalk.measurableSet_realizedRawExitEvent_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rawFirstExitRealTime : ℝ → InfiniteVolume.Lattice → QuenchedSpace → WithTop ℝ≥0
+'SquareIce.FullPlaneWalk.rawFirstExitRealTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+rawFirstExitRealTime_of_top : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) (z : QuenchedSpace),
+  rawFirstExit a start z.2 = ⊤ → rawFirstExitRealTime a start z = ⊤
+'SquareIce.FullPlaneWalk.rawFirstExitRealTime_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+rawFirstExitRealTime_of_zero : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) (z : QuenchedSpace),
+  rawFirstExit a start z.2 = ↑0 → rawFirstExitRealTime a start z = 0
+'SquareIce.FullPlaneWalk.rawFirstExitRealTime_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+rawFirstExitRealTime_of_succ : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) (z : QuenchedSpace) (n : ℕ),
+  rawFirstExit a start z.2 = ↑(n + 1) → rawFirstExitRealTime a start z = ↑((realizedJumpClock z.1).jumpTime n).toNNReal
+'SquareIce.FullPlaneWalk.rawFirstExitRealTime_of_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+rawFirstExitRealTime_of_good_succ : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) (z : QuenchedSpace) (n : ℕ),
+  GoodRateTwoGaps z.1 →
+    rawFirstExit a start z.2 = ↑(n + 1) → rawFirstExitRealTime a start z = ↑(arrivalTime z.1 n).toNNReal
+'SquareIce.FullPlaneWalk.rawFirstExitRealTime_of_good_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rawFirstExitRealTime_le_iff_mem_realizedRawExitEvent : ∀ {a : ℝ},
+  0 < a →
+    ∀ (start : InfiniteVolume.Lattice) (z : QuenchedSpace) (t : ℝ≥0),
+      rawFirstExitRealTime a start z ≤ ↑t ↔ z ∈ realizedRawExitEvent a start t
+'SquareIce.FullPlaneWalk.rawFirstExitRealTime_le_iff_mem_realizedRawExitEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@measurableSet_rawFirstExitRealTime_le_preStopping : ∀ {a : ℝ},
+  0 < a → ∀ (start : InfiniteVolume.Lattice) (t : ℝ≥0), MeasurableSet {z | rawFirstExitRealTime a start z ≤ ↑t}
+'SquareIce.FullPlaneWalk.measurableSet_rawFirstExitRealTime_le_preStopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rawRealTimePreStoppingFiltration : Filtration ℝ≥0 inferInstance
+'SquareIce.FullPlaneWalk.rawRealTimePreStoppingFiltration' depends on axioms: [propext, Classical.choice, Quot.sound]
+@isStoppingTime_rawFirstExitRealTime : ∀ {a : ℝ},
+  0 < a →
+    ∀ (start : InfiniteVolume.Lattice), IsStoppingTime rawRealTimePreStoppingFiltration (rawFirstExitRealTime a start)
+'SquareIce.FullPlaneWalk.isStoppingTime_rawFirstExitRealTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@isStoppingTime_rawFirstExitRealTime_min_const : ∀ {a : ℝ},
+  0 < a →
+    ∀ (start : InfiniteVolume.Lattice) (T : ℝ≥0),
+      IsStoppingTime rawRealTimePreStoppingFiltration fun z => min (rawFirstExitRealTime a start z) ↑T
+'SquareIce.FullPlaneWalk.isStoppingTime_rawFirstExitRealTime_min_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+stoppedValue_quenchedContinuousPath_rawFirstExitRealTime_of_succ : ∀ (a : ℝ) (start : InfiniteVolume.Lattice)
+  (z : QuenchedSpace) (n : ℕ),
+  rawFirstExit a start z.2 = ↑(n + 1) →
+    stoppedValue (fun t z => quenchedContinuousPath start z ↑t) (rawFirstExitRealTime a start) z =
+      walkState start z.2 (n + 1)
+'SquareIce.FullPlaneWalk.stoppedValue_quenchedContinuousPath_rawFirstExitRealTime_of_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@stoppedValue_quenchedContinuousPath_rawFirstExitRealTime_mem : ∀ {a : ℝ},
+  0 < a →
+    ∀ (start : InfiniteVolume.Lattice) (z : QuenchedSpace) {k : ℕ},
+      rawFirstExit a start z.2 = ↑k →
+        ∃ n,
+          k = n + 1 ∧
+            a ≤
+                dist
+                  (euclideanEmbed
+                    (stoppedValue (fun t z => quenchedContinuousPath start z ↑t) (rawFirstExitRealTime a start) z))
+                  (euclideanEmbed start) ∧
+              euclideanEmbed
+                  (stoppedValue (fun t z => quenchedContinuousPath start z ↑t) (rawFirstExitRealTime a start) z) ∈
+                Metric.ball (euclideanEmbed start) (a + 1)
+'SquareIce.FullPlaneWalk.stoppedValue_quenchedContinuousPath_rawFirstExitRealTime_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+unitClock_rawFirstExitRealTime_one_half : ∀ (start : InfiniteVolume.Lattice) (C : ℕ → Choice),
+  rawFirstExitRealTime (1 / 2) start (fun x => 1, C) = ↑1
+'SquareIce.FullPlaneWalk.RawWalkFirstExitRealTimeClient.unitClock_rawFirstExitRealTime_one_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+zeroClock_rawFirstExitRealTime_one_half_fallback : ∀ (start : InfiniteVolume.Lattice) (C : ℕ → Choice),
+  rawFirstExitRealTime (1 / 2) start (fun x => 0, C) = ↑1
+'SquareIce.FullPlaneWalk.RawWalkFirstExitRealTimeClient.zeroClock_rawFirstExitRealTime_one_half_fallback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+unitClock_stoppedFirstExit_geometry : ∀ (start : InfiniteVolume.Lattice) (C : ℕ → Choice),
+  1 / 2 ≤
+      dist
+        (euclideanEmbed
+          (stoppedValue (fun t z => quenchedContinuousPath start z ↑t) (rawFirstExitRealTime (1 / 2) start)
+            (fun x => 1, C)))
+        (euclideanEmbed start) ∧
+    euclideanEmbed
+        (stoppedValue (fun t z => quenchedContinuousPath start z ↑t) (rawFirstExitRealTime (1 / 2) start)
+          (fun x => 1, C)) ∈
+      Metric.ball (euclideanEmbed start) (1 / 2 + 1)
+'SquareIce.FullPlaneWalk.RawWalkFirstExitRealTimeClient.unitClock_stoppedFirstExit_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

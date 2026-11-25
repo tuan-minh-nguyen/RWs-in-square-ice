@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **810 local modules / 604 registered audits / 739
-aggregate imports / 1,002 artifacts**. The complete combined scan uses only
+Current verified root: **824 local modules / 612 registered audits / 753
+aggregate imports / 1,016 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,8 +21,10 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
-- `WAVE84.md`, the seven accepted native mechanisms and one separately
-  reviewed late artifact, with their precise boundaries, following `WAVE83.md`;
+- `WAVE85.md`, seven accepted native mechanisms and one separately reviewed
+  late conditional-defect artifact, with their precise boundaries, following
+  `WAVE84.md` and its seven accepted mechanisms plus separately reviewed late
+  optional-sampling artifact;
 - `PUBLIC_REUSE_PLAYBOOK.md`, source-level mechanism surveys. That document is
   a *review map*, not a list of missing assumptions to add.
 
@@ -79,7 +81,15 @@ Reusing them avoids the recurring error of re-proving them under a new name.
 | `SingularReciprocalStrongL1Obstruction` | A unit mass at 0 has reciprocal output outside counting L¹. Weak-(1,1) still holds separately; this gives no phase/interpolation theorem. |
 | `SixVertexHorizontalZeroWindingLaw` | Normalized horizontal conditioning has exact inclusion and Z6Vn-normalized event probabilities, with balanced/both-zero conditioning explicit. No Gibbs/torus limit or sign law follows. |
 | `CorrectedNaturalArbitraryStoppedFourth` | Every pointwise bounded corrected-natural optional time has AE measurable stopped values, the exact T-budget fourth moment and fixed-horizon fourth/square UI indexed by all such times. T+1 dominates only ceiling-moment limits. No optional-sigma identity, class DL or tightness is asserted. |
-| `ContinuousCorrectedNaturalArbitraryOptionalSampling` and `ArbitraryOptionalSamplingClient` (late coordinator artifact) | Strong progressivity of the genuine corrected process yields bounded one-time and ordered-pair conditional-expectation identities on the raw natural filtration, without range countability. This is separate from moment budgets and still not a covariation bracket or full dynamics theorem. |
+| `ContinuousCorrectedNaturalArbitraryOptionalSampling` and `ArbitraryOptionalSamplingClient` (late coordinator artifact) | Strong progressivity of the genuine corrected process yields bounded one-time and ordered-pair conditional-expectation identities on the raw natural filtration, without range countability. This is separate from moment budgets and does not itself supply a covariation bracket. |
+| `ContinuousCorrectedNaturalStoppedMartingale` and client | Every arbitrary corrected-natural stopping time, including unbounded/top values, gives a stopped-process martingale on the original corrected natural filtration at deterministic observation times, with fixed-horizon zero expectation. Not value-at-infinity sampling, a hitting-time construction, class DL, a product compensator or tightness. |
+| `PhysicalOccupationConditionalDefect` and client (late Wave 85 artifact) | Completed-arrival square minus holding defects is a real-time martingale, AE equal to square minus occupation minus remaining-current occupation/unfinished self-cross residue. Occupied square has the exact conditional compensation defect on first-arrival pasts. It does not construct a corrected-natural predictable bracket or prove the defect negligible. |
+| `PhysicalNaturalPrefixOccupation` and client | The literal physical occupation has an exact strict clock/choice-prefix representative on good strata and global pre-stopping measurability. This does not descend to the corrected natural path past and therefore does not prove natural strong predictability. |
+| `RawWalkFirstExitRealTime` and client | The realized-clock raw exit has exact zero/successor/top/fallback fibres and is optional for the explicit joint clock/choice pre-stopping filtration. It is not a corrected-natural stopping time or a finite-hitting/escape theorem. |
+| `CellJoinedBoundaryResidualNormalization` | Left-row normalization and shifted moments are exact; a nonconstant boundary-compatible source example shows deleting the residual would assert 8196≤4600. This is not residual control or completed Moser iteration. |
+| `ChangingFieldMaximalJumpBudget` and client | Actual annealed expected maximal normalized squared jumps are integrable and Cauchy--Schwarz controlled, with conditional p-series/Basel tails preserving changing fields and physical normalization. Sharp statistics remain hypotheses and no quenched/tightness result follows. |
+| `SixVertexBothWindingNormalizedBridge` and client | Horizontal-to-both-zero-winding conditioning has an exact literal Z6Vn density and nonconstant two-torus expectation 4/3. It remains a finite uniform-sector result, not a Gibbs limit. |
+| `DyadicMassiveResponseScaledWindow` | Shifted mass-squared response/trace tails and arbitrary windows have explicit bounds. No monotonicity, response asymptotic or small-mass logarithmic gate follows. |
 | `ContinuousCorrectedCountablePathMaxFourth` | The refined real iSup equals the actual corrected-path maximum over every t≤T and has the same terminal fourth budget with no cardinal factor, including T=0. No all-time maximum or tightness follows. |
 | `NaturalPhysicalOccupationCandidate` | The actual diagonal physical occupation has exact continuous monotone local variation and energy-cap increment bounds; realPathMaxJump=0 on every fibre. It does not prove strong predictability or the product-minus-occupation martingale property. |
 | `CellJoinedBoundaryResidualRecursion` | Common nonzero boundary defects have left-anchor and successor recurrences retaining the 128 coefficient and 2A boundary residual. Residual smallness, physical minimizing pairs and full Moser/statistical iteration remain open. |
@@ -226,7 +236,11 @@ formula, is not this result by itself.
 Already checked: actual Rect weighted graph, primal/free minimizers,
 coarse-matrix source derivative, finite duality, Caccioppoli and Poincare,
 joined graph cutoff/mass bounds, source absorption, successor defect recursion,
-and a single-path endpoint-to-vertex moment reduction.
+and a single-path endpoint-to-vertex moment reduction. The left boundary is
+now exactly row-normalized, including its shifted expansion and coefficient
+128; a nonconstant positive joined-gradient source proves `8196 ≤ 4600` would
+follow from deleting the residual. That counterexample is not physical
+residual smallness or an adjoint-minimizer instantiation.
 
 The displayed recurrence is deliberately *not* closed yet. At each successor,
 in the convenient notation from `CellJoinedShiftedMomentVertexRecursion`, it
@@ -332,10 +346,15 @@ all other sides honestly retained. Each is part of O4, not its completion.
 
 ### O5 — Actual continuous-natural predictable covariation and normalized convergence
 
-**Status: discrete Lenglart and bounded countable-stopping fourth/UI estimates
-have been extended to every bounded natural stopping time, with strong
-progressivity and bounded one/two-time optional sampling. The all-real-time
-predictable covariation family is still open.**
+**Status: arbitrary corrected-natural stopping times now give a genuine
+stopped-process martingale at deterministic observation times. On the larger
+completed-arrival filtration, the stopped square/holding difference is also a
+real-time martingale, with an exact occupied-square conditional defect that
+retains remaining-current occupation and the full unfinished self/cross
+residue. The physical occupation is globally pre-stopping measurable for strict
+clock/choice pasts, but its adaptation to the smaller corrected natural
+filtration is still missing. The all-real-time predictable covariation family
+and its normalized convergence remain open.**
 
 Exact required object: `B` in
 `CorrectedPredictableCovariationCondition` with, for every `n,i,j`:

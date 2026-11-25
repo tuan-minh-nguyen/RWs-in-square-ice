@@ -859,3 +859,32 @@ An audit-only namespace mistake was corrected and its failed log retained at
 `IntegratedAudit.namespace-failure.log`. The run completes the genuine root gate
 at [WAVE84.md](WAVE84.md), `BUILD_810.log` and `verification/run-810.log`; no
 principal theorem is promoted to proved by these additions.
+
+**Status correction after Wave 85.** Seven accepted `smwvvqdfe` directions and
+one separately reviewed late m2 artifact are integrated in **14 source modules /
+8 new audits**, leaving **824 modules / 612 audits / 753 aggregate imports**,
+**872 integrated probes**, **10,321 permitted axiom groups** and **1,016
+artifacts**. The abandoned covariation direction did not receive a verdict and
+is not counted as an eighth accepted direction.
+
+Arbitrary corrected-natural stopping times now give a stopped-process
+martingale at deterministic observation times. Realized raw first exits are
+optional for an explicit joint clock/choice pre-stopping filtration, not for
+the smaller corrected natural filtration. Strict-prefix physical occupation
+and an exact completed-arrival square/occupation/current-residue conditional
+law are proved; strong natural predictability, the normalized predictable
+bracket and its convergence are still missing. A boundary normalization has a
+nonconstant residual-deletion obstruction, not a smallness theorem. The new
+maximal-jump/annealed tail, finite Z6Vn both-winding bridge and scaled response
+windows remain conditional, finite-volume or non-asymptotic in their stated
+scopes.
+
+The late artifact's convergence client needed three proof-only annotations
+after its original reproducer failed on seven stale hashes. Its independent
+current-source/client/audit replay and the complete root gate now pass. The
+repair, stale-hash failure and two integration-packaging failures are retained
+under `verification/`. Build [`BUILD_824.log`](BUILD_824.log) and audit
+[`verification/run-824.log`](verification/run-824.log) are authoritative.
+See [WAVE85.md](WAVE85.md) and
+[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md). Neither faithful principal
+target is thereby proved.

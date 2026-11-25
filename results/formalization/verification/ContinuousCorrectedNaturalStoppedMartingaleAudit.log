@@ -1,0 +1,57 @@
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.martingale_stoppedProcess_realizedContinuousCorrectedProcess_arbitrary : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  {τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) τ →
+    MeasureTheory.Martingale
+      (MeasureTheory.stoppedProcess
+        (fun t z =>
+          SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start
+            z.2 ↑t)
+        τ)
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start)
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.martingale_stoppedProcess_realizedContinuousCorrectedProcess_arbitrary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_stoppedProcess_realizedContinuousCorrectedProcess_arbitrary : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  {τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) τ →
+    ∀ (t : NNReal),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+          MeasureTheory.stoppedProcess
+            (fun u z =>
+              SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω
+                start z.2 ↑u)
+            τ t z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+        0
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_stoppedProcess_realizedContinuousCorrectedProcess_arbitrary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.deterministicStoppedProcess_condExp_client : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (T s t : NNReal),
+  s ≤ t →
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)[fun z =>
+        if t ≤ T then
+          SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start
+            z.2 ↑t
+        else
+          SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start
+            z.2 ↑T |
+        ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start)
+          s] =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+      fun z =>
+      if s ≤ T then
+        SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start
+          z.2 ↑s
+      else
+        SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start
+          z.2 ↑T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.deterministicStoppedProcess_condExp_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,43 @@
+import SquareIce.SixVertexBothWindingNormalizedBridgeClient
+
+open SquareIce Environment Environment.Torus
+open SquareIce.Environment.Torus.SixVertexWindingDictionary
+open SquareIce.Environment.Torus.SixVertexWeightedBridge
+
+open SquareIce.TorusLimit
+
+#check @horizontalZeroWindingBalancedMeasurableSpace
+#check @horizontalZeroWindingBalancedMeasurableSingletonClass
+#check @zeroWindingToHorizontalZeroWinding
+#check @zeroWindingMeasure_map_horizontalZeroWinding
+#check @bothWindingHorizontalWeight
+#check @bothWindingHorizontalWeight_nonneg
+#check @integral_horizontalZeroWindingMeasure_eq_Z6Vn
+#check @integral_bothWindingHorizontalWeight
+#check @integral_bothWindingHorizontalWeight_one
+#check @horizontalConditionedBalancedProbability_pos
+
+#print axioms horizontalZeroWindingBalancedMeasurableSpace
+#print axioms horizontalZeroWindingBalancedMeasurableSingletonClass
+#print axioms zeroWindingToHorizontalZeroWinding
+#print axioms zeroWindingMeasure_map_horizontalZeroWinding
+#print axioms bothWindingHorizontalWeight
+#print axioms bothWindingHorizontalWeight_nonneg
+#print axioms integral_horizontalZeroWindingMeasure_eq_Z6Vn
+#print axioms integral_bothWindingHorizontalWeight
+#print axioms integral_bothWindingHorizontalWeight_one
+#print axioms horizontalConditionedBalancedProbability_pos
+
+#check @SquareIce.TorusLimit.horizontalZeroWinding_two_nonempty_client
+#check @SquareIce.TorusLimit.twoTorusCentreSq
+#check @SquareIce.TorusLimit.card_zeroWindingEnvironment_two
+#check @SquareIce.TorusLimit.sum_twoTorusCentreSq
+#check @SquareIce.TorusLimit.twoTorusCentreSq_expectation
+#check @SquareIce.TorusLimit.twoTorusCentreSq_horizontal_reweighting
+
+#print axioms SquareIce.TorusLimit.horizontalZeroWinding_two_nonempty_client
+#print axioms SquareIce.TorusLimit.twoTorusCentreSq
+#print axioms SquareIce.TorusLimit.card_zeroWindingEnvironment_two
+#print axioms SquareIce.TorusLimit.sum_twoTorusCentreSq
+#print axioms SquareIce.TorusLimit.twoTorusCentreSq_expectation
+#print axioms SquareIce.TorusLimit.twoTorusCentreSq_horizontal_reweighting
