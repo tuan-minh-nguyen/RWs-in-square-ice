@@ -1,0 +1,309 @@
+SquareIce.FiniteCell.FocalSlitArithmetic.focalSlit_eight_thirds_one_half : Eq.{1}
+  (SquareIce.Analysis.JoukowskiTwoConstants.focalSlit (8 / 3) (1 / 2)) (Set.Icc.{0} (5 / 3) (11 / 3))
+'SquareIce.FiniteCell.FocalSlitArithmetic.focalSlit_eight_thirds_one_half' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.unitSlit_disjoint_focalSlit : Disjoint.{0} (Set.Icc.{0} (1 / 2) (3 / 2))
+  (SquareIce.Analysis.JoukowskiTwoConstants.focalSlit (8 / 3) (1 / 2))
+'SquareIce.FiniteCell.FocalSlitArithmetic.unitSlit_disjoint_focalSlit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_entry.{u_1} : ∀ {ι : Type u_1}
+  [inst : Fintype.{u_1} ι] (R : SquareIce.CellGrid.Rect)
+  (b : OrthonormalBasis.{u_1, 0, 0} ι ℝ SquareIce.FiniteCell.Datum2) (ν : ℝ) (hν : LT.lt.{0} 0 ν) (i j : ι),
+  Eq.{1}
+    (SquareIce.FiniteCell.coarseMatrix.{0, 0, u_1} b ν hν (R.streamOperator fun x => 0)
+      (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero i j)
+    (HAdd.hAdd.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} ν (Inner.inner.{0, 0} ℝ (WithLp.fst.{0, 0} (b i)) (WithLp.fst.{0, 0} (b j))))
+      (HMul.hMul.{0, 0, 0} (Inv.inv.{0} ν) (Inner.inner.{0, 0} ℝ (WithLp.snd.{0, 0} (b i)) (WithLp.snd.{0, 0} (b j)))))
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_entry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_pp : ∀ (R : SquareIce.CellGrid.Rect) (ν : ℝ)
+  (hν : LT.lt.{0} 0 ν) (i j : Fin 2),
+  Eq.{1}
+    (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis ν hν (R.streamOperator fun x => 0)
+      (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero (Sum.inl.{0, 0} i) (Sum.inl.{0, 0} j))
+    (ite.{1} (Eq.{1} i j) ν 0)
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_pp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_qq : ∀ (R : SquareIce.CellGrid.Rect) (ν : ℝ)
+  (hν : LT.lt.{0} 0 ν) (i j : Fin 2),
+  Eq.{1}
+    (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis ν hν (R.streamOperator fun x => 0)
+      (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero (Sum.inr.{0, 0} i) (Sum.inr.{0, 0} j))
+    (ite.{1} (Eq.{1} i j) (Inv.inv.{0} ν) 0)
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_qq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_pq : ∀ (R : SquareIce.CellGrid.Rect) (ν : ℝ)
+  (hν : LT.lt.{0} 0 ν) (i j : Fin 2),
+  Eq.{1}
+    (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis ν hν (R.streamOperator fun x => 0)
+      (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero (Sum.inl.{0, 0} i) (Sum.inr.{0, 0} j))
+    0
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_pq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_qp : ∀ (R : SquareIce.CellGrid.Rect) (ν : ℝ)
+  (hν : LT.lt.{0} 0 ν) (i j : Fin 2),
+  Eq.{1}
+    (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis ν hν (R.streamOperator fun x => 0)
+      (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero (Sum.inr.{0, 0} i) (Sum.inl.{0, 0} j))
+    0
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_qp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_left_pp : ∀ (R : SquareIce.CellGrid.Rect)
+  (hν : LT.lt.{0} 0 (5 / 3)) (i j : Fin 2),
+  Eq.{1}
+    (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (5 / 3) hν
+      (R.streamOperator fun x => 0) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero (Sum.inl.{0, 0} i)
+      (Sum.inl.{0, 0} j))
+    (ite.{1} (Eq.{1} i j) (5 / 3) 0)
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_left_pp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_centre_pp : ∀ (R : SquareIce.CellGrid.Rect)
+  (hν : LT.lt.{0} 0 (8 / 3)) (i j : Fin 2),
+  Eq.{1}
+    (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (8 / 3) hν
+      (R.streamOperator fun x => 0) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero (Sum.inl.{0, 0} i)
+      (Sum.inl.{0, 0} j))
+    (ite.{1} (Eq.{1} i j) (8 / 3) 0)
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_centre_pp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_right_pp : ∀ (R : SquareIce.CellGrid.Rect)
+  (hν : LT.lt.{0} 0 (11 / 3)) (i j : Fin 2),
+  Eq.{1}
+    (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (11 / 3) hν
+      (R.streamOperator fun x => 0) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero (Sum.inl.{0, 0} i)
+      (Sum.inl.{0, 0} j))
+    (ite.{1} (Eq.{1} i j) (11 / 3) 0)
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_right_pp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_right_qq : ∀ (R : SquareIce.CellGrid.Rect)
+  (hν : LT.lt.{0} 0 (11 / 3)) (i j : Fin 2),
+  Eq.{1}
+    (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (11 / 3) hν
+      (R.streamOperator fun x => 0) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero (Sum.inr.{0, 0} i)
+      (Sum.inr.{0, 0} j))
+    (ite.{1} (Eq.{1} i j) (3 / 11) 0)
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_right_qq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_identity_error_lower : ∀ (R : SquareIce.CellGrid.Rect)
+  {ε : ℝ},
+  (∀ (y : ℝ),
+      Membership.mem.{0, 0} (SquareIce.Analysis.JoukowskiTwoConstants.focalSlit (8 / 3) (1 / 2)) y →
+        ∀ (hy : LT.lt.{0} 0 y) (i j : Sum.{0, 0} (Fin 2) (Fin 2)),
+          LE.le.{0}
+            (abs.{0}
+              (HSub.hSub.{0, 0, 0}
+                (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis y hy
+                  (R.streamOperator fun x => 0) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero i j)
+                (1 i j)))
+            ε) →
+    LE.le.{0} (8 / 3) ε
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_identity_error_lower' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_no_small_focal_identity_error : ∀ (R : SquareIce.CellGrid.Rect)
+  {ε : ℝ},
+  LT.lt.{0} ε (8 / 3) →
+    ¬∀ (y : ℝ),
+        Membership.mem.{0, 0} (SquareIce.Analysis.JoukowskiTwoConstants.focalSlit (8 / 3) (1 / 2)) y →
+          ∀ (hy : LT.lt.{0} 0 y) (i j : Sum.{0, 0} (Fin 2) (Fin 2)),
+            LE.le.{0}
+              (abs.{0}
+                (HSub.hSub.{0, 0, 0}
+                  (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis y hy
+                    (R.streamOperator fun x => 0) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero i j)
+                  (1 i j)))
+              ε
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_no_small_focal_identity_error' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_pp_lower : ∀ (R : SquareIce.CellGrid.Rect)
+  (w : Sum.{0, 0} (Fin 2) (Fin 2) → ℝ) (i : Fin 2) {ε : ℝ},
+  (∀ (y : ℝ),
+      Membership.mem.{0, 0} (SquareIce.Analysis.JoukowskiTwoConstants.focalSlit (8 / 3) (1 / 2)) y →
+        ∀ (hy : LT.lt.{0} 0 y),
+          LE.le.{0}
+            (abs.{0}
+              (HSub.hSub.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (w (Sum.inl.{0, 0} i))
+                    (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis y hy
+                      (R.streamOperator fun x => 0) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero
+                      (Sum.inl.{0, 0} i) (Sum.inl.{0, 0} i)))
+                  (w (Sum.inl.{0, 0} i)))
+                1))
+            ε) →
+    LE.le.{0} (3 / 8) ε
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_pp_lower' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_qq_lower : ∀ (R : SquareIce.CellGrid.Rect)
+  (w : Sum.{0, 0} (Fin 2) (Fin 2) → ℝ) (j : Fin 2) {ε : ℝ},
+  (∀ (y : ℝ),
+      Membership.mem.{0, 0} (SquareIce.Analysis.JoukowskiTwoConstants.focalSlit (8 / 3) (1 / 2)) y →
+        ∀ (hy : LT.lt.{0} 0 y),
+          LE.le.{0}
+            (abs.{0}
+              (HSub.hSub.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (w (Sum.inr.{0, 0} j))
+                    (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis y hy
+                      (R.streamOperator fun x => 0) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero
+                      (Sum.inr.{0, 0} j) (Sum.inr.{0, 0} j)))
+                  (w (Sum.inr.{0, 0} j)))
+                1))
+            ε) →
+    LE.le.{0} (3 / 8) ε
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_qq_lower' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_pp_sharp : ∀ (R : SquareIce.CellGrid.Rect)
+  (i : Fin 2) (y : ℝ),
+  Membership.mem.{0, 0} (SquareIce.Analysis.JoukowskiTwoConstants.focalSlit (8 / 3) (1 / 2)) y →
+    ∀ (hy : LT.lt.{0} 0 y),
+      LE.le.{0}
+        (abs.{0}
+          (HSub.hSub.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (√(3 / 8))
+                (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis y hy
+                  (R.streamOperator fun x => 0) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero
+                  (Sum.inl.{0, 0} i) (Sum.inl.{0, 0} i)))
+              √(3 / 8))
+            1))
+        (3 / 8)
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_pp_sharp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_qq_sharp : ∀ (R : SquareIce.CellGrid.Rect)
+  (j : Fin 2) (y : ℝ),
+  Membership.mem.{0, 0} (SquareIce.Analysis.JoukowskiTwoConstants.focalSlit (8 / 3) (1 / 2)) y →
+    ∀ (hy : LT.lt.{0} 0 y),
+      LE.le.{0}
+        (abs.{0}
+          (HSub.hSub.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (√(55 / 24))
+                (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis y hy
+                  (R.streamOperator fun x => 0) (SquareIce.FiniteCell.Grid.datumConstant R) R.potZero R.solZero
+                  (Sum.inr.{0, 0} j) (Sum.inr.{0, 0} j)))
+              √(55 / 24))
+            1))
+        (3 / 8)
+'SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_qq_sharp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.Client.focalRatios_client : Eq.{1} (Inv.inv.{0} (5 / 3)) (3 / 5) ∧
+  Eq.{1} (Inv.inv.{0} (8 / 3)) (3 / 8) ∧
+    Eq.{1} (Inv.inv.{0} (11 / 3)) (3 / 11) ∧ Eq.{1} (abs.{0} (HSub.hSub.{0, 0, 0} (11 / 3) 1)) (8 / 3)
+'SquareIce.FiniteCell.FocalSlitArithmetic.Client.focalRatios_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_client : Eq.{1}
+    (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (5 / 3) ⋯
+      (SquareIce.CellGrid.Rect.rect22.streamOperator fun x => 0)
+      (SquareIce.FiniteCell.Grid.datumConstant SquareIce.CellGrid.Rect.rect22) SquareIce.CellGrid.Rect.rect22.potZero
+      SquareIce.CellGrid.Rect.rect22.solZero (Sum.inl.{0, 0} 0) (Sum.inl.{0, 0} 0))
+    (5 / 3) ∧
+  Eq.{1}
+      (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (8 / 3) ⋯
+        (SquareIce.CellGrid.Rect.rect22.streamOperator fun x => 0)
+        (SquareIce.FiniteCell.Grid.datumConstant SquareIce.CellGrid.Rect.rect22) SquareIce.CellGrid.Rect.rect22.potZero
+        SquareIce.CellGrid.Rect.rect22.solZero (Sum.inl.{0, 0} 0) (Sum.inl.{0, 0} 1))
+      0 ∧
+    Eq.{1}
+        (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (11 / 3) ⋯
+          (SquareIce.CellGrid.Rect.rect22.streamOperator fun x => 0)
+          (SquareIce.FiniteCell.Grid.datumConstant SquareIce.CellGrid.Rect.rect22)
+          SquareIce.CellGrid.Rect.rect22.potZero SquareIce.CellGrid.Rect.rect22.solZero (Sum.inl.{0, 0} 0)
+          (Sum.inl.{0, 0} 0))
+        (11 / 3) ∧
+      Eq.{1}
+          (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (11 / 3) ⋯
+            (SquareIce.CellGrid.Rect.rect22.streamOperator fun x => 0)
+            (SquareIce.FiniteCell.Grid.datumConstant SquareIce.CellGrid.Rect.rect22)
+            SquareIce.CellGrid.Rect.rect22.potZero SquareIce.CellGrid.Rect.rect22.solZero (Sum.inr.{0, 0} 0)
+            (Sum.inr.{0, 0} 0))
+          (3 / 11) ∧
+        Eq.{1}
+          (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (11 / 3) ⋯
+            (SquareIce.CellGrid.Rect.rect22.streamOperator fun x => 0)
+            (SquareIce.FiniteCell.Grid.datumConstant SquareIce.CellGrid.Rect.rect22)
+            SquareIce.CellGrid.Rect.rect22.potZero SquareIce.CellGrid.Rect.rect22.solZero (Sum.inl.{0, 0} 0)
+            (Sum.inr.{0, 0} 1))
+          0
+'SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_strict_client : Eq.{1}
+    (abs.{0}
+      (HSub.hSub.{0, 0, 0}
+        (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (11 / 3) ⋯
+          (SquareIce.CellGrid.Rect.rect22.streamOperator fun x => 0)
+          (SquareIce.FiniteCell.Grid.datumConstant SquareIce.CellGrid.Rect.rect22)
+          SquareIce.CellGrid.Rect.rect22.potZero SquareIce.CellGrid.Rect.rect22.solZero (Sum.inl.{0, 0} 0)
+          (Sum.inl.{0, 0} 0))
+        (1 (Sum.inl.{0, 0} 0) (Sum.inl.{0, 0} 0))))
+    (8 / 3) ∧
+  LT.lt.{0} 2
+    (abs.{0}
+      (HSub.hSub.{0, 0, 0}
+        (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (11 / 3) ⋯
+          (SquareIce.CellGrid.Rect.rect22.streamOperator fun x => 0)
+          (SquareIce.FiniteCell.Grid.datumConstant SquareIce.CellGrid.Rect.rect22)
+          SquareIce.CellGrid.Rect.rect22.potZero SquareIce.CellGrid.Rect.rect22.solZero (Sum.inl.{0, 0} 0)
+          (Sum.inl.{0, 0} 0))
+        (1 (Sum.inl.{0, 0} 0) (Sum.inl.{0, 0} 0))))
+'SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_strict_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_weighted_client : Eq.{1}
+    (HMul.hMul.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} (√(3 / 8))
+        (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (8 / 3) ⋯
+          (SquareIce.CellGrid.Rect.rect22.streamOperator fun x => 0)
+          (SquareIce.FiniteCell.Grid.datumConstant SquareIce.CellGrid.Rect.rect22)
+          SquareIce.CellGrid.Rect.rect22.potZero SquareIce.CellGrid.Rect.rect22.solZero (Sum.inl.{0, 0} 0)
+          (Sum.inl.{0, 0} 0)))
+      √(3 / 8))
+    1 ∧
+  Eq.{1}
+      (abs.{0}
+        (HSub.hSub.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (√(3 / 8))
+              (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (5 / 3) ⋯
+                (SquareIce.CellGrid.Rect.rect22.streamOperator fun x => 0)
+                (SquareIce.FiniteCell.Grid.datumConstant SquareIce.CellGrid.Rect.rect22)
+                SquareIce.CellGrid.Rect.rect22.potZero SquareIce.CellGrid.Rect.rect22.solZero (Sum.inl.{0, 0} 0)
+                (Sum.inl.{0, 0} 0)))
+            √(3 / 8))
+          1))
+      (3 / 8) ∧
+    Eq.{1}
+      (abs.{0}
+        (HSub.hSub.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (√(55 / 24))
+              (SquareIce.FiniteCell.coarseMatrix.{0, 0, 0} SquareIce.FiniteCell.datum2Basis (11 / 3) ⋯
+                (SquareIce.CellGrid.Rect.rect22.streamOperator fun x => 0)
+                (SquareIce.FiniteCell.Grid.datumConstant SquareIce.CellGrid.Rect.rect22)
+                SquareIce.CellGrid.Rect.rect22.potZero SquareIce.CellGrid.Rect.rect22.solZero (Sum.inr.{0, 0} 0)
+                (Sum.inr.{0, 0} 0)))
+            √(55 / 24))
+          1))
+      (3 / 8)
+'SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_weighted_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

@@ -883,3 +883,24 @@ import SquareIce.Probability.ChangingFieldWhittPlanarIntervalSup
 import SquareIce.Probability.ChangingFieldWhittPlanarIntervalSupClient
 import SquareIce.Analysis.MassiveResponsePartitionPositiveLimit
 import SquareIce.Analysis.MassiveResponsePartitionPositiveLimitClient
+
+-- Wave 92 accepted directions B, D, C, G, H, E and F.
+import SquareIce.Analysis.ActualTiledAxisResidual
+import SquareIce.Analysis.ActualTiledAxisResidualClient
+import SquareIce.Analysis.SingularSheetRawPhaseCutoffThree
+import SquareIce.Analysis.SingularSheetRawPhaseCutoffThreeClient
+import SquareIce.Analysis.CellJoinedBooleanFoldJointResponse
+import SquareIce.Analysis.CellJoinedBooleanFoldJointResponseClient
+import SquareIce.Analysis.CellJoinedBooleanFoldBothAxisResponse
+import SquareIce.Analysis.CellJoinedBooleanFoldFullSourceVertical
+import SquareIce.Analysis.CellJoinedBooleanFoldBothAxisResponseClient
+import SquareIce.Analysis.FocalSlitCoarseMatrixArithmetic
+import SquareIce.Analysis.FocalSlitCoarseMatrixArithmeticClient
+import SquareIce.Probability.RaySpinkaAdaptiveTwoStageMiddleMarginal
+import SquareIce.Probability.RaySpinkaAdaptiveTwoStageMiddleMarginalClient
+import SquareIce.Probability.NormalizedPlanarCurrentResidueBridge
+import SquareIce.Probability.NormalizedPlanarCurrentResidueBridgeClient
+
+-- Wave 92 late independently reviewed and packaging-repaired artifact A; not an accepted direction.
+import SquareIce.Probability.CorrectedNaturalProjectedResidueVersion
+import SquareIce.Probability.CorrectedNaturalProjectedResidueVersionClient

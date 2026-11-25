@@ -1,0 +1,192 @@
+@SquareIce.RaySpinka.adaptiveExteriorSecondStage_map_middle_third_independent : ∀ {V : Type u_1} {W : Type u_2}
+  {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι : H → K → V)
+  (τ : SquareIce.RaySpinka.Coloring M → H) [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)]
+  (ν : PMF (SquareIce.RaySpinka.Coloring N)),
+  PMF.map (fun z => (z.2.1, z.2.2))
+      (SquareIce.RaySpinka.adaptiveExteriorSecondStage
+        (SquareIce.RaySpinka.independentColoringCoupling (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring M)) ν) ι
+        τ) =
+    SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling M N ι τ ν
+'SquareIce.RaySpinka.adaptiveExteriorSecondStage_map_middle_third_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_map_middle_third : ∀ {V : Type u_1} {W : Type u_2}
+  {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι₁ : H → K → V)
+  (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι₁ τ₁ →
+    ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)),
+      PMF.map (fun z => (z.2.1, z.2.2))
+          (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν) =
+        SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling M N ι₂ τ₂ ν
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_map_middle_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_map_middle_third_independent : ∀ {V : Type u_1}
+  {W : Type u_2} {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι₁ : H → K → V)
+  (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι₁ τ₁ →
+    SquareIce.RaySpinka.AdaptiveObservationRule ι₂ τ₂ →
+      ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)),
+        PMF.map (fun z => (z.2.1, z.2.2))
+            (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν) =
+          SquareIce.RaySpinka.independentColoringCoupling (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring M)) ν
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_map_middle_third_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_map_middle : ∀ {V : Type u_1} {W : Type u_2}
+  {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι₁ : H → K → V)
+  (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι₁ τ₁ →
+    SquareIce.RaySpinka.AdaptiveObservationRule ι₂ τ₂ →
+      ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)),
+        PMF.map (fun z => z.2.1) (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν) =
+          PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring M)
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_map_middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_middle_third_apply : ∀ {V : Type u_1} {W : Type u_2}
+  {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι₁ : H → K → V)
+  (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι₁ τ₁ →
+    SquareIce.RaySpinka.AdaptiveObservationRule ι₂ τ₂ →
+      ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)) (b : SquareIce.RaySpinka.Coloring M)
+        (d : SquareIce.RaySpinka.Coloring N),
+        (PMF.map (fun z => (z.2.1, z.2.2))
+              (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν))
+            (b, d) =
+          (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring M)) b * ν d
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_middle_third_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_map_first : ∀ {V : Type u_1} {W : Type u_2}
+  {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι₁ : H → K → V)
+  (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι₁ τ₁ →
+    ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)),
+      PMF.map (fun z => z.1) (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν) =
+        PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring M)
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_map_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_map_first_eq_middle : ∀ {V : Type u_1} {W : Type u_2}
+  {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι₁ : H → K → V)
+  (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι₁ τ₁ →
+    SquareIce.RaySpinka.AdaptiveObservationRule ι₂ τ₂ →
+      ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)),
+        PMF.map (fun z => z.1) (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν) =
+          PMF.map (fun z => z.2.1) (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν)
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_map_first_eq_middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_middle_expect : ∀ {V : Type u_1} {W : Type u_2}
+  {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι₁ : H → K → V)
+  (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι₁ τ₁ →
+    SquareIce.RaySpinka.AdaptiveObservationRule ι₂ τ₂ →
+      ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)) (F : SquareIce.RaySpinka.Coloring M → ℝ),
+        (SquareIce.RaySpinka.Coupling.expect
+            (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν) fun z => F z.2.1) =
+          SquareIce.RaySpinka.Coupling.expect (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring M)) F
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_middle_expect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw : PMF (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)
+'SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondRepeatedCentrePlusMiddleLaw : PMF
+  (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)
+'SquareIce.RaySpinka.diamondRepeatedCentrePlusMiddleLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondNonuniformTwoStage_middle_third_eq_old_outerEast : PMF.map (fun z => (z.2.1, z.2.2))
+    SquareIce.RaySpinka.diamondNonuniformTwoStageTripleLaw =
+  SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling SquareIce.RaySpinka.diamondModel
+    SquareIce.RaySpinka.diamondModel SquareIce.RaySpinka.diamondOuterEastObservation
+    SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondNonuniformSecondLaw
+'SquareIce.RaySpinka.diamondNonuniformTwoStage_middle_third_eq_old_outerEast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondNonuniformTwoStage_middle_third_independent : PMF.map (fun z => (z.2.1, z.2.2))
+    SquareIce.RaySpinka.diamondNonuniformTwoStageTripleLaw =
+  SquareIce.RaySpinka.independentColoringCoupling
+    (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel))
+    SquareIce.RaySpinka.diamondNonuniformSecondLaw
+'SquareIce.RaySpinka.diamondNonuniformTwoStage_middle_third_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondNonuniformTwoStage_first_eq_middle : PMF.map (fun z => z.1)
+    SquareIce.RaySpinka.diamondNonuniformTwoStageTripleLaw =
+  PMF.map (fun z => z.2.1) SquareIce.RaySpinka.diamondNonuniformTwoStageTripleLaw
+'SquareIce.RaySpinka.diamondNonuniformTwoStage_first_eq_middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondNonuniformTwoStage_middle_plus_third_plus : (PMF.map (fun z => (z.2.1, z.2.2))
+      SquareIce.RaySpinka.diamondNonuniformTwoStageTripleLaw)
+    (SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondPlus_finite) =
+  (↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)))⁻¹ * 3⁻¹
+'SquareIce.RaySpinka.diamondNonuniformTwoStage_middle_plus_third_plus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw_plus : SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw
+    SquareIce.RaySpinka.diamondPlus_finite =
+  (↑(Fintype.card
+        (SquareIce.RaySpinka.diamondModel.Extension
+          (SquareIce.RaySpinka.diamondOuterEastObservation
+            (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+          (SquareIce.RaySpinka.FiniteColoringModel.restrict
+            (SquareIce.RaySpinka.diamondOuterEastObservation
+              (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+            ↑SquareIce.RaySpinka.diamondPlus_finite))))⁻¹
+'SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw_minus : SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw
+    SquareIce.RaySpinka.diamondMinus_finite =
+  (↑(Fintype.card
+        (SquareIce.RaySpinka.diamondModel.Extension
+          (SquareIce.RaySpinka.diamondOuterEastObservation
+            (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+          (SquareIce.RaySpinka.FiniteColoringModel.restrict
+            (SquareIce.RaySpinka.diamondOuterEastObservation
+              (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+            ↑SquareIce.RaySpinka.diamondPlus_finite))))⁻¹
+'SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw_charged : 0 <
+    SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw SquareIce.RaySpinka.diamondPlus_finite ∧
+  0 < SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw SquareIce.RaySpinka.diamondMinus_finite ∧
+    SquareIce.RaySpinka.diamondPlus_finite ≠ SquareIce.RaySpinka.diamondMinus_finite
+'SquareIce.RaySpinka.diamondOuterEastPlusMiddleLaw_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondRepeatedCentrePlusMiddleLaw_minus : SquareIce.RaySpinka.diamondRepeatedCentrePlusMiddleLaw
+    SquareIce.RaySpinka.diamondMinus_finite =
+  0
+'SquareIce.RaySpinka.diamondRepeatedCentrePlusMiddleLaw_minus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondRepeatedCentre_first_middle_plus_minus_zero : (PMF.map (fun z => (z.1, z.2.1))
+      SquareIce.RaySpinka.diamondRepeatedCentreTripleLaw)
+    (SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondMinus_finite) =
+  0
+'SquareIce.RaySpinka.diamondRepeatedCentre_first_middle_plus_minus_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondRepeatedCentre_first_middle_independence_failure : 0 <
+    (PMF.map (fun z => z.1) SquareIce.RaySpinka.diamondRepeatedCentreTripleLaw) SquareIce.RaySpinka.diamondPlus_finite *
+      (PMF.map (fun z => z.2.1) SquareIce.RaySpinka.diamondRepeatedCentreTripleLaw)
+        SquareIce.RaySpinka.diamondMinus_finite ∧
+  (PMF.map (fun z => (z.1, z.2.1)) SquareIce.RaySpinka.diamondRepeatedCentreTripleLaw)
+      (SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondMinus_finite) =
+    0
+'SquareIce.RaySpinka.diamondRepeatedCentre_first_middle_independence_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

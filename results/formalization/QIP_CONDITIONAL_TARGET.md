@@ -555,3 +555,30 @@ and cutoff-two/planar interval-supremum refinements do not give singular
 transference or tightness. Conditional QIP, literal `qip` and
 `MainMomentStatement` remain unproved. Directions B/F are integrated only as
 late independently reviewed artifacts, not accepted board solutions.
+
+## Wave 92 boundary update
+
+The fixed-mass actual tiled-axis residual now has a native positive-mass/local/
+omitted-residual decomposition and full h⁻¹-budget. It supplies no sequence,
+changing-cell gate or logarithmic response. Zero-stream focal-slab arithmetic
+identifies sharp necessary error 3/8; this is not nonzero-stream/statistical
+response. Boolean-cell absorbing-field and vertical/both-axis variations are
+finite algebraic estimates with exact nonzero boundary data left intact.
+
+A strongly adapted, everywhere-right-continuous common-event projected-
+residue version can replace the previous every-path projection premise for
+arbitrary bounded optional sampling. Under common AE projection right-
+continuity plus every-null-set visibility in each joint natural past, an
+indicator gives the required process. At every fixed time an integrable AE
+representative can still fail to have any common event where all representatives
+agree, as the explicit diagonal spike demonstrates. No such actual square-ice
+right version or null completion has been constructed, and the normalized
+predictable bracket, residue negligibility, tightness and FCLT remain open.
+
+The newly resampled middle law and its independent third marginal now have
+exact finite marginals, with a real retained-first/middle dependence example;
+this is not nested mixing. The annealed bridge's summability/integrability of
+actual residue controls and their envelopes remain supplied statistical
+inputs. Conditional QIP, literal `qip` and `MainMomentStatement` remain
+unproved. Direction A is integrated as a late independently reviewed and
+packaging-repaired artifact, not an eighth accepted board solution.

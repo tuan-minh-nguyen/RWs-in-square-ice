@@ -1,0 +1,225 @@
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisVector : SquareIce.InfiniteVolume.Axis →
+  EuclideanSpace.{0, 0} ℝ (Fin 2)
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisVector' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisDatum : SquareIce.InfiniteVolume.Axis →
+  ℝ → SquareIce.FiniteCell.Datum2
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisDatum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisDatum_forcing : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (s : ℝ),
+  Eq.{1}
+    (fun j =>
+      WithLp.ofLp.{0}
+        (WithLp.fst.{0, 0} (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisDatum i s)) j)
+    (SquareIce.CellGrid.Rect.unitVector i)
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisDatum_forcing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisVector_norm_sq : ∀
+  (i : SquareIce.InfiniteVolume.Axis),
+  Eq.{1}
+    (HPow.hPow.{0, 0, 0} (Norm.norm.{0} (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisVector i))
+      2)
+    1
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisVector_norm_sq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    SquareIce.CellGrid.Rect → SquareIce.InfiniteVolume.Axis → ℝ → ↥D.H
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisLocalCurrent : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    SquareIce.CellGrid.Rect → SquareIce.InfiniteVolume.Axis → ℝ → ↥D.H
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisLocalCurrent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisOmittedResidual : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    SquareIce.CellGrid.Rect → SquareIce.InfiniteVolume.Axis → ℝ → ↥D.H
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisOmittedResidual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisOmittedForcingNorm : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField → ℝ
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisOmittedForcingNorm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.scaleSymmetric_one : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  Eq.{1} (SquareIce.Analysis.DissipativeSkewPair.scaleSymmetric.{0} D.dissipativeSkewPair 1 ⋯) D.dissipativeSkewPair
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.scaleSymmetric_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.two_actualResidual_axisTiledTrial : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (i : SquareIce.InfiniteVolume.Axis) (s : ℝ) {lambda : ℝ},
+  Eq.{1}
+    (HSMul.hSMul.{0, 0, 0} 2
+      (HSub.hSub.{0, 0, 0}
+        ((SquareIce.Analysis.DissipativeSkewPair.minus.{0} D.dissipativeSkewPair lambda)
+          (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial D G U i s))
+        (D.phi i)))
+    (HAdd.hAdd.{0, 0, 0}
+      (HSMul.hSMul.{0, 0, 0} (↑(HMul.hMul.{0, 0, 0} 2 lambda))
+        (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial D G U i s))
+      (HAdd.hAdd.{0, 0, 0} (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisLocalCurrent D G U i s)
+        (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisOmittedResidual D G U i s)))
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.two_actualResidual_axisTiledTrial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.two_hEnergy_axisTiledTrial : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (i : SquareIce.InfiniteVolume.Axis) (s lambda : ℝ),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} 2
+      (SquareIce.Analysis.DissipativeSkewPair.hEnergy.{0} D.dissipativeSkewPair lambda
+        (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial D G U i s)))
+    (HSub.hSub.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 lambda)
+          (∫ (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+            HPow.hPow.{0, 0, 0}
+              (SquareIce.InfiniteVolume.StationaryCellTrial.tiledPotentialValue G U 1 ⋯
+                (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisDatum i s) a 0)
+              2 ∂SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U))
+        (∫ (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+          HPow.hPow.{0, 0, 0}
+            (Norm.norm.{0}
+              (U.dirichletGradient
+                (SquareIce.InfiniteVolume.StationaryCellTrial.localPotential U 1 ⋯
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.fieldCellFaceData G U a 0)
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisDatum i s))))
+            2 ∂SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U))
+      (SquareIce.InfiniteVolume.StationaryCellTrial.tiledTrialProjectionDefect D G U 1 ⋯
+        (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisDatum i s) lambda))
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.two_hEnergy_axisTiledTrial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisResidualBudget : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    SquareIce.CellGrid.Rect → SquareIce.InfiniteVolume.Axis → ℝ → ℝ → ℝ
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisResidualBudget' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisResidualBudget_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (i : SquareIce.InfiniteVolume.Axis) (s : ℝ) {lambda : ℝ},
+  LT.lt.{0} 0 lambda →
+    LE.le.{0} 0 (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisResidualBudget D G U i s lambda)
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisResidualBudget_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.two_hMinusEnergy_actualResidual_axisTiledTrial_le_budget : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (i : SquareIce.InfiniteVolume.Axis) (s : ℝ) {lambda : ℝ} (hlambda : LT.lt.{0} 0 lambda),
+  LE.le.{0}
+    (HMul.hMul.{0, 0, 0} 2
+      (SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} D.dissipativeSkewPair hlambda
+        (HSub.hSub.{0, 0, 0}
+          ((SquareIce.Analysis.DissipativeSkewPair.minus.{0} D.dissipativeSkewPair lambda)
+            (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial D G U i s))
+          (D.phi i))))
+    (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisResidualBudget D G U i s lambda)
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.two_hMinusEnergy_actualResidual_axisTiledTrial_le_budget' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial_ne_zero_of_energy_close : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (i : SquareIce.InfiniteVolume.Axis) (s : ℝ) {lambda a e : ℝ},
+  LT.lt.{0} 0 a →
+    LT.lt.{0} e a →
+      LE.le.{0}
+          (abs.{0}
+            (HSub.hSub.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} 2
+                (SquareIce.Analysis.DissipativeSkewPair.hEnergy.{0} D.dissipativeSkewPair lambda
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial D G U i s)))
+              a))
+          e →
+        Ne.{1} (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial D G U i s) 0
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial_ne_zero_of_energy_close' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.halfGateCriticalBudget : ℝ
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.halfGateCriticalBudget' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.dualBudget_le_halfGateCritical : ∀ {delta : ℝ},
+  LE.le.{0} 0 delta →
+    LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 √(HMul.hMul.{0, 0, 0} 2 delta)) delta) 1 →
+      LE.le.{0} delta SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.halfGateCriticalBudget
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.dualBudget_le_halfGateCritical' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.halfGateCriticalBudget_exact : Eq.{1}
+  (HAdd.hAdd.{0, 0, 0}
+    (HMul.hMul.{0, 0, 0} 2
+      √(HMul.hMul.{0, 0, 0} 2 SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.halfGateCriticalBudget))
+    SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.halfGateCriticalBudget)
+  1
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.halfGateCriticalBudget_exact' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.Client.halfGateCriticalBudget_pos : LT.lt.{0} 0
+  SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.halfGateCriticalBudget
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.Client.halfGateCriticalBudget_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.Client.halfGateCriticalBudget_lt_one : LT.lt.{0}
+  SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.halfGateCriticalBudget 1
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.Client.halfGateCriticalBudget_lt_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.Client.quarter_dualBudget_obstructs_halfGate : LT.lt.{0}
+  1 (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 √(HMul.hMul.{0, 0, 0} 2 (1 / 4))) (1 / 4))
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.Client.quarter_dualBudget_obstructs_halfGate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.Client.energyTwo_halfGate_axisTiledTrial_client : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (U : SquareIce.CellGrid.Rect) (i : SquareIce.InfiniteVolume.Axis) (s : ℝ) {lambda : ℝ} (hlambda : LT.lt.{0} 0 lambda),
+  LE.le.{0}
+      (abs.{0}
+        (HSub.hSub.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} 2
+            (SquareIce.Analysis.DissipativeSkewPair.hEnergy.{0} D.dissipativeSkewPair lambda
+              (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial D G U i s)))
+          2))
+      0 →
+    LT.lt.{0} 0 (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisResidualBudget D G U i s lambda) →
+      LE.le.{0}
+          (HAdd.hAdd.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0} 0
+              (HMul.hMul.{0, 0, 0} 2
+                √(HMul.hMul.{0, 0, 0} 2
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisResidualBudget D G U i s
+                      lambda))))
+            (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisResidualBudget D G U i s lambda))
+          (HMul.hMul.{0, 0, 0} (1 / 2) 2) →
+        Ne.{1} (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial D G U i s) 0 ∧
+          Eq.{1}
+              (HMul.hMul.{0, 0, 0} 2
+                (SquareIce.Analysis.DissipativeSkewPair.hEnergy.{0} D.dissipativeSkewPair lambda
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial D G U i s)))
+              2 ∧
+            LE.le.{0}
+                (HMul.hMul.{0, 0, 0} 2
+                  (SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} D.dissipativeSkewPair hlambda
+                    (HSub.hSub.{0, 0, 0}
+                      ((SquareIce.Analysis.DissipativeSkewPair.minus.{0} D.dissipativeSkewPair lambda)
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisTiledTrial D G U i s))
+                      (D.phi i))))
+                SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.halfGateCriticalBudget ∧
+              LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (D.massiveResponse hlambda (D.phi i)) 2)) 1
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.Client.energyTwo_halfGate_axisTiledTrial_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

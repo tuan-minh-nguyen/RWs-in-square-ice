@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current scope after Wave 91 has 915 modules and 659 registered audits. Status
+The current scope after Wave 92 has 932 modules and 667 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -337,3 +337,20 @@ nested two-region coupling, limiting power law or original-cell statistics of
 E6. Likewise, the new positive-limit mass-partition result is not the native
 small-mass logarithmic gate, which is not an external citation. No external
 clause has been discharged merely by these additions.
+
+## Wave 92 common-event and external-input boundary
+
+The projected-residue criterion is a native conditional reduction, not a cited
+external theorem or a proof of its premises. Common-event right-continuity,
+null-set visibility in the relevant natural sigma-algebras, and occupation
+regularity must still be established on one compatible actual square-ice
+model. Diagonal singleton spikes show the uncountable-time AE intersection
+cannot be invented from fixed-time representatives. None of DKKLM/Gibbs,
+conditional signs, radius laws or Ray–Spinka mixing is thereby supplied.
+
+The finite adaptive second-stage marginal law and exact dependence counterexample
+also leave separated-region Ray–Spinka coupling undischarged. Conditional
+fourth-moment or residue-envelope summability is not an external hypothesis that
+this wave proves for square ice, and no small-mass response gate follows from
+the new fixed-mass residual budget alone. No external clause has changed from
+open to proved by these integrations.

@@ -1109,3 +1109,42 @@ The authoritative full build and audit are [`BUILD_915.log`](BUILD_915.log) and
 `verification/run-915-checkpoint.sha256` and the 24-file source/audit manifest
 `verification/wave91-sources-and-audits.sha256`. See [`WAVE91.md`](WAVE91.md)
 for the exact statements, source scopes and late-artifact boundaries.
+
+**Status correction after Wave 92.** Seven accepted `smwwintpn` directions and
+one independently reproduced and packaging-repaired late artifact are
+integrated: **932 modules / 667 audits / 861 aggregate imports**, **275 new
+declarations across 550 per-module and integrated axiom groups**, **12,487
+permitted axiom groups**, **43 axiom-free declarations**, **1,955 integrated
+probes** and **1,124 artifacts**. Direction A received no verdict and is not
+counted as an eighth accepted solution.
+
+The actual tiled `D.H` trial has a local/full omission residual decomposition
+and explicit dual budget, but its energy-two comparison and half-gate remain
+hypotheses rather than changing-cell evidence. Cutoff three has the exact
+`82/9` budget and a T₄=−1 saturation characterization, with a nonzero
+period-four defect 74/9. Full-source absorbing fields now optimize the exact
+nonzero boundary defect; vertical Poincare and top-boundary dictionaries give
+independent new finite-cell mechanisms. None supplies changing-cell Moser/
+Sobolev statistics, physical minimizers or small-mass response.
+
+The zero-stream focal slit has sharp necessary uniform error 3/8—not a
+nonzero-stream/statistical result. Adaptive middle/third exact PMF identities
+have an explicit first/middle dependence counterexample, not nested global
+mixing. The normalized interval/current-residue common-event limit retains all
+actual/envelope summability/integrability hypotheses. A projected-residue right
+version transfers the complete square's arbitrary bounded optional law under
+common all-time AE continuity plus null visibility, with a precise diagonal
+counterexample to treating separate deterministic condExp representatives as
+one event. That actual version, bracket negligibility, normalized natural
+bracket and tightness remain open.
+
+Late A's stale 25-name package was carefully repaired to include all 30 public
+declarations with updated hashes and a complete independent replay; its receipt
+path error was also preserved and corrected. It was not retroactively accepted.
+Every accepted submission was independently reproduced, and the integrated root
+gate passed fully. Authoritative artifacts are [`BUILD_932.log`](BUILD_932.log),
+[`verification/run-932.log`](verification/run-932.log), with hashes in
+`verification/run-932-checkpoint.sha256` and declaration sources in
+`verification/wave92-sources-and-audits.sha256`. See [`WAVE92.md`](WAVE92.md).
+Literal `thm:main`, `MainMomentStatement`, conditional QIP and `qip` remain
+unproved.

@@ -1,0 +1,47 @@
+import SquareIce.Analysis.FocalSlitCoarseMatrixArithmeticClient
+
+set_option pp.universes true
+set_option pp.fullNames true
+
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.focalSlit_eight_thirds_one_half
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.focalSlit_eight_thirds_one_half
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.unitSlit_disjoint_focalSlit
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.unitSlit_disjoint_focalSlit
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_entry
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_entry
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_pp
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_pp
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_qq
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_qq
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_pq
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_pq
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_qp
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_coarseMatrix_datum2_qp
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_left_pp
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_left_pp
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_centre_pp
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_centre_pp
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_right_pp
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_right_pp
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_right_qq
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_right_qq
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_identity_error_lower
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_identity_error_lower
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_no_small_focal_identity_error
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_no_small_focal_identity_error
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_pp_lower
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_pp_lower
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_qq_lower
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_qq_lower
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_pp_sharp
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_pp_sharp
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_qq_sharp
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.zeroStream_focal_weighted_qq_sharp
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.Client.focalRatios_client
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.Client.focalRatios_client
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_client
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_client
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_strict_client
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_strict_client
+#check @SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_weighted_client
+#print axioms SquareIce.FiniteCell.FocalSlitArithmetic.Client.zeroStream_rect22_weighted_client

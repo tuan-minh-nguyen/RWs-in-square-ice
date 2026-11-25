@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **915 local modules / 659 registered audits / 844
-aggregate imports / 1,107 artifacts**. The complete combined scan uses only
+Current verified root: **932 local modules / 667 registered audits / 861
+aggregate imports / 1,124 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,6 +21,9 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
+- `WAVE92.md`, seven accepted native mechanisms and one independently reviewed
+  and packaging-repaired late projected-residue artifact; the abandoned A
+  direction is not counted as an eighth acceptance;
 - `WAVE91.md`, six accepted native mechanisms and two independently reviewed
   late artifacts on positive-endpoint limits and summed planar suprema; the two
   abandoned directions are not retroactively counted as accepted;
@@ -764,3 +767,16 @@ the pinned Lean 4.33.1 environment and has a fresh axiom report.
 | `CellJoinedBooleanFoldFullSource` and client | Summation by parts gives response=2(H+B) with complete row-mass/right-boundary B; correcting the source gives response=2H. Nonzero client proves dropping B is false (1≠−1). No coefficient-128 closure, Moser iteration or changing-cell statistic. |
 | `ChangingFieldWhittPlanarIntervalSup` and client (late independently reviewed artifact, no verdict) | Separate axis maxima give sharp M²≤2E and exact positive-endpoint/quenched/annealed bounds. Orthogonal unit jumps attain equality. Dyadic majorant √(2Cq)(1/√2)^n yields summability. No joint-jump supremum identification, Aldous/tightness or corrector removal. |
 | `MassiveResponsePartitionPositiveLimit` and client (late independently reviewed artifact, no verdict) | Positive endpoint ell>0 gives ell²-unweighted variation, absolute summability, Cauchy limits and exact endpoint remainders for source and two-axis trace. Mass 12/7 client has 10/7 coefficient and 20/7 trace bound. No mass-zero asymptotic, monotonicity or physical logarithm. |
+
+### Wave 92 finite/conditional mechanisms and what they do not discharge
+
+| Mechanism now proved | Boundary and remaining obligations |
+|---|---|
+| `ActualTiledAxisResidual` and client | Genuine environment-marginal D.H trial, exact scaled stream-residual/mass/local+omitted dictionary and dual 4λU+8Z+R+N forcing budget. Sharp critical residual cap 5−2√6; energy-two response within one. Its hcell/hbudget/hgate remain explicit: no actual changing-cell statistics, nonzero model-level witness or logarithmic series. |
+| `SingularSheetRawPhaseCutoffThree` and client | Exact seven-term dictionary and E+(2/9)‖C‖²+(8/9)‖R‖²=(82/9)‖v‖². Equality iff T₄v=−v, period-six third term zero, actual nonzero period-four defect 74/9. No untruncated approximation or transference. |
+| `CellJoinedBooleanFoldJointResponse` and client | Absorbable horizontally constant field retains B_a exactly; joint ε/source/boundary objective optimized with all positive-regime/degeneracy conditions. Unique rect22 field a*=(1,1+1/√15,1) yields V*=1+√15<4√3, nonzero defect. No physical minimizing pair or cell statistics. |
+| `CellJoinedBooleanFoldBothAxisResponse`, `…FullSourceVertical` and client | New vertical n²-path Poincare plus independent top-boundary full-source dictionary; min(2m√H√S,2n√V√S) includes all degeneracies and a zero-response test. Weighted top-corrected comparison is 4≤192. No physical minimizer, Moser or small-mass conclusion. |
+| `FocalSlitCoarseMatrixArithmetic` and client | Zero-stream general ON-basis pp/qq table at focal slit, disjoint unit/focal ranges and sharp weighted error 3/8 (weights 3/8,55/24). No nonzero-stream matrix, normalized standard-basis/statistical identity or physical response follows. |
+| `RaySpinkaAdaptiveTwoStageMiddleMarginal` and client | Middle+third recovers the old one-stage law without a stopping premise; with compatibilities middle and third are independent. First and middle marginals equal but dependence is explicit on centre repetition; no nested spatial Ray–Spinka mixing or QIP. |
+| `NormalizedPlanarCurrentResidueBridge` and client | Exact annealed/sup-quenched/common-residue formula and a⁻²-envelope controls; common-event convergence from summable annealed fourth moments plus residue/envelope summability. hRint/hEint/hRsum/hEsum remain statistical hypotheses, not proved normalization/bracket/tightness/negligibility inputs. |
+| `CorrectedNaturalProjectedResidueVersion` and client (late independently reviewed and packaging-repaired artifact, no verdict) | Strongly adapted common all-time indistinguishable right versions preserve optional sampling at arbitrary bounded times; indicator construction needs common AE regularity plus null visibility at every N_t. Exactly demonstrates why fixed-time condExp representatives do not form a common event. Does not construct the actual square-ice version or bracket. |

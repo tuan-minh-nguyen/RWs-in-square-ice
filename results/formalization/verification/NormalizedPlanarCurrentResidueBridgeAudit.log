@@ -1,0 +1,338 @@
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.physicalRawHorizon : ℝ → NNReal → NNReal
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.physicalRawHorizon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.physicalRawHorizon_pos : ∀ {T : ℝ},
+  0 < T →
+    ∀ {q : NNReal}, 0 < q → 0 < SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.physicalRawHorizon T q
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.physicalRawHorizon_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue : ℝ →
+  ℝ →
+    SquareIce.InfiniteVolume.Axis →
+      SquareIce.FullPlaneWalk.BoundedObservable → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → NNReal → ℝ
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue_nonneg : ∀
+  (a T : ℝ) (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (q : NNReal),
+  0 ≤
+    SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue a T i F ω
+      start q
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidueBothAxes : ℝ →
+  ℝ →
+    (SquareIce.InfiniteVolume.Axis → SquareIce.FullPlaneWalk.BoundedObservable) →
+      SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → NNReal → ℝ
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidueBothAxes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidueBothAxes_nonneg : ∀
+  (a T : ℝ) (F : SquareIce.InfiniteVolume.Axis → SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (q : NNReal),
+  0 ≤
+    SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidueBothAxes a T
+      F ω start q
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidueBothAxes_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl : (SquareIce.Environment →
+    WithLp 2 (ℝ × ℝ)) →
+  (ℝ → WithLp 2 (ℝ × ℝ)) →
+    ℝ →
+      ℝ →
+        (SquareIce.InfiniteVolume.Axis → SquareIce.FullPlaneWalk.BoundedObservable) →
+          SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → NNReal → ℝ
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope : ℝ →
+  ℝ →
+    SquareIce.InfiniteVolume.Axis →
+      SquareIce.FullPlaneWalk.BoundedObservable → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → NNReal → ℝ
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue_le_envelope : ∀
+  {T : ℝ},
+  0 < T →
+    ∀ (a : ℝ) (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+      (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {q : NNReal},
+      0 < q →
+        SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue a T i F
+            ω start q ≤
+          SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope a T i F ω start
+            q
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue_le_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl_nonneg : ∀
+  (u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)) {H : ℝ → WithLp 2 (ℝ × ℝ)},
+  Continuous H →
+    ∀ {T : ℝ},
+      0 < T →
+        ∀ (a : ℝ) (F : SquareIce.InfiniteVolume.Axis → SquareIce.FullPlaneWalk.BoundedObservable)
+          (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {q : NNReal},
+          0 < q →
+            0 ≤
+              SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl
+                u H T a F ω start q
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.integral_quenchedNormalizedPlanarIntervalCurrentResidueControl_eq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ {H : ℝ → WithLp 2 (ℝ × ℝ)},
+            Continuous H →
+              ∀ {T : ℝ},
+                0 < T →
+                  ∀ (a : ℝ) (F : SquareIce.InfiniteVolume.Axis → SquareIce.FullPlaneWalk.BoundedObservable)
+                    (start : SquareIce.InfiniteVolume.Lattice) {q : NNReal},
+                    0 < q →
+                      (∀ (i : SquareIce.InfiniteVolume.Axis),
+                          MeasureTheory.Integrable
+                            (fun ω =>
+                              SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue
+                                a T i (F i) ω start q)
+                            D.π) →
+                        ∫ (ω : SquareIce.Environment),
+                            SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl
+                              u H T a F ω start q ∂D.π =
+                          SquareIce.FullPlaneWalk.ChangingFieldWhittPlanarIntervalSup.annealedRealPathPlanarSquaredJumpIntervalSup
+                              D u H T a start q +
+                            ∑ i,
+                              ∫ (ω : SquareIce.Environment),
+                                SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue
+                                  a T i (F i) ω start q ∂D.π
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.integral_quenchedNormalizedPlanarIntervalCurrentResidueControl_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl_le : ∀
+  {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ {H : ℝ → WithLp 2 (ℝ × ℝ)},
+            Continuous H →
+              ∀ {T : ℝ},
+                0 < T →
+                  ∀ (a : ℝ) (F : SquareIce.InfiniteVolume.Axis → SquareIce.FullPlaneWalk.BoundedObservable)
+                    (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {q : NNReal},
+                    0 < q →
+                      SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl
+                          u H T a F ω start q ≤
+                        √(2 *
+                              (SquareIce.FullPlaneWalk.fullPlaneQuenchedCorrectedFourthJumpMoment u ω start (T * ↑q) /
+                                a ^ 4)) +
+                          ∑ i,
+                            SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope
+                              a T i (F i) ω start q
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.annealedNormalizedPlanarIntervalCurrentResidueControl_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ {H : ℝ → WithLp 2 (ℝ × ℝ)},
+            Continuous H →
+              ∀ {T : ℝ},
+                0 < T →
+                  ∀ (a : ℝ) (F : SquareIce.InfiniteVolume.Axis → SquareIce.FullPlaneWalk.BoundedObservable)
+                    (start : SquareIce.InfiniteVolume.Lattice) {q : NNReal},
+                    0 < q →
+                      (∀ (i : SquareIce.InfiniteVolume.Axis),
+                          MeasureTheory.Integrable
+                            (fun ω =>
+                              SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue
+                                a T i (F i) ω start q)
+                            D.π) →
+                        (∀ (i : SquareIce.InfiniteVolume.Axis),
+                            MeasureTheory.Integrable
+                              (fun ω =>
+                                SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope
+                                  a T i (F i) ω start q)
+                              D.π) →
+                          ∫ (ω : SquareIce.Environment),
+                              SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl
+                                u H T a F ω start q ∂D.π ≤
+                            √(2 *
+                                  (SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D u start
+                                      (T * ↑q) /
+                                    a ^ 4)) +
+                              ∑ i,
+                                ∫ (ω : SquareIce.Environment),
+                                  SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope
+                                    a T i (F i) ω start q ∂D.π
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.annealedNormalizedPlanarIntervalCurrentResidueControl_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.summable_annealedCurrentResidueBothAxes_of_summable_envelope : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (F : SquareIce.InfiniteVolume.Axis → SquareIce.FullPlaneWalk.BoundedObservable) (T a : ℕ → ℝ),
+  (∀ (n : ℕ), 0 < T n) →
+    ∀ (start : SquareIce.InfiniteVolume.Lattice) {q : NNReal},
+      0 < q →
+        (∀ (n : ℕ) (i : SquareIce.InfiniteVolume.Axis),
+            MeasureTheory.Integrable
+              (fun ω =>
+                SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue
+                  (a n) (T n) i (F i) ω start q)
+              D.π) →
+          (∀ (n : ℕ) (i : SquareIce.InfiniteVolume.Axis),
+              MeasureTheory.Integrable
+                (fun ω =>
+                  SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope (a n)
+                    (T n) i (F i) ω start q)
+                D.π) →
+            (Summable fun n =>
+                ∑ i,
+                  ∫ (ω : SquareIce.Environment),
+                    SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope (a n)
+                      (T n) i (F i) ω start q ∂D.π) →
+              Summable fun n =>
+                ∫ (ω : SquareIce.Environment),
+                  SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidueBothAxes
+                    (a n) (T n) F ω start q ∂D.π
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.summable_annealedCurrentResidueBothAxes_of_summable_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.ae_tendsto_quenchedNormalizedPlanarIntervalCurrentResidueControl : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (U : ℕ → SquareIce.Environment → WithLp 2 (ℝ × ℝ)) (B : ℕ → ℝ)
+  (H : ℕ → ℝ → WithLp 2 (ℝ × ℝ)) (T a : ℕ → ℝ)
+  (F : SquareIce.InfiniteVolume.Axis → SquareIce.FullPlaneWalk.BoundedObservable),
+  (∀ (n : ℕ), Measurable (U n)) →
+    (∀ (n : ℕ), 0 ≤ B n) →
+      (∀ (n : ℕ) (ω : SquareIce.Environment), ‖U n ω‖ ≤ B n) →
+        (∀ (n : ℕ), 0 < T n) →
+          (∀ (n : ℕ), Continuous (H n)) →
+            ∀ (start : SquareIce.InfiniteVolume.Lattice) {q : NNReal},
+              0 < q →
+                (∀ (n : ℕ) (i : SquareIce.InfiniteVolume.Axis),
+                    MeasureTheory.Integrable
+                      (fun ω =>
+                        SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue
+                          (a n) (T n) i (F i) ω start q)
+                      D.π) →
+                  (Summable fun n =>
+                      ∫ (ω : SquareIce.Environment),
+                        SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidueBothAxes
+                          (a n) (T n) F ω start q ∂D.π) →
+                    (Summable fun n =>
+                        SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D (U n) start (T n * ↑q) /
+                          a n ^ 4) →
+                      ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+                        Filter.Tendsto
+                          (fun n =>
+                            SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl
+                              (U n) (H n) (T n) (a n) F ω start q)
+                          Filter.atTop (nhds 0)
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.ae_tendsto_quenchedNormalizedPlanarIntervalCurrentResidueControl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.ae_tendsto_quenchedNormalizedPlanarIntervalCurrentResidueControl_of_envelope : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (U : ℕ → SquareIce.Environment → WithLp 2 (ℝ × ℝ)) (B : ℕ → ℝ)
+  (H : ℕ → ℝ → WithLp 2 (ℝ × ℝ)) (T a : ℕ → ℝ)
+  (F : SquareIce.InfiniteVolume.Axis → SquareIce.FullPlaneWalk.BoundedObservable),
+  (∀ (n : ℕ), Measurable (U n)) →
+    (∀ (n : ℕ), 0 ≤ B n) →
+      (∀ (n : ℕ) (ω : SquareIce.Environment), ‖U n ω‖ ≤ B n) →
+        (∀ (n : ℕ), 0 < T n) →
+          (∀ (n : ℕ), Continuous (H n)) →
+            ∀ (start : SquareIce.InfiniteVolume.Lattice) {q : NNReal},
+              0 < q →
+                (∀ (n : ℕ) (i : SquareIce.InfiniteVolume.Axis),
+                    MeasureTheory.Integrable
+                      (fun ω =>
+                        SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue
+                          (a n) (T n) i (F i) ω start q)
+                      D.π) →
+                  (∀ (n : ℕ) (i : SquareIce.InfiniteVolume.Axis),
+                      MeasureTheory.Integrable
+                        (fun ω =>
+                          SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope
+                            (a n) (T n) i (F i) ω start q)
+                        D.π) →
+                    (Summable fun n =>
+                        ∑ i,
+                          ∫ (ω : SquareIce.Environment),
+                            SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope
+                              (a n) (T n) i (F i) ω start q ∂D.π) →
+                      (Summable fun n =>
+                          SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D (U n) start (T n * ↑q) /
+                            a n ^ 4) →
+                        ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+                          Filter.Tendsto
+                            (fun n =>
+                              SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedNormalizedPlanarIntervalCurrentResidueControl
+                                (U n) (H n) (T n) (a n) F ω start q)
+                            Filter.atTop (nhds 0)
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.ae_tendsto_quenchedNormalizedPlanarIntervalCurrentResidueControl_of_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.zeroObservableResidueFamily : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.zeroObservableResidueFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.physicalRawHorizon_two_one : SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.physicalRawHorizon
+    2 1 =
+  2
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.physicalRawHorizon_two_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.quenchedIntegratedNormalizedCurrentResidueBothAxes_zero_normalization : ∀
+  (T : ℝ) (F : SquareIce.InfiniteVolume.Axis → SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (q : NNReal),
+  SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidueBothAxes 0 T F
+      ω start q =
+    0
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.quenchedIntegratedNormalizedCurrentResidueBothAxes_zero_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.zeroObservable_dyadic_current_residue_le : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.quenchedIntegratedNormalizedCurrentResidue 2 2 0
+      SquareIce.FullPlaneWalk.PhysicalCurrentResidueIntegratedControlClient.residueControlZeroObservable ω start 1 ≤
+    (2 ^ 2)⁻¹ *
+      (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap 0
+            SquareIce.FullPlaneWalk.PhysicalCurrentResidueIntegratedControlClient.residueControlZeroObservable ω start +
+          5 +
+        2 *
+          √((2 *
+                  SquareIce.FullPlaneWalk.PhysicalSecondMomentEnvelope.correctedCoordinateSecondMomentEnvelope 0
+                    SquareIce.FullPlaneWalk.PhysicalCurrentResidueIntegratedControlClient.residueControlZeroObservable ω
+                    start 2 +
+                2 * 5) *
+              5))
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.zeroObservable_dyadic_current_residue_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.zeroObservable_dyadic_envelope_pos : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice),
+  0 <
+    SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope 2 2 i
+      SquareIce.FullPlaneWalk.PhysicalCurrentResidueIntegratedControlClient.residueControlZeroObservable ω start 1
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.zeroObservable_dyadic_envelope_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.zeroObservable_dyadic_both_axis_envelope_pos : ∀
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice),
+  0 <
+    ∑ i,
+      SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridge.normalizedCurrentResidueEnvelope 2 2 i
+        (SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.zeroObservableResidueFamily i) ω start 1
+'SquareIce.FullPlaneWalk.NormalizedPlanarCurrentResidueBridgeClient.zeroObservable_dyadic_both_axis_envelope_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
