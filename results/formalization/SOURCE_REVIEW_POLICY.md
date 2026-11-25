@@ -162,3 +162,32 @@ and the specific next faithful native lemma and its acceptance check.
 A solution direction being accepted by the coordinator does not change the
 proof status of `thm:main`, `MainMomentStatement`, conditional QIP or literal
 `qip`.
+
+## Wave 83 fresh search and inspection-only candidates
+
+Before the next board, three Ceramic searches on the missing bracket/cadlag
+and square-ice-limit mechanisms returned no hits. Three broader Linkup
+searches then found current candidate stochastic-process sources. These were
+actual source reads, not repository-title substitutions. No new usable
+six-vertex/DKKLM limit formalization was located; that failed search is not
+negative existence evidence.
+
+The durable receipt is [WAVE83_SOURCES.md](WAVE83_SOURCES.md), with exact
+selected-file hashes under `.scratch/public-review/wave83/files/`. It records
+`formal-applied-math/formal-mathfin` at commit
+`cbe842dda1e71fd7173f3325971796686dbf7feb` (Lean 4.35.0, Apache 2.0) for
+bounded-time drift/Itô modification and quadratic-sum mechanisms, and
+`scottnarmstrong/MarkovProcess` at commit
+`2486404169c10c774164626503aba4ed7c1f0da5` (Lean 4.35.0, Apache 2.0) for the
+complete finite-NNreal dyadic-stopping-ceiling argument. The exact stopping
+body is read, not merely a README claim. Both sources remain **inspection
+only** until native compatibility and a new theorem are established separately.
+No all-real-time normalized bracket, class-DL or tightness conclusion follows
+from their broad subject labels.
+
+Unchanged `chenle02/LeanLevy` at the previously reviewed commit
+`7e73fd9b23ad52956ec2756a815889a783131ce4` is not relabelled as new evidence.
+The failed Wiener direction from `smwvqqtfn` is not restarted unchanged. Every
+subsequent port requires full native `#print axioms`, source attribution and
+root gate; no foreign dependency, artifact or unproved physical statement is
+permitted.

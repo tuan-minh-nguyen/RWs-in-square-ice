@@ -343,3 +343,13 @@ there was no special licence dependency override or root load. The modern
 foreign packages remain text examples whose definitions and proof style
 requires an actual faithful translation effort. No improved ETA or completion
 claim follows mechanically from these sources.
+
+## Next-wave inspection-only receipts
+
+The fresh bounded-stopping/modification search is recorded in
+[WAVE83_SOURCES.md](WAVE83_SOURCES.md). It pins `formal-mathfin` to
+`cbe842dda1e71fd7173f3325971796686dbf7feb` and `MarkovProcess` to
+`2486404169c10c774164626503aba4ed7c1f0da5`, both Lean 4.35.0/Apache 2.0,
+with selected source hashes and exact mechanism limitations. These are
+candidate arguments for new native stopping and finite-horizon constructions,
+not additional cited square-ice inputs or completed proofs.

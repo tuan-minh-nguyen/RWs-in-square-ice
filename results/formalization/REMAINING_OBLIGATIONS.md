@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **785 local modules / 581 registered audits / 714
-aggregate imports / 977 artifacts**. The complete combined scan uses only
+Current verified root: **793 local modules / 588 registered audits / 722
+aggregate imports / 985 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,7 +21,8 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
-- `WAVE81.md`, the eight newly accepted native mechanisms and proof boundary;
+- `WAVE82.md`, the seven most recently accepted native mechanisms and proof
+  boundary, following `WAVE81.md`;
 - `PUBLIC_REUSE_PLAYBOOK.md`, source-level mechanism surveys. That document is
   a *review map*, not a list of missing assumptions to add.
 
@@ -62,6 +63,13 @@ Reusing them avoids the recurring error of re-proving them under a new name.
 | `FiniteGridMeshUniformStoppedIncrement` | A specified finite-grid spatial hitting time has exact clock energy `(2δ)^2 + 2δ`; a full stopped increment has a second-moment bound uniformly for bounded observables, with no grid-cardinality factor. This is not a supremum over all stopping times or an Aldous theorem. |
 | `RaySpinkaAdaptiveOriginalFullOutput` | The finite original-diamond full first-height law has an exact independent uniform product formulation, including all fallback duplicates. It is not global nested Ray--Spinka mixing or coordinate independence. |
 | `SingularSheetRawConvolution` and norm-closure/raw action bridge | Every raw `L²` vector has an absolutely convergent untruncated pointwise two-index reciprocal-sheet convolution formula. This closes the pointwise raw representation gap, not raw-to-phase norm approximation, general Mikhlin or CCW. |
+| `FiniteGridLenglartStoppedIncrement` | A true discrete stopped-window Lenglart inequality for ordered bounded ℕ stopping times, with process and normalized-grid corollaries. This is not continuous-time Aldous/tightness or a bracket limit. |
+| `ContinuousCorrectedStoppedFourth` | A common integrable terminal Poisson/corrector/drift majorant, explicit stopped fourth-moment bound and fourth/square UI indexed exactly by bounded countable-range natural stopping times. No arbitrary real stopping times, all-time UI or class-DL conclusion is claimed. |
+| `RawWalkFirstExit` | Exact finite/top exit fibres, strict prior insideness and unit overshoot into an enlarged ball, with measurable realized-count bounded events. No finite-hitting probability or Brownian comparison is proved. |
+| `RaySpinkaOriginalSampledHeightMarginal` | The literal full stitched height is the second sampled height everywhere; the output and adaptive-splice first-height PMF are the unchanged sampled pushforward. No joint-product or nested/infinite-volume law follows. |
+| `SingularReciprocalAllWeak11` | On integer/counting L¹, the raw reciprocal series is exactly the radius-1/2 CZ value and has the same literal weak-(1,1) bound on the whole MemLp domain. This does not supply strong L¹→L¹, phase transference or a singular-sawtooth norm limit. |
+| `SixVertexWindingDictionary` | On every even nonzero torus, literal unit-weight vertical half-filling counts horizontal zero winding, via the real ice/row/Fin dictionary; balanced cardinality follows separately by transposition. This is not both-winding or a limiting Gibbs law. |
+| `RegularFejerRawApproximation` and `FejerCircle` | Smooth one-period kernels have explicit finite Fejér means, exact zero mode, true second-derivative error and a complete nonzero-frequency ℓ¹ error limit. It remains one-dimensional and does not apply to the discontinuous sawtooth or TwoIndex phase closure. |
 | Exact torus/full-plane Green--Kubo identities and deterministic Tauberian assembly | Their scopes must be checked at the chosen model. They do not supply the small-mass physical response or cell statistics. |
 
 ## 2. Dependency outline for the actual proof
@@ -148,7 +156,8 @@ stationary law, conditional signs or radius tails in unnamed assumptions.
 
 ### O2 — Multiplier/symbol machinery and augmented-action transference
 
-**Status: partial; the pointwise raw singular convolution is now done.**
+**Status: partial; exact raw pointwise/restricted weak-endpoint and smooth
+Fejér mechanisms are now done, but augmented phase transference is open.**
 
 Required: use the actual nonperiodic square-ice symbols, band decompositions,
 mass regularity and augmented translation action with the right raw/phase
@@ -304,7 +313,8 @@ all other sides honestly retained. Each is part of O4, not its completion.
 
 ### O5 — Actual continuous-natural predictable covariation and normalized convergence
 
-**Status: finite-grid and martingale infrastructure exists; all-real-time bracket
+**Status: discrete Lenglart and bounded countable-stopping fourth/UI estimates
+now join the finite-grid martingale infrastructure; the all-real-time bracket
 is open.**
 
 Exact required object: `B` in
@@ -423,10 +433,10 @@ Needed separate ingredients:
 - a growing spatial ball bound for the actual corrector, based on cell moments
   and a union inequality of the right spatial cardinality. The paper’s
   `qspmax` localization is not a maximum of the bounded observable family;
-- first-exit probability from each ball: prove the raw walker displacement
-  containment of the position immediately after exit, and compare against a
-  Brownian escape probability or an established upper bound on it, with
-  consistent scaling;
+- first-exit probability from each ball: use the new exact raw displacement/
+  walk-state containment at first exit and the realized-count bounded event to
+  compare against a Brownian escape probability or an established upper bound,
+  with consistent scaling. The containment alone proves no escape probability;
 - finally substitute this exit/corrector estimate in the native J1 corrector
   removal theorem and give the corrected versus raw `J₁` path connections with
   endpoint/collision continuity.

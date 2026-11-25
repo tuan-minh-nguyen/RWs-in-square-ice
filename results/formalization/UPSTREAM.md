@@ -145,3 +145,32 @@ results. No `sorry`, `admit`, custom axiom, unsafe shortcut, upstream challenge
 statement, or unproved independent-shell/Gibbs replacement is accepted.
 Accepted and integrated modules appear in the separate wave ledgers and build
 logs; this source inventory alone is not a proof claim.
+
+## Wave 82 source-level native adaptations
+
+- `facebookresearch/atlas-lean`, commit
+  `47c3de095f794cbbc4a749c1cacedb091bee7fe2`, upstream Lean 4.36.0. The
+  stopped-window Lenglart proof in `Probability/FiniteGridLenglartStoppedIncrement.lean`
+  adapts the complete relevant private mechanism from
+  `MathlibExt/Probability/Martingale/MartingaleTightness.lean`.
+  `SquareIce/LICENSE-ATLAS` retains the full opening ML-use notice and Apache
+  2.0 licence. The source header and `THIRD_PARTY_NOTICES.md` retain the Meta
+  attribution and compatibility changes. No upstream artifact is imported.
+- `zijie123123/PottsDiscontinuity-lean`, commit
+  `435fb57856860eda7a65c8fec9e5fb29eff2b46b`, upstream Lean 4.35.0-rc3,
+  Apache 2.0. The literal rowUp, absUp and restricted partition definitions
+  used by `SixVertexWindingDictionary.lean` are natively companion-defined,
+  with the complete unit-weight winding proof elaborated here.
+  `SquareIce/LICENSE-POTTS_DISCONTINUITY` retains the licence.
+- `Cimino10/FejerProject`, commit
+  `339e782c23aa9e831d11036d601e945fed5e18f8`, upstream Lean 4.34.0-rc2 and
+  Mathlib `85e3a25e006c35636f0e53b0e9296caca2685bc0`, Apache 2.0.
+  `Analysis/FejerCircle.lean` is the selected complete source, byte-identical,
+  re-elaborated on the pinned Lean 4.33.1/Mathlib environment. The source keeps
+  Nicholas Cimino's notice and `SquareIce/LICENSE-FEJER_PROJECT` is the verbatim
+  licence. `RegularFejerRawApproximation.lean` is the native regular-periodic
+  kernel application, not an external singular-Mikhlin theorem.
+
+These three adaptations also have per-member retained source bodies and hashes
+in the `.ultramath/smwvqqtfn` review workspaces. Complete co-elaboration is
+under our Lean 4.33.1/Mathlib pins, not those of the upstream repositories.

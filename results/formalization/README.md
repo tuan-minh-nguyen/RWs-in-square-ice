@@ -278,19 +278,18 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 785 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 793 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **581** registered audit files passed, with **9,706** permitted axiom groups,
+All **588** registered audit files passed, with **9,857** permitted axiom groups,
 **43 axiom-free declarations**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_785.log` and
-`verification/run-785.log`. See [WAVE81.md](WAVE81.md), [WAVE80.md](WAVE80.md),
-[WAVE79.md](WAVE79.md) and the preceding checkpoints for the integration history.
-The eight new Wave 81 sources and aggregate were freshly elaborated; unchanged
+`Quot.sound`. The retained logs are `BUILD_793.log` and
+`verification/run-793.log`. See [WAVE82.md](WAVE82.md), [WAVE81.md](WAVE81.md),
+[WAVE80.md](WAVE80.md) and the preceding checkpoints for the integration history.
+The eight new Wave 82 sources and aggregate were freshly elaborated; unchanged
 baseline modules reused verified cache. No from-empty-cache rebuild is claimed.
-The verifier accepts `--jobs N`; the complete two-worker timing is retained in
-`run-785.log`. Its matched two-worker controlled benchmark remains in
-[PERFORMANCE_AUDIT_JOBS.md](PERFORMANCE_AUDIT_JOBS.md). The root has 714 aggregate
-imports, 977 artifacts and 566 integrated probes. Main probabilistic inputs
+The verifier accepts `--jobs N`; its two-worker controlled benchmark remains in
+[PERFORMANCE_AUDIT_JOBS.md](PERFORMANCE_AUDIT_JOBS.md). The root has 722 aggregate
+imports, 985 artifacts and 640 integrated probes. Main probabilistic inputs
 remain undischarged.
 
 An actual full-plane quenched skeleton and annealed joint law now exist for any
@@ -300,7 +299,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_785.log` and `verification/run-785.log`.
+checks are `BUILD_793.log` and `verification/run-793.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

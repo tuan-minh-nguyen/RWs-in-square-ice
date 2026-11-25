@@ -725,3 +725,13 @@ import SquareIce.Probability.FiniteGridMeshUniformStoppedIncrement
 import SquareIce.Analysis.FiniteCellNormalizedFluxRateDerivative
 import SquareIce.Probability.RaySpinkaAdaptiveOriginalFullOutput
 import SquareIce.Analysis.SingularSheetRawConvolution
+
+-- Wave 82: seven accepted bounded directions, including both Fejér modules.
+import SquareIce.Probability.FiniteGridLenglartStoppedIncrement
+import SquareIce.Probability.RaySpinkaOriginalSampledHeightMarginal
+import SquareIce.Probability.RawWalkFirstExit
+import SquareIce.InfiniteVolume.SingularReciprocalAllWeak11
+import SquareIce.Probability.ContinuousCorrectedStoppedFourth
+import SquareIce.SixVertexWindingDictionary
+import SquareIce.Analysis.FejerCircle
+import SquareIce.Analysis.RegularFejerRawApproximation

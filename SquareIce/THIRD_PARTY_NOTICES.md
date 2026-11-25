@@ -81,3 +81,44 @@ declaration was integrated to prove the missing J1 Borel identification, discret
 Mikhlin multiplier or augmented transference theorem, and no foreign artifact
 was used. Exact hashes and native/inspection distinctions are in
 `results/formalization/QIP_PUBLIC_SOURCES.md` and `WAVE79.md`.
+
+# Wave 82 discrete-Lenglart source-level adaptation
+
+`Probability/FiniteGridLenglartStoppedIncrement.lean` adapts the conditional-
+expectation product identity, predictable indicator Itô isometry, truncation
+arithmetic and stopped-window inequality from
+`MathlibExt/Probability/Martingale/MartingaleTightness.lean` in
+<https://github.com/facebookresearch/atlas-lean>, immutable commit
+`47c3de095f794cbbc4a749c1cacedb091bee7fe2`, upstream toolchain Lean 4.36.0.
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+The opening upstream ML-use restriction notice is retained verbatim at the
+start of `LICENSE-ATLAS`, followed by the complete Apache License 2.0. This
+adaptation is independently re-elaborated under the project's Lean 4.33.1 and
+Mathlib pin, renamed where needed, and specialized to the native square-ice
+predictable variation. The public process and normalized-path wrappers are
+new. No foreign compiled artifact or additional mathematical axiom is used.
+
+# Further Wave 82 source-level adaptations
+
+`SixVertexWindingDictionary.lean` carefully reuses the row-count, base-row
+restriction and restricted partition definitions from
+`PottsDiscontinuity/SixVertex/Defs.lean` in
+<https://github.com/zijie123123/PottsDiscontinuity-lean>, immutable commit
+`435fb57856860eda7a65c8fec9e5fb29eff2b46b`, upstream Lean 4.35.0-rc3,
+Apache 2.0. `LICENSE-POTTS_DISCONTINUITY` is the verbatim upstream licence.
+The source all-NeZero configuration/ice/winding equivalence and cardinality
+proofs are re-elaborated natively; no external transfer, trace or conditional
+sign theorem is used. Vertical half-filling is kept distinct from the native
+balanced constraint. The complete source-level adaptation record is the m8
+package under the private `smwvqqtfn` review tree.
+
+`Analysis/FejerCircle.lean` is a byte-for-byte native source co-elaboration of
+`FejerProject/Fejer.lean` from <https://github.com/Cimino10/FejerProject>,
+immutable commit `339e782c23aa9e831d11036d601e945fed5e18f8`, upstream Lean
+4.34.0-rc2. Copyright (c) 2026 Nicholas Cimino. All rights reserved; it is
+carried in the source header, with the verbatim Apache 2.0 licence in
+`LICENSE-FEJER_PROJECT`. No source bytes or foreign compiled artifacts are
+imported. This file is built natively under root Lean 4.33.1 and Mathlib.
+`Analysis/RegularFejerRawApproximation.lean` supplies the square-ice periodic
+kernel/tail application and keeps the smoothness and dimension restrictions
+explicit.

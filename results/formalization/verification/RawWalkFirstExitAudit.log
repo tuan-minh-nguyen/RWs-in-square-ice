@@ -1,0 +1,71 @@
+rawFirstExit : ℝ → InfiniteVolume.Lattice → (ℕ → Choice) → WithTop ℕ
+'SquareIce.FullPlaneWalk.rawFirstExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+rawFirstExit_eq_coe_iff : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) (C : ℕ → Choice) (k : ℕ),
+  rawFirstExit a start C = ↑k ↔
+    a ≤ ‖euclideanEmbed (displacement start C k)‖ ∧ ∀ j < k, ‖euclideanEmbed (displacement start C j)‖ < a
+'SquareIce.FullPlaneWalk.rawFirstExit_eq_coe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+rawFirstExit_eq_top_iff : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) (C : ℕ → Choice),
+  rawFirstExit a start C = ⊤ ↔ ∀ (k : ℕ), ‖euclideanEmbed (displacement start C k)‖ < a
+'SquareIce.FullPlaneWalk.rawFirstExit_eq_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@norm_rawDisplacement_firstExit_lt_add_one : ∀ {a : ℝ},
+  0 < a →
+    ∀ {start : InfiniteVolume.Lattice} {C : ℕ → Choice} {k : ℕ},
+      rawFirstExit a start C = ↑k →
+        a ≤ ‖euclideanEmbed (displacement start C k)‖ ∧ ‖euclideanEmbed (displacement start C k)‖ < a + 1
+'SquareIce.FullPlaneWalk.norm_rawDisplacement_firstExit_lt_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rawFirstExit_walkState_mem_enlargedBall : ∀ {a : ℝ},
+  0 < a →
+    ∀ {start : InfiniteVolume.Lattice} {C : ℕ → Choice} {k : ℕ},
+      rawFirstExit a start C = ↑k → euclideanEmbed (walkState start C k) ∈ Metric.ball (euclideanEmbed start) (a + 1)
+'SquareIce.FullPlaneWalk.rawFirstExit_walkState_mem_enlargedBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@dist_walkState_start_lt_of_lt_rawFirstExit : ∀ {a : ℝ} {start : InfiniteVolume.Lattice} {C : ℕ → Choice} {k j : ℕ},
+  rawFirstExit a start C = ↑k → j < k → dist (euclideanEmbed (walkState start C j)) (euclideanEmbed start) < a
+'SquareIce.FullPlaneWalk.dist_walkState_start_lt_of_lt_rawFirstExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@le_dist_walkState_start_rawFirstExit : ∀ {a : ℝ} {start : InfiniteVolume.Lattice} {C : ℕ → Choice} {k : ℕ},
+  rawFirstExit a start C = ↑k → a ≤ dist (euclideanEmbed (walkState start C k)) (euclideanEmbed start)
+'SquareIce.FullPlaneWalk.le_dist_walkState_start_rawFirstExit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+measurable_rawFirstExit : ∀ (a : ℝ) (start : InfiniteVolume.Lattice), Measurable (rawFirstExit a start)
+'SquareIce.FullPlaneWalk.measurable_rawFirstExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+rawExitWithin : ℝ → InfiniteVolume.Lattice → ℕ → Set (ℕ → Choice)
+'SquareIce.FullPlaneWalk.rawExitWithin' depends on axioms: [propext, Classical.choice, Quot.sound]
+mem_rawExitWithin_iff : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) (n : ℕ) (C : ℕ → Choice),
+  C ∈ rawExitWithin a start n ↔ ∃ k, rawFirstExit a start C = ↑k ∧ k ≤ n
+'SquareIce.FullPlaneWalk.mem_rawExitWithin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+measurableSet_rawExitWithin : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) (n : ℕ),
+  MeasurableSet (rawExitWithin a start n)
+'SquareIce.FullPlaneWalk.measurableSet_rawExitWithin' depends on axioms: [propext, Classical.choice, Quot.sound]
+rawExitWithin_mono : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) {m n : ℕ},
+  m ≤ n → rawExitWithin a start m ⊆ rawExitWithin a start n
+'SquareIce.FullPlaneWalk.rawExitWithin_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+realizedRawExitEvent : ℝ → InfiniteVolume.Lattice → ℝ≥0 → Set (RateTwoClockSpace × (ℕ → Choice))
+'SquareIce.FullPlaneWalk.realizedRawExitEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+mem_realizedRawExitEvent_iff : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) (t : ℝ≥0)
+  (z : RateTwoClockSpace × (ℕ → Choice)),
+  z ∈ realizedRawExitEvent a start t ↔
+    ∃ k ≤ ClockBridge.realizedCount z.1 t, a ≤ ‖euclideanEmbed (displacement start z.2 k)‖
+'SquareIce.FullPlaneWalk.mem_realizedRawExitEvent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+measurableSet_realizedRawExitEvent : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) (t : ℝ≥0),
+  MeasurableSet (realizedRawExitEvent a start t)
+'SquareIce.FullPlaneWalk.measurableSet_realizedRawExitEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+realizedRawExitEvent_mono : ∀ (a : ℝ) (start : InfiniteVolume.Lattice) {s t : ℝ≥0},
+  s ≤ t → realizedRawExitEvent a start s ⊆ realizedRawExitEvent a start t
+'SquareIce.FullPlaneWalk.realizedRawExitEvent_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_realizedFirstExit_walkState_mem_enlargedBall : ∀ {a : ℝ},
+  0 < a →
+    ∀ {start : InfiniteVolume.Lattice} {t : ℝ≥0} {z : RateTwoClockSpace × (ℕ → Choice)},
+      z ∈ realizedRawExitEvent a start t →
+        ∃ k,
+          rawFirstExit a start z.2 = ↑k ∧
+            k ≤ ClockBridge.realizedCount z.1 t ∧
+              euclideanEmbed (walkState start z.2 k) ∈ Metric.ball (euclideanEmbed start) (a + 1)
+'SquareIce.FullPlaneWalk.exists_realizedFirstExit_walkState_mem_enlargedBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

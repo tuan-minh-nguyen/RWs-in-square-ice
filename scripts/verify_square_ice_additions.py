@@ -645,6 +645,13 @@ AUDITS = [
     "FiniteCellNormalizedFluxRateDerivativeAudit.lean",
     "OriginalFullOutputAudit.lean",
     "SingularSheetRawConvolutionAudit.lean",
+    "FiniteGridLenglartStoppedIncrementAudit.lean",
+    "OriginalSampledHeightMarginalAudit.lean",
+    "RawWalkFirstExitAudit.lean",
+    "SingularReciprocalAllWeak11Audit.lean",
+    "ContinuousCorrectedStoppedFourthAudit.lean",
+    "SixVertexWindingDictionaryAudit.lean",
+    "RegularFejerRawApproximationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

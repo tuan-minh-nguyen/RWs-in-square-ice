@@ -401,3 +401,30 @@ the all-input raw `L²` singular convolution is not phase/CCW transfer. Literal
 `qip`, conditional QIP and `MainMomentStatement` remain unproved. The precise
 obligations and permitted external-input domains are itemized in
 `REMAINING_OBLIGATIONS.md`.
+
+## Wave 82 boundary update
+
+The discrete Lenglart theorem retains ordered *bounded ℕ stopping times* and
+the bracket-exceedance event; its process and normalized-grid forms are not
+continuous-time Aldous or a bracket-normalization theorem. The stopped fourth
+moment and square-UI results use a single terminal rate-two Poisson majorant
+and the explicit bounded countable-valued natural-stopping subtype. This is
+not general class DL, arbitrary real optional stopping or acceleration-uniform
+UI/path tightness.
+
+The literal raw first exit has threshold attainment, strict prior insideness,
+unit overshoot and a measurable realized-count event. No a.s. hitting or
+Brownian escape comparison is supplied. The original-diamond full stitched
+height is now literally the second sampled height and the corresponding PMF
+is unchanged, but the joint product law/global coupling still does not follow.
+The finite six-vertex dictionary connects unit vertical half-filling to
+horizontal zero winding exactly on even nonzero tori; balancedness remains a
+separate transpose identity, not the complete Gibbs-limit input.
+
+The one-dimensional reciprocal endpoint is now a literal all-input counting-
+measure weak-(1,1) result. The smooth regular Fejér sequence has exact
+coefficients and second derivative and tends to the native kernel in ℓ¹,
+but does not apply to the sawtooth or TwoIndex/action closure. Consequently
+the physical small-mass response and normalized bracket remain the two major
+native gates, with changing-cell statistics and full tightness still open.
+The exact root checkpoint is `BUILD_793.log` plus `verification/run-793.log`.

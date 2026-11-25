@@ -1,0 +1,13 @@
+import SquareIce.InfiniteVolume.SingularReciprocalAllWeak11
+
+#check @DiscreteMikhlin.rawReciprocalConvolution
+#check @DiscreteMikhlin.summable_rawReciprocalConvolution_terms
+#check @DiscreteMikhlin.czOperator_half_eq_rawReciprocalConvolution
+#check @DiscreteMikhlin.czOperator_half_hasWeakType
+#check @DiscreteMikhlin.rawReciprocalConvolution_hasWeakType
+
+#print axioms DiscreteMikhlin.rawReciprocalConvolution
+#print axioms DiscreteMikhlin.summable_rawReciprocalConvolution_terms
+#print axioms DiscreteMikhlin.czOperator_half_eq_rawReciprocalConvolution
+#print axioms DiscreteMikhlin.czOperator_half_hasWeakType
+#print axioms DiscreteMikhlin.rawReciprocalConvolution_hasWeakType

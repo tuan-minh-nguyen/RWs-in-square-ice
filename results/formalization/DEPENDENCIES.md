@@ -747,3 +747,43 @@ response gate and both leading moment bounds **remain open**. Source positivity,
 cell-scale statistics and response-logarithm estimates do not follow from a
 fixed-cell coarse-ratio derivative. Read [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md)
 for precise native work orders and the external-input separation.
+
+**Status correction after Wave 82.** Seven accepted `smwvqqtfn` fragments in
+eight source modules are integrated: **793 modules / 588 audits / 722 aggregate
+imports**, **74 principal audited declarations**, **9,857 permitted axiom
+groups**, **43 axiom-free declarations**, **640 integrated probes**, and **985
+artifacts**. The Wiener obstruction direction ended without a solution and
+was not credited.
+
+`FiniteGridLenglartStoppedIncrement` has a genuinely random bounded ordered-
+stopping-pair inequality with a predictable conditional-square truncation,
+actual-grid process and normalized corollaries. `ContinuousCorrectedStoppedFourth`
+gives an exact fixed-horizon fourth-moment bound and fourth/square UI on the
+explicit bounded countable-valued stopping subtype. These remain bounded
+mechanisms: the common predictable bracket, all-real-time optional sampling,
+scale-uniform UI, class DL and tightness are open.
+
+`RawWalkFirstExit` proves finite/top characterizations, strict earlier
+insideness, threshold attainment and one-unit overshoot in the actual Euclidean
+walk geometry, plus realized-count bounded event measurability. A.s. hitting,
+an arrival-time optional exit and Brownian escape probabilities remain separate.
+`RaySpinkaOriginalSampledHeightMarginal` identifies the complete stitched height
+with the second donor, hence the exact unchanged output/first-height PMF;
+the joint coupling need not be a product and infinite-volume mixing does not
+follow. `SixVertexWindingDictionary` gives the exact even-torus unit-weight
+half-row/horizontal-zero-winding dictionary. Balancedness follows separately
+by transposition; it is not equated with vertical half filling or a Gibbs limit.
+
+`SingularReciprocalAllWeak11` identifies the radius-1/2 CZ action with the
+unconditional raw tsum for all counting-measure L¹ inputs and proves the original
+weak-(1,1) bound on that domain. It does not prove a strong L¹ estimate or a
+2D/phase/singular-symbol target. `FejerCircle` and `RegularFejerRawApproximation`
+add the constructive constant-preserving Fejér mean, exact second derivative
+including zero mode, and a genuine smooth periodic one-frequency ℓ¹ error
+limit. It cannot be used for the discontinuous sawtooth or the TwoIndex phase
+operator without additional carrier-specific work.
+
+Complete member reproduction and full root registration/build/audit were rerun.
+The verified reference is [WAVE82.md](WAVE82.md), `BUILD_793.log` and
+`verification/run-793.log`; two Fejér linter warnings are disclosed there.
+Literal `qip`, conditional QIP and `MainMomentStatement` remain unproved.

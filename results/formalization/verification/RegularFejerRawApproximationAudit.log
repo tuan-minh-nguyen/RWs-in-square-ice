@@ -1,0 +1,88 @@
+SquareIce.Analysis.RegularFejer.fejerWeight : ℕ → ℤ → ℂ
+'SquareIce.Analysis.RegularFejer.fejerWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.RegularFejer.fejerLinePolynomial : (ℤ → ℂ) → ℕ → ℝ → ℂ
+'SquareIce.Analysis.RegularFejer.fejerLinePolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.RegularFejer.regularFejerSymbol : (ℝ → ℂ) → ℕ → ℝ → ℂ
+'SquareIce.Analysis.RegularFejer.regularFejerSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Analysis.RegularFejer.tendstoUniformly_regularFejerSymbol : ∀ {m : ℝ → ℂ},
+  Function.Periodic m 1 →
+    Continuous m → TendstoUniformly (fun N x => SquareIce.Analysis.RegularFejer.regularFejerSymbol m N x) m atTop
+'SquareIce.Analysis.RegularFejer.tendstoUniformly_regularFejerSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.RegularFejer.periodicKernel_regularFejerSymbol : ∀ {m : ℝ → ℂ},
+  Function.Periodic m 1 →
+    Continuous m →
+      ∀ (N : ℕ) (n : ℤ),
+        DiscreteMikhlin.periodicKernel (SquareIce.Analysis.RegularFejer.regularFejerSymbol m N) n =
+          SquareIce.Analysis.RegularFejer.fejerWeight N n * DiscreteMikhlin.periodicKernel m n
+'SquareIce.Analysis.RegularFejer.periodicKernel_regularFejerSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.RegularFejer.hasDerivAt_deriv_regularFejerSymbol : ∀ {m m₁ m₂ : ℝ → ℂ},
+  Function.Periodic m 1 →
+    Function.Periodic m₁ 1 →
+      (∀ (x : ℝ), HasDerivAt m (m₁ x) x) →
+        (∀ (x : ℝ), HasDerivAt m₁ (m₂ x) x) →
+          Continuous m₂ →
+            ∀ (N : ℕ) (x : ℝ),
+              HasDerivAt (deriv (SquareIce.Analysis.RegularFejer.regularFejerSymbol m N))
+                (SquareIce.Analysis.RegularFejer.regularFejerSymbol m₂ N x) x
+'SquareIce.Analysis.RegularFejer.hasDerivAt_deriv_regularFejerSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.RegularFejer.secondDerivativeL1Error : (ℝ → ℂ) → (ℝ → ℂ) → ℝ
+'SquareIce.Analysis.RegularFejer.secondDerivativeL1Error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Analysis.RegularFejer.tendsto_secondDerivativeL1Error_regularFejerSymbol : ∀ {m₁ m₂ : ℝ → ℂ},
+  Function.Periodic m₁ 1 →
+    (∀ (x : ℝ), HasDerivAt m₁ (m₂ x) x) →
+      Continuous m₂ →
+        Tendsto
+          (fun N =>
+            SquareIce.Analysis.RegularFejer.secondDerivativeL1Error
+              (SquareIce.Analysis.RegularFejer.regularFejerSymbol m₂ N) m₂)
+          atTop (𝓝 0)
+'SquareIce.Analysis.RegularFejer.tendsto_secondDerivativeL1Error_regularFejerSymbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.RegularFejer.regularFejerKernel : (ℝ → ℂ) → ℕ → ℤ → ℂ
+'SquareIce.Analysis.RegularFejer.regularFejerKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.RegularFejer.regularFejerKernel_zero : ∀ (m : ℝ → ℂ) (N : ℕ),
+  SquareIce.Analysis.RegularFejer.regularFejerKernel m N 0 = DiscreteMikhlin.periodicKernel m 0
+'SquareIce.Analysis.RegularFejer.regularFejerKernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.RegularFejer.summable_regularFejerKernel : ∀ (m : ℝ → ℂ) (N : ℕ),
+  Summable (SquareIce.Analysis.RegularFejer.regularFejerKernel m N)
+'SquareIce.Analysis.RegularFejer.summable_regularFejerKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.RegularFejer.quadraticFrequency : ℤ → ℝ
+'SquareIce.Analysis.RegularFejer.quadraticFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.RegularFejer.quadraticTail : ℝ
+'SquareIce.Analysis.RegularFejer.quadraticTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Analysis.RegularFejer.tsum_norm_regularFejerKernel_sub_le : ∀ {m m₁ m₂ : ℝ → ℂ},
+  Function.Periodic m 1 →
+    Function.Periodic m₁ 1 →
+      (∀ (x : ℝ), HasDerivAt m (m₁ x) x) →
+        (∀ (x : ℝ), HasDerivAt m₁ (m₂ x) x) →
+          Continuous m₂ →
+            ∀ (N : ℕ),
+              ∑' (n : ℤ),
+                  ‖SquareIce.Analysis.RegularFejer.regularFejerKernel m N n - DiscreteMikhlin.periodicKernel m n‖ ≤
+                SquareIce.Analysis.RegularFejer.secondDerivativeL1Error
+                    (SquareIce.Analysis.RegularFejer.regularFejerSymbol m₂ N) m₂ *
+                  SquareIce.Analysis.RegularFejer.quadraticTail
+'SquareIce.Analysis.RegularFejer.tsum_norm_regularFejerKernel_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.RegularFejer.tendsto_tsum_norm_regularFejerKernel_sub : ∀ {m m₁ m₂ : ℝ → ℂ},
+  Function.Periodic m 1 →
+    Function.Periodic m₁ 1 →
+      (∀ (x : ℝ), HasDerivAt m (m₁ x) x) →
+        (∀ (x : ℝ), HasDerivAt m₁ (m₂ x) x) →
+          Continuous m₂ →
+            Tendsto
+              (fun N =>
+                ∑' (n : ℤ),
+                  ‖SquareIce.Analysis.RegularFejer.regularFejerKernel m N n - DiscreteMikhlin.periodicKernel m n‖)
+              atTop (𝓝 0)
+'SquareIce.Analysis.RegularFejer.tendsto_tsum_norm_regularFejerKernel_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
