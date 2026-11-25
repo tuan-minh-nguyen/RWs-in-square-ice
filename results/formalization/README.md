@@ -156,23 +156,33 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **785 Lean files** and all
-**581 registered audits**, as recorded in [WAVE81.md](WAVE81.md). Audited
-declarations use only `propext`, `Classical.choice`, and `Quot.sound`. This is
-a verification claim about mathematical fragments and model interfaces, not a
-proof of the full paper. Eight new source modules and audits cover **34**
-declarations, with no new axiom-free ones.
+The latest **completed global pipeline** checked **945 Lean files** and all
+**675 registered audits**, with **2,124 unique integrated probes**,
+**12,821 permitted axiom groups** and **45 unique axiom-free declarations**.
+Declarations use only `propext`, `Classical.choice`, and `Quot.sound`. See
+[WAVE93.md](WAVE93.md), `BUILD_945.log` and `verification/run-945.log` for
+the measured gate; this is not a proof of the full paper.
 
-Wave 81 proves the exact actual scaled path's strong J1 measurability,
-including terminal arrivals, random finite-grid Hermitian positivity, the
-continuous-bracket Whitt jump hypothesis, genuine joined-cell vertex moments,
-cardinality-free stopped increments, finite-cell normalized-rate derivatives,
-full finite-diamond output laws, and every-input raw `L²` singular convolution.
-Physical logarithmic response, native focal-slit smallness, whole-time
-normalized predictable brackets, changing-cell statistics, terminal product
-uniform integrability, general multiplier transference, tightness and the main
-targets remain native work. Their bounded scopes are in [WAVE81.md](WAVE81.md).
-The faithful `qip`, conditional QIP and `MainMomentStatement` are not established.
+Wave 93 integrates thirteen modules and eight direct audits (169 new public
+declarations, each also probed through the aggregate). Six directions were
+accepted with bounded verdicts; directions D and E remain independent late
+artifacts, not accepted board solutions. The new mechanisms are the complete
+common-scale actual tiled residual, actual singleton-band height-edge/sign
+computations, whole-path fixed-split canonical-clock independence, literal
+physical occupation predictability plus normalized diagonal finite-grid law,
+a one-dimensional summable-Wiener norm obstruction and the exact full
+constant-stream coarse response. The late artifacts add continuous/raw exit
+topology and balanced charged/complementary moment comparisons.
+
+None of these supplies actual changing-cell scale statistics, the physical
+small-mass logarithmic response, complete natural product-covariation and
+correction negligibility, the intended DKKLM/Gibbs conditional sign law,
+corrector escape/tightness or final Whitt/FCLT assembly. The faithful `qip`,
+conditional QIP, `MainMomentStatement` and `thm:main` are not established.
+The exact statements and scopes are in [WAVE93.md](WAVE93.md), the native work
+orders in [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md), and downstream
+guidance in [ACCELERATION_PLAYBOOK.md](ACCELERATION_PLAYBOOK.md). Historic
+checkpoints such as [WAVE81.md](WAVE81.md) retain their original scope.
 
 For the exact native work orders and cited-input boundaries, see
 [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md). For mechanism-level
@@ -278,21 +288,20 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 810 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 945 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **604** registered audit files passed, with **10,137** permitted axiom groups,
-**43 axiom-free declarations**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_810.log` and
-`verification/run-810.log`. See [WAVE84.md](WAVE84.md), [WAVE83.md](WAVE83.md),
-[WAVE82.md](WAVE82.md) and the preceding checkpoints for the integration history.
-The new Wave 84 sources and aggregate were freshly elaborated; unchanged baseline
-modules reused verified cache. No from-empty-cache rebuild is claimed. A failed
-coordinator namespace-audit log is preserved alongside the successful full rerun;
-it was an identifier repair, not a change to a mathematical declaration.
-The verifier accepts `--jobs N`; its two-worker controlled benchmark remains in
-[PERFORMANCE_AUDIT_JOBS.md](PERFORMANCE_AUDIT_JOBS.md). The root has 739 aggregate
-imports, 1,002 artifacts and 780 integrated probes. Main probabilistic inputs
-remain undischarged.
+All **675** registered audit files passed, with **12,821** permitted axiom groups,
+**45 unique axiom-free declarations**, and only `propext`, `Classical.choice`, and
+`Quot.sound`. The retained logs are `BUILD_945.log` and
+`verification/run-945.log`; exact machine counts are in
+`verification/wave93-targeted-pass.json`. See [WAVE93.md](WAVE93.md) and
+the preceding checkpoints for the integration history.
+The thirteen new Wave 93 sources and aggregate were freshly elaborated;
+unchanged baseline modules reused verified cache. No from-empty-cache rebuild
+is claimed. The verifier accepts `--jobs N`; its two-worker controlled
+benchmark remains in [PERFORMANCE_AUDIT_JOBS.md](PERFORMANCE_AUDIT_JOBS.md).
+The root has 874 aggregate imports, 1,137 artifacts and 2,124 unique
+integrated probes. Main probabilistic inputs remain undischarged.
 
 An actual full-plane quenched skeleton and annealed joint law now exist for any
 supplied `StationaryModel`; ordinary full-plane tilt/moment identities and
@@ -301,7 +310,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_810.log` and `verification/run-810.log`.
+checks are `BUILD_945.log` and `verification/run-945.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

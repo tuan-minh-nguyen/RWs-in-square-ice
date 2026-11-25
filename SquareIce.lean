@@ -904,3 +904,20 @@ import SquareIce.Probability.NormalizedPlanarCurrentResidueBridgeClient
 -- Wave 92 late independently reviewed and packaging-repaired artifact A; not an accepted direction.
 import SquareIce.Probability.CorrectedNaturalProjectedResidueVersion
 import SquareIce.Probability.CorrectedNaturalProjectedResidueVersionClient
+
+-- Wave 93 accepted directions A, G, F, C, H and B.
+import SquareIce.Analysis.ActualTiledAxisCommonScale
+import SquareIce.Components.ActualSingletonBandSign
+import SquareIce.Components.ActualSingletonBandSignClient
+import SquareIce.Probability.CanonicalWholeFutureIndependence
+import SquareIce.Probability.CorrectedNaturalNormalizedGridOccupation
+import SquareIce.Probability.CorrectedNaturalNormalizedGridOccupationClient
+import SquareIce.Analysis.WienerSummableObstruction
+import SquareIce.Analysis.ConstantStreamCoarseResponse
+import SquareIce.Analysis.ConstantStreamCoarseResponseClient
+
+-- Wave 93 independently reviewed late artifacts D and E; not board acceptances.
+import SquareIce.Probability.RawSpatialEscapeTopology
+import SquareIce.Probability.RawSpatialEscapeTopologyClient
+import SquareIce.TorusLimit.BalancedCenteredDensityComparison
+import SquareIce.TorusLimit.BalancedCenteredDensityComparisonClient

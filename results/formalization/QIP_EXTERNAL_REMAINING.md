@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current scope after Wave 92 has 932 modules and 667 registered audits. Status
+The current scope after Wave 93 has 945 modules and 675 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -354,3 +354,26 @@ fourth-moment or residue-envelope summability is not an external hypothesis that
 this wave proves for square ice, and no small-mass response gate follows from
 the new fixed-mass residual budget alone. No external clause has changed from
 open to proved by these integrations.
+
+## Wave 93 density, signs and clock boundaries
+
+The exact balanced charged/complementary-winding moment split gives a
+regularized-log lower comparison when a nonzero eventual balanced-event
+density floor is supplied separately. It does not prove convergence of that
+density at an actual balanced cluster or identify that cluster with the
+DKKLM law. The new two-torus density $3/5$ and charged second moment $4/5$
+are a finite normalization check, not a torus-limit proof. The complement is
+still essential for any upper comparison.
+
+The singleton actual-band formula computes a genuine height-edge observation
+and a $7/12$ versus $5/12$ charged sign split on the existing finite orbit.
+That orbit has nonzero unconditional signed mean $1/8$ and is not reversal
+preserving. Consequently it supplies no DKKLM/Gibbs conditional-sign
+independence or fair-sign symmetry, and cannot be substituted for the
+intended full-plane law. Simultaneous finiteness/radius and conditional
+geometric statistics retain their existing incomplete statuses.
+
+Whole-past/future independence is proved only for the canonical rate-two
+clock at a deterministic split. No corresponding spatial/skeleton law was
+introduced. No cited external theorem clause changes to proved by the
+Wave 93 integrations, and conditional QIP remains open.

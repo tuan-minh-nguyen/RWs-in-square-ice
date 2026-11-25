@@ -1,0 +1,82 @@
+import SquareIce.TorusLimit.BalancedCenteredDensityComparison
+import SquareIce.TorusLimit.BalancedCenteredDensityComparisonClient
+
+/-!
+Direct candidate audit for the balanced centred density comparison.
+Every new public declaration has a full-@ schema and an axiom report.
+-/
+
+#check @SquareIce.TorusLimit.integral_cond_mul_real
+#print axioms SquareIce.TorusLimit.integral_cond_mul_real
+
+#check @SquareIce.TorusLimit.balancedHorizontalPeriodChargedSecondMoment
+#print axioms SquareIce.TorusLimit.balancedHorizontalPeriodChargedSecondMoment
+
+#check @SquareIce.TorusLimit.balancedHorizontalPeriodComplementSecondMoment
+#print axioms SquareIce.TorusLimit.balancedHorizontalPeriodComplementSecondMoment
+
+#check @SquareIce.TorusLimit.balancedHorizontalPeriodProbability_ne_zero
+#print axioms SquareIce.TorusLimit.balancedHorizontalPeriodProbability_ne_zero
+
+#check @SquareIce.TorusLimit.balancedHorizontalPeriodChargedSecondMoment_eq
+#print axioms SquareIce.TorusLimit.balancedHorizontalPeriodChargedSecondMoment_eq
+
+#check @SquareIce.TorusLimit.balancedHeightSecondMoment_eq_charged_add_complement
+#print axioms SquareIce.TorusLimit.balancedHeightSecondMoment_eq_charged_add_complement
+
+#check @SquareIce.TorusLimit.balancedHorizontalPeriodComplementSecondMoment_nonneg
+#print axioms SquareIce.TorusLimit.balancedHorizontalPeriodComplementSecondMoment_nonneg
+
+#check @SquareIce.TorusLimit.balancedHorizontalPeriodChargedSecondMoment_le
+#print axioms SquareIce.TorusLimit.balancedHorizontalPeriodChargedSecondMoment_le
+
+#check @SquareIce.TorusLimit.balancedHorizontalPeriodProbability_mul_zeroWindingHeightSecondMoment_le
+#print axioms SquareIce.TorusLimit.balancedHorizontalPeriodProbability_mul_zeroWindingHeightSecondMoment_le
+
+#check @SquareIce.TorusLimit.balancedHeightSecondMoment_lower_mul
+#print axioms SquareIce.TorusLimit.balancedHeightSecondMoment_lower_mul
+
+#check @SquareIce.TorusLimit.zeroWinding_centeredHeightSecondMoment_eq_raw
+#print axioms SquareIce.TorusLimit.zeroWinding_centeredHeightSecondMoment_eq_raw
+
+#check @SquareIce.TorusLimit.balanced_centeredHeightSecondMoment_eq_raw
+#print axioms SquareIce.TorusLimit.balanced_centeredHeightSecondMoment_eq_raw
+
+#check @SquareIce.TorusLimit.balanced_centeredHeightSecondMoment_eq_charged_add_complement
+#print axioms SquareIce.TorusLimit.balanced_centeredHeightSecondMoment_eq_charged_add_complement
+
+#check @SquareIce.TorusLimit.balancedHeightSecondMoment_upper_of_complement
+#print axioms SquareIce.TorusLimit.balancedHeightSecondMoment_upper_of_complement
+
+#check @SquareIce.TorusLimit.balanced_log_centeredHeightSecondMoment_lower_of_dchlrr_of_cluster
+#print axioms SquareIce.TorusLimit.balanced_log_centeredHeightSecondMoment_lower_of_dchlrr_of_cluster
+
+#check @SquareIce.TorusLimit.balanced_log_centeredHeightSecondMoment_lower_of_tendsto_density
+#print axioms SquareIce.TorusLimit.balanced_log_centeredHeightSecondMoment_lower_of_tendsto_density
+
+#check @SquareIce.TorusLimit.twoTorusVerticalHalfPartitionFunction
+#print axioms SquareIce.TorusLimit.twoTorusVerticalHalfPartitionFunction
+
+#check @SquareIce.TorusLimit.card_balancedEnvironment_two
+#print axioms SquareIce.TorusLimit.card_balancedEnvironment_two
+
+#check @SquareIce.TorusLimit.twoTorusBalancedHorizontalPeriodProbability
+#print axioms SquareIce.TorusLimit.twoTorusBalancedHorizontalPeriodProbability
+
+#check @SquareIce.TorusLimit.twoTorusBalancedHorizontalPeriodComplementProbability
+#print axioms SquareIce.TorusLimit.twoTorusBalancedHorizontalPeriodComplementProbability
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalZeroWindingHeightSecondMoment
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalZeroWindingHeightSecondMoment
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalChargedSecondMoment
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalChargedSecondMoment
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalCenteredChargedSecondMoment
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalCenteredChargedSecondMoment
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalBalancedSecondMoment_gap
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalBalancedSecondMoment_gap
+
+#check @SquareIce.TorusLimit.twoTorusAntipodalComplementSecondMoment_nonneg
+#print axioms SquareIce.TorusLimit.twoTorusAntipodalComplementSecondMoment_nonneg

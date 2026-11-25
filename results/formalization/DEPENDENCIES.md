@@ -1148,3 +1148,55 @@ gate passed fully. Authoritative artifacts are [`BUILD_932.log`](BUILD_932.log),
 `verification/wave92-sources-and-audits.sha256`. See [`WAVE92.md`](WAVE92.md).
 Literal `thm:main`, `MainMomentStatement`, conditional QIP and `qip` remain
 unproved.
+
+**Status correction after Wave 93.** Six accepted `smwwke57o` bounded
+submissions and two independently reviewed late artifacts are integrated:
+**945 modules / 675 audits / 874 aggregate imports**, **169 new declarations**
+in 169 direct + 169 integrated probes, **2,124 unique integrated probes**,
+**12,821 permitted axiom groups**, **45 unique axiom-free declarations**, and
+**1,137 artifacts** (945 ordinary OLEans + 192 retained Carleson sidecars).
+Directions D (raw spatial exit topology) and E (balanced centred conditional
+comparison) abandoned without verdicts and are not counted as accepted
+submissions. These measured values correct a preliminary handoff projection
+of 948/877/1,140/12,825; actual source, import, artifact and log counting
+controls the checkpoint.
+
+The complete common-scale residual retains all omitted-stream and forcing
+terms: $4G/s^2+8sd+8R+8(2\lambda)^{-1}N^2$, with necessary $G,N$ decay
+conditions rather than supplied changing-cell bounds. The exact nonzero-
+stream coarse response retains every mixed block, physical weighted-boundary
+source and residual-transformed gap. The finite-orbit singleton signs have
+conditional mean 1/6, probabilities 7/12 and 5/12, and unconditional mean 1/8;
+that model is not reversal preserving or a full-plane DKKLM law.
+
+The literal physical occupation is strongly predictable under `R,hnull`, and
+the diagonal normalized grid still carries its complete correction endpoints.
+Product compensation is exactly equivalent to the projected full correction
+being a martingale; no actual reconstruction, null completion, common
+continuous product bracket or mesh limit follows. Whole-past/future canonical
+count independence is a fixed-split clock theorem, not spatial restart.
+One-dimensional summable kernels cannot approximate the sawtooth reciprocal
+operator in operator norm and remain at distance at least $\pi$; this does
+not supply augmented CCW/transference. Late balanced lower comparisons need
+both a nonzero density floor and, for an upper bound, the complementary
+winding input. Late exit topology does not provide a hitting probability or
+tightness.
+
+All thirteen member sources and eight direct audits were staged with
+no-overwrite checks. Nine accepted-source modules/six audits provide 85
+unique declarations and four late modules/two audits provide 84. All new
+probes have full-`@` schemas and permitted axiom reports through the root.
+The m5 and m4 consolidated audits had private aggregate imports repacked to
+public final imports only. The fresh m3 direct/integrated log files differ
+only by the COMMAND audit-file header; their report payloads are identical.
+
+The authoritative artifacts are [`WAVE93.md`](WAVE93.md),
+[`BUILD_945.log`](BUILD_945.log) and
+[`verification/run-945.log`](verification/run-945.log), the machine count
+record `verification/wave93-targeted-pass.json`, hashes in
+`verification/run-945-checkpoint.sha256`, and the new 21-file source/audit
+manifest `verification/wave93-sources-and-audits.sha256`. The additional
+native work-order guide is `ACCELERATION_PLAYBOOK.md`. Actual changing-cell
+statistics, physical small-mass logarithms, normalized natural brackets,
+conditional Gibbs/sign/radius convergence, corrector maximum and escape law,
+Whitt/FCLT/tightness and both literal principal targets remain open.

@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **932 local modules / 667 registered audits / 861
-aggregate imports / 1,124 artifacts**. The complete combined scan uses only
+Current verified root: **945 local modules / 675 registered audits / 874
+aggregate imports / 1,137 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,6 +21,9 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
+- `WAVE93.md`, six accepted native physical/interface mechanisms and two
+  independently reviewed late artifacts; D and E are not retroactively counted
+  as accepted directions;
 - `WAVE92.md`, seven accepted native mechanisms and one independently reviewed
   and packaging-repaired late projected-residue artifact; the abandoned A
   direction is not counted as an eighth acceptance;
@@ -780,3 +783,16 @@ the pinned Lean 4.33.1 environment and has a fresh axiom report.
 | `RaySpinkaAdaptiveTwoStageMiddleMarginal` and client | Middle+third recovers the old one-stage law without a stopping premise; with compatibilities middle and third are independent. First and middle marginals equal but dependence is explicit on centre repetition; no nested spatial Ray–Spinka mixing or QIP. |
 | `NormalizedPlanarCurrentResidueBridge` and client | Exact annealed/sup-quenched/common-residue formula and a⁻²-envelope controls; common-event convergence from summable annealed fourth moments plus residue/envelope summability. hRint/hEint/hRsum/hEsum remain statistical hypotheses, not proved normalization/bracket/tightness/negligibility inputs. |
 | `CorrectedNaturalProjectedResidueVersion` and client (late independently reviewed and packaging-repaired artifact, no verdict) | Strongly adapted common all-time indistinguishable right versions preserve optional sampling at arbitrary bounded times; indicator construction needs common AE regularity plus null visibility at every N_t. Exactly demonstrates why fixed-time condExp representatives do not form a common event. Does not construct the actual square-ice version or bracket. |
+
+### Wave 93 finite/conditional mechanisms and what they do not discharge
+
+| Mechanism now proved | Boundary and remaining obligations |
+|---|---|
+| `ActualTiledAxisCommonScale` | Complete common-scale full dual $4G/s^2+8sd+8R+8(2\lambda)^{-1}N^2$ and primal $(2/s^2+1)G$ estimates, optimized response and necessary $G,N$ decay conditions. Actual scale-changing statistics satisfying the budget and physical logarithmic response remain open. |
+| `ActualSingletonBandSign` and client | Actual singleton AE-band value is the observed height edge; exact finite-orbit active moments and a non-reversal-invariant warning. Not intended full-plane conditional geometric or sign law; do not reinstate universal `ActualBandData`. |
+| `CanonicalWholeFutureIndependence` | Whole canonical count past/future at a deterministic time are independent with positive-time fresh residual law. Not spatial independence, simultaneous split times, a stopping restart, normalized covariation or QIP. |
+| `CorrectedNaturalNormalizedGridOccupation` and client | Every-path left-continuity gives predictability; literal occupation is predictable under `R,hnull`; normalized diagonal grid retains the whole correction endpoints. Product compensation is equivalent to projected correction being a martingale, which is still unproved. No actual `R,hnull`, continuous bracket or limit. |
+| `WienerSummableObstruction` | All summable approximants are at least $\pi$ from the singular reciprocal operator in $\ell^2$ operator norm; exact reciprocal norm $\pi$. This one-dimensional obstruction gives no augmented Mikhlin/CCW or raw/phase transference theorem. |
+| `ConstantStreamCoarseResponse` and client | Full nonzero-stream response with all pp/pq/qp/qq blocks, native basis and source/flux/gap equations. No constant-cell isotropy, changing statistics or small-mass physical result; the old focal-slit mixed-block equation is false at nonzero stream. |
+| `RawSpatialEscapeTopology` and client (late independently reviewed artifact, no verdict) | Full-horizon raw exhaustion and continuous compact-path closed/strict radius topology. No hitting/escape probability, integer uniform family bound, arbitrary-càdlàg range theorem, corrector maximum or tightness. |
+| `BalancedCenteredDensityComparison` and client (late independently reviewed artifact, no verdict) | Exact charged plus complementary balanced moments and density-floor regularized-log lower comparison. Two-torus density is $3/5$. No upper bound from the charged part, actual cluster density convergence or DKKLM/Gibbs identification. |

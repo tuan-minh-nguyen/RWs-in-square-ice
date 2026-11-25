@@ -582,3 +582,33 @@ actual residue controls and their envelopes remain supplied statistical
 inputs. Conditional QIP, literal `qip` and `MainMomentStatement` remain
 unproved. Direction A is integrated as a late independently reviewed and
 packaging-repaired artifact, not an eighth accepted board solution.
+
+## Wave 93 boundary update
+
+The native physical occupation is now strongly predictable under explicit
+prefix reconstruction and every-null-set visibility on the actual quenched
+law. Its normalized Hermitian finite grids retain the conditional occupation
+and complete projected current/unfinished correction. The remaining
+$|V|^2-O$ martingale property is exactly equivalent to the projected
+correction being a martingale. No actual reconstruction/null completion,
+continuous-time product bracket, residue negligibility or normalized limit
+has been proved, and the diagonal finite-grid formula is not the full planar
+Whitt bracket.
+
+The complete canonical rate-two past/future whole-path independence is a
+fixed-split clock statement only. Actual whole-skeleton/corrector future
+independence remains separate. The exact common-scale residual and full
+constant-stream coarse response still depend on changing-cell fields and
+statistics which have not been supplied. The one-dimensional Wiener
+obstruction proves that no summable approximants converge in operator norm
+to the reciprocal sawtooth, not that augmented CCW or transference is solved.
+It constrains a rejected approximation route.
+
+Balanced complementary-winding density lower comparisons and closed/open
+continuous-path exit topology are independently integrated late artifacts,
+not accepted directions. Actual cluster density convergence, finite-hitting/
+escape probability and conditional Gibbs/sign data remain open. The charged
+two-torus density is $3/5$ and the complement is retained, not silently
+identified with one. The finite singleton orbit is moreover not reversal
+preserving, so it is not a proxy for the intended full-plane law. Conditional
+QIP, literal `qip`, `MainMomentStatement` and `thm:main` remain unproved.

@@ -8,9 +8,12 @@ not exact-theorem-name matches or advertised package coverage. It complements,
 and does not replace, [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md),
 which gives the native work orders and [PUBLIC_REUSE_RECEIPTS.md](PUBLIC_REUSE_RECEIPTS.md),
 which gives immutable versions, licences, toolchains and selected source hashes.
+The execution companion [ACCELERATION_PLAYBOOK.md](ACCELERATION_PLAYBOOK.md)
+records the next native mechanisms, completed Wave 93 substitutions, proof
+packet layouts and root-gate rules in substantially more detail.
 
-The current verified native scope is **932 modules / 667 audits / 861 aggregate
-imports / 1,124 artifacts**, with only `propext`, `Classical.choice` and
+The current verified native scope is **945 modules / 675 audits / 874 aggregate
+imports / 1,137 artifacts**, with only `propext`, `Classical.choice` and
 `Quot.sound` in the complete audit. The principal moment target, literal `qip`
 and the proposed conditional `CitedExternalInputs → qip` remain open. A
 successful source reproduction or a research direction marked accepted is not

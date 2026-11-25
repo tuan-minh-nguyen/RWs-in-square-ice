@@ -731,6 +731,14 @@ AUDITS = [
     "RaySpinkaAdaptiveTwoStageMiddleMarginalAudit.lean",
     "NormalizedPlanarCurrentResidueBridgeAudit.lean",
     "CorrectedNaturalProjectedResidueVersionAudit.lean",
+    "ActualTiledAxisCommonScaleAudit.lean",
+    "ActualSingletonBandSignAudit.lean",
+    "CanonicalWholeFutureIndependenceAudit.lean",
+    "CorrectedNaturalNormalizedGridOccupationAudit.lean",
+    "WienerSummableObstructionAudit.lean",
+    "ConstantStreamCoarseResponseAudit.lean",
+    "RawSpatialEscapeTopologyAudit.lean",
+    "BalancedCenteredDensityComparisonAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
