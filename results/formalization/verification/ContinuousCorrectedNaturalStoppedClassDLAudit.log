@@ -1,0 +1,192 @@
+stoppedValue_stoppedProcess_realizedContinuousCorrectedProcess_arbitrary : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {σ τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal} {T : NNReal},
+  (∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), σ z ≤ ↑T) →
+    ∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      MeasureTheory.stoppedValue
+          (MeasureTheory.stoppedProcess
+            (fun t z =>
+              SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω
+                start z.2 ↑t)
+            τ)
+          σ z =
+        MeasureTheory.stoppedValue
+          (fun t z =>
+            SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω
+              start z.2 ↑t)
+          (fun z => min (σ z) (τ z)) z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.stoppedValue_stoppedProcess_realizedContinuousCorrectedProcess_arbitrary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+aestronglyMeasurable_stoppedValue_stoppedProcess_realizedContinuousCorrectedProcess : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  {σ τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (correctedNaturalFiltration i F ω start) σ →
+    MeasureTheory.IsStoppingTime (correctedNaturalFiltration i F ω start) τ →
+      ∀ {T : NNReal},
+        (∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), σ z ≤ ↑T) →
+          MeasureTheory.AEStronglyMeasurable
+            (MeasureTheory.stoppedValue
+              (MeasureTheory.stoppedProcess
+                (fun t z =>
+                  SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F
+                    ω start z.2 ↑t)
+                τ)
+              σ)
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.aestronglyMeasurable_stoppedValue_stoppedProcess_realizedContinuousCorrectedProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integrable_stoppedValue_stoppedProcess_realizedContinuousCorrectedProcess_fourth : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {σ τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (correctedNaturalFiltration i F ω start) σ →
+    MeasureTheory.IsStoppingTime (correctedNaturalFiltration i F ω start) τ →
+      ∀ {T : NNReal},
+        (∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), σ z ≤ ↑T) →
+          MeasureTheory.Integrable
+            (fun z =>
+              ‖MeasureTheory.stoppedValue
+                    (MeasureTheory.stoppedProcess
+                      (fun t z =>
+                        SquareIce.FullPlaneWalk.continuousCorrectedProcess
+                          (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2 ↑t)
+                      τ)
+                    σ z‖ ^
+                4)
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integrable_stoppedValue_stoppedProcess_realizedContinuousCorrectedProcess_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_stoppedValue_stoppedProcess_realizedContinuousCorrectedProcess_fourth_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  {σ τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (correctedNaturalFiltration i F ω start) σ →
+    MeasureTheory.IsStoppingTime (correctedNaturalFiltration i F ω start) τ →
+      ∀ {T : NNReal},
+        (∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), σ z ≤ ↑T) →
+          ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+              ‖MeasureTheory.stoppedValue
+                    (MeasureTheory.stoppedProcess
+                      (fun t z =>
+                        SquareIce.FullPlaneWalk.continuousCorrectedProcess
+                          (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2 ↑t)
+                      τ)
+                    σ z‖ ^
+                4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+            continuousCorrectedFourthMomentBudget F T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_stoppedValue_stoppedProcess_realizedContinuousCorrectedProcess_fourth_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+uniformIntegrable_stoppedValue_stoppedProcess_realizedContinuousCorrectedProcess : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (correctedNaturalFiltration i F ω start) τ →
+    ∀ (T : NNReal),
+      MeasureTheory.UniformIntegrable
+        (fun σ z =>
+          MeasureTheory.stoppedValue
+            (MeasureTheory.stoppedProcess
+              (fun t z =>
+                SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω
+                  start z.2 ↑t)
+              τ)
+            (↑σ) z)
+        1 (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.uniformIntegrable_stoppedValue_stoppedProcess_realizedContinuousCorrectedProcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+martingale_stoppedProcess_realizedContinuousCorrectedProcess_arbitrary_and_classDL : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  {τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (correctedNaturalFiltration i F ω start) τ →
+    ∀ (T : NNReal),
+      MeasureTheory.Martingale
+          (MeasureTheory.stoppedProcess
+            (fun t z =>
+              SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω
+                start z.2 ↑t)
+            τ)
+          (correctedNaturalFiltration i F ω start) (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) ∧
+        MeasureTheory.UniformIntegrable
+          (fun σ z =>
+            MeasureTheory.stoppedValue
+              (MeasureTheory.stoppedProcess
+                (fun t z =>
+                  SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F
+                    ω start z.2 ↑t)
+                τ)
+              (↑σ) z)
+          1 (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.martingale_stoppedProcess_realizedContinuousCorrectedProcess_arbitrary_and_classDL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+uniformIntegrable_stoppedProcess_top_stoppedClassDLClient : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (T : NNReal),
+  MeasureTheory.UniformIntegrable
+    (fun σ z =>
+      MeasureTheory.stoppedValue
+        (MeasureTheory.stoppedProcess
+          (fun t z =>
+            SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω
+              start z.2 ↑t)
+          fun x => ⊤)
+        (↑σ) z)
+    1 (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.uniformIntegrable_stoppedProcess_top_stoppedClassDLClient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+stoppedProcess_top_fourth_stoppedClassDLClient : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {σ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+  MeasureTheory.IsStoppingTime (correctedNaturalFiltration i F ω start) σ →
+    ∀ {T : NNReal},
+      (∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), σ z ≤ ↑T) →
+        MeasureTheory.Integrable
+            (fun z =>
+              ‖MeasureTheory.stoppedValue
+                    (MeasureTheory.stoppedProcess
+                      (fun t z =>
+                        SquareIce.FullPlaneWalk.continuousCorrectedProcess
+                          (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2 ↑t)
+                      fun x => ⊤)
+                    σ z‖ ^
+                4)
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) ∧
+          ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+              ‖MeasureTheory.stoppedValue
+                    (MeasureTheory.stoppedProcess
+                      (fun t z =>
+                        SquareIce.FullPlaneWalk.continuousCorrectedProcess
+                          (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2 ↑t)
+                      fun x => ⊤)
+                    σ z‖ ^
+                4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+            continuousCorrectedFourthMomentBudget F T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.stoppedProcess_top_fourth_stoppedClassDLClient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+stoppedValue_top_stoppedClassDLClient : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {σ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal} {T : NNReal},
+  (∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), σ z ≤ ↑T) →
+    ∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      MeasureTheory.stoppedValue
+          (MeasureTheory.stoppedProcess
+            (fun t z =>
+              SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω
+                start z.2 ↑t)
+            fun x => ⊤)
+          σ z =
+        MeasureTheory.stoppedValue
+          (fun t z =>
+            SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω
+              start z.2 ↑t)
+          σ z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.stoppedValue_top_stoppedClassDLClient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -676,6 +676,13 @@ AUDITS = [
     "SixVertexBothWindingNormalizedBridgeAudit.lean",
     "DyadicMassiveResponseScaledWindowAudit.lean",
     "PhysicalOccupationConditionalDefectAudit.lean",
+    "ContinuousCorrectedNaturalStoppedClassDLAudit.lean",
+    "CorrectedNaturalRawExitVisibilityAudit.lean",
+    "MassiveResponseEndpointWindowAudit.lean",
+    "CellJoinedBoundaryResidualShiftControlAudit.lean",
+    "SixVertexBothWindingTwoPointCovarianceAudit.lean",
+    "ChangingFieldQuenchedMaximalJumpAudit.lean",
+    "CorrectedNaturalOccupationAdaptationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

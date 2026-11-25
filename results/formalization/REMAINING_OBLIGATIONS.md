@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **824 local modules / 612 registered audits / 753
-aggregate imports / 1,016 artifacts**. The complete combined scan uses only
+Current verified root: **836 local modules / 619 registered audits / 765
+aggregate imports / 1,028 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,10 +21,10 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
-- `WAVE85.md`, seven accepted native mechanisms and one separately reviewed
-  late conditional-defect artifact, with their precise boundaries, following
-  `WAVE84.md` and its seven accepted mechanisms plus separately reviewed late
-  optional-sampling artifact;
+- `WAVE86.md`, seven accepted native mechanisms and one abandoned residue
+  direction, with their exact conditional and bounded scopes, following
+  `WAVE85.md` and its seven accepted mechanisms plus separately reviewed late
+  conditional-defect artifact;
 - `PUBLIC_REUSE_PLAYBOOK.md`, source-level mechanism surveys. That document is
   a *review map*, not a list of missing assumptions to add.
 
@@ -90,6 +90,13 @@ Reusing them avoids the recurring error of re-proving them under a new name.
 | `ChangingFieldMaximalJumpBudget` and client | Actual annealed expected maximal normalized squared jumps are integrable and Cauchy--Schwarz controlled, with conditional p-series/Basel tails preserving changing fields and physical normalization. Sharp statistics remain hypotheses and no quenched/tightness result follows. |
 | `SixVertexBothWindingNormalizedBridge` and client | Horizontal-to-both-zero-winding conditioning has an exact literal Z6Vn density and nonconstant two-torus expectation 4/3. It remains a finite uniform-sector result, not a Gibbs limit. |
 | `DyadicMassiveResponseScaledWindow` | Shifted mass-squared response/trace tails and arbitrary windows have explicit bounds. No monotonicity, response asymptotic or small-mass logarithmic gate follows. |
+| `ContinuousCorrectedNaturalStoppedClassDL` and client | For arbitrary outer corrected-natural τ, values at every random optional σ≤T form a genuine complex UI family at exponent 1 and have the exact T fourth budget. Bounded-horizon class DL only; no all-time UI, sampling at an unbounded value or tightness. |
+| `CorrectedNaturalRawExitVisibility` and client | Under an explicit zero-corrector/constant-drift path reconstruction, raw displacement and bounded exit events are visible in the literal joint corrected natural filtration, making the real-time exit and caps stopping times. Nonzero-corrector visibility and joint stopped-martingale dynamics are not supplied. |
+| `CorrectedNaturalOccupationAdaptation` and client | Exact prefix reconstruction gives a natural-adapted occupation version and AE equality. Exact adaptation of the literal occupation additionally requires every quenched-null set to belong to the natural sigma algebra. Reconstruction and null completion are still dischargeable work, not proved square-ice facts. |
+| `ChangingFieldQuenchedMaximalJump` and client | Two-stage Tonelli turns annealed maximal-jump summability into one common AE environment/path event for all shifted quenched tails and unshifted vanishing. Cell-moment inputs remain hypotheses; no tightness or all-time control follows. |
+| `CellJoinedBoundaryResidualShiftControl` | Exact S(2q)−b^(2q)−D(q)=2b^q(S(q)−b^q) controls but never deletes the residual. Coefficient 128 and every baseline/energy term survive. The nonconstant example has gap 62, not residual smallness or iteration. |
+| `SixVertexBothWindingTwoPointCovariance` and client | The six-state cylinder expectation yields explicitly centred covariances 1/3 and 2/3, transported through the actual Z6Vn/horizontal weight. These are finite nonconstant two-torus results, not asymptotic Gibbs covariances. |
+| `MassiveResponseEndpointWindow` | The nonmonotone Schur sandwich gives an endpoint-max response increment bound and arbitrary-mass coercive source/trace windows. This is a sharper finite-mass remainder, not a logarithmic response limit. |
 | `ContinuousCorrectedCountablePathMaxFourth` | The refined real iSup equals the actual corrected-path maximum over every t≤T and has the same terminal fourth budget with no cardinal factor, including T=0. No all-time maximum or tightness follows. |
 | `NaturalPhysicalOccupationCandidate` | The actual diagonal physical occupation has exact continuous monotone local variation and energy-cap increment bounds; realPathMaxJump=0 on every fibre. It does not prove strong predictability or the product-minus-occupation martingale property. |
 | `CellJoinedBoundaryResidualRecursion` | Common nonzero boundary defects have left-anchor and successor recurrences retaining the 128 coefficient and 2A boundary residual. Residual smallness, physical minimizing pairs and full Moser/statistical iteration remain open. |
@@ -346,15 +353,16 @@ all other sides honestly retained. Each is part of O4, not its completion.
 
 ### O5 — Actual continuous-natural predictable covariation and normalized convergence
 
-**Status: arbitrary corrected-natural stopping times now give a genuine
-stopped-process martingale at deterministic observation times. On the larger
+**Status: arbitrary corrected-natural stopping times give a stopped-process
+martingale at deterministic observation times and genuine fixed-horizon
+optional class-DL families indexed by all random optional times. On the larger
 completed-arrival filtration, the stopped square/holding difference is also a
-real-time martingale, with an exact occupied-square conditional defect that
-retains remaining-current occupation and the full unfinished self/cross
-residue. The physical occupation is globally pre-stopping measurable for strict
-clock/choice pasts, but its adaptation to the smaller corrected natural
-filtration is still missing. The all-real-time predictable covariation family
-and its normalized convergence remain open.**
+real-time martingale, retaining remaining-current occupation and the full
+unfinished self/cross residue. Explicit prefix reconstruction produces a
+natural-adapted occupation version; exact literal occupation adaptation still
+requires that reconstruction and natural null completion, neither of which has
+been established for the square-ice model. The all-real-time predictable
+covariation family and normalized convergence remain open.**
 
 Exact required object: `B` in
 `CorrectedPredictableCovariationCondition` with, for every `n,i,j`:

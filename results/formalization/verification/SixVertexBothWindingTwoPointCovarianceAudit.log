@@ -1,0 +1,118 @@
+SquareIce.TorusLimit.twoTorusEastHeight : SquareIce.Environment.Torus.IceEnvironment 2 → ℝ
+SquareIce.TorusLimit.twoTorusNorthHeight : SquareIce.Environment.Torus.IceEnvironment 2 → ℝ
+SquareIce.TorusLimit.twoTorusDiagonalHeight : SquareIce.Environment.Torus.IceEnvironment 2 → ℝ
+SquareIce.TorusLimit.integral_twoTorusHeightTriple : ∀ (F : ℤ → ℤ → ℤ → ℝ),
+  ∫ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+      F (SquareIce.normalizedHeight (SquareIce.TorusLimit.periodicLift ↑ω) (1, 0))
+        (SquareIce.normalizedHeight (SquareIce.TorusLimit.periodicLift ↑ω) (0, 1))
+        (SquareIce.normalizedHeight (SquareIce.TorusLimit.periodicLift ↑ω)
+          (1, 1)) ∂SquareIce.TorusLimit.zeroWindingMeasure 2 =
+    (F 1 1 0 + F 1 1 2 + F (-1) (-1) 0 + F (-1) (-1) (-2) + F 1 (-1) 0 + F (-1) 1 0) / 6
+SquareIce.TorusLimit.twoTorusEastHeight_mean : ∫ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+    SquareIce.TorusLimit.twoTorusEastHeight ↑ω ∂SquareIce.TorusLimit.zeroWindingMeasure 2 =
+  0
+SquareIce.TorusLimit.twoTorusNorthHeight_mean : ∫ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+    SquareIce.TorusLimit.twoTorusNorthHeight ↑ω ∂SquareIce.TorusLimit.zeroWindingMeasure 2 =
+  0
+SquareIce.TorusLimit.twoTorusDiagonalHeight_mean : ∫ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+    SquareIce.TorusLimit.twoTorusDiagonalHeight ↑ω ∂SquareIce.TorusLimit.zeroWindingMeasure 2 =
+  0
+SquareIce.TorusLimit.twoTorusEastNorth_moment : ∫ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+    SquareIce.TorusLimit.twoTorusEastHeight ↑ω *
+      SquareIce.TorusLimit.twoTorusNorthHeight ↑ω ∂SquareIce.TorusLimit.zeroWindingMeasure 2 =
+  1 / 3
+SquareIce.TorusLimit.twoTorusEastDiagonal_moment : ∫ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+    SquareIce.TorusLimit.twoTorusEastHeight ↑ω *
+      SquareIce.TorusLimit.twoTorusDiagonalHeight ↑ω ∂SquareIce.TorusLimit.zeroWindingMeasure 2 =
+  2 / 3
+SquareIce.TorusLimit.twoTorusNorthDiagonal_moment : ∫ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+    SquareIce.TorusLimit.twoTorusNorthHeight ↑ω *
+      SquareIce.TorusLimit.twoTorusDiagonalHeight ↑ω ∂SquareIce.TorusLimit.zeroWindingMeasure 2 =
+  2 / 3
+SquareIce.TorusLimit.twoTorusEastNorth_covariance : ∫ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+    (SquareIce.TorusLimit.twoTorusEastHeight ↑ω -
+        ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+          SquareIce.TorusLimit.twoTorusEastHeight ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2) *
+      (SquareIce.TorusLimit.twoTorusNorthHeight ↑ω -
+        ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+          SquareIce.TorusLimit.twoTorusNorthHeight
+            ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2) ∂SquareIce.TorusLimit.zeroWindingMeasure 2 =
+  1 / 3
+SquareIce.TorusLimit.twoTorusEastDiagonal_covariance : ∫ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+    (SquareIce.TorusLimit.twoTorusEastHeight ↑ω -
+        ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+          SquareIce.TorusLimit.twoTorusEastHeight ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2) *
+      (SquareIce.TorusLimit.twoTorusDiagonalHeight ↑ω -
+        ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+          SquareIce.TorusLimit.twoTorusDiagonalHeight
+            ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2) ∂SquareIce.TorusLimit.zeroWindingMeasure 2 =
+  2 / 3
+SquareIce.TorusLimit.twoTorusNorthDiagonal_covariance : ∫ (ω : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+    (SquareIce.TorusLimit.twoTorusNorthHeight ↑ω -
+        ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+          SquareIce.TorusLimit.twoTorusNorthHeight ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2) *
+      (SquareIce.TorusLimit.twoTorusDiagonalHeight ↑ω -
+        ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+          SquareIce.TorusLimit.twoTorusDiagonalHeight
+            ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2) ∂SquareIce.TorusLimit.zeroWindingMeasure 2 =
+  2 / 3
+SquareIce.TorusLimit.horizontalZeroWinding_two_nonempty_covariance_client : Nonempty
+  (SquareIce.TorusLimit.HorizontalZeroWindingEnvironment 2)
+SquareIce.TorusLimit.twoTorusEastNorth_horizontal_covariance : ∫ (ω :
+    SquareIce.TorusLimit.HorizontalZeroWindingEnvironment 2),
+    SquareIce.TorusLimit.bothWindingHorizontalWeight 2 ω *
+      ((SquareIce.TorusLimit.twoTorusEastHeight ↑ω -
+          ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+            SquareIce.TorusLimit.twoTorusEastHeight ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2) *
+        (SquareIce.TorusLimit.twoTorusNorthHeight ↑ω -
+          ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+            SquareIce.TorusLimit.twoTorusNorthHeight
+              ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2)) ∂SquareIce.TorusLimit.horizontalZeroWindingMeasure 2 =
+  1 / 3
+SquareIce.TorusLimit.twoTorusEastDiagonal_horizontal_covariance : ∫ (ω :
+    SquareIce.TorusLimit.HorizontalZeroWindingEnvironment 2),
+    SquareIce.TorusLimit.bothWindingHorizontalWeight 2 ω *
+      ((SquareIce.TorusLimit.twoTorusEastHeight ↑ω -
+          ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+            SquareIce.TorusLimit.twoTorusEastHeight ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2) *
+        (SquareIce.TorusLimit.twoTorusDiagonalHeight ↑ω -
+          ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+            SquareIce.TorusLimit.twoTorusDiagonalHeight
+              ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2)) ∂SquareIce.TorusLimit.horizontalZeroWindingMeasure 2 =
+  2 / 3
+SquareIce.TorusLimit.twoTorusNorthDiagonal_horizontal_covariance : ∫ (ω :
+    SquareIce.TorusLimit.HorizontalZeroWindingEnvironment 2),
+    SquareIce.TorusLimit.bothWindingHorizontalWeight 2 ω *
+      ((SquareIce.TorusLimit.twoTorusNorthHeight ↑ω -
+          ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+            SquareIce.TorusLimit.twoTorusNorthHeight ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2) *
+        (SquareIce.TorusLimit.twoTorusDiagonalHeight ↑ω -
+          ∫ (v : SquareIce.TorusLimit.ZeroWindingEnvironment 2),
+            SquareIce.TorusLimit.twoTorusDiagonalHeight
+              ↑v ∂SquareIce.TorusLimit.zeroWindingMeasure 2)) ∂SquareIce.TorusLimit.horizontalZeroWindingMeasure 2 =
+  2 / 3
+'SquareIce.TorusLimit.twoTorusEastHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusNorthHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusDiagonalHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.integral_twoTorusHeightTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastHeight_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusNorthHeight_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusDiagonalHeight_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastNorth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastDiagonal_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusNorthDiagonal_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastNorth_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastDiagonal_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusNorthDiagonal_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.horizontalZeroWinding_two_nonempty_covariance_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastNorth_horizontal_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastDiagonal_horizontal_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusNorthDiagonal_horizontal_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

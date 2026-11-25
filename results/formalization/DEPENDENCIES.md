@@ -888,3 +888,30 @@ under `verification/`. Build [`BUILD_824.log`](BUILD_824.log) and audit
 See [WAVE85.md](WAVE85.md) and
 [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md). Neither faithful principal
 target is thereby proved.
+
+**Status correction after Wave 86.** Seven accepted `smwvxorh0` directions are
+integrated in **12 source modules / 7 new audits**, leaving **836 modules / 619
+audits / 765 aggregate imports**, **959 integrated probes**, **10,495 permitted
+axiom groups** and **1,028 artifacts**. Direction B on current-residue control
+abandoned without a submission and contributes no module or acceptance claim.
+
+Random optional observations now have genuine fixed-horizon class-DL families
+for arbitrary outer stopping times. Zero-corrector/constant-drift reconstruction
+makes a real exit optional for the literal joint corrected natural filtration.
+Endpoint-max response estimates strengthen finite-mass remainders, shifted-row
+residual control keeps every baseline term, actual six-state both-winding
+covariances are computed, and two-stage Tonelli gives quenched maximal-jump
+tails under the sharp cell inputs. Prefix reconstruction supplies an AE-equal
+natural-adapted occupation version; exact literal adaptation additionally
+requires natural null completion. Neither reconstruction nor null completion is
+claimed for square ice, so strong natural predictability and a normalized
+predictable covariation remain open.
+
+Every accepted reproducer was independently rerun. The canonical cache-assisted
+build, all 619 registered audits and 959 integrated probes passed. The complete
+report records only `propext`, `Classical.choice` and `Quot.sound`. Authoritative
+logs are [`BUILD_836.log`](BUILD_836.log) and
+[`verification/run-836.log`](verification/run-836.log). See
+[WAVE86.md](WAVE86.md) for exact boundaries and reproduction/source receipts;
+sharp statistics, residual smallness, nonzero-corrector reconstruction,
+small-mass response, tightness and both faithful targets remain open.

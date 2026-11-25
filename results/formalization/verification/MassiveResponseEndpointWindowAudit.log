@@ -1,0 +1,87 @@
+abs_massiveResponse_mass_sub_le_max : ∀ (D : StationaryModel) {rho lambda mu : ℝ} (hlambda : 0 < lambda)
+  (hrho : 0 < rho),
+  rho ≤ 1 →
+    ∀ (hmass_lower : rho * lambda ≤ mu),
+      mu ≤ lambda →
+        ∀ (V : ↥D.H),
+          have hmu := ⋯;
+          |D.massiveResponse hmu V - D.massiveResponse hlambda V| ≤
+            (1 - rho) * max (D.massiveResponse hlambda V) (D.massiveResponse hmu V)
+'SquareIce.InfiniteVolume.StationaryModel.abs_massiveResponse_mass_sub_le_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+one_sub_mul_max_massiveResponse_le_mass_sub_bound : ∀ (D : StationaryModel) {rho lambda mu : ℝ} (hlambda : 0 < lambda)
+  (hrho : 0 < rho),
+  rho ≤ 1 →
+    ∀ (hmass_lower : rho * lambda ≤ mu),
+      mu ≤ lambda →
+        ∀ (V : ↥D.H),
+          have hmu := ⋯;
+          (1 - rho) * max (D.massiveResponse hlambda V) (D.massiveResponse hmu V) ≤
+            (rho⁻¹ - 1) * D.massiveResponse hlambda V
+'SquareIce.InfiniteVolume.StationaryModel.one_sub_mul_max_massiveResponse_le_mass_sub_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+massSq_abs_massiveResponse_mass_sub_le_max : ∀ (D : StationaryModel) {rho lambda mu : ℝ} (hlambda : 0 < lambda)
+  (hrho : 0 < rho),
+  rho ≤ 1 →
+    ∀ (hmass_lower : rho * lambda ≤ mu),
+      mu ≤ lambda →
+        ∀ (V : ↥D.H),
+          have hmu := ⋯;
+          mu ^ 2 * |D.massiveResponse hmu V - D.massiveResponse hlambda V| ≤
+            mu ^ 2 * ((1 - rho) * max (D.massiveResponse hlambda V) (D.massiveResponse hmu V))
+'SquareIce.InfiniteVolume.StationaryModel.massSq_abs_massiveResponse_mass_sub_le_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+massSq_abs_massiveResponse_mass_sub_le_of_bounded_ratio : ∀ (D : StationaryModel) {rho lambda mu : ℝ}
+  (hlambda : 0 < lambda) (hrho : 0 < rho),
+  rho ≤ 1 →
+    ∀ (hmass_lower : rho * lambda ≤ mu),
+      mu ≤ lambda →
+        ∀ (V : ↥D.H),
+          have hmu := ⋯;
+          mu ^ 2 * |D.massiveResponse hmu V - D.massiveResponse hlambda V| ≤ 2 * mu * (1 - rho) * ‖V‖ ^ 2
+'SquareIce.InfiniteVolume.StationaryModel.massSq_abs_massiveResponse_mass_sub_le_of_bounded_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadic_massSq_abs_massiveResponse_window_sub_le_max : ∀ (D : StationaryModel) (V : ↥D.H) (N k : ℕ),
+  dyadicResponseMass (N + k) ^ 2 * |D.massiveResponse ⋯ V - D.massiveResponse ⋯ V| ≤
+    dyadicResponseMass (N + k) ^ 2 * ((1 - (1 / 2) ^ k) * max (D.massiveResponse ⋯ V) (D.massiveResponse ⋯ V))
+'SquareIce.InfiniteVolume.StationaryModel.dyadic_massSq_abs_massiveResponse_window_sub_le_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+massSq_abs_massiveResponseTrace_mass_sub_le_max : ∀ (D : StationaryModel) {rho lambda mu : ℝ} (hlambda : 0 < lambda)
+  (hrho : 0 < rho),
+  rho ≤ 1 →
+    ∀ (hmass_lower : rho * lambda ≤ mu),
+      mu ≤ lambda →
+        have hmu := ⋯;
+        mu ^ 2 * |massiveResponseTrace D hmu - massiveResponseTrace D hlambda| ≤
+          mu ^ 2 *
+            ((1 - rho) *
+              (max (D.massiveResponse hlambda (D.phi 0)) (D.massiveResponse hmu (D.phi 0)) +
+                max (D.massiveResponse hlambda (D.phi 1)) (D.massiveResponse hmu (D.phi 1))))
+'SquareIce.FullPlaneWalk.massSq_abs_massiveResponseTrace_mass_sub_le_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+massSq_abs_massiveResponseTrace_mass_sub_le_of_bounded_ratio : ∀ (D : StationaryModel) {rho lambda mu : ℝ}
+  (hlambda : 0 < lambda) (hrho : 0 < rho),
+  rho ≤ 1 →
+    ∀ (hmass_lower : rho * lambda ≤ mu),
+      mu ≤ lambda →
+        have hmu := ⋯;
+        mu ^ 2 * |massiveResponseTrace D hmu - massiveResponseTrace D hlambda| ≤
+          2 * mu * (1 - rho) * (‖D.phi 0‖ ^ 2 + ‖D.phi 1‖ ^ 2)
+'SquareIce.FullPlaneWalk.massSq_abs_massiveResponseTrace_mass_sub_le_of_bounded_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dyadic_massSq_abs_massiveResponseTrace_window_sub_le_max : ∀ (D : StationaryModel) (N k : ℕ),
+  dyadicResponseMass (N + k) ^ 2 * |massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯| ≤
+    dyadicResponseMass (N + k) ^ 2 *
+      ((1 - (1 / 2) ^ k) *
+        (max (D.massiveResponse ⋯ (D.phi 0)) (D.massiveResponse ⋯ (D.phi 0)) +
+          max (D.massiveResponse ⋯ (D.phi 1)) (D.massiveResponse ⋯ (D.phi 1))))
+'SquareIce.FullPlaneWalk.dyadic_massSq_abs_massiveResponseTrace_window_sub_le_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
