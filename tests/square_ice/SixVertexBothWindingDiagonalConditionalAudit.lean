@@ -1,0 +1,97 @@
+import SquareIce.SixVertexBothWindingDiagonalConditionalClient
+
+open SquareIce
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_two
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_two
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_zero
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_zero
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_neg_two
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_neg_two
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_two_mass
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_two_mass
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_zero_mass
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_zero_mass
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_neg_two_mass
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_neg_two_mass
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_two
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_two
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_neg_two
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_neg_two
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_reversal
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_reversal
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_neg_two_reversal
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_neg_two_reversal
+
+#check @SquareIce.TorusLimit.integral_twoTorusHeightTriple_eq_diagonalFibreExpectations
+#print axioms SquareIce.TorusLimit.integral_twoTorusHeightTriple_eq_diagonalFibreExpectations
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_mul
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_mul
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_east_mean
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_east_mean
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_north_mean
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_north_mean
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_eastNorth_moment
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_eastNorth_moment
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_sumSquares
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_sumSquares
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_eq
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_eq
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_eq
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_eq
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_zero_mass
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_zero_mass
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mul
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mul
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mixedSignPoint
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mixedSignPoint
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_eastPoint
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_eastPoint
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredPair
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredPair
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredSquares
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredSquares
+
+#check @SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_rawWeighted_mul
+#print axioms SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_rawWeighted_mul
+

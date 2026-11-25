@@ -1,0 +1,1151 @@
+
+===== SixVertexBothWindingDiagonalConditionalAudit =====
+TorusLimit.twoTorusDiagonalFibreIntegral : ℤ → (ℤ → ℤ → ℝ) → ℝ
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation : ℤ → (ℤ → ℤ → ℝ) → ℝ
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_two : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreIntegral 2 F = F 1 1 / 6
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_zero : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreIntegral 0 F = (F 1 1 + F (-1) (-1) + F 1 (-1) + F (-1) 1) / 6
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_neg_two : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreIntegral (-2) F = F (-1) (-1) / 6
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_neg_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_two_mass : (TorusLimit.twoTorusDiagonalFibreIntegral 2 fun x x_1 => 1) = 1 / 6
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_two_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_zero_mass : (TorusLimit.twoTorusDiagonalFibreIntegral 0 fun x x_1 => 1) = 2 / 3
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_zero_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_neg_two_mass : (TorusLimit.twoTorusDiagonalFibreIntegral (-2) fun x x_1 => 1) =
+  1 / 6
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_neg_two_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_two : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreExpectation 2 F = F 1 1
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreExpectation 0 F = (F 1 1 + F (-1) (-1) + F 1 (-1) + F (-1) 1) / 4
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_neg_two : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreExpectation (-2) F = F (-1) (-1)
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_neg_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_reversal : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreExpectation 0 F = TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b c => F (-b) (-c)
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_reversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_neg_two_reversal : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreExpectation (-2) F =
+    TorusLimit.twoTorusDiagonalFibreExpectation 2 fun b c => F (-b) (-c)
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_neg_two_reversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.integral_twoTorusHeightTriple_eq_diagonalFibreExpectations : ∀ (G : ℤ → ℤ → ℤ → ℝ),
+  ∫ (ω : TorusLimit.ZeroWindingEnvironment 2),
+      G (normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 0)) (normalizedHeight (TorusLimit.periodicLift ↑ω) (0, 1))
+        (normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1)) ∂TorusLimit.zeroWindingMeasure 2 =
+    ((1 / 6 * TorusLimit.twoTorusDiagonalFibreExpectation 2 fun b c => G b c 2) +
+        2 / 3 * TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b c => G b c 0) +
+      1 / 6 * TorusLimit.twoTorusDiagonalFibreExpectation (-2) fun b c => G b c (-2)
+'SquareIce.TorusLimit.integral_twoTorusHeightTriple_eq_diagonalFibreExpectations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_mul : ∀ (f g : ℤ → ℝ),
+  (TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b c => f b * g c) =
+    (TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b _c => f b) *
+      TorusLimit.twoTorusDiagonalFibreExpectation 0 fun _b c => g c
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_east_mean : (TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b _c =>
+    ↑b) =
+  0
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_east_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_north_mean : (TorusLimit.twoTorusDiagonalFibreExpectation 0 fun _b c =>
+    ↑c) =
+  0
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_north_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_eastNorth_moment : (TorusLimit.twoTorusDiagonalFibreExpectation 0
+    fun b c => ↑b * ↑c) =
+  0
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_eastNorth_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_sumSquares : (TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b c =>
+    ↑b ^ 2 + ↑c ^ 2) =
+  2
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_sumSquares' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreIntegral : ℤ → (ℤ → ℤ → ℝ) → ℝ
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation : ℤ → (ℤ → ℤ → ℝ) → ℝ
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_eq : ∀ (a : ℤ) (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalHorizontalFibreIntegral a F = TorusLimit.twoTorusDiagonalFibreIntegral a F
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_eq : ∀ (a : ℤ) (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalHorizontalFibreExpectation a F = TorusLimit.twoTorusDiagonalFibreExpectation a F
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_zero_mass : (TorusLimit.twoTorusDiagonalHorizontalFibreIntegral 0
+    fun x x_1 => 1) =
+  2 / 3
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_zero_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalHorizontalFibreExpectation 0 F = (F 1 1 + F (-1) (-1) + F 1 (-1) + F (-1) 1) / 4
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mul : ∀ (f g : ℤ → ℝ),
+  (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation 0 fun b c => f b * g c) =
+    (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation 0 fun b _c => f b) *
+      TorusLimit.twoTorusDiagonalHorizontalFibreExpectation 0 fun _b c => g c
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mixedSignPoint : (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation
+    0 fun b c => if b = 1 ∧ c = -1 then 1 else 0) =
+  1 / 4
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mixedSignPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_eastPoint : (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation
+    0 fun b _c => if b = 1 then 1 else 0) =
+  1 / 2
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_eastPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredPair : (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation
+    0 fun b c =>
+    (↑b - TorusLimit.twoTorusHorizontalExpectation TorusLimit.twoTorusEastHeight) *
+      (↑c - TorusLimit.twoTorusHorizontalExpectation TorusLimit.twoTorusNorthHeight)) =
+  0
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredSquares : (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation
+    0 fun b c =>
+    (↑b - TorusLimit.twoTorusHorizontalExpectation TorusLimit.twoTorusEastHeight) ^ 2 +
+      (↑c - TorusLimit.twoTorusHorizontalExpectation TorusLimit.twoTorusNorthHeight) ^ 2) =
+  2
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredSquares' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_rawWeighted_mul : ∀ (f g : ℤ → ℝ),
+  (∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+        TorusLimit.bothWindingHorizontalWeight 2 ω *
+          if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then
+            f (normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 0)) *
+              g (normalizedHeight (TorusLimit.periodicLift ↑ω) (0, 1))
+          else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2) /
+      ∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+        TorusLimit.bothWindingHorizontalWeight 2 ω *
+          if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then 1
+          else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2 =
+    ((∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+          TorusLimit.bothWindingHorizontalWeight 2 ω *
+            if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then
+              f (normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 0))
+            else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2) /
+        ∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+          TorusLimit.bothWindingHorizontalWeight 2 ω *
+            if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then 1
+            else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2) *
+      ((∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+          TorusLimit.bothWindingHorizontalWeight 2 ω *
+            if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then
+              g (normalizedHeight (TorusLimit.periodicLift ↑ω) (0, 1))
+            else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2) /
+        ∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+          TorusLimit.bothWindingHorizontalWeight 2 ω *
+            if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then 1
+            else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2)
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_rawWeighted_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+===== DCHLRRLogConversionAudit =====
+UnshiftedTorusDCHLRRInput : (n : ℕ) → [inst : NeZero n] → [Nonempty (ZeroWindingEnvironment n)] → Prop
+'SquareIce.TorusLimit.UnshiftedTorusDCHLRRInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveLogTorusDCHLRRInput : Prop
+'SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+@torusHeightSecondFunction_eq_zero_of_distance_eq_zero : ∀ {n : ℕ} [inst : NeZero n] (ω : IceEnvironment n),
+  ZeroWinding ω → ∀ (u v : Vertex n), torusL1Distance n u v = 0 → torusHeightSecondFunction n ω u v = 0
+'SquareIce.TorusLimit.torusHeightSecondFunction_eq_zero_of_distance_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@torusHeightSecondFunction_eq_one_of_distance_eq_one : ∀ {n : ℕ} [inst : NeZero n] (ω : IceEnvironment n),
+  ZeroWinding ω → ∀ (u v : Vertex n), torusL1Distance n u v = 1 → torusHeightSecondFunction n ω u v = 1
+'SquareIce.TorusLimit.torusHeightSecondFunction_eq_one_of_distance_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+torusHeightSecondAverage_eq_zero_of_distance_eq_zero : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (ZeroWindingEnvironment n)] (u v : Vertex n),
+  torusL1Distance n u v = 0 → torusHeightSecondAverage n u v = 0
+'SquareIce.TorusLimit.torusHeightSecondAverage_eq_zero_of_distance_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+torusHeightSecondAverage_eq_one_of_distance_eq_one : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (ZeroWindingEnvironment n)] (u v : Vertex n),
+  torusL1Distance n u v = 1 → torusHeightSecondAverage n u v = 1
+'SquareIce.TorusLimit.torusHeightSecondAverage_eq_one_of_distance_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+not_unshiftedTorusDCHLRRInput_of_unit_pair : ∀ (n : ℕ) [inst : NeZero n] [inst_1 : Nonempty (ZeroWindingEnvironment n)]
+  (u v : Vertex n), torusL1Distance n u v = 1 → ¬UnshiftedTorusDCHLRRInput n
+'SquareIce.TorusLimit.not_unshiftedTorusDCHLRRInput_of_unit_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+dchlrrConversionConstant : ℝ → ℝ → ℝ
+'SquareIce.TorusLimit.dchlrrConversionConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@log_one_add_le_two_mul_log_of_two_le : ∀ {d : ℕ}, 2 ≤ d → Real.log (1 + ↑d) ≤ 2 * Real.log ↑d
+'SquareIce.TorusLimit.log_one_add_le_two_mul_log_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+torusHeightSecondAverage_regularized_of_dchlrr : PositiveLogTorusDCHLRRInput →
+  ∃ K,
+    0 < K ∧
+      ∀ (n : ℕ) [inst : NeZero n] [inst_1 : Nonempty (ZeroWindingEnvironment n)] (u v : Vertex n),
+        K⁻¹ * Real.log (1 + ↑(torusL1Distance n u v)) ≤ torusHeightSecondAverage n u v ∧
+          torusHeightSecondAverage n u v ≤ K * Real.log (1 + ↑(torusL1Distance n u v))
+'SquareIce.TorusLimit.torusHeightSecondAverage_regularized_of_dchlrr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+zeroWindingHeightSecondMoment_eventually_regularized_of_dchlrr : PositiveLogTorusDCHLRRInput →
+  ∃ K,
+    0 < K ∧
+      ∀ (x y : InfiniteVolume.Lattice),
+        ∀ᶠ (k : ℕ) in atTop,
+          K⁻¹ * logL1Distance x y ≤ zeroWindingHeightSecondMoment k x y ∧
+            zeroWindingHeightSecondMoment k x y ≤ K * logL1Distance x y
+'SquareIce.TorusLimit.zeroWindingHeightSecondMoment_eventually_regularized_of_dchlrr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@zeroWinding_log_height_variance_of_dchlrr_of_cluster : ∀ {π : ProbabilityMeasure Environment} {φ : ℕ → ℕ},
+  StrictMono φ →
+    Tendsto (zeroWindingProbability ∘ φ) atTop (𝓝 π) →
+      PositiveLogTorusDCHLRRInput →
+        ∃ K,
+          0 < K ∧
+            ∀ (x y : InfiniteVolume.Lattice),
+              K⁻¹ * logL1Distance x y ≤ heightSecondMoment (↑π) x y ∧
+                heightSecondMoment (↑π) x y ≤ K * logL1Distance x y
+'SquareIce.TorusLimit.zeroWinding_log_height_variance_of_dchlrr_of_cluster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+twoTorusOrigin : Vertex 2
+'SquareIce.TorusLimit.twoTorusOrigin' depends on axioms: [propext, Classical.choice, Quot.sound]
+twoTorusEast : Vertex 2
+'SquareIce.TorusLimit.twoTorusEast' depends on axioms: [propext, Classical.choice, Quot.sound]
+twoTorusDistance_origin_east : torusL1Distance 2 twoTorusOrigin twoTorusEast = 1
+'SquareIce.TorusLimit.twoTorusDistance_origin_east' depends on axioms: [propext, Classical.choice, Quot.sound]
+twoTorusChecker_unitSquare : torusHeightSecondFunction 2 (checkerEnvironment 2) twoTorusOrigin twoTorusEast = 1
+'SquareIce.TorusLimit.twoTorusChecker_unitSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+twoTorusUnitAverage : torusHeightSecondAverage 2 twoTorusOrigin twoTorusEast = 1
+'SquareIce.TorusLimit.twoTorusUnitAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+twoTorusUnshiftedInput_impossible : ¬UnshiftedTorusDCHLRRInput 2
+'SquareIce.TorusLimit.twoTorusUnshiftedInput_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+regularizedLog_three_le : Real.log (1 + ↑3) ≤ 2 * Real.log 3
+'SquareIce.TorusLimit.regularizedLog_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== MassiveResponsePartitionLimitTailsAudit =====
+tsum_sub_sum_massMul_massiveResponse_sub_eq_tail : ∀ (D : StationaryModel) (V : ↥D.H) (m : ℕ → ℝ)
+  (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ (N : ℕ),
+      ∑' (n : ℕ), m (n + 1) * m n * (D.massiveResponse ⋯ V - D.massiveResponse ⋯ V) -
+          ∑ n ∈ Finset.range N, m (n + 1) * m n * (D.massiveResponse ⋯ V - D.massiveResponse ⋯ V) =
+        ∑' (n : ℕ), m (N + n + 1) * m (N + n) * (D.massiveResponse ⋯ V - D.massiveResponse ⋯ V)
+'SquareIce.InfiniteVolume.StationaryModel.tsum_sub_sum_massMul_massiveResponse_sub_eq_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+summable_and_tsum_massMul_abs_massiveResponse_sub_tail_le_mass_sub_limit : ∀ (D : StationaryModel) (V : ↥D.H)
+  (m : ℕ → ℝ) (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ {ell : ℝ},
+      Tendsto m atTop (𝓝 ell) →
+        ∀ (N : ℕ),
+          (Summable fun n => m (N + n + 1) * m (N + n) * |D.massiveResponse ⋯ V - D.massiveResponse ⋯ V|) ∧
+            ∑' (n : ℕ), m (N + n + 1) * m (N + n) * |D.massiveResponse ⋯ V - D.massiveResponse ⋯ V| ≤
+              2 * (m N - ell) * ‖V‖ ^ 2
+'SquareIce.InfiniteVolume.StationaryModel.summable_and_tsum_massMul_abs_massiveResponse_sub_tail_le_mass_sub_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+abs_tsum_sub_sum_massMul_massiveResponse_sub_le_mass_sub_limit : ∀ (D : StationaryModel) (V : ↥D.H) (m : ℕ → ℝ)
+  (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ {ell : ℝ},
+      Tendsto m atTop (𝓝 ell) →
+        ∀ (N : ℕ),
+          |∑' (n : ℕ), m (n + 1) * m n * (D.massiveResponse ⋯ V - D.massiveResponse ⋯ V) -
+                ∑ n ∈ Finset.range N, m (n + 1) * m n * (D.massiveResponse ⋯ V - D.massiveResponse ⋯ V)| ≤
+            2 * (m N - ell) * ‖V‖ ^ 2
+'SquareIce.InfiniteVolume.StationaryModel.abs_tsum_sub_sum_massMul_massiveResponse_sub_le_mass_sub_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+tsum_sub_sum_massMul_massiveResponseTrace_sub_eq_tail : ∀ (D : InfiniteVolume.StationaryModel) (m : ℕ → ℝ)
+  (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ (N : ℕ),
+      ∑' (n : ℕ), m (n + 1) * m n * (massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯) -
+          ∑ n ∈ Finset.range N, m (n + 1) * m n * (massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯) =
+        ∑' (n : ℕ), m (N + n + 1) * m (N + n) * (massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯)
+'SquareIce.FullPlaneWalk.tsum_sub_sum_massMul_massiveResponseTrace_sub_eq_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+summable_and_tsum_massMul_abs_massiveResponseTrace_sub_tail_le_mass_sub_limit : ∀ (D : InfiniteVolume.StationaryModel)
+  (m : ℕ → ℝ) (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ {ell : ℝ},
+      Tendsto m atTop (𝓝 ell) →
+        ∀ (N : ℕ),
+          (Summable fun n => m (N + n + 1) * m (N + n) * |massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯|) ∧
+            ∑' (n : ℕ), m (N + n + 1) * m (N + n) * |massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯| ≤
+              2 * (m N - ell) * (‖D.phi 0‖ ^ 2 + ‖D.phi 1‖ ^ 2)
+'SquareIce.FullPlaneWalk.summable_and_tsum_massMul_abs_massiveResponseTrace_sub_tail_le_mass_sub_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+abs_tsum_sub_sum_massMul_massiveResponseTrace_sub_le_mass_sub_limit : ∀ (D : InfiniteVolume.StationaryModel) (m : ℕ → ℝ)
+  (hm : ∀ (n : ℕ), 0 < m n),
+  (∀ (n : ℕ), m (n + 1) ≤ m n) →
+    ∀ {ell : ℝ},
+      Tendsto m atTop (𝓝 ell) →
+        ∀ (N : ℕ),
+          |∑' (n : ℕ), m (n + 1) * m n * (massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯) -
+                ∑ n ∈ Finset.range N, m (n + 1) * m n * (massiveResponseTrace D ⋯ - massiveResponseTrace D ⋯)| ≤
+            2 * (m N - ell) * (‖D.phi 0‖ ^ 2 + ‖D.phi 1‖ ^ 2)
+'SquareIce.FullPlaneWalk.abs_tsum_sub_sum_massMul_massiveResponseTrace_sub_le_mass_sub_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+wave90NonDyadicMass_tendsto_zero : Tendsto wave89NonDyadicMass atTop (𝓝 0)
+'wave90NonDyadicMass_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90FlooredNonDyadicMass : ℕ → ℝ
+'wave90FlooredNonDyadicMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90FlooredNonDyadicMass_pos : ∀ (n : ℕ), 0 < wave90FlooredNonDyadicMass n
+'wave90FlooredNonDyadicMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90FlooredNonDyadicMass_anti : ∀ (n : ℕ), wave90FlooredNonDyadicMass (n + 1) ≤ wave90FlooredNonDyadicMass n
+'wave90FlooredNonDyadicMass_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90FlooredNonDyadicMass_tendsto : Tendsto wave90FlooredNonDyadicMass atTop (𝓝 1)
+'wave90FlooredNonDyadicMass_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90FlooredNonDyadicMass_values : wave90FlooredNonDyadicMass 0 = 8 / 3 ∧
+  wave90FlooredNonDyadicMass 1 = 2 ∧ wave90FlooredNonDyadicMass 2 = 12 / 7 ∧ wave90FlooredNonDyadicMass 3 = 14 / 9
+'wave90FlooredNonDyadicMass_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90TwoTorus_floored_tail_strictly_improves : 2 * (wave90FlooredNonDyadicMass 1 - 1) *
+    ‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0‖ ^ 2 <
+  2 * wave90FlooredNonDyadicMass 1 * ‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0‖ ^ 2
+'wave90TwoTorus_floored_tail_strictly_improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90TwoTorus_floored_source_tail_identity : ∑' (n : ℕ),
+      wave90FlooredNonDyadicMass (n + 1) * wave90FlooredNonDyadicMass n *
+        ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+            ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0) -
+          (SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+            ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0)) -
+    wave90FlooredNonDyadicMass 1 * wave90FlooredNonDyadicMass 0 *
+      ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+          ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0) -
+        (SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+          ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0)) =
+  ∑' (n : ℕ),
+    wave90FlooredNonDyadicMass (1 + n + 1) * wave90FlooredNonDyadicMass (1 + n) *
+      ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+          ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0) -
+        (SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+          ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0))
+'wave90TwoTorus_floored_source_tail_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90TwoTorus_floored_trace_tail_identity : ∑' (n : ℕ),
+      wave90FlooredNonDyadicMass (n + 1) * wave90FlooredNonDyadicMass n *
+        (SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯ -
+          SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯) -
+    wave90FlooredNonDyadicMass 1 * wave90FlooredNonDyadicMass 0 *
+      (SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯ -
+        SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯) =
+  ∑' (n : ℕ),
+    wave90FlooredNonDyadicMass (1 + n + 1) * wave90FlooredNonDyadicMass (1 + n) *
+      (SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯ -
+        SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯)
+'wave90TwoTorus_floored_trace_tail_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90TwoTorus_floored_absolute_tail_budgets : ((Summable fun n =>
+      wave90FlooredNonDyadicMass (1 + n + 1) * wave90FlooredNonDyadicMass (1 + n) *
+        |(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+              ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0) -
+            (SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+              ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0)|) ∧
+    ∑' (n : ℕ),
+        wave90FlooredNonDyadicMass (1 + n + 1) * wave90FlooredNonDyadicMass (1 + n) *
+          |(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+                ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0) -
+              (SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+                ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0)| ≤
+      2 * ‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0‖ ^ 2) ∧
+  (Summable fun n =>
+      wave90FlooredNonDyadicMass (1 + n + 1) * wave90FlooredNonDyadicMass (1 + n) *
+        |SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯ -
+            SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯|) ∧
+    ∑' (n : ℕ),
+        wave90FlooredNonDyadicMass (1 + n + 1) * wave90FlooredNonDyadicMass (1 + n) *
+          |SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯ -
+              SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯| ≤
+      2 *
+        (‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0‖ ^ 2 +
+          ‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 1‖ ^ 2)
+'wave90TwoTorus_floored_absolute_tail_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90TwoTorus_floored_source_partial_sum_error : |∑' (n : ℕ),
+        wave90FlooredNonDyadicMass (n + 1) * wave90FlooredNonDyadicMass n *
+          ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+              ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0) -
+            (SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+              ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0)) -
+      wave90FlooredNonDyadicMass 1 * wave90FlooredNonDyadicMass 0 *
+        ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+            ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0) -
+          (SquareIce.TorusLimit.finiteVolumeStationaryModel 2).massiveResponse ⋯
+            ((SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0))| ≤
+  2 * ‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0‖ ^ 2
+'wave90TwoTorus_floored_source_partial_sum_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90TwoTorus_floored_trace_partial_sum_error : |∑' (n : ℕ),
+        wave90FlooredNonDyadicMass (n + 1) * wave90FlooredNonDyadicMass n *
+          (SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯ -
+            SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯) -
+      wave90FlooredNonDyadicMass 1 * wave90FlooredNonDyadicMass 0 *
+        (SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯ -
+          SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯)| ≤
+  2 *
+    (‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 0‖ ^ 2 +
+      ‖(SquareIce.TorusLimit.finiteVolumeStationaryModel 2).phi 1‖ ^ 2)
+'wave90TwoTorus_floored_trace_partial_sum_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+wave90TwoTorus_floored_trace_partial_sum_error_four : |∑' (n : ℕ),
+        wave90FlooredNonDyadicMass (n + 1) * wave90FlooredNonDyadicMass n *
+          (SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯ -
+            SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯) -
+      wave90FlooredNonDyadicMass 1 * wave90FlooredNonDyadicMass 0 *
+        (SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯ -
+          SquareIce.FullPlaneWalk.massiveResponseTrace (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) ⋯)| ≤
+  4
+'wave90TwoTorus_floored_trace_partial_sum_error_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== ChangingFieldWhittIntervalSupAudit =====
+SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.realPathSquaredJumpIntervalSup : (NNReal → ℝ) → NNReal → ℝ
+'SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.realPathSquaredJumpIntervalSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.realPathSquaredJumpIntervalSup_normalizedAcceleratedCorrectedRealPath_eq : ∀
+  (u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)) {H : ℝ → WithLp 2 (ℝ × ℝ)},
+  Continuous H →
+    ∀ {T : ℝ},
+      0 < T →
+        ∀ (a : ℝ) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+          (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice))
+          (i : SquareIce.InfiniteVolume.Axis) {q : NNReal},
+          0 < q →
+            SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.realPathSquaredJumpIntervalSup
+                (SquareIce.FullPlaneWalk.ChangingFieldRealPathMaxJump.normalizedAcceleratedCorrectedRealPath u H T a ω
+                  start z i)
+                q =
+              SquareIce.FullPlaneWalk.WhittCoordinateJump.canonicalNormalizedContinuousMaxSquaredCoordinateJump u ω
+                start (T * ↑q) a z i
+'SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.realPathSquaredJumpIntervalSup_normalizedAcceleratedCorrectedRealPath_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.integrable_and_integral_realPathSquaredJumpIntervalSup_le : ∀
+  {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ {H : ℝ → WithLp 2 (ℝ × ℝ)},
+            Continuous H →
+              ∀ {T : ℝ},
+                0 < T →
+                  ∀ (a : ℝ) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+                    (i : SquareIce.InfiniteVolume.Axis) {q : NNReal},
+                    0 < q →
+                      MeasureTheory.Integrable
+                          (fun z =>
+                            SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.realPathSquaredJumpIntervalSup
+                              (SquareIce.FullPlaneWalk.ChangingFieldRealPathMaxJump.normalizedAcceleratedCorrectedRealPath
+                                u H T a ω start z i)
+                              q)
+                          (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) ∧
+                        ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                            SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.realPathSquaredJumpIntervalSup
+                              (SquareIce.FullPlaneWalk.ChangingFieldRealPathMaxJump.normalizedAcceleratedCorrectedRealPath
+                                u H T a ω start z i)
+                              q ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+                          ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                            SquareIce.FullPlaneWalk.CorrectedMaximalSquaredJump.canonicalNormalizedMaxSquaredJump u ω
+                              start (T * ↑q) a z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.integrable_and_integral_realPathSquaredJumpIntervalSup_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup : SquareIce.InfiniteVolume.StationaryModel →
+  (SquareIce.Environment → WithLp 2 (ℝ × ℝ)) →
+    (ℝ → WithLp 2 (ℝ × ℝ)) → ℝ → ℝ → SquareIce.InfiniteVolume.Lattice → NNReal → SquareIce.InfiniteVolume.Axis → ℝ
+'SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.integrable_and_annealedRealPathSquaredJumpIntervalSup_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ {H : ℝ → WithLp 2 (ℝ × ℝ)},
+            Continuous H →
+              ∀ {T : ℝ},
+                0 < T →
+                  ∀ (a : ℝ) (start : SquareIce.InfiniteVolume.Lattice) {q : NNReal},
+                    0 < q →
+                      ∀ (i : SquareIce.InfiniteVolume.Axis),
+                        MeasureTheory.Integrable
+                            (fun ω =>
+                              ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                                SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.realPathSquaredJumpIntervalSup
+                                  (SquareIce.FullPlaneWalk.ChangingFieldRealPathMaxJump.normalizedAcceleratedCorrectedRealPath
+                                    u H T a ω start z i)
+                                  q ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+                            D.π ∧
+                          SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup D
+                              u H T a start q i ≤
+                            SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.annealedNormalizedMaxSquaredJump D u start
+                              (T * ↑q) a
+'SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.integrable_and_annealedRealPathSquaredJumpIntervalSup_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup_le_sqrt : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)},
+  Measurable u →
+    ∀ {B : ℝ},
+      0 ≤ B →
+        (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+          ∀ {H : ℝ → WithLp 2 (ℝ × ℝ)},
+            Continuous H →
+              ∀ {T : ℝ},
+                0 < T →
+                  ∀ (a : ℝ) (start : SquareIce.InfiniteVolume.Lattice) {q : NNReal},
+                    0 < q →
+                      ∀ (i : SquareIce.InfiniteVolume.Axis),
+                        SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup D u
+                            H T a start q i ≤
+                          √(SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment D u start (T * ↑q) /
+                              a ^ 4)
+'SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup_le_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.tendsto_annealedRealPathSquaredJumpIntervalSup_of_tendsto : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (U : ℕ → SquareIce.Environment → WithLp 2 (ℝ × ℝ)) (B : ℕ → ℝ)
+  (H : ℕ → ℝ → WithLp 2 (ℝ × ℝ)) (T a : ℕ → ℝ),
+  (∀ (n : ℕ), Measurable (U n)) →
+    (∀ (n : ℕ), 0 ≤ B n) →
+      (∀ (n : ℕ) (ω : SquareIce.Environment), ‖U n ω‖ ≤ B n) →
+        (∀ (n : ℕ), 0 < T n) →
+          (∀ (n : ℕ), Continuous (H n)) →
+            ∀ (start : SquareIce.InfiniteVolume.Lattice) {q : NNReal},
+              0 < q →
+                ∀ (i : SquareIce.InfiniteVolume.Axis),
+                  Filter.Tendsto
+                      (fun n =>
+                        SquareIce.FullPlaneWalk.ChangingFieldMaximalJump.annealedNormalizedMaxSquaredJump D (U n) start
+                          (T n * ↑q) (a n))
+                      Filter.atTop (nhds 0) →
+                    Filter.Tendsto
+                      (fun n =>
+                        SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup D
+                          (U n) (H n) (T n) (a n) start q i)
+                      Filter.atTop (nhds 0)
+'SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.tendsto_annealedRealPathSquaredJumpIntervalSup_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup_bounded_corrector_dyadic_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)) {B : ℝ},
+  Measurable u →
+    0 ≤ B →
+      (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+        ∀ {H : ℝ → WithLp 2 (ℝ × ℝ)},
+          Continuous H →
+            ∀ (start : SquareIce.InfiniteVolume.Lattice) {q : ℕ},
+              0 < q →
+                ∀ (i : SquareIce.InfiniteVolume.Axis) (n : ℕ),
+                  SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup D u H
+                      (2 ^ n) (SquareIce.FullPlaneWalk.qpaperNormalization 1 (2 ^ n)) start (↑q) i ≤
+                    √((16 + 256 * SquareIce.FullPlaneWalk.environmentFourthMoment D u) * ↑q) * (1 / √2) ^ n
+'SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup_bounded_corrector_dyadic_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.summable_annealedRealPathSquaredJumpIntervalSup_bounded_corrector_dyadic : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)) {B : ℝ},
+  Measurable u →
+    0 ≤ B →
+      (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+        ∀ {H : ℝ → WithLp 2 (ℝ × ℝ)},
+          Continuous H →
+            ∀ (start : SquareIce.InfiniteVolume.Lattice) {q : ℕ},
+              0 < q →
+                ∀ (i : SquareIce.InfiniteVolume.Axis),
+                  Summable fun n =>
+                    SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup D u H
+                      (2 ^ n) (SquareIce.FullPlaneWalk.qpaperNormalization 1 (2 ^ n)) start (↑q) i
+'SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.summable_annealedRealPathSquaredJumpIntervalSup_bounded_corrector_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.tendsto_annealedRealPathSquaredJumpIntervalSup_bounded_corrector_dyadic : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (u : SquareIce.Environment → WithLp 2 (ℝ × ℝ)) {B : ℝ},
+  Measurable u →
+    0 ≤ B →
+      (∀ (ω : SquareIce.Environment), ‖u ω‖ ≤ B) →
+        ∀ {H : ℝ → WithLp 2 (ℝ × ℝ)},
+          Continuous H →
+            ∀ (start : SquareIce.InfiniteVolume.Lattice) {q : ℕ},
+              0 < q →
+                ∀ (i : SquareIce.InfiniteVolume.Axis),
+                  Filter.Tendsto
+                    (fun n =>
+                      SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup D u H
+                        (2 ^ n) (SquareIce.FullPlaneWalk.qpaperNormalization 1 (2 ^ n)) start (↑q) i)
+                    Filter.atTop (nhds 0)
+'SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.tendsto_annealedRealPathSquaredJumpIntervalSup_bounded_corrector_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.summable_and_tendsto_annealedRealPathSquaredJumpIntervalSup_arrow_corrector : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (start : SquareIce.InfiniteVolume.Lattice) {q : ℕ},
+  0 < q →
+    ∀ (i : SquareIce.InfiniteVolume.Axis),
+      (Summable fun n =>
+          SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup D
+            (SquareIce.FullPlaneWalk.ChangingFieldWhittBoundedHorizon.wave89ArrowCorrector (0, 0)) (fun x => 0) (2 ^ n)
+            (SquareIce.FullPlaneWalk.qpaperNormalization 1 (2 ^ n)) start (↑q) i) ∧
+        Filter.Tendsto
+          (fun n =>
+            SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.annealedRealPathSquaredJumpIntervalSup D
+              (SquareIce.FullPlaneWalk.ChangingFieldWhittBoundedHorizon.wave89ArrowCorrector (0, 0)) (fun x => 0)
+              (2 ^ n) (SquareIce.FullPlaneWalk.qpaperNormalization 1 (2 ^ n)) start (↑q) i)
+          Filter.atTop (nhds 0)
+'SquareIce.FullPlaneWalk.ChangingFieldWhittIntervalSup.summable_and_tendsto_annealedRealPathSquaredJumpIntervalSup_arrow_corrector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+===== SingularSheetRawPhaseCutoffTwoSaturationAudit =====
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.cutoffTwoControl_eq_zero_iff_translate_two : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (v : ↥D.H),
+  DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoEnergy.cutoffTwoControl D v = 0 ↔
+    (D.translateL (2 • SquareIce.InfiniteVolume.step 0)) v = -v
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.cutoffTwoControl_eq_zero_iff_translate_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.norm_sq_phase_pair_eq_eight_iff_control_eq_zero : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (v : ↥D.H),
+  ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+                (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+              ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) v)‖ ^
+          2 +
+        ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+                (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+              ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) v)‖ ^
+          2 =
+      8 * ‖v‖ ^ 2 ↔
+    DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoEnergy.cutoffTwoControl D v = 0
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.norm_sq_phase_pair_eq_eight_iff_control_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.cutoffTwoControl_sub_translate_two_of_translate_four : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (v : ↥D.H),
+  (D.translateL (4 • SquareIce.InfiniteVolume.step 0)) v = v →
+    DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoEnergy.cutoffTwoControl D
+        (v - (D.translateL (2 • SquareIce.InfiniteVolume.step 0)) v) =
+      0
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.cutoffTwoControl_sub_translate_two_of_translate_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.norm_sq_phase_pair_sub_translate_two_of_translate_four : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (v : ↥D.H),
+  (D.translateL (4 • SquareIce.InfiniteVolume.step 0)) v = v →
+    ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+                (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+              ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2)
+                (v - (D.translateL (2 • SquareIce.InfiniteVolume.step 0)) v))‖ ^
+          2 +
+        ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+                (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+              ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D)
+                (v - (D.translateL (2 • SquareIce.InfiniteVolume.step 0)) v))‖ ^
+          2 =
+      8 * ‖v - (D.translateL (2 • SquareIce.InfiniteVolume.step 0)) v‖ ^ 2
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.norm_sq_phase_pair_sub_translate_two_of_translate_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical : ↥SquareIce.FiniteOrbitExample.model.H
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.translate_four_verticalOriginArrowL2 : (SquareIce.FiniteOrbitExample.model.translateL
+      (4 • SquareIce.InfiniteVolume.step 0))
+    (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2 SquareIce.FiniteOrbitExample.model) =
+  DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2 SquareIce.FiniteOrbitExample.model
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.translate_four_verticalOriginArrowL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.cutoffTwoControl_twoStepAntiperiodicVertical : DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoEnergy.cutoffTwoControl
+    SquareIce.FiniteOrbitExample.model
+    DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical =
+  0
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.cutoffTwoControl_twoStepAntiperiodicVertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.norm_sq_phase_pair_twoStepAntiperiodicVertical : ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries
+            SquareIce.FiniteOrbitExample.model (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift SquareIce.FiniteOrbitExample.model 2)
+            DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical)‖ ^
+      2 +
+    ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift SquareIce.FiniteOrbitExample.model)
+            DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical)‖ ^
+      2 =
+  8 * ‖DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical‖ ^ 2
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.norm_sq_phase_pair_twoStepAntiperiodicVertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.verticalOriginArrow_twoStep_difference_sampleEnv_zero : SquareIce.InfiniteVolume.arrow
+      1 (SquareIce.FiniteOrbitExample.sampleEnv 0) 0 -
+    SquareIce.InfiniteVolume.arrow 1
+      (SquareIce.translate (2 • SquareIce.InfiniteVolume.step 0) (SquareIce.FiniteOrbitExample.sampleEnv 0)) 0 =
+  -2
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.verticalOriginArrow_twoStep_difference_sampleEnv_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical_ne_zero : DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical ≠
+  0
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.norm_sq_phase_pair_twoStepAntiperiodicVertical_pos : 0 <
+  ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift SquareIce.FiniteOrbitExample.model 2)
+            DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical)‖ ^
+      2 +
+    ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift SquareIce.FiniteOrbitExample.model)
+            DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical)‖ ^
+      2
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.norm_sq_phase_pair_twoStepAntiperiodicVertical_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+===== CellJoinedBooleanFoldDualResponseAudit =====
+joinedFold_responseDifference_sq_le_four_width_sq_energy : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  U.BoundaryAgree fminus fplus →
+    (U.vertexInner fminus s - U.vertexInner fplus s) ^ 2 ≤
+      4 * ↑U.m ^ 2 *
+          U.edgeInner (U.gradient (U.joinedFoldDifference fminus fplus))
+            (U.gradient (U.joinedFoldDifference fminus fplus)) *
+        U.vertexInner s s
+'SquareIce.CellGrid.Rect.joinedFold_responseDifference_sq_le_four_width_sq_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+abs_joinedFold_responseDifference_le_scaled_energy_add_source : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  U.BoundaryAgree fminus fplus →
+    ∀ {ε : ℝ},
+      0 < ε →
+        |U.vertexInner fminus s - U.vertexInner fplus s| ≤
+          ε *
+              U.edgeInner (U.gradient (U.joinedFoldDifference fminus fplus))
+                (U.gradient (U.joinedFoldDifference fminus fplus)) +
+            ↑U.m ^ 2 / ε * U.vertexInner s s
+'SquareIce.CellGrid.Rect.abs_joinedFold_responseDifference_le_scaled_energy_add_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_dualClient_mean_corner : rect22.joinedFoldMean SquareIce.CellGrid.Rect.dualClientMinus✝
+    SquareIce.CellGrid.Rect.dualClientPlus✝ corner22 =
+  3
+'SquareIce.CellGrid.Rect.rect22_dualClient_mean_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_difference_center : rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+    SquareIce.CellGrid.Rect.dualClientPlus✝ center22 =
+  -2
+'SquareIce.CellGrid.Rect.rect22_dualClient_difference_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_source_center : SquareIce.CellGrid.Rect.dualClientSource✝ center22 = 1
+'SquareIce.CellGrid.Rect.rect22_dualClient_source_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_responseDifference : rect22.vertexInner SquareIce.CellGrid.Rect.dualClientMinus✝
+      SquareIce.CellGrid.Rect.dualClientSource✝ -
+    rect22.vertexInner SquareIce.CellGrid.Rect.dualClientPlus✝ SquareIce.CellGrid.Rect.dualClientSource✝ =
+  -1
+'SquareIce.CellGrid.Rect.rect22_dualClient_responseDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_dualClient_sourceNorm : rect22.vertexInner SquareIce.CellGrid.Rect.dualClientSource✝
+    SquareIce.CellGrid.Rect.dualClientSource✝ =
+  1 / 4
+'SquareIce.CellGrid.Rect.rect22_dualClient_sourceNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_gradient_ne_zero : rect22.gradient
+    (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝ SquareIce.CellGrid.Rect.dualClientPlus✝) ≠
+  0
+'SquareIce.CellGrid.Rect.rect22_dualClient_gradient_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_differenceEnergy_pos : 0 <
+  rect22.edgeInner
+    (rect22.gradient
+      (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝ SquareIce.CellGrid.Rect.dualClientPlus✝))
+    (rect22.gradient
+      (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝ SquareIce.CellGrid.Rect.dualClientPlus✝))
+'SquareIce.CellGrid.Rect.rect22_dualClient_differenceEnergy_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_dualClient_squared_bound : (rect22.vertexInner SquareIce.CellGrid.Rect.dualClientMinus✝
+        SquareIce.CellGrid.Rect.dualClientSource✝ -
+      rect22.vertexInner SquareIce.CellGrid.Rect.dualClientPlus✝ SquareIce.CellGrid.Rect.dualClientSource✝) ^
+    2 ≤
+  4 * 2 ^ 2 *
+      rect22.edgeInner
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝))
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝)) *
+    rect22.vertexInner SquareIce.CellGrid.Rect.dualClientSource✝ SquareIce.CellGrid.Rect.dualClientSource✝
+'SquareIce.CellGrid.Rect.rect22_dualClient_squared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_squared_lhs : (rect22.vertexInner SquareIce.CellGrid.Rect.dualClientMinus✝
+        SquareIce.CellGrid.Rect.dualClientSource✝ -
+      rect22.vertexInner SquareIce.CellGrid.Rect.dualClientPlus✝ SquareIce.CellGrid.Rect.dualClientSource✝) ^
+    2 =
+  1
+'SquareIce.CellGrid.Rect.rect22_dualClient_squared_lhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_squared_rhs_pos : 0 <
+  4 * 2 ^ 2 *
+      rect22.edgeInner
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝))
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝)) *
+    rect22.vertexInner SquareIce.CellGrid.Rect.dualClientSource✝ SquareIce.CellGrid.Rect.dualClientSource✝
+'SquareIce.CellGrid.Rect.rect22_dualClient_squared_rhs_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_absorption_bound : |rect22.vertexInner SquareIce.CellGrid.Rect.dualClientMinus✝
+        SquareIce.CellGrid.Rect.dualClientSource✝ -
+      rect22.vertexInner SquareIce.CellGrid.Rect.dualClientPlus✝ SquareIce.CellGrid.Rect.dualClientSource✝| ≤
+  1 / 2 *
+      rect22.edgeInner
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝))
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝)) +
+    2 ^ 2 / (1 / 2) *
+      rect22.vertexInner SquareIce.CellGrid.Rect.dualClientSource✝ SquareIce.CellGrid.Rect.dualClientSource✝
+'SquareIce.CellGrid.Rect.rect22_dualClient_absorption_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_absorption_rhs_pos : 0 <
+  1 / 2 *
+      rect22.edgeInner
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝))
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝)) +
+    2 ^ 2 / (1 / 2) *
+      rect22.vertexInner SquareIce.CellGrid.Rect.dualClientSource✝ SquareIce.CellGrid.Rect.dualClientSource✝
+'SquareIce.CellGrid.Rect.rect22_dualClient_absorption_rhs_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+===== RaySpinkaAdaptiveTwoStageConditionalAudit =====
+@SquareIce.RaySpinka.adaptiveExteriorSecondStage : {V : Type u_1} →
+  {W : Type u_2} →
+    {H : Type u_3} →
+      {K : Type u_4} →
+        [inst : Fintype V] →
+          [inst_1 : Fintype W] →
+            [Fintype K] →
+              {M : SquareIce.RaySpinka.FiniteColoringModel V} →
+                {N : SquareIce.RaySpinka.FiniteColoringModel W} →
+                  PMF (SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N) →
+                    (H → K → V) →
+                      (SquareIce.RaySpinka.Coloring M → H) →
+                        PMF
+                          (SquareIce.RaySpinka.Coloring M ×
+                            SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N)
+'SquareIce.RaySpinka.adaptiveExteriorSecondStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorSecondStage_apply : ∀ {V : Type u_1} {W : Type u_2} {H : Type u_3} {K : Type u_4}
+  [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K] {M : SquareIce.RaySpinka.FiniteColoringModel V}
+  {N : SquareIce.RaySpinka.FiniteColoringModel W}
+  (μ : PMF (SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N)) (ι : H → K → V)
+  (τ : SquareIce.RaySpinka.Coloring M → H) (a b : SquareIce.RaySpinka.Coloring M) (d : SquareIce.RaySpinka.Coloring N),
+  (SquareIce.RaySpinka.adaptiveExteriorSecondStage μ ι τ) (a, b, d) =
+    μ (a, d) *
+      (SquareIce.RaySpinka.fiberResamplingLaw M (ι (τ a)) (SquareIce.RaySpinka.observedPattern M (ι (τ a)) a)) b
+'SquareIce.RaySpinka.adaptiveExteriorSecondStage_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorSecondStage_second_summary : ∀ {V : Type u_1} {W : Type u_2} {H : Type u_3}
+  {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  {M : SquareIce.RaySpinka.FiniteColoringModel V} {N : SquareIce.RaySpinka.FiniteColoringModel W}
+  (μ : PMF (SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N)) (ι : H → K → V)
+  (τ : SquareIce.RaySpinka.Coloring M → H),
+  SquareIce.RaySpinka.AdaptiveObservationRule ι τ →
+    ∀ {a b : SquareIce.RaySpinka.Coloring M} {d : SquareIce.RaySpinka.Coloring N},
+      (a, b, d) ∈ (SquareIce.RaySpinka.adaptiveExteriorSecondStage μ ι τ).support →
+        SquareIce.RaySpinka.adaptiveExteriorSummary ι τ b = SquareIce.RaySpinka.adaptiveExteriorSummary ι τ a
+'SquareIce.RaySpinka.adaptiveExteriorSecondStage_second_summary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling : {V : Type u_1} →
+  {W : Type u_2} →
+    {H : Type u_3} →
+      {K : Type u_4} →
+        [inst : Fintype V] →
+          [inst_1 : Fintype W] →
+            [Fintype K] →
+              (M : SquareIce.RaySpinka.FiniteColoringModel V) →
+                (N : SquareIce.RaySpinka.FiniteColoringModel W) →
+                  (H → K → V) →
+                    (SquareIce.RaySpinka.Coloring M → H) →
+                      (H → K → V) →
+                        (SquareIce.RaySpinka.Coloring M → H) →
+                          [Nonempty (SquareIce.RaySpinka.Coloring M)] →
+                            PMF (SquareIce.RaySpinka.Coloring N) →
+                              PMF
+                                (SquareIce.RaySpinka.Coloring M ×
+                                  SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N)
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_apply : ∀ {V : Type u_1} {W : Type u_2} {H : Type u_3}
+  {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι₁ : H → K → V)
+  (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι₁ τ₁ →
+    ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)) (a b : SquareIce.RaySpinka.Coloring M)
+      (d : SquareIce.RaySpinka.Coloring N),
+      (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν) (a, b, d) =
+        (PMF.uniformOfFintype (SquareIce.RaySpinka.Coloring M)) a * ν d *
+          (SquareIce.RaySpinka.fiberResamplingLaw M (ι₂ (τ₂ a)) (SquareIce.RaySpinka.observedPattern M (ι₂ (τ₂ a)) a)) b
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_apply_normalized : ∀ {V : Type u_1} {W : Type u_2}
+  {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι₁ : H → K → V)
+  (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι₁ τ₁ →
+    SquareIce.RaySpinka.AdaptiveObservationRule ι₂ τ₂ →
+      ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)) (a b : SquareIce.RaySpinka.Coloring M)
+        (d : SquareIce.RaySpinka.Coloring N),
+        (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν) (a, b, d) =
+          if
+              SquareIce.RaySpinka.adaptiveExteriorSummary ι₂ τ₂ b =
+                SquareIce.RaySpinka.adaptiveExteriorSummary ι₂ τ₂ a then
+            (↑(Fintype.card (SquareIce.RaySpinka.Coloring M)))⁻¹ *
+                (↑(Fintype.card
+                      (M.Extension (ι₂ (τ₂ a)) (SquareIce.RaySpinka.FiniteColoringModel.restrict (ι₂ (τ₂ a)) ↑b))))⁻¹ *
+              ν d
+          else 0
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_apply_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_probability_point_div : ∀ {V : Type u_1} {W : Type u_2}
+  {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι₁ : H → K → V)
+  (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι₁ τ₁ →
+    ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)) (a b : SquareIce.RaySpinka.Coloring M)
+      (d : SquareIce.RaySpinka.Coloring N),
+      0 < ν d →
+        SquareIce.RaySpinka.Coupling.probability
+              (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν) {(a, b, d)} /
+            SquareIce.RaySpinka.Coupling.probability
+              (SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling M N ι₁ τ₁ ν) {(a, d)} =
+          ((SquareIce.RaySpinka.fiberResamplingLaw M (ι₂ (τ₂ a)) (SquareIce.RaySpinka.observedPattern M (ι₂ (τ₂ a)) a))
+              b).toReal
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_probability_point_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_apply_pos : ∀ {V : Type u_1} {W : Type u_2}
+  {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W) (ι₁ : H → K → V)
+  (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)],
+  SquareIce.RaySpinka.AdaptiveObservationRule ι₁ τ₁ →
+    SquareIce.RaySpinka.AdaptiveObservationRule ι₂ τ₂ →
+      ∀ (ν : PMF (SquareIce.RaySpinka.Coloring N)) (a b : SquareIce.RaySpinka.Coloring M)
+        (d : SquareIce.RaySpinka.Coloring N),
+        SquareIce.RaySpinka.adaptiveExteriorSummary ι₂ τ₂ b = SquareIce.RaySpinka.adaptiveExteriorSummary ι₂ τ₂ a →
+          0 < ν d → 0 < (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν) (a, b, d)
+'SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling_apply_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondOuterEastObservation : Unit → Unit → ↥SquareIce.RaySpinka.DiamondDomain
+'SquareIce.RaySpinka.diamondOuterEastObservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondOuterEastStop : SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel → Unit
+'SquareIce.RaySpinka.diamondOuterEastStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondOuterEastStop_adaptive : SquareIce.RaySpinka.AdaptiveObservationRule
+  SquareIce.RaySpinka.diamondOuterEastObservation SquareIce.RaySpinka.diamondOuterEastStop
+'SquareIce.RaySpinka.diamondOuterEastStop_adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondOuterEastSummary_plus_eq_minus : SquareIce.RaySpinka.adaptiveExteriorSummary
+    SquareIce.RaySpinka.diamondOuterEastObservation SquareIce.RaySpinka.diamondOuterEastStop
+    SquareIce.RaySpinka.diamondPlus_finite =
+  SquareIce.RaySpinka.adaptiveExteriorSummary SquareIce.RaySpinka.diamondOuterEastObservation
+    SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondMinus_finite
+'SquareIce.RaySpinka.diamondOuterEastSummary_plus_eq_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondTwoStage_centre_separates_outerEast_joins : SquareIce.RaySpinka.adaptiveExteriorSummary
+      SquareIce.RaySpinka.diamondCentreObservation SquareIce.RaySpinka.diamondCentreStop
+      SquareIce.RaySpinka.diamondPlus_finite ≠
+    SquareIce.RaySpinka.adaptiveExteriorSummary SquareIce.RaySpinka.diamondCentreObservation
+      SquareIce.RaySpinka.diamondCentreStop SquareIce.RaySpinka.diamondMinus_finite ∧
+  SquareIce.RaySpinka.adaptiveExteriorSummary SquareIce.RaySpinka.diamondOuterEastObservation
+      SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite =
+    SquareIce.RaySpinka.adaptiveExteriorSummary SquareIce.RaySpinka.diamondOuterEastObservation
+      SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondMinus_finite
+'SquareIce.RaySpinka.diamondTwoStage_centre_separates_outerEast_joins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondTwoStage_plus_ne_minus : SquareIce.RaySpinka.diamondPlus_finite ≠
+  SquareIce.RaySpinka.diamondMinus_finite
+'SquareIce.RaySpinka.diamondTwoStage_plus_ne_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondTwoStageTripleLaw : PMF
+  (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+    SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)
+'SquareIce.RaySpinka.diamondTwoStageTripleLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondAdaptiveExteriorSecondLaw_alternating : SquareIce.RaySpinka.diamondAdaptiveExteriorSecondLaw
+    SquareIce.RaySpinka.diamondCentreAlternating =
+  (↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)))⁻¹
+'SquareIce.RaySpinka.diamondAdaptiveExteriorSecondLaw_alternating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondAdaptiveExteriorSecondLaw_alternating_pos : 0 <
+  SquareIce.RaySpinka.diamondAdaptiveExteriorSecondLaw SquareIce.RaySpinka.diamondCentreAlternating
+'SquareIce.RaySpinka.diamondAdaptiveExteriorSecondLaw_alternating_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondTwoStage_plus_plus_alternating_mass : SquareIce.RaySpinka.diamondTwoStageTripleLaw
+    (SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondPlus_finite,
+      SquareIce.RaySpinka.diamondCentreAlternating) =
+  (↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)))⁻¹ *
+      (↑(Fintype.card
+            (SquareIce.RaySpinka.diamondModel.Extension
+              (SquareIce.RaySpinka.diamondOuterEastObservation
+                (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+              (SquareIce.RaySpinka.FiniteColoringModel.restrict
+                (SquareIce.RaySpinka.diamondOuterEastObservation
+                  (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+                ↑SquareIce.RaySpinka.diamondPlus_finite))))⁻¹ *
+    SquareIce.RaySpinka.diamondAdaptiveExteriorSecondLaw SquareIce.RaySpinka.diamondCentreAlternating
+'SquareIce.RaySpinka.diamondTwoStage_plus_plus_alternating_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondTwoStage_plus_minus_alternating_mass : SquareIce.RaySpinka.diamondTwoStageTripleLaw
+    (SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondMinus_finite,
+      SquareIce.RaySpinka.diamondCentreAlternating) =
+  (↑(Fintype.card (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)))⁻¹ *
+      (↑(Fintype.card
+            (SquareIce.RaySpinka.diamondModel.Extension
+              (SquareIce.RaySpinka.diamondOuterEastObservation
+                (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+              (SquareIce.RaySpinka.FiniteColoringModel.restrict
+                (SquareIce.RaySpinka.diamondOuterEastObservation
+                  (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+                ↑SquareIce.RaySpinka.diamondMinus_finite))))⁻¹ *
+    SquareIce.RaySpinka.diamondAdaptiveExteriorSecondLaw SquareIce.RaySpinka.diamondCentreAlternating
+'SquareIce.RaySpinka.diamondTwoStage_plus_minus_alternating_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondTwoStage_charged_distinct_pointEvents : 0 <
+    SquareIce.RaySpinka.diamondTwoStageTripleLaw
+      (SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondPlus_finite,
+        SquareIce.RaySpinka.diamondCentreAlternating) ∧
+  0 <
+      SquareIce.RaySpinka.diamondTwoStageTripleLaw
+        (SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondMinus_finite,
+          SquareIce.RaySpinka.diamondCentreAlternating) ∧
+    (SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondPlus_finite,
+        SquareIce.RaySpinka.diamondCentreAlternating) ≠
+      (SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondMinus_finite,
+        SquareIce.RaySpinka.diamondCentreAlternating)
+'SquareIce.RaySpinka.diamondTwoStage_charged_distinct_pointEvents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondTwoStage_plus_minus_alternating_point_div : SquareIce.RaySpinka.Coupling.probability
+      SquareIce.RaySpinka.diamondTwoStageTripleLaw
+      {(SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondMinus_finite,
+          SquareIce.RaySpinka.diamondCentreAlternating)} /
+    SquareIce.RaySpinka.Coupling.probability SquareIce.RaySpinka.diamondConditionalPairLaw
+      {(SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondCentreAlternating)} =
+  ((SquareIce.RaySpinka.fiberResamplingLaw SquareIce.RaySpinka.diamondModel
+        (SquareIce.RaySpinka.diamondOuterEastObservation
+          (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+        (SquareIce.RaySpinka.observedPattern SquareIce.RaySpinka.diamondModel
+          (SquareIce.RaySpinka.diamondOuterEastObservation
+            (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+          SquareIce.RaySpinka.diamondPlus_finite))
+      SquareIce.RaySpinka.diamondMinus_finite).toReal
+'SquareIce.RaySpinka.diamondTwoStage_plus_minus_alternating_point_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.diamondRepeatedCentreTripleLaw : PMF
+  (SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+    SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)
+'SquareIce.RaySpinka.diamondRepeatedCentreTripleLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.diamondRepeatedCentre_plus_minus_alternating_mass_zero : SquareIce.RaySpinka.diamondRepeatedCentreTripleLaw
+    (SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondMinus_finite,
+      SquareIce.RaySpinka.diamondCentreAlternating) =
+  0
+'SquareIce.RaySpinka.diamondRepeatedCentre_plus_minus_alternating_mass_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+===== CorrectedNaturalFittedOptionalCountableAudit =====
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:3:8: error(lean.unknownIdentifier): Unknown identifier `JointCorrectedNaturalCountableBoundedStoppingTime`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:4:14: error(lean.unknownIdentifier): Unknown constant `JointCorrectedNaturalCountableBoundedStoppingTime`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:5:8: error(lean.unknownIdentifier): Unknown identifier `stoppedValue_fittedCompensatedSquareProcess_ae_eq_condExp_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:6:14: error(lean.unknownIdentifier): Unknown constant `stoppedValue_fittedCompensatedSquareProcess_ae_eq_condExp_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `integrable_stoppedValue_fittedCompensatedSquareProcess_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:8:14: error(lean.unknownIdentifier): Unknown constant `integrable_stoppedValue_fittedCompensatedSquareProcess_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:9:8: error(lean.unknownIdentifier): Unknown identifier `stoppedValue_fittedCompensatedSquareProcess_ae_eq_condExp_stoppedValue_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:10:14: error(lean.unknownIdentifier): Unknown constant `stoppedValue_fittedCompensatedSquareProcess_ae_eq_condExp_stoppedValue_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:11:8: error(lean.unknownIdentifier): Unknown identifier `uniformIntegrable_stoppedValue_fittedCompensatedSquareProcess_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:12:14: error(lean.unknownIdentifier): Unknown constant `uniformIntegrable_stoppedValue_fittedCompensatedSquareProcess_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:13:8: error(lean.unknownIdentifier): Unknown identifier `integral_stoppedValue_fittedCompensatedSquareProcess_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:14:14: error(lean.unknownIdentifier): Unknown constant `integral_stoppedValue_fittedCompensatedSquareProcess_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:20:8: error(lean.unknownIdentifier): Unknown identifier `laterOnRawExitEvent`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:21:14: error(lean.unknownIdentifier): Unknown constant `laterOnRawExitEvent`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:22:8: error(lean.unknownIdentifier): Unknown identifier `isStoppingTime_laterOnRawExitEvent_of_reconstruction`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:23:14: error(lean.unknownIdentifier): Unknown constant `isStoppingTime_laterOnRawExitEvent_of_reconstruction`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:24:8: error(lean.unknownIdentifier): Unknown identifier `laterOnRawExitEvent_le`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:25:14: error(lean.unknownIdentifier): Unknown constant `laterOnRawExitEvent_le`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:26:8: error(lean.unknownIdentifier): Unknown identifier `countable_range_laterOnRawExitEvent`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:27:14: error(lean.unknownIdentifier): Unknown constant `countable_range_laterOnRawExitEvent`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:28:8: error(lean.unknownIdentifier): Unknown identifier `laterOnRawExitEvent_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:29:14: error(lean.unknownIdentifier): Unknown constant `laterOnRawExitEvent_countable`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:30:8: error(lean.unknownIdentifier): Unknown identifier `diagonalExitEventTwoTime`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:31:14: error(lean.unknownIdentifier): Unknown constant `diagonalExitEventTwoTime`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:32:8: error(lean.unknownIdentifier): Unknown identifier `isStoppingTime_diagonalExitEventTwoTime`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:33:14: error(lean.unknownIdentifier): Unknown constant `isStoppingTime_diagonalExitEventTwoTime`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:34:8: error(lean.unknownIdentifier): Unknown identifier `diagonalExitEventTwoTime_spec`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:35:14: error(lean.unknownIdentifier): Unknown constant `diagonalExitEventTwoTime_spec`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:36:8: error(lean.unknownIdentifier): Unknown identifier `diagonalExitEventTwoTime_of_mem`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:37:14: error(lean.unknownIdentifier): Unknown constant `diagonalExitEventTwoTime_of_mem`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:38:8: error(lean.unknownIdentifier): Unknown identifier `diagonalExitEventTwoTime_of_notMem`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:39:14: error(lean.unknownIdentifier): Unknown constant `diagonalExitEventTwoTime_of_notMem`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:40:8: error(lean.unknownIdentifier): Unknown identifier `exists_diagonal_fittedOptional_twoTime_initialStratum`
+tests/square_ice/CorrectedNaturalFittedOptionalCountableAudit.lean:41:14: error(lean.unknownIdentifier): Unknown constant `exists_diagonal_fittedOptional_twoTime_initialStratum`

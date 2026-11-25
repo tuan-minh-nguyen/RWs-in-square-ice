@@ -1,0 +1,115 @@
+joinedFold_responseDifference_sq_le_four_width_sq_energy : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  U.BoundaryAgree fminus fplus →
+    (U.vertexInner fminus s - U.vertexInner fplus s) ^ 2 ≤
+      4 * ↑U.m ^ 2 *
+          U.edgeInner (U.gradient (U.joinedFoldDifference fminus fplus))
+            (U.gradient (U.joinedFoldDifference fminus fplus)) *
+        U.vertexInner s s
+'SquareIce.CellGrid.Rect.joinedFold_responseDifference_sq_le_four_width_sq_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+abs_joinedFold_responseDifference_le_scaled_energy_add_source : ∀ (U : Rect) (fminus fplus s : U.Vertex → ℝ),
+  U.BoundaryAgree fminus fplus →
+    ∀ {ε : ℝ},
+      0 < ε →
+        |U.vertexInner fminus s - U.vertexInner fplus s| ≤
+          ε *
+              U.edgeInner (U.gradient (U.joinedFoldDifference fminus fplus))
+                (U.gradient (U.joinedFoldDifference fminus fplus)) +
+            ↑U.m ^ 2 / ε * U.vertexInner s s
+'SquareIce.CellGrid.Rect.abs_joinedFold_responseDifference_le_scaled_energy_add_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_dualClient_mean_corner : rect22.joinedFoldMean SquareIce.CellGrid.Rect.dualClientMinus✝
+    SquareIce.CellGrid.Rect.dualClientPlus✝ corner22 =
+  3
+'SquareIce.CellGrid.Rect.rect22_dualClient_mean_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_difference_center : rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+    SquareIce.CellGrid.Rect.dualClientPlus✝ center22 =
+  -2
+'SquareIce.CellGrid.Rect.rect22_dualClient_difference_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_source_center : SquareIce.CellGrid.Rect.dualClientSource✝ center22 = 1
+'SquareIce.CellGrid.Rect.rect22_dualClient_source_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_responseDifference : rect22.vertexInner SquareIce.CellGrid.Rect.dualClientMinus✝
+      SquareIce.CellGrid.Rect.dualClientSource✝ -
+    rect22.vertexInner SquareIce.CellGrid.Rect.dualClientPlus✝ SquareIce.CellGrid.Rect.dualClientSource✝ =
+  -1
+'SquareIce.CellGrid.Rect.rect22_dualClient_responseDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_dualClient_sourceNorm : rect22.vertexInner SquareIce.CellGrid.Rect.dualClientSource✝
+    SquareIce.CellGrid.Rect.dualClientSource✝ =
+  1 / 4
+'SquareIce.CellGrid.Rect.rect22_dualClient_sourceNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_gradient_ne_zero : rect22.gradient
+    (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝ SquareIce.CellGrid.Rect.dualClientPlus✝) ≠
+  0
+'SquareIce.CellGrid.Rect.rect22_dualClient_gradient_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_differenceEnergy_pos : 0 <
+  rect22.edgeInner
+    (rect22.gradient
+      (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝ SquareIce.CellGrid.Rect.dualClientPlus✝))
+    (rect22.gradient
+      (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝ SquareIce.CellGrid.Rect.dualClientPlus✝))
+'SquareIce.CellGrid.Rect.rect22_dualClient_differenceEnergy_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rect22_dualClient_squared_bound : (rect22.vertexInner SquareIce.CellGrid.Rect.dualClientMinus✝
+        SquareIce.CellGrid.Rect.dualClientSource✝ -
+      rect22.vertexInner SquareIce.CellGrid.Rect.dualClientPlus✝ SquareIce.CellGrid.Rect.dualClientSource✝) ^
+    2 ≤
+  4 * 2 ^ 2 *
+      rect22.edgeInner
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝))
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝)) *
+    rect22.vertexInner SquareIce.CellGrid.Rect.dualClientSource✝ SquareIce.CellGrid.Rect.dualClientSource✝
+'SquareIce.CellGrid.Rect.rect22_dualClient_squared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_squared_lhs : (rect22.vertexInner SquareIce.CellGrid.Rect.dualClientMinus✝
+        SquareIce.CellGrid.Rect.dualClientSource✝ -
+      rect22.vertexInner SquareIce.CellGrid.Rect.dualClientPlus✝ SquareIce.CellGrid.Rect.dualClientSource✝) ^
+    2 =
+  1
+'SquareIce.CellGrid.Rect.rect22_dualClient_squared_lhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_squared_rhs_pos : 0 <
+  4 * 2 ^ 2 *
+      rect22.edgeInner
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝))
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝)) *
+    rect22.vertexInner SquareIce.CellGrid.Rect.dualClientSource✝ SquareIce.CellGrid.Rect.dualClientSource✝
+'SquareIce.CellGrid.Rect.rect22_dualClient_squared_rhs_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_absorption_bound : |rect22.vertexInner SquareIce.CellGrid.Rect.dualClientMinus✝
+        SquareIce.CellGrid.Rect.dualClientSource✝ -
+      rect22.vertexInner SquareIce.CellGrid.Rect.dualClientPlus✝ SquareIce.CellGrid.Rect.dualClientSource✝| ≤
+  1 / 2 *
+      rect22.edgeInner
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝))
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝)) +
+    2 ^ 2 / (1 / 2) *
+      rect22.vertexInner SquareIce.CellGrid.Rect.dualClientSource✝ SquareIce.CellGrid.Rect.dualClientSource✝
+'SquareIce.CellGrid.Rect.rect22_dualClient_absorption_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+rect22_dualClient_absorption_rhs_pos : 0 <
+  1 / 2 *
+      rect22.edgeInner
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝))
+        (rect22.gradient
+          (rect22.joinedFoldDifference SquareIce.CellGrid.Rect.dualClientMinus✝
+            SquareIce.CellGrid.Rect.dualClientPlus✝)) +
+    2 ^ 2 / (1 / 2) *
+      rect22.vertexInner SquareIce.CellGrid.Rect.dualClientSource✝ SquareIce.CellGrid.Rect.dualClientSource✝
+'SquareIce.CellGrid.Rect.rect22_dualClient_absorption_rhs_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

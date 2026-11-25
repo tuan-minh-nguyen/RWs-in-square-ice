@@ -506,3 +506,27 @@ the required Gibbs/sign model, separated-region mixing, changing-cell Moser
 statistics or full Sobolev transport. The two mechanisms G/H remain late,
 separately reviewed artifacts rather than accepted directions. Literal `qip`,
 conditional QIP and `MainMomentStatement` remain open.
+
+## Wave 90 boundary update
+
+The new positive-logarithm torus-to-cluster conversion carries a sourced
+positive-logarithm DCHLRR hypothesis into the manuscript's `logL1Distance`
+normalization with an explicit positive constant. It is not a proof of analytic
+finite-torus height variance or of the balanced/Gibbs weak limit. The exact unit
+average is one, so the literal unshifted upper log bound at that pair is zero;
+this is a normalization warning and bounded-distance compatibility obligation,
+not promotion to a completed E2 gap or rejection of a published asymptotic.
+
+The complete compensated square now has genuine optional sampling and a bounded-
+horizon L1 UI family for **countable-range** stopping times only. Normalized
+predictable covariation and all-real-time stopping/regularity are not supplied.
+Expected bounded jump suprema have added endpoint-dominated quenched/annealed
+estimates, but still no Aldous/tightness/continuous-time FCLT step.
+
+Adaptive two-stage conditioning now retains a genuine second-resampling kernel,
+normalized triple-point probabilities and fibre-deficit zero cases. It has yet to
+produce independent spatial increments, equality of first/second marginals or a
+successful nested Ray–Spinka power-law mix. Weighted dual fold/source responses
+have finer finite estimates but do not complete coefficient-128 recurrence,
+external Sobolev transport or Moser iteration. Conditional QIP, `qip` and
+`MainMomentStatement` remain open.

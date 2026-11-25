@@ -1,0 +1,376 @@
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.JointCorrectedNaturalCountableBoundedStoppingTime : SquareIce.FullPlaneWalk.BoundedObservable →
+  SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → NNReal → Type
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.JointCorrectedNaturalCountableBoundedStoppingTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.stoppedValue_fittedCompensatedSquareProcess_ae_eq_condExp_countable : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (A : NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℝ),
+  MeasureTheory.IsStronglyPredictable
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) A →
+    (∀ (u : NNReal),
+        A u =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+          SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start
+            u) →
+      ∀ {τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal}
+        (hτ :
+          MeasureTheory.IsStoppingTime
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ)
+        {T : NNReal},
+        (∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), τ z ≤ ↑T) →
+          (Set.range τ).Countable →
+            MeasureTheory.stoppedValue
+                (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess i F ω
+                  start A)
+                τ =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+              (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                  start)[SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess
+                  i F ω start A T |
+                hτ.measurableSpace]
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.stoppedValue_fittedCompensatedSquareProcess_ae_eq_condExp_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.integrable_stoppedValue_fittedCompensatedSquareProcess_countable : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (A : NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℝ),
+  MeasureTheory.IsStronglyPredictable
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) A →
+    (∀ (u : NNReal),
+        A u =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+          SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start
+            u) →
+      ∀ {τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+        MeasureTheory.IsStoppingTime
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ →
+          ∀ {T : NNReal},
+            (∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), τ z ≤ ↑T) →
+              (Set.range τ).Countable →
+                MeasureTheory.Integrable
+                  (MeasureTheory.stoppedValue
+                    (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess i F
+                      ω start A)
+                    τ)
+                  (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.integrable_stoppedValue_fittedCompensatedSquareProcess_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.stoppedValue_fittedCompensatedSquareProcess_ae_eq_condExp_stoppedValue_countable : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (A : NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℝ),
+  MeasureTheory.IsStronglyPredictable
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) A →
+    (∀ (u : NNReal),
+        A u =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+          SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start
+            u) →
+      ∀ {σ τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal}
+        (hσ :
+          MeasureTheory.IsStoppingTime
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) σ),
+        MeasureTheory.IsStoppingTime
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ →
+          σ ≤ τ →
+            ∀ {T : NNReal},
+              (∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), τ z ≤ ↑T) →
+                (Set.range σ).Countable →
+                  (Set.range τ).Countable →
+                    MeasureTheory.stoppedValue
+                        (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess
+                          i F ω start A)
+                        σ =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+                      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+                          start)[MeasureTheory.stoppedValue
+                          (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess
+                            i F ω start A)
+                          τ |
+                        hσ.measurableSpace]
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.stoppedValue_fittedCompensatedSquareProcess_ae_eq_condExp_stoppedValue_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.uniformIntegrable_stoppedValue_fittedCompensatedSquareProcess_countable : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (A : NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℝ),
+  MeasureTheory.IsStronglyPredictable
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) A →
+    (∀ (u : NNReal),
+        A u =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+          SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start
+            u) →
+      ∀ (T : NNReal),
+        MeasureTheory.UniformIntegrable
+          (fun τ z =>
+            MeasureTheory.stoppedValue
+              (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess i F ω
+                start A)
+              (↑τ) z)
+          1 (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.uniformIntegrable_stoppedValue_fittedCompensatedSquareProcess_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.integral_stoppedValue_fittedCompensatedSquareProcess_countable : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (A : NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℝ),
+  MeasureTheory.IsStronglyPredictable
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i F ω start) A →
+    (∀ (u : NNReal),
+        A u =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+          SquareIce.FullPlaneWalk.DeterministicTimePhysicalOccupation.fixedTimePhysicalBracketOccupation i F ω start
+            u) →
+      ∀ {τ : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal},
+        MeasureTheory.IsStoppingTime
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start) τ →
+          ∀ {T : NNReal},
+            (∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), τ z ≤ ↑T) →
+              (Set.range τ).Countable →
+                ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                    MeasureTheory.stoppedValue
+                      (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess i
+                        F ω start A)
+                      τ z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+                  ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                    SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess i F ω
+                      start A T z ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.integral_stoppedValue_fittedCompensatedSquareProcess_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.laterOnRawExitEvent : ℝ →
+  SquareIce.InfiniteVolume.Lattice →
+    NNReal → NNReal → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.laterOnRawExitEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.isStoppingTime_laterOnRawExitEvent_of_reconstruction : ∀
+  {a : ℝ} (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (v : SquareIce.InfiniteVolume.Axis → ℂ),
+  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibility.ZeroCorrectorConstantDriftReconstruction F ω start v →
+    ∀ {s t : NNReal},
+      s ≤ t →
+        MeasureTheory.IsStoppingTime
+          (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration F ω start)
+          (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.laterOnRawExitEvent a start s t)
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.isStoppingTime_laterOnRawExitEvent_of_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.laterOnRawExitEvent_le : ∀ (a : ℝ)
+  (start : SquareIce.InfiniteVolume.Lattice) {s t : NNReal},
+  s ≤ t →
+    ∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.laterOnRawExitEvent a start s t z ≤ ↑t
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.laterOnRawExitEvent_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.countable_range_laterOnRawExitEvent : ∀ (a : ℝ)
+  (start : SquareIce.InfiniteVolume.Lattice) (s t : NNReal),
+  (Set.range
+      (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.laterOnRawExitEvent a start s t)).Countable
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.countable_range_laterOnRawExitEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.laterOnRawExitEvent_countable : {a : ℝ} →
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) →
+    (ω : SquareIce.Environment) →
+      (start : SquareIce.InfiniteVolume.Lattice) →
+        (v : SquareIce.InfiniteVolume.Axis → ℂ) →
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibility.ZeroCorrectorConstantDriftReconstruction F ω start
+              v →
+            {s t : NNReal} →
+              s ≤ t →
+                SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountable.JointCorrectedNaturalCountableBoundedStoppingTime
+                  F ω start t
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.laterOnRawExitEvent_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → WithTop NNReal
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.isStoppingTime_diagonalExitEventTwoTime : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.IsStoppingTime
+    (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedNaturalFiltration
+      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+    (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime start)
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.isStoppingTime_diagonalExitEventTwoTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime_spec : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  (∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime start z ≤ ↑2) ∧
+    (Set.range
+        (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime
+          start)).Countable
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime_of_mem : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  ∀ z ∈ SquareIce.FullPlaneWalk.realizedRawExitEvent (1 / 2) start 1,
+    SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime start z = ↑2
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime_of_notMem : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  ∀ z ∉ SquareIce.FullPlaneWalk.realizedRawExitEvent (1 / 2) start 1,
+    SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime start z = ↑1
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime_of_notMem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.exists_diagonal_fittedOptional_twoTime_initialStratum : ∀
+  {i : SquareIce.InfiniteVolume.Axis} {start : SquareIce.InfiniteVolume.Lattice}
+  (R :
+    (s : NNReal) →
+      SquareIce.FullPlaneWalk.CorrectedNaturalOccupationAdaptation.CorrectedNaturalPrefixReconstruction i
+        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start s),
+  ∃ A,
+    MeasureTheory.IsStronglyPredictable
+        (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedNaturalFiltration i
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+        A ∧
+      MeasureTheory.stoppedValue
+            (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess i
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start A)
+            (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime
+              start) =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start]
+          (SquareIce.FullPlaneWalk.independentQuenchedLaw
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+              start)[SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess i
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start A
+              2 |
+            ⋯.measurableSpace] ∧
+        MeasureTheory.UniformIntegrable
+            (fun τ z =>
+              MeasureTheory.stoppedValue
+                (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess i
+                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                  start A)
+                (↑τ) z)
+            1
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start) ∧
+          ∀ᵐ (z :
+            SquareIce.FullPlaneWalk.RateTwoClockSpace ×
+              (ℕ →
+                SquareIce.FullPlaneWalk.Choice)) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start,
+            (z ∈ SquareIce.FullPlaneWalk.realizedRawExitEvent (1 / 2) start 1 →
+                z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum 2 0 →
+                  Complex.normSq
+                            ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+                                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                                  start 2 z).ofLp
+                              i) -
+                          MeasureTheory.stoppedValue
+                            (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess
+                              i
+                              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                              start A)
+                            (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime
+                              start)
+                            z -
+                        MeasureTheory.stoppedValue
+                          (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.jointNaturalCurrentResidueProjection
+                            i
+                            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                            start)
+                          (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime
+                            start)
+                          z =
+                      2 ∧
+                    0 <
+                      Complex.normSq
+                            ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+                                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                                  start 2 z).ofLp
+                              i) -
+                          MeasureTheory.stoppedValue
+                            (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess
+                              i
+                              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                              start A)
+                            (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime
+                              start)
+                            z -
+                        MeasureTheory.stoppedValue
+                          (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.jointNaturalCurrentResidueProjection
+                            i
+                            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                            start)
+                          (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime
+                            start)
+                          z) ∧
+              (z ∉ SquareIce.FullPlaneWalk.realizedRawExitEvent (1 / 2) start 1 →
+                z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum 1 0 →
+                  Complex.normSq
+                            ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+                                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                                  start 1 z).ofLp
+                              i) -
+                          MeasureTheory.stoppedValue
+                            (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess
+                              i
+                              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                              start A)
+                            (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime
+                              start)
+                            z -
+                        MeasureTheory.stoppedValue
+                          (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.jointNaturalCurrentResidueProjection
+                            i
+                            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                            start)
+                          (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime
+                            start)
+                          z =
+                      1 ∧
+                    0 <
+                      Complex.normSq
+                            ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+                                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                                  start 1 z).ofLp
+                              i) -
+                          MeasureTheory.stoppedValue
+                            (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.fittedCompensatedSquareProcess
+                              i
+                              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                              start A)
+                            (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime
+                              start)
+                            z -
+                        MeasureTheory.stoppedValue
+                          (SquareIce.FullPlaneWalk.CorrectedNaturalFittedCompensatedSquare.jointNaturalCurrentResidueProjection
+                            i
+                            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                            start)
+                          (SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.diagonalExitEventTwoTime
+                            start)
+                          z)
+'SquareIce.FullPlaneWalk.CorrectedNaturalFittedOptionalCountableClient.exists_diagonal_fittedOptional_twoTime_initialStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

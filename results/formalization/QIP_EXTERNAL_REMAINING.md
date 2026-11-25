@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current scope after Wave 89 has 883 modules and 643 registered audits. Status
+The current scope after Wave 90 has 899 modules and 651 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -306,3 +306,17 @@ closures do not discharge any cited external theorem clause.
 Both principal targets and the proposed cited-input conditional QIP remain
 unproved. Detailed obligations and their applicable domains are in
 `REMAINING_OBLIGATIONS.md`.
+
+## Wave 90 DCHLRR normalization boundary
+
+The new module proves a conditional positive-logarithm bridge from the actual
+zero-winding torus average to a supplied zero-winding weak cluster. The analytic
+input on distances at least two is still externally supplied, not proved. Exact
+unit/zero-distance computations and a new regularized-logarithm constant permit
+the manuscript's `logL1Distance` normalization.
+
+The literal unshifted upper logarithm at unit distance would give zero while
+the exact average is one; this is preserved as a source-fidelity obligation,
+not suppressed and not rejected as an unconditional disproof of the cited
+asymptotic. DKKLM, balanced/Gibbs convergence and the remaining full-plane
+identification are not supplied by this conversion.

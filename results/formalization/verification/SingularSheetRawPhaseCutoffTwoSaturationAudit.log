@@ -1,0 +1,107 @@
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.cutoffTwoControl_eq_zero_iff_translate_two : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (v : ↥D.H),
+  DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoEnergy.cutoffTwoControl D v = 0 ↔
+    (D.translateL (2 • SquareIce.InfiniteVolume.step 0)) v = -v
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.cutoffTwoControl_eq_zero_iff_translate_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.norm_sq_phase_pair_eq_eight_iff_control_eq_zero : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (v : ↥D.H),
+  ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+                (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+              ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) v)‖ ^
+          2 +
+        ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+                (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+              ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) v)‖ ^
+          2 =
+      8 * ‖v‖ ^ 2 ↔
+    DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoEnergy.cutoffTwoControl D v = 0
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.norm_sq_phase_pair_eq_eight_iff_control_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.cutoffTwoControl_sub_translate_two_of_translate_four : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (v : ↥D.H),
+  (D.translateL (4 • SquareIce.InfiniteVolume.step 0)) v = v →
+    DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoEnergy.cutoffTwoControl D
+        (v - (D.translateL (2 • SquareIce.InfiniteVolume.step 0)) v) =
+      0
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.cutoffTwoControl_sub_translate_two_of_translate_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.norm_sq_phase_pair_sub_translate_two_of_translate_four : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (v : ↥D.H),
+  (D.translateL (4 • SquareIce.InfiniteVolume.step 0)) v = v →
+    ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+                (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+              ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2)
+                (v - (D.translateL (2 • SquareIce.InfiniteVolume.step 0)) v))‖ ^
+          2 +
+        ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+                (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+              ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D)
+                (v - (D.translateL (2 • SquareIce.InfiniteVolume.step 0)) v))‖ ^
+          2 =
+      8 * ‖v - (D.translateL (2 • SquareIce.InfiniteVolume.step 0)) v‖ ^ 2
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.norm_sq_phase_pair_sub_translate_two_of_translate_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical : ↥SquareIce.FiniteOrbitExample.model.H
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.translate_four_verticalOriginArrowL2 : (SquareIce.FiniteOrbitExample.model.translateL
+      (4 • SquareIce.InfiniteVolume.step 0))
+    (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2 SquareIce.FiniteOrbitExample.model) =
+  DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2 SquareIce.FiniteOrbitExample.model
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.translate_four_verticalOriginArrowL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.cutoffTwoControl_twoStepAntiperiodicVertical : DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoEnergy.cutoffTwoControl
+    SquareIce.FiniteOrbitExample.model
+    DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical =
+  0
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.cutoffTwoControl_twoStepAntiperiodicVertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.norm_sq_phase_pair_twoStepAntiperiodicVertical : ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries
+            SquareIce.FiniteOrbitExample.model (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift SquareIce.FiniteOrbitExample.model 2)
+            DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical)‖ ^
+      2 +
+    ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift SquareIce.FiniteOrbitExample.model)
+            DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical)‖ ^
+      2 =
+  8 * ‖DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical‖ ^ 2
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.norm_sq_phase_pair_twoStepAntiperiodicVertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.verticalOriginArrow_twoStep_difference_sampleEnv_zero : SquareIce.InfiniteVolume.arrow
+      1 (SquareIce.FiniteOrbitExample.sampleEnv 0) 0 -
+    SquareIce.InfiniteVolume.arrow 1
+      (SquareIce.translate (2 • SquareIce.InfiniteVolume.step 0) (SquareIce.FiniteOrbitExample.sampleEnv 0)) 0 =
+  -2
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.verticalOriginArrow_twoStep_difference_sampleEnv_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical_ne_zero : DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical ≠
+  0
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.norm_sq_phase_pair_twoStepAntiperiodicVertical_pos : 0 <
+  ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift SquareIce.FiniteOrbitExample.model 2)
+            DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical)‖ ^
+      2 +
+    ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift SquareIce.FiniteOrbitExample.model)
+            DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.twoStepAntiperiodicVertical)‖ ^
+      2
+'DiscreteMikhlin.SingularSheetRawPhaseCutoffTwoSaturation.Client.norm_sq_phase_pair_twoStepAntiperiodicVertical_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

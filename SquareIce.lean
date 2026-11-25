@@ -843,3 +843,23 @@ import SquareIce.Analysis.CellJoinedBooleanFold
 import SquareIce.Analysis.CellJoinedBooleanFoldClient
 import SquareIce.Probability.RaySpinkaAdaptiveExteriorConditional
 import SquareIce.Probability.RaySpinkaAdaptiveExteriorConditionalClient
+
+-- Wave 90: seven accepted directions (B, E, F, I, D, H, G).
+import SquareIce.SixVertexBothWindingDiagonalConditional
+import SquareIce.SixVertexBothWindingDiagonalConditionalClient
+import SquareIce.TorusLimit.DCHLRRLogConversion
+import SquareIce.TorusLimit.DCHLRRLogConversionClient
+import SquareIce.Analysis.MassiveResponsePartitionLimitTails
+import SquareIce.Analysis.MassiveResponsePartitionLimitTailsClient
+import SquareIce.Probability.ChangingFieldWhittIntervalSup
+import SquareIce.Probability.ChangingFieldWhittIntervalSupClient
+import SquareIce.Analysis.SingularSheetRawPhaseCutoffTwoSaturation
+import SquareIce.Analysis.SingularSheetRawPhaseCutoffTwoSaturationClient
+import SquareIce.Analysis.CellJoinedBooleanFoldDualResponse
+import SquareIce.Analysis.CellJoinedBooleanFoldDualResponseClient
+import SquareIce.Probability.RaySpinkaAdaptiveTwoStageConditional
+import SquareIce.Probability.RaySpinkaAdaptiveTwoStageConditionalClient
+
+-- Wave 90 coordinator-reviewed late artifact A: bounded countable optional sampling.
+import SquareIce.Probability.CorrectedNaturalFittedOptionalCountable
+import SquareIce.Probability.CorrectedNaturalFittedOptionalCountableClient

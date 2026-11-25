@@ -1034,3 +1034,41 @@ direct/integrated test forms and 11,291 in the complete report. Authoritative
 logs are [`BUILD_883.log`](BUILD_883.log) and
 [`verification/run-883.log`](verification/run-883.log), with hashes in
 `verification/`. `WAVE89.md` preserves the exact remaining obligations.
+
+**Status correction after Wave 90.** Seven accepted `smww3iqui` directions and
+one separately reviewed late optional-sampling artifact are integrated in
+**16 new source modules / 8 audits**, leaving **899 modules / 651 audits / 828
+aggregate imports**, **1,502 integrated probes**, **11,581 permitted axiom
+groups** and **1,091 artifacts**. The accepted directions contribute 128 direct
+and integrated probes; late A adds 17. No eighth board acceptance is claimed.
+
+The full-level diagonal conditional law computes its actual fibres and an
+arbitrary four-state product formula, without implying spatial independence.
+The DCHLRR module proves short-distance averages and a positive-logarithm-to-
+regularized-logarithm conversion, preserving a conditional positive-log
+hypothesis and zero-winding transport. It separately proves the literal unit-
+distance unshifted upper estimate impossible; bounded source normalization must
+not be silently taken as discharged. Mixed endpoint tails now include explicit
+partial-sum identities and limit-subtracted budgets.
+
+Expected interval jump suprema now have an exact endpoint identity and real
+joint/annealed measurability/integrability results, with finite geometric bounds.
+A genuine saturation vector on a period-four orbit fills the cutoff-two phase
+energy exactly. Dual fold responses have new weighted/source absorption bounds.
+The adaptive resampler now has a second stage, full normalized triple point
+masses and exact off-fibre zero cases.
+
+The late optional sampler preserves the full current/unfinished defect and
+proves bounded countable-range optional sampling plus UI of the whole complete
+compensated square, via terminal conditional-expectation representation. It is
+not all-real-time UI or a normalized/O-only bracket, and uses only plain fixed-
+horizon conditional ranges.
+
+The full root gate passed all 651 registered audits, including all new direct
+probes and the integrated 1,502 probes. Only the three permitted axioms occur.
+See [`WAVE90.md`](WAVE90.md), [`BUILD_899.log`](BUILD_899.log) and
+[`verification/run-899.log`](verification/run-899.log). The initial optional
+client-import failure is separately preserved and repaired only in audit
+packaging. Analytic DCHLRR, full Gibbs inputs, normalized brackets, changing-cell
+statistics, complete Moser/Sobolev, actual J1/FCLT/tightness and both principal
+targets remain open.

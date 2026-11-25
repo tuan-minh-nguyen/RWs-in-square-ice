@@ -1,0 +1,183 @@
+TorusLimit.twoTorusDiagonalFibreIntegral : ℤ → (ℤ → ℤ → ℝ) → ℝ
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation : ℤ → (ℤ → ℤ → ℝ) → ℝ
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_two : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreIntegral 2 F = F 1 1 / 6
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_zero : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreIntegral 0 F = (F 1 1 + F (-1) (-1) + F 1 (-1) + F (-1) 1) / 6
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_neg_two : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreIntegral (-2) F = F (-1) (-1) / 6
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_neg_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_two_mass : (TorusLimit.twoTorusDiagonalFibreIntegral 2 fun x x_1 => 1) = 1 / 6
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_two_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_zero_mass : (TorusLimit.twoTorusDiagonalFibreIntegral 0 fun x x_1 => 1) = 2 / 3
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_zero_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreIntegral_neg_two_mass : (TorusLimit.twoTorusDiagonalFibreIntegral (-2) fun x x_1 => 1) =
+  1 / 6
+'SquareIce.TorusLimit.twoTorusDiagonalFibreIntegral_neg_two_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_two : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreExpectation 2 F = F 1 1
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreExpectation 0 F = (F 1 1 + F (-1) (-1) + F 1 (-1) + F (-1) 1) / 4
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_neg_two : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreExpectation (-2) F = F (-1) (-1)
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_neg_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_reversal : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreExpectation 0 F = TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b c => F (-b) (-c)
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_reversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_neg_two_reversal : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalFibreExpectation (-2) F =
+    TorusLimit.twoTorusDiagonalFibreExpectation 2 fun b c => F (-b) (-c)
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_neg_two_reversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.integral_twoTorusHeightTriple_eq_diagonalFibreExpectations : ∀ (G : ℤ → ℤ → ℤ → ℝ),
+  ∫ (ω : TorusLimit.ZeroWindingEnvironment 2),
+      G (normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 0)) (normalizedHeight (TorusLimit.periodicLift ↑ω) (0, 1))
+        (normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1)) ∂TorusLimit.zeroWindingMeasure 2 =
+    ((1 / 6 * TorusLimit.twoTorusDiagonalFibreExpectation 2 fun b c => G b c 2) +
+        2 / 3 * TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b c => G b c 0) +
+      1 / 6 * TorusLimit.twoTorusDiagonalFibreExpectation (-2) fun b c => G b c (-2)
+'SquareIce.TorusLimit.integral_twoTorusHeightTriple_eq_diagonalFibreExpectations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_mul : ∀ (f g : ℤ → ℝ),
+  (TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b c => f b * g c) =
+    (TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b _c => f b) *
+      TorusLimit.twoTorusDiagonalFibreExpectation 0 fun _b c => g c
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_east_mean : (TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b _c =>
+    ↑b) =
+  0
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_east_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_north_mean : (TorusLimit.twoTorusDiagonalFibreExpectation 0 fun _b c =>
+    ↑c) =
+  0
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_north_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_eastNorth_moment : (TorusLimit.twoTorusDiagonalFibreExpectation 0
+    fun b c => ↑b * ↑c) =
+  0
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_eastNorth_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalFibreExpectation_zero_sumSquares : (TorusLimit.twoTorusDiagonalFibreExpectation 0 fun b c =>
+    ↑b ^ 2 + ↑c ^ 2) =
+  2
+'SquareIce.TorusLimit.twoTorusDiagonalFibreExpectation_zero_sumSquares' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreIntegral : ℤ → (ℤ → ℤ → ℝ) → ℝ
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation : ℤ → (ℤ → ℤ → ℝ) → ℝ
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_eq : ∀ (a : ℤ) (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalHorizontalFibreIntegral a F = TorusLimit.twoTorusDiagonalFibreIntegral a F
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_eq : ∀ (a : ℤ) (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalHorizontalFibreExpectation a F = TorusLimit.twoTorusDiagonalFibreExpectation a F
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_zero_mass : (TorusLimit.twoTorusDiagonalHorizontalFibreIntegral 0
+    fun x x_1 => 1) =
+  2 / 3
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreIntegral_zero_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero : ∀ (F : ℤ → ℤ → ℝ),
+  TorusLimit.twoTorusDiagonalHorizontalFibreExpectation 0 F = (F 1 1 + F (-1) (-1) + F 1 (-1) + F (-1) 1) / 4
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mul : ∀ (f g : ℤ → ℝ),
+  (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation 0 fun b c => f b * g c) =
+    (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation 0 fun b _c => f b) *
+      TorusLimit.twoTorusDiagonalHorizontalFibreExpectation 0 fun _b c => g c
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mixedSignPoint : (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation
+    0 fun b c => if b = 1 ∧ c = -1 then 1 else 0) =
+  1 / 4
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_mixedSignPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_eastPoint : (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation
+    0 fun b _c => if b = 1 then 1 else 0) =
+  1 / 2
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_eastPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredPair : (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation
+    0 fun b c =>
+    (↑b - TorusLimit.twoTorusHorizontalExpectation TorusLimit.twoTorusEastHeight) *
+      (↑c - TorusLimit.twoTorusHorizontalExpectation TorusLimit.twoTorusNorthHeight)) =
+  0
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredSquares : (TorusLimit.twoTorusDiagonalHorizontalFibreExpectation
+    0 fun b c =>
+    (↑b - TorusLimit.twoTorusHorizontalExpectation TorusLimit.twoTorusEastHeight) ^ 2 +
+      (↑c - TorusLimit.twoTorusHorizontalExpectation TorusLimit.twoTorusNorthHeight) ^ 2) =
+  2
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_globalCenteredSquares' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_rawWeighted_mul : ∀ (f g : ℤ → ℝ),
+  (∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+        TorusLimit.bothWindingHorizontalWeight 2 ω *
+          if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then
+            f (normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 0)) *
+              g (normalizedHeight (TorusLimit.periodicLift ↑ω) (0, 1))
+          else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2) /
+      ∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+        TorusLimit.bothWindingHorizontalWeight 2 ω *
+          if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then 1
+          else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2 =
+    ((∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+          TorusLimit.bothWindingHorizontalWeight 2 ω *
+            if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then
+              f (normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 0))
+            else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2) /
+        ∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+          TorusLimit.bothWindingHorizontalWeight 2 ω *
+            if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then 1
+            else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2) *
+      ((∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+          TorusLimit.bothWindingHorizontalWeight 2 ω *
+            if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then
+              g (normalizedHeight (TorusLimit.periodicLift ↑ω) (0, 1))
+            else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2) /
+        ∫ (ω : TorusLimit.HorizontalZeroWindingEnvironment 2),
+          TorusLimit.bothWindingHorizontalWeight 2 ω *
+            if normalizedHeight (TorusLimit.periodicLift ↑ω) (1, 1) = 0 then 1
+            else 0 ∂TorusLimit.horizontalZeroWindingMeasure 2)
+'SquareIce.TorusLimit.twoTorusDiagonalHorizontalFibreExpectation_zero_rawWeighted_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

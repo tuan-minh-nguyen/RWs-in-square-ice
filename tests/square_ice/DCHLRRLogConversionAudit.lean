@@ -1,0 +1,69 @@
+import SquareIce.TorusLimit.DCHLRRLogConversionClient
+
+/-!
+Full declaration schemas and axiom audits for the Wave 90 DCHLRR bridge.
+-/
+open scoped BigOperators ENNReal
+open Filter MeasureTheory ProbabilityTheory Set TopologicalSpace Topology
+open SquareIce Environment Environment.Torus
+namespace SquareIce.TorusLimit
+open InfiniteVolume EnvironmentCompact
+
+#check @SquareIce.TorusLimit.UnshiftedTorusDCHLRRInput
+#print axioms SquareIce.TorusLimit.UnshiftedTorusDCHLRRInput
+
+#check @SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput
+#print axioms SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput
+
+#check @SquareIce.TorusLimit.torusHeightSecondFunction_eq_zero_of_distance_eq_zero
+#print axioms SquareIce.TorusLimit.torusHeightSecondFunction_eq_zero_of_distance_eq_zero
+
+#check @SquareIce.TorusLimit.torusHeightSecondFunction_eq_one_of_distance_eq_one
+#print axioms SquareIce.TorusLimit.torusHeightSecondFunction_eq_one_of_distance_eq_one
+
+#check @SquareIce.TorusLimit.torusHeightSecondAverage_eq_zero_of_distance_eq_zero
+#print axioms SquareIce.TorusLimit.torusHeightSecondAverage_eq_zero_of_distance_eq_zero
+
+#check @SquareIce.TorusLimit.torusHeightSecondAverage_eq_one_of_distance_eq_one
+#print axioms SquareIce.TorusLimit.torusHeightSecondAverage_eq_one_of_distance_eq_one
+
+#check @SquareIce.TorusLimit.not_unshiftedTorusDCHLRRInput_of_unit_pair
+#print axioms SquareIce.TorusLimit.not_unshiftedTorusDCHLRRInput_of_unit_pair
+
+#check @SquareIce.TorusLimit.dchlrrConversionConstant
+#print axioms SquareIce.TorusLimit.dchlrrConversionConstant
+
+#check @SquareIce.TorusLimit.log_one_add_le_two_mul_log_of_two_le
+#print axioms SquareIce.TorusLimit.log_one_add_le_two_mul_log_of_two_le
+
+#check @SquareIce.TorusLimit.torusHeightSecondAverage_regularized_of_dchlrr
+#print axioms SquareIce.TorusLimit.torusHeightSecondAverage_regularized_of_dchlrr
+
+#check @SquareIce.TorusLimit.zeroWindingHeightSecondMoment_eventually_regularized_of_dchlrr
+#print axioms SquareIce.TorusLimit.zeroWindingHeightSecondMoment_eventually_regularized_of_dchlrr
+
+#check @SquareIce.TorusLimit.zeroWinding_log_height_variance_of_dchlrr_of_cluster
+#print axioms SquareIce.TorusLimit.zeroWinding_log_height_variance_of_dchlrr_of_cluster
+
+#check @SquareIce.TorusLimit.twoTorusOrigin
+#print axioms SquareIce.TorusLimit.twoTorusOrigin
+
+#check @SquareIce.TorusLimit.twoTorusEast
+#print axioms SquareIce.TorusLimit.twoTorusEast
+
+#check @SquareIce.TorusLimit.twoTorusDistance_origin_east
+#print axioms SquareIce.TorusLimit.twoTorusDistance_origin_east
+
+#check @SquareIce.TorusLimit.twoTorusChecker_unitSquare
+#print axioms SquareIce.TorusLimit.twoTorusChecker_unitSquare
+
+#check @SquareIce.TorusLimit.twoTorusUnitAverage
+#print axioms SquareIce.TorusLimit.twoTorusUnitAverage
+
+#check @SquareIce.TorusLimit.twoTorusUnshiftedInput_impossible
+#print axioms SquareIce.TorusLimit.twoTorusUnshiftedInput_impossible
+
+#check @SquareIce.TorusLimit.regularizedLog_three_le
+#print axioms SquareIce.TorusLimit.regularizedLog_three_le
+
+end SquareIce.TorusLimit

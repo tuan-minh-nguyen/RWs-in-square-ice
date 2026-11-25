@@ -1,0 +1,35 @@
+import SquareIce.Analysis.CellJoinedBooleanFoldDualResponseClient
+
+namespace SquareIce.CellGrid.Rect
+
+#check @joinedFold_responseDifference_sq_le_four_width_sq_energy
+#print axioms joinedFold_responseDifference_sq_le_four_width_sq_energy
+#check @abs_joinedFold_responseDifference_le_scaled_energy_add_source
+#print axioms abs_joinedFold_responseDifference_le_scaled_energy_add_source
+
+#check @rect22_dualClient_mean_corner
+#print axioms rect22_dualClient_mean_corner
+#check @rect22_dualClient_difference_center
+#print axioms rect22_dualClient_difference_center
+#check @rect22_dualClient_source_center
+#print axioms rect22_dualClient_source_center
+#check @rect22_dualClient_responseDifference
+#print axioms rect22_dualClient_responseDifference
+#check @rect22_dualClient_sourceNorm
+#print axioms rect22_dualClient_sourceNorm
+#check @rect22_dualClient_gradient_ne_zero
+#print axioms rect22_dualClient_gradient_ne_zero
+#check @rect22_dualClient_differenceEnergy_pos
+#print axioms rect22_dualClient_differenceEnergy_pos
+#check @rect22_dualClient_squared_bound
+#print axioms rect22_dualClient_squared_bound
+#check @rect22_dualClient_squared_lhs
+#print axioms rect22_dualClient_squared_lhs
+#check @rect22_dualClient_squared_rhs_pos
+#print axioms rect22_dualClient_squared_rhs_pos
+#check @rect22_dualClient_absorption_bound
+#print axioms rect22_dualClient_absorption_bound
+#check @rect22_dualClient_absorption_rhs_pos
+#print axioms rect22_dualClient_absorption_rhs_pos
+
+end SquareIce.CellGrid.Rect

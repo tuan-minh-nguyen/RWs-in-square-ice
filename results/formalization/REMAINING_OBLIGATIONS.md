@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **883 local modules / 643 registered audits / 812
-aggregate imports / 1,075 artifacts**. The complete combined scan uses only
+Current verified root: **899 local modules / 651 registered audits / 828
+aggregate imports / 1,091 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,6 +21,9 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
+- `WAVE90.md`, seven accepted native mechanisms and one separately reviewed
+  optional-sampling late artifact, with precise bounded scopes and the source
+  normalization warning retained;
 - `WAVE89.md`, six accepted native mechanisms and two coordinator-reviewed
   late artifacts; the joint-natural compensated square is still defect-filled,
   and the two late finite coupling/fold mechanisms do not complete the full model;
@@ -732,3 +735,16 @@ the pinned Lean 4.33.1 environment and has a fresh axiom report.
 | `CellJoinedBoundaryResidualOscillation` and client | Ordered pairs give residual lower bounds and exact zero/strict-positivity criteria. Coefficient 128, predecessor energy and literal sources stay in the recurrence. No residual smallness or Moser claim follows. |
 | `CellJoinedBooleanFold` and client (late independently reviewed artifact) | Boolean folding makes only the half-difference zero at common boundary; the mean retains arbitrary boundary data and all duplicated bonds. Finite normalized weighted Poincare bounds do not complete the external cube Sobolev transport or Moser iteration. |
 | `RaySpinkaAdaptiveExteriorConditional` and client (late independently reviewed/repaired artifact) | The realized adaptive summary disintegrates as the exact extension fibre of mass E/N, preserving the second law and arbitrary test products. This does not prove spatial independence within one colouring, global nested coupling or separated-region mixing. |
+
+### Wave 90 finite/conditional mechanisms and what they do not discharge
+
+| Mechanism now proved | Boundary and remaining obligations |
+|---|---|
+| `SixVertexBothWindingDiagonalConditional` and client | Actual diagonal masses 1/6,2/3,1/6 and a four-state arbitrary product law on diagonal zero, with full horizontal Z6Vn formulas. Finite conditional law only, no global spatial independence/Gibbs/conditional sign summary. |
+| `DCHLRRLogConversion` and client | Positive-log sourced input plus exact unit/zero-distance averages yields all-distance regularized-log bounds with explicit K and zero-winding transport. The literal unit unshifted upper formula is obstructed. Analytic DCHLRR and faithful bounded-distance compatibility remain open. |
+| `MassiveResponsePartitionLimitTails` and client | Exact partial-sum identity and positive-floor-mass-subtracted tail and signed-error bounds. The lower–upper weight remains. Not unweighted convergence, mass-zero asymptotics or a physical small-mass logarithm. |
+| `ChangingFieldWhittIntervalSup` and client | Exact pathwise bounded-interval supremum identity, with quenched/annealed measurability and integrated expected-supremum/geometric estimates. Not all-time UI, Aldous/tightness or changing-corrector removal. |
+| `SingularSheetRawPhaseCutoffTwoSaturation` and client | Control-kernel characterization and exact phase-pair saturation, with a nonzero period-four antisymmetric-arrow witness. No higher-cutoff or untruncated approximation/transference. |
+| `CellJoinedBooleanFoldDualResponse` and client | Normalized weighted source/response Cauchy and Young bounds keeping arbitrary symmetric fold boundary. Not literal coefficient-128 recurrence, source minimization, Moser or changing-cell statistics. |
+| `RaySpinkaAdaptiveTwoStageConditional` and client | A genuine second-stage PMF with conditional normalized triple points N⁻¹E₂⁻¹ν and exact off-fibre zero. Not global spatial independence, nested-loop power law or a common-interior splice theorem. |
+| `CorrectedNaturalFittedOptionalCountable` and client (late independently reviewed artifact) | Entire-residue compensated square is integrable at every bounded countable optional value, with optional sampling, terminal mean preservation and full fixed-horizon L1 UI for the countable family. Not arbitrary-real stopping, all-time UI, O-alone bracket or projection regularity. |
