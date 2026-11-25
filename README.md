@@ -14,17 +14,16 @@ The repository contains proved interfaces and mathematical components developed
 so far, together with their explicit missing statistical-mechanics, analytic and
 probabilistic inputs.
 
-The current checked scope is **746 local `SquareIce`/`Carleson`/`JordanPick`
-modules and 542 audit files**, with **675 unique aggregate imports**. All
+The current checked scope is **754 local `SquareIce`/`Carleson`/`JordanPick`
+modules and 550 audit files**, with **683 unique aggregate imports**. All
 audited declarations use only the expected `propext`, `Classical.choice`, and
-`Quot.sound` axioms. Wave 76 adds eight source modules and eight audit files,
-covering **46 declarations**. They provide finite disjoint natural-count product
-laws, finite-cell mass transport, scalar and mixed finite-grid compensation,
-actual scaled-path evaluations with finite-coordinate annealing, a two-successor
-walker cross-moment, an original adaptive conditional centre law, and weighted
-finite-family radius moments. Their bounded scopes are in
-[`results/formalization/WAVE76.md`](results/formalization/WAVE76.md),
-following [`results/formalization/WAVE75.md`](results/formalization/WAVE75.md).
+`Quot.sound` axioms. Wave 77 adds eight source modules and eight audit files,
+covering **48 declarations**. They provide finite realized-count product laws,
+continuous-time maximal L², grid Cauchy–Schwarz bounds, annealed endpoint
+convergence, infinite weighted radius moments, a joined-cell energy recurrence,
+finite large-jump geometry and the coupled original centre/east output law.
+Their bounded scopes are in [`results/formalization/WAVE77.md`](results/formalization/WAVE77.md),
+following [`results/formalization/WAVE76.md`](results/formalization/WAVE76.md).
 
 The current goal is **conditional QIP from precisely cited external results**.
 Near-proved external inputs can remain sourced hypotheses once transcribed with
@@ -77,15 +76,16 @@ pressure. The matched two-worker experiment and full validation are documented i
 [`PERFORMANCE_AUDIT_JOBS.md`](results/formalization/PERFORMANCE_AUDIT_JOBS.md).
 
 The current successful reference logs are
-[`BUILD_746.log`](results/formalization/BUILD_746.log) and
-[`verification/run-746-jobs2.log`](results/formalization/verification/run-746-jobs2.log).
-They record a complete root build and all **542/542** registered audits, using
-verified cache for eligible baseline modules. The eight Wave 76 source modules and
+[`BUILD_754.log`](results/formalization/BUILD_754.log) and
+[`verification/run-754.log`](results/formalization/verification/run-754.log).
+They record a complete root build and all **550/550** registered audits, using
+verified cache for eligible baseline modules. The eight Wave 77 source modules and
 aggregate were freshly elaborated; this was not from-empty. The verifier reports
-**9,138** permitted axiom groups, including repeated integrated probes. Its
-combined audit output and each individual audit log are byte-identical to the
-completed serial sweep. File-level integrity records are under
-[`verification`](results/formalization/verification/).
+**9,234** permitted axiom groups, including repeated integrated probes.
+File-level integrity records are under
+[`verification`](results/formalization/verification/). The earlier two-worker
+benchmark remains in `PERFORMANCE_AUDIT_JOBS.md`; this run used two workers and
+finished its audit in 665.01 seconds.
 
 ## Provenance and licensing
 

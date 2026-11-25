@@ -626,3 +626,23 @@ itself remains external, and no infinite-family moment is asserted. A late
 finite-stratum Hermitian walker cross-moment does not supply continuous brackets,
 mesh elimination or tightness. Literal `qip`, conditional QIP and
 `MainMomentStatement` remain unproved.
+
+**Status correction after Wave 77.** Seven accepted `smwvil6e0` fragments and
+one coordinator-reviewed late m1 artifact are integrated: **754 modules / 550
+audits / 683 aggregate imports**, **48 new declarations across 96 per-module
+and integrated groups**, **9,234 permitted groups**, **43 axiom-free
+ declarations**, and **946 artifacts**. The centre/east output was not submitted
+before m1 ended and is not an eighth accepted swarm solution.
+
+Actual corrected observation now has a true every-time maximal L² bound,
+finite-grid covariation has AE conditional and cumulative Cauchy--Schwarz, and
+annealed endpoint convergence holds after retained AE-quenched J1 convergence.
+Finite large-left-jump sets are proved but do not solve sample-measurable jump
+selection or general `hpath`. Genuinely infinite nonnegative-summable weighted
+radius moments and normalized bounds follow from the same retained single-seed
+DKKLM tail. The joined-cell successor recurrence retains old energy explicitly,
+while the original adaptive centre/east vector is exactly coupled on the named
+four-pair good event, not independent or globally known. Realized finite
+interval products now hold on clock and every independent quenched law. Physical
+logarithmic response, full output/mixing, positive-time J1 measurability, tightness
+and both literal targets remain open.

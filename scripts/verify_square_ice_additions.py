@@ -606,6 +606,14 @@ AUDITS = [
     "CanonicalNatDisjointIntervalLawAudit.lean",
     "ComponentRadiusWeightedFamilyMomentsAudit.lean",
     "FiniteGridCompensatedProductAudit.lean",
+    "RealizedNatDisjointIntervalLawAudit.lean",
+    "NormalizedContinuousRealObservationMaximalAudit.lean",
+    "ComponentRadiusInfiniteWeightedFamilyMomentsAudit.lean",
+    "ScaledSquareIceFiniteLargeJumpsAudit.lean",
+    "CellJoinedEnergyRecurrenceAudit.lean",
+    "QuenchedJ1AnnealedEndpointAudit.lean",
+    "FiniteGridPredictableCovariationCauchySchwarzAudit.lean",
+    "RaySpinkaAdaptiveOriginalGoodVectorAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

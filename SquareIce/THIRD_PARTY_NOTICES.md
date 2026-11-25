@@ -19,3 +19,28 @@ and `results/formalization/OPERATOR_SEMIGROUP.md`.
 Those adaptations rename the Poisson API and specialize it to explicit real
 power series. The Euclidean lattice/path interface and clock-mixture estimate
 are new work for this project. No compiled upstream artifacts are included.
+
+
+# Additional Wave 77 source-level adaptations
+
+`Probability/ScaledSquareIceFiniteLargeJumps.lean` adapts the finite-large-left-
+jump proof from `BrownianMotion/StochasticIntegral/Cadlag.lean` in
+<https://github.com/RemyDegenne/brownian-motion>, immutable commit
+`8fd8dc52830cdd07cf9cc8eadd533e284425fa6f`, source SHA-256
+`7921daf6818fa7506ef0a9eddd7af3eca90a448796ba768e0a5f955b79efb653`.
+Copyright 2025 Rémy Degenne, Apache License 2.0. The proof was independently
+re-elaborated for the project's distinct `CadlagInterval` witnesses on Lean
+4.33.1. Only this argument was ported; unrelated brownian-motion files with
+unfinished proofs were not imported or relied upon.
+
+`Probability/NormalizedContinuousRealObservationMaximal.lean` natively
+re-elaborates discrete maximal-L2 mechanisms from TauCeti PR35836 at immutable
+head `66e2293210855c0689c971f78fe4637a9a34eca3`, particularly
+`Probability/Martingale/MaximalInequality/L2.lean` (source SHA-256
+`4aed13592f15dc88e34fe7ed6a1630f45645c4ca188bff8eddb3fdc9fed9724a`),
+`ContinuousL2.lean` and the norm-submartingale helpers. Copyright 2026 The Tau
+Ceti contributors, Apache License 2.0. The public PR was recorded closed and
+unmerged; these are source-level ports, not a claim about its base branch or
+upstream proofs of square-ice theorems. All square-ice filtrations, moment
+estimates and path/right-continuity evidential steps are native root arguments.
+No foreign compiled artifacts or toolchain dependencies were added.

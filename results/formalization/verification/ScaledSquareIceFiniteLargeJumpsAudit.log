@@ -1,0 +1,55 @@
+@SquareIce.FullPlaneWalk.QuenchedJ1.intervalLeftJumpSet : {U : NNReal} →
+  {E : Type u_1} →
+    [inst : TopologicalSpace E] →
+      SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E → Set ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)
+'SquareIce.FullPlaneWalk.QuenchedJ1.intervalLeftJumpSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.intervalLeftJumpSet_eq_discontinuitySet : ∀ {U : NNReal} {E : Type u_1}
+  [inst : TopologicalSpace E] [T2Space E] (x : SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E),
+  SquareIce.FullPlaneWalk.QuenchedJ1.intervalLeftJumpSet x = {t | ¬ContinuousAt (↑x) t}
+'SquareIce.FullPlaneWalk.QuenchedJ1.intervalLeftJumpSet_eq_discontinuitySet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.intervalLargeLeftJumpSet : {U : NNReal} →
+  {E : Type u_1} →
+    [inst : TopologicalSpace E] →
+      SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E →
+        Set (E × E) → Set ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)
+'SquareIce.FullPlaneWalk.QuenchedJ1.intervalLargeLeftJumpSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.intervalMetricLargeLeftJumpSet : {U : NNReal} →
+  {E : Type u_1} →
+    [inst : PseudoMetricSpace E] →
+      SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E → ℝ → Set ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)
+'SquareIce.FullPlaneWalk.QuenchedJ1.intervalMetricLargeLeftJumpSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.finite_intervalLargeLeftJumpSet : ∀ {U : NNReal} {E : Type u_1}
+  [inst : UniformSpace E] (x : SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E) {v : Set (E × E)},
+  v ∈ uniformity E → (SquareIce.FullPlaneWalk.QuenchedJ1.intervalLargeLeftJumpSet x v).Finite
+'SquareIce.FullPlaneWalk.QuenchedJ1.finite_intervalLargeLeftJumpSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.finite_intervalMetricLargeLeftJumpSet : ∀ {U : NNReal} {E : Type u_1}
+  [inst : PseudoMetricSpace E] (x : SquareIce.FullPlaneWalk.QuenchedJ1.CadlagInterval U E) {ε : ℝ},
+  0 < ε → (SquareIce.FullPlaneWalk.QuenchedJ1.intervalMetricLargeLeftJumpSet x ε).Finite
+'SquareIce.FullPlaneWalk.QuenchedJ1.finite_intervalMetricLargeLeftJumpSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.finite_largeLeftJumpSet_scaledSquareIcePath : ∀ (U T : NNReal) (a : ℝ)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice))
+  {v : Set (WithLp 2 (ℝ × ℝ) × WithLp 2 (ℝ × ℝ))},
+  v ∈ uniformity (WithLp 2 (ℝ × ℝ)) →
+    (SquareIce.FullPlaneWalk.QuenchedJ1.intervalLargeLeftJumpSet
+        (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U T a start z) v).Finite
+'SquareIce.FullPlaneWalk.QuenchedJ1.finite_largeLeftJumpSet_scaledSquareIcePath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.finite_metricLargeLeftJumpSet_scaledSquareIcePath : ∀ (U T : NNReal) (a : ℝ)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) {ε : ℝ},
+  0 < ε →
+    (SquareIce.FullPlaneWalk.QuenchedJ1.intervalMetricLargeLeftJumpSet
+        (SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIcePath U T a start z) ε).Finite
+'SquareIce.FullPlaneWalk.QuenchedJ1.finite_metricLargeLeftJumpSet_scaledSquareIcePath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

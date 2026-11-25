@@ -1,0 +1,45 @@
+SquareIce.RaySpinka.originalDiamondSplicedFirstHeight : Unit ×
+    SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel →
+  ℤ × ℤ → ℤ
+'SquareIce.RaySpinka.originalDiamondSplicedFirstHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondSplicedEast : Unit ×
+    SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel →
+  ℤ
+'SquareIce.RaySpinka.originalDiamondSplicedEast' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondSplicedCentreEast : Unit ×
+    SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel →
+  ℤ × ℤ
+'SquareIce.RaySpinka.originalDiamondSplicedCentreEast' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondSplicedFirstHeight_zero : ∀
+  (q :
+    Unit ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+        SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel),
+  SquareIce.RaySpinka.originalDiamondSplicedFirstHeight q 0 = SquareIce.RaySpinka.originalDiamondSplicedCentre q
+'SquareIce.RaySpinka.originalDiamondSplicedFirstHeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondSplicedFirstHeight_of_good : ∀ q ∈ SquareIce.RaySpinka.originalDiamondGoodEvent,
+  ∀ {z : ℤ × ℤ},
+    z ∈ SquareIce.RaySpinka.diamond 2 →
+      SquareIce.RaySpinka.originalDiamondSplicedFirstHeight q z = SquareIce.RaySpinka.diamondSampledHeight q.2.2 z
+'SquareIce.RaySpinka.originalDiamondSplicedFirstHeight_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodEastLaw : PMF ℤ
+'SquareIce.RaySpinka.originalDiamondGoodEastLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedEast : PMF.map SquareIce.RaySpinka.originalDiamondSplicedEast
+    SquareIce.RaySpinka.originalDiamondGoodPairLaw =
+  SquareIce.RaySpinka.originalDiamondGoodEastLaw
+'SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedEast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodCentreEastLaw : PMF (ℤ × ℤ)
+'SquareIce.RaySpinka.originalDiamondGoodCentreEastLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedCentreEast : PMF.map
+    SquareIce.RaySpinka.originalDiamondSplicedCentreEast SquareIce.RaySpinka.originalDiamondGoodPairLaw =
+  SquareIce.RaySpinka.originalDiamondGoodCentreEastLaw
+'SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedCentreEast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

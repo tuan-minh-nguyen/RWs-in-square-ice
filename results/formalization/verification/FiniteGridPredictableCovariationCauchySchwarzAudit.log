@@ -1,0 +1,84 @@
+@SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.condExp_mul_sq_le : ∀ {Ω : Type u_1}
+  {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {m : MeasurableSpace Ω}
+  {f g : Ω → ℝ},
+  MeasureTheory.MemLp f 2 P →
+    MeasureTheory.MemLp g 2 P →
+      (fun z => P[fun w => f w * g w | m] z ^ 2) ≤ᵐ[P] fun z => P[fun w => f w ^ 2 | m] z * P[fun w => g w ^ 2 | m] z
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.condExp_mul_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.gridPredictableCovariation_abs_le : ∀
+  {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+  {N : MeasureTheory.Filtration ℕ m0} {X Y : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.MemLp (X n) 2 P) →
+    (∀ (n : ℕ), MeasureTheory.MemLp (Y n) 2 P) →
+      ∀ (n : ℕ),
+        (fun z =>
+            |SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.gridPredictableCovariation P N X Y
+                n z|) ≤ᵐ[P]
+          fun z =>
+          √(SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.gridPredictableQuadraticVariation P
+                N X n z) *
+            √(SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.gridPredictableQuadraticVariation
+                P N Y n z)
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.gridPredictableCovariation_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.condExp_normalizedContinuousWindowGridRealPath_realizedIncrement_mul_sq_le : ∀
+  (a : ℝ) (L K : ℂ →L[ℝ] ℝ) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (s δ : NNReal) (n : ℕ),
+  (fun z =>
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)[fun z =>
+            L
+                ((↑a)⁻¹ *
+                  (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start
+                        (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ n)
+                        (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ (n + 1)) z).ofLp
+                    i) *
+              K
+                ((↑a)⁻¹ *
+                  (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start
+                        (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ n)
+                        (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ (n + 1)) z).ofLp
+                    j) |
+            ↑(SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridFiltration F ω start s δ) n]
+          z ^
+        2) ≤ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+    fun z =>
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)[fun z =>
+          L
+              ((↑a)⁻¹ *
+                (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start
+                      (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ n)
+                      (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ (n + 1)) z).ofLp
+                  i) ^
+            2 |
+          ↑(SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridFiltration F ω start s δ) n]
+        z *
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)[fun z =>
+          K
+              ((↑a)⁻¹ *
+                (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorIncrement F ω start
+                      (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ n)
+                      (SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridTime s δ (n + 1)) z).ofLp
+                  j) ^
+            2 |
+          ↑(SquareIce.FullPlaneWalk.FiniteGridMaximal.correctedGridFiltration F ω start s δ) n]
+        z
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.condExp_normalizedContinuousWindowGridRealPath_realizedIncrement_mul_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.normalizedContinuousWindowGridRealCovariation_abs_le : ∀
+  (a : ℝ) (L K : ℂ →L[ℝ] ℝ) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (s δ : NNReal) (n : ℕ),
+  (fun z =>
+      |SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.normalizedContinuousWindowGridRealCovariation
+          a L K i j F ω start s δ n z|) ≤ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+    fun z =>
+    √(SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.normalizedContinuousWindowGridRealPredictableVariation
+          a L i F ω start s δ n z) *
+      √(SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.normalizedContinuousWindowGridRealPredictableVariation
+          a K j F ω start s δ n z)
+'SquareIce.FullPlaneWalk.ContinuousNaturalTimeGridPredictableConvergence.normalizedContinuousWindowGridRealCovariation_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

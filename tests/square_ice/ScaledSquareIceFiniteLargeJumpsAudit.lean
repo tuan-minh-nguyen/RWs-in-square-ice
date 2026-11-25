@@ -1,0 +1,25 @@
+import SquareIce.Probability.ScaledSquareIceFiniteLargeJumps
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.intervalLeftJumpSet
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.intervalLeftJumpSet
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.intervalLeftJumpSet_eq_discontinuitySet
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.intervalLeftJumpSet_eq_discontinuitySet
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.intervalLargeLeftJumpSet
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.intervalLargeLeftJumpSet
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.intervalMetricLargeLeftJumpSet
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.intervalMetricLargeLeftJumpSet
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.finite_intervalLargeLeftJumpSet
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.finite_intervalLargeLeftJumpSet
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.finite_intervalMetricLargeLeftJumpSet
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.finite_intervalMetricLargeLeftJumpSet
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.finite_largeLeftJumpSet_scaledSquareIcePath
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.finite_largeLeftJumpSet_scaledSquareIcePath
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.finite_metricLargeLeftJumpSet_scaledSquareIcePath
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.finite_metricLargeLeftJumpSet_scaledSquareIcePath

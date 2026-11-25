@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current Wave 76 scope has 746 modules and 542 registered audits. Status
+The current Wave 77 scope has 754 modules and 550 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -224,3 +224,23 @@ moments still use exactly the single stationary DKKLM tail premise. None of
 these supplies the remaining cell statistics, physical logarithmic response,
 full conditional signs/DLR, separated-region mixing, full output law or literal
 main targets.
+
+## Native Wave 77 boundaries
+
+Finite-grid covariation has a new conditional/cumulative Cauchy--Schwarz
+inequality, not a continuous-bracket replacement. A real corrected observation
+now has an exact terminal-L²-to-full-horizon maximal-L² bound with constant four.
+This is genuinely every shifted real time, but it is not a normalized terminal
+moment, tightness modulus or maximal-jump FCLT input by itself. Annealed joint
+start/terminal convergence follows from retained AE-quenched J1 via endpoint
+continuity. It does not prove whole-path annealing or arbitrary interior FDD.
+
+Finite uniform-entourage large-left-jump sets are proved on actual paths, but
+sample-measurable jump times, left limits, J1 approximants and strong
+measurability remain open. Genuinely infinite weighted component moments have
+been added under the same single-seed tail plus nonnegative summable weights;
+the tail and statistics are not discharged. The finite-cell successor recurrence
+retains its source hypotheses and is not Moser or focal-slit response. Adaptive
+centre/east laws are conditioned on the four-pair good event only. Realized
+finite disjoint-Ioc laws extend to the quenched product, not to spatial restart.
+Full output/mixing, physical response, tightness and literal targets remain open.

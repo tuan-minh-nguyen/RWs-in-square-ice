@@ -153,7 +153,7 @@ original assumptions in Lean.
 
 This documents a **scoped campaign goal**, not completion. The successive
 verified fragment checkpoints remain valid, but do not prove this goal; the
-current integrated scope is recorded in `WAVE76.md`. No weakening of `qip`,
+current integrated scope is recorded in `WAVE77.md`. No weakening of `qip`,
 unconditional completion claim, pushed branch or GitHub synchronization has
 been made. The expected deliverable is a checked conditional assembly followed
 by an expansion that replaces sourced premises one by one with actual native
@@ -299,6 +299,21 @@ expectations have an exact annealed mixture without `hpath`. Degenerate `U=0` or
 `T=0` J1 strong measurability is proved. Positive-U/T J1 strong measurability is
 still a separate open obligation: the global `hpath` premise is not discharged,
 nor are normalized continuous brackets, tightness or final FCLT/QIP supplied.
+
+Wave 77 adds a true every-time maximal L² estimate, conditional and cumulative
+grid Cauchy--Schwarz, annealed joint endpoints, infinite summable weighted radius
+moments, a defect-retaining cell successor recurrence, and exact realized disjoint
+family laws on the quenched product. The coupled adaptive centre/east output is a
+coordinator-reviewed late fragment, not another independent marginal. Finite
+large-left-jump sets are a native pathwise ingredient derived from the inspected
+Remy mechanism; they do not prove measurable jump parameters or general `hpath`.
+
+The TauCeti L² mechanism was re-elaborated for the literal shifted joint natural
+filtration with terminal L² and actual right-continuity. It gives a maximal moment,
+not normalized covariance, J1 tightness or FCLT. The original adaptive vector's
+finite PMF is still only the four-pair good event. Positive-U/T J1 strong
+measurability, physical response, global output/mixing and both main targets
+remain outstanding.
 
 Prioritize small, genuinely checked mechanisms where they strengthen this
 conditional target. The bounded increment Freedman mechanism and the

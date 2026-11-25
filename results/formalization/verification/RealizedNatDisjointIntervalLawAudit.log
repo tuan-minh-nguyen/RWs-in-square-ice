@@ -1,0 +1,73 @@
+@SquareIce.FullPlaneWalk.ClockBridge.iIndepFun_realizedCount_sub_Ioc : ∀ {n : ℕ} (a b : Fin n → NNReal),
+  (∀ (i : Fin n), a i ≤ b i) →
+    Pairwise (Function.onFun Disjoint fun i => Set.Ioc (a i) (b i)) →
+      ProbabilityTheory.iIndepFun
+        (fun i g =>
+          SquareIce.FullPlaneWalk.ClockBridge.realizedCount g (b i) -
+            SquareIce.FullPlaneWalk.ClockBridge.realizedCount g (a i))
+        SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ClockBridge.iIndepFun_realizedCount_sub_Ioc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ClockBridge.map_realizedCount_sub_Ioc : ∀ {n : ℕ} (a b : Fin n → NNReal),
+  (∀ (i : Fin n), a i ≤ b i) →
+    Pairwise (Function.onFun Disjoint fun i => Set.Ioc (a i) (b i)) →
+      MeasureTheory.Measure.map
+          (fun g i =>
+            SquareIce.FullPlaneWalk.ClockBridge.realizedCount g (b i) -
+              SquareIce.FullPlaneWalk.ClockBridge.realizedCount g (a i))
+          SquareIce.FullPlaneWalk.rateTwoGapLaw =
+        MeasureTheory.Measure.pi fun i => ProbabilityTheory.poissonMeasure (2 * (b i - a i))
+'SquareIce.FullPlaneWalk.ClockBridge.map_realizedCount_sub_Ioc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedCount_sub_Ioc : ∀ {n : ℕ} (a b : Fin n → NNReal),
+  (∀ (i : Fin n), a i ≤ b i) →
+    Pairwise (Function.onFun Disjoint fun i => Set.Ioc (a i) (b i)) →
+      ProbabilityTheory.HasLaw
+        (fun g i =>
+          SquareIce.FullPlaneWalk.ClockBridge.realizedCount g (b i) -
+            SquareIce.FullPlaneWalk.ClockBridge.realizedCount g (a i))
+        (MeasureTheory.Measure.pi fun i => ProbabilityTheory.poissonMeasure (2 * (b i - a i)))
+        SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedCount_sub_Ioc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.iIndepFun_quenchedRealizedCount_sub_Ioc : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {n : ℕ} (a b : Fin n → NNReal),
+  (∀ (i : Fin n), a i ≤ b i) →
+    Pairwise (Function.onFun Disjoint fun i => Set.Ioc (a i) (b i)) →
+      ProbabilityTheory.iIndepFun
+        (fun i z =>
+          SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 (b i) -
+            SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 (a i))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ClockBridge.iIndepFun_quenchedRealizedCount_sub_Ioc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.map_quenchedRealizedCount_sub_Ioc : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {n : ℕ} (a b : Fin n → NNReal),
+  (∀ (i : Fin n), a i ≤ b i) →
+    Pairwise (Function.onFun Disjoint fun i => Set.Ioc (a i) (b i)) →
+      MeasureTheory.Measure.map
+          (fun z i =>
+            SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 (b i) -
+              SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 (a i))
+          (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) =
+        MeasureTheory.Measure.pi fun i => ProbabilityTheory.poissonMeasure (2 * (b i - a i))
+'SquareIce.FullPlaneWalk.ClockBridge.map_quenchedRealizedCount_sub_Ioc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ClockBridge.hasLaw_quenchedRealizedCount_sub_Ioc : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {n : ℕ} (a b : Fin n → NNReal),
+  (∀ (i : Fin n), a i ≤ b i) →
+    Pairwise (Function.onFun Disjoint fun i => Set.Ioc (a i) (b i)) →
+      ProbabilityTheory.HasLaw
+        (fun z i =>
+          SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 (b i) -
+            SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 (a i))
+        (MeasureTheory.Measure.pi fun i => ProbabilityTheory.poissonMeasure (2 * (b i - a i)))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ClockBridge.hasLaw_quenchedRealizedCount_sub_Ioc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

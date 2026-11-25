@@ -1,0 +1,20 @@
+import SquareIce.Probability.RaySpinkaAdaptiveOriginalGoodVector
+
+#check @SquareIce.RaySpinka.originalDiamondSplicedFirstHeight
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedFirstHeight
+#check @SquareIce.RaySpinka.originalDiamondSplicedEast
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedEast
+#check @SquareIce.RaySpinka.originalDiamondSplicedCentreEast
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedCentreEast
+#check @SquareIce.RaySpinka.originalDiamondSplicedFirstHeight_zero
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedFirstHeight_zero
+#check @SquareIce.RaySpinka.originalDiamondSplicedFirstHeight_of_good
+#print axioms SquareIce.RaySpinka.originalDiamondSplicedFirstHeight_of_good
+#check @SquareIce.RaySpinka.originalDiamondGoodEastLaw
+#print axioms SquareIce.RaySpinka.originalDiamondGoodEastLaw
+#check @SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedEast
+#print axioms SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedEast
+#check @SquareIce.RaySpinka.originalDiamondGoodCentreEastLaw
+#print axioms SquareIce.RaySpinka.originalDiamondGoodCentreEastLaw
+#check @SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedCentreEast
+#print axioms SquareIce.RaySpinka.originalDiamondGoodPairLaw_map_splicedCentreEast

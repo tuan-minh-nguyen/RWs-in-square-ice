@@ -1,0 +1,19 @@
+import SquareIce.Probability.QuenchedJ1AnnealedEndpoint
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime_false
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime_false
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime_true
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime_true
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.continuous_eval_startEndTime
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.continuous_eval_startEndTime
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_quenchedStartEndEvaluation_of_localJ1
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_quenchedStartEndEvaluation_of_localJ1
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_annealedStartEndEvaluation_of_ae_quenched
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_annealedStartEndEvaluation_of_ae_quenched

@@ -675,3 +675,13 @@ import SquareIce.Probability.FiniteGridNormalizedCompensatedSquare
 import SquareIce.Probability.RaySpinkaAdaptiveOriginalGoodLaw
 import SquareIce.Probability.RealTimeWalkerTwoStepCrossMoment
 import SquareIce.Probability.ScaledSquareIceEvaluationMeasurability
+
+-- Wave 77: maximal moments, infinite weights, joint laws and energy.
+import SquareIce.Probability.RealizedNatDisjointIntervalLaw
+import SquareIce.Probability.NormalizedContinuousRealObservationMaximal
+import SquareIce.Components.ComponentRadiusInfiniteWeightedFamilyMoments
+import SquareIce.Probability.ScaledSquareIceFiniteLargeJumps
+import SquareIce.Analysis.CellJoinedEnergyRecurrence
+import SquareIce.Probability.QuenchedJ1AnnealedEndpoint
+import SquareIce.Probability.FiniteGridPredictableCovariationCauchySchwarz
+import SquareIce.Probability.RaySpinkaAdaptiveOriginalGoodVector

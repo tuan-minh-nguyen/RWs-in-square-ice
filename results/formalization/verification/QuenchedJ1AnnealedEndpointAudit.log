@@ -1,0 +1,50 @@
+SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime : (U : NNReal) → Bool → ↑(SquareIce.FullPlaneWalk.QuenchedJ1.Horizon U)
+'SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime_false : ∀ (U : NNReal),
+  SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime U false = SquareIce.FullPlaneWalk.QuenchedJ1.horizonStart U
+'SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime_true : ∀ (U : NNReal),
+  SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime U true = SquareIce.FullPlaneWalk.QuenchedJ1.horizonEnd U
+'SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.continuous_eval_startEndTime : ∀ {U : NNReal} {E : Type u_1}
+  [inst : PseudoMetricSpace E], Continuous fun x i => ↑x (SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime U i)
+'SquareIce.FullPlaneWalk.QuenchedJ1.continuous_eval_startEndTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_quenchedStartEndEvaluation_of_localJ1 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (sbar : ℝ → ℝ)
+  (M : SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (U : NNReal),
+  SquareIce.FullPlaneWalk.QuenchedJ1.QuenchedLocalJ1Convergence D sbar M ω start →
+    MeasureTheory.TendstoInDistribution
+      (fun T z =>
+        SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceEvaluation U T
+          (SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime U)
+          (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T) start z)
+      Filter.atTop
+      (fun η i =>
+        ↑(SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.path U M η)
+          (SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime U i))
+      (fun x => SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) M.P
+'SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_quenchedStartEndEvaluation_of_localJ1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_annealedStartEndEvaluation_of_ae_quenched : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (sbar : ℝ → ℝ)
+  (M : SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.FullPlaneWalk.QuenchedJ1.QuenchedLocalJ1Convergence D sbar M ω 0) →
+    ∀ (U : NNReal),
+      MeasureTheory.TendstoInDistribution
+        (fun T z =>
+          SquareIce.FullPlaneWalk.QuenchedJ1.scaledSquareIceEvaluation U T
+            (SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime U)
+            (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T) 0
+            (SquareIce.FullPlaneWalk.QuenchedJ1.dropAnnealedEnvironment z))
+        Filter.atTop
+        (fun b i =>
+          ↑(SquareIce.FullPlaneWalk.QuenchedJ1.StandardPlanarBrownianModel.path U M b)
+            (SquareIce.FullPlaneWalk.QuenchedJ1.startEndTime U i))
+        (fun x => SquareIce.FullPlaneWalk.independentAnnealedLaw D 0) M.P
+'SquareIce.FullPlaneWalk.QuenchedJ1.tendstoInDistribution_annealedStartEndEvaluation_of_ae_quenched' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

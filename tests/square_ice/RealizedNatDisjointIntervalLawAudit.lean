@@ -1,0 +1,19 @@
+import SquareIce.Probability.RealizedNatDisjointIntervalLaw
+
+#check @SquareIce.FullPlaneWalk.ClockBridge.iIndepFun_realizedCount_sub_Ioc
+#print axioms SquareIce.FullPlaneWalk.ClockBridge.iIndepFun_realizedCount_sub_Ioc
+
+#check @SquareIce.FullPlaneWalk.ClockBridge.map_realizedCount_sub_Ioc
+#print axioms SquareIce.FullPlaneWalk.ClockBridge.map_realizedCount_sub_Ioc
+
+#check @SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedCount_sub_Ioc
+#print axioms SquareIce.FullPlaneWalk.ClockBridge.hasLaw_realizedCount_sub_Ioc
+
+#check @SquareIce.FullPlaneWalk.ClockBridge.iIndepFun_quenchedRealizedCount_sub_Ioc
+#print axioms SquareIce.FullPlaneWalk.ClockBridge.iIndepFun_quenchedRealizedCount_sub_Ioc
+
+#check @SquareIce.FullPlaneWalk.ClockBridge.map_quenchedRealizedCount_sub_Ioc
+#print axioms SquareIce.FullPlaneWalk.ClockBridge.map_quenchedRealizedCount_sub_Ioc
+
+#check @SquareIce.FullPlaneWalk.ClockBridge.hasLaw_quenchedRealizedCount_sub_Ioc
+#print axioms SquareIce.FullPlaneWalk.ClockBridge.hasLaw_quenchedRealizedCount_sub_Ioc

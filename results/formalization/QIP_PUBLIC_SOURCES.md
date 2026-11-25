@@ -871,3 +871,41 @@ The detailed directions' `BACKGROUND.md` files record exact immutable paths,
 toolchains, licence positions and inspection-only versus actual native mechanism
 use. Coordinator reproduction and the root 542-audit sweep establish only the
 bounded declarations recorded in `WAVE76.md`.
+
+
+## Wave 77: exact new source review before starting the swarm
+
+The coordinator's required pre-wave GitHub search and full-body reviews are in
+`.scratch/public-review/WAVE77_SOURCES.md`; source hashes are in
+`.scratch/public-review/wave77/SOURCE_HASHES.sha256`. The standing procedure is
+also committed in `SOURCE_REVIEW_POLICY.md`: **search GitHub before each new
+wave**, record immutable commits and licences, then distinguish inspection-only
+review from actual native reuse. Broad Ceramic queries returned nothing here;
+Linkup follow-up located the three sources below.
+
+* RemyDegenne/brownian-motion at
+  `8fd8dc52830cdd07cf9cc8eadd533e284425fa6f`, Lean 4.36.0-rc2, Apache-2.0,
+  `BrownianMotion/StochasticIntegral/Cadlag.lean`. Its actual no-accumulation
+  and finite-large-jump arguments were natively ported to the project's own
+  `CadlagInterval`. Only the selected source is used; other files with proof
+  holes, including `DoobLp.lean`, are not evidence or dependencies. This still
+  leaves measurable jump parameters, approximation and `hpath` unresolved.
+* Percolation-Rigidity at
+  `0b11e694aaa28b906f7006d3cfe6486bf8ab1828`, Lean 4.32, Apache-2.0,
+  `Rigidity/Proofs/Corrector/DarioCellEnergy.lean`. Its full cluster potential
+  and projected-field edge-energy proof was inspected only. It is not used as a
+  weighted-Rect, Caccioppoli/Moser, focal-slit or physical-response theorem.
+* TauCeti PR35836 at
+  `66e2293210855c0689c971f78fe4637a9a34eca3`, Lean 4.36.0-rc2, Apache-2.0,
+  with API-recorded closed/unmerged status. The terminal/finite/countable/right-
+  continuous Doob-L2 argument was re-elaborated for the genuine shifted joint-
+  natural filtration and dyadic grids. It is not a native stochastic-process or
+  tightness import; all square-ice filtration, path and moment obligations were
+  proved locally.
+
+Detailed attribution and exact source paths/toolchains are retained in Wave 77
+`BACKGROUND.md` files, `SquareIce/THIRD_PARTY_NOTICES.md`, and the new
+finite-large-jump source comment. No foreign package, compiled artifact,
+Mathlib upgrade or new external premise was introduced. The integrated root
+build and 550-audit check, not external declarations by name, establish the
+bounded declarations listed in `WAVE77.md`.

@@ -1,0 +1,98 @@
+SquareIce.CellGrid.Rect.bondShiftMomentSum_succ_add_halfPower : ∀ (U : SquareIce.CellGrid.Rect) (n : ℕ) (b : ℝ)
+  (f : U.JoinedVertex → ℝ),
+  Eq.{1} (HAdd.hAdd.{0, 0, 0} (U.bondShiftMomentSum (HAdd.hAdd.{0, 0, 0} n 1) b f) (U.bondHalfPowerSum n b f))
+    (HMul.hMul.{0, 0, 0} 2 (U.bondShiftLowerMoment (HAdd.hAdd.{0, 0, 0} n 1) b f))
+'SquareIce.CellGrid.Rect.bondShiftMomentSum_succ_add_halfPower' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.CellGrid.Rect.bondHalfPowerSum_succ_add_four_source_sq_mul_halfPower_le_of_generator : ∀
+  (U : SquareIce.CellGrid.Rect) (n : ℕ) {b β : ℝ},
+  LT.lt.{0} 0 b →
+    ∀ (L : U.JoinedVertex → U.JoinedVertex → ℝ),
+      (∀ (x y : U.JoinedVertex), Ne.{1} x y → LE.le.{0} 0 (L x y)) →
+        (∀ (x : U.JoinedVertex), Eq.{1} (∑ y, L x y) 0) →
+          (∀ (y : U.JoinedVertex), Eq.{1} (∑ x, HMul.hMul.{0, 0, 0} (U.joinedWeight x) (L x y)) 0) →
+            ∀ (f : U.JoinedVertex → ℝ) (B : Prod.{0, 0} Bool U.Edge → ℝ),
+              (∀ (z : Prod.{0, 0} Bool U.Edge), LE.le.{0} (abs.{0} (B z)) β) →
+                Eq.{1}
+                    (SquareIce.CellMoserConvex.weightedHalfPowerSum.{0} (HAdd.hAdd.{0, 0, 0} n 1) b U.joinedWeight
+                      (SquareIce.CellMoserConvex.offDiag.{0} L) f)
+                    (HMul.hMul.{0, 0, 0} 2 (U.bondHalfPowerSum (HAdd.hAdd.{0, 0, 0} n 1) b f)) →
+                  Eq.{1}
+                      (Neg.neg.{0}
+                        (∑ x,
+                          HMul.hMul.{0, 0, 0}
+                            (HMul.hMul.{0, 0, 0} (U.joinedWeight x)
+                              (SquareIce.CellMoserConvex.phiDeriv (HAdd.hAdd.{0, 0, 0} n 1) b (f x)))
+                            (SquareIce.CellMoserConvex.generatorIncrement.{0} L f x)))
+                      (U.bondDerivativeSource (HAdd.hAdd.{0, 0, 0} n 1) b f B) →
+                    LE.le.{0}
+                      (HAdd.hAdd.{0, 0, 0} (U.bondHalfPowerSum (HAdd.hAdd.{0, 0, 0} n 1) b f)
+                        (HMul.hMul.{0, 0, 0}
+                          (HMul.hMul.{0, 0, 0}
+                            (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))
+                            (HPow.hPow.{0, 0, 0} β 2))
+                          (U.bondHalfPowerSum n b f)))
+                      (HMul.hMul.{0, 0, 0}
+                        (HMul.hMul.{0, 0, 0}
+                          (HMul.hMul.{0, 0, 0} 8 (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))
+                          (HPow.hPow.{0, 0, 0} β 2))
+                        (U.bondShiftLowerMoment (HAdd.hAdd.{0, 0, 0} n 1) b f))
+'SquareIce.CellGrid.Rect.bondHalfPowerSum_succ_add_four_source_sq_mul_halfPower_le_of_generator' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.CellGrid.Rect.bondHalfPowerSum_succ_add_four_source_sq_mul_halfPower_le : ∀ (U : SquareIce.CellGrid.Rect)
+  (n : ℕ) {b β : ℝ},
+  LT.lt.{0} 0 b →
+    ∀ (f : U.JoinedVertex → ℝ) (B : Prod.{0, 0} Bool U.Edge → ℝ),
+      (∀ (z : Prod.{0, 0} Bool U.Edge), LE.le.{0} (abs.{0} (B z)) β) →
+        Eq.{1}
+            (Neg.neg.{0}
+              (∑ x,
+                HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (U.joinedWeight x)
+                    (SquareIce.CellMoserConvex.phiDeriv (HAdd.hAdd.{0, 0, 0} n 1) b (f x)))
+                  (SquareIce.CellMoserConvex.generatorIncrement.{0} U.joinedGenerator f x)))
+            (U.bondDerivativeSource (HAdd.hAdd.{0, 0, 0} n 1) b f B) →
+          LE.le.{0}
+            (HAdd.hAdd.{0, 0, 0} (U.bondHalfPowerSum (HAdd.hAdd.{0, 0, 0} n 1) b f)
+              (HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))
+                  (HPow.hPow.{0, 0, 0} β 2))
+                (U.bondHalfPowerSum n b f)))
+            (HMul.hMul.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 8 (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))
+                (HPow.hPow.{0, 0, 0} β 2))
+              (U.bondShiftLowerMoment (HAdd.hAdd.{0, 0, 0} n 1) b f))
+'SquareIce.CellGrid.Rect.bondHalfPowerSum_succ_add_four_source_sq_mul_halfPower_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.CellGrid.Rect.orderedDirichletEnergy_joined_halfPower_succ_add_four_source_sq_mul_halfPower_le : ∀
+  (U : SquareIce.CellGrid.Rect) (n : ℕ) {b β : ℝ},
+  LT.lt.{0} 0 b →
+    ∀ (f : U.JoinedVertex → ℝ) (B : Prod.{0, 0} Bool U.Edge → ℝ),
+      (∀ (z : Prod.{0, 0} Bool U.Edge), LE.le.{0} (abs.{0} (B z)) β) →
+        Eq.{1}
+            (Neg.neg.{0}
+              (∑ x,
+                HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (U.joinedWeight x)
+                    (SquareIce.CellMoserConvex.phiDeriv (HAdd.hAdd.{0, 0, 0} n 1) b (f x)))
+                  (SquareIce.CellMoserConvex.generatorIncrement.{0} U.joinedGenerator f x)))
+            (U.bondDerivativeSource (HAdd.hAdd.{0, 0, 0} n 1) b f B) →
+          LE.le.{0}
+            (HAdd.hAdd.{0, 0, 0}
+              (SquareIce.CellGrid.Rect.orderedDirichletEnergy.{0} U.joinedConductance fun x =>
+                HPow.hPow.{0, 0, 0} (SquareIce.CellMoserConvex.shift b (f x)) (HAdd.hAdd.{0, 0, 0} n 1))
+              (HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))
+                  (HPow.hPow.{0, 0, 0} β 2))
+                (SquareIce.CellGrid.Rect.orderedDirichletEnergy.{0} U.joinedConductance fun x =>
+                  HPow.hPow.{0, 0, 0} (SquareIce.CellMoserConvex.shift b (f x)) n)))
+            (HMul.hMul.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 16 (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))
+                (HPow.hPow.{0, 0, 0} β 2))
+              (U.bondShiftLowerMoment (HAdd.hAdd.{0, 0, 0} n 1) b f))
+'SquareIce.CellGrid.Rect.orderedDirichletEnergy_joined_halfPower_succ_add_four_source_sq_mul_halfPower_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
