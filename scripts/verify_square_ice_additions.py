@@ -691,6 +691,14 @@ AUDITS = [
     "SingularSheetRawPhaseDictionaryAudit.lean",
     "CorrectedNaturalJointRawExitStoppedAudit.lean",
     "CorrectedNaturalContinuousOccupationAudit.lean",
+    "CellJoinedBoundaryResidualRowVarianceAudit.lean",
+    "CorrectedNaturalPredictableOccupationAudit.lean",
+    "SixVertexBothWindingIteratedConditioningAudit.lean",
+    "ChangingFieldWhittJumpConditionAudit.lean",
+    "CorrectedNaturalContinuousOccupationVariationAudit.lean",
+    "PhysicalOccupationFittedIncrementAudit.lean",
+    "SingularSheetRawPhaseCutoffTwoAudit.lean",
+    "MassiveResponsePartitionVariationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

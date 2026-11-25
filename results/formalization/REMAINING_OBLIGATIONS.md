@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **852 local modules / 627 registered audits / 781
-aggregate imports / 1,044 artifacts**. The complete combined scan uses only
+Current verified root: **867 local modules / 635 registered audits / 796
+aggregate imports / 1,059 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,6 +21,9 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
+- `WAVE88.md`, six accepted native mechanisms and two separately reviewed late
+  artifacts, with exact conditional, finite and obstruction scopes; the two
+  abandoned directions are not counted as accepted;
 - `WAVE87.md`, seven accepted native mechanisms and one separately reviewed
   continuous-occupation artifact, with exact conditional and bounded scopes,
   following `WAVE86.md` and its seven accepted mechanisms and abandoned
@@ -105,6 +108,14 @@ Reusing them avoids the recurring error of re-proving them under a new name.
 | `CorrectedNaturalJointRawExitStopped` and client | The actual vector is progressive and has arbitrary bounded sampling/stopped martingale/joint optional class DL on the raw joint natural filtration. Its fourth-moment constant is exactly four from the Euclidean sum. Raw exits retain zero-corrector/constant drift reconstruction. |
 | `SixVertexBothWindingConditionalReversal` and client | Fixed-east conditional cylinders have mass 1/2, exact full reversal and conditional covariance 4/9 about conditional means. Horizontal Z6Vn weights and finite vertices are retained; no torus limit follows. |
 | `CorrectedNaturalContinuousOccupation` and client, `TauCetiUniformLimit` (late independently reviewed artifact) | Given explicit prefix reconstruction, supergeometric dilation gives exact summable UniformLimit errors. The selection is strongly adapted and AE continuous, AE identifies the literal occupation at all times, and is a uniform limit of genuine approximants. Not unconditional reconstruction, strong predictability or covariation. |
+| `CorrectedNaturalPredictableOccupation` and client | Given explicit prefix reconstruction, strict-left sampling selects a strongly predictable occupation version on the literal raw filtration with one all-time AE identification and every fixed-time version. No model reconstruction, literal unreconstructed predictability or covariation conclusion. TauCeti PR31917 is used by native re-elaboration, not a foreign OLean. |
+| `CorrectedNaturalContinuousOccupationVariation` and client | The conditional continuous occupation version has common-event initial vanishing, monotonicity, local finite variation, exact interval variation and energy-cap increments, preserving fixed-time and uniform-approximation clauses. No unconditional literal regularity or product compensation follows. |
+| `SixVertexBothWindingIteratedConditioning` and client | Arbitrary three-height observables decompose into actual east ±1 fibre integrals and mass-weighted conditional expectations, including globally centred and literal horizontal-Z6Vn forms. A nonlinear client has value 2. No product law, asymptotic covariance or torus-limit result. |
+| `CellJoinedBoundaryResidualRowVariance` and client | The actual exponent-one left defect is squared mean excess plus nonnegative row variance. Positive translation gives exact quadratic residual growth with unchanged source/bound; both actual normalized and full residual are unbounded over that family. Not smallness of the separate physical changing-cell residual or Moser iteration. |
+| `MassiveResponsePartitionVariation` and audit client | Arbitrary positive nonincreasing mass partitions yield finite/infinite lower-mass-square weighted source and trace variation bounds, without a dyadic ratio restriction. No monotonicity, small-mass limit or logarithmic asymptotic follows. |
+| `ChangingFieldWhittJumpCondition` and client | Integer-horizon annealed summability gives the literal Whitt process-jump condition and one common AE all-positive-real-horizon path-tail event. The strict-left squared real-path formulation is exactly equivalent. This is no tightness/FCLT/bracket conclusion and retains genuine jumps. |
+| `PhysicalOccupationFittedIncrement` and client (late coordinator-reviewed artifact) | A stratified test-set restriction yields the exact joint-natural fitted conditional increment of any strongly adapted fixed-time occupation version. The full current/unfinished defect still occurs at both endpoints, including initial U_0-|M_1|^2. Not an O-alone compensator or negligible-defect theorem; the abandoned direction is not counted as accepted. |
+| `SingularSheetRawPhaseCutoffTwo` and client (late coordinator-reviewed artifact) | Exact cutoff-two translations and even/odd L±S dictionaries give norm-square difference 4 Re<L,S>. The period-six physical client has norm squares 6 and 2/3, refuting universal cutoff-one compatibility at cutoff two. This finite counterexample is not untruncated approximation or general transference. |
 | `ContinuousCorrectedCountablePathMaxFourth` | The refined real iSup equals the actual corrected-path maximum over every t≤T and has the same terminal fourth budget with no cardinal factor, including T=0. No all-time maximum or tightness follows. |
 | `NaturalPhysicalOccupationCandidate` | The actual diagonal physical occupation has exact continuous monotone local variation and energy-cap increment bounds; realPathMaxJump=0 on every fibre. It does not prove strong predictability or the product-minus-occupation martingale property. |
 | `CellJoinedBoundaryResidualRecursion` | Common nonzero boundary defects have left-anchor and successor recurrences retaining the 128 coefficient and 2A boundary residual. Residual smallness, physical minimizing pairs and full Moser/statistical iteration remain open. |

@@ -953,3 +953,42 @@ See [WAVE87.md](WAVE87.md), [`BUILD_852.log`](BUILD_852.log) and
 logs and the UniformLimit adaptation receipt are included. The principal
 moment, QIP, physical statistics, nonzero-corrector visibility, small-mass
 logarithmic response and normalized bracket remain open.
+
+**Status correction after Wave 88.** Six accepted `smww07g7o` directions and
+two separately reviewed late artifacts are integrated in **15 source modules /
+8 new audits**, leaving **867 modules / 635 audits / 796 aggregate imports**,
+**1,190 integrated probes**, **10,957 permitted axiom-report groups** and
+**1,059 artifacts**. Directions C and D were abandoned and are not counted as
+accepted solutions; their late modules were independently replayed and are
+labelled accordingly. The six accepted directions contribute 54 direct and
+integrated probes. Late artifacts C/D add eight and 47, for **109 new direct
+and 109 new integrated probes**.
+
+Explicit prefix reconstruction now gives a strongly predictable occupation
+version on the literal raw filtration, plus a continuous finite-variation
+version with exact interval variation and energy-cap bounds. Neither discharges
+reconstruction or proves unconditional predictability. An iterated finite
+both-winding conditioning tower, arbitrary-positive-partition weighted response
+variation bounds, all-real-horizon Whitt process-jump inputs and actual
+fixed-cell residual mean/variance decomposition are also established. Their
+finite and conditional scopes do not supply model-level statistics, tightness,
+a bracket or small-mass asymptotics.
+
+Late C retains the complete current/residue correction in its fitted
+conditional increment; it is not an `O`-alone compensator. Late D gives the
+exact cutoff-two sector dictionary and a period-six counterexample to the
+cutoff-one universal norm compatibility, with norm squares `6` and `2/3`. Its
+private audit contains **47 declarations**, not the 38 initially written in a
+provisional handoff. The corrected environment/replay and all 47 permitted-only
+reports were checked before root integration.
+
+Every accepted reproducer was independently rerun. The cutoff-two late source,
+client, direct and full-root aggregate freshly elaborated in the corrected
+overlay. All eight new direct audits and the complete integrated audit passed,
+with 1,299 permitted report groups across those two forms. The canonical
+cache-assisted build and all 635 registered audits are verified by
+[`BUILD_867.log`](BUILD_867.log) and [`verification/run-867.log`](verification/run-867.log).
+The source/audit and log hashes are under `verification/`, with the complete
+targeted receipt and cutoff-two linter patch retained. Prefix reconstruction,
+conditional negligibility, normalized covariation, physical statistics, the
+QIP/FCLT/J1 assembly and both faithful principal targets remain open.
