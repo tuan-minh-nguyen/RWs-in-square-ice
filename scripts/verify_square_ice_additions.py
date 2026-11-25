@@ -699,6 +699,14 @@ AUDITS = [
     "PhysicalOccupationFittedIncrementAudit.lean",
     "SingularSheetRawPhaseCutoffTwoAudit.lean",
     "MassiveResponsePartitionVariationAudit.lean",
+    "CorrectedNaturalFittedCompensatedSquareAudit.lean",
+    "MassiveResponsePartitionCauchyTailsAudit.lean",
+    "SingularSheetRawPhaseCutoffTwoEnergyAudit.lean",
+    "SixVertexBothWindingConditionalCovarianceAudit.lean",
+    "ChangingFieldWhittBoundedHorizonAudit.lean",
+    "CellJoinedBoundaryResidualOscillationAudit.lean",
+    "CellJoinedBooleanFoldAudit.lean",
+    "RaySpinkaAdaptiveExteriorConditionalAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

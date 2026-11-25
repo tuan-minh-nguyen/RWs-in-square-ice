@@ -1,0 +1,153 @@
+SquareIce.CellGrid.Rect.joinedLeftRowOscillation : (U : SquareIce.CellGrid.Rect) → ℝ → (U.JoinedVertex → ℝ) → ℝ
+SquareIce.CellGrid.Rect.joinedLeftRowOscillation_eq_two_n_sq_mul_leftRowVariance : ∀ (U : SquareIce.CellGrid.Rect)
+  (b : ℝ) (f : U.JoinedVertex → ℝ), U.joinedLeftRowOscillation b f = 2 * ↑U.n ^ 2 * U.joinedLeftRowVariance b f
+SquareIce.CellGrid.Rect.joinedLeftRowVariance_eq_inv_two_n_sq_mul_oscillation : ∀ (U : SquareIce.CellGrid.Rect) (b : ℝ)
+  (f : U.JoinedVertex → ℝ), U.joinedLeftRowVariance b f = (2 * ↑U.n ^ 2)⁻¹ * U.joinedLeftRowOscillation b f
+SquareIce.CellGrid.Rect.coordWeight_pair_shift_sub_sq_le_two_n_sq_mul_leftRowVariance : ∀ (U : SquareIce.CellGrid.Rect)
+  (b : ℝ) (f : U.JoinedVertex → ℝ) (j k : Fin (U.n + 1)),
+  SquareIce.CellGrid.Rect.coordWeight U.n j * SquareIce.CellGrid.Rect.coordWeight U.n k *
+      (SquareIce.CellMoserConvex.shift b (f (Sum.inl (0, j))) -
+          SquareIce.CellMoserConvex.shift b (f (Sum.inl (0, k)))) ^
+        2 ≤
+    2 * ↑U.n ^ 2 * U.joinedLeftRowVariance b f
+SquareIce.CellGrid.Rect.coordWeight_pair_shift_sub_sq_le_two_n_sq_mul_normalizedDefect_one : ∀
+  (U : SquareIce.CellGrid.Rect) (b : ℝ) (f : U.JoinedVertex → ℝ) (j k : Fin (U.n + 1)),
+  SquareIce.CellGrid.Rect.coordWeight U.n j * SquareIce.CellGrid.Rect.coordWeight U.n k *
+      (SquareIce.CellMoserConvex.shift b (f (Sum.inl (0, j))) -
+          SquareIce.CellMoserConvex.shift b (f (Sum.inl (0, k)))) ^
+        2 ≤
+    2 * ↑U.n ^ 2 * U.joinedNormalizedLeftRowMoment fun x => SquareIce.CellGrid.Rect.shiftPowerDefect 1 b (f x)
+SquareIce.CellGrid.Rect.joinedLeftRowVariance_pos_of_shift_ne : ∀ (U : SquareIce.CellGrid.Rect) (b : ℝ)
+  (f : U.JoinedVertex → ℝ) (j k : Fin (U.n + 1)),
+  SquareIce.CellMoserConvex.shift b (f (Sum.inl (0, j))) ≠ SquareIce.CellMoserConvex.shift b (f (Sum.inl (0, k))) →
+    0 < U.joinedLeftRowVariance b f
+SquareIce.CellGrid.Rect.joinedLeftRowVariance_eq_zero_iff_forall_shift_eq_mean : ∀ (U : SquareIce.CellGrid.Rect) (b : ℝ)
+  (f : U.JoinedVertex → ℝ),
+  U.joinedLeftRowVariance b f = 0 ↔
+    ∀ (j : Fin (U.n + 1)),
+      SquareIce.CellMoserConvex.shift b (f (Sum.inl (0, j))) = U.joinedNormalizedLeftRowShiftMoment 1 b f
+SquareIce.CellGrid.Rect.joinedNormalizedLeftRowMoment_shiftPowerDefect_one_pos_of_shift_ne : ∀
+  (U : SquareIce.CellGrid.Rect) (b : ℝ) (f : U.JoinedVertex → ℝ) (j k : Fin (U.n + 1)),
+  SquareIce.CellMoserConvex.shift b (f (Sum.inl (0, j))) ≠ SquareIce.CellMoserConvex.shift b (f (Sum.inl (0, k))) →
+    0 < U.joinedNormalizedLeftRowMoment fun x => SquareIce.CellGrid.Rect.shiftPowerDefect 1 b (f x)
+SquareIce.CellGrid.Rect.joinedNormalizedLeftRowMoment_shiftPowerDefect_one_eq_zero_iff : ∀ (U : SquareIce.CellGrid.Rect)
+  (b : ℝ) (f : U.JoinedVertex → ℝ),
+  (U.joinedNormalizedLeftRowMoment fun x => SquareIce.CellGrid.Rect.shiftPowerDefect 1 b (f x)) = 0 ↔
+    ∀ (j : Fin (U.n + 1)), SquareIce.CellMoserConvex.shift b (f (Sum.inl (0, j))) = b
+SquareIce.CellGrid.Rect.joinedNormalizedLeftRowMoment_shiftPowerDefect_one_eq_meanExcess_sq_add_oscillation : ∀
+  (U : SquareIce.CellGrid.Rect) (b : ℝ) (f : U.JoinedVertex → ℝ),
+  (U.joinedNormalizedLeftRowMoment fun x => SquareIce.CellGrid.Rect.shiftPowerDefect 1 b (f x)) =
+    (U.joinedNormalizedLeftRowShiftMoment 1 b f - b) ^ 2 + (2 * ↑U.n ^ 2)⁻¹ * U.joinedLeftRowOscillation b f
+SquareIce.CellGrid.Rect.joinedShiftPowerMoment_two_add_predecessorEnergy_le_vertexMoment_add_meanExcess_sq_add_oscillation : ∀
+  (U : SquareIce.CellGrid.Rect) {b β : ℝ},
+  0 < b →
+    ∀ (f : U.JoinedVertex → ℝ) (B : Bool × U.Edge → ℝ),
+      (∀ (z : Bool × U.Edge), |B z| ≤ β) →
+        -∑ x,
+                U.joinedWeight x * SquareIce.CellMoserConvex.phiDeriv 1 b (f x) *
+                  SquareIce.CellMoserConvex.generatorIncrement U.joinedGenerator f x =
+            U.bondDerivativeSource 1 b f B →
+          (U.joinedShiftPowerMoment 2 b f +
+              2 * ↑U.m ^ 2 * β ^ 2 *
+                SquareIce.CellGrid.Rect.orderedDirichletEnergy U.joinedConductance fun x =>
+                  SquareIce.CellMoserConvex.shift b (f x) ^ 0) ≤
+            2 * b * U.joinedShiftPowerMoment 1 b f - 2 * U.area * b ^ 2 +
+                128 * ↑U.m ^ 2 * β ^ 2 * U.joinedShiftPowerMoment 0 b f +
+              4 * U.area *
+                ((U.joinedNormalizedLeftRowShiftMoment 1 b f - b) ^ 2 +
+                  (2 * ↑U.n ^ 2)⁻¹ * U.joinedLeftRowOscillation b f)
+SquareIce.CellGrid.Rect.rect22_oscVerticalPair_rowOscillation : SquareIce.CellGrid.Rect.rect22.joinedLeftRowOscillation
+    1 (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30) =
+  4
+SquareIce.CellGrid.Rect.rect22_oscVerticalPair_normalizedResidual_pos : 0 <
+  SquareIce.CellGrid.Rect.rect22.joinedNormalizedLeftRowMoment fun x =>
+    SquareIce.CellGrid.Rect.shiftPowerDefect 1 1
+      (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30 x)
+SquareIce.CellGrid.Rect.rect22_oscVerticalPair_outerPair_le_actualResidual : 1 ≤
+  8 *
+    SquareIce.CellGrid.Rect.rect22.joinedNormalizedLeftRowMoment fun x =>
+      SquareIce.CellGrid.Rect.shiftPowerDefect 1 1
+        (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30 x)
+SquareIce.CellGrid.Rect.rect22_zeroField_normalizedResidual_eq_zero : (SquareIce.CellGrid.Rect.rect22.joinedNormalizedLeftRowMoment
+    fun x => SquareIce.CellGrid.Rect.shiftPowerDefect 1 1 (0 x)) =
+  0
+SquareIce.CellGrid.Rect.rect22_oscVerticalPair_joinedGenerator_source : -∑ x,
+      SquareIce.CellGrid.Rect.rect22.joinedWeight x *
+          SquareIce.CellMoserConvex.phiDeriv 1 1
+            (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30 x) *
+        SquareIce.CellMoserConvex.generatorIncrement SquareIce.CellGrid.Rect.rect22.joinedGenerator
+          (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30) x =
+  SquareIce.CellGrid.Rect.rect22.bondDerivativeSource 1 1
+    (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30)
+    (SquareIce.CellGrid.Rect.oscVerticalSource✝ SquareIce.CellGrid.Rect.rect22 30)
+SquareIce.CellGrid.Rect.rect22_oscVerticalPair_meanExcess_oscillation_recurrence : (SquareIce.CellGrid.Rect.rect22.joinedShiftPowerMoment
+      2 1 (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30) +
+    2 * ↑SquareIce.CellGrid.Rect.rect22.m ^ 2 * 1 ^ 2 *
+      SquareIce.CellGrid.Rect.orderedDirichletEnergy SquareIce.CellGrid.Rect.rect22.joinedConductance fun x =>
+        SquareIce.CellMoserConvex.shift 1
+            (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30 x) ^
+          0) ≤
+  2 * 1 *
+          SquareIce.CellGrid.Rect.rect22.joinedShiftPowerMoment 1 1
+            (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30) -
+        2 * SquareIce.CellGrid.Rect.rect22.area * 1 ^ 2 +
+      128 * ↑SquareIce.CellGrid.Rect.rect22.m ^ 2 * 1 ^ 2 *
+        SquareIce.CellGrid.Rect.rect22.joinedShiftPowerMoment 0 1
+          (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30) +
+    4 * SquareIce.CellGrid.Rect.rect22.area *
+      ((SquareIce.CellGrid.Rect.rect22.joinedNormalizedLeftRowShiftMoment 1 1
+              (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30) -
+            1) ^
+          2 +
+        (2 * ↑SquareIce.CellGrid.Rect.rect22.n ^ 2)⁻¹ *
+          SquareIce.CellGrid.Rect.rect22.joinedLeftRowOscillation 1
+            (SquareIce.CellGrid.Rect.oscVerticalPair✝ SquareIce.CellGrid.Rect.rect22 30))
+'SquareIce.CellGrid.Rect.joinedLeftRowOscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.CellGrid.Rect.joinedLeftRowOscillation_eq_two_n_sq_mul_leftRowVariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.joinedLeftRowVariance_eq_inv_two_n_sq_mul_oscillation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.coordWeight_pair_shift_sub_sq_le_two_n_sq_mul_leftRowVariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.coordWeight_pair_shift_sub_sq_le_two_n_sq_mul_normalizedDefect_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.joinedLeftRowVariance_pos_of_shift_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.joinedLeftRowVariance_eq_zero_iff_forall_shift_eq_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.joinedNormalizedLeftRowMoment_shiftPowerDefect_one_pos_of_shift_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.joinedNormalizedLeftRowMoment_shiftPowerDefect_one_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.joinedNormalizedLeftRowMoment_shiftPowerDefect_one_eq_meanExcess_sq_add_oscillation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.joinedShiftPowerMoment_two_add_predecessorEnergy_le_vertexMoment_add_meanExcess_sq_add_oscillation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.rect22_oscVerticalPair_rowOscillation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.rect22_oscVerticalPair_normalizedResidual_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.rect22_oscVerticalPair_outerPair_le_actualResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.rect22_zeroField_normalizedResidual_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.rect22_oscVerticalPair_joinedGenerator_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.CellGrid.Rect.rect22_oscVerticalPair_meanExcess_oscillation_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

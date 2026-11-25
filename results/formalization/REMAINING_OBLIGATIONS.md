@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **867 local modules / 635 registered audits / 796
-aggregate imports / 1,059 artifacts**. The complete combined scan uses only
+Current verified root: **883 local modules / 643 registered audits / 812
+aggregate imports / 1,075 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,6 +21,9 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
+- `WAVE89.md`, six accepted native mechanisms and two coordinator-reviewed
+  late artifacts; the joint-natural compensated square is still defect-filled,
+  and the two late finite coupling/fold mechanisms do not complete the full model;
 - `WAVE88.md`, six accepted native mechanisms and two separately reviewed late
   artifacts, with exact conditional, finite and obstruction scopes; the two
   abandoned directions are not counted as accepted;
@@ -716,3 +719,16 @@ For public reuse read *proof bodies*, not advertised repository completion.
 assumptions from those whose hypotheses are incompatible. Every "reuse"
 statement is inspection-only unless a native proof has actually compiled under
 the pinned Lean 4.33.1 environment and has a fresh axiom report.
+
+### Wave 89 closed finite mechanisms and their boundaries
+
+| New native fragment | Exact scope; still no principal target |
+|---|---|
+| `CorrectedNaturalFittedCompensatedSquare` and client | Square-minus-occupation-minus-projected-current/unfinished-correction is a genuine joint-natural martingale. No O-alone compensator, projected-defect predictability, optional-K class DL or normalized covariation follows. Prefix reconstruction is still input. |
+| `MassiveResponsePartitionCauchyTails` and client | Mixed lower–upper response weight gives arbitrary partition budgets and summable signed variation. Cauchy tails decay because the weighted series is summable, with no m→0 premise. Not an unweighted, mass-zero or logarithmic response theorem. |
+| `SingularSheetRawPhaseCutoffTwoEnergy` and client | Exact complementary control vectors give the cutoff-two energy identity and uniform joint pair budget, with nonzero control on period six. No higher-cutoff compatibility, approximation or transference claim. |
+| `SixVertexBothWindingConditionalCovariance` and client | Arbitrary pairs have exact within/between east-fibre conditional covariance, exact factor one quarter and nonempty conditional centring. No independence, torus-limit, asymptotic covariance or spatial sign law results. |
+| `ChangingFieldWhittBoundedHorizon` and client | Every bounded positive horizon sequence has its shifted jump tails; jump maxima and squares converge uniformly on each Ioc 0 q. The raw corrector and nonzero arrow client remain finite bounded assertions, not changing-cell control/tightness/FCLT. |
+| `CellJoinedBoundaryResidualOscillation` and client | Ordered pairs give residual lower bounds and exact zero/strict-positivity criteria. Coefficient 128, predecessor energy and literal sources stay in the recurrence. No residual smallness or Moser claim follows. |
+| `CellJoinedBooleanFold` and client (late independently reviewed artifact) | Boolean folding makes only the half-difference zero at common boundary; the mean retains arbitrary boundary data and all duplicated bonds. Finite normalized weighted Poincare bounds do not complete the external cube Sobolev transport or Moser iteration. |
+| `RaySpinkaAdaptiveExteriorConditional` and client (late independently reviewed/repaired artifact) | The realized adaptive summary disintegrates as the exact extension fibre of mass E/N, preserving the second law and arbitrary test products. This does not prove spatial independence within one colouring, global nested coupling or separated-region mixing. |

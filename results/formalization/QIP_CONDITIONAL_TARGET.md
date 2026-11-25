@@ -485,3 +485,24 @@ fourth-jump Basel tail is conditional on the actual (still unsupplied) sharp
 cell-moment, radius and scale comparisons. Raw exits stop in the two discrete
 skeleton filtrations, not in real time. The verified reference is **810 modules,
 604 audits, 739 imports** in `BUILD_810.log` and `verification/run-810.log`.
+
+## Wave 89 boundary update
+
+The joint-natural square now has a genuine martingale after compensating by
+occupation and the full projected current/unfinished correction. This closes a
+bounded compensation gap but does not establish defect-negligibility, a
+predictable normalized bracket or normalized limit. Prefix reconstruction and
+the final Whitt/FCLT/tightness assembly remain open.
+
+Positive nonincreasing partitions have mixed-endpoint weighted response budgets,
+actual signed-series limits and decaying shifted tails. Those do not prove
+unweighted response convergence, mass-zero asymptotics or the physical small-mass
+response. Bounded positive horizons have new varying-sequence and uniform jump
+control, but no Aldous/tightness/corrector-removal conclusion follows.
+
+Finite conditional covariance, pair oscillation, weighted Boolean folding and
+adaptive-summary fibre disintegration are exact mechanisms. They do not supply
+the required Gibbs/sign model, separated-region mixing, changing-cell Moser
+statistics or full Sobolev transport. The two mechanisms G/H remain late,
+separately reviewed artifacts rather than accepted directions. Literal `qip`,
+conditional QIP and `MainMomentStatement` remain open.

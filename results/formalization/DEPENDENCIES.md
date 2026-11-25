@@ -992,3 +992,45 @@ The source/audit and log hashes are under `verification/`, with the complete
 targeted receipt and cutoff-two linter patch retained. Prefix reconstruction,
 conditional negligibility, normalized covariation, physical statistics, the
 QIP/FCLT/J1 assembly and both faithful principal targets remain open.
+
+**Status correction after Wave 89.** Six accepted `smww1uxum` directions and
+two separately reviewed late artifacts are integrated in **16 root modules and
+8 audits**, leaving **883 modules / 643 audits / 812 aggregate imports**,
+**1,357 integrated probes**, **11,291 permitted axiom-report groups** and
+**1,075 artifacts**. Accepted A–F contribute 112 direct and integrated probes.
+Late H/G add 28 and 27 respectively. Neither abandoned direction is counted
+as accepted.
+
+The new compensated square genuinely is a joint-natural martingale after
+subtracting occupation and the complete conditional projection of
+current/unfinished correction. This is stronger than a conditional increment
+identity but is still not an occupation-only bracket or a negligible-defect
+claim. Mixed lower–upper mass weights, Cauchy partial sums and shifted tail
+consequence bounds improve finite response control without inferring mass-zero
+continuity or logarithmic small-mass rates. The finite cutoff-two control vector
+gives an exact three-term energy and joint pair budget. Arbitrary-pair finite
+conditional covariance now splits within and between east fibre contributions;
+one client is purely between-fibre, preventing accidental product-law narration.
+
+Bounded varying and uniformly bounded positive horizons now carry literal Whitt
+path-jump tails, while actual nonconstant arrow behavior and nonzero raw-walk
+and corrector contributions are retained. Fixed-cell ordered-pair oscillation
+implies strict positivity and sharp zero criteria, with all coefficient-128
+source-recursion data retained.
+
+Late H supplies arbitrary-common-boundary Boolean fold moments and normalized
+Poincare inequalities with all duplicated bonds present. Late G gives exact
+adaptive-summary extension-fibre disintegration with normalized factorization
+and a nonempty three-valued diamond client. G's original abandoned file did
+not reproduce. Only its invalid `omit [Fintype K] in` command was removed
+before independent coordinator replay succeeded; the failure, retained source
+patch and late/non-accepted status are explicit. There is no promoted spatial
+mixing or global Sobolev/physical Moser conclusion.
+
+Every member reproducer was independently rerun; both late packages were
+separately checked. All eight new direct audits, the complete integrated audit
+and the full registered gate passed, with 1,524 permitted groups across the new
+direct/integrated test forms and 11,291 in the complete report. Authoritative
+logs are [`BUILD_883.log`](BUILD_883.log) and
+[`verification/run-883.log`](verification/run-883.log), with hashes in
+`verification/`. `WAVE89.md` preserves the exact remaining obligations.

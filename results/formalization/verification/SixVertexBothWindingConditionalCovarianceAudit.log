@@ -1,0 +1,171 @@
+twoTorusHeightObservable : (ℤ → ℤ → ℤ → ℝ) → ZeroWindingEnvironment 2 → ℝ
+twoTorusHeightExpectation : (ℤ → ℤ → ℤ → ℝ) → ℝ
+twoTorusEastConditionalMean : ℤ → (ℤ → ℤ → ℤ → ℝ) → ℝ
+twoTorusEastConditionalCovariance : ℤ → (ℤ → ℤ → ℤ → ℝ) → (ℤ → ℤ → ℤ → ℝ) → ℝ
+integral_twoTorusCenteredHeightPair_eq_within_add_between : ∀ (F G : ℤ → ℤ → ℤ → ℝ),
+  ∫ (ω : ZeroWindingEnvironment 2),
+      (twoTorusHeightObservable F ω - twoTorusHeightExpectation F) *
+        (twoTorusHeightObservable G ω - twoTorusHeightExpectation G) ∂zeroWindingMeasure 2 =
+    1 / 2 * twoTorusEastConditionalCovariance 1 F G + 1 / 2 * twoTorusEastConditionalCovariance (-1) F G +
+        1 / 2 * (twoTorusEastConditionalMean 1 F - twoTorusHeightExpectation F) *
+          (twoTorusEastConditionalMean 1 G - twoTorusHeightExpectation G) +
+      1 / 2 * (twoTorusEastConditionalMean (-1) F - twoTorusHeightExpectation F) *
+        (twoTorusEastConditionalMean (-1) G - twoTorusHeightExpectation G)
+integral_twoTorusCenteredHeightPair_eq_within_add_meanDifference : ∀ (F G : ℤ → ℤ → ℤ → ℝ),
+  ∫ (ω : ZeroWindingEnvironment 2),
+      (twoTorusHeightObservable F ω - twoTorusHeightExpectation F) *
+        (twoTorusHeightObservable G ω - twoTorusHeightExpectation G) ∂zeroWindingMeasure 2 =
+    1 / 2 * twoTorusEastConditionalCovariance 1 F G + 1 / 2 * twoTorusEastConditionalCovariance (-1) F G +
+      1 / 4 * (twoTorusEastConditionalMean 1 F - twoTorusEastConditionalMean (-1) F) *
+        (twoTorusEastConditionalMean 1 G - twoTorusEastConditionalMean (-1) G)
+twoTorusEastConditionalCentered_mean : ∀ (a : ℤ),
+  a = 1 ∨ a = -1 →
+    ∀ (F : ℤ → ℤ → ℤ → ℝ), (twoTorusEastFibreExpectation a fun c d => F a c d - twoTorusEastConditionalMean a F) = 0
+twoTorusEastTest : ℤ → ℤ → ℤ → ℝ
+twoTorusNorthTest : ℤ → ℤ → ℤ → ℝ
+twoTorusDiagonalTest : ℤ → ℤ → ℤ → ℝ
+twoTorusHorizontalHeightObservable : (ℤ → ℤ → ℤ → ℝ) → SquareIce.Environment.Torus.IceEnvironment 2 → ℝ
+twoTorusHorizontalHeightExpectation : (ℤ → ℤ → ℤ → ℝ) → ℝ
+twoTorusEastHorizontalConditionalMean : ℤ → (ℤ → ℤ → ℤ → ℝ) → ℝ
+twoTorusEastHorizontalConditionalCovariance : ℤ → (ℤ → ℤ → ℤ → ℝ) → (ℤ → ℤ → ℤ → ℝ) → ℝ
+twoTorusHorizontalCenteredHeightPair_eq_within_add_meanDifference : ∀ (F G : ℤ → ℤ → ℤ → ℝ),
+  (twoTorusHorizontalExpectation fun x =>
+      (twoTorusHorizontalHeightObservable F x - twoTorusHorizontalHeightExpectation F) *
+        (twoTorusHorizontalHeightObservable G x - twoTorusHorizontalHeightExpectation G)) =
+    1 / 2 * twoTorusEastHorizontalConditionalCovariance 1 F G +
+        1 / 2 * twoTorusEastHorizontalConditionalCovariance (-1) F G +
+      1 / 4 * (twoTorusEastHorizontalConditionalMean 1 F - twoTorusEastHorizontalConditionalMean (-1) F) *
+        (twoTorusEastHorizontalConditionalMean 1 G - twoTorusEastHorizontalConditionalMean (-1) G)
+twoTorusHeightExpectation_eastTest : twoTorusHeightExpectation twoTorusEastTest = 0
+twoTorusHeightExpectation_northTest : twoTorusHeightExpectation twoTorusNorthTest = 0
+twoTorusHeightExpectation_diagonalTest : twoTorusHeightExpectation twoTorusDiagonalTest = 0
+twoTorusEastConditionalMean_eastTest_one : twoTorusEastConditionalMean 1 twoTorusEastTest = 1
+twoTorusEastConditionalMean_eastTest_neg_one : twoTorusEastConditionalMean (-1) twoTorusEastTest = -1
+twoTorusEastConditionalMean_northTest_one : twoTorusEastConditionalMean 1 twoTorusNorthTest = 1 / 3
+twoTorusEastConditionalMean_northTest_neg_one : twoTorusEastConditionalMean (-1) twoTorusNorthTest = -1 / 3
+twoTorusEastConditionalMean_diagonalTest_one : twoTorusEastConditionalMean 1 twoTorusDiagonalTest = 2 / 3
+twoTorusEastConditionalMean_diagonalTest_neg_one : twoTorusEastConditionalMean (-1) twoTorusDiagonalTest = -2 / 3
+twoTorusEastConditionalCovariance_eastNorth_one : twoTorusEastConditionalCovariance 1 twoTorusEastTest
+    twoTorusNorthTest =
+  0
+twoTorusEastConditionalCovariance_eastNorth_neg_one : twoTorusEastConditionalCovariance (-1) twoTorusEastTest
+    twoTorusNorthTest =
+  0
+twoTorusEastConditionalCovariance_northDiagonal_one : twoTorusEastConditionalCovariance 1 twoTorusNorthTest
+    twoTorusDiagonalTest =
+  4 / 9
+twoTorusEastConditionalCovariance_northDiagonal_neg_one : twoTorusEastConditionalCovariance (-1) twoTorusNorthTest
+    twoTorusDiagonalTest =
+  4 / 9
+twoTorusNorthDiagonal_withinContribution : 1 / 2 *
+      twoTorusEastConditionalCovariance 1 twoTorusNorthTest twoTorusDiagonalTest +
+    1 / 2 * twoTorusEastConditionalCovariance (-1) twoTorusNorthTest twoTorusDiagonalTest =
+  4 / 9
+twoTorusNorthDiagonal_betweenContribution : 1 / 4 *
+      (twoTorusEastConditionalMean 1 twoTorusNorthTest - twoTorusEastConditionalMean (-1) twoTorusNorthTest) *
+    (twoTorusEastConditionalMean 1 twoTorusDiagonalTest - twoTorusEastConditionalMean (-1) twoTorusDiagonalTest) =
+  2 / 9
+twoTorusNorthDiagonal_totalCovariance_decomposed : ∫ (ω : ZeroWindingEnvironment 2),
+    (twoTorusHeightObservable twoTorusNorthTest ω - twoTorusHeightExpectation twoTorusNorthTest) *
+      (twoTorusHeightObservable twoTorusDiagonalTest ω -
+        twoTorusHeightExpectation twoTorusDiagonalTest) ∂zeroWindingMeasure 2 =
+  4 / 9 + 2 / 9
+twoTorusEastNorth_withinContribution : 1 / 2 * twoTorusEastConditionalCovariance 1 twoTorusEastTest twoTorusNorthTest +
+    1 / 2 * twoTorusEastConditionalCovariance (-1) twoTorusEastTest twoTorusNorthTest =
+  0
+twoTorusEastNorth_betweenContribution : 1 / 4 *
+      (twoTorusEastConditionalMean 1 twoTorusEastTest - twoTorusEastConditionalMean (-1) twoTorusEastTest) *
+    (twoTorusEastConditionalMean 1 twoTorusNorthTest - twoTorusEastConditionalMean (-1) twoTorusNorthTest) =
+  1 / 3
+twoTorusEastNorth_totalCovariance_decomposed : ∫ (ω : ZeroWindingEnvironment 2),
+    (twoTorusHeightObservable twoTorusEastTest ω - twoTorusHeightExpectation twoTorusEastTest) *
+      (twoTorusHeightObservable twoTorusNorthTest ω -
+        twoTorusHeightExpectation twoTorusNorthTest) ∂zeroWindingMeasure 2 =
+  0 + 1 / 3
+twoTorusHorizontalNorthDiagonal_totalCovariance_decomposed : (twoTorusHorizontalExpectation fun x =>
+    (twoTorusHorizontalHeightObservable twoTorusNorthTest x - twoTorusHorizontalHeightExpectation twoTorusNorthTest) *
+      (twoTorusHorizontalHeightObservable twoTorusDiagonalTest x -
+        twoTorusHorizontalHeightExpectation twoTorusDiagonalTest)) =
+  2 / 3
+twoTorusHorizontalNorthDiagonal_rawWeighted_covariance : ∫ (ω : HorizontalZeroWindingEnvironment 2),
+    bothWindingHorizontalWeight 2 ω *
+      ((twoTorusNorthHeight ↑ω - twoTorusHorizontalHeightExpectation twoTorusNorthTest) *
+        (twoTorusDiagonalHeight ↑ω -
+          twoTorusHorizontalHeightExpectation twoTorusDiagonalTest)) ∂horizontalZeroWindingMeasure 2 =
+  2 / 3
+'SquareIce.TorusLimit.twoTorusHeightObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusHeightExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.integral_twoTorusCenteredHeightPair_eq_within_add_between' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.integral_twoTorusCenteredHeightPair_eq_within_add_meanDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalCentered_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusNorthTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusDiagonalTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusHorizontalHeightObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusHorizontalHeightExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastHorizontalConditionalMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastHorizontalConditionalCovariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusHorizontalCenteredHeightPair_eq_within_add_meanDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusHeightExpectation_eastTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusHeightExpectation_northTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusHeightExpectation_diagonalTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalMean_eastTest_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalMean_eastTest_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalMean_northTest_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalMean_northTest_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalMean_diagonalTest_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalMean_diagonalTest_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalCovariance_eastNorth_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalCovariance_eastNorth_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalCovariance_northDiagonal_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastConditionalCovariance_northDiagonal_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusNorthDiagonal_withinContribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusNorthDiagonal_betweenContribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusNorthDiagonal_totalCovariance_decomposed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastNorth_withinContribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastNorth_betweenContribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.twoTorusEastNorth_totalCovariance_decomposed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusHorizontalNorthDiagonal_totalCovariance_decomposed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorusHorizontalNorthDiagonal_rawWeighted_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

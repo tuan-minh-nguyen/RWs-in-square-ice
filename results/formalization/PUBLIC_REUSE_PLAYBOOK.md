@@ -9,8 +9,8 @@ and does not replace, [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md),
 which gives the native work orders and [PUBLIC_REUSE_RECEIPTS.md](PUBLIC_REUSE_RECEIPTS.md),
 which gives immutable versions, licences, toolchains and selected source hashes.
 
-The current verified native scope is **785 modules / 581 audits / 714 aggregate
-imports / 977 artifacts**, with only `propext`, `Classical.choice` and
+The current verified native scope is **883 modules / 643 audits / 812 aggregate
+imports / 1,075 artifacts**, with only `propext`, `Classical.choice` and
 `Quot.sound` in the complete audit. The principal moment target, literal `qip`
 and the proposed conditional `CitedExternalInputs → qip` remain open. A
 successful source reproduction or a research direction marked accepted is not
