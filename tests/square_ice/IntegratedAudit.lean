@@ -9496,3 +9496,167 @@ open scoped BigOperators ENNReal
 
 #check @SquareIce.FullPlaneWalk.QuenchedJ1.zeroTime_manuscriptSpatialScale_client
 #print axioms SquareIce.FullPlaneWalk.QuenchedJ1.zeroTime_manuscriptSpatialScale_client
+
+-- Registered from ShiftedRawFutureAudit.lean
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.choiceSuffix
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.choiceSuffix
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.choiceSuffix_apply
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.choiceSuffix_apply
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.measurable_choiceSuffix
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.measurable_choiceSuffix
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.choiceSuffix_zero
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.choiceSuffix_zero
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.displacement_add_sub_eq_displacement_suffix
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.displacement_add_sub_eq_displacement_suffix
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.rawRelativeFutureOfSuffix
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.rawRelativeFutureOfSuffix
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.measurable_rawRelativeFutureOfSuffix
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.measurable_rawRelativeFutureOfSuffix
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.rawRelativeFutureOfFull_eq_rawRelativeFutureOfSuffix
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.rawRelativeFutureOfFull_eq_rawRelativeFutureOfSuffix
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.shiftedFutureData
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.shiftedFutureData
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.measurable_shiftedFutureData
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.measurable_shiftedFutureData
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.realTimeShiftedFuture
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.realTimeShiftedFuture
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.measurable_realTimeShiftedFuture
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.measurable_realTimeShiftedFuture
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.realTimeShiftedFutureKernel
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.realTimeShiftedFutureKernel
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.realTimeShiftedFutureKernel_isMarkov
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.realTimeShiftedFutureKernel_isMarkov
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.correctedPastOfRealTimePast
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.correctedPastOfRealTimePast
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.measurable_correctedPastOfRealTimePast
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.measurable_correctedPastOfRealTimePast
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.map_past_realTimeShiftedFuture_succ
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.map_past_realTimeShiftedFuture_succ
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.map_correctedPast_realTimeShiftedFuture_succ
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.map_correctedPast_realTimeShiftedFuture_succ
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.ae_quenchedRawRelativeFuture_eq_realTimeShiftedFuture
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.ae_quenchedRawRelativeFuture_eq_realTimeShiftedFuture
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.rawRelativeFutureSuffixKernel
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.rawRelativeFutureSuffixKernel
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.rawRelativeFutureSuffixKernel_isMarkov
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.rawRelativeFutureSuffixKernel_isMarkov
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.rawRelativeFutureSuffixKernel_eq_rawRelativeFutureKernel
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.rawRelativeFutureSuffixKernel_eq_rawRelativeFutureKernel
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.map_past_quenchedRawRelativeFuture_suffixKernel
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.map_past_quenchedRawRelativeFuture_suffixKernel
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.hasLaw_quenchedRawRelativeFuture_zero_suffix
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.hasLaw_quenchedRawRelativeFuture_zero_suffix
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.Client.rawRelativeFutureOfSuffix_unitClock_base
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.Client.rawRelativeFutureOfSuffix_unitClock_base
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.Client.rawRelativeFutureOfFull_unitClock_offsetTwo_firstJump
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.Client.rawRelativeFutureOfFull_unitClock_offsetTwo_firstJump
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.Client.rawRelativeFutureOfFull_unitClock_offsetTwo_secondJump
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.Client.rawRelativeFutureOfFull_unitClock_offsetTwo_secondJump
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.Client.rawRelativeFutureOfFull_congr_of_suffix
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.Client.rawRelativeFutureOfFull_congr_of_suffix
+
+#check @SquareIce.FullPlaneWalk.ShiftedRawFuture.Client.sqNorm_rawRelativeFutureOfFull_unitClock_offsetTwo_firstJump
+#print axioms SquareIce.FullPlaneWalk.ShiftedRawFuture.Client.sqNorm_rawRelativeFutureOfFull_unitClock_offsetTwo_firstJump
+
+-- Registered from PlanarBrownianModelAudit.lean
+
+open SquareIce.FullPlaneWalk.QuenchedJ1.BrownianClient
+
+#check @continuousVersion
+#print axioms continuousVersion
+#check @continuousVersion_apply_of_continuous
+#print axioms continuousVersion_apply_of_continuous
+#check @continuousVersion_apply_of_not_continuous
+#print axioms continuousVersion_apply_of_not_continuous
+#check @continuous_continuousVersion
+#print axioms continuous_continuousVersion
+#check @isBrownianReal_continuousVersion
+#print axioms isBrownianReal_continuousVersion
+#check @planarProductProcess
+#print axioms planarProductProcess
+#check @isGaussianProcess_planarProductProcess
+#print axioms isGaussianProcess_planarProductProcess
+#check @isStandardPlanarBrownian_planarProductProcess
+#print axioms isStandardPlanarBrownian_planarProductProcess
+#check @standardPlanarBrownianModelOfReal
+#print axioms standardPlanarBrownianModelOfReal
+#check @hasLaw_standardPlanarBrownianModelOfReal_eval
+#print axioms hasLaw_standardPlanarBrownianModelOfReal_eval
+#check @integral_standardBrownianTerminalCross_modelOfReal
+#print axioms integral_standardBrownianTerminalCross_modelOfReal
+#check @variance_standardPlanarBrownianModelOfReal_eval_zero
+#print axioms variance_standardPlanarBrownianModelOfReal_eval_zero
+#check @variance_standardPlanarBrownianModelOfReal_eval_zero_pos
+#print axioms variance_standardPlanarBrownianModelOfReal_eval_zero_pos
+
+-- Registered from ChangingFieldWhittFourthJumpAudit.lean
+
+set_option pp.universes true
+
+#check @SquareIce.FullPlaneWalk.ChangingFieldWhittFourthJump.ae_correctedProcessJumpCondition_of_annealed_fourthMoment_integer_horizons
+#print axioms SquareIce.FullPlaneWalk.ChangingFieldWhittFourthJump.ae_correctedProcessJumpCondition_of_annealed_fourthMoment_integer_horizons
+
+#check @SquareIce.FullPlaneWalk.ChangingFieldWhittFourthJump.ae_correctedProcessJumpCondition_tiledTrial_qpaper_dyadic
+#print axioms SquareIce.FullPlaneWalk.ChangingFieldWhittFourthJump.ae_correctedProcessJumpCondition_tiledTrial_qpaper_dyadic
+
+-- Registered from StreamGradientEqMul3FinitePAudit.lean
+
+/- Full-@ signatures and axiom reports for every delivered public declaration. -/
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.streamGradientEqMul3OneFiniteP
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.streamGradientEqMul3OneFiniteP
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.streamGradientEqMul3TwoFiniteP
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.streamGradientEqMul3TwoFiniteP
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.nearestNeighbourInputSeminorm_zero
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.nearestNeighbourInputSeminorm_zero
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.memLp_phaseSign_four
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.memLp_phaseSign_four
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.phaseObservableFour
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.phaseObservableFour
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.coeFn_phaseObservableFour
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.coeFn_phaseObservableFour
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.norm_phaseObservableFour
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.norm_phaseObservableFour
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.phaseObservableFour_ne_zero
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.phaseObservableFour_ne_zero
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.twoTorus_phaseObservableFour_eqMul3One
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.twoTorus_phaseObservableFour_eqMul3One
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.twoTorus_eqMul3_zero_input
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.EqMul3.Client.twoTorus_eqMul3_zero_input

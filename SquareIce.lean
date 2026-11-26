@@ -1283,3 +1283,19 @@ import SquareIce.Components.CoherentE3ConsumerNestedClient
 import SquareIce.Probability.PaperQhNorm
 
 import SquareIce.Probability.PaperQhNormClient
+
+import SquareIce.Probability.ShiftedRawFuture
+
+import SquareIce.Probability.ShiftedRawFutureClient
+
+import SquareIce.Probability.PlanarBrownianModel
+
+import SquareIce.Probability.PlanarBrownianModelClient
+
+import SquareIce.Probability.ChangingFieldWhittFourthJump
+
+import SquareIce.Probability.ChangingFieldWhittFourthJumpClient
+
+import SquareIce.Analysis.StreamGradientEqMul3FiniteP
+
+import SquareIce.Analysis.StreamGradientEqMul3FinitePClient
