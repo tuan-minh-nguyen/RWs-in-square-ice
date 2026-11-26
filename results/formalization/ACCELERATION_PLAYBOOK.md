@@ -39,8 +39,10 @@ positivity, proper normalized natural brackets, optional-time representatives,
 phase-compatible transference and actual maximal-path tightness. Preserve the
 wide effort estimate (about 40% native work, broad 30–50% excluding external
 inputs) only as a subjective planning range, not as a measured proof fraction.
-Wave 98 is the scheduled remote synchronization checkpoint; do not report it as
-synchronized before remote fetch verification.
+Wave 98 is the remote synchronization checkpoint. The exact integrated commit
+`bbd517608f736706c73dd3ecd6b3dba69c2aac1a` was pushed without force and read
+back by a fresh fetch of `main`; the interval and remaining blockers are recorded
+in `FIVE_WAVE_CADENCE.md`.
 
 The following are explicitly unproved and must not be inferred from any source
 package or closed-board status:

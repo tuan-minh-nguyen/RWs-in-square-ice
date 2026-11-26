@@ -108,3 +108,61 @@ The next checkpoint should compare genuine movement in small-mass response,
 changing-field statistics and normalized covariation against actual elapsed
 wave duration. There is no fixed remaining completion date on the strength of
 this Wave 94 phase alone.
+
+## Second reported interval: Waves 94–98 (Wave 93 → Wave 98)
+
+The fetched connected repository before synchronization was
+`2015c5f52e07f54fc569500fc677aaa25eee7c57`. The verified local Wave 98
+mathematical integration was
+`bbd517608f736706c73dd3ecd6b3dba69c2aac1a`. Local ancestry was checked with
+`git merge-base --is-ancestor omm/main HEAD`; the exact fast-forward interval
+was:
+
+```text
+2015c5f52e07f54fc569500fc677aaa25eee7c57  Wave 93 remote receipt
+fe66702                                  Wave 94 integration
+54f912b5fbf56facf1f8a5211ffe8054e6202902  Wave 95 integration
+e0d4f459b7b3b514f9b3f06d26d9164d91f429f4  Wave 96 integration
+58a2cd9d33a17e29ceafc8e70642c9c38f032f6a  Wave 97 integration
+bbd517608f736706c73dd3ecd6b3dba69c2aac1a  Wave 98 integration
+```
+
+The unforced push of the exact Wave 98 commit succeeded. A subsequent fresh
+`github_fetch` of `main` returned
+`bbd517608f736706c73dd3ecd6b3dba69c2aac1a`, establishing the remote readback
+rather than relying on the local status display.
+
+The final cache-assisted complete gate, reported in `WAVE98.md`,
+`BUILD_1018.log` and `verification/run-1018.log`, has **1018 modules, 715
+registered audits, 947 aggregate imports, 1,210 artifacts, 2,928 unique
+integrated probes, 14,421 permitted axiom groups and 49 unique axiom-free
+declarations**. It completed in 945.320 seconds against verified local caches,
+not from an empty rebuild. Only `propext`, `Classical.choice` and `Quot.sound`
+occur in the audited declarations.
+
+Wave 98 has **five accepted bounded directions**: H lag-sensitive corridor
+control, F non-summable singular approximation, D exact flat-family radius
+statistics, A polarized terminal covariance, and E periodic augmented spectra.
+The three useful G/B/C directions ended abandoned; their stopped-covariation,
+bounded-covariant full-field and prefix-collision artifacts were separately
+reviewed and independently replayed by the coordinator, and are not counted as
+board acceptances. Their exact scopes and non-claims are in `WAVE98.md`.
+
+The principal blockers are unchanged: literal quenched `qip` and conditional
+QIP; physical cutoff transverse-energy/original-height `qhcomp` identification;
+cumulative nonperiodic spectra, corrected-mass comparison and physical
+small-mass response; the corrected-moment and residual limits consumed by the
+new covariance theorem; physical changing-process statistics including
+small-$\nu$; a common normalized natural covariation; maximal-path/Aldous/$J_1$
+tightness and corrector removal; and the final unconditional `thm:main` /
+`MainMomentStatement`. `QipMainMomentAssembly` remains conditional on explicit
+scale and covariance inputs.
+
+The rough native-work estimate remains **approximately 40%, with a broad
+30–50% range**, excluding the cited external inputs. This is subjective
+work-package planning, not a measured fraction of a proof. The broad **3–7 days
+of sustained similar campaign intensity** remains a conditional planning range
+only if genuinely new native mechanisms appear along the critical sequence;
+substantially longer or unbounded research time is possible, especially for the
+small-mass/spectral/response step and changing-cell statistics. This checkpoint
+does not justify tightening that range.

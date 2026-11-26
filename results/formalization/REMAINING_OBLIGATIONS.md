@@ -10,14 +10,19 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **974 local modules / 691 registered audits / 903
-aggregate imports / 1,166 artifacts**. The complete combined scan uses only
-`propext`, `Classical.choice` and `Quot.sound`. This does not prove either
-principal target. Accepted fragments and a solved wave board must never be
-counted as proof of the full paper.
+Current verified mathematical root: commit
+`bbd517608f736706c73dd3ecd6b3dba69c2aac1a`, with **1018 local modules / 715
+registered audits / 947 aggregate imports / 1,210 artifacts**. The complete
+combined scan uses only `propext`, `Classical.choice` and `Quot.sound`. This
+does not prove either principal target. Accepted fragments and a solved wave
+board must never be counted as proof of the full paper.
 
 Read this file together with:
 
+- `WAVE98.md`, the latest five accepted bounded directions and three
+  separately reviewed late artifacts; no late abandoned direction is counted
+  as a board acceptance, and every physical/covariance/spectral boundary in
+  that record remains in force;
 - `WAVE95.md`, six accepted bounded directions and two independently reviewed
   late artifacts, including conditional time-to-Laplace moment assembly,
   positive-count mixed cancellation, weighted vertex reflection and the finite
