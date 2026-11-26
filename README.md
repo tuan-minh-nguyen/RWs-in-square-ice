@@ -19,7 +19,7 @@ as in the paper's equation `(qtime)`. Here $h_{\le r}$ is the component-radius
 cutoff and $\mathcal V$ is its transverse energy. The principal goal is
 
 - **Quenched:** for $\pi$-almost every $\omega$, under the quenched law $\mathbf P_\omega$,
-- $$\big(a_T^{-1}X_{Tt}\big)_ {t\ge0}\longrightarrow (B_t)_{t\ge0}\qquad(T\to\infty)$$,
+$$\big(a_T^{-1}X_{Tt}\big)_ {t\ge0}\longrightarrow (B_t)_{t\ge0}\qquad(T\to\infty)$$,
 where $B$ is standard planar Brownian motion and convergence is in
 $D([0,\infty),\mathbb{R}^2)$ with the Skorokhod $J_1$ topology.
 - **Annealed:** the same path-convergence statement holds after sampling the
