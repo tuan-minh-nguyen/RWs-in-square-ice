@@ -1107,3 +1107,28 @@ import SquareIce.Components.ActualProtectiveCircuitOrientationClient
 -- O1 follow-on: native source-energy dictionary and logarithmic original second moment (m1/d1).
 import SquareIce.Components.ActualNormalizedSourceEnergy
 import SquareIce.Components.ActualNormalizedSourceEnergyClient
+
+-- O1 large-period atom control and actual masked spectral gradient (m1/d1).
+import SquareIce.Analysis.CumulativeLargePeriodZeroAtom
+import SquareIce.Analysis.CumulativeSpectralGradient
+import SquareIce.Analysis.CumulativeLargePeriodSpectrumClient
+
+-- O1 phase-corrected cumulative mass (m3/d2).
+import SquareIce.Analysis.CumulativePhaseCorrectedMass
+import SquareIce.Analysis.CumulativePhaseCorrectedMassClient
+
+-- O1 grouped higher even moments (m4/d3).
+import SquareIce.Components.ActualNormalizedHigherBandMoments
+import SquareIce.Components.ActualNormalizedHigherBandMomentsClient
+
+-- O1 input-integrity counterexample and selected-field flip geometry (m2/d4).
+import SquareIce.Components.E3NonvacuousSignLaw
+import SquareIce.Components.E3NonvacuousSignLawClient
+
+-- O1: uniform phase tail and compatible-period retained-atom comparison (m1/d4).
+import SquareIce.Analysis.CumulativeUniformQhcomp
+import SquareIce.Analysis.CumulativeUniformQhcompClient
+
+-- O1: exact dyadic-interval logarithmic transverse upper estimate (m2/d2).
+import SquareIce.Analysis.CumulativeQaddUpper
+import SquareIce.Analysis.CumulativeQaddUpperClient

@@ -808,6 +808,12 @@ AUDITS = [
     "CumulativePhysicalCovarianceRangeAudit.lean",
     "ActualProtectiveCircuitOrientationAudit.lean",
     "ActualNormalizedSourceEnergyAudit.lean",
+    "CumulativeLargePeriodSpectrumAudit.lean",
+    "CumulativePhaseCorrectedMassAudit.lean",
+    "ActualNormalizedHigherBandMomentsAudit.lean",
+    "E3NonvacuousSignLawAudit.lean",
+    "CumulativeUniformQhcompAudit.lean",
+    "CumulativeQaddUpperAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

@@ -1,0 +1,161 @@
+SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.expect_conditionalNormalizedBand_pow_two_mul_le : ∀
+  (t : ℝ) (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (x : SquareIce.InfiniteVolume.Lattice) (p : ℕ),
+  (Finset.univ.expect fun ε =>
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t s hgood x ε ^
+        (2 * p)) ≤
+    ↑(SquareIce.ComponentSigns.oddDF p) *
+      SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.componentMoment t s hgood x x ^ p
+'SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.expect_conditionalNormalizedBand_pow_two_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.integrable_sourceDyadicEnergy_pow : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (j p : ℕ),
+      MeasureTheory.Integrable (fun ω => SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) x j ^ p)
+        D.π
+'SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.integrable_sourceDyadicEnergy_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.integral_originalEvenMoment_add_two_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∀
+        (hfinite :
+          ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+            ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+        (p j : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+        0 ≤
+            ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite (j + 2)) x ω ^
+                (2 * p) ∂D.π ∧
+          ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite (j + 2)) x ω ^
+                (2 * p) ∂D.π ≤
+            ↑(SquareIce.ComponentSigns.oddDF p) *
+              ∫ (ω : SquareIce.Environment),
+                SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) x (j + 1) ^ p ∂D.π
+'SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.integral_originalEvenMoment_add_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.exists_uniform_originalEvenMoment_add_two_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∀ (p : ℕ),
+        ∃ Cp,
+          0 < Cp ∧
+            ∀ (x : SquareIce.InfiniteVolume.Lattice) (j : ℕ),
+              0 ≤
+                  ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D ⋯ (j + 2)) x ω ^
+                      (2 * p) ∂D.π ∧
+                ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D ⋯ (j + 2)) x ω ^
+                      (2 * p) ∂D.π ≤
+                  Cp
+'SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.exists_uniform_originalEvenMoment_add_two_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.integral_originalEvenMoment_le_sameScaleValueBound_pow : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n p : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+  0 ≤
+      ∫ (ω : SquareIce.Environment),
+        SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+            (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) x ω ^
+          (2 * p) ∂D.π ∧
+    ∫ (ω : SquareIce.Environment),
+        SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+            (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) x ω ^
+          (2 * p) ∂D.π ≤
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).sameScaleValueBound ^ (2 * p)
+'SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.integral_originalEvenMoment_le_sameScaleValueBound_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.exists_uniform_originalEvenMoment_allLevels_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∀ (p : ℕ),
+        ∃ Cp,
+          0 < Cp ∧
+            ∀ (n : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+              0 ≤
+                  ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D ⋯ n) x ω ^
+                      (2 * p) ∂D.π ∧
+                ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D ⋯ n) x ω ^
+                      (2 * p) ∂D.π ≤
+                  Cp
+'SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.exists_uniform_originalEvenMoment_allLevels_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.oddDF_two : ↑(SquareIce.ComponentSigns.oddDF 2) = 3
+'SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.oddDF_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.goodOrbitSample_conditionalBand_ne_zero : ∀
+  (ε :
+    ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+          {SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex}
+          SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_goodSeeds_singleton) →
+      Bool),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+      (SquareIce.ComponentBandBridge.dyadicScale 0)
+      {SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex}
+      SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_goodSeeds_singleton
+      SquareIce.FiniteOrbitExample.seed ε ≠
+    0
+'SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.goodOrbitSample_conditionalBand_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.goodOrbitSample_conditionalFourthMoment_pos : 0 <
+  Finset.univ.expect fun ε =>
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+        (SquareIce.ComponentBandBridge.dyadicScale 0)
+        {SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex}
+        SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_goodSeeds_singleton
+        SquareIce.FiniteOrbitExample.seed ε ^
+      (2 * 2)
+'SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.goodOrbitSample_conditionalFourthMoment_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.goodOrbitSample_groupedFourthBudget_pos : 0 <
+  ↑(SquareIce.ComponentSigns.oddDF 2) *
+    SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments.componentMoment
+        (SquareIce.ComponentBandBridge.dyadicScale 0)
+        {SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex}
+        SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_goodSeeds_singleton
+        SquareIce.FiniteOrbitExample.seed SquareIce.FiniteOrbitExample.seed ^
+      2
+'SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments.goodOrbitSample_groupedFourthBudget_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

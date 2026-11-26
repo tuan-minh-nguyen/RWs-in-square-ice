@@ -1,0 +1,421 @@
+@SquareIce.Analysis.CumulativePhaseCorrectedMass.qhtail_integral_heightIncrementBetween_sq_eq_tsum : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {x y : SquareIce.InfiniteVolume.Lattice}
+      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath y x),
+      (Summable fun j =>
+          ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) x y ω ^
+              2 ∂D.π) →
+        ∫ (ω : SquareIce.Environment), ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω y) ^ 2 ∂D.π =
+          ∑' (j : ℕ),
+            ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) x y ω ^
+                2 ∂D.π
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.qhtail_integral_heightIncrementBetween_sq_eq_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.summable_integral_dyadicIncrementBetween_sq_of_origin : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (x y : SquareIce.InfiniteVolume.Lattice),
+  (Summable fun j =>
+      ∫ (ω : SquareIce.Environment),
+        SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j x ω ^ 2 ∂D.π) →
+    (Summable fun j =>
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j y ω ^ 2 ∂D.π) →
+      Summable fun j =>
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) x y ω ^
+            2 ∂D.π
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.summable_integral_dyadicIncrementBetween_sq_of_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.integral_normalizedPhaseIncrement_sq_eq_originalBetween : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (j : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+  ∫ (ω : SquareIce.Environment),
+      SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement
+          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) σ x ω ^
+        2 ∂D.π =
+    ∫ (ω : SquareIce.Environment),
+      SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween
+          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j)
+          (x - SquareIce.ComponentBandBridge.phaseAnchor σ) (0 - SquareIce.ComponentBandBridge.phaseAnchor σ) ω ^
+        2 ∂D.π
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.integral_normalizedPhaseIncrement_sq_eq_originalBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhaseCorrectedMass.qhtail_integral_originalHeightIncrement_sq_eq_fixedPhase_tsum : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {x : SquareIce.InfiniteVolume.Lattice}
+      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice),
+          Summable fun j =>
+            ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω ^
+                2 ∂D.π) →
+        ∫ (ω : SquareIce.Environment), ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0) ^ 2 ∂D.π =
+          ∑' (j : ℕ),
+            ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) σ x ω ^
+                2 ∂D.π
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.qhtail_integral_originalHeightIncrement_sq_eq_fixedPhase_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.fixedPhaseShellEnergy : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    SquareIce.InfiniteVolume.PhaseAugmented.Phase → ℕ → SquareIce.InfiniteVolume.Lattice → ℝ
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.fixedPhaseShellEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → SquareIce.InfiniteVolume.Lattice → ℝ
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy_eq_average : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (j : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x =
+    (SquareIce.Analysis.CumulativePhaseCorrectedMass.fixedPhaseShellEnergy D hfinite 0 j x +
+        SquareIce.Analysis.CumulativePhaseCorrectedMass.fixedPhaseShellEnergy D hfinite 1 j x) /
+      2
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy_eq_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.summable_fixedPhaseShellEnergy : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      Summable fun j =>
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω ^ 2 ∂D.π) →
+    Summable fun j => SquareIce.Analysis.CumulativePhaseCorrectedMass.fixedPhaseShellEnergy D hfinite σ j x
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.summable_fixedPhaseShellEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.summable_phaseShellEnergy : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      Summable fun j =>
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω ^ 2 ∂D.π) →
+    Summable fun j => SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.summable_phaseShellEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhaseCorrectedMass.qhtail_integral_originalHeightIncrement_sq_eq_phase_tsum : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {x : SquareIce.InfiniteVolume.Lattice}
+      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice),
+          Summable fun j =>
+            ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω ^
+                2 ∂D.π) →
+        ∫ (ω : SquareIce.Environment), ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0) ^ 2 ∂D.π =
+          ∑' (j : ℕ), SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.qhtail_integral_originalHeightIncrement_sq_eq_phase_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhaseCorrectedMass.qhtail_manuscriptHeightEnergy_eq_two_phase_tsum : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (r : ℝ) (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 (⌊r⌋, 0)),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice),
+          Summable fun j =>
+            ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω ^
+                2 ∂D.π) →
+        SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy D.π r =
+          2 * ∑' (j : ℕ), SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j (⌊r⌋, 0)
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.qhtail_manuscriptHeightEnergy_eq_two_phase_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → SquareIce.InfiniteVolume.Lattice → ℝ
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (j : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+  0 ≤ SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (level : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+  0 ≤ SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D hfinite level x
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.phase_base_add_tail_eq_tsum : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (level : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      Summable fun j =>
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω ^ 2 ∂D.π) →
+    ∑ j ∈ Finset.range (level + 1), SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x +
+        SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D hfinite level x =
+      ∑' (j : ℕ), SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.phase_base_add_tail_eq_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.norm_translate_sub_dyadic_sq_eq_phaseShellEnergy : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (j : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+  ‖(SquareIce.InfiniteVolume.PhaseAugmented.translateLp D 2 x)
+            (SquareIce.Analysis.CumulativePhysicalOrthogonality.dyadicObservable D hfinite j) -
+          SquareIce.Analysis.CumulativePhysicalOrthogonality.dyadicObservable D hfinite j‖ ^
+      2 =
+    SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.norm_translate_sub_dyadic_sq_eq_phaseShellEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy_eq_two_norm_of_lInfinityDist : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (j : ℕ) {x : SquareIce.InfiniteVolume.Lattice},
+      2 ^ j ≤ SquareIce.Components.lInfinityDist x 0 →
+        SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x =
+          2 * ‖SquareIce.Analysis.CumulativePhysicalOrthogonality.dyadicObservable D hfinite j‖ ^ 2
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy_eq_two_norm_of_lInfinityDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseBase_eq_two_cumulative_norm_of_lInfinityDist : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (level : ℕ) {x : SquareIce.InfiniteVolume.Lattice},
+      2 ^ level ≤ SquareIce.Components.lInfinityDist x 0 →
+        ∑ j ∈ Finset.range (level + 1), SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x =
+          2 * ‖SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite level‖ ^ 2
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseBase_eq_two_cumulative_norm_of_lInfinityDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhaseCorrectedMass.cumulative_phase_mass_eq_two_norm_add_tail : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (level : ℕ) {x : SquareIce.InfiniteVolume.Lattice},
+      2 ^ level ≤ SquareIce.Components.lInfinityDist x 0 →
+        (∀ (z : SquareIce.InfiniteVolume.Lattice),
+            Summable fun j =>
+              ∫ (ω : SquareIce.Environment),
+                SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω ^
+                  2 ∂D.π) →
+          2 * ‖SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite level‖ ^ 2 +
+              SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D hfinite level x =
+            ∑' (j : ℕ), SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.cumulative_phase_mass_eq_two_norm_add_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhaseCorrectedMass.manuscriptHeightEnergy_eq_four_norm_add_two_phaseTail : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (r : ℝ) (level : ℕ) (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 (⌊r⌋, 0)),
+      2 ^ level ≤ SquareIce.Components.lInfinityDist (⌊r⌋, 0) 0 →
+        (∀ (z : SquareIce.InfiniteVolume.Lattice),
+            Summable fun j =>
+              ∫ (ω : SquareIce.Environment),
+                SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω ^
+                  2 ∂D.π) →
+          SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy D.π r =
+            4 * ‖SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite level‖ ^ 2 +
+              2 * SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D hfinite level (⌊r⌋, 0)
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.manuscriptHeightEnergy_eq_four_norm_add_two_phaseTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhaseCorrectedMass.cumulativeSpectralEnergy_manuscriptHeightEnergy_abs_le_phase : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {period : ℕ} [inst : NeZero period],
+      SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D period →
+        ∀ (level : ℕ) (r : ℝ) (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 (⌊r⌋, 0)),
+          2 ^ level ≤ SquareIce.Components.lInfinityDist (⌊r⌋, 0) 0 →
+            (∀ (z : SquareIce.InfiniteVolume.Lattice),
+                Summable fun j =>
+                  ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω ^
+                      2 ∂D.π) →
+              ∀ {K : ℝ},
+                SquareIce.Analysis.AugmentedCutoffSpectral.spectralGradientMass D
+                      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite level) ≤
+                    2 * K →
+                  |SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy D
+                          (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite level) -
+                        SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy D.π r| ≤
+                    K + 2 * SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D hfinite level (⌊r⌋, 0) +
+                      4 * SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeZeroAtom D hfinite period level
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.cumulativeSpectralEnergy_manuscriptHeightEnergy_abs_le_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.cumulativeSpectralEnergy_manuscriptHeightEnergy_abs_le_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    10 < E.beta →
+      ∀ {period : ℕ} [inst : NeZero period],
+        SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D period →
+          ∀ (level : ℕ) (r : ℝ) (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 (⌊r⌋, 0)),
+            2 ^ level ≤ SquareIce.Components.lInfinityDist (⌊r⌋, 0) 0 →
+              ∀ {K : ℝ},
+                SquareIce.Analysis.AugmentedCutoffSpectral.spectralGradientMass D
+                      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D ⋯ level) ≤
+                    2 * K →
+                  |SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy D
+                          (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D ⋯ level) -
+                        SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy D.π r| ≤
+                    K + 2 * SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D ⋯ level (⌊r⌋, 0) +
+                      4 * SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeZeroAtom D ⋯ period level
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.cumulativeSpectralEnergy_manuscriptHeightEnergy_abs_le_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy_le_phase_tsum : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (level : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      Summable fun j =>
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω ^ 2 ∂D.π) →
+    SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D hfinite level x ≤
+      ∑' (j : ℕ), SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseShellEnergy D hfinite j x
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy_le_phase_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.tendsto_phaseTailEnergy_atTop : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice),
+      Summable fun j =>
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j z ω ^ 2 ∂D.π) →
+    Filter.Tendsto (fun level => SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D hfinite level x)
+      Filter.atTop (nhds 0)
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.tendsto_phaseTailEnergy_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMass.tendsto_phaseTailEnergy_atTop_of_crossingArmTails : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  10 < E.beta →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice),
+      Filter.Tendsto (fun level => SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D ⋯ level x)
+        Filter.atTop (nhds 0)
+'SquareIce.Analysis.CumulativePhaseCorrectedMass.tendsto_phaseTailEnergy_atTop_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhaseCorrectedMassClient.twoEastPath : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath
+  0 (2, 0)
+'SquareIce.Analysis.CumulativePhaseCorrectedMassClient.twoEastPath' depends on axioms: [propext]
+SquareIce.Analysis.CumulativePhaseCorrectedMassClient.crossingArm_comparison_at_two : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    10 < E.beta →
+      ∀ {period : ℕ} [inst : NeZero period],
+        SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D period →
+          ∀ {K : ℝ},
+            SquareIce.Analysis.AugmentedCutoffSpectral.spectralGradientMass D
+                  (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D ⋯ 0) ≤
+                2 * K →
+              |SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy D
+                      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D ⋯ 0) -
+                    SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy D.π 2| ≤
+                K + 2 * SquareIce.Analysis.CumulativePhaseCorrectedMass.phaseTailEnergy D ⋯ 0 (2, 0) +
+                  4 * SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeZeroAtom D ⋯ period 0
+'SquareIce.Analysis.CumulativePhaseCorrectedMassClient.crossingArm_comparison_at_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

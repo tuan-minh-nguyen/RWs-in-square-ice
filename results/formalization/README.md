@@ -157,23 +157,28 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,076 Lean files** and all
-**744 registered audits**, with **3,546 unique integrated probes**,
-**15,641 permitted axiom groups** and **57 axiom-free declarations in the run**.
+The latest **completed global pipeline** checked **1,089 Lean files** and all
+**750 registered audits**, with **3,663 unique integrated probes**,
+**15,873 permitted axiom groups** and **73 axiom-free declarations in the run**.
 Declarations use only `propext`, `Classical.choice`, and `Quot.sound`. See
-`BUILD_1076.log`, `verification/run-1076.log` and the machine-derived
-`verification/o1-followup-pass.json` for the measured gate; this is not a
-proof of the full paper or of O1.
+`BUILD_1089_dependency_aware.log`, `verification/run-1089.log` and the
+machine-derived `verification/o1-native-followup-pass.json` for the measured
+gate; this is not a proof of the full paper or of O1.
 
-Ten independently replayed accepted packages contributed 20 new modules, 10
-independent root audits and 156 public declarations. They prove the physical-
-component orthogonality and same-scale covariance needed for cumulative
-additivity; the quotient/multiplicity dictionary `componentMoment =
-rootedShellEnergy` and exact native band $j+2$ to source $S_{j+1}$ relation; the
-resulting logarithmic original normalized second-moment bound; actual
-crossing-arm shell summability for $\beta>10$; the $L^2$ height-generation and
-Parseval identities; a corrected-mass comparison retaining tail and zero atom;
-two-orientation circuit events and radius bounds; and finite covariance range.
+Earlier ten accepted packages supplied the orthogonality and same-scale
+covariance needed for cumulative additivity, the quotient/multiplicity
+dictionary `componentMoment = rootedShellEnergy`, the exact native band $j+2$
+to source $S_{j+1}$ relation, logarithmic normalized second moments, actual
+crossing-arm shell summability for $\beta>10$, the $L^2$ height-generation and
+Parseval identities, corrected-mass comparison, two-orientation circuits, and
+finite covariance range. Four subsequent accepted packages add nine modules,
+four audits and 87 public declarations, proving exact large-period zero-atom
+decay, a masked spectral-gradient bound of two, grouped conditional Khintchine
+estimates for higher even native moments, arbitrary-endpoint phase mass
+decomposition, and an E3 default-integral obstruction with selected-field
+flip geometry. A final O1 package adds four modules, two audits and 30 public
+declarations for the uniform phase-tail/compatible-period retained-atom
+comparison and the exact dyadic-interval logarithmic transverse upper estimate.
 
 These remain bounded conditional results. Full $\mathcal V(\psi_{R,L})\le C(1+
 \log(L/R))$, general $2p$ band moments, genuine `qhcomp`, the large-period
@@ -289,14 +294,14 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 1076 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 1089 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **744** registered audit files passed, with **15,641** permitted axiom groups,
-**57 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_1076.log` and
-`verification/run-1076.log`; exact machine counts are in
-`verification/o1-followup-pass.json`. The root has 1,005 aggregate imports,
-1,268 artifacts and 3,546 unique integrated probes. The verifier accepts
+All **750** registered audit files passed, with **15,873** permitted axiom groups,
+**73 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
+`Quot.sound`. The retained logs are `BUILD_1089_dependency_aware.log` and
+`verification/run-1089.log`; exact machine counts are in
+`verification/o1-native-followup-pass.json`. The root has 1,018 aggregate imports,
+1,281 artifacts and 3,663 unique integrated probes. The verifier accepts
 `--jobs N`. Main probabilistic inputs remain undischarged. No from-empty-cache
 rebuild is claimed.
 
@@ -307,7 +312,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_1076.log` and `verification/run-1076.log`.
+checks are `BUILD_1089_dependency_aware.log` and `verification/run-1089.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),
