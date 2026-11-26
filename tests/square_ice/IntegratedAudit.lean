@@ -6488,3 +6488,710 @@ open SquareIce.RaySpinkaGeneralHeight
 #print axioms SquareIce.RaySpinkaPlanarFKG.Client.actual_coupling_snd
 #check @SquareIce.RaySpinkaPlanarFKG.Client.actual_coupling_ordered
 #print axioms SquareIce.RaySpinkaPlanarFKG.Client.actual_coupling_ordered
+
+/-! Independent audit: RaySpinkaRenormalizationSelectionAudit.lean. -/
+-- Generated; do not edit.
+set_option pp.universes true
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_of_mem
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_of_mem
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_of_not_mem
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_of_not_mem
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_mul
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_mul
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_preimage
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_preimage
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.IncreasingEvent
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.IncreasingEvent
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.monotone_eventIndicator
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.monotone_eventIndicator
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_nonneg
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_nonneg
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_le_one
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_le_one
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_univ
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_univ
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_empty
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_empty
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_compl
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_compl
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_union_add_inter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_union_add_inter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_compl_mul_le_compl_inter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_compl_mul_le_compl_inter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion_empty
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion_empty
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter_empty
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter_empty
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion_insert
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion_insert
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter_insert
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter_insert
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_finiteUnion
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_finiteUnion
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_finiteInter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_finiteInter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_prod_le_inter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_prod_le_inter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_prod_compl_le_compl_union
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_prod_compl_le_compl_union
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_one_sub_pow_le_one_sub_weightedProbability_iUnion
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_one_sub_pow_le_one_sub_weightedProbability_iUnion
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_one_sub_le_rpow_one_sub_weightedProbability_iUnion
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_one_sub_le_rpow_one_sub_weightedProbability_iUnion
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_fkg
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_fkg
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_nonneg
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_nonneg
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_le_one
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_le_one
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability_eq_absoluteProbability
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability_eq_absoluteProbability
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.rawProfileCrossingEvent
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.rawProfileCrossingEvent
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_rawProfileCrossingEvent
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_rawProfileCrossingEvent
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_profileCrossingEvent
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_profileCrossingEvent
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absolute_crossing_probability_mono
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absolute_crossing_probability_mono
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsolute_crossing_probability_mono
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsolute_crossing_probability_mono
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.crossing_iff_exists_of_start_arc_cover
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.crossing_iff_exists_of_start_arc_cover
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent_eq_iUnion
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent_eq_iUnion
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_absolute_crossing_one_sub_le_rpow
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_absolute_crossing_one_sub_le_rpow
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absolute_crossing_prod_le_inter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absolute_crossing_prod_le_inter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.realHorizontalSegment
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.realHorizontalSegment
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.horizontalTranslate
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.horizontalTranslate
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.segment
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.segment
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.I
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.I
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.J
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.J
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.K
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.K
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.L
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.L
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.segment_shift
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.segment_shift
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.I_shift
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.I_shift
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.latticeArc
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.latticeArc
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.exists_segment_crossing_one_sub_le_rpow
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.exists_segment_crossing_one_sub_le_rpow
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedHomFintype
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedHomFintype
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSingletonClass
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSingletonClass
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_isProbability
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_isProbability
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.planarHeightNeg
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.planarHeightNeg
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedHomNeg
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedHomNeg
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedHomNegEquiv
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedHomNegEquiv
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.map_planarSignedUniformMeasure_neg
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.map_planarSignedUniformMeasure_neg
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_real
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_real
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedAbsCrossing_measureReal_le_two_mul_pos
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedAbsCrossing_measureReal_le_two_mul_pos
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.absCrossingEvent_eq_preimage_profileCrossingEvent
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.absCrossingEvent_eq_preimage_profileCrossingEvent
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_real_abs
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_real_abs
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedAbsoluteProbability_le_two_mul_pos
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedAbsoluteProbability_le_two_mul_pos
+
+#check @SquareIce.RaySpinka.RenormalizationIteration.normalized_scale_le_half_pow
+#print axioms SquareIce.RaySpinka.RenormalizationIteration.normalized_scale_le_half_pow
+
+#check @SquareIce.RaySpinka.RenormalizationIteration.scale_le_exp_double
+#print axioms SquareIce.RaySpinka.RenormalizationIteration.scale_le_exp_double
+
+#check @SquareIce.RaySpinka.RenormalizationIteration.exists_exp_double_decay
+#print axioms SquareIce.RaySpinka.RenormalizationIteration.exists_exp_double_decay
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointRelation
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointRelation
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointArc
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointArc
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointArc_cover
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointArc_cover
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.twoProfile_mem_pointCrossing
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.twoProfile_mem_pointCrossing
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointCrossing_two_pos
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointCrossing_two_pos
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_point_selection
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_point_selection
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_point_gluing
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_point_gluing
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_cbc_crossing
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_cbc_crossing
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_signed_law_identity
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_signed_law_identity
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.centre_mem_segment_zero
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.centre_mem_segment_zero
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.translated_centre_mem_segment_one
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.translated_centre_mem_segment_one
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_sign_comparison
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_sign_comparison
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence_pos
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence_pos
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence_rec
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence_rec
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricSeries_double_decay
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricSeries_double_decay
+
+/-! Independent audit: RaySpinkaSimpleDiagonalGeometryAudit.lean. -/
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.mk
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.mk
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.even
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.even
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.chain
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.chain
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.closed
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.closed
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.simple
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.simple
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.nontrivial
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.nontrivial
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildEnvelope
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildEnvelope
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildHeightUnique
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildHeightUnique
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.enclosed_subset_or_enclosed_subset_of_disjoint_simpleDiagonalChildren
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.enclosed_subset_or_enclosed_subset_of_disjoint_simpleDiagonalChildren
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.simpleDiagonalChildHeightUnique
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.simpleDiagonalChildHeightUnique
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.simpleDiagonalChildEnvelope
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.simpleDiagonalChildEnvelope
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.essentialChildEnvelope_of_simpleDiagonalChildrenOnly
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.essentialChildEnvelope_of_simpleDiagonalChildrenOnly
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.essentialChildHeightUnique_of_simpleDiagonalChildrenOnly
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.essentialChildHeightUnique_of_simpleDiagonalChildrenOnly
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.interiorTraceGeometry_of_simpleDiagonalChildrenOnly
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.interiorTraceGeometry_of_simpleDiagonalChildrenOnly
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuter_simpleDiagonalLoop
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuter_simpleDiagonalLoop
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuter_sourceChild
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuter_sourceChild
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_unrestricted_interfaces
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_unrestricted_interfaces
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_source_envelope_client
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_source_envelope_client
+#check @SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_source_heightUnique_client
+#print axioms SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_source_heightUnique_client
+
+
+/-! Independent audit: RaySpinkaPlanarDualityM2Audit.lean. -/
+-- Generated; do not edit.
+set_option pp.universes true
+
+#check @SquareIce.RaySpinka.PlanarDuality.Vertex
+#print axioms SquareIce.RaySpinka.PlanarDuality.Vertex
+
+#check @SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent
+#print axioms SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent
+
+#check @SquareIce.RaySpinka.PlanarDuality.CrossAdjacent
+#print axioms SquareIce.RaySpinka.PlanarDuality.CrossAdjacent
+
+#check @SquareIce.RaySpinka.PlanarDuality.crossAdjacent_iff_coords
+#print axioms SquareIce.RaySpinka.PlanarDuality.crossAdjacent_iff_coords
+
+#check @SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacentDecidable
+#print axioms SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacentDecidable
+
+#check @SquareIce.RaySpinka.PlanarDuality.crossAdjacentDecidable
+#print axioms SquareIce.RaySpinka.PlanarDuality.crossAdjacentDecidable
+
+#check @SquareIce.RaySpinka.PlanarDuality.StarAdjacent
+#print axioms SquareIce.RaySpinka.PlanarDuality.StarAdjacent
+
+#check @SquareIce.RaySpinka.PlanarDuality.starAdjacent_of_cross
+#print axioms SquareIce.RaySpinka.PlanarDuality.starAdjacent_of_cross
+
+#check @SquareIce.RaySpinka.PlanarDuality.starAdjacent_of_axial_two
+#print axioms SquareIce.RaySpinka.PlanarDuality.starAdjacent_of_axial_two
+
+#check @SquareIce.RaySpinka.PlanarDuality.starAdjacent_cases
+#print axioms SquareIce.RaySpinka.PlanarDuality.starAdjacent_cases
+
+#check @SquareIce.RaySpinka.PlanarDuality.toPlane
+#print axioms SquareIce.RaySpinka.PlanarDuality.toPlane
+
+#check @SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacent_iff_coords
+#print axioms SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacent_iff_coords
+
+#check @SquareIce.RaySpinka.PlanarDuality.eq_zero_or_one_of_int_eq_pm
+#print axioms SquareIce.RaySpinka.PlanarDuality.eq_zero_or_one_of_int_eq_pm
+
+#check @SquareIce.RaySpinka.PlanarDuality.eq_cross_endpoint_of_mem_segment_of_integral_coordinate
+#print axioms SquareIce.RaySpinka.PlanarDuality.eq_cross_endpoint_of_mem_segment_of_integral_coordinate
+
+#check @SquareIce.RaySpinka.PlanarDuality.eq_cross_endpoint_of_ordinary_cross_segment_intersection
+#print axioms SquareIce.RaySpinka.PlanarDuality.eq_cross_endpoint_of_ordinary_cross_segment_intersection
+
+#check @SquareIce.RaySpinka.PlanarDuality.toPlane_injective
+#print axioms SquareIce.RaySpinka.PlanarDuality.toPlane_injective
+
+#check @SquareIce.RaySpinka.PlanarDuality.eq_ordinary_endpoint_of_toPlane_mem_segment
+#print axioms SquareIce.RaySpinka.PlanarDuality.eq_ordinary_endpoint_of_toPlane_mem_segment
+
+#check @SquareIce.RaySpinka.PlanarDuality.Consecutive
+#print axioms SquareIce.RaySpinka.PlanarDuality.Consecutive
+
+#check @SquareIce.RaySpinka.PlanarDuality.PathTrace
+#print axioms SquareIce.RaySpinka.PlanarDuality.PathTrace
+
+#check @SquareIce.RaySpinka.PlanarDuality.Consecutive.left_mem
+#print axioms SquareIce.RaySpinka.PlanarDuality.Consecutive.left_mem
+
+#check @SquareIce.RaySpinka.PlanarDuality.Consecutive.right_mem
+#print axioms SquareIce.RaySpinka.PlanarDuality.Consecutive.right_mem
+
+#check @SquareIce.RaySpinka.PlanarDuality.Consecutive.rel
+#print axioms SquareIce.RaySpinka.PlanarDuality.Consecutive.rel
+
+#check @SquareIce.RaySpinka.PlanarDuality.exists_common_vertex_of_ordinary_cross_trace_intersection
+#print axioms SquareIce.RaySpinka.PlanarDuality.exists_common_vertex_of_ordinary_cross_trace_intersection
+
+#check @SquareIce.RaySpinka.PlanarDuality.disjoint_pathTrace_of_ordinary_le_cross_gt
+#print axioms SquareIce.RaySpinka.PlanarDuality.disjoint_pathTrace_of_ordinary_le_cross_gt
+
+#check @SquareIce.RaySpinka.PlanarDuality.starAdjacent_same_parity
+#print axioms SquareIce.RaySpinka.PlanarDuality.starAdjacent_same_parity
+
+#check @SquareIce.RaySpinka.PlanarDuality.crossAdjacent_same_parity
+#print axioms SquareIce.RaySpinka.PlanarDuality.crossAdjacent_same_parity
+
+#check @SquareIce.RaySpinka.PlanarDuality.evenFace_or_oddFace_forall_of_crossChain
+#print axioms SquareIce.RaySpinka.PlanarDuality.evenFace_or_oddFace_forall_of_crossChain
+
+#check @SquareIce.RaySpinka.PlanarDuality.evenFace_or_oddFace_forall_of_starChain
+#print axioms SquareIce.RaySpinka.PlanarDuality.evenFace_or_oddFace_forall_of_starChain
+
+#check @SquareIce.RaySpinka.PlanarDuality.CrossingIn
+#print axioms SquareIce.RaySpinka.PlanarDuality.CrossingIn
+
+#check @SquareIce.RaySpinka.PlanarDuality.crossingIn_congr
+#print axioms SquareIce.RaySpinka.PlanarDuality.crossingIn_congr
+
+#check @SquareIce.RaySpinka.PlanarDuality.abs_head_sub_le_of_chain
+#print axioms SquareIce.RaySpinka.PlanarDuality.abs_head_sub_le_of_chain
+
+#check @SquareIce.RaySpinka.PlanarDuality.starCrossing_of_crossCrossing
+#print axioms SquareIce.RaySpinka.PlanarDuality.starCrossing_of_crossCrossing
+
+#check @SquareIce.RaySpinka.PlanarDuality.crossCrossing_subset_starCrossing
+#print axioms SquareIce.RaySpinka.PlanarDuality.crossCrossing_subset_starCrossing
+
+#check @SquareIce.RaySpinka.PlanarDuality.crossingIn_gt_iff_ge_succ
+#print axioms SquareIce.RaySpinka.PlanarDuality.crossingIn_gt_iff_ge_succ
+
+#check @SquareIce.RaySpinka.PlanarDuality.crossingIn_lt_iff_le_pred
+#print axioms SquareIce.RaySpinka.PlanarDuality.crossingIn_lt_iff_le_pred
+
+#check @SquareIce.RaySpinka.PlanarDuality.BoundarySeparated
+#print axioms SquareIce.RaySpinka.PlanarDuality.BoundarySeparated
+
+#check @SquareIce.RaySpinka.PlanarDuality.horizontalGe_one_mem_iff
+#print axioms SquareIce.RaySpinka.PlanarDuality.horizontalGe_one_mem_iff
+
+#check @SquareIce.RaySpinka.PlanarDuality.verticalLe_zero_mem_iff
+#print axioms SquareIce.RaySpinka.PlanarDuality.verticalLe_zero_mem_iff
+
+#check @SquareIce.RaySpinka.PlanarDuality.trivialModel
+#print axioms SquareIce.RaySpinka.PlanarDuality.trivialModel
+
+#check @SquareIce.RaySpinka.PlanarDuality.twoHeight
+#print axioms SquareIce.RaySpinka.PlanarDuality.twoHeight
+
+#check @SquareIce.RaySpinka.PlanarDuality.abstractQuad
+#print axioms SquareIce.RaySpinka.PlanarDuality.abstractQuad
+
+#check @SquareIce.RaySpinka.PlanarDuality.not_twoHeight_horizontal
+#print axioms SquareIce.RaySpinka.PlanarDuality.not_twoHeight_horizontal
+
+#check @SquareIce.RaySpinka.PlanarDuality.not_twoHeight_vertical
+#print axioms SquareIce.RaySpinka.PlanarDuality.not_twoHeight_vertical
+
+#check @SquareIce.RaySpinka.PlanarDuality.abstractQuad_not_blocking
+#print axioms SquareIce.RaySpinka.PlanarDuality.abstractQuad_not_blocking
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondDomain
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondDomain
+
+#check @SquareIce.RaySpinka.PlanarDuality.boundaryList
+#print axioms SquareIce.RaySpinka.PlanarDuality.boundaryList
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondCircuitPolygon
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondCircuitPolygon
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondCircuitPolygon_isSimple
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondCircuitPolygon_isSimple
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondHeight
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondHeight
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondBoundary_mem_domain
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondBoundary_mem_domain
+
+#check @SquareIce.RaySpinka.PlanarDuality.DiamondCross
+#print axioms SquareIce.RaySpinka.PlanarDuality.DiamondCross
+
+#check @SquareIce.RaySpinka.PlanarDuality.DiamondOrdinary
+#print axioms SquareIce.RaySpinka.PlanarDuality.DiamondOrdinary
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondCrossDecidable
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondCrossDecidable
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondOrdinaryDecidable
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondOrdinaryDecidable
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondModel
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondModel
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondModelAdjDecidable
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondModelAdjDecidable
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondModelFrozenDecidable
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondModelFrozenDecidable
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondModelKappaDecidable
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondModelKappaDecidable
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondHom
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondHom
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamond_origin_sub_abs_le_four
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamond_origin_sub_abs_le_four
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamond_origin_eq_zero
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamond_origin_eq_zero
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondHomToBounded
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondHomToBounded
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondHomToBounded_injective
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondHomToBounded_injective
+
+#check @SquareIce.RaySpinka.PlanarDuality.DiamondAdmissible
+#print axioms SquareIce.RaySpinka.PlanarDuality.DiamondAdmissible
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondHomFinite
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondHomFinite
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondHomNonempty
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondHomNonempty
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamond_admissible
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamond_admissible
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamondQuad
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamondQuad
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamond_boundarySeparated_zero
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamond_boundarySeparated_zero
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamond_diagonal_gt_zero_crossing
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamond_diagonal_gt_zero_crossing
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamond_not_diagonal_eq_one_crossing
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamond_not_diagonal_eq_one_crossing
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamond_circuit_even_and_level_odd
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamond_circuit_even_and_level_odd
+
+#check @SquareIce.RaySpinka.PlanarDuality.diamond_level_collapse_needs_parity
+#print axioms SquareIce.RaySpinka.PlanarDuality.diamond_level_collapse_needs_parity
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge_chain
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge_chain
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge_chain
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge_chain
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.origin_mem_ordinary_trace
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.origin_mem_ordinary_trace
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.origin_mem_diagonal_trace
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.origin_mem_diagonal_trace
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.ordinary_and_diagonal_meeting_has_shared_vertex
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.ordinary_and_diagonal_meeting_has_shared_vertex
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.ordinary_low_diagonal_high_disjoint
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.ordinary_low_diagonal_high_disjoint
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.parityCountermodel
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.parityCountermodel
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.axial_star_step_is_not_diagonal
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.axial_star_step_is_not_diagonal
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.diagonal_crossing_upgrades_to_star
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.diagonal_crossing_upgrades_to_star
+
+#check @SquareIce.RaySpinka.PlanarDuality.Client.genericQuadObstruction
+#print axioms SquareIce.RaySpinka.PlanarDuality.Client.genericQuadObstruction
+
+
+/-! Independent audit: RaySpinkaGenuineExplorationHistoryAudit.lean. -/
+/-! Candidates: SquareIce/Probability/RaySpinkaGenuineExplorationHistory.lean (64 public declarations). -/
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.EssentialDescendantGeometry
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.EssentialDescendantGeometry
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.essentialDescendantGeometry_zero
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.essentialDescendantGeometry_zero
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.essentialDescendantGeometry_succ
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.essentialDescendantGeometry_succ
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.essentialChildEnvelope_reflected
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.essentialChildEnvelope_reflected
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.essentialChildHeightUnique_reflected
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.essentialChildHeightUnique_reflected
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_reflect_covariance
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_reflect_covariance
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.genuineDomainTrace_reflected
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.genuineDomainTrace_reflected
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_reflect_length
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_reflect_length
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_length_le
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_length_le
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_take_add
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_take_add
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_drop_add
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_drop_add
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageParent
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageParent
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageParent_zero
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageParent_zero
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_drop_eq
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.genuineEssentialTrace_drop_eq
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_append
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_append
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_split
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_split
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_eq_of_heights
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_eq_of_heights
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_reflect_of_heights
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_reflect_of_heights
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageParent_enclosed_subset
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageParent_enclosed_subset
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.SurvivingExtension
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.survivingExtensionFintype
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.survivingExtensionFintype
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageSigns
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageSigns
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageSigns_length
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageSigns_length
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedHeight
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedHeight
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedHeight_of_mem
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedHeight_of_mem
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedHeight_of_not_mem
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedHeight_of_not_mem
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.isHeightOn_stageReflectedHeight
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.isHeightOn_stageReflectedHeight
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.StrictStageInterior
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.StrictStageInterior
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageReflection
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageReflection
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedRoot
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedRoot
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedRoot_enclosed
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedRoot_enclosed
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedRoot_height
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedRoot_height
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.extendedHeight_stageReflection
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.extendedHeight_stageReflection
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_take
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_take
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_drop
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_drop
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_of_covariance_split
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.essentialSignSequence_of_covariance_split
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.PrefixStageSaturation
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.PrefixStageSaturation
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.SuffixStageGeometry
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.SuffixStageGeometry
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageParent_stageReflection_pair
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageParent_stageReflection_pair
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedTrace_covariance
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageReflectedTrace_covariance
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageSurvivingReflection
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageSurvivingReflection
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageSurvivingReflection_val
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageSurvivingReflection_val
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageSigns_stageSurvivingReflection
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageSigns_stageSurvivingReflection
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory_stageSurvivingReflection
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageHistory_stageSurvivingReflection
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageSurvivingReflection_involution
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageSurvivingReflection_involution
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageSurvivingReflectionEquiv
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageSurvivingReflectionEquiv
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw_map_stageReflection
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw_map_stageReflection
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageSignAt
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageSignAt
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageSignAt_stageReflection_of_lt
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageSignAt_stageReflection_of_lt
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stageSignAt_stageReflection_self
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stageSignAt_stageReflection_self
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.boolFairAverage
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.boolFairAverage
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.expect_invariant_mul_sign_of_equiv
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.expect_invariant_mul_sign_of_equiv
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.surviving_expect_invariant_mul_sign
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.surviving_expect_invariant_mul_sign
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw_expect_invariant_mul_sign
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw_expect_invariant_mul_sign
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.StoppedHistoryGeometry
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.StoppedHistoryGeometry
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.rangeSignProduct
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.rangeSignProduct
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.surviving_expect_history_signProducts
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.surviving_expect_history_signProducts
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw_expect_history_signProducts
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.survivingUniformLaw_expect_history_signProducts
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.strictStageInterior_zero
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.strictStageInterior_zero
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.prefixStageSaturation_zero
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.prefixStageSaturation_zero
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.suffixStageGeometry_one_zero
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.suffixStageGeometry_one_zero
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.stoppedHistoryGeometry_one
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.stoppedHistoryGeometry_one
+/-! Candidates: SquareIce/Probability/RaySpinkaGenuineExplorationHistoryClient.lean (2 public declarations). -/
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.Client.survivingUniformLaw_sign_cylinder
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.Client.survivingUniformLaw_sign_cylinder
+#check @SquareIce.RaySpinka.GenuineExplorationHistory.Client.survivingUniformLaw_one_sign_cylinder
+#print axioms SquareIce.RaySpinka.GenuineExplorationHistory.Client.survivingUniformLaw_one_sign_cylinder
+

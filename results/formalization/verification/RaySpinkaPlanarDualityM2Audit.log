@@ -1,0 +1,532 @@
+SquareIce.RaySpinka.PlanarDuality.Vertex : Type
+'SquareIce.RaySpinka.PlanarDuality.Vertex' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent : SquareIce.RaySpinka.PlanarDuality.Vertex →
+  SquareIce.RaySpinka.PlanarDuality.Vertex → Prop
+'SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.CrossAdjacent : SquareIce.RaySpinka.PlanarDuality.Vertex →
+  SquareIce.RaySpinka.PlanarDuality.Vertex → Prop
+'SquareIce.RaySpinka.PlanarDuality.CrossAdjacent' does not depend on any axioms
+@SquareIce.RaySpinka.PlanarDuality.crossAdjacent_iff_coords : ∀ {v w : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  SquareIce.RaySpinka.PlanarDuality.CrossAdjacent v w ↔
+    Eq.{1} w.1 (HAdd.hAdd.{0, 0, 0} v.1 1) ∧ Eq.{1} w.2 (HAdd.hAdd.{0, 0, 0} v.2 1) ∨
+      Eq.{1} w.1 (HSub.hSub.{0, 0, 0} v.1 1) ∧ Eq.{1} w.2 (HSub.hSub.{0, 0, 0} v.2 1) ∨
+        Eq.{1} w.1 (HAdd.hAdd.{0, 0, 0} v.1 1) ∧ Eq.{1} w.2 (HSub.hSub.{0, 0, 0} v.2 1) ∨
+          Eq.{1} w.1 (HSub.hSub.{0, 0, 0} v.1 1) ∧ Eq.{1} w.2 (HAdd.hAdd.{0, 0, 0} v.2 1)
+'SquareIce.RaySpinka.PlanarDuality.crossAdjacent_iff_coords' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacentDecidable : (v w : SquareIce.RaySpinka.PlanarDuality.Vertex) →
+  Decidable (SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent v w)
+'SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacentDecidable' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.crossAdjacentDecidable : (v w : SquareIce.RaySpinka.PlanarDuality.Vertex) →
+  Decidable (SquareIce.RaySpinka.PlanarDuality.CrossAdjacent v w)
+'SquareIce.RaySpinka.PlanarDuality.crossAdjacentDecidable' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.StarAdjacent : SquareIce.RaySpinka.PlanarDuality.Vertex →
+  SquareIce.RaySpinka.PlanarDuality.Vertex → Prop
+'SquareIce.RaySpinka.PlanarDuality.StarAdjacent' depends on axioms: [propext]
+@SquareIce.RaySpinka.PlanarDuality.starAdjacent_of_cross : ∀ {v w : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  SquareIce.RaySpinka.PlanarDuality.CrossAdjacent v w → SquareIce.RaySpinka.PlanarDuality.StarAdjacent v w
+'SquareIce.RaySpinka.PlanarDuality.starAdjacent_of_cross' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.starAdjacent_of_axial_two : ∀ {v w : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  Eq.{1} (abs.{0} (HSub.hSub.{0, 0, 0} v.1 w.1)) 2 ∧ Eq.{1} v.2 w.2 ∨
+      Eq.{1} v.1 w.1 ∧ Eq.{1} (abs.{0} (HSub.hSub.{0, 0, 0} v.2 w.2)) 2 →
+    SquareIce.RaySpinka.PlanarDuality.StarAdjacent v w
+'SquareIce.RaySpinka.PlanarDuality.starAdjacent_of_axial_two' depends on axioms: [propext]
+@SquareIce.RaySpinka.PlanarDuality.starAdjacent_cases : ∀ {v w : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  SquareIce.RaySpinka.PlanarDuality.StarAdjacent v w →
+    SquareIce.RaySpinka.PlanarDuality.CrossAdjacent v w ∨
+      Eq.{1} (abs.{0} (HSub.hSub.{0, 0, 0} v.1 w.1)) 2 ∧ Eq.{1} v.2 w.2 ∨
+        Eq.{1} v.1 w.1 ∧ Eq.{1} (abs.{0} (HSub.hSub.{0, 0, 0} v.2 w.2)) 2
+'SquareIce.RaySpinka.PlanarDuality.starAdjacent_cases' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.toPlane : SquareIce.RaySpinka.PlanarDuality.Vertex → Prod.{0, 0} ℝ ℝ
+'SquareIce.RaySpinka.PlanarDuality.toPlane' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacent_iff_coords : ∀ {v w : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent v w ↔
+    Eq.{1} w.1 (HAdd.hAdd.{0, 0, 0} v.1 1) ∧ Eq.{1} w.2 v.2 ∨
+      Eq.{1} v.1 (HAdd.hAdd.{0, 0, 0} w.1 1) ∧ Eq.{1} v.2 w.2 ∨
+        Eq.{1} w.1 v.1 ∧ Eq.{1} w.2 (HAdd.hAdd.{0, 0, 0} v.2 1) ∨
+          Eq.{1} v.1 w.1 ∧ Eq.{1} v.2 (HAdd.hAdd.{0, 0, 0} w.2 1)
+'SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacent_iff_coords' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.eq_zero_or_one_of_int_eq_pm : ∀ {a : ℤ} {t : ℝ},
+  Membership.mem.{0, 0} (Set.Icc.{0} 0 1) t → Eq.{1} (↑a) t ∨ Eq.{1} (↑a) (Neg.neg.{0} t) → Eq.{1} t 0 ∨ Eq.{1} t 1
+'SquareIce.RaySpinka.PlanarDuality.eq_zero_or_one_of_int_eq_pm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.eq_cross_endpoint_of_mem_segment_of_integral_coordinate : ∀
+  {x y : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  SquareIce.RaySpinka.PlanarDuality.CrossAdjacent x y →
+    ∀ {p : Prod.{0, 0} ℝ ℝ},
+      Membership.mem.{0, 0}
+          (segment.{0, 0} ℝ (SquareIce.RaySpinka.PlanarDuality.toPlane x) (SquareIce.RaySpinka.PlanarDuality.toPlane y))
+          p →
+        ((∃ n, Eq.{1} (↑n) p.1) ∨ ∃ n, Eq.{1} (↑n) p.2) →
+          Eq.{1} p (SquareIce.RaySpinka.PlanarDuality.toPlane x) ∨
+            Eq.{1} p (SquareIce.RaySpinka.PlanarDuality.toPlane y)
+'SquareIce.RaySpinka.PlanarDuality.eq_cross_endpoint_of_mem_segment_of_integral_coordinate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.eq_cross_endpoint_of_ordinary_cross_segment_intersection : ∀
+  {u v x y : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent u v →
+    SquareIce.RaySpinka.PlanarDuality.CrossAdjacent x y →
+      ∀ {p : Prod.{0, 0} ℝ ℝ},
+        Membership.mem.{0, 0}
+            (Inter.inter.{0}
+              (segment.{0, 0} ℝ (SquareIce.RaySpinka.PlanarDuality.toPlane u)
+                (SquareIce.RaySpinka.PlanarDuality.toPlane v))
+              (segment.{0, 0} ℝ (SquareIce.RaySpinka.PlanarDuality.toPlane x)
+                (SquareIce.RaySpinka.PlanarDuality.toPlane y)))
+            p →
+          Eq.{1} p (SquareIce.RaySpinka.PlanarDuality.toPlane x) ∨
+            Eq.{1} p (SquareIce.RaySpinka.PlanarDuality.toPlane y)
+'SquareIce.RaySpinka.PlanarDuality.eq_cross_endpoint_of_ordinary_cross_segment_intersection' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.toPlane_injective : Function.Injective.{1, 1}
+  SquareIce.RaySpinka.PlanarDuality.toPlane
+'SquareIce.RaySpinka.PlanarDuality.toPlane_injective' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.eq_ordinary_endpoint_of_toPlane_mem_segment : ∀
+  {u v z : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent u v →
+    Membership.mem.{0, 0}
+        (segment.{0, 0} ℝ (SquareIce.RaySpinka.PlanarDuality.toPlane u) (SquareIce.RaySpinka.PlanarDuality.toPlane v))
+        (SquareIce.RaySpinka.PlanarDuality.toPlane z) →
+      Eq.{1} z u ∨ Eq.{1} z v
+'SquareIce.RaySpinka.PlanarDuality.eq_ordinary_endpoint_of_toPlane_mem_segment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.Consecutive.{u_1} : {V : Type u_1} → List.{u_1} V → V → V → Prop
+'SquareIce.RaySpinka.PlanarDuality.Consecutive' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.PathTrace : List.{0} SquareIce.RaySpinka.PlanarDuality.Vertex →
+  Set.{0} (Prod.{0, 0} ℝ ℝ)
+'SquareIce.RaySpinka.PlanarDuality.PathTrace' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.Consecutive.left_mem.{u_1} : ∀ {V : Type u_1} {γ : List.{u_1} V} {u v : V},
+  SquareIce.RaySpinka.PlanarDuality.Consecutive.{u_1} γ u v → Membership.mem.{u_1, u_1} γ u
+'SquareIce.RaySpinka.PlanarDuality.Consecutive.left_mem' depends on axioms: [propext]
+@SquareIce.RaySpinka.PlanarDuality.Consecutive.right_mem.{u_1} : ∀ {V : Type u_1} {γ : List.{u_1} V} {u v : V},
+  SquareIce.RaySpinka.PlanarDuality.Consecutive.{u_1} γ u v → Membership.mem.{u_1, u_1} γ v
+'SquareIce.RaySpinka.PlanarDuality.Consecutive.right_mem' depends on axioms: [propext]
+@SquareIce.RaySpinka.PlanarDuality.Consecutive.rel.{u_1} : ∀ {V : Type u_1} {r : V → V → Prop} {γ : List.{u_1} V}
+  {u v : V}, List.IsChain.{u_1} r γ → SquareIce.RaySpinka.PlanarDuality.Consecutive.{u_1} γ u v → r u v
+'SquareIce.RaySpinka.PlanarDuality.Consecutive.rel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.exists_common_vertex_of_ordinary_cross_trace_intersection : ∀
+  {γ δ : List.{0} SquareIce.RaySpinka.PlanarDuality.Vertex},
+  List.IsChain.{0} SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent γ →
+    List.IsChain.{0} SquareIce.RaySpinka.PlanarDuality.CrossAdjacent δ →
+      ∀ {p : Prod.{0, 0} ℝ ℝ},
+        Membership.mem.{0, 0}
+            (Inter.inter.{0} (SquareIce.RaySpinka.PlanarDuality.PathTrace γ)
+              (SquareIce.RaySpinka.PlanarDuality.PathTrace δ))
+            p →
+          ∃ z, Membership.mem.{0, 0} γ z ∧ Membership.mem.{0, 0} δ z
+'SquareIce.RaySpinka.PlanarDuality.exists_common_vertex_of_ordinary_cross_trace_intersection' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.disjoint_pathTrace_of_ordinary_le_cross_gt : ∀
+  {γ δ : List.{0} SquareIce.RaySpinka.PlanarDuality.Vertex},
+  List.IsChain.{0} SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent γ →
+    List.IsChain.{0} SquareIce.RaySpinka.PlanarDuality.CrossAdjacent δ →
+      ∀ (h : SquareIce.RaySpinka.PlanarDuality.Vertex → ℤ) (m : ℤ),
+        (∀ (z : SquareIce.RaySpinka.PlanarDuality.Vertex), Membership.mem.{0, 0} γ z → LE.le.{0} (h z) m) →
+          (∀ (z : SquareIce.RaySpinka.PlanarDuality.Vertex), Membership.mem.{0, 0} δ z → LT.lt.{0} m (h z)) →
+            Disjoint.{0} (SquareIce.RaySpinka.PlanarDuality.PathTrace γ) (SquareIce.RaySpinka.PlanarDuality.PathTrace δ)
+'SquareIce.RaySpinka.PlanarDuality.disjoint_pathTrace_of_ordinary_le_cross_gt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.starAdjacent_same_parity : ∀ {v w : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  SquareIce.RaySpinka.PlanarDuality.StarAdjacent v w → (SquareIce.EvenFace v ↔ SquareIce.EvenFace w)
+'SquareIce.RaySpinka.PlanarDuality.starAdjacent_same_parity' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.crossAdjacent_same_parity : ∀ {v w : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  SquareIce.RaySpinka.PlanarDuality.CrossAdjacent v w → (SquareIce.EvenFace v ↔ SquareIce.EvenFace w)
+'SquareIce.RaySpinka.PlanarDuality.crossAdjacent_same_parity' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.evenFace_or_oddFace_forall_of_crossChain : ∀
+  {γ : List.{0} SquareIce.RaySpinka.PlanarDuality.Vertex},
+  List.IsChain.{0} SquareIce.RaySpinka.PlanarDuality.CrossAdjacent γ →
+    ∀ {a : SquareIce.RaySpinka.PlanarDuality.Vertex},
+      (∃ tail, Eq.{1} γ (List.cons.{0} a tail)) →
+        SquareIce.EvenFace a →
+          ∀ (z : SquareIce.RaySpinka.PlanarDuality.Vertex), Membership.mem.{0, 0} γ z → SquareIce.EvenFace z
+'SquareIce.RaySpinka.PlanarDuality.evenFace_or_oddFace_forall_of_crossChain' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.evenFace_or_oddFace_forall_of_starChain : ∀
+  {γ : List.{0} SquareIce.RaySpinka.PlanarDuality.Vertex},
+  List.IsChain.{0} SquareIce.RaySpinka.PlanarDuality.StarAdjacent γ →
+    ∀ {a : SquareIce.RaySpinka.PlanarDuality.Vertex},
+      (∃ tail, Eq.{1} γ (List.cons.{0} a tail)) →
+        SquareIce.EvenFace a →
+          ∀ (z : SquareIce.RaySpinka.PlanarDuality.Vertex), Membership.mem.{0, 0} γ z → SquareIce.EvenFace z
+'SquareIce.RaySpinka.PlanarDuality.evenFace_or_oddFace_forall_of_starChain' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.CrossingIn.{u_1} : {V : Type u_1} →
+  Set.{u_1} V → Set.{u_1} V → Set.{u_1} V → (V → V → Prop) → (V → ℤ) → Set.{0} ℤ → Prop
+'SquareIce.RaySpinka.PlanarDuality.CrossingIn' does not depend on any axioms
+@SquareIce.RaySpinka.PlanarDuality.crossingIn_congr.{u_1} : ∀ {V : Type u_1} {D A B : Set.{u_1} V} {r : V → V → Prop}
+  {h : V → ℤ} {I J : Set.{0} ℤ},
+  (∀ (t : ℤ), Membership.mem.{0, 0} I t ↔ Membership.mem.{0, 0} J t) →
+    (SquareIce.RaySpinka.PlanarDuality.CrossingIn.{u_1} D A B r h I ↔
+      SquareIce.RaySpinka.PlanarDuality.CrossingIn.{u_1} D A B r h J)
+'SquareIce.RaySpinka.PlanarDuality.crossingIn_congr' does not depend on any axioms
+@SquareIce.RaySpinka.PlanarDuality.abs_head_sub_le_of_chain.{u_1} : ∀ {V : Type u_1} (h : V → ℤ) (r : V → V → Prop),
+  (∀ (u v : V), r u v → Eq.{1} (abs.{0} (HSub.hSub.{0, 0, 0} (h u) (h v))) 1) →
+    ∀ {a : V} {l : List.{u_1} V},
+      List.IsChain.{u_1} r (List.cons.{u_1} a l) →
+        ∀ (z : V),
+          Membership.mem.{u_1, u_1} (List.cons.{u_1} a l) z →
+            LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (h a) (h z))) ↑(List.length.{u_1} l)
+'SquareIce.RaySpinka.PlanarDuality.abs_head_sub_le_of_chain' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.starCrossing_of_crossCrossing.{u_1} : ∀ {V : Type u_1} {D A B : Set.{u_1} V}
+  {rc rs : V → V → Prop} {h : V → ℤ} {I : Set.{0} ℤ},
+  (∀ {v w : V}, rc v w → rs v w) →
+    SquareIce.RaySpinka.PlanarDuality.CrossingIn.{u_1} D A B rc h I →
+      SquareIce.RaySpinka.PlanarDuality.CrossingIn.{u_1} D A B rs h I
+'SquareIce.RaySpinka.PlanarDuality.starCrossing_of_crossCrossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.crossCrossing_subset_starCrossing : ∀
+  (D A B : Set.{0} SquareIce.RaySpinka.PlanarDuality.Vertex) (h : SquareIce.RaySpinka.PlanarDuality.Vertex → ℤ)
+  (I : Set.{0} ℤ),
+  SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0} D A B SquareIce.RaySpinka.PlanarDuality.CrossAdjacent h I →
+    SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0} D A B SquareIce.RaySpinka.PlanarDuality.StarAdjacent h I
+'SquareIce.RaySpinka.PlanarDuality.crossCrossing_subset_starCrossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.crossingIn_gt_iff_ge_succ.{u_1} : ∀ {V : Type u_1} (D A B : Set.{u_1} V)
+  (r : V → V → Prop) (h : V → ℤ) (m : ℤ),
+  SquareIce.RaySpinka.PlanarDuality.CrossingIn.{u_1} D A B r h (Set.ofPred.{0} fun t => LT.lt.{0} m t) ↔
+    SquareIce.RaySpinka.PlanarDuality.CrossingIn.{u_1} D A B r h
+      (Set.ofPred.{0} fun t => LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 1) t)
+'SquareIce.RaySpinka.PlanarDuality.crossingIn_gt_iff_ge_succ' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.crossingIn_lt_iff_le_pred.{u_1} : ∀ {V : Type u_1} (D A B : Set.{u_1} V)
+  (r : V → V → Prop) (h : V → ℤ) (m : ℤ),
+  SquareIce.RaySpinka.PlanarDuality.CrossingIn.{u_1} D A B r h (Set.ofPred.{0} fun t => LT.lt.{0} t m) ↔
+    SquareIce.RaySpinka.PlanarDuality.CrossingIn.{u_1} D A B r h
+      (Set.ofPred.{0} fun t => LE.le.{0} t (HSub.hSub.{0, 0, 0} m 1))
+'SquareIce.RaySpinka.PlanarDuality.crossingIn_lt_iff_le_pred' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.BoundarySeparated.{u_1} : {V : Type u_1} →
+  SquareIce.RaySpinka.SymmetricQuad.Quad.{u_1} V → (V → ℤ) → ℤ → Prop
+'SquareIce.RaySpinka.PlanarDuality.BoundarySeparated' does not depend on any axioms
+@SquareIce.RaySpinka.PlanarDuality.horizontalGe_one_mem_iff.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V]
+  {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.{u_1} V} (Q : SquareIce.RaySpinka.SymmetricQuad.Quad.{u_1} V)
+  (h : SquareIce.RaySpinka.SymmetricQuad.Hom.{u_1} M),
+  Membership.mem.{u_1, u_1} (SquareIce.RaySpinka.SymmetricQuad.horizontalGe.{u_1} Q 1) h ↔
+    SquareIce.RaySpinka.PlanarDuality.CrossingIn.{u_1} (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{u_1} Q)
+      (SquareIce.RaySpinka.SymmetricQuad.Quad.ab.{u_1} Q) (SquareIce.RaySpinka.SymmetricQuad.Quad.cd.{u_1} Q)
+      (SquareIce.RaySpinka.SymmetricQuad.Quad.horizontalRel.{u_1} Q) (↑h) (Set.ofPred.{0} fun t => LT.lt.{0} 0 t)
+'SquareIce.RaySpinka.PlanarDuality.horizontalGe_one_mem_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.PlanarDuality.verticalLe_zero_mem_iff.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V]
+  {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.{u_1} V} (Q : SquareIce.RaySpinka.SymmetricQuad.Quad.{u_1} V)
+  (h : SquareIce.RaySpinka.SymmetricQuad.Hom.{u_1} M),
+  Membership.mem.{u_1, u_1} (SquareIce.RaySpinka.SymmetricQuad.verticalLe.{u_1} Q 0) h ↔
+    SquareIce.RaySpinka.PlanarDuality.CrossingIn.{u_1} (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{u_1} Q)
+      (SquareIce.RaySpinka.SymmetricQuad.Quad.bc.{u_1} Q) (SquareIce.RaySpinka.SymmetricQuad.Quad.da.{u_1} Q)
+      (SquareIce.RaySpinka.SymmetricQuad.Quad.verticalRel.{u_1} Q) (↑h) (Set.ofPred.{0} fun t => LE.le.{0} t 0)
+'SquareIce.RaySpinka.PlanarDuality.verticalLe_zero_mem_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.trivialModel : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.{0} (Fin 2)
+'SquareIce.RaySpinka.PlanarDuality.trivialModel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.twoHeight : SquareIce.RaySpinka.SymmetricQuad.Hom.{0}
+  SquareIce.RaySpinka.PlanarDuality.trivialModel
+'SquareIce.RaySpinka.PlanarDuality.twoHeight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.abstractQuad : SquareIce.RaySpinka.SymmetricQuad.Quad.{0} (Fin 2)
+'SquareIce.RaySpinka.PlanarDuality.abstractQuad' depends on axioms: [propext]
+SquareIce.RaySpinka.PlanarDuality.not_twoHeight_horizontal : ¬SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+    (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+    (SquareIce.RaySpinka.SymmetricQuad.Quad.ab.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+    (SquareIce.RaySpinka.SymmetricQuad.Quad.cd.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+    (SquareIce.RaySpinka.SymmetricQuad.Quad.horizontalRel.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+    (↑SquareIce.RaySpinka.PlanarDuality.twoHeight) (Set.ofPred.{0} fun t => LT.lt.{0} 0 t)
+'SquareIce.RaySpinka.PlanarDuality.not_twoHeight_horizontal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.not_twoHeight_vertical : ¬SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+    (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+    (SquareIce.RaySpinka.SymmetricQuad.Quad.bc.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+    (SquareIce.RaySpinka.SymmetricQuad.Quad.da.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+    (SquareIce.RaySpinka.SymmetricQuad.Quad.verticalRel.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+    (↑SquareIce.RaySpinka.PlanarDuality.twoHeight) (Set.ofPred.{0} fun t => LE.le.{0} t 0)
+'SquareIce.RaySpinka.PlanarDuality.not_twoHeight_vertical' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.abstractQuad_not_blocking : ¬∀
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.{0} (Fin 2)}
+    (h : SquareIce.RaySpinka.SymmetricQuad.Hom.{0} M),
+    SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+        (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+        (SquareIce.RaySpinka.SymmetricQuad.Quad.ab.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+        (SquareIce.RaySpinka.SymmetricQuad.Quad.cd.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+        (SquareIce.RaySpinka.SymmetricQuad.Quad.horizontalRel.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad) (↑h)
+        (Set.ofPred.{0} fun t => LT.lt.{0} 0 t) ↔
+      ¬SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+          (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+          (SquareIce.RaySpinka.SymmetricQuad.Quad.bc.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+          (SquareIce.RaySpinka.SymmetricQuad.Quad.da.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+          (SquareIce.RaySpinka.SymmetricQuad.Quad.verticalRel.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad) (↑h)
+          (Set.ofPred.{0} fun t => LE.le.{0} t 0)
+'SquareIce.RaySpinka.PlanarDuality.abstractQuad_not_blocking' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondDomain : Finset.{0} SquareIce.RaySpinka.PlanarDuality.Vertex
+'SquareIce.RaySpinka.PlanarDuality.diamondDomain' depends on axioms: [propext, Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.boundaryList : List.{0} SquareIce.RaySpinka.PlanarDuality.Vertex
+'SquareIce.RaySpinka.PlanarDuality.boundaryList' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.diamondCircuitPolygon : Pick.LatticePolygon
+'SquareIce.RaySpinka.PlanarDuality.diamondCircuitPolygon' depends on axioms: [propext]
+SquareIce.RaySpinka.PlanarDuality.diamondCircuitPolygon_isSimple : SquareIce.RaySpinka.PlanarDuality.diamondCircuitPolygon.IsSimple
+'SquareIce.RaySpinka.PlanarDuality.diamondCircuitPolygon_isSimple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondHeight : SquareIce.RaySpinka.PlanarDuality.Vertex → ℤ
+'SquareIce.RaySpinka.PlanarDuality.diamondHeight' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.diamondBoundary_mem_domain : ∀ (v : SquareIce.RaySpinka.PlanarDuality.Vertex),
+  Membership.mem.{0, 0} SquareIce.RaySpinka.PlanarDuality.boundaryList v →
+    Membership.mem.{0, 0} SquareIce.RaySpinka.PlanarDuality.diamondDomain v
+'SquareIce.RaySpinka.PlanarDuality.diamondBoundary_mem_domain' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.DiamondCross : SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝ →
+  SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝ → Prop
+'SquareIce.RaySpinka.PlanarDuality.DiamondCross' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.DiamondOrdinary : SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝ →
+  SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝ → Prop
+'SquareIce.RaySpinka.PlanarDuality.DiamondOrdinary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondCrossDecidable : (v w : SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝) →
+  Decidable (SquareIce.RaySpinka.PlanarDuality.DiamondCross v w)
+'SquareIce.RaySpinka.PlanarDuality.diamondCrossDecidable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondOrdinaryDecidable : (v w : SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝) →
+  Decidable (SquareIce.RaySpinka.PlanarDuality.DiamondOrdinary v w)
+'SquareIce.RaySpinka.PlanarDuality.diamondOrdinaryDecidable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondModel : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.{0}
+  SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝
+'SquareIce.RaySpinka.PlanarDuality.diamondModel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondModelAdjDecidable : (v w : SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝) →
+  Decidable
+    (SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.Adj.{0} SquareIce.RaySpinka.PlanarDuality.diamondModel v w)
+'SquareIce.RaySpinka.PlanarDuality.diamondModelAdjDecidable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondModelFrozenDecidable : (v : SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝) →
+  Decidable
+    (Membership.mem.{0, 0}
+      (SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.frozen.{0} SquareIce.RaySpinka.PlanarDuality.diamondModel) v)
+'SquareIce.RaySpinka.PlanarDuality.diamondModelFrozenDecidable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondModelKappaDecidable : (v : SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝) →
+  Decidable
+    (Membership.mem.{0, 0}
+      (SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.κ.{0} SquareIce.RaySpinka.PlanarDuality.diamondModel v)
+      (SquareIce.RaySpinka.PlanarDuality.diamondHeight ↑v))
+'SquareIce.RaySpinka.PlanarDuality.diamondModelKappaDecidable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondHom : SquareIce.RaySpinka.SymmetricQuad.Hom.{0}
+  SquareIce.RaySpinka.PlanarDuality.diamondModel
+'SquareIce.RaySpinka.PlanarDuality.diamondHom' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamond_origin_sub_abs_le_four : ∀
+  (h : SquareIce.RaySpinka.SymmetricQuad.Hom.{0} SquareIce.RaySpinka.PlanarDuality.diamondModel)
+  (v : SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝),
+  LE.le.{0}
+    (abs.{0}
+      (HSub.hSub.{0, 0, 0} (↑h (SquareIce.RaySpinka.PlanarDuality.dv✝ SquareIce.RaySpinka.PlanarDuality.da✝ ⋯)) (↑h v)))
+    4
+'SquareIce.RaySpinka.PlanarDuality.diamond_origin_sub_abs_le_four' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamond_origin_eq_zero : ∀
+  (h : SquareIce.RaySpinka.SymmetricQuad.Hom.{0} SquareIce.RaySpinka.PlanarDuality.diamondModel),
+  Eq.{1} (↑h (SquareIce.RaySpinka.PlanarDuality.dv✝ SquareIce.RaySpinka.PlanarDuality.da✝ ⋯)) 0
+'SquareIce.RaySpinka.PlanarDuality.diamond_origin_eq_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondHomToBounded : SquareIce.RaySpinka.SymmetricQuad.Hom.{0}
+    SquareIce.RaySpinka.PlanarDuality.diamondModel →
+  SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝ → ↥(Finset.Icc.{0} (-4) 4)
+'SquareIce.RaySpinka.PlanarDuality.diamondHomToBounded' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondHomToBounded_injective : Function.Injective.{1, 1}
+  SquareIce.RaySpinka.PlanarDuality.diamondHomToBounded
+'SquareIce.RaySpinka.PlanarDuality.diamondHomToBounded_injective' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.DiamondAdmissible : Prop
+'SquareIce.RaySpinka.PlanarDuality.DiamondAdmissible' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondHomFinite : Finite.{1}
+  (SquareIce.RaySpinka.SymmetricQuad.Hom.{0} SquareIce.RaySpinka.PlanarDuality.diamondModel)
+'SquareIce.RaySpinka.PlanarDuality.diamondHomFinite' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondHomNonempty : Nonempty.{1}
+  (SquareIce.RaySpinka.SymmetricQuad.Hom.{0} SquareIce.RaySpinka.PlanarDuality.diamondModel)
+'SquareIce.RaySpinka.PlanarDuality.diamondHomNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamond_admissible : SquareIce.RaySpinka.PlanarDuality.DiamondAdmissible
+'SquareIce.RaySpinka.PlanarDuality.diamond_admissible' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamondQuad : SquareIce.RaySpinka.SymmetricQuad.Quad.{0}
+  SquareIce.RaySpinka.PlanarDuality.DiamondVertex✝
+'SquareIce.RaySpinka.PlanarDuality.diamondQuad' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamond_boundarySeparated_zero : SquareIce.RaySpinka.PlanarDuality.BoundarySeparated.{0}
+  SquareIce.RaySpinka.PlanarDuality.diamondQuad (↑SquareIce.RaySpinka.PlanarDuality.diamondHom) 0
+'SquareIce.RaySpinka.PlanarDuality.diamond_boundarySeparated_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamond_diagonal_gt_zero_crossing : SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+  (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+  (SquareIce.RaySpinka.SymmetricQuad.Quad.ab.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+  (SquareIce.RaySpinka.SymmetricQuad.Quad.cd.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+  SquareIce.RaySpinka.PlanarDuality.DiamondCross (↑SquareIce.RaySpinka.PlanarDuality.diamondHom)
+  (Set.ofPred.{0} fun t => LT.lt.{0} 0 t)
+'SquareIce.RaySpinka.PlanarDuality.diamond_diagonal_gt_zero_crossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamond_not_diagonal_eq_one_crossing : ¬SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+    (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+    (SquareIce.RaySpinka.SymmetricQuad.Quad.ab.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+    (SquareIce.RaySpinka.SymmetricQuad.Quad.cd.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+    SquareIce.RaySpinka.PlanarDuality.DiamondCross (↑SquareIce.RaySpinka.PlanarDuality.diamondHom) (singleton.{0, 0} 1)
+'SquareIce.RaySpinka.PlanarDuality.diamond_not_diagonal_eq_one_crossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamond_circuit_even_and_level_odd : (∀
+    (v : SquareIce.RaySpinka.PlanarDuality.Vertex),
+    Membership.mem.{0, 0} SquareIce.RaySpinka.PlanarDuality.boundaryList v → SquareIce.EvenFace v) ∧
+  ¬Even.{0} 1
+'SquareIce.RaySpinka.PlanarDuality.diamond_circuit_even_and_level_odd' depends on axioms: [propext, Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.diamond_level_collapse_needs_parity : SquareIce.RaySpinka.PlanarDuality.DiamondAdmissible ∧
+  SquareIce.RaySpinka.PlanarDuality.BoundarySeparated.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad
+      (↑SquareIce.RaySpinka.PlanarDuality.diamondHom) 0 ∧
+    LE.le.{0} 0 1 ∧
+      SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+          (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+          (SquareIce.RaySpinka.SymmetricQuad.Quad.ab.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+          (SquareIce.RaySpinka.SymmetricQuad.Quad.cd.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+          SquareIce.RaySpinka.PlanarDuality.DiamondCross (↑SquareIce.RaySpinka.PlanarDuality.diamondHom)
+          (Set.ofPred.{0} fun t => LE.le.{0} 1 t) ∧
+        ¬SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+            (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+            (SquareIce.RaySpinka.SymmetricQuad.Quad.ab.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+            (SquareIce.RaySpinka.SymmetricQuad.Quad.cd.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+            SquareIce.RaySpinka.PlanarDuality.DiamondCross (↑SquareIce.RaySpinka.PlanarDuality.diamondHom)
+            (singleton.{0, 0} 1)
+'SquareIce.RaySpinka.PlanarDuality.diamond_level_collapse_needs_parity' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge : List.{0} SquareIce.RaySpinka.PlanarDuality.Vertex
+'SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge : List.{0} SquareIce.RaySpinka.PlanarDuality.Vertex
+'SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge_chain : List.IsChain.{0}
+  SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge
+'SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge_chain' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge_chain : List.IsChain.{0}
+  SquareIce.RaySpinka.PlanarDuality.CrossAdjacent SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge
+'SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge_chain' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.Client.origin_mem_ordinary_trace : Membership.mem.{0, 0}
+  (SquareIce.RaySpinka.PlanarDuality.PathTrace SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge)
+  (SquareIce.RaySpinka.PlanarDuality.toPlane (Prod.mk.{0, 0} 0 0))
+'SquareIce.RaySpinka.PlanarDuality.Client.origin_mem_ordinary_trace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.Client.origin_mem_diagonal_trace : Membership.mem.{0, 0}
+  (SquareIce.RaySpinka.PlanarDuality.PathTrace SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge)
+  (SquareIce.RaySpinka.PlanarDuality.toPlane (Prod.mk.{0, 0} 0 0))
+'SquareIce.RaySpinka.PlanarDuality.Client.origin_mem_diagonal_trace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.Client.ordinary_and_diagonal_meeting_has_shared_vertex : ∃ z,
+  Membership.mem.{0, 0} SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge z ∧
+    Membership.mem.{0, 0} SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge z
+'SquareIce.RaySpinka.PlanarDuality.Client.ordinary_and_diagonal_meeting_has_shared_vertex' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.Client.ordinary_low_diagonal_high_disjoint : ∀
+  (h : SquareIce.RaySpinka.PlanarDuality.Vertex → ℤ),
+  (∀ (z : SquareIce.RaySpinka.PlanarDuality.Vertex),
+      Membership.mem.{0, 0} SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge z → LE.le.{0} (h z) 0) →
+    (∀ (z : SquareIce.RaySpinka.PlanarDuality.Vertex),
+        Membership.mem.{0, 0} SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge z → LT.lt.{0} 0 (h z)) →
+      Disjoint.{0} (SquareIce.RaySpinka.PlanarDuality.PathTrace SquareIce.RaySpinka.PlanarDuality.Client.ordinaryEdge)
+        (SquareIce.RaySpinka.PlanarDuality.PathTrace SquareIce.RaySpinka.PlanarDuality.Client.diagonalEdge)
+'SquareIce.RaySpinka.PlanarDuality.Client.ordinary_low_diagonal_high_disjoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.Client.parityCountermodel : SquareIce.RaySpinka.PlanarDuality.diamondCircuitPolygon.IsSimple ∧
+  (∀ (v : SquareIce.RaySpinka.PlanarDuality.Vertex),
+      Membership.mem.{0, 0} SquareIce.RaySpinka.PlanarDuality.boundaryList v → SquareIce.EvenFace v) ∧
+    ¬Even.{0} 1 ∧
+      SquareIce.RaySpinka.PlanarDuality.DiamondAdmissible ∧
+        SquareIce.RaySpinka.PlanarDuality.BoundarySeparated.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad
+            (↑SquareIce.RaySpinka.PlanarDuality.diamondHom) 0 ∧
+          LE.le.{0} 0 1 ∧
+            SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+                (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+                (SquareIce.RaySpinka.SymmetricQuad.Quad.ab.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+                (SquareIce.RaySpinka.SymmetricQuad.Quad.cd.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+                SquareIce.RaySpinka.PlanarDuality.DiamondCross (↑SquareIce.RaySpinka.PlanarDuality.diamondHom)
+                (Set.ofPred.{0} fun t => LE.le.{0} 1 t) ∧
+              ¬SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+                  (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+                  (SquareIce.RaySpinka.SymmetricQuad.Quad.ab.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+                  (SquareIce.RaySpinka.SymmetricQuad.Quad.cd.{0} SquareIce.RaySpinka.PlanarDuality.diamondQuad)
+                  SquareIce.RaySpinka.PlanarDuality.DiamondCross (↑SquareIce.RaySpinka.PlanarDuality.diamondHom)
+                  (singleton.{0, 0} 1)
+'SquareIce.RaySpinka.PlanarDuality.Client.parityCountermodel' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.Client.axial_star_step_is_not_diagonal : SquareIce.RaySpinka.PlanarDuality.StarAdjacent
+    (Prod.mk.{0, 0} 0 0) (Prod.mk.{0, 0} 2 0) ∧
+  ¬SquareIce.RaySpinka.PlanarDuality.CrossAdjacent (Prod.mk.{0, 0} 0 0) (Prod.mk.{0, 0} 2 0)
+'SquareIce.RaySpinka.PlanarDuality.Client.axial_star_step_is_not_diagonal' depends on axioms: [propext]
+SquareIce.RaySpinka.PlanarDuality.Client.diagonal_crossing_upgrades_to_star : SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+    Set.univ.{0} (singleton.{0, 0} (Prod.mk.{0, 0} 0 0)) (singleton.{0, 0} (Prod.mk.{0, 0} 1 1))
+    SquareIce.RaySpinka.PlanarDuality.CrossAdjacent (fun x => 2) (singleton.{0, 0} 2) →
+  SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0} Set.univ.{0} (singleton.{0, 0} (Prod.mk.{0, 0} 0 0))
+    (singleton.{0, 0} (Prod.mk.{0, 0} 1 1)) SquareIce.RaySpinka.PlanarDuality.StarAdjacent (fun x => 2)
+    (singleton.{0, 0} 2)
+'SquareIce.RaySpinka.PlanarDuality.Client.diagonal_crossing_upgrades_to_star' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.PlanarDuality.Client.genericQuadObstruction : ¬∀
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.{0} (Fin 2)}
+    (h : SquareIce.RaySpinka.SymmetricQuad.Hom.{0} M),
+    SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+        (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+        (SquareIce.RaySpinka.SymmetricQuad.Quad.ab.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+        (SquareIce.RaySpinka.SymmetricQuad.Quad.cd.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+        (SquareIce.RaySpinka.SymmetricQuad.Quad.horizontalRel.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad) (↑h)
+        (Set.ofPred.{0} fun t => LT.lt.{0} 0 t) ↔
+      ¬SquareIce.RaySpinka.PlanarDuality.CrossingIn.{0}
+          (SquareIce.RaySpinka.SymmetricQuad.Quad.D.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+          (SquareIce.RaySpinka.SymmetricQuad.Quad.bc.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+          (SquareIce.RaySpinka.SymmetricQuad.Quad.da.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad)
+          (SquareIce.RaySpinka.SymmetricQuad.Quad.verticalRel.{0} SquareIce.RaySpinka.PlanarDuality.abstractQuad) (↑h)
+          (Set.ofPred.{0} fun t => LE.le.{0} t 0)
+'SquareIce.RaySpinka.PlanarDuality.Client.genericQuadObstruction' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

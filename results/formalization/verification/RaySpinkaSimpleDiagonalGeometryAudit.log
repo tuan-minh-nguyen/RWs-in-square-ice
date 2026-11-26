@@ -1,0 +1,135 @@
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.mk : ∀ {v : ℤ × ℤ}
+  {γ : SquareIce.RaySpinka.LoopGeometry v},
+  List.Forall SquareIce.RaySpinka.EvenVertex γ.circuit →
+    List.IsChain SquareIce.DiagonalAdjacent γ.circuit →
+      γ.circuit.head? = γ.circuit.getLast? →
+        γ.circuit.dropLast.Nodup →
+          5 ≤ γ.circuit.length → SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop γ
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.even : ∀ {v : ℤ × ℤ}
+  {γ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop γ → List.Forall SquareIce.RaySpinka.EvenVertex γ.circuit
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.chain : ∀ {v : ℤ × ℤ}
+  {γ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop γ → List.IsChain SquareIce.DiagonalAdjacent γ.circuit
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.closed : ∀ {v : ℤ × ℤ}
+  {γ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop γ → γ.circuit.head? = γ.circuit.getLast?
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.simple : ∀ {v : ℤ × ℤ}
+  {γ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop γ → γ.circuit.dropLast.Nodup
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.simple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.nontrivial : ∀ {v : ℤ × ℤ}
+  {γ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop γ → 5 ≤ γ.circuit.length
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop.nontrivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} → SquareIce.RaySpinka.LoopGeometry v → SquareIce.RaySpinka.EssentialLoopDatum h v → Prop
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildEnvelope : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} → SquareIce.RaySpinka.EssentialLoopDatum h v → Prop
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildEnvelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildHeightUnique : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} → SquareIce.RaySpinka.EssentialLoopDatum h v → Prop
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildHeightUnique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.enclosed_subset_or_enclosed_subset_of_disjoint_simpleDiagonalChildren : ∀
+  {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v}
+  {γ δ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry γ parent →
+    SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry δ parent →
+      γ.circuit.Disjoint δ.circuit → γ.enclosed ⊆ δ.enclosed ∨ δ.enclosed ⊆ γ.enclosed
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.enclosed_subset_or_enclosed_subset_of_disjoint_simpleDiagonalChildren' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.simpleDiagonalChildHeightUnique : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  (parent : SquareIce.RaySpinka.EssentialLoopDatum h v),
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildHeightUnique parent
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.simpleDiagonalChildHeightUnique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.simpleDiagonalChildEnvelope : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  (parent : SquareIce.RaySpinka.EssentialLoopDatum h v),
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildEnvelope parent
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.simpleDiagonalChildEnvelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} → SquareIce.RaySpinka.EssentialLoopDatum h v → Prop
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.essentialChildEnvelope_of_simpleDiagonalChildrenOnly : ∀ {v : ℤ × ℤ}
+  {h : ℤ × ℤ → ℤ} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly parent →
+    SquareIce.RaySpinka.GenuineExplorationLawM2.EssentialChildEnvelope parent
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.essentialChildEnvelope_of_simpleDiagonalChildrenOnly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.essentialChildHeightUnique_of_simpleDiagonalChildrenOnly : ∀ {v : ℤ × ℤ}
+  {h : ℤ × ℤ → ℤ} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly parent →
+    SquareIce.RaySpinka.GenuineExplorationLawM2.EssentialChildHeightUnique parent
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.essentialChildHeightUnique_of_simpleDiagonalChildrenOnly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SimpleDiagonalGeometry.interiorTraceGeometry_of_simpleDiagonalChildrenOnly : ∀ {v : ℤ × ℤ}
+  (γ : SquareIce.RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (H : ℤ) (hH : H % 2 = 0),
+  (∀ (h : SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H) (δ : SquareIce.RaySpinka.LoopGeometry v),
+      SquareIce.RaySpinka.EssentialChildGeometry δ
+          (SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h) →
+        SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop δ) →
+    SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.interiorTraceGeometry_of_simpleDiagonalChildrenOnly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuter_simpleDiagonalLoop : SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuterGeometry✝
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuter_simpleDiagonalLoop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuter_sourceChild : SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuterGeometry✝ SquareIce.RaySpinka.sixConeParent
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuter_sourceChild' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_unrestricted_interfaces : SquareIce.RaySpinka.GenuineExplorationLawM2.EssentialChildEnvelope
+    SquareIce.RaySpinka.sixConeParent ∧
+  SquareIce.RaySpinka.GenuineExplorationLawM2.EssentialChildHeightUnique SquareIce.RaySpinka.sixConeParent
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_unrestricted_interfaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_source_envelope_client : ∃ ε,
+  SquareIce.RaySpinka.EssentialChildGeometry ε SquareIce.RaySpinka.sixConeParent ∧
+    SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuterGeometry✝.enclosed ∪
+        SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuterGeometry✝.enclosed ⊆
+      ε.enclosed
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_source_envelope_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_source_heightUnique_client : SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuterGeometry✝.circuitHeight
+    SquareIce.RaySpinka.sixConeHeight =
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.closedOuterGeometry✝.circuitHeight SquareIce.RaySpinka.sixConeHeight
+'SquareIce.RaySpinka.SimpleDiagonalGeometry.Client.sixCone_source_heightUnique_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

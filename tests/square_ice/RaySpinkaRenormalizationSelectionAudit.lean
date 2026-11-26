@@ -1,0 +1,265 @@
+import SquareIce.Probability.RaySpinkaAbsoluteCrossingSelectionClient
+
+-- Generated; do not edit.
+set_option pp.universes true
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_of_mem
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_of_mem
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_of_not_mem
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_of_not_mem
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_mul
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_mul
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_preimage
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.eventIndicator_preimage
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.IncreasingEvent
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.IncreasingEvent
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.monotone_eventIndicator
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.monotone_eventIndicator
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_nonneg
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_nonneg
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_le_one
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_le_one
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_univ
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_univ
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_empty
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_empty
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_compl
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_compl
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_union_add_inter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_union_add_inter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_compl_mul_le_compl_inter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_compl_mul_le_compl_inter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion_empty
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion_empty
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter_empty
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter_empty
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion_insert
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteUnion_insert
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter_insert
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.finiteInter_insert
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_finiteUnion
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_finiteUnion
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_finiteInter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_finiteInter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_prod_le_inter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_prod_le_inter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_prod_compl_le_compl_union
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.weightedProbability_prod_compl_le_compl_union
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_one_sub_pow_le_one_sub_weightedProbability_iUnion
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_one_sub_pow_le_one_sub_weightedProbability_iUnion
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_one_sub_le_rpow_one_sub_weightedProbability_iUnion
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_one_sub_le_rpow_one_sub_weightedProbability_iUnion
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_fkg
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_fkg
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_nonneg
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_nonneg
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_le_one
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absoluteProbability_le_one
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability_eq_absoluteProbability
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsoluteProbability_eq_absoluteProbability
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.rawProfileCrossingEvent
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.rawProfileCrossingEvent
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_rawProfileCrossingEvent
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_rawProfileCrossingEvent
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_profileCrossingEvent
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.increasing_profileCrossingEvent
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absolute_crossing_probability_mono
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absolute_crossing_probability_mono
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsolute_crossing_probability_mono
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.signedAbsolute_crossing_probability_mono
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.crossing_iff_exists_of_start_arc_cover
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.crossing_iff_exists_of_start_arc_cover
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent_eq_iUnion
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.profileCrossingEvent_eq_iUnion
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_absolute_crossing_one_sub_le_rpow
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.exists_absolute_crossing_one_sub_le_rpow
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.absolute_crossing_prod_le_inter
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.absolute_crossing_prod_le_inter
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.realHorizontalSegment
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.realHorizontalSegment
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.horizontalTranslate
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.horizontalTranslate
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.segment
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.segment
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.I
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.I
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.J
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.J
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.K
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.K
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.L
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.L
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.segment_shift
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.segment_shift
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.I_shift
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.I_shift
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.latticeArc
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.latticeArc
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.exists_segment_crossing_one_sub_le_rpow
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.DCHLRR.exists_segment_crossing_one_sub_le_rpow
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedHomFintype
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedHomFintype
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSpace
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSingletonClass
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedHomMeasurableSingletonClass
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_isProbability
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_isProbability
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.planarHeightNeg
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.planarHeightNeg
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedHomNeg
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedHomNeg
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedHomNegEquiv
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedHomNegEquiv
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.map_planarSignedUniformMeasure_neg
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.map_planarSignedUniformMeasure_neg
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_real
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_real
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedAbsCrossing_measureReal_le_two_mul_pos
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedAbsCrossing_measureReal_le_two_mul_pos
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.absCrossingEvent_eq_preimage_profileCrossingEvent
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.absCrossingEvent_eq_preimage_profileCrossingEvent
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_real_abs
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.planarSignedUniformMeasure_real_abs
+
+#check @SquareIce.RaySpinka.SignedCrossingSign.signedAbsoluteProbability_le_two_mul_pos
+#print axioms SquareIce.RaySpinka.SignedCrossingSign.signedAbsoluteProbability_le_two_mul_pos
+
+#check @SquareIce.RaySpinka.RenormalizationIteration.normalized_scale_le_half_pow
+#print axioms SquareIce.RaySpinka.RenormalizationIteration.normalized_scale_le_half_pow
+
+#check @SquareIce.RaySpinka.RenormalizationIteration.scale_le_exp_double
+#print axioms SquareIce.RaySpinka.RenormalizationIteration.scale_le_exp_double
+
+#check @SquareIce.RaySpinka.RenormalizationIteration.exists_exp_double_decay
+#print axioms SquareIce.RaySpinka.RenormalizationIteration.exists_exp_double_decay
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointRelation
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointRelation
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointArc
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointArc
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointArc_cover
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointArc_cover
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.twoProfile_mem_pointCrossing
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.twoProfile_mem_pointCrossing
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointCrossing_two_pos
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.pointCrossing_two_pos
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_point_selection
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_point_selection
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_point_gluing
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_point_gluing
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_cbc_crossing
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_cbc_crossing
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_signed_law_identity
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_signed_law_identity
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.centre_mem_segment_zero
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.centre_mem_segment_zero
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.translated_centre_mem_segment_one
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.translated_centre_mem_segment_one
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_sign_comparison
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.actual_sign_comparison
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence_pos
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence_pos
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence_rec
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricRenormalizationSequence_rec
+
+#check @SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricSeries_double_decay
+#print axioms SquareIce.RaySpinka.AbsoluteCrossingSelection.Client.geometricSeries_double_decay
