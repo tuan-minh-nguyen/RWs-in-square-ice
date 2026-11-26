@@ -1,0 +1,1963 @@
+SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input : SquareIce.InfiniteVolume.StationaryModel →
+  Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.fair_sign_observable : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀ (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex) (K : Real)
+      (F : SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable s K)
+      (A : Set.{0} SquareIce.Environment),
+      @MeasurableSet.{0} SquareIce.Environment SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma A →
+        @MeasureTheory.Integrable.{0, 0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@SeminormedAddGroup.toContinuousENorm.{0} Real
+              (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+            SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (fun ω =>
+              @dite.{1} Real (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                (Classical.propDecidable
+                  (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω))
+                (fun h =>
+                  @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply s K F ω h
+                    (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns s ω h))
+                fun h => @OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π A) →
+          @Eq.{1} Real
+            (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π A)
+              fun ω =>
+              @dite.{1} Real (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                (Classical.propDecidable
+                  (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω))
+                (fun h =>
+                  @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply s K F ω h
+                    (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns s ω h))
+                fun h => @OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π A)
+              fun ω =>
+              @dite.{1} Real (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                (Classical.propDecidable
+                  (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω))
+                (fun h =>
+                  @Finset.expect.{0, 0}
+                    (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω h) →
+                      Bool)
+                    Real Real.instAddCommMonoid
+                    (@Algebra.toModule.{0, 0} NNRat Real instCommSemiringNNRat Real.semiring
+                      (@DivisionSemiring.toNNRatAlgebra.{0} Real
+                        (@Semifield.toDivisionSemiring.{0} Real (@Field.toSemifield.{0} Real Real.instField)) ⋯))
+                    (@Finset.univ.{0}
+                      (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω h) →
+                        Bool)
+                      (@Pi.instFintype.{0, 0}
+                        (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω h))
+                        (fun a => Bool)
+                        (fun a b =>
+                          @Subtype.instDecidableEq.{1} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                            (@Membership.mem.{0, 0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                              (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                              (@SetLike.instMembership.{0, 0}
+                                (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                                (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                                (@Finset.instSetLike.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)))
+                              (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω
+                                h))
+                            (fun a b =>
+                              @Finset.decidableEq.{0} SquareIce.ComponentBandBridge.OddFaceIndex
+                                (fun a b =>
+                                  @Subtype.instDecidableEq.{1} SquareIce.InfiniteVolume.Lattice SquareIce.OddFace
+                                    (fun a b =>
+                                      @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                                    a b)
+                                a b)
+                            a b)
+                        (@Finset.Subtype.fintype.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                          (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω h))
+                        fun a => Bool.fintype))
+                    fun ε =>
+                    @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply s K F ω h ε)
+                fun h => @OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.fair_sign_observable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.of_legacy : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.of_legacy' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_eq_unsignedCrossKernel : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          @Filter.Eventually.{0} SquareIce.Environment
+            (fun ω =>
+              SquareIce.ComponentBandBridge.FiniteComponentAt
+                (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+            (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+              (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              ⋯ D.π))
+      (m n : Nat) (x y : SquareIce.InfiniteVolume.Lattice),
+      @Eq.{1} Real
+        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0} D
+              SquareIce.ComponentBandBridge.OddFaceIndex
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) x ω)
+            (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0} D
+              SquareIce.ComponentBandBridge.OddFaceIndex
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) y ω))
+        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel D hfinite m n x y ω)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_eq_unsignedCrossKernel' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalSecondMoment_eq_unsignedCrossKernel : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          @Filter.Eventually.{0} SquareIce.Environment
+            (fun ω =>
+              SquareIce.ComponentBandBridge.FiniteComponentAt
+                (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+            (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+              (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              ⋯ D.π))
+      (n : Nat) (x : SquareIce.InfiniteVolume.Lattice),
+      @Eq.{1} Real
+        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0} D
+              SquareIce.ComponentBandBridge.OddFaceIndex
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) x ω)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel D hfinite n n x x ω)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalSecondMoment_eq_unsignedCrossKernel' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_of_ne_of_unsignedKernel : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          @Filter.Eventually.{0} SquareIce.Environment
+            (fun ω =>
+              SquareIce.ComponentBandBridge.FiniteComponentAt
+                (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+            (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+              (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              ⋯ D.π))
+      {m n : Nat},
+      @Ne.{1} Nat m n →
+        ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+          @Eq.{1} Real
+            (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0} D
+                  SquareIce.ComponentBandBridge.OddFaceIndex
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) x ω)
+                (@SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0} D
+                  SquareIce.ComponentBandBridge.OddFaceIndex
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) y ω))
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_of_ne_of_unsignedKernel' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_injective.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → SquareIce.InfiniteVolume.Lattice} [DecidableEq.{u_1 + 1} ι]
+  (E : @SquareIce.HeightEnsemble.{u_1} ι seeds) (h : @SquareIce.HeightEnsemble.Config.{u_1} ι seeds E),
+  @Function.Injective.{u_1 + 1, 1} ι
+    ↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+        (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+        (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+          (@Subtype.val.{1} SquareIce.NormalizedHeight
+            (fun h =>
+              @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                  (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+            h))
+        ⋯)
+    fun i =>
+    @SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+        (@Subtype.val.{1} SquareIce.NormalizedHeight
+          (fun h =>
+            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+              (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+          h))
+      ⋯ (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds E i)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_injective' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_surjective.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → SquareIce.InfiniteVolume.Lattice} [DecidableEq.{u_1 + 1} ι]
+  (E : @SquareIce.HeightEnsemble.{u_1} ι seeds) (h : @SquareIce.HeightEnsemble.Config.{u_1} ι seeds E),
+  @Function.Surjective.{u_1 + 1, 1} ι
+    ↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+        (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+        (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+          (@Subtype.val.{1} SquareIce.NormalizedHeight
+            (fun h =>
+              @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                  (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+            h))
+        ⋯)
+    fun i =>
+    @SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+        (@Subtype.val.{1} SquareIce.NormalizedHeight
+          (fun h =>
+            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+              (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+          h))
+      ⋯ (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds E i)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_surjective' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv.{u_1} : {ι :
+    Type u_1} →
+  [inst : Fintype.{u_1} ι] →
+    {seeds : ι → SquareIce.InfiniteVolume.Lattice} →
+      [DecidableEq.{u_1 + 1} ι] →
+        (E : @SquareIce.HeightEnsemble.{u_1} ι seeds) →
+          (h : @SquareIce.HeightEnsemble.Config.{u_1} ι seeds E) →
+            Equiv.{u_1 + 1, 1} ι
+              ↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                    seeds E)
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} SquareIce.NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                            SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                          (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+                      h))
+                  ⋯)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv_apply.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → SquareIce.InfiniteVolume.Lattice}
+  [inst_1 : DecidableEq.{u_1 + 1} ι] (E : @SquareIce.HeightEnsemble.{u_1} ι seeds)
+  (h : @SquareIce.HeightEnsemble.Config.{u_1} ι seeds E) (i : ι),
+  @Eq.{1}
+    (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+        (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+        (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+          (@Subtype.val.{1} SquareIce.NormalizedHeight
+            (fun h =>
+              @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                  (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+            h))
+        ⋯))
+    (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}
+      (Equiv.{u_1 + 1, 1} ι
+        ↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+            (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+              E)
+            (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} SquareIce.NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                      (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                    (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+                h))
+            ⋯))
+      ι
+      (fun x =>
+        ↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+            (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+              E)
+            (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} SquareIce.NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                      (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                    (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+                h))
+            ⋯))
+      (@EquivLike.toFunLike.{u_1 + 1, u_1 + 1, 1}
+        (Equiv.{u_1 + 1, 1} ι
+          ↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+              (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                seeds E)
+              (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} SquareIce.NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                        (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                      (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+                  h))
+              ⋯))
+        ι
+        (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+            (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+              E)
+            (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} SquareIce.NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                      (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                    (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+                h))
+            ⋯))
+        (@Equiv.instEquivLike.{u_1 + 1, 1} ι
+          ↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+              (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                seeds E)
+              (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} SquareIce.NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                        (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                      (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+                  h))
+              ⋯)))
+      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv.{u_1} ι
+        inst seeds inst_1 E h)
+      i)
+    (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+        (@Subtype.val.{1} SquareIce.NormalizedHeight
+          (fun h =>
+            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+              (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds E) h)
+          h))
+      ⋯
+      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds E i))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.selectedField_eq_of_mem_condition.{u_1} : ∀
+  {ι : Type u_1} {seeds : ι → SquareIce.InfiniteVolume.Lattice} (E : @SquareIce.HeightEnsemble.{u_1} ι seeds)
+  (g : SquareIce.InfiniteVolume.Lattice → Int)
+  (h : @SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g)),
+  @Eq.{1} (SquareIce.ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+    (SquareIce.ComponentBandBridge.CompatibleO1.selectedField
+      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+        (@Subtype.val.{1} SquareIce.NormalizedHeight
+          (fun h =>
+            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+              (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+              h)
+          h)))
+    fun u => g (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.EvenFace x) u)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.selectedField_eq_of_mem_condition' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.transportSignsEquiv : {ω η :
+    SquareIce.Environment} →
+  {s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex} →
+    (hω : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+      (hη : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η) →
+        @Eq.{1} (SquareIce.ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+            (SquareIce.ComponentBandBridge.CompatibleO1.selectedField ω)
+            (SquareIce.ComponentBandBridge.CompatibleO1.selectedField η) →
+          Equiv.{1, 1}
+            (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hω) → Bool)
+            (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s η hη) → Bool)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.transportSignsEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.expect_eq_of_selectedField_eq : ∀
+  {s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex}
+  {F :
+    {ω : SquareIce.Environment} →
+      (h : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+        (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω h) → Bool) → Real},
+  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent s fun {ω} => @F ω) →
+    ∀ {ω η : SquareIce.Environment} (hω : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+      (hη : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η),
+      @Eq.{1} (SquareIce.ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+          (SquareIce.ComponentBandBridge.CompatibleO1.selectedField ω)
+          (SquareIce.ComponentBandBridge.CompatibleO1.selectedField η) →
+        @Eq.{1} Real
+          (@Finset.expect.{0, 0}
+            (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hω) → Bool) Real
+            Real.instAddCommMonoid
+            (@Algebra.toModule.{0, 0} NNRat Real instCommSemiringNNRat Real.semiring
+              (@DivisionSemiring.toNNRatAlgebra.{0} Real
+                (@Semifield.toDivisionSemiring.{0} Real (@Field.toSemifield.{0} Real Real.instField)) ⋯))
+            (@Finset.univ.{0}
+              (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hω) → Bool)
+              (@Pi.instFintype.{0, 0}
+                (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hω))
+                (fun a => Bool)
+                (fun a b =>
+                  @Subtype.instDecidableEq.{1} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                    (@Membership.mem.{0, 0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                      (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                      (@SetLike.instMembership.{0, 0}
+                        (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                        (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                        (@Finset.instSetLike.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)))
+                      (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hω))
+                    (fun a b =>
+                      @Finset.decidableEq.{0} SquareIce.ComponentBandBridge.OddFaceIndex
+                        (fun a b =>
+                          @Subtype.instDecidableEq.{1} SquareIce.InfiniteVolume.Lattice SquareIce.OddFace
+                            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                            a b)
+                        a b)
+                    a b)
+                (@Finset.Subtype.fintype.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                  (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hω))
+                fun a => Bool.fintype))
+            fun ε => @F ω hω ε)
+          (@Finset.expect.{0, 0}
+            (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s η hη) → Bool) Real
+            Real.instAddCommMonoid
+            (@Algebra.toModule.{0, 0} NNRat Real instCommSemiringNNRat Real.semiring
+              (@DivisionSemiring.toNNRatAlgebra.{0} Real
+                (@Semifield.toDivisionSemiring.{0} Real (@Field.toSemifield.{0} Real Real.instField)) ⋯))
+            (@Finset.univ.{0}
+              (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s η hη) → Bool)
+              (@Pi.instFintype.{0, 0}
+                (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s η hη))
+                (fun a => Bool)
+                (fun a b =>
+                  @Subtype.instDecidableEq.{1} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                    (@Membership.mem.{0, 0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                      (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                      (@SetLike.instMembership.{0, 0}
+                        (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                        (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                        (@Finset.instSetLike.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)))
+                      (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s η hη))
+                    (fun a b =>
+                      @Finset.decidableEq.{0} SquareIce.ComponentBandBridge.OddFaceIndex
+                        (fun a b =>
+                          @Subtype.instDecidableEq.{1} SquareIce.InfiniteVolume.Lattice SquareIce.OddFace
+                            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                            a b)
+                        a b)
+                    a b)
+                (@Finset.Subtype.fintype.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                  (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s η hη))
+                fun a => Bool.fintype))
+            fun ε => @F η hη ε)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.expect_eq_of_selectedField_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.integral_conditioned_native_bandProduct.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → SquareIce.InfiniteVolume.Lattice} [DecidableEq.{u_1 + 1} ι]
+  (E : @SquareIce.HeightEnsemble.{u_1} ι seeds) (g : SquareIce.InfiniteVolume.Lattice → Int)
+  [inst_2 :
+    Nonempty.{1}
+      (@SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))]
+  [inst_3 :
+    MeasurableSpace.{0}
+      (@SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))]
+  [@MeasurableSingletonClass.{0}
+      (@SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g)) inst_3]
+  (tm tn : Real) (x y : SquareIce.InfiniteVolume.Lattice),
+  have μ :=
+    @PMF.toMeasure.{0}
+      (@SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g)) inst_3
+      (@PMF.uniformOfFintype.{0}
+        (@SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+        (@SquareIce.HeightEnsemble.instFintypeConfig.{u_1} ι seeds
+          (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+        inst_2);
+  And
+    (@MeasureTheory.Integrable.{0, 0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+      (@SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g)) inst_3
+      (fun h =>
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tm
+            (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+              (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+            x
+            (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} SquareIce.NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                      (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                    (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                      (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                    h)
+                h)))
+          (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tn
+            (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+              (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+            y
+            (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} SquareIce.NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                      (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                    (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                      (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                    h)
+                h))))
+      μ)
+    (And
+      (@MeasureTheory.Integrable.{0, 0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        (@SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g)) inst_3
+        (fun h =>
+          @Finset.expect.{0, 0}
+            (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                    seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} SquareIce.NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                            SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                          (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                            (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                          h)
+                      h))
+                  ⋯) →
+              Bool)
+            Real Real.instAddCommMonoid
+            (@Algebra.toModule.{0, 0} NNRat Real instCommSemiringNNRat Real.semiring
+              (@DivisionSemiring.toNNRatAlgebra.{0} Real
+                (@Semifield.toDivisionSemiring.{0} Real (@Field.toSemifield.{0} Real Real.instField)) ⋯))
+            (@Finset.univ.{0}
+              (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                    (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                      inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                      (@Subtype.val.{1} SquareIce.NormalizedHeight
+                        (fun h =>
+                          @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                              SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                            (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                              (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                            h)
+                        h))
+                    ⋯) →
+                Bool)
+              (@Pi.instFintype.{0, 0}
+                (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                    (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                      inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                      (@Subtype.val.{1} SquareIce.NormalizedHeight
+                        (fun h =>
+                          @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                              SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                            (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                              (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                            h)
+                        h))
+                    ⋯))
+                (fun a => Bool)
+                (fun a b =>
+                  @Subtype.instDecidableEq.{1} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                    (@Membership.mem.{0, 0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                      (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                      (@SetLike.instMembership.{0, 0}
+                        (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                        (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                        (@Finset.instSetLike.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)))
+                      (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                        (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                          inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                        (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                          (@Subtype.val.{1} SquareIce.NormalizedHeight
+                            (fun h =>
+                              @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                                (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                  SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                                (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                                  (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                                h)
+                            h))
+                        ⋯))
+                    (fun a b =>
+                      @Finset.decidableEq.{0} SquareIce.ComponentBandBridge.OddFaceIndex
+                        (fun a b =>
+                          @Subtype.instDecidableEq.{1} SquareIce.InfiniteVolume.Lattice SquareIce.OddFace
+                            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                            a b)
+                        a b)
+                    a b)
+                (@Finset.Subtype.fintype.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                  (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                    (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                      inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                      (@Subtype.val.{1} SquareIce.NormalizedHeight
+                        (fun h =>
+                          @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                              SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                            (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                              (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                            h)
+                        h))
+                    ⋯))
+                fun a => Bool.fintype))
+            fun ε =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                  seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} SquareIce.NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                          SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                        (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                          (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                        h)
+                    h))
+                ⋯ x ε)
+              (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                  seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} SquareIce.NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                          SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                        (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                          (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                        h)
+                    h))
+                ⋯ y ε))
+        μ)
+      (And
+        (@Eq.{1} Real
+          (@MeasureTheory.integral.{0, 0}
+            (@SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            inst_3 μ fun h =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tm
+                (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                  seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                x
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} SquareIce.NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                          SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                        (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                          (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                        h)
+                    h)))
+              (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tn
+                (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                  seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                y
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} SquareIce.NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                          SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                        (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                          (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                        h)
+                    h))))
+          (@MeasureTheory.integral.{0, 0}
+            (@SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            inst_3 μ fun h =>
+            @Finset.expect.{0, 0}
+              (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                    (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                      inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                      (@Subtype.val.{1} SquareIce.NormalizedHeight
+                        (fun h =>
+                          @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                              SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                            (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                              (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                            h)
+                        h))
+                    ⋯) →
+                Bool)
+              Real Real.instAddCommMonoid
+              (@Algebra.toModule.{0, 0} NNRat Real instCommSemiringNNRat Real.semiring
+                (@DivisionSemiring.toNNRatAlgebra.{0} Real
+                  (@Semifield.toDivisionSemiring.{0} Real (@Field.toSemifield.{0} Real Real.instField)) ⋯))
+              (@Finset.univ.{0}
+                (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                        inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                                (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                              h)
+                          h))
+                      ⋯) →
+                  Bool)
+                (@Pi.instFintype.{0, 0}
+                  (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                        inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                                (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                              h)
+                          h))
+                      ⋯))
+                  (fun a => Bool)
+                  (fun a b =>
+                    @Subtype.instDecidableEq.{1} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                      (@Membership.mem.{0, 0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                        (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                        (@SetLike.instMembership.{0, 0}
+                          (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                          (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                          (@Finset.instSetLike.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)))
+                        (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                          (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1}
+                            ι inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                          (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                            (@Subtype.val.{1} SquareIce.NormalizedHeight
+                              (fun h =>
+                                @Membership.mem.{0, 0} SquareIce.NormalizedHeight
+                                  (Finset.{0} SquareIce.NormalizedHeight)
+                                  (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                    SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                                  (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                                    (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                                  h)
+                              h))
+                          ⋯))
+                      (fun a b =>
+                        @Finset.decidableEq.{0} SquareIce.ComponentBandBridge.OddFaceIndex
+                          (fun a b =>
+                            @Subtype.instDecidableEq.{1} SquareIce.InfiniteVolume.Lattice SquareIce.OddFace
+                              (fun a b =>
+                                @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                              a b)
+                          a b)
+                      a b)
+                  (@Finset.Subtype.fintype.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                    (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                        inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                                (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                              h)
+                          h))
+                      ⋯))
+                  fun a => Bool.fintype))
+              fun ε =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                    seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} SquareIce.NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                            SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                          (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                            (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                          h)
+                      h))
+                  ⋯ x ε)
+                (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                    seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} SquareIce.NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                            SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                          (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                            (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                          h)
+                      h))
+                  ⋯ y ε)))
+        (@Eq.{1} Real
+          (@MeasureTheory.integral.{0, 0}
+            (@SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            inst_3 μ fun h =>
+            @Finset.expect.{0, 0}
+              (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                    (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                      inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                      (@Subtype.val.{1} SquareIce.NormalizedHeight
+                        (fun h =>
+                          @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                              SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                            (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                              (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                            h)
+                        h))
+                    ⋯) →
+                Bool)
+              Real Real.instAddCommMonoid
+              (@Algebra.toModule.{0, 0} NNRat Real instCommSemiringNNRat Real.semiring
+                (@DivisionSemiring.toNNRatAlgebra.{0} Real
+                  (@Semifield.toDivisionSemiring.{0} Real (@Field.toSemifield.{0} Real Real.instField)) ⋯))
+              (@Finset.univ.{0}
+                (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                        inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                                (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                              h)
+                          h))
+                      ⋯) →
+                  Bool)
+                (@Pi.instFintype.{0, 0}
+                  (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                        inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                                (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                              h)
+                          h))
+                      ⋯))
+                  (fun a => Bool)
+                  (fun a b =>
+                    @Subtype.instDecidableEq.{1} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                      (@Membership.mem.{0, 0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                        (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                        (@SetLike.instMembership.{0, 0}
+                          (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                          (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                          (@Finset.instSetLike.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)))
+                        (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                          (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1}
+                            ι inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                          (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                            (@Subtype.val.{1} SquareIce.NormalizedHeight
+                              (fun h =>
+                                @Membership.mem.{0, 0} SquareIce.NormalizedHeight
+                                  (Finset.{0} SquareIce.NormalizedHeight)
+                                  (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                    SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                                  (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                                    (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                                  h)
+                              h))
+                          ⋯))
+                      (fun a b =>
+                        @Finset.decidableEq.{0} SquareIce.ComponentBandBridge.OddFaceIndex
+                          (fun a b =>
+                            @Subtype.instDecidableEq.{1} SquareIce.InfiniteVolume.Lattice SquareIce.OddFace
+                              (fun a b =>
+                                @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                              a b)
+                          a b)
+                      a b)
+                  (@Finset.Subtype.fintype.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                    (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι
+                        inst seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                                (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                              h)
+                          h))
+                      ⋯))
+                  fun a => Bool.fintype))
+              fun ε =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                    seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} SquareIce.NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                            SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                          (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                            (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                          h)
+                      h))
+                  ⋯ x ε)
+                (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                    seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} SquareIce.NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                            SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                          (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                            (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                          h)
+                      h))
+                  ⋯ y ε))
+          (@MeasureTheory.integral.{0, 0}
+            (@SquareIce.HeightEnsemble.Config.{u_1} ι seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            inst_3 μ fun h =>
+            @SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel tm tn
+              (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst
+                seeds (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+              (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} SquareIce.NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                        (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                      (@SquareIce.HeightEnsemble.heights.{u_1} ι seeds
+                        (@SquareIce.HeightEnsemble.condition.{u_1} ι seeds E g))
+                      h)
+                  h))
+              ⋯ x y))))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.integral_conditioned_native_bandProduct' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale : Real
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale_pos : @LT.lt.{0} Real
+  Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childRadiusActive : ∀
+  (h :
+    @SquareIce.HeightEnsemble.Config.{0} Bool
+      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+      (@SquareIce.HeightEnsemble.condition.{0} Bool
+        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale
+    (@Subtype.val.{1} SquareIce.ComponentBandBridge.OddFaceIndex
+      (fun x =>
+        @Membership.mem.{0, 0} SquareIce.ComponentBandBridge.OddFaceIndex
+          (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+            SquareIce.ComponentBandBridge.OddFaceIndex
+            (@Finset.instSetLike.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+          (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            (@SquareIce.HeightEnsemble.condition.{0} Bool
+              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+          x)
+      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{0} Bool Bool.fintype
+        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        (@SquareIce.HeightEnsemble.condition.{0} Bool
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+        Bool.false))
+    SquareIce.NestedTent.seedInner
+    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+      (@Subtype.val.{1} SquareIce.NormalizedHeight
+        (fun h =>
+          @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+              (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+            (@SquareIce.HeightEnsemble.heights.{0} Bool
+              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            h)
+        h))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childRadiusActive' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childUnsignedSummand_ne_zero : ∀
+  (h :
+    @SquareIce.HeightEnsemble.Config.{0} Bool
+      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+      (@SquareIce.HeightEnsemble.condition.{0} Bool
+        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)),
+  @Ne.{1} Real
+    (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand
+      (@Subtype.val.{1} SquareIce.ComponentBandBridge.OddFaceIndex
+        (fun x =>
+          @Membership.mem.{0, 0} SquareIce.ComponentBandBridge.OddFaceIndex
+            (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+              SquareIce.ComponentBandBridge.OddFaceIndex
+              (@Finset.instSetLike.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+            (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+              Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            x)
+        (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{0} Bool Bool.fintype
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          (@SquareIce.HeightEnsemble.condition.{0} Bool
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+          Bool.false))
+      SquareIce.NestedTent.seedInner
+      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+        (@Subtype.val.{1} SquareIce.NormalizedHeight
+          (fun h =>
+            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+              (@SquareIce.HeightEnsemble.heights.{0} Bool
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                (@SquareIce.HeightEnsemble.condition.{0} Bool
+                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+              h)
+          h)))
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childUnsignedSummand_ne_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_native_bandProduct_covariance : ∀
+  (tm tn : Real) (x y : SquareIce.InfiniteVolume.Lattice),
+  have μ :=
+    @PMF.toMeasure.{0}
+      (@SquareIce.HeightEnsemble.Config.{0} Bool
+        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        (@SquareIce.HeightEnsemble.condition.{0} Bool
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+      SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+      (@PMF.uniformOfFintype.{0}
+        (@SquareIce.HeightEnsemble.Config.{0} Bool
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          (@SquareIce.HeightEnsemble.condition.{0} Bool
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+        (@SquareIce.HeightEnsemble.instFintypeConfig.{0} Bool
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          (@SquareIce.HeightEnsemble.condition.{0} Bool
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedCondition_nonempty);
+  And
+    (@MeasureTheory.Integrable.{0, 0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+      (@SquareIce.HeightEnsemble.Config.{0} Bool
+        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        (@SquareIce.HeightEnsemble.condition.{0} Bool
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+      SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+      (fun h =>
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tm
+            (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+              Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            x
+            (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} SquareIce.NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                      (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                    (@SquareIce.HeightEnsemble.heights.{0} Bool
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      (@SquareIce.HeightEnsemble.condition.{0} Bool
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                    h)
+                h)))
+          (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tn
+            (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+              Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            y
+            (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} SquareIce.NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                      (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                    (@SquareIce.HeightEnsemble.heights.{0} Bool
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      (@SquareIce.HeightEnsemble.condition.{0} Bool
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                    h)
+                h))))
+      μ)
+    (And
+      (@MeasureTheory.Integrable.{0, 0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        (@SquareIce.HeightEnsemble.Config.{0} Bool
+          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          (@SquareIce.HeightEnsemble.condition.{0} Bool
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+        SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+        (fun h =>
+          @Finset.expect.{0, 0}
+            (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                    Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    (@SquareIce.HeightEnsemble.condition.{0} Bool
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} SquareIce.NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                            SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                          (@SquareIce.HeightEnsemble.heights.{0} Bool
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            (@SquareIce.HeightEnsemble.condition.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                          h)
+                      h))
+                  ⋯) →
+              Bool)
+            Real Real.instAddCommMonoid
+            (@Algebra.toModule.{0, 0} NNRat Real instCommSemiringNNRat Real.semiring
+              (@DivisionSemiring.toNNRatAlgebra.{0} Real
+                (@Semifield.toDivisionSemiring.{0} Real (@Field.toSemifield.{0} Real Real.instField)) ⋯))
+            (@Finset.univ.{0}
+              (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                    (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                      Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      (@SquareIce.HeightEnsemble.condition.{0} Bool
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                      (@Subtype.val.{1} SquareIce.NormalizedHeight
+                        (fun h =>
+                          @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                              SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                            (@SquareIce.HeightEnsemble.heights.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                            h)
+                        h))
+                    ⋯) →
+                Bool)
+              (@Pi.instFintype.{0, 0}
+                (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                    (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                      Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      (@SquareIce.HeightEnsemble.condition.{0} Bool
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                      (@Subtype.val.{1} SquareIce.NormalizedHeight
+                        (fun h =>
+                          @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                              SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                            (@SquareIce.HeightEnsemble.heights.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                            h)
+                        h))
+                    ⋯))
+                (fun a => Bool)
+                (fun a b =>
+                  @Subtype.instDecidableEq.{1} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                    (@Membership.mem.{0, 0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                      (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                      (@SetLike.instMembership.{0, 0}
+                        (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                        (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                        (@Finset.instSetLike.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)))
+                      (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                        (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0}
+                          Bool Bool.fintype
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          (@SquareIce.HeightEnsemble.condition.{0} Bool
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                        (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                          (@Subtype.val.{1} SquareIce.NormalizedHeight
+                            (fun h =>
+                              @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                                (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                  SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                                (@SquareIce.HeightEnsemble.heights.{0} Bool
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                  (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                                h)
+                            h))
+                        ⋯))
+                    (fun a b =>
+                      @Finset.decidableEq.{0} SquareIce.ComponentBandBridge.OddFaceIndex
+                        (fun a b =>
+                          @Subtype.instDecidableEq.{1} SquareIce.InfiniteVolume.Lattice SquareIce.OddFace
+                            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                            a b)
+                        a b)
+                    a b)
+                (@Finset.Subtype.fintype.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                  (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                    (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                      Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      (@SquareIce.HeightEnsemble.condition.{0} Bool
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                      (@Subtype.val.{1} SquareIce.NormalizedHeight
+                        (fun h =>
+                          @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                              SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                            (@SquareIce.HeightEnsemble.heights.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                            h)
+                        h))
+                    ⋯))
+                fun a => Bool.fintype))
+            fun ε =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                  Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@SquareIce.HeightEnsemble.condition.{0} Bool
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} SquareIce.NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                          SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                        (@SquareIce.HeightEnsemble.heights.{0} Bool
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          (@SquareIce.HeightEnsemble.condition.{0} Bool
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                        h)
+                    h))
+                ⋯ x ε)
+              (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                  Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@SquareIce.HeightEnsemble.condition.{0} Bool
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} SquareIce.NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                          SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                        (@SquareIce.HeightEnsemble.heights.{0} Bool
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          (@SquareIce.HeightEnsemble.condition.{0} Bool
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                        h)
+                    h))
+                ⋯ y ε))
+        μ)
+      (And
+        (@Eq.{1} Real
+          (@MeasureTheory.integral.{0, 0}
+            (@SquareIce.HeightEnsemble.Config.{0} Bool
+              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+            μ fun h =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tm
+                (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                  Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@SquareIce.HeightEnsemble.condition.{0} Bool
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                x
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} SquareIce.NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                          SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                        (@SquareIce.HeightEnsemble.heights.{0} Bool
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          (@SquareIce.HeightEnsemble.condition.{0} Bool
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                        h)
+                    h)))
+              (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tn
+                (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                  Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@SquareIce.HeightEnsemble.condition.{0} Bool
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                y
+                (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} SquareIce.NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                          SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                        (@SquareIce.HeightEnsemble.heights.{0} Bool
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          (@SquareIce.HeightEnsemble.condition.{0} Bool
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                        h)
+                    h))))
+          (@MeasureTheory.integral.{0, 0}
+            (@SquareIce.HeightEnsemble.Config.{0} Bool
+              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+            μ fun h =>
+            @Finset.expect.{0, 0}
+              (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                    (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                      Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      (@SquareIce.HeightEnsemble.condition.{0} Bool
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                      (@Subtype.val.{1} SquareIce.NormalizedHeight
+                        (fun h =>
+                          @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                              SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                            (@SquareIce.HeightEnsemble.heights.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                            h)
+                        h))
+                    ⋯) →
+                Bool)
+              Real Real.instAddCommMonoid
+              (@Algebra.toModule.{0, 0} NNRat Real instCommSemiringNNRat Real.semiring
+                (@DivisionSemiring.toNNRatAlgebra.{0} Real
+                  (@Semifield.toDivisionSemiring.{0} Real (@Field.toSemifield.{0} Real Real.instField)) ⋯))
+              (@Finset.univ.{0}
+                (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                        Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        (@SquareIce.HeightEnsemble.condition.{0} Bool
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{0} Bool
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                              h)
+                          h))
+                      ⋯) →
+                  Bool)
+                (@Pi.instFintype.{0, 0}
+                  (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                        Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        (@SquareIce.HeightEnsemble.condition.{0} Bool
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{0} Bool
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                              h)
+                          h))
+                      ⋯))
+                  (fun a => Bool)
+                  (fun a b =>
+                    @Subtype.instDecidableEq.{1} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                      (@Membership.mem.{0, 0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                        (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                        (@SetLike.instMembership.{0, 0}
+                          (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                          (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                          (@Finset.instSetLike.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)))
+                        (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                          (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0}
+                            Bool Bool.fintype
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            (@SquareIce.HeightEnsemble.condition.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                          (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                            (@Subtype.val.{1} SquareIce.NormalizedHeight
+                              (fun h =>
+                                @Membership.mem.{0, 0} SquareIce.NormalizedHeight
+                                  (Finset.{0} SquareIce.NormalizedHeight)
+                                  (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                    SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                                  (@SquareIce.HeightEnsemble.heights.{0} Bool
+                                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                    (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                                  h)
+                              h))
+                          ⋯))
+                      (fun a b =>
+                        @Finset.decidableEq.{0} SquareIce.ComponentBandBridge.OddFaceIndex
+                          (fun a b =>
+                            @Subtype.instDecidableEq.{1} SquareIce.InfiniteVolume.Lattice SquareIce.OddFace
+                              (fun a b =>
+                                @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                              a b)
+                          a b)
+                      a b)
+                  (@Finset.Subtype.fintype.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                    (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                        Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        (@SquareIce.HeightEnsemble.condition.{0} Bool
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{0} Bool
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                              h)
+                          h))
+                      ⋯))
+                  fun a => Bool.fintype))
+              fun ε =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                    Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    (@SquareIce.HeightEnsemble.condition.{0} Bool
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} SquareIce.NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                            SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                          (@SquareIce.HeightEnsemble.heights.{0} Bool
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            (@SquareIce.HeightEnsemble.condition.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                          h)
+                      h))
+                  ⋯ x ε)
+                (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                    Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    (@SquareIce.HeightEnsemble.condition.{0} Bool
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} SquareIce.NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                            SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                          (@SquareIce.HeightEnsemble.heights.{0} Bool
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            (@SquareIce.HeightEnsemble.condition.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                          h)
+                      h))
+                  ⋯ y ε)))
+        (@Eq.{1} Real
+          (@MeasureTheory.integral.{0, 0}
+            (@SquareIce.HeightEnsemble.Config.{0} Bool
+              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+            μ fun h =>
+            @Finset.expect.{0, 0}
+              (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                    (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                      Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      (@SquareIce.HeightEnsemble.condition.{0} Bool
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                    (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                      (@Subtype.val.{1} SquareIce.NormalizedHeight
+                        (fun h =>
+                          @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                              SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                            (@SquareIce.HeightEnsemble.heights.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                            h)
+                        h))
+                    ⋯) →
+                Bool)
+              Real Real.instAddCommMonoid
+              (@Algebra.toModule.{0, 0} NNRat Real instCommSemiringNNRat Real.semiring
+                (@DivisionSemiring.toNNRatAlgebra.{0} Real
+                  (@Semifield.toDivisionSemiring.{0} Real (@Field.toSemifield.{0} Real Real.instField)) ⋯))
+              (@Finset.univ.{0}
+                (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                        Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        (@SquareIce.HeightEnsemble.condition.{0} Bool
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{0} Bool
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                              h)
+                          h))
+                      ⋯) →
+                  Bool)
+                (@Pi.instFintype.{0, 0}
+                  (↥(@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                        Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        (@SquareIce.HeightEnsemble.condition.{0} Bool
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{0} Bool
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                              h)
+                          h))
+                      ⋯))
+                  (fun a => Bool)
+                  (fun a b =>
+                    @Subtype.instDecidableEq.{1} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                      (@Membership.mem.{0, 0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                        (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                        (@SetLike.instMembership.{0, 0}
+                          (Finset.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex))
+                          (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                          (@Finset.instSetLike.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)))
+                        (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                          (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0}
+                            Bool Bool.fintype
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            (@SquareIce.HeightEnsemble.condition.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                          (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                            (@Subtype.val.{1} SquareIce.NormalizedHeight
+                              (fun h =>
+                                @Membership.mem.{0, 0} SquareIce.NormalizedHeight
+                                  (Finset.{0} SquareIce.NormalizedHeight)
+                                  (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                    SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                                  (@SquareIce.HeightEnsemble.heights.{0} Bool
+                                    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                    (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                                  h)
+                              h))
+                          ⋯))
+                      (fun a b =>
+                        @Finset.decidableEq.{0} SquareIce.ComponentBandBridge.OddFaceIndex
+                          (fun a b =>
+                            @Subtype.instDecidableEq.{1} SquareIce.InfiniteVolume.Lattice SquareIce.OddFace
+                              (fun a b =>
+                                @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                              a b)
+                          a b)
+                      a b)
+                  (@Finset.Subtype.fintype.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+                    (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                      (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                        Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        (@SquareIce.HeightEnsemble.condition.{0} Bool
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                      (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                        (@Subtype.val.{1} SquareIce.NormalizedHeight
+                          (fun h =>
+                            @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                                SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                              (@SquareIce.HeightEnsemble.heights.{0} Bool
+                                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                (@SquareIce.HeightEnsemble.condition.{0} Bool
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                              h)
+                          h))
+                      ⋯))
+                  fun a => Bool.fintype))
+              fun ε =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                    Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    (@SquareIce.HeightEnsemble.condition.{0} Bool
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} SquareIce.NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                            SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                          (@SquareIce.HeightEnsemble.heights.{0} Bool
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            (@SquareIce.HeightEnsemble.condition.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                          h)
+                      h))
+                  ⋯ x ε)
+                (@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                  (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                    Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    (@SquareIce.HeightEnsemble.condition.{0} Bool
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                  (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} SquareIce.NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight)
+                            SquareIce.NormalizedHeight (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                          (@SquareIce.HeightEnsemble.heights.{0} Bool
+                            SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            (@SquareIce.HeightEnsemble.condition.{0} Bool
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                          h)
+                      h))
+                  ⋯ y ε))
+          (@MeasureTheory.integral.{0, 0}
+            (@SquareIce.HeightEnsemble.Config.{0} Bool
+              SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@SquareIce.HeightEnsemble.condition.{0} Bool
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+            μ fun h =>
+            @SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel tm tn
+              (@SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool
+                Bool.fintype SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                (@SquareIce.HeightEnsemble.condition.{0} Bool
+                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                  SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+              (SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} SquareIce.NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} SquareIce.NormalizedHeight (Finset.{0} SquareIce.NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.NormalizedHeight) SquareIce.NormalizedHeight
+                        (@Finset.instSetLike.{0} SquareIce.NormalizedHeight))
+                      (@SquareIce.HeightEnsemble.heights.{0} Bool
+                        SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        (@SquareIce.HeightEnsemble.condition.{0} Bool
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                          SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                      h)
+                  h))
+              ⋯ x y))))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_native_bandProduct_covariance' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace : MeasurableSpace.{0}
+  (@SquareIce.HeightEnsemble.Config.{0} Bool
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+    (@SquareIce.HeightEnsemble.condition.{0} Bool
+      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+      SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

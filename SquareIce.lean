@@ -1271,3 +1271,15 @@ import SquareIce.TorusLimit.BalancedPlaneHighProbabilityClient
 import SquareIce.Components.CoherentE3
 
 import SquareIce.Components.CoherentE3NestedClient
+
+import SquareIce.TorusLimit.RectangularTorus
+
+import SquareIce.TorusLimit.RectangularTorusClient
+
+import SquareIce.Components.CoherentE3Consumer
+
+import SquareIce.Components.CoherentE3ConsumerNestedClient
+
+import SquareIce.Probability.PaperQhNorm
+
+import SquareIce.Probability.PaperQhNormClient

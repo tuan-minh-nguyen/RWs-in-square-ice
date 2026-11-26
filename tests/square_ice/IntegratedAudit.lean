@@ -9215,3 +9215,284 @@ open scoped BigOperators ENNReal
 
 #check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_native_integral_eq_five
 #print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_native_integral_eq_five
+
+
+-- Registered from tests/square_ice/RectangularTorusAudit.lean
+#check @SquareIce.TorusLimit.RectVertex
+#print axioms SquareIce.TorusLimit.RectVertex
+#check @SquareIce.TorusLimit.RectConfiguration
+#print axioms SquareIce.TorusLimit.RectConfiguration
+#check @SquareIce.TorusLimit.rectStep
+#print axioms SquareIce.TorusLimit.rectStep
+#check @SquareIce.TorusLimit.rectTranslate
+#print axioms SquareIce.TorusLimit.rectTranslate
+#check @SquareIce.TorusLimit.rectConfigurationAddAction
+#print axioms SquareIce.TorusLimit.rectConfigurationAddAction
+#check @SquareIce.TorusLimit.rectConfiguration_vadd_arrow
+#print axioms SquareIce.TorusLimit.rectConfiguration_vadd_arrow
+#check @SquareIce.TorusLimit.RectIceAt
+#print axioms SquareIce.TorusLimit.RectIceAt
+#check @SquareIce.TorusLimit.RectIceConfiguration
+#print axioms SquareIce.TorusLimit.RectIceConfiguration
+#check @SquareIce.TorusLimit.rectIce_translate
+#print axioms SquareIce.TorusLimit.rectIce_translate
+#check @SquareIce.TorusLimit.RectIceEnvironment
+#print axioms SquareIce.TorusLimit.RectIceEnvironment
+#check @SquareIce.TorusLimit.rectIceEnvironmentAddAction
+#print axioms SquareIce.TorusLimit.rectIceEnvironmentAddAction
+#check @SquareIce.TorusLimit.rectIceEnvironment_vadd_arrow
+#print axioms SquareIce.TorusLimit.rectIceEnvironment_vadd_arrow
+#check @SquareIce.TorusLimit.rectAllForwardConfiguration
+#print axioms SquareIce.TorusLimit.rectAllForwardConfiguration
+#check @SquareIce.TorusLimit.rectIce_allForwardConfiguration
+#print axioms SquareIce.TorusLimit.rectIce_allForwardConfiguration
+#check @SquareIce.TorusLimit.rectAllForwardEnvironment
+#print axioms SquareIce.TorusLimit.rectAllForwardEnvironment
+#check @SquareIce.TorusLimit.rectIceEnvironmentNonempty
+#print axioms SquareIce.TorusLimit.rectIceEnvironmentNonempty
+#check @SquareIce.TorusLimit.rectConfigurationEquiv
+#print axioms SquareIce.TorusLimit.rectConfigurationEquiv
+#check @SquareIce.TorusLimit.rectConfigurationFintype
+#print axioms SquareIce.TorusLimit.rectConfigurationFintype
+#check @SquareIce.TorusLimit.rectIceEnvironmentFintype
+#print axioms SquareIce.TorusLimit.rectIceEnvironmentFintype
+#check @SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+#print axioms SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace
+#check @SquareIce.TorusLimit.rectIceEnvironmentMeasurableSingletonClass
+#print axioms SquareIce.TorusLimit.rectIceEnvironmentMeasurableSingletonClass
+#check @SquareIce.TorusLimit.rectVertexMod
+#print axioms SquareIce.TorusLimit.rectVertexMod
+#check @SquareIce.TorusLimit.rectVertexMod_add
+#print axioms SquareIce.TorusLimit.rectVertexMod_add
+#check @SquareIce.TorusLimit.rectVertexMod_sub
+#print axioms SquareIce.TorusLimit.rectVertexMod_sub
+#check @SquareIce.TorusLimit.rectVertexMod_step
+#print axioms SquareIce.TorusLimit.rectVertexMod_step
+#check @SquareIce.TorusLimit.rectPeriodicLift
+#print axioms SquareIce.TorusLimit.rectPeriodicLift
+#check @SquareIce.TorusLimit.rectPeriodicLift_arrow
+#print axioms SquareIce.TorusLimit.rectPeriodicLift_arrow
+#check @SquareIce.TorusLimit.rectPeriodicLift_translate
+#print axioms SquareIce.TorusLimit.rectPeriodicLift_translate
+#check @SquareIce.TorusLimit.rectVertexMod_horizontalPeriod
+#print axioms SquareIce.TorusLimit.rectVertexMod_horizontalPeriod
+#check @SquareIce.TorusLimit.rectVertexMod_verticalPeriod
+#print axioms SquareIce.TorusLimit.rectVertexMod_verticalPeriod
+#check @SquareIce.TorusLimit.rectPeriodicLift_horizontalPeriod
+#print axioms SquareIce.TorusLimit.rectPeriodicLift_horizontalPeriod
+#check @SquareIce.TorusLimit.rectPeriodicLift_verticalPeriod
+#print axioms SquareIce.TorusLimit.rectPeriodicLift_verticalPeriod
+#check @SquareIce.TorusLimit.rectReverseConfiguration
+#print axioms SquareIce.TorusLimit.rectReverseConfiguration
+#check @SquareIce.TorusLimit.rectIce_reverseConfiguration
+#print axioms SquareIce.TorusLimit.rectIce_reverseConfiguration
+#check @SquareIce.TorusLimit.rectReverse
+#print axioms SquareIce.TorusLimit.rectReverse
+#check @SquareIce.TorusLimit.rectReverse_rectReverse
+#print axioms SquareIce.TorusLimit.rectReverse_rectReverse
+#check @SquareIce.TorusLimit.rectReverse_arrow
+#print axioms SquareIce.TorusLimit.rectReverse_arrow
+#check @SquareIce.TorusLimit.rectPeriodicLift_reverse
+#print axioms SquareIce.TorusLimit.rectPeriodicLift_reverse
+#check @SquareIce.TorusLimit.rectUniformMeasure
+#print axioms SquareIce.TorusLimit.rectUniformMeasure
+#check @SquareIce.TorusLimit.rectUniformMeasure_isProbability
+#print axioms SquareIce.TorusLimit.rectUniformMeasure_isProbability
+#check @SquareIce.TorusLimit.rectUniformMeasure_apply
+#print axioms SquareIce.TorusLimit.rectUniformMeasure_apply
+#check @SquareIce.TorusLimit.rectUniformMeasure_singleton
+#print axioms SquareIce.TorusLimit.rectUniformMeasure_singleton
+#check @SquareIce.TorusLimit.rectUniformMeasure_singleton_pos
+#print axioms SquareIce.TorusLimit.rectUniformMeasure_singleton_pos
+#check @SquareIce.TorusLimit.rectFiniteVolumeMeasure
+#print axioms SquareIce.TorusLimit.rectFiniteVolumeMeasure
+#check @SquareIce.TorusLimit.measurable_rectPeriodicLift
+#print axioms SquareIce.TorusLimit.measurable_rectPeriodicLift
+#check @SquareIce.TorusLimit.rectFiniteVolumeMeasure_isProbability
+#print axioms SquareIce.TorusLimit.rectFiniteVolumeMeasure_isProbability
+#check @SquareIce.TorusLimit.rectUniformMeasure_map_equiv
+#print axioms SquareIce.TorusLimit.rectUniformMeasure_map_equiv
+#check @SquareIce.TorusLimit.rectTranslateEquiv
+#print axioms SquareIce.TorusLimit.rectTranslateEquiv
+#check @SquareIce.TorusLimit.rectUniformMeasure_translate
+#print axioms SquareIce.TorusLimit.rectUniformMeasure_translate
+#check @SquareIce.TorusLimit.rectReverseEquiv
+#print axioms SquareIce.TorusLimit.rectReverseEquiv
+#check @SquareIce.TorusLimit.rectUniformMeasure_reverse
+#print axioms SquareIce.TorusLimit.rectUniformMeasure_reverse
+#check @SquareIce.TorusLimit.rectFiniteVolumeMeasure_translate
+#print axioms SquareIce.TorusLimit.rectFiniteVolumeMeasure_translate
+#check @SquareIce.TorusLimit.rectFiniteVolumeMeasure_reverse
+#print axioms SquareIce.TorusLimit.rectFiniteVolumeMeasure_reverse
+#check @SquareIce.TorusLimit.squareConfigurationEquiv
+#print axioms SquareIce.TorusLimit.squareConfigurationEquiv
+#check @SquareIce.TorusLimit.squareIceEnvironmentEquiv
+#print axioms SquareIce.TorusLimit.squareIceEnvironmentEquiv
+#check @SquareIce.TorusLimit.squareIceEnvironmentEquiv_arrow
+#print axioms SquareIce.TorusLimit.squareIceEnvironmentEquiv_arrow
+#check @SquareIce.TorusLimit.squareIceEnvironmentEquiv_vadd
+#print axioms SquareIce.TorusLimit.squareIceEnvironmentEquiv_vadd
+#check @SquareIce.TorusLimit.squareIceEnvironmentEquiv_reverse
+#print axioms SquareIce.TorusLimit.squareIceEnvironmentEquiv_reverse
+#check @SquareIce.TorusLimit.periodicLift_squareIceEnvironmentEquiv
+#print axioms SquareIce.TorusLimit.periodicLift_squareIceEnvironmentEquiv
+#check @SquareIce.TorusLimit.rectUniformMeasure_square
+#print axioms SquareIce.TorusLimit.rectUniformMeasure_square
+#check @SquareIce.TorusLimit.rectFiniteVolumeMeasure_square
+#print axioms SquareIce.TorusLimit.rectFiniteVolumeMeasure_square
+#check @SquareIce.TorusLimit.rectProbability
+#print axioms SquareIce.TorusLimit.rectProbability
+#check @SquareIce.TorusLimit.rectProbability_toMeasure
+#print axioms SquareIce.TorusLimit.rectProbability_toMeasure
+#check @SquareIce.TorusLimit.rectProbability_square
+#print axioms SquareIce.TorusLimit.rectProbability_square
+#check @SquareIce.TorusLimit.rectProbability_evenSquare
+#print axioms SquareIce.TorusLimit.rectProbability_evenSquare
+#check @SquareIce.TorusLimit.RectangularTorusLimitInput
+#print axioms SquareIce.TorusLimit.RectangularTorusLimitInput
+#check @SquareIce.TorusLimit.rectangularTorusLimitInputOfCylinders
+#print axioms SquareIce.TorusLimit.rectangularTorusLimitInputOfCylinders
+#check @SquareIce.TorusLimit.RectangularTorusLimitInput.tendsto_along
+#print axioms SquareIce.TorusLimit.RectangularTorusLimitInput.tendsto_along
+#check @SquareIce.TorusLimit.RectangularTorusLimitInput.torus_tendsto
+#print axioms SquareIce.TorusLimit.RectangularTorusLimitInput.torus_tendsto
+#check @SquareIce.TorusLimit.RectangularTorusLimitInput.tendsto_evenSquareIndex
+#print axioms SquareIce.TorusLimit.RectangularTorusLimitInput.tendsto_evenSquareIndex
+#check @SquareIce.TorusLimit.RectangularTorusLimitInput.evenTorus_tendsto
+#print axioms SquareIce.TorusLimit.RectangularTorusLimitInput.evenTorus_tendsto
+#check @SquareIce.TorusLimit.RectangularTorusLimitInput.torus_evenSquare_tendsto
+#print axioms SquareIce.TorusLimit.RectangularTorusLimitInput.torus_evenSquare_tendsto
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_ice
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_ice
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_arrow
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_arrow
+#check @SquareIce.TorusLimit.RectangularTorusClient.reverse_sample46_arrow
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.reverse_sample46_arrow
+#check @SquareIce.TorusLimit.RectangularTorusClient.reverse_sample46_ne
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.reverse_sample46_ne
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_horizontal_period
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_horizontal_period
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_vertical_period
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_vertical_period
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_lift_horizontal
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_lift_horizontal
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_lift_vertical
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_lift_vertical
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_singleton_mass
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_singleton_mass
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_singleton_pos
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_singleton_pos
+#check @SquareIce.TorusLimit.RectangularTorusClient.reverse_sample46_singleton_pos
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.reverse_sample46_singleton_pos
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_translate_law
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_translate_law
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_reverse_law
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_reverse_law
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_probability_toMeasure
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_probability_toMeasure
+#check @SquareIce.TorusLimit.RectangularTorusClient.sample46_probability_isProbability
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.sample46_probability_isProbability
+#check @SquareIce.TorusLimit.RectangularTorusClient.square_sample_configuration
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.square_sample_configuration
+#check @SquareIce.TorusLimit.RectangularTorusClient.square_sample_probability
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.square_sample_probability
+#check @SquareIce.TorusLimit.RectangularTorusClient.evenSquare_actual_side
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.evenSquare_actual_side
+#check @SquareIce.TorusLimit.RectangularTorusClient.asymmetric_diagonal
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.asymmetric_diagonal
+#check @SquareIce.TorusLimit.RectangularTorusClient.evenSquare_diagonal
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.evenSquare_diagonal
+#check @SquareIce.TorusLimit.RectangularTorusClient.balanced_diagonal_of_probability_tendsto_one
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.balanced_diagonal_of_probability_tendsto_one
+#check @SquareIce.TorusLimit.RectangularTorusClient.zero_modulus_carrier
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.zero_modulus_carrier
+#check @SquareIce.TorusLimit.RectangularTorusClient.one_modulus_card
+#print axioms SquareIce.TorusLimit.RectangularTorusClient.one_modulus_card
+
+-- Registered from tests/square_ice/CoherentE3ConsumerAudit.lean
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.fair_sign_observable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.fair_sign_observable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.of_legacy
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.of_legacy
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_eq_unsignedCrossKernel
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_eq_unsignedCrossKernel
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalSecondMoment_eq_unsignedCrossKernel
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalSecondMoment_eq_unsignedCrossKernel
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_of_ne_of_unsignedKernel
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_of_ne_of_unsignedKernel
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_injective
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_injective
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_surjective
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_surjective
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv_apply
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv_apply
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.selectedField_eq_of_mem_condition
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.selectedField_eq_of_mem_condition
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.transportSignsEquiv
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.transportSignsEquiv
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.expect_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.expect_eq_of_selectedField_eq
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.integral_conditioned_native_bandProduct
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.integral_conditioned_native_bandProduct
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale_pos
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale_pos
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childRadiusActive
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childRadiusActive
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childUnsignedSummand_ne_zero
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childUnsignedSummand_ne_zero
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_native_bandProduct_covariance
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_native_bandProduct_covariance
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+
+-- Registered from tests/square_ice/PaperQhNormAudit.lean
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_div_nhds_one_of_bounded_sub
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_div_nhds_one_of_bounded_sub
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.eventually_pos_of_bounded_sub_of_tendsto_atTop
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.eventually_pos_of_bounded_sub_of_tendsto_atTop
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale_ratio_tendsto_one
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale_ratio_tendsto_one
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_of_logLower_of_qhcomp
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_of_logLower_of_qhcomp
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_isEquivalent_of_logLower_of_qhcomp
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_isEquivalent_of_logLower_of_qhcomp
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_of_dchlrr_zeroWinding_of_qhcomp
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_of_dchlrr_zeroWinding_of_qhcomp
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.logPlusOne_qhnorm_client
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.logPlusOne_qhnorm_client
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.zeroTime_manuscriptSpatialScale_client
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.zeroTime_manuscriptSpatialScale_client

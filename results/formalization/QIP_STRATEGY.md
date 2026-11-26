@@ -4,11 +4,10 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has 1,194 modules, 797 audits and
-1,123 aggregate imports; the preceding integration commit is `8795eb4`. A
+remain open. The latest completed gate has 1,200 modules, 800 audits and
+1,129 aggregate imports; the preceding integration commit is `bf53bf0`. A
 native rectangular-torus package with 96 declarations was accepted, and its
-combined six-module private integration candidate has passed its preflight,
-but it has not yet been applied or passed its full gate. The arbitrary-limit
+combined six-module package has now passed its full gate. The arbitrary-limit
 and balanced high-probability premises are still unproved. Every accepted
 fragment below is bounded by its actual hypotheses.
 

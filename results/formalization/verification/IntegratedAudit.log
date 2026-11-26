@@ -37177,3 +37177,2397 @@ And
 'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_native_integral_eq_five' depends on axioms: [propext,
  Classical.choice.{u},
  Quot.sound.{u}]
+TorusLimit.RectVertex : Nat → Nat → Type
+'SquareIce.TorusLimit.RectVertex' does not depend on any axioms
+TorusLimit.RectConfiguration : Nat → Nat → Type
+'SquareIce.TorusLimit.RectConfiguration' does not depend on any axioms
+TorusLimit.rectStep : (M L : Nat) →
+  Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → TorusLimit.RectVertex M L
+'SquareIce.TorusLimit.rectStep' depends on axioms: [propext, Quot.sound.{u}]
+@TorusLimit.rectTranslate : {M L : Nat} →
+  TorusLimit.RectVertex M L → TorusLimit.RectConfiguration M L → TorusLimit.RectConfiguration M L
+'SquareIce.TorusLimit.rectTranslate' depends on axioms: [propext, Quot.sound.{u}]
+TorusLimit.rectConfigurationAddAction : (M L : Nat) →
+  @AddAction.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectConfiguration M L)
+    (@Prod.instAddMonoid.{0, 0} (ZMod M) (ZMod L)
+      (@AddMonoidWithOne.toAddMonoid.{0} (ZMod M)
+        (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod M)
+          (@Ring.toAddGroupWithOne.{0} (ZMod M) (@CommRing.toRing.{0} (ZMod M) (ZMod.commRing M)))))
+      (@AddMonoidWithOne.toAddMonoid.{0} (ZMod L)
+        (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod L)
+          (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L))))))
+'SquareIce.TorusLimit.rectConfigurationAddAction' depends on axioms: [propext, Quot.sound.{u}]
+@TorusLimit.rectConfiguration_vadd_arrow : ∀ {M L : Nat} (z : TorusLimit.RectVertex M L)
+  (ω : TorusLimit.RectConfiguration M L) (x : TorusLimit.RectVertex M L)
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))),
+  @Eq.{1} Environment.Torus.Arrow
+    (@TorusLimit.RectConfiguration.arrow M L
+      (@HVAdd.hVAdd.{0, 0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectConfiguration M L)
+        (TorusLimit.RectConfiguration M L)
+        (@instHVAdd.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectConfiguration M L)
+          (@AddSemigroupAction.toVAdd.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectConfiguration M L)
+            (@AddMonoid.toAddSemigroup.{0} (TorusLimit.RectVertex M L)
+              (@Prod.instAddMonoid.{0, 0} (ZMod M) (ZMod L)
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod M)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod M)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod M) (@CommRing.toRing.{0} (ZMod M) (ZMod.commRing M)))))
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod L)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod L)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L)))))))
+            (@AddAction.toAddSemigroupAction.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectConfiguration M L)
+              (@Prod.instAddMonoid.{0, 0} (ZMod M) (ZMod L)
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod M)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod M)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod M) (@CommRing.toRing.{0} (ZMod M) (ZMod.commRing M)))))
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod L)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod L)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L))))))
+              (TorusLimit.rectConfigurationAddAction M L))))
+        z ω)
+      x i)
+    (@TorusLimit.RectConfiguration.arrow M L ω
+      (@HAdd.hAdd.{0, 0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectVertex M L) (TorusLimit.RectVertex M L)
+        (@instHAdd.{0} (TorusLimit.RectVertex M L)
+          (@Prod.instAdd.{0, 0} (ZMod M) (ZMod L)
+            (@Distrib.toAdd.{0} (ZMod M)
+              (@instDistribOfSemiring.{0} (ZMod M)
+                (@CommSemiring.toSemiring.{0} (ZMod M) (@CommRing.toCommSemiring.{0} (ZMod M) (ZMod.commRing M)))))
+            (@Distrib.toAdd.{0} (ZMod L)
+              (@instDistribOfSemiring.{0} (ZMod L)
+                (@CommSemiring.toSemiring.{0} (ZMod L) (@CommRing.toCommSemiring.{0} (ZMod L) (ZMod.commRing L)))))))
+        x z)
+      i)
+'SquareIce.TorusLimit.rectConfiguration_vadd_arrow' depends on axioms: [propext, Quot.sound.{u}]
+@TorusLimit.RectIceAt : {M L : Nat} → TorusLimit.RectConfiguration M L → TorusLimit.RectVertex M L → Prop
+'SquareIce.TorusLimit.RectIceAt' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@TorusLimit.RectIceConfiguration : {M L : Nat} → TorusLimit.RectConfiguration M L → Prop
+'SquareIce.TorusLimit.RectIceConfiguration' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@TorusLimit.rectIce_translate : ∀ {M L : Nat} (z : TorusLimit.RectVertex M L) (ω : TorusLimit.RectConfiguration M L),
+  @TorusLimit.RectIceConfiguration M L ω →
+    @TorusLimit.RectIceConfiguration M L
+      (@HVAdd.hVAdd.{0, 0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectConfiguration M L)
+        (TorusLimit.RectConfiguration M L)
+        (@instHVAdd.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectConfiguration M L)
+          (@AddSemigroupAction.toVAdd.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectConfiguration M L)
+            (@AddMonoid.toAddSemigroup.{0} (TorusLimit.RectVertex M L)
+              (@Prod.instAddMonoid.{0, 0} (ZMod M) (ZMod L)
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod M)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod M)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod M) (@CommRing.toRing.{0} (ZMod M) (ZMod.commRing M)))))
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod L)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod L)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L)))))))
+            (@AddAction.toAddSemigroupAction.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectConfiguration M L)
+              (@Prod.instAddMonoid.{0, 0} (ZMod M) (ZMod L)
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod M)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod M)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod M) (@CommRing.toRing.{0} (ZMod M) (ZMod.commRing M)))))
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod L)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod L)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L))))))
+              (TorusLimit.rectConfigurationAddAction M L))))
+        z ω)
+'SquareIce.TorusLimit.rectIce_translate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.RectIceEnvironment : Nat → Nat → Type
+'SquareIce.TorusLimit.RectIceEnvironment' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectIceEnvironmentAddAction : (M L : Nat) →
+  @AddAction.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectIceEnvironment M L)
+    (@Prod.instAddMonoid.{0, 0} (ZMod M) (ZMod L)
+      (@AddMonoidWithOne.toAddMonoid.{0} (ZMod M)
+        (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod M)
+          (@Ring.toAddGroupWithOne.{0} (ZMod M) (@CommRing.toRing.{0} (ZMod M) (ZMod.commRing M)))))
+      (@AddMonoidWithOne.toAddMonoid.{0} (ZMod L)
+        (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod L)
+          (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L))))))
+'SquareIce.TorusLimit.rectIceEnvironmentAddAction' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@TorusLimit.rectIceEnvironment_vadd_arrow : ∀ {M L : Nat} (z : TorusLimit.RectVertex M L)
+  (ω : TorusLimit.RectIceEnvironment M L) (x : TorusLimit.RectVertex M L)
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))),
+  @Eq.{1} Environment.Torus.Arrow
+    (@TorusLimit.RectConfiguration.arrow M L
+      (@Subtype.val.{1} (TorusLimit.RectConfiguration M L) (fun ω => @TorusLimit.RectIceConfiguration M L ω)
+        (@HVAdd.hVAdd.{0, 0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectIceEnvironment M L)
+          (TorusLimit.RectIceEnvironment M L)
+          (@instHVAdd.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectIceEnvironment M L)
+            (@AddSemigroupAction.toVAdd.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectIceEnvironment M L)
+              (@AddMonoid.toAddSemigroup.{0} (TorusLimit.RectVertex M L)
+                (@Prod.instAddMonoid.{0, 0} (ZMod M) (ZMod L)
+                  (@AddMonoidWithOne.toAddMonoid.{0} (ZMod M)
+                    (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod M)
+                      (@Ring.toAddGroupWithOne.{0} (ZMod M) (@CommRing.toRing.{0} (ZMod M) (ZMod.commRing M)))))
+                  (@AddMonoidWithOne.toAddMonoid.{0} (ZMod L)
+                    (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod L)
+                      (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L)))))))
+              (@AddAction.toAddSemigroupAction.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectIceEnvironment M L)
+                (@Prod.instAddMonoid.{0, 0} (ZMod M) (ZMod L)
+                  (@AddMonoidWithOne.toAddMonoid.{0} (ZMod M)
+                    (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod M)
+                      (@Ring.toAddGroupWithOne.{0} (ZMod M) (@CommRing.toRing.{0} (ZMod M) (ZMod.commRing M)))))
+                  (@AddMonoidWithOne.toAddMonoid.{0} (ZMod L)
+                    (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod L)
+                      (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L))))))
+                (TorusLimit.rectIceEnvironmentAddAction M L))))
+          z ω))
+      x i)
+    (@TorusLimit.RectConfiguration.arrow M L
+      (@Subtype.val.{1} (TorusLimit.RectConfiguration M L) (fun ω => @TorusLimit.RectIceConfiguration M L ω) ω)
+      (@HAdd.hAdd.{0, 0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectVertex M L) (TorusLimit.RectVertex M L)
+        (@instHAdd.{0} (TorusLimit.RectVertex M L)
+          (@Prod.instAdd.{0, 0} (ZMod M) (ZMod L)
+            (@Distrib.toAdd.{0} (ZMod M)
+              (@instDistribOfSemiring.{0} (ZMod M)
+                (@CommSemiring.toSemiring.{0} (ZMod M) (@CommRing.toCommSemiring.{0} (ZMod M) (ZMod.commRing M)))))
+            (@Distrib.toAdd.{0} (ZMod L)
+              (@instDistribOfSemiring.{0} (ZMod L)
+                (@CommSemiring.toSemiring.{0} (ZMod L) (@CommRing.toCommSemiring.{0} (ZMod L) (ZMod.commRing L)))))))
+        x z)
+      i)
+'SquareIce.TorusLimit.rectIceEnvironment_vadd_arrow' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectAllForwardConfiguration : (M L : Nat) → TorusLimit.RectConfiguration M L
+'SquareIce.TorusLimit.rectAllForwardConfiguration' does not depend on any axioms
+TorusLimit.rectIce_allForwardConfiguration : ∀ (M L : Nat),
+  @TorusLimit.RectIceConfiguration M L (TorusLimit.rectAllForwardConfiguration M L)
+'SquareIce.TorusLimit.rectIce_allForwardConfiguration' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.rectAllForwardEnvironment : (M L : Nat) → TorusLimit.RectIceEnvironment M L
+'SquareIce.TorusLimit.rectAllForwardEnvironment' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectIceEnvironmentNonempty : ∀ (M L : Nat), Nonempty.{1} (TorusLimit.RectIceEnvironment M L)
+'SquareIce.TorusLimit.rectIceEnvironmentNonempty' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectConfigurationEquiv : (M L : Nat) →
+  Equiv.{1, 1} (TorusLimit.RectConfiguration M L)
+    (TorusLimit.RectVertex M L →
+      Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Environment.Torus.Arrow)
+'SquareIce.TorusLimit.rectConfigurationEquiv' does not depend on any axioms
+TorusLimit.rectConfigurationFintype : (M L : Nat) →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M] →
+    [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+      Fintype.{0} (TorusLimit.RectConfiguration M L)
+'SquareIce.TorusLimit.rectConfigurationFintype' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectIceEnvironmentFintype : (M L : Nat) →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M] →
+    [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+      Fintype.{0} (TorusLimit.RectIceEnvironment M L)
+'SquareIce.TorusLimit.rectIceEnvironmentFintype' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectIceEnvironmentMeasurableSpace : (M L : Nat) → MeasurableSpace.{0} (TorusLimit.RectIceEnvironment M L)
+'SquareIce.TorusLimit.rectIceEnvironmentMeasurableSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.rectIceEnvironmentMeasurableSingletonClass : ∀ (M L : Nat),
+  @MeasurableSingletonClass.{0} (TorusLimit.RectIceEnvironment M L) (TorusLimit.rectIceEnvironmentMeasurableSpace M L)
+'SquareIce.TorusLimit.rectIceEnvironmentMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.rectVertexMod : (M L : Nat) → Prod.{0, 0} Int Int → TorusLimit.RectVertex M L
+'SquareIce.TorusLimit.rectVertexMod' depends on axioms: [propext, Quot.sound.{u}]
+TorusLimit.rectVertexMod_add : ∀ (M L : Nat) (x z : Prod.{0, 0} Int Int),
+  @Eq.{1} (TorusLimit.RectVertex M L)
+    (TorusLimit.rectVertexMod M L
+      (@HAdd.hAdd.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+        (@instHAdd.{0} (Prod.{0, 0} Int Int) (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x z))
+    (@HAdd.hAdd.{0, 0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectVertex M L) (TorusLimit.RectVertex M L)
+      (@instHAdd.{0} (TorusLimit.RectVertex M L)
+        (@Prod.instAdd.{0, 0} (ZMod M) (ZMod L)
+          (@Distrib.toAdd.{0} (ZMod M)
+            (@instDistribOfSemiring.{0} (ZMod M)
+              (@CommSemiring.toSemiring.{0} (ZMod M) (@CommRing.toCommSemiring.{0} (ZMod M) (ZMod.commRing M)))))
+          (@Distrib.toAdd.{0} (ZMod L)
+            (@instDistribOfSemiring.{0} (ZMod L)
+              (@CommSemiring.toSemiring.{0} (ZMod L) (@CommRing.toCommSemiring.{0} (ZMod L) (ZMod.commRing L)))))))
+      (TorusLimit.rectVertexMod M L x) (TorusLimit.rectVertexMod M L z))
+'SquareIce.TorusLimit.rectVertexMod_add' depends on axioms: [propext, Quot.sound.{u}]
+TorusLimit.rectVertexMod_sub : ∀ (M L : Nat) (x z : Prod.{0, 0} Int Int),
+  @Eq.{1} (TorusLimit.RectVertex M L)
+    (TorusLimit.rectVertexMod M L
+      (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+        (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) x z))
+    (@HSub.hSub.{0, 0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectVertex M L) (TorusLimit.RectVertex M L)
+      (@instHSub.{0} (TorusLimit.RectVertex M L)
+        (@Prod.instSub.{0, 0} (ZMod M) (ZMod L)
+          (@SubNegMonoid.toSub.{0} (ZMod M)
+            (@AddGroup.toSubNegMonoid.{0} (ZMod M)
+              (@AddGroupWithOne.toAddGroup.{0} (ZMod M)
+                (@Ring.toAddGroupWithOne.{0} (ZMod M) (@CommRing.toRing.{0} (ZMod M) (ZMod.commRing M))))))
+          (@SubNegMonoid.toSub.{0} (ZMod L)
+            (@AddGroup.toSubNegMonoid.{0} (ZMod L)
+              (@AddGroupWithOne.toAddGroup.{0} (ZMod L)
+                (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L))))))))
+      (TorusLimit.rectVertexMod M L x) (TorusLimit.rectVertexMod M L z))
+'SquareIce.TorusLimit.rectVertexMod_sub' depends on axioms: [propext, Quot.sound.{u}]
+TorusLimit.rectVertexMod_step : ∀ (M L : Nat) (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))),
+  @Eq.{1} (TorusLimit.RectVertex M L) (TorusLimit.rectVertexMod M L (InfiniteVolume.step i)) (TorusLimit.rectStep M L i)
+'SquareIce.TorusLimit.rectVertexMod_step' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@TorusLimit.rectPeriodicLift : {M L : Nat} → TorusLimit.RectIceEnvironment M L → Environment
+'SquareIce.TorusLimit.rectPeriodicLift' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectPeriodicLift_arrow : ∀ (M L : Nat) (ω : TorusLimit.RectIceEnvironment M L) (i : InfiniteVolume.Axis)
+  (x : InfiniteVolume.Lattice),
+  @Eq.{1} Int (InfiniteVolume.arrow i (@TorusLimit.rectPeriodicLift M L ω) x)
+    (TorusLimit.arrowIntValue
+      (@TorusLimit.RectConfiguration.arrow M L
+        (@Subtype.val.{1} (TorusLimit.RectConfiguration M L) (fun ω => @TorusLimit.RectIceConfiguration M L ω) ω)
+        (TorusLimit.rectVertexMod M L x) i))
+'SquareIce.TorusLimit.rectPeriodicLift_arrow' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectPeriodicLift_translate : ∀ (M L : Nat) (ω : TorusLimit.RectIceEnvironment M L)
+  (z : InfiniteVolume.Lattice),
+  @Eq.{1} Environment
+    (@TorusLimit.rectPeriodicLift M L
+      (@HVAdd.hVAdd.{0, 0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectIceEnvironment M L)
+        (TorusLimit.RectIceEnvironment M L)
+        (@instHVAdd.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectIceEnvironment M L)
+          (@AddSemigroupAction.toVAdd.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectIceEnvironment M L)
+            (@AddMonoid.toAddSemigroup.{0} (TorusLimit.RectVertex M L)
+              (@Prod.instAddMonoid.{0, 0} (ZMod M) (ZMod L)
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod M)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod M)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod M) (@CommRing.toRing.{0} (ZMod M) (ZMod.commRing M)))))
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod L)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod L)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L)))))))
+            (@AddAction.toAddSemigroupAction.{0, 0} (TorusLimit.RectVertex M L) (TorusLimit.RectIceEnvironment M L)
+              (@Prod.instAddMonoid.{0, 0} (ZMod M) (ZMod L)
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod M)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod M)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod M) (@CommRing.toRing.{0} (ZMod M) (ZMod.commRing M)))))
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod L)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod L)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L))))))
+              (TorusLimit.rectIceEnvironmentAddAction M L))))
+        (TorusLimit.rectVertexMod M L z) ω))
+    (SquareIce.translate z (@TorusLimit.rectPeriodicLift M L ω))
+'SquareIce.TorusLimit.rectPeriodicLift_translate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectVertexMod_horizontalPeriod : ∀ (M L : Nat) (x : InfiniteVolume.Lattice),
+  @Eq.{1} (TorusLimit.RectVertex M L)
+    (TorusLimit.rectVertexMod M L
+      (@HAdd.hAdd.{0, 0, 0} InfiniteVolume.Lattice (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+        (@instHAdd.{0} InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x
+        (@Prod.mk.{0, 0} Int Int (@Nat.cast.{0} Int instNatCastInt M)
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+    (TorusLimit.rectVertexMod M L x)
+'SquareIce.TorusLimit.rectVertexMod_horizontalPeriod' depends on axioms: [propext, Quot.sound.{u}]
+TorusLimit.rectVertexMod_verticalPeriod : ∀ (M L : Nat) (x : InfiniteVolume.Lattice),
+  @Eq.{1} (TorusLimit.RectVertex M L)
+    (TorusLimit.rectVertexMod M L
+      (@HAdd.hAdd.{0, 0, 0} InfiniteVolume.Lattice (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+        (@instHAdd.{0} InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+          (@Nat.cast.{0} Int instNatCastInt L))))
+    (TorusLimit.rectVertexMod M L x)
+'SquareIce.TorusLimit.rectVertexMod_verticalPeriod' depends on axioms: [propext, Quot.sound.{u}]
+TorusLimit.rectPeriodicLift_horizontalPeriod : ∀ (M L : Nat) (ω : TorusLimit.RectIceEnvironment M L)
+  (i : InfiniteVolume.Axis) (x : InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (InfiniteVolume.arrow i (@TorusLimit.rectPeriodicLift M L ω)
+      (@HAdd.hAdd.{0, 0, 0} InfiniteVolume.Lattice (Prod.{0, 0} Int Int) InfiniteVolume.Lattice
+        (@instHAdd.{0} InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x
+        (@Prod.mk.{0, 0} Int Int (@Nat.cast.{0} Int instNatCastInt M)
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+    (InfiniteVolume.arrow i (@TorusLimit.rectPeriodicLift M L ω) x)
+'SquareIce.TorusLimit.rectPeriodicLift_horizontalPeriod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.rectPeriodicLift_verticalPeriod : ∀ (M L : Nat) (ω : TorusLimit.RectIceEnvironment M L)
+  (i : InfiniteVolume.Axis) (x : InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (InfiniteVolume.arrow i (@TorusLimit.rectPeriodicLift M L ω)
+      (@HAdd.hAdd.{0, 0, 0} InfiniteVolume.Lattice (Prod.{0, 0} Int Int) InfiniteVolume.Lattice
+        (@instHAdd.{0} InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+          (@Nat.cast.{0} Int instNatCastInt L))))
+    (InfiniteVolume.arrow i (@TorusLimit.rectPeriodicLift M L ω) x)
+'SquareIce.TorusLimit.rectPeriodicLift_verticalPeriod' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.rectReverseConfiguration : {M L : Nat} → TorusLimit.RectConfiguration M L → TorusLimit.RectConfiguration M L
+'SquareIce.TorusLimit.rectReverseConfiguration' does not depend on any axioms
+@TorusLimit.rectIce_reverseConfiguration : ∀ {M L : Nat} (ω : TorusLimit.RectConfiguration M L),
+  @TorusLimit.RectIceConfiguration M L ω →
+    @TorusLimit.RectIceConfiguration M L (@TorusLimit.rectReverseConfiguration M L ω)
+'SquareIce.TorusLimit.rectIce_reverseConfiguration' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@TorusLimit.rectReverse : {M L : Nat} → TorusLimit.RectIceEnvironment M L → TorusLimit.RectIceEnvironment M L
+'SquareIce.TorusLimit.rectReverse' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@TorusLimit.rectReverse_rectReverse : ∀ {M L : Nat} (ω : TorusLimit.RectIceEnvironment M L),
+  @Eq.{1} (TorusLimit.RectIceEnvironment M L) (@TorusLimit.rectReverse M L (@TorusLimit.rectReverse M L ω)) ω
+'SquareIce.TorusLimit.rectReverse_rectReverse' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@TorusLimit.rectReverse_arrow : ∀ {M L : Nat} (ω : TorusLimit.RectIceEnvironment M L) (x : TorusLimit.RectVertex M L)
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))),
+  @Eq.{1} Environment.Torus.Arrow
+    (@TorusLimit.RectConfiguration.arrow M L
+      (@Subtype.val.{1} (TorusLimit.RectConfiguration M L) (fun ω => @TorusLimit.RectIceConfiguration M L ω)
+        (@TorusLimit.rectReverse M L ω))
+      x i)
+    (TorusLimit.arrowFlip
+      (@TorusLimit.RectConfiguration.arrow M L
+        (@Subtype.val.{1} (TorusLimit.RectConfiguration M L) (fun ω => @TorusLimit.RectIceConfiguration M L ω) ω) x i))
+'SquareIce.TorusLimit.rectReverse_arrow' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@TorusLimit.rectPeriodicLift_reverse : ∀ {M L : Nat} (ω : TorusLimit.RectIceEnvironment M L),
+  @Eq.{1} Environment (@TorusLimit.rectPeriodicLift M L (@TorusLimit.rectReverse M L ω))
+    (reverse (@TorusLimit.rectPeriodicLift M L ω))
+'SquareIce.TorusLimit.rectPeriodicLift_reverse' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectUniformMeasure : (M L : Nat) →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M] →
+    [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+      @MeasureTheory.Measure.{0} (TorusLimit.RectIceEnvironment M L) (TorusLimit.rectIceEnvironmentMeasurableSpace M L)
+'SquareIce.TorusLimit.rectUniformMeasure' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectUniformMeasure_isProbability : ∀ (M L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M]
+  [inst_1 : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @MeasureTheory.IsProbabilityMeasure.{0} (TorusLimit.RectIceEnvironment M L)
+    (TorusLimit.rectIceEnvironmentMeasurableSpace M L) (@TorusLimit.rectUniformMeasure M L inst inst_1)
+'SquareIce.TorusLimit.rectUniformMeasure_isProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.rectUniformMeasure_apply : ∀ (M L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M]
+  [inst_1 : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (s : Set.{0} (TorusLimit.RectIceEnvironment M L))
+  [inst_2 : Fintype.{0} (@Set.Elem.{0} (TorusLimit.RectIceEnvironment M L) s)],
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (TorusLimit.RectIceEnvironment M L)
+        (TorusLimit.rectIceEnvironmentMeasurableSpace M L))
+      (Set.{0} (TorusLimit.RectIceEnvironment M L)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (TorusLimit.RectIceEnvironment M L)
+        (TorusLimit.rectIceEnvironmentMeasurableSpace M L))
+      (@TorusLimit.rectUniformMeasure M L inst inst_1) s)
+    (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+      (@Nat.cast.{0} ENNReal
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        (@Fintype.card.{0} (@Set.Elem.{0} (TorusLimit.RectIceEnvironment M L) s) inst_2))
+      (@Nat.cast.{0} ENNReal
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        (@Fintype.card.{0} (TorusLimit.RectIceEnvironment M L)
+          (@TorusLimit.rectIceEnvironmentFintype M L inst inst_1))))
+'SquareIce.TorusLimit.rectUniformMeasure_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectUniformMeasure_singleton : ∀ (M L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M]
+  [inst_1 : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (ω : TorusLimit.RectIceEnvironment M L),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (TorusLimit.RectIceEnvironment M L)
+        (TorusLimit.rectIceEnvironmentMeasurableSpace M L))
+      (Set.{0} (TorusLimit.RectIceEnvironment M L)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (TorusLimit.RectIceEnvironment M L)
+        (TorusLimit.rectIceEnvironmentMeasurableSpace M L))
+      (@TorusLimit.rectUniformMeasure M L inst inst_1)
+      (@singleton.{0, 0} (TorusLimit.RectIceEnvironment M L) (Set.{0} (TorusLimit.RectIceEnvironment M L))
+        (@Set.instSingletonSet.{0} (TorusLimit.RectIceEnvironment M L)) ω))
+    (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne))
+      (@Nat.cast.{0} ENNReal
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        (@Fintype.card.{0} (TorusLimit.RectIceEnvironment M L)
+          (@TorusLimit.rectIceEnvironmentFintype M L inst inst_1))))
+'SquareIce.TorusLimit.rectUniformMeasure_singleton' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectUniformMeasure_singleton_pos : ∀ (M L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M]
+  [inst_1 : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (ω : TorusLimit.RectIceEnvironment M L),
+  @LT.lt.{0} ENNReal (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (TorusLimit.RectIceEnvironment M L)
+        (TorusLimit.rectIceEnvironmentMeasurableSpace M L))
+      (Set.{0} (TorusLimit.RectIceEnvironment M L)) (fun x => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (TorusLimit.RectIceEnvironment M L)
+        (TorusLimit.rectIceEnvironmentMeasurableSpace M L))
+      (@TorusLimit.rectUniformMeasure M L inst inst_1)
+      (@singleton.{0, 0} (TorusLimit.RectIceEnvironment M L) (Set.{0} (TorusLimit.RectIceEnvironment M L))
+        (@Set.instSingletonSet.{0} (TorusLimit.RectIceEnvironment M L)) ω))
+'SquareIce.TorusLimit.rectUniformMeasure_singleton_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.rectFiniteVolumeMeasure : (M L : Nat) →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M] →
+    [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+      @MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+'SquareIce.TorusLimit.rectFiniteVolumeMeasure' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.measurable_rectPeriodicLift : ∀ (M L : Nat),
+  @Measurable.{0, 0} (TorusLimit.RectIceEnvironment M L) Environment (TorusLimit.rectIceEnvironmentMeasurableSpace M L)
+    InfiniteVolume.instMeasurableSpaceEnvironment (@TorusLimit.rectPeriodicLift M L)
+'SquareIce.TorusLimit.measurable_rectPeriodicLift' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectFiniteVolumeMeasure_isProbability : ∀ (M L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M]
+  [inst_1 : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @MeasureTheory.IsProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+    (@TorusLimit.rectFiniteVolumeMeasure M L inst inst_1)
+'SquareIce.TorusLimit.rectFiniteVolumeMeasure_isProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.rectUniformMeasure_map_equiv : ∀ (M L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M]
+  [inst_1 : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (e : Equiv.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)),
+  @Eq.{1}
+    (@MeasureTheory.Measure.{0} (TorusLimit.RectIceEnvironment M L) (TorusLimit.rectIceEnvironmentMeasurableSpace M L))
+    (@MeasureTheory.Measure.map.{0, 0} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)
+      (TorusLimit.rectIceEnvironmentMeasurableSpace M L) (TorusLimit.rectIceEnvironmentMeasurableSpace M L)
+      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L))
+        (TorusLimit.RectIceEnvironment M L) (fun x => TorusLimit.RectIceEnvironment M L)
+        (@EquivLike.toFunLike.{1, 1, 1}
+          (Equiv.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L))
+          (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)
+          (@Equiv.instEquivLike.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)))
+        e)
+      (@TorusLimit.rectUniformMeasure M L inst inst_1))
+    (@TorusLimit.rectUniformMeasure M L inst inst_1)
+'SquareIce.TorusLimit.rectUniformMeasure_map_equiv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectTranslateEquiv : (M L : Nat) →
+  TorusLimit.RectVertex M L → Equiv.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)
+'SquareIce.TorusLimit.rectTranslateEquiv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectUniformMeasure_translate : ∀ (M L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M]
+  [inst_1 : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (z : TorusLimit.RectVertex M L),
+  @Eq.{1}
+    (@MeasureTheory.Measure.{0} (TorusLimit.RectIceEnvironment M L) (TorusLimit.rectIceEnvironmentMeasurableSpace M L))
+    (@MeasureTheory.Measure.map.{0, 0} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)
+      (TorusLimit.rectIceEnvironmentMeasurableSpace M L) (TorusLimit.rectIceEnvironmentMeasurableSpace M L)
+      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L))
+        (TorusLimit.RectIceEnvironment M L) (fun x => TorusLimit.RectIceEnvironment M L)
+        (@EquivLike.toFunLike.{1, 1, 1}
+          (Equiv.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L))
+          (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)
+          (@Equiv.instEquivLike.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)))
+        (TorusLimit.rectTranslateEquiv M L z))
+      (@TorusLimit.rectUniformMeasure M L inst inst_1))
+    (@TorusLimit.rectUniformMeasure M L inst inst_1)
+'SquareIce.TorusLimit.rectUniformMeasure_translate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectReverseEquiv : (M L : Nat) →
+  Equiv.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)
+'SquareIce.TorusLimit.rectReverseEquiv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectUniformMeasure_reverse : ∀ (M L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M]
+  [inst_1 : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Eq.{1}
+    (@MeasureTheory.Measure.{0} (TorusLimit.RectIceEnvironment M L) (TorusLimit.rectIceEnvironmentMeasurableSpace M L))
+    (@MeasureTheory.Measure.map.{0, 0} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)
+      (TorusLimit.rectIceEnvironmentMeasurableSpace M L) (TorusLimit.rectIceEnvironmentMeasurableSpace M L)
+      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L))
+        (TorusLimit.RectIceEnvironment M L) (fun x => TorusLimit.RectIceEnvironment M L)
+        (@EquivLike.toFunLike.{1, 1, 1}
+          (Equiv.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L))
+          (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)
+          (@Equiv.instEquivLike.{1, 1} (TorusLimit.RectIceEnvironment M L) (TorusLimit.RectIceEnvironment M L)))
+        (TorusLimit.rectReverseEquiv M L))
+      (@TorusLimit.rectUniformMeasure M L inst inst_1))
+    (@TorusLimit.rectUniformMeasure M L inst inst_1)
+'SquareIce.TorusLimit.rectUniformMeasure_reverse' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectFiniteVolumeMeasure_translate : ∀ (M L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M]
+  [inst_1 : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (z : InfiniteVolume.Lattice),
+  @Eq.{1} (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (@MeasureTheory.Measure.map.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+      InfiniteVolume.instMeasurableSpaceEnvironment (SquareIce.translate z)
+      (@TorusLimit.rectFiniteVolumeMeasure M L inst inst_1))
+    (@TorusLimit.rectFiniteVolumeMeasure M L inst inst_1)
+'SquareIce.TorusLimit.rectFiniteVolumeMeasure_translate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.rectFiniteVolumeMeasure_reverse : ∀ (M L : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) M]
+  [inst_1 : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Eq.{1} (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (@MeasureTheory.Measure.map.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+      InfiniteVolume.instMeasurableSpaceEnvironment reverse (@TorusLimit.rectFiniteVolumeMeasure M L inst inst_1))
+    (@TorusLimit.rectFiniteVolumeMeasure M L inst inst_1)
+'SquareIce.TorusLimit.rectFiniteVolumeMeasure_reverse' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.squareConfigurationEquiv : (n : Nat) →
+  Equiv.{1, 1} (TorusLimit.RectConfiguration n n) (Environment.Torus.Configuration n)
+'SquareIce.TorusLimit.squareConfigurationEquiv' does not depend on any axioms
+TorusLimit.squareIceEnvironmentEquiv : (n : Nat) →
+  Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)
+'SquareIce.TorusLimit.squareIceEnvironmentEquiv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.squareIceEnvironmentEquiv_arrow : ∀ (n : Nat) (ω : TorusLimit.RectIceEnvironment n n)
+  (x : Environment.Torus.Vertex n) (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))),
+  @Eq.{1} Environment.Torus.Arrow
+    (@Environment.Torus.Configuration.arrow n
+      (@Subtype.val.{1} (Environment.Torus.Configuration n) (fun ω => @Environment.Torus.IceConfiguration n ω)
+        (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+          (TorusLimit.RectIceEnvironment n n) (fun x => Environment.Torus.IceEnvironment n)
+          (@EquivLike.toFunLike.{1, 1, 1}
+            (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+            (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)
+            (@Equiv.instEquivLike.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)))
+          (TorusLimit.squareIceEnvironmentEquiv n) ω))
+      x i)
+    (@TorusLimit.RectConfiguration.arrow n n
+      (@Subtype.val.{1} (TorusLimit.RectConfiguration n n) (fun ω => @TorusLimit.RectIceConfiguration n n ω) ω) x i)
+'SquareIce.TorusLimit.squareIceEnvironmentEquiv_arrow' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.squareIceEnvironmentEquiv_vadd : ∀ (n : Nat) (z : Environment.Torus.Vertex n)
+  (ω : TorusLimit.RectIceEnvironment n n),
+  @Eq.{1} (Environment.Torus.IceEnvironment n)
+    (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+      (TorusLimit.RectIceEnvironment n n) (fun x => Environment.Torus.IceEnvironment n)
+      (@EquivLike.toFunLike.{1, 1, 1}
+        (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+        (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)
+        (@Equiv.instEquivLike.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)))
+      (TorusLimit.squareIceEnvironmentEquiv n)
+      (@HVAdd.hVAdd.{0, 0, 0} (Environment.Torus.Vertex n) (TorusLimit.RectIceEnvironment n n)
+        (TorusLimit.RectIceEnvironment n n)
+        (@instHVAdd.{0, 0} (Environment.Torus.Vertex n) (TorusLimit.RectIceEnvironment n n)
+          (@AddSemigroupAction.toVAdd.{0, 0} (Environment.Torus.Vertex n) (TorusLimit.RectIceEnvironment n n)
+            (@AddMonoid.toAddSemigroup.{0} (Environment.Torus.Vertex n)
+              (@Prod.instAddMonoid.{0, 0} (ZMod n) (ZMod n)
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod n)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod n)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod n) (@CommRing.toRing.{0} (ZMod n) (ZMod.commRing n)))))
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod n)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod n)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod n) (@CommRing.toRing.{0} (ZMod n) (ZMod.commRing n)))))))
+            (@AddAction.toAddSemigroupAction.{0, 0} (Environment.Torus.Vertex n) (TorusLimit.RectIceEnvironment n n)
+              (@Prod.instAddMonoid.{0, 0} (ZMod n) (ZMod n)
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod n)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod n)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod n) (@CommRing.toRing.{0} (ZMod n) (ZMod.commRing n)))))
+                (@AddMonoidWithOne.toAddMonoid.{0} (ZMod n)
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod n)
+                    (@Ring.toAddGroupWithOne.{0} (ZMod n) (@CommRing.toRing.{0} (ZMod n) (ZMod.commRing n))))))
+              (TorusLimit.rectIceEnvironmentAddAction n n))))
+        z ω))
+    (@HVAdd.hVAdd.{0, 0, 0} (Environment.Torus.Vertex n) (Environment.Torus.IceEnvironment n)
+      (Environment.Torus.IceEnvironment n)
+      (@instHVAdd.{0, 0} (Environment.Torus.Vertex n) (Environment.Torus.IceEnvironment n)
+        (@AddSemigroupAction.toVAdd.{0, 0} (Environment.Torus.Vertex n) (Environment.Torus.IceEnvironment n)
+          (@AddMonoid.toAddSemigroup.{0} (Environment.Torus.Vertex n)
+            (@Prod.instAddMonoid.{0, 0} (ZMod n) (ZMod n)
+              (@AddMonoidWithOne.toAddMonoid.{0} (ZMod n)
+                (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod n)
+                  (@Ring.toAddGroupWithOne.{0} (ZMod n) (@CommRing.toRing.{0} (ZMod n) (ZMod.commRing n)))))
+              (@AddMonoidWithOne.toAddMonoid.{0} (ZMod n)
+                (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod n)
+                  (@Ring.toAddGroupWithOne.{0} (ZMod n) (@CommRing.toRing.{0} (ZMod n) (ZMod.commRing n)))))))
+          (@AddAction.toAddSemigroupAction.{0, 0} (Environment.Torus.Vertex n) (Environment.Torus.IceEnvironment n)
+            (@Prod.instAddMonoid.{0, 0} (ZMod n) (ZMod n)
+              (@AddMonoidWithOne.toAddMonoid.{0} (ZMod n)
+                (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod n)
+                  (@Ring.toAddGroupWithOne.{0} (ZMod n) (@CommRing.toRing.{0} (ZMod n) (ZMod.commRing n)))))
+              (@AddMonoidWithOne.toAddMonoid.{0} (ZMod n)
+                (@AddGroupWithOne.toAddMonoidWithOne.{0} (ZMod n)
+                  (@Ring.toAddGroupWithOne.{0} (ZMod n) (@CommRing.toRing.{0} (ZMod n) (ZMod.commRing n))))))
+            (Environment.Torus.iceEnvironmentAddAction n))))
+      z
+      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+        (TorusLimit.RectIceEnvironment n n) (fun x => Environment.Torus.IceEnvironment n)
+        (@EquivLike.toFunLike.{1, 1, 1}
+          (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+          (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)
+          (@Equiv.instEquivLike.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)))
+        (TorusLimit.squareIceEnvironmentEquiv n) ω))
+'SquareIce.TorusLimit.squareIceEnvironmentEquiv_vadd' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.squareIceEnvironmentEquiv_reverse : ∀ (n : Nat) (ω : TorusLimit.RectIceEnvironment n n),
+  @Eq.{1} (Environment.Torus.IceEnvironment n)
+    (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+      (TorusLimit.RectIceEnvironment n n) (fun x => Environment.Torus.IceEnvironment n)
+      (@EquivLike.toFunLike.{1, 1, 1}
+        (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+        (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)
+        (@Equiv.instEquivLike.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)))
+      (TorusLimit.squareIceEnvironmentEquiv n) (@TorusLimit.rectReverse n n ω))
+    (@TorusLimit.reverse n
+      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+        (TorusLimit.RectIceEnvironment n n) (fun x => Environment.Torus.IceEnvironment n)
+        (@EquivLike.toFunLike.{1, 1, 1}
+          (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+          (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)
+          (@Equiv.instEquivLike.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)))
+        (TorusLimit.squareIceEnvironmentEquiv n) ω))
+'SquareIce.TorusLimit.squareIceEnvironmentEquiv_reverse' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.periodicLift_squareIceEnvironmentEquiv : ∀ (n : Nat) (ω : TorusLimit.RectIceEnvironment n n),
+  @Eq.{1} Environment
+    (@TorusLimit.periodicLift n
+      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+        (TorusLimit.RectIceEnvironment n n) (fun x => Environment.Torus.IceEnvironment n)
+        (@EquivLike.toFunLike.{1, 1, 1}
+          (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+          (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)
+          (@Equiv.instEquivLike.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)))
+        (TorusLimit.squareIceEnvironmentEquiv n) ω))
+    (@TorusLimit.rectPeriodicLift n n ω)
+'SquareIce.TorusLimit.periodicLift_squareIceEnvironmentEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.rectUniformMeasure_square : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n],
+  @Eq.{1} (@MeasureTheory.Measure.{0} (Environment.Torus.IceEnvironment n) (TorusLimit.iceEnvironmentMeasurableSpace n))
+    (@MeasureTheory.Measure.map.{0, 0} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)
+      (TorusLimit.rectIceEnvironmentMeasurableSpace n n) (TorusLimit.iceEnvironmentMeasurableSpace n)
+      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+        (TorusLimit.RectIceEnvironment n n) (fun x => Environment.Torus.IceEnvironment n)
+        (@EquivLike.toFunLike.{1, 1, 1}
+          (Equiv.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n))
+          (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)
+          (@Equiv.instEquivLike.{1, 1} (TorusLimit.RectIceEnvironment n n) (Environment.Torus.IceEnvironment n)))
+        (TorusLimit.squareIceEnvironmentEquiv n))
+      (@TorusLimit.rectUniformMeasure n n inst inst))
+    (@TorusLimit.uniformMeasure n inst)
+'SquareIce.TorusLimit.rectUniformMeasure_square' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectFiniteVolumeMeasure_square : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n],
+  @Eq.{1} (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (@TorusLimit.rectFiniteVolumeMeasure n n inst inst) (@TorusLimit.finiteVolumeMeasure n inst)
+'SquareIce.TorusLimit.rectFiniteVolumeMeasure_square' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectProbability : Nat →
+  Nat → @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+'SquareIce.TorusLimit.rectProbability' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectProbability_toMeasure : ∀ (m l : Nat),
+  @Eq.{1} (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+      (TorusLimit.rectProbability m l))
+    (@TorusLimit.rectFiniteVolumeMeasure
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) l
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      ⋯ ⋯)
+'SquareIce.TorusLimit.rectProbability_toMeasure' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectProbability_square : ∀ (n : Nat),
+  @Eq.{1} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (TorusLimit.rectProbability n n) (TorusLimit.torusProbability n)
+'SquareIce.TorusLimit.rectProbability_square' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectProbability_evenSquare : ∀ (k : Nat),
+  @Eq.{1} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (TorusLimit.rectProbability
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (TorusLimit.evenTorusProbability k)
+'SquareIce.TorusLimit.rectProbability_evenSquare' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.RectangularTorusLimitInput : Type
+'SquareIce.TorusLimit.RectangularTorusLimitInput' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.rectangularTorusLimitInputOfCylinders : (π :
+    @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment) →
+  (∀ (C : Set.{0} Environment),
+      @Membership.mem.{0, 0} (Set.{0} Environment) (Set.{0} (Set.{0} Environment))
+          (@Set.instMembership.{0} (Set.{0} Environment)) TorusLimit.finiteArrowCylinders C →
+        @Filter.Tendsto.{0, 0} (Prod.{0, 0} Nat Nat) Real
+          (fun z =>
+            @MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                (TorusLimit.rectProbability (@Prod.fst.{0, 0} Nat Nat z) (@Prod.snd.{0, 0} Nat Nat z)))
+              C)
+          (@SProd.sprod.{0, 0, 0} (Filter.{0} Nat) (Filter.{0} Nat) (Filter.{0} (Prod.{0, 0} Nat Nat))
+            (@Filter.instSProd.{0, 0} Nat Nat) (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@Filter.atTop.{0} Nat Nat.instPreorder))
+          (@nhds.{0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                π)
+              C))) →
+    TorusLimit.RectangularTorusLimitInput
+'SquareIce.TorusLimit.rectangularTorusLimitInputOfCylinders' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusLimitInput.tendsto_along : ∀ (H : TorusLimit.RectangularTorusLimitInput) {m l : Nat → Nat},
+  @Filter.Tendsto.{0, 0} Nat Nat m (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder) →
+    @Filter.Tendsto.{0, 0} Nat Nat l (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder) →
+      @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (fun k => TorusLimit.rectProbability (m k) (l k)) (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+            InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+          H.law)
+'SquareIce.TorusLimit.RectangularTorusLimitInput.tendsto_along' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusLimitInput.torus_tendsto : ∀ (H : TorusLimit.RectangularTorusLimitInput),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    TorusLimit.torusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+        InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+      H.law)
+'SquareIce.TorusLimit.RectangularTorusLimitInput.torus_tendsto' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusLimitInput.tendsto_evenSquareIndex : @Filter.Tendsto.{0, 0} Nat Nat
+  (fun k =>
+    @HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+  (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder)
+'SquareIce.TorusLimit.RectangularTorusLimitInput.tendsto_evenSquareIndex' depends on axioms: [propext, Quot.sound.{u}]
+TorusLimit.RectangularTorusLimitInput.evenTorus_tendsto : ∀ (H : TorusLimit.RectangularTorusLimitInput),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    TorusLimit.evenTorusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+        InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+      H.law)
+'SquareIce.TorusLimit.RectangularTorusLimitInput.evenTorus_tendsto' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusLimitInput.torus_evenSquare_tendsto : ∀ (H : TorusLimit.RectangularTorusLimitInput),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (fun k =>
+      TorusLimit.torusProbability
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+        InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+      H.law)
+'SquareIce.TorusLimit.RectangularTorusLimitInput.torus_evenSquare_tendsto' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46 : TorusLimit.RectIceEnvironment
+  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+'SquareIce.TorusLimit.RectangularTorusClient.sample46' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_ice : @TorusLimit.RectIceConfiguration
+  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+  (@Subtype.val.{1}
+    (TorusLimit.RectConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+    (fun ω =>
+      @TorusLimit.RectIceConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ω)
+    TorusLimit.RectangularTorusClient.sample46)
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_ice' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_arrow : ∀
+  (x :
+    TorusLimit.RectVertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))),
+  @Eq.{1} Environment.Torus.Arrow
+    (@TorusLimit.RectConfiguration.arrow (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+      (@Subtype.val.{1}
+        (TorusLimit.RectConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+        (fun ω =>
+          @TorusLimit.RectIceConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ω)
+        TorusLimit.RectangularTorusClient.sample46)
+      x i)
+    Environment.Torus.Arrow.forward
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_arrow' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.reverse_sample46_arrow : ∀
+  (x :
+    TorusLimit.RectVertex (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))),
+  @Eq.{1} Environment.Torus.Arrow
+    (@TorusLimit.RectConfiguration.arrow (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+      (@Subtype.val.{1}
+        (TorusLimit.RectConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+        (fun ω =>
+          @TorusLimit.RectIceConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ω)
+        (@TorusLimit.rectReverse (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) TorusLimit.RectangularTorusClient.sample46))
+      x i)
+    Environment.Torus.Arrow.backward
+'SquareIce.TorusLimit.RectangularTorusClient.reverse_sample46_arrow' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.reverse_sample46_ne : @Ne.{1}
+  (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+  (@TorusLimit.rectReverse (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) TorusLimit.RectangularTorusClient.sample46)
+  TorusLimit.RectangularTorusClient.sample46
+'SquareIce.TorusLimit.RectangularTorusClient.reverse_sample46_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_horizontal_period : ∀ (i : InfiniteVolume.Axis) (x : InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (InfiniteVolume.arrow i
+      (@TorusLimit.rectPeriodicLift (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) TorusLimit.RectangularTorusClient.sample46)
+      (@HAdd.hAdd.{0, 0, 0} InfiniteVolume.Lattice (Prod.{0, 0} Int Int) InfiniteVolume.Lattice
+        (@instHAdd.{0} InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+    (InfiniteVolume.arrow i
+      (@TorusLimit.rectPeriodicLift (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) TorusLimit.RectangularTorusClient.sample46)
+      x)
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_horizontal_period' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_vertical_period : ∀ (i : InfiniteVolume.Axis) (x : InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (InfiniteVolume.arrow i
+      (@TorusLimit.rectPeriodicLift (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) TorusLimit.RectangularTorusClient.sample46)
+      (@HAdd.hAdd.{0, 0, 0} InfiniteVolume.Lattice (Prod.{0, 0} Int Int) InfiniteVolume.Lattice
+        (@instHAdd.{0} InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+          (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6))))))
+    (InfiniteVolume.arrow i
+      (@TorusLimit.rectPeriodicLift (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) TorusLimit.RectangularTorusClient.sample46)
+      x)
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_vertical_period' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_lift_horizontal : ∀ (x : InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (InfiniteVolume.arrow
+      (@OfNat.ofNat.{0} InfiniteVolume.Axis (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+      (@TorusLimit.rectPeriodicLift (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) TorusLimit.RectangularTorusClient.sample46)
+      x)
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_lift_horizontal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_lift_vertical : ∀ (x : InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (InfiniteVolume.arrow
+      (@OfNat.ofNat.{0} InfiniteVolume.Axis (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+      (@TorusLimit.rectPeriodicLift (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) TorusLimit.RectangularTorusClient.sample46)
+      x)
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_lift_vertical' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_singleton_mass : @Eq.{1} ENNReal
+  (@DFunLike.coe.{1, 1, 1}
+    (@MeasureTheory.Measure.{0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+      (TorusLimit.rectIceEnvironmentMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (Set.{0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (fun x => ENNReal)
+    (@MeasureTheory.Measure.instFunLike.{0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+      (TorusLimit.rectIceEnvironmentMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (@TorusLimit.rectUniformMeasure (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ⋯ ⋯)
+    (@singleton.{0, 0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+      (Set.{0}
+        (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+      (@Set.instSingletonSet.{0}
+        (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+      TorusLimit.RectangularTorusClient.sample46))
+  (@HDiv.hDiv.{0, 0, 0} ENNReal ENNReal ENNReal
+    (@instHDiv.{0} ENNReal (@DivInvMonoid.toDiv.{0} ENNReal ENNReal.instDivInvMonoid))
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne))
+    (@Nat.cast.{0} ENNReal
+      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+      (@Fintype.card.{0}
+        (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+        (@TorusLimit.rectIceEnvironmentFintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ⋯ ⋯))))
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_singleton_mass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_singleton_pos : @LT.lt.{0} ENNReal
+  (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+  (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+  (@DFunLike.coe.{1, 1, 1}
+    (@MeasureTheory.Measure.{0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+      (TorusLimit.rectIceEnvironmentMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (Set.{0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (fun x => ENNReal)
+    (@MeasureTheory.Measure.instFunLike.{0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+      (TorusLimit.rectIceEnvironmentMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (@TorusLimit.rectUniformMeasure (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ⋯ ⋯)
+    (@singleton.{0, 0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+      (Set.{0}
+        (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+      (@Set.instSingletonSet.{0}
+        (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+      TorusLimit.RectangularTorusClient.sample46))
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_singleton_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.reverse_sample46_singleton_pos : @LT.lt.{0} ENNReal
+  (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+  (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+  (@DFunLike.coe.{1, 1, 1}
+    (@MeasureTheory.Measure.{0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+      (TorusLimit.rectIceEnvironmentMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (Set.{0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (fun x => ENNReal)
+    (@MeasureTheory.Measure.instFunLike.{0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+      (TorusLimit.rectIceEnvironmentMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (@TorusLimit.rectUniformMeasure (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ⋯ ⋯)
+    (@singleton.{0, 0}
+      (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+      (Set.{0}
+        (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+      (@Set.instSingletonSet.{0}
+        (TorusLimit.RectIceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+      (@TorusLimit.rectReverse (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) TorusLimit.RectangularTorusClient.sample46)))
+'SquareIce.TorusLimit.RectangularTorusClient.reverse_sample46_singleton_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_translate_law : @Eq.{1}
+  (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+  (@MeasureTheory.Measure.map.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+    InfiniteVolume.instMeasurableSpaceEnvironment
+    (SquareIce.translate
+      (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))))
+    (@TorusLimit.rectFiniteVolumeMeasure (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ⋯ ⋯))
+  (@TorusLimit.rectFiniteVolumeMeasure (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ⋯ ⋯)
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_translate_law' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_reverse_law : @Eq.{1}
+  (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+  (@MeasureTheory.Measure.map.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+    InfiniteVolume.instMeasurableSpaceEnvironment reverse
+    (@TorusLimit.rectFiniteVolumeMeasure (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ⋯ ⋯))
+  (@TorusLimit.rectFiniteVolumeMeasure (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ⋯ ⋯)
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_reverse_law' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_probability_toMeasure : @Eq.{1}
+  (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+    (TorusLimit.rectProbability (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+  (@TorusLimit.rectFiniteVolumeMeasure (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) ⋯ ⋯)
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_probability_toMeasure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.sample46_probability_isProbability : @MeasureTheory.IsProbabilityMeasure.{0}
+  Environment InfiniteVolume.instMeasurableSpaceEnvironment
+  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+    (TorusLimit.rectProbability (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+'SquareIce.TorusLimit.RectangularTorusClient.sample46_probability_isProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.square_sample_configuration : @Eq.{1}
+  (Environment.Torus.Configuration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (@DFunLike.coe.{1, 1, 1}
+    (Equiv.{1, 1}
+      (TorusLimit.RectConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+      (Environment.Torus.Configuration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+    (TorusLimit.RectConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+    (fun x => Environment.Torus.Configuration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+    (@EquivLike.toFunLike.{1, 1, 1}
+      (Equiv.{1, 1}
+        (TorusLimit.RectConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        (Environment.Torus.Configuration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+      (TorusLimit.RectConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+      (Environment.Torus.Configuration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+      (@Equiv.instEquivLike.{1, 1}
+        (TorusLimit.RectConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        (Environment.Torus.Configuration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+    (TorusLimit.squareConfigurationEquiv (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+    (TorusLimit.rectAllForwardConfiguration (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+  (Environment.Torus.allForward (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+'SquareIce.TorusLimit.RectangularTorusClient.square_sample_configuration' depends on axioms: [Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.square_sample_probability : @Eq.{1}
+  (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+  (TorusLimit.rectProbability (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+  (TorusLimit.torusProbability (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+'SquareIce.TorusLimit.RectangularTorusClient.square_sample_probability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.evenSquare_actual_side : ∀ (k : Nat),
+  @Eq.{1} Nat
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'SquareIce.TorusLimit.RectangularTorusClient.evenSquare_actual_side' depends on axioms: [propext, Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.asymmetric_diagonal : ∀ (H : TorusLimit.RectangularTorusLimitInput),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (fun k =>
+      TorusLimit.rectProbability
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+        InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+      H.law)
+'SquareIce.TorusLimit.RectangularTorusClient.asymmetric_diagonal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.evenSquare_diagonal : ∀ (H : TorusLimit.RectangularTorusLimitInput),
+  @Filter.Tendsto.{0, 0} Nat
+    (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    TorusLimit.evenTorusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+        InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+      H.law)
+'SquareIce.TorusLimit.RectangularTorusClient.evenSquare_diagonal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.balanced_diagonal_of_probability_tendsto_one : ∀
+  (H : TorusLimit.RectangularTorusLimitInput),
+  @Filter.Tendsto.{0, 0} Nat Real TorusLimit.evenTorusVerticalPeriodProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) →
+    @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      TorusLimit.balancedProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+          InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+        H.law)
+'SquareIce.TorusLimit.RectangularTorusClient.balanced_diagonal_of_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.RectangularTorusClient.zero_modulus_carrier : @Eq.{2} Type
+  (TorusLimit.RectVertex (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+  (Prod.{0, 0} Int (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+'SquareIce.TorusLimit.RectangularTorusClient.zero_modulus_carrier' does not depend on any axioms
+TorusLimit.RectangularTorusClient.one_modulus_card : @Eq.{1} Nat
+  (@Fintype.card.{0}
+    (TorusLimit.RectVertex (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+    (@instFintypeProd.{0, 0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@ZMod.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯)
+      (@ZMod.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+'SquareIce.TorusLimit.RectangularTorusClient.one_modulus_card' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input : InfiniteVolume.StationaryModel → Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.fair_sign_observable : ∀
+  {D : InfiniteVolume.StationaryModel},
+  ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀ (s : Finset.{0} ComponentBandBridge.OddFaceIndex) (K : Real)
+      (F : ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable s K) (A : Set.{0} Environment),
+      @MeasurableSet.{0} Environment ComponentBandBridge.CompatibleO1.selectedGeometrySigma A →
+        @MeasureTheory.Integrable.{0, 0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@SeminormedAddGroup.toContinuousENorm.{0} Real
+              (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+            Environment InfiniteVolume.instMeasurableSpaceEnvironment
+            (fun ω =>
+              @dite.{1} Real (ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                (Classical.propDecidable (ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω))
+                (fun h =>
+                  @ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply s K F ω h
+                    (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns s ω h))
+                fun h => @OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@MeasureTheory.Measure.restrict.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment D.π A) →
+          @Eq.{1} Real
+            (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.Measure.restrict.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment D.π A)
+              fun ω =>
+              @dite.{1} Real (ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                (Classical.propDecidable (ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω))
+                (fun h =>
+                  @ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply s K F ω h
+                    (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns s ω h))
+                fun h => @OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.Measure.restrict.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment D.π A)
+              fun ω =>
+              @dite.{1} Real (ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                (Classical.propDecidable (ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω))
+                (fun h => 𝔼 ε, @ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply s K F ω h ε)
+                fun h => @OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.fair_sign_observable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.of_legacy : ∀ {D : InfiniteVolume.StationaryModel},
+  ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input.of_legacy' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_eq_unsignedCrossKernel : ∀
+  {D : InfiniteVolume.StationaryModel},
+  ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (hfinite :
+        ∀ (seed : ComponentBandBridge.OddFaceIndex),
+          @Filter.Eventually.{0} Environment
+            (fun ω =>
+              ComponentBandBridge.FiniteComponentAt (@Subtype.val.{1} InfiniteVolume.Lattice (fun x => OddFace x) seed)
+                ω)
+            (@MeasureTheory.ae.{0, 0} Environment
+              (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+              (@MeasureTheory.Measure.instFunLike.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment) ⋯ D.π))
+      (m n : Nat) (x y : InfiniteVolume.Lattice),
+      @Eq.{1} Real
+        (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0} D
+              ComponentBandBridge.OddFaceIndex (ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) x ω)
+            (@ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0} D
+              ComponentBandBridge.OddFaceIndex (ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) y ω))
+        (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel D hfinite m n x y ω)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_eq_unsignedCrossKernel' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalSecondMoment_eq_unsignedCrossKernel : ∀
+  {D : InfiniteVolume.StationaryModel},
+  ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (hfinite :
+        ∀ (seed : ComponentBandBridge.OddFaceIndex),
+          @Filter.Eventually.{0} Environment
+            (fun ω =>
+              ComponentBandBridge.FiniteComponentAt (@Subtype.val.{1} InfiniteVolume.Lattice (fun x => OddFace x) seed)
+                ω)
+            (@MeasureTheory.ae.{0, 0} Environment
+              (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+              (@MeasureTheory.Measure.instFunLike.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment) ⋯ D.π))
+      (n : Nat) (x : InfiniteVolume.Lattice),
+      @Eq.{1} Real
+        (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0} D
+              ComponentBandBridge.OddFaceIndex (ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) x ω)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+          ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel D hfinite n n x x ω)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalSecondMoment_eq_unsignedCrossKernel' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_of_ne_of_unsignedKernel : ∀
+  {D : InfiniteVolume.StationaryModel},
+  ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (hfinite :
+        ∀ (seed : ComponentBandBridge.OddFaceIndex),
+          @Filter.Eventually.{0} Environment
+            (fun ω =>
+              ComponentBandBridge.FiniteComponentAt (@Subtype.val.{1} InfiniteVolume.Lattice (fun x => OddFace x) seed)
+                ω)
+            (@MeasureTheory.ae.{0, 0} Environment
+              (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+              (@MeasureTheory.Measure.instFunLike.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment) ⋯ D.π))
+      {m n : Nat},
+      @Ne.{1} Nat m n →
+        ∀ (x y : InfiniteVolume.Lattice),
+          @Eq.{1} Real
+            (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0} D
+                  ComponentBandBridge.OddFaceIndex (ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) x ω)
+                (@ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0} D
+                  ComponentBandBridge.OddFaceIndex (ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) y ω))
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_of_ne_of_unsignedKernel' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_injective.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → InfiniteVolume.Lattice} [DecidableEq.{u_1 + 1} ι]
+  (E : @HeightEnsemble.{u_1} ι seeds) (h : @HeightEnsemble.Config.{u_1} ι seeds E),
+  @Function.Injective.{u_1 + 1, 1} ι
+    ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+        (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+        (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+          (@Subtype.val.{1} NormalizedHeight
+            (fun h =>
+              @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                  (@Finset.instSetLike.{0} NormalizedHeight))
+                (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+            h))
+        ⋯)
+    fun i =>
+    @ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+      (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+      (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+        (@Subtype.val.{1} NormalizedHeight
+          (fun h =>
+            @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                (@Finset.instSetLike.{0} NormalizedHeight))
+              (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+          h))
+      ⋯ (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds E i)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_injective' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_surjective.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → InfiniteVolume.Lattice} [DecidableEq.{u_1 + 1} ι]
+  (E : @HeightEnsemble.{u_1} ι seeds) (h : @HeightEnsemble.Config.{u_1} ι seeds E),
+  @Function.Surjective.{u_1 + 1, 1} ι
+    ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+        (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+        (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+          (@Subtype.val.{1} NormalizedHeight
+            (fun h =>
+              @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                  (@Finset.instSetLike.{0} NormalizedHeight))
+                (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+            h))
+        ⋯)
+    fun i =>
+    @ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+      (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+      (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+        (@Subtype.val.{1} NormalizedHeight
+          (fun h =>
+            @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                (@Finset.instSetLike.{0} NormalizedHeight))
+              (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+          h))
+      ⋯ (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds E i)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.marked_componentIndex_surjective' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv.{u_1} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] →
+    {seeds : ι → InfiniteVolume.Lattice} →
+      [DecidableEq.{u_1 + 1} ι] →
+        (E : @HeightEnsemble.{u_1} ι seeds) →
+          (h : @HeightEnsemble.Config.{u_1} ι seeds E) →
+            Equiv.{u_1 + 1, 1} ι
+              ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                  (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+                  (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                            (@Finset.instSetLike.{0} NormalizedHeight))
+                          (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+                      h))
+                  ⋯)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv_apply.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → InfiniteVolume.Lattice} [inst_1 : DecidableEq.{u_1 + 1} ι]
+  (E : @HeightEnsemble.{u_1} ι seeds) (h : @HeightEnsemble.Config.{u_1} ι seeds E) (i : ι),
+  @Eq.{1}
+    (↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+        (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+        (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+          (@Subtype.val.{1} NormalizedHeight
+            (fun h =>
+              @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                  (@Finset.instSetLike.{0} NormalizedHeight))
+                (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+            h))
+        ⋯))
+    (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}
+      (Equiv.{u_1 + 1, 1} ι
+        ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+            (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                      (@Finset.instSetLike.{0} NormalizedHeight))
+                    (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+                h))
+            ⋯))
+      ι
+      (fun x =>
+        ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+            (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                      (@Finset.instSetLike.{0} NormalizedHeight))
+                    (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+                h))
+            ⋯))
+      (@EquivLike.toFunLike.{u_1 + 1, u_1 + 1, 1}
+        (Equiv.{u_1 + 1, 1} ι
+          ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+              (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                        (@Finset.instSetLike.{0} NormalizedHeight))
+                      (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+                  h))
+              ⋯))
+        ι
+        (↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+            (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                      (@Finset.instSetLike.{0} NormalizedHeight))
+                    (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+                h))
+            ⋯))
+        (@Equiv.instEquivLike.{u_1 + 1, 1} ι
+          ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+              (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                        (@Finset.instSetLike.{0} NormalizedHeight))
+                      (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+                  h))
+              ⋯)))
+      (@ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv.{u_1} ι inst seeds
+        inst_1 E h)
+      i)
+    (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+      (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+      (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+        (@Subtype.val.{1} NormalizedHeight
+          (fun h =>
+            @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                (@Finset.instSetLike.{0} NormalizedHeight))
+              (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+          h))
+      ⋯ (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds E i))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.physicalComponentEquiv_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.selectedField_eq_of_mem_condition.{u_1} : ∀
+  {ι : Type u_1} {seeds : ι → InfiniteVolume.Lattice} (E : @HeightEnsemble.{u_1} ι seeds)
+  (g : InfiniteVolume.Lattice → Int)
+  (h : @HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)),
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+    (ComponentBandBridge.CompatibleO1.selectedField
+      (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+        (@Subtype.val.{1} NormalizedHeight
+          (fun h =>
+            @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                (@Finset.instSetLike.{0} NormalizedHeight))
+              (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+          h)))
+    fun u => g (@Subtype.val.{1} InfiniteVolume.Lattice (fun x => EvenFace x) u)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.selectedField_eq_of_mem_condition' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.transportSignsEquiv : {ω η : Environment} →
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex} →
+    (hω : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+      (hη : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η) →
+        @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+            (ComponentBandBridge.CompatibleO1.selectedField ω) (ComponentBandBridge.CompatibleO1.selectedField η) →
+          Equiv.{1, 1} (↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hω) → Bool)
+            (↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s η hη) → Bool)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.transportSignsEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.expect_eq_of_selectedField_eq : ∀
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex}
+  {F :
+    {ω : Environment} →
+      (h : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+        (↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω h) → Bool) → Real},
+  (@ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent s fun {ω} => @F ω) →
+    ∀ {ω η : Environment} (hω : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+      (hη : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η),
+      @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+          (ComponentBandBridge.CompatibleO1.selectedField ω) (ComponentBandBridge.CompatibleO1.selectedField η) →
+        @Eq.{1} Real (𝔼 ε, @F ω hω ε) (𝔼 ε, @F η hη ε)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.expect_eq_of_selectedField_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.integral_conditioned_native_bandProduct.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → InfiniteVolume.Lattice} [DecidableEq.{u_1 + 1} ι]
+  (E : @HeightEnsemble.{u_1} ι seeds) (g : InfiniteVolume.Lattice → Int)
+  [inst_2 : Nonempty.{1} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g))]
+  [inst_3 : MeasurableSpace.{0} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g))]
+  [@MeasurableSingletonClass.{0} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g))
+      inst_3]
+  (tm tn : Real) (x y : InfiniteVolume.Lattice),
+  have μ :=
+    @PMF.toMeasure.{0} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) inst_3
+      (@PMF.uniformOfFintype.{0} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g))
+        (@HeightEnsemble.instFintypeConfig.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) inst_2);
+  And
+    (@MeasureTheory.Integrable.{0, 0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+      (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) inst_3
+      (fun h =>
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tm
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+              (@HeightEnsemble.condition.{u_1} ι seeds E g))
+            x
+            (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                      (@Finset.instSetLike.{0} NormalizedHeight))
+                    (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                h)))
+          (ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tn
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+              (@HeightEnsemble.condition.{u_1} ι seeds E g))
+            y
+            (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                      (@Finset.instSetLike.{0} NormalizedHeight))
+                    (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                h))))
+      μ)
+    (And
+      (@MeasureTheory.Integrable.{0, 0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) inst_3
+        (fun h =>
+          𝔼 ε,
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                  (@HeightEnsemble.condition.{u_1} ι seeds E g))
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                    h))
+                ⋯ x ε)
+              (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                  (@HeightEnsemble.condition.{u_1} ι seeds E g))
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                    h))
+                ⋯ y ε))
+        μ)
+      (And
+        (@Eq.{1} Real
+          (@MeasureTheory.integral.{0, 0}
+            (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) Real
+            Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            inst_3 μ fun h =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tm
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                  (@HeightEnsemble.condition.{u_1} ι seeds E g))
+                x
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                    h)))
+              (ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tn
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                  (@HeightEnsemble.condition.{u_1} ι seeds E g))
+                y
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                    h))))
+          (@MeasureTheory.integral.{0, 0}
+            (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) Real
+            Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            inst_3 μ fun h =>
+            𝔼 ε,
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                  (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                    (@HeightEnsemble.condition.{u_1} ι seeds E g))
+                  (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                            (@Finset.instSetLike.{0} NormalizedHeight))
+                          (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                      h))
+                  ⋯ x ε)
+                (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                  (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                    (@HeightEnsemble.condition.{u_1} ι seeds E g))
+                  (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                            (@Finset.instSetLike.{0} NormalizedHeight))
+                          (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                      h))
+                  ⋯ y ε)))
+        (@Eq.{1} Real
+          (@MeasureTheory.integral.{0, 0}
+            (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) Real
+            Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            inst_3 μ fun h =>
+            𝔼 ε,
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                  (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                    (@HeightEnsemble.condition.{u_1} ι seeds E g))
+                  (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                            (@Finset.instSetLike.{0} NormalizedHeight))
+                          (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                      h))
+                  ⋯ x ε)
+                (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                  (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                    (@HeightEnsemble.condition.{u_1} ι seeds E g))
+                  (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                            (@Finset.instSetLike.{0} NormalizedHeight))
+                          (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                      h))
+                  ⋯ y ε))
+          (@MeasureTheory.integral.{0, 0}
+            (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) Real
+            Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            inst_3 μ fun h =>
+            @ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel tm tn
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                (@HeightEnsemble.condition.{u_1} ι seeds E g))
+              (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                        (@Finset.instSetLike.{0} NormalizedHeight))
+                      (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                  h))
+              ⋯ x y))))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.HeightEnsembleBridge.integral_conditioned_native_bandProduct' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale : Real
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale_pos : @LT.lt.{0} Real Real.instLT
+  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childRadiusActive : ∀
+  (h :
+    @HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+      (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)),
+  ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt
+    ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nestedChildScale
+    (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+      (fun x =>
+        @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex) ComponentBandBridge.OddFaceIndex
+            (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+          (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+          x)
+      (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{0} Bool Bool.fintype
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+        false))
+    NestedTent.seedInner
+    (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+      (@Subtype.val.{1} NormalizedHeight
+        (fun h =>
+          @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+              (@Finset.instSetLike.{0} NormalizedHeight))
+            (@HeightEnsemble.heights.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            h)
+        h))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childRadiusActive' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childUnsignedSummand_ne_zero : ∀
+  (h :
+    @HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+      (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)),
+  @Ne.{1} Real
+    (ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand
+      (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+        (fun x =>
+          @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            x)
+        (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{0} Bool Bool.fintype
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+          false))
+      NestedTent.seedInner
+      (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+        (@Subtype.val.{1} NormalizedHeight
+          (fun h =>
+            @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                (@Finset.instSetLike.{0} NormalizedHeight))
+              (@HeightEnsemble.heights.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+              h)
+          h)))
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_childUnsignedSummand_ne_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_native_bandProduct_covariance : ∀ (tm tn : Real)
+  (x y : InfiniteVolume.Lattice),
+  have μ :=
+    @PMF.toMeasure.{0}
+      (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+      ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+      (@PMF.uniformOfFintype.{0}
+        (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+        (@HeightEnsemble.instFintypeConfig.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedCondition_nonempty);
+  And
+    (@MeasureTheory.Integrable.{0, 0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+      (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+      ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+      (fun h =>
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tm
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            x
+            (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                      (@Finset.instSetLike.{0} NormalizedHeight))
+                    (@HeightEnsemble.heights.{0} Bool
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      (@HeightEnsemble.condition.{0} Bool
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                    h)
+                h)))
+          (ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tn
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            y
+            (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                      (@Finset.instSetLike.{0} NormalizedHeight))
+                    (@HeightEnsemble.heights.{0} Bool
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      (@HeightEnsemble.condition.{0} Bool
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                    h)
+                h))))
+      μ)
+    (And
+      (@MeasureTheory.Integrable.{0, 0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+        ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace
+        (fun h =>
+          𝔼 ε,
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@HeightEnsemble.condition.{0} Bool
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{0} Bool
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          (@HeightEnsemble.condition.{0} Bool
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                        h)
+                    h))
+                ⋯ x ε)
+              (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@HeightEnsemble.condition.{0} Bool
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{0} Bool
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          (@HeightEnsemble.condition.{0} Bool
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                        h)
+                    h))
+                ⋯ y ε))
+        μ)
+      (And
+        (@Eq.{1} Real
+          (@MeasureTheory.integral.{0, 0}
+            (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace μ
+            fun h =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tm
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@HeightEnsemble.condition.{0} Bool
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                x
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{0} Bool
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          (@HeightEnsemble.condition.{0} Bool
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                        h)
+                    h)))
+              (ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder tn
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@HeightEnsemble.condition.{0} Bool
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                y
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{0} Bool
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          (@HeightEnsemble.condition.{0} Bool
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                        h)
+                    h))))
+          (@MeasureTheory.integral.{0, 0}
+            (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace μ
+            fun h =>
+            𝔼 ε,
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                  (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    (@HeightEnsemble.condition.{0} Bool
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                  (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                            (@Finset.instSetLike.{0} NormalizedHeight))
+                          (@HeightEnsemble.heights.{0} Bool
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            (@HeightEnsemble.condition.{0} Bool
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                          h)
+                      h))
+                  ⋯ x ε)
+                (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                  (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    (@HeightEnsemble.condition.{0} Bool
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                  (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                            (@Finset.instSetLike.{0} NormalizedHeight))
+                          (@HeightEnsemble.heights.{0} Bool
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            (@HeightEnsemble.condition.{0} Bool
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                          h)
+                      h))
+                  ⋯ y ε)))
+        (@Eq.{1} Real
+          (@MeasureTheory.integral.{0, 0}
+            (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace μ
+            fun h =>
+            𝔼 ε,
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm
+                  (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    (@HeightEnsemble.condition.{0} Bool
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                  (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                            (@Finset.instSetLike.{0} NormalizedHeight))
+                          (@HeightEnsemble.heights.{0} Bool
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            (@HeightEnsemble.condition.{0} Bool
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                          h)
+                      h))
+                  ⋯ x ε)
+                (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn
+                  (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    (@HeightEnsemble.condition.{0} Bool
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                  (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                    (@Subtype.val.{1} NormalizedHeight
+                      (fun h =>
+                        @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                          (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                            (@Finset.instSetLike.{0} NormalizedHeight))
+                          (@HeightEnsemble.heights.{0} Bool
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            (@HeightEnsemble.condition.{0} Bool
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                          h)
+                      h))
+                  ⋯ y ε))
+          (@MeasureTheory.integral.{0, 0}
+            (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace μ
+            fun h =>
+            @ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel tm tn
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+              (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                        (@Finset.instSetLike.{0} NormalizedHeight))
+                      (@HeightEnsemble.heights.{0} Bool
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        (@HeightEnsemble.condition.{0} Bool
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                      h)
+                  h))
+              ⋯ x y))))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.nested_native_bandProduct_covariance' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace : MeasurableSpace.{0}
+  (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+    (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.NestedClient.coherentConsumerConditionMeasurableSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@FullPlaneWalk.QuenchedJ1.tendsto_div_nhds_one_of_bounded_sub : ∀ {f g : Real → Real} {K : Real},
+  @Filter.Tendsto.{0, 0} Real Real g (@Filter.atTop.{0} Real Real.instPreorder)
+      (@Filter.atTop.{0} Real Real.instPreorder) →
+    @Filter.Eventually.{0} Real
+        (fun r =>
+          @LE.le.{0} Real Real.instLE
+            (@abs.{0} Real Real.lattice Real.instAddGroup
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f r) (g r)))
+            K)
+        (@Filter.atTop.{0} Real Real.instPreorder) →
+      @Filter.Tendsto.{0, 0} Real Real
+        (fun r =>
+          @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (f r) (g r))
+        (@Filter.atTop.{0} Real Real.instPreorder)
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_div_nhds_one_of_bounded_sub' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@FullPlaneWalk.QuenchedJ1.eventually_pos_of_bounded_sub_of_tendsto_atTop : ∀ {f g : Real → Real} {K : Real},
+  @Filter.Tendsto.{0, 0} Real Real g (@Filter.atTop.{0} Real Real.instPreorder)
+      (@Filter.atTop.{0} Real Real.instPreorder) →
+    @Filter.Eventually.{0} Real
+        (fun r =>
+          @LE.le.{0} Real Real.instLE
+            (@abs.{0} Real Real.lattice Real.instAddGroup
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f r) (g r)))
+            K)
+        (@Filter.atTop.{0} Real Real.instPreorder) →
+      @Filter.Eventually.{0} Real
+        (fun r =>
+          @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (f r))
+        (@Filter.atTop.{0} Real Real.instPreorder)
+'SquareIce.FullPlaneWalk.QuenchedJ1.eventually_pos_of_bounded_sub_of_tendsto_atTop' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale_ratio_tendsto_one : ∀ {V H : Real → Real},
+  @Filter.Tendsto.{0, 0} Real Real
+      (fun r =>
+        @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (V r) (H r))
+      (@Filter.atTop.{0} Real Real.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) →
+    @Filter.Eventually.{0} Real
+        (fun r =>
+          @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (V r))
+        (@Filter.atTop.{0} Real Real.instPreorder) →
+      @Filter.Tendsto.{0, 0} NNReal Real
+        (fun T =>
+          @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale V T) (FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale H T))
+        (@Filter.atTop.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale_ratio_tendsto_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+FullPlaneWalk.QuenchedJ1.qhnorm_of_logLower_of_qhcomp : ∀ (V : Real → Real)
+  {π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment} {c K R : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →
+    (∀ (r : Real),
+        @LE.le.{0} Real Real.instLE R r →
+          @LE.le.{0} Real Real.instLE
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c (Real.log r))
+            (FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                π)
+              r)) →
+      (∀ (r : Real),
+          @LE.le.{0} Real Real.instLE R r →
+            @LE.le.{0} Real Real.instLE
+              (@abs.{0} Real Real.lattice Real.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (V r)
+                  (FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                      InfiniteVolume.instMeasurableSpaceEnvironment π)
+                    r)))
+              K) →
+        @Filter.Tendsto.{0, 0} NNReal Real
+          (fun T =>
+            @HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (FullPlaneWalk.QuenchedJ1.paperSpatialScale (FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) T)
+              (FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale
+                (FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                    InfiniteVolume.instMeasurableSpaceEnvironment π))
+                T))
+          (@Filter.atTop.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+          (@nhds.{0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_of_logLower_of_qhcomp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+FullPlaneWalk.QuenchedJ1.qhnorm_isEquivalent_of_logLower_of_qhcomp : ∀ (V : Real → Real)
+  {π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment} {c K R : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →
+    (∀ (r : Real),
+        @LE.le.{0} Real Real.instLE R r →
+          @LE.le.{0} Real Real.instLE
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c (Real.log r))
+            (FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                π)
+              r)) →
+      (∀ (r : Real),
+          @LE.le.{0} Real Real.instLE R r →
+            @LE.le.{0} Real Real.instLE
+              (@abs.{0} Real Real.lattice Real.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (V r)
+                  (FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                      InfiniteVolume.instMeasurableSpaceEnvironment π)
+                    r)))
+              K) →
+        @Asymptotics.IsEquivalent.{0, 0} NNReal Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          (@Filter.atTop.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+          (fun T => FullPlaneWalk.QuenchedJ1.paperSpatialScale (FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) T)
+          fun T =>
+          FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale
+            (FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                π))
+            T
+'SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_isEquivalent_of_logLower_of_qhcomp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+FullPlaneWalk.QuenchedJ1.qhnorm_of_dchlrr_zeroWinding_of_qhcomp : ∀ (V : Real → Real)
+  {π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment} {φ : Nat → Nat},
+  @StrictMono.{0, 0} Nat Nat Nat.instPreorder Nat.instPreorder φ →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          TorusLimit.zeroWindingProbability φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+            InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π) →
+      TorusLimit.PositiveLogTorusDCHLRRInput →
+        ∀ {K R : Real},
+          (∀ (r : Real),
+              @LE.le.{0} Real Real.instLE R r →
+                @LE.le.{0} Real Real.instLE
+                  (@abs.{0} Real Real.lattice Real.instAddGroup
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (V r)
+                      (FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy
+                        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                          InfiniteVolume.instMeasurableSpaceEnvironment π)
+                        r)))
+                  K) →
+            @Filter.Tendsto.{0, 0} NNReal Real
+              (fun T =>
+                @HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (FullPlaneWalk.QuenchedJ1.paperSpatialScale (FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) T)
+                  (FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale
+                    (FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                        InfiniteVolume.instMeasurableSpaceEnvironment π))
+                    T))
+              (@Filter.atTop.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+              (@nhds.{0} Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_of_dchlrr_zeroWinding_of_qhcomp' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+FullPlaneWalk.QuenchedJ1.logPlusOne_qhnorm_client : @Filter.Tendsto.{0, 0} NNReal Real
+  (fun T =>
+    @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (FullPlaneWalk.QuenchedJ1.paperSpatialScale
+        (FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude fun r =>
+          @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (Real.log r)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        T)
+      (FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale Real.log T))
+  (@Filter.atTop.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+  (@nhds.{0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+'SquareIce.FullPlaneWalk.QuenchedJ1.logPlusOne_qhnorm_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+FullPlaneWalk.QuenchedJ1.zeroTime_manuscriptSpatialScale_client : ∀ (V : Real → Real),
+  @Eq.{1} Real
+    (FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale V
+      (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)))
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.FullPlaneWalk.QuenchedJ1.zeroTime_manuscriptSpatialScale_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

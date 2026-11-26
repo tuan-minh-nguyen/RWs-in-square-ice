@@ -861,6 +861,9 @@ AUDITS = [
     "ActualCutArmNonvacuousAudit.lean",
     "BalancedPlaneHighProbabilityAudit.lean",
     "CoherentE3Audit.lean",
+    "RectangularTorusAudit.lean",
+    "CoherentE3ConsumerAudit.lean",
+    "PaperQhNormAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

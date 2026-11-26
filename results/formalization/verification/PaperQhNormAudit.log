@@ -1,0 +1,82 @@
+@SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_div_nhds_one_of_bounded_sub : ∀ {f g : ℝ → ℝ} {K : ℝ},
+  Filter.Tendsto g Filter.atTop Filter.atTop →
+    (∀ᶠ (r : ℝ) in Filter.atTop, |f r - g r| ≤ K) → Filter.Tendsto (fun r => f r / g r) Filter.atTop (nhds 1)
+'SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_div_nhds_one_of_bounded_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.eventually_pos_of_bounded_sub_of_tendsto_atTop : ∀ {f g : ℝ → ℝ} {K : ℝ},
+  Filter.Tendsto g Filter.atTop Filter.atTop →
+    (∀ᶠ (r : ℝ) in Filter.atTop, |f r - g r| ≤ K) → ∀ᶠ (r : ℝ) in Filter.atTop, 0 < f r
+'SquareIce.FullPlaneWalk.QuenchedJ1.eventually_pos_of_bounded_sub_of_tendsto_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale_ratio_tendsto_one : ∀ {V H : ℝ → ℝ},
+  Filter.Tendsto (fun r => V r / H r) Filter.atTop (nhds 1) →
+    (∀ᶠ (r : ℝ) in Filter.atTop, 0 ≤ V r) →
+      Filter.Tendsto
+        (fun T =>
+          SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale V T /
+            SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale H T)
+        Filter.atTop (nhds 1)
+'SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale_ratio_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_of_logLower_of_qhcomp : ∀ (V : ℝ → ℝ)
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {c K R : ℝ},
+  0 < c →
+    (∀ (r : ℝ), R ≤ r → c * Real.log r ≤ SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy (↑π) r) →
+      (∀ (r : ℝ), R ≤ r → |V r - SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy (↑π) r| ≤ K) →
+        Filter.Tendsto
+          (fun T =>
+            SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale
+                (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) T /
+              SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale
+                (SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy ↑π) T)
+          Filter.atTop (nhds 1)
+'SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_of_logLower_of_qhcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_isEquivalent_of_logLower_of_qhcomp : ∀ (V : ℝ → ℝ)
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {c K R : ℝ},
+  0 < c →
+    (∀ (r : ℝ), R ≤ r → c * Real.log r ≤ SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy (↑π) r) →
+      (∀ (r : ℝ), R ≤ r → |V r - SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy (↑π) r| ≤ K) →
+        Asymptotics.IsEquivalent Filter.atTop
+          (fun T =>
+            SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale
+              (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) T)
+          fun T =>
+          SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale
+            (SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy ↑π) T
+'SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_isEquivalent_of_logLower_of_qhcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_of_dchlrr_zeroWinding_of_qhcomp : ∀ (V : ℝ → ℝ)
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  StrictMono φ →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+        ∀ {K R : ℝ},
+          (∀ (r : ℝ), R ≤ r → |V r - SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy (↑π) r| ≤ K) →
+            Filter.Tendsto
+              (fun T =>
+                SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale
+                    (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) T /
+                  SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale
+                    (SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy ↑π) T)
+              Filter.atTop (nhds 1)
+'SquareIce.FullPlaneWalk.QuenchedJ1.qhnorm_of_dchlrr_zeroWinding_of_qhcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.logPlusOne_qhnorm_client : Filter.Tendsto
+  (fun T =>
+    SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale
+        (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude fun r => Real.log r + 1) T /
+      SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale Real.log T)
+  Filter.atTop (nhds 1)
+'SquareIce.FullPlaneWalk.QuenchedJ1.logPlusOne_qhnorm_client' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.zeroTime_manuscriptSpatialScale_client : ∀ (V : ℝ → ℝ),
+  SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale V 0 = 0
+'SquareIce.FullPlaneWalk.QuenchedJ1.zeroTime_manuscriptSpatialScale_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

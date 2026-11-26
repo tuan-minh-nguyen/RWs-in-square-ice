@@ -159,14 +159,14 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,194 Lean files** and all
-**797 registered audits**, with **1,877 integrated probes / 1,819 distinct
-probe names**, **19,917 permitted axiom groups** and **295 axiom-free
+The latest **completed global pipeline** checked **1,200 Lean files** and all
+**800 registered audits**, with **2,001 integrated probes / 1,943 distinct
+probe names**, **20,151 permitted axiom groups** and **309 axiom-free
 declarations in the run**. Declarations use only `propext`, `Classical.choice`,
-and `Quot.sound`. See `BUILD_1194_dependency_aware.log`,
-`verification/run-1194.log` and the machine-derived
-`verification/o1-coherent-balanced-1194-pass.json` for the measured gate. The
-gate ran for 1,261.779 seconds and all 2,017 frozen root inputs stayed
+and `Quot.sound`. See `BUILD_1200_dependency_aware.log`,
+`verification/run-1200.log` and the machine-derived
+`verification/qip-foundation-six-1200-pass.json` for the measured gate. The
+gate ran for 1,058.005 seconds and all 2,026 frozen root inputs stayed
 unchanged.
 
 The five new O1 modules prove a selected-field flat-pair quarter law, refute
@@ -334,14 +334,14 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 1194 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 1200 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **797** registered audit files passed, with **19,917** permitted axiom groups,
-**295 axiom-free declarations in the run**, and only `propext`, `Classical.choice`,
-and `Quot.sound`. The retained logs are `BUILD_1194_dependency_aware.log` and
-`verification/run-1194.log`; exact machine counts are in
-`verification/o1-coherent-balanced-1194-pass.json`. The root has 1,123 aggregate
-imports and 1,877 integrated probes, of which 1,819 names are distinct. The
+All **800** registered audit files passed, with **20,151** permitted axiom groups,
+**309 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
+`Quot.sound`. The retained logs are `BUILD_1200_dependency_aware.log` and
+`verification/run-1200.log`; exact machine counts are in
+`verification/qip-foundation-six-1200-pass.json`. The root has 1,129 aggregate
+imports and 2,001 integrated probes, of which 1,943 names are distinct. The
 verifier accepts `--jobs N`; this gate used two jobs. Main probabilistic inputs
 remain undischarged. No from-empty-cache rebuild is claimed.
 
