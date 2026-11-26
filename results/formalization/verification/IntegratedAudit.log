@@ -35413,3 +35413,1767 @@ ActualCutArmNonvacuous.Client.deterministic_cutArm_client : And (OddFace ActualC
 'SquareIce.ActualCutArmNonvacuous.Client.deterministic_cutArm_client' depends on axioms: [propext,
  Classical.choice.{u},
  Quot.sound.{u}]
+@TorusLimit.balanced_reflect : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (ω : Environment.Torus.IceEnvironment n),
+  @TorusLimit.Balanced n inst ω → @TorusLimit.Balanced n inst (@CelisoReflection.reflect n ω)
+'SquareIce.TorusLimit.balanced_reflect' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.balancedReflectEquiv : (n : Nat) →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] →
+    Equiv.{1, 1} (@TorusLimit.BalancedEnvironment n inst) (@TorusLimit.BalancedEnvironment n inst)
+'SquareIce.TorusLimit.balancedReflectEquiv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+TorusLimit.balancedMeasure_reflect : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@TorusLimit.BalancedEnvironment n inst)],
+  @Eq.{1}
+    (@MeasureTheory.Measure.{0} (@TorusLimit.BalancedEnvironment n inst) (@TorusLimit.balancedMeasurableSpace n inst))
+    (@MeasureTheory.Measure.map.{0, 0} (@TorusLimit.BalancedEnvironment n inst) (@TorusLimit.BalancedEnvironment n inst)
+      (@TorusLimit.balancedMeasurableSpace n inst) (@TorusLimit.balancedMeasurableSpace n inst)
+      (@DFunLike.coe.{1, 1, 1}
+        (Equiv.{1, 1} (@TorusLimit.BalancedEnvironment n inst) (@TorusLimit.BalancedEnvironment n inst))
+        (@TorusLimit.BalancedEnvironment n inst) (fun x => @TorusLimit.BalancedEnvironment n inst)
+        (@EquivLike.toFunLike.{1, 1, 1}
+          (Equiv.{1, 1} (@TorusLimit.BalancedEnvironment n inst) (@TorusLimit.BalancedEnvironment n inst))
+          (@TorusLimit.BalancedEnvironment n inst) (@TorusLimit.BalancedEnvironment n inst)
+          (@Equiv.instEquivLike.{1, 1} (@TorusLimit.BalancedEnvironment n inst)
+            (@TorusLimit.BalancedEnvironment n inst)))
+        (@TorusLimit.balancedReflectEquiv n inst))
+      (@TorusLimit.balancedMeasure n inst inst_1))
+    (@TorusLimit.balancedMeasure n inst inst_1)
+'SquareIce.TorusLimit.balancedMeasure_reflect' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@TorusLimit.periodicLift_balancedReflectEquiv : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  (ω : @TorusLimit.BalancedEnvironment n inst),
+  @Eq.{1} Environment
+    (@TorusLimit.periodicLift n
+      (@Subtype.val.{1} (Environment.Torus.IceEnvironment n) (fun ω => @TorusLimit.Balanced n inst ω)
+        (@DFunLike.coe.{1, 1, 1}
+          (Equiv.{1, 1} (@TorusLimit.BalancedEnvironment n inst) (@TorusLimit.BalancedEnvironment n inst))
+          (@TorusLimit.BalancedEnvironment n inst) (fun x => @TorusLimit.BalancedEnvironment n inst)
+          (@EquivLike.toFunLike.{1, 1, 1}
+            (Equiv.{1, 1} (@TorusLimit.BalancedEnvironment n inst) (@TorusLimit.BalancedEnvironment n inst))
+            (@TorusLimit.BalancedEnvironment n inst) (@TorusLimit.BalancedEnvironment n inst)
+            (@Equiv.instEquivLike.{1, 1} (@TorusLimit.BalancedEnvironment n inst)
+              (@TorusLimit.BalancedEnvironment n inst)))
+          (@TorusLimit.balancedReflectEquiv n inst) ω)))
+    (CelisoReflection.reflectEnvironment
+      (@TorusLimit.periodicLift n
+        (@Subtype.val.{1} (Environment.Torus.IceEnvironment n) (fun ω => @TorusLimit.Balanced n inst ω) ω)))
+'SquareIce.TorusLimit.periodicLift_balancedReflectEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.balancedFiniteVolumeMeasure_reflect : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@TorusLimit.BalancedEnvironment n inst)],
+  @Eq.{1} (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (@MeasureTheory.Measure.map.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+      InfiniteVolume.instMeasurableSpaceEnvironment CelisoReflection.reflectEnvironment
+      (@TorusLimit.balancedFiniteVolumeMeasure n inst inst_1))
+    (@TorusLimit.balancedFiniteVolumeMeasure n inst inst_1)
+'SquareIce.TorusLimit.balancedFiniteVolumeMeasure_reflect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.measurePreserving_reflect_balancedFiniteVolume : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@TorusLimit.BalancedEnvironment n inst)],
+  @MeasureTheory.MeasurePreserving.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+    InfiniteVolume.instMeasurableSpaceEnvironment CelisoReflection.reflectEnvironment
+    (@TorusLimit.balancedFiniteVolumeMeasure n inst inst_1) (@TorusLimit.balancedFiniteVolumeMeasure n inst inst_1)
+'SquareIce.TorusLimit.measurePreserving_reflect_balancedFiniteVolume' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.balancedProbability_map_reflect : ∀ (k : Nat),
+  @Eq.{1} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (@MeasureTheory.ProbabilityMeasure.map.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+      InfiniteVolume.instMeasurableSpaceEnvironment (TorusLimit.balancedProbability k)
+      CelisoReflection.reflectEnvironment ⋯)
+    (TorusLimit.balancedProbability k)
+'SquareIce.TorusLimit.balancedProbability_map_reflect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.measurePreserving_reflect_of_balanced_cluster : ∀
+  {π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment} {φ : Nat → Nat},
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      (@Function.comp.{1, 1, 1} Nat Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        TorusLimit.balancedProbability φ)
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+          InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π) →
+    @MeasureTheory.MeasurePreserving.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+      InfiniteVolume.instMeasurableSpaceEnvironment CelisoReflection.reflectEnvironment
+      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment π)
+      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment π)
+'SquareIce.TorusLimit.measurePreserving_reflect_of_balanced_cluster' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.exists_stationary_reversal_reflect_invariant_balanced_cluster : ∃ D π φ,
+  And
+    (@Eq.{1} (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment) D.π
+      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment π))
+    (And (@StrictMono.{0, 0} Nat Nat Nat.instPreorder Nat.instPreorder φ)
+      (And
+        (@Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@Function.comp.{1, 1, 1} Nat Nat
+            (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+            TorusLimit.balancedProbability φ)
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+              InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+            π))
+        (And
+          (@MeasureTheory.MeasurePreserving.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+            InfiniteVolume.instMeasurableSpaceEnvironment reverse D.π D.π)
+          (@MeasureTheory.MeasurePreserving.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+            InfiniteVolume.instMeasurableSpaceEnvironment CelisoReflection.reflectEnvironment D.π D.π))))
+'SquareIce.TorusLimit.exists_stationary_reversal_reflect_invariant_balanced_cluster' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.tendsto_evenTorusVerticalPeriodIntersectionProbability_of_probability_tendsto_one : ∀
+  {π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment},
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      TorusLimit.evenTorusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+          InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π) →
+    @Filter.Tendsto.{0, 0} Nat Real TorusLimit.evenTorusVerticalPeriodProbability
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) →
+      ∀ {C : Set.{0} Environment},
+        @Membership.mem.{0, 0} (Set.{0} Environment) (Set.{0} (Set.{0} Environment))
+            (@Set.instMembership.{0} (Set.{0} Environment)) TorusLimit.finiteArrowCylinders C →
+          @Filter.Tendsto.{0, 0} Nat Real (fun k => TorusLimit.evenTorusVerticalPeriodIntersectionProbability k C)
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0} Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                  InfiniteVolume.instMeasurableSpaceEnvironment π)
+                C))
+'SquareIce.TorusLimit.tendsto_evenTorusVerticalPeriodIntersectionProbability_of_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.tendsto_balancedProbability_real_of_evenTorus_probability_tendsto_one : ∀
+  {π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment},
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      TorusLimit.evenTorusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+          InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π) →
+    @Filter.Tendsto.{0, 0} Nat Real TorusLimit.evenTorusVerticalPeriodProbability
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) →
+      ∀ {C : Set.{0} Environment},
+        @Membership.mem.{0, 0} (Set.{0} Environment) (Set.{0} (Set.{0} Environment))
+            (@Set.instMembership.{0} (Set.{0} Environment)) TorusLimit.finiteArrowCylinders C →
+          @Filter.Tendsto.{0, 0} Nat Real
+            (fun k =>
+              @MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                  InfiniteVolume.instMeasurableSpaceEnvironment (TorusLimit.balancedProbability k))
+                C)
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0} Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                  InfiniteVolume.instMeasurableSpaceEnvironment π)
+                C))
+'SquareIce.TorusLimit.tendsto_balancedProbability_real_of_evenTorus_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.balanced_tendsto_of_evenTorus_probability_tendsto_one : ∀
+  (π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment),
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      TorusLimit.evenTorusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+          InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π) →
+    @Filter.Tendsto.{0, 0} Nat Real TorusLimit.evenTorusVerticalPeriodProbability
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) →
+      @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        TorusLimit.balancedProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+            InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π)
+'SquareIce.TorusLimit.balanced_tendsto_of_evenTorus_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.balanced_tendsto_of_fullTorusLimit_of_probability_tendsto_one : ∀
+  (π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment),
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      TorusLimit.torusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+          InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π) →
+    @Filter.Tendsto.{0, 0} Nat Real TorusLimit.evenTorusVerticalPeriodProbability
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) →
+      @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        TorusLimit.balancedProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+            InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π)
+'SquareIce.TorusLimit.balanced_tendsto_of_fullTorusLimit_of_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.E1.BalancedPlaneLimit.of_balancedLimit_and_transpose : (π :
+    @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment) →
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      TorusLimit.balancedProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+          InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π) →
+    @MeasureTheory.MeasurePreserving.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+        InfiniteVolume.instMeasurableSpaceEnvironment TorusLimit.transposeEnvironment
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment π)
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment π) →
+      TorusLimit.E1.BalancedPlaneLimit
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_balancedLimit_and_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.E1.BalancedPlaneLimit.of_fullTorusLimit_of_probability_tendsto_one : (π :
+    @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment) →
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      TorusLimit.torusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+          InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π) →
+    @Filter.Tendsto.{0, 0} Nat Real TorusLimit.evenTorusVerticalPeriodProbability
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) →
+      TorusLimit.E1.BalancedPlaneLimit
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_fullTorusLimit_of_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.Client.twoTorus_height_reflection : @Eq.{1} Real
+  (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+    InfiniteVolume.instMeasurableSpaceEnvironment
+    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+      (TorusLimit.balancedProbability (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+    fun ω =>
+    @Int.cast.{0} Real Real.instIntCast
+      (normalizedHeight ω
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3)))
+          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))))
+  (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+    InfiniteVolume.instMeasurableSpaceEnvironment
+    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+      (TorusLimit.balancedProbability (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+    fun ω =>
+    @Int.cast.{0} Real Real.instIntCast
+      (normalizedHeight ω
+        (CelisoReflection.reflectPoint
+          (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3)))
+            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))))))
+'SquareIce.TorusLimit.Client.twoTorus_height_reflection' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.Client.exists_cluster_height_reflection : ∃ D π φ,
+  And
+    (@Eq.{1} (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment) D.π
+      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment π))
+    (And (@StrictMono.{0, 0} Nat Nat Nat.instPreorder Nat.instPreorder φ)
+      (And
+        (@Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@Function.comp.{1, 1, 1} Nat Nat
+            (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+            TorusLimit.balancedProbability φ)
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+              InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+            π))
+        (@Eq.{1} Real
+          (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+            @Int.cast.{0} Real Real.instIntCast
+              (normalizedHeight ω
+                (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3)))
+                  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))))
+          (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+            @Int.cast.{0} Real Real.instIntCast
+              (normalizedHeight ω
+                (CelisoReflection.reflectPoint
+                  (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3)))
+                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))))))))
+'SquareIce.TorusLimit.Client.exists_cluster_height_reflection' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.Client.exists_cluster_nonSymmetricArrow_observable : ∃ D π φ,
+  And
+    (@Eq.{1} (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment) D.π
+      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment π))
+    (And (@StrictMono.{0, 0} Nat Nat Nat.instPreorder Nat.instPreorder φ)
+      (And
+        (@Filter.Tendsto.{0, 0} Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@Function.comp.{1, 1, 1} Nat Nat
+            (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+            TorusLimit.balancedProbability φ)
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+              InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+            π))
+        (@Eq.{1} Real
+          (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+            @ite.{1} Real
+              (@Eq.{1} Int
+                (InfiniteVolume.arrow
+                  (@OfNat.ofNat.{0} InfiniteVolume.Axis (nat_lit 0)
+                    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+                  ω
+                  (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3)))
+                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))))
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+              ((InfiniteVolume.arrow
+                    (@OfNat.ofNat.{0} InfiniteVolume.Axis (nat_lit 0)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+                    ω
+                    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3)))
+                      (@Neg.neg.{0} Int Int.instNegInt
+                        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))).instDecidableEq
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+              (@OfNat.ofNat.{0} Real (nat_lit 7) (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast ⋯))
+              (@Neg.neg.{0} Real Real.instNeg
+                (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))))
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))))
+'SquareIce.TorusLimit.Client.exists_cluster_nonSymmetricArrow_observable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.Client.exists_balanced_with_nonbalanced_transpose : ∀ (k : Nat),
+  ∃ ω,
+    Not
+      (@TorusLimit.Balanced
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        ⋯
+        (@TorusLimit.transpose
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (@Subtype.val.{1}
+            (Environment.Torus.IceEnvironment
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (fun ω =>
+              @TorusLimit.Balanced
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                ⋯ ω)
+            ω)))
+'SquareIce.TorusLimit.Client.exists_balanced_with_nonbalanced_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.Client.highProbabilityModel_balanced_tendsto : ∀
+  (π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+  (hfull :
+    @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      TorusLimit.torusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+          InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π))
+  (hq :
+    @Filter.Tendsto.{0, 0} Nat Real TorusLimit.evenTorusVerticalPeriodProbability
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))),
+  have E := TorusLimit.E1.BalancedPlaneLimit.of_fullTorusLimit_of_probability_tendsto_one π hfull hq;
+  And
+    (@Eq.{1} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment) E.law π)
+    (And
+      (@Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        TorusLimit.balancedProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+            InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+          E.law))
+      (And
+        (@MeasureTheory.MeasurePreserving.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+          InfiniteVolume.instMeasurableSpaceEnvironment CelisoReflection.reflectEnvironment E.model.π E.model.π)
+        (@MeasureTheory.MeasurePreserving.{0, 0} Environment Environment InfiniteVolume.instMeasurableSpaceEnvironment
+          InfiniteVolume.instMeasurableSpaceEnvironment TorusLimit.transposeEnvironment E.model.π E.model.π)))
+'SquareIce.TorusLimit.Client.highProbabilityModel_balanced_tendsto' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+TorusLimit.Client.highProbabilityModel_nonSymmetricArrow_observable : ∀
+  (π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+  (hfull :
+    @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+      TorusLimit.torusProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+          InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π))
+  (hq :
+    @Filter.Tendsto.{0, 0} Nat Real TorusLimit.evenTorusVerticalPeriodProbability
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))),
+  have E := TorusLimit.E1.BalancedPlaneLimit.of_fullTorusLimit_of_probability_tendsto_one π hfull hq;
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} Environment Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      InfiniteVolume.instMeasurableSpaceEnvironment E.model.π fun ω =>
+      @ite.{1} Real
+        (@Eq.{1} Int
+          (InfiniteVolume.arrow
+            (@OfNat.ofNat.{0} InfiniteVolume.Axis (nat_lit 0)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+            ω
+            (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3)))
+              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+        ((InfiniteVolume.arrow
+              (@OfNat.ofNat.{0} InfiniteVolume.Axis (nat_lit 0)
+                (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+              ω
+              (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3)))
+                (@Neg.neg.{0} Int Int.instNegInt
+                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))).instDecidableEq
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+        (@OfNat.ofNat.{0} Real (nat_lit 7) (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast ⋯))
+        (@Neg.neg.{0} Real Real.instNeg
+          (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))))
+    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+'SquareIce.TorusLimit.Client.highProbabilityModel_nonSymmetricArrow_observable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.evenSpin_eq_of_selectedField_eq : ∀ {ω η : Environment},
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int) (ComponentBandBridge.CompatibleO1.selectedField ω)
+      (ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ {u : InfiniteVolume.Lattice},
+      EvenFace u → @Eq.{1} Int (evenSpin (normalizedHeight ω) u) (evenSpin (normalizedHeight η) u)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.evenSpin_eq_of_selectedField_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.componentForm_eq_of_selectedField_eq : ∀ {ω η : Environment},
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int) (ComponentBandBridge.CompatibleO1.selectedField ω)
+      (ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ (seed : InfiniteVolume.Lattice),
+      @Eq.{1} FaceOneForm
+        (componentForm (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) (evenSpin (normalizedHeight ω))
+          (complementComponent (normalizedHeight ω) seed))
+        (componentForm (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) (evenSpin (normalizedHeight η))
+          (complementComponent (normalizedHeight η) seed))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.componentForm_eq_of_selectedField_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.componentPotential_eq_of_selectedField_eq : ∀ {ω η : Environment},
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int) (ComponentBandBridge.CompatibleO1.selectedField ω)
+      (ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ (seed : InfiniteVolume.Lattice)
+      (hω : @Set.Finite.{0} (Prod.{0, 0} Int Int) (complementComponent (normalizedHeight ω) seed))
+      (hη : @Set.Finite.{0} (Prod.{0, 0} Int Int) (complementComponent (normalizedHeight η) seed))
+      (z : InfiniteVolume.Lattice),
+      @Eq.{1} Int (componentPotential (normalizedHeight ω) seed hω z)
+        (componentPotential (normalizedHeight η) seed hη z)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.componentPotential_eq_of_selectedField_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.dualFill_eq_of_selectedField_eq : ∀ {ω η : Environment},
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int) (ComponentBandBridge.CompatibleO1.selectedField ω)
+      (ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ (seed : InfiniteVolume.Lattice)
+      (hω : @Set.Finite.{0} (Prod.{0, 0} Int Int) (complementComponent (normalizedHeight ω) seed))
+      (hη : @Set.Finite.{0} (Prod.{0, 0} Int Int) (complementComponent (normalizedHeight η) seed)),
+      @Eq.{1} (Set.{0} (Prod.{0, 0} Int Int)) (dualFill (normalizedHeight ω) seed hω)
+        (dualFill (normalizedHeight η) seed hη)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.dualFill_eq_of_selectedField_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.dualRadius_eq_of_selectedField_eq : ∀ {ω η : Environment},
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int) (ComponentBandBridge.CompatibleO1.selectedField ω)
+      (ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ (seed : InfiniteVolume.Lattice)
+      (hω : @Set.Finite.{0} (Prod.{0, 0} Int Int) (complementComponent (normalizedHeight ω) seed))
+      (hη : @Set.Finite.{0} (Prod.{0, 0} Int Int) (complementComponent (normalizedHeight η) seed)),
+      @Eq.{1} Real (dualRadius (normalizedHeight ω) seed hω) (dualRadius (normalizedHeight η) seed hη)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.dualRadius_eq_of_selectedField_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.physicalComponent_eq_of_selectedField_eq : ∀ {ω η : Environment},
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int) (ComponentBandBridge.CompatibleO1.selectedField ω)
+      (ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ {s : Finset.{0} ComponentBandBridge.OddFaceIndex}
+      (hω : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+      (hη : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η) (i : ↥s),
+      @Eq.{1} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent s ω hω i)
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent s η hη i)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.physicalComponent_eq_of_selectedField_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.physicalComponents_eq_of_selectedField_eq : ∀ {ω η : Environment},
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int) (ComponentBandBridge.CompatibleO1.selectedField ω)
+      (ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ {s : Finset.{0} ComponentBandBridge.OddFaceIndex}
+      (hω : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+      (hη : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η),
+      @Eq.{1} (Finset.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex))
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hω)
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s η hη)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.physicalComponents_eq_of_selectedField_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.transportSigns : {ω η : Environment} →
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex} →
+    {hω : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω} →
+      {hη : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η} →
+        @Eq.{1} (Finset.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex))
+            (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hω)
+            (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s η hη) →
+          (↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hω) → Bool) →
+            ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s η hη) → Bool
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.transportSigns' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.transportSigns_componentIndex : ∀ {ω η : Environment}
+  (hgeom :
+    @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+      (ComponentBandBridge.CompatibleO1.selectedField ω) (ComponentBandBridge.CompatibleO1.selectedField η))
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex}
+  (hω : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (hη : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η)
+  (ε : ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hω) → Bool) (i : ↥s),
+  @Eq.{1} Bool
+    (@ComponentBandBridge.CompatibleO1.CoherentE3.transportSigns ω η s hω hη ⋯ ε
+      (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex s η hη i))
+    (ε (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex s ω hω i))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.transportSigns_componentIndex' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent : {s : Finset.{0} ComponentBandBridge.OddFaceIndex} →
+  ({ω : Environment} →
+      (h : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+        (↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω h) → Bool) → Real) →
+    Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable : Finset.{0} ComponentBandBridge.OddFaceIndex →
+  Real → Type
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply : {s :
+    Finset.{0} ComponentBandBridge.OddFaceIndex} →
+  {K : Real} →
+    ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable s K →
+      {ω : Environment} →
+        (h : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+          (↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω h) → Bool) → Real
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.bounded : ∀
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex} {K : Real}
+  (self : ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable s K) {ω : Environment}
+  (h : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (ε : ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω h) → Bool),
+  @LE.le.{0} Real Real.instLE
+    (@abs.{0} Real Real.lattice Real.instAddGroup
+      (@ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply s K self ω h ε))
+    K
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.bounded' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.coherent : ∀
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex} {K : Real}
+  (self : ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable s K),
+  @ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent s fun {ω} =>
+    @ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply s K self ω
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.coherent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent.mul : ∀
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex}
+  {F G :
+    {ω : Environment} →
+      (h : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+        (↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω h) → Bool) → Real},
+  (@ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent s fun {ω} => @F ω) →
+    (@ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent s fun {ω} => @G ω) →
+      @ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent s fun {ω} h ε =>
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@F ω h ε) (@G ω h ε)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent.mul' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.unsignedNormalizedSummand_eq_of_selectedField_eq : ∀ {ω η : Environment},
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int) (ComponentBandBridge.CompatibleO1.selectedField ω)
+      (ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ {s : Finset.{0} ComponentBandBridge.OddFaceIndex},
+      ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω →
+        ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η →
+          ∀ (i : ↥s) (x : InfiniteVolume.Lattice),
+            @Eq.{1} Real
+              (ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand
+                (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+                  (fun x =>
+                    @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex
+                      (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                        ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+                      s x)
+                  i)
+                x ω)
+              (ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand
+                (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+                  (fun x =>
+                    @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex
+                      (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                        ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+                      s x)
+                  i)
+                x η)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.unsignedNormalizedSummand_eq_of_selectedField_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.radiusActiveAt_iff_of_selectedField_eq : ∀ {ω η : Environment},
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int) (ComponentBandBridge.CompatibleO1.selectedField ω)
+      (ComponentBandBridge.CompatibleO1.selectedField η) →
+    ∀ {s : Finset.{0} ComponentBandBridge.OddFaceIndex},
+      ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω →
+        ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η →
+          ∀ (t : Real) (i : ↥s) (x : InfiniteVolume.Lattice),
+            Iff
+              (ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt t
+                (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+                  (fun x =>
+                    @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex
+                      (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                        ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+                      s x)
+                  i)
+                x ω)
+              (ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt t
+                (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+                  (fun x =>
+                    @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex
+                      (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                        ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+                      s x)
+                  i)
+                x η)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.radiusActiveAt_iff_of_selectedField_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.selectedFieldCoherent_conditionalNormalizedBand : ∀ (t : Real)
+  (s : Finset.{0} ComponentBandBridge.OddFaceIndex) (x : InfiniteVolume.Lattice),
+  @ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent s fun {ω} h =>
+    @ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t s ω h x
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.selectedFieldCoherent_conditionalNormalizedBand' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.selectedFieldCoherent_bandProduct : ∀ (tm tn : Real)
+  (s : Finset.{0} ComponentBandBridge.OddFaceIndex) (x y : InfiniteVolume.Lattice),
+  @ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent s fun {ω} h ε =>
+    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tm s ω h x ε)
+      (@ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand tn s ω h y ε)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.selectedFieldCoherent_bandProduct' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.conditionalBandObservable : (t : Real) →
+  (s : Finset.{0} ComponentBandBridge.OddFaceIndex) →
+    InfiniteVolume.Lattice →
+      ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable s
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{0} ComponentBandBridge.OddFaceIndex s))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (@abs.{0} Real Real.lattice Real.instAddGroup t)))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.conditionalBandObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.not_selectedFieldCoherent_modulatedSpinObservable : ∀
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex} (i : ↥s) {ω η : Environment}
+  (hω : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (hη : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s η),
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int) (ComponentBandBridge.CompatibleO1.selectedField ω)
+      (ComponentBandBridge.CompatibleO1.selectedField η) →
+    @Ne.{1} Bool
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns s ω hω
+          (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex s ω hω i))
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns s η hη
+          (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex s η hη i)) →
+      Not
+        (@ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent s fun {ζ} h =>
+          @ComponentBandBridge.CompatibleO1.PinnedE3.modulatedSpinObservable s i ζ h)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.not_selectedFieldCoherent_modulatedSpinObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment : NormalizedHeight → Environment
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment' depends on axioms: [propext,
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.normalizedHeight_environment : ∀
+  (h : NormalizedHeight),
+  @Eq.{1} (Prod.{0, 0} Int Int → Int)
+    (normalizedHeight (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment h))
+    (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+      (fun h =>
+        And
+          (@Eq.{1} Int
+            (h
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+            (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+          (OneLipschitz h))
+      h)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.normalizedHeight_environment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} : {ι : Type u_1} →
+  [Fintype.{u_1} ι] →
+    {seeds : ι → InfiniteVolume.Lattice} → @HeightEnsemble.{u_1} ι seeds → Finset.{0} ComponentBandBridge.OddFaceIndex
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] →
+    {seeds : ι → InfiniteVolume.Lattice} →
+      (E : @HeightEnsemble.{u_1} ι seeds) →
+        ι → ↥(@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.goodSeeds_markedSeeds.{u_1} : ∀ {ι : Type u_1}
+  [inst : Fintype.{u_1} ι] {seeds : ι → InfiniteVolume.Lattice} (E : @HeightEnsemble.{u_1} ι seeds)
+  (h : @HeightEnsemble.Config.{u_1} ι seeds E),
+  ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+    (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+    (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+      (@Subtype.val.{1} NormalizedHeight
+        (fun h =>
+          @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+              (@Finset.instSetLike.{0} NormalizedHeight))
+            (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+        h))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.goodSeeds_markedSeeds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.signData_sign_eq_actualComponentSigns.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → InfiniteVolume.Lattice} (E : @HeightEnsemble.{u_1} ι seeds)
+  (h : @HeightEnsemble.Config.{u_1} ι seeds E) (i : ι),
+  @Eq.{1} Bool
+    (@FiniteSignAction.Data.sign.{u_1, 0} ι (@HeightEnsemble.Config.{u_1} ι seeds E)
+      (fun a b => Classical.propDecidable (@Eq.{u_1 + 1} ι a b))
+      (@HeightEnsemble.signData.{u_1} ι seeds E fun a b => Classical.propDecidable (@Eq.{u_1 + 1} ι a b)) h i)
+    (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+      (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+      (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+        (@Subtype.val.{1} NormalizedHeight
+          (fun h =>
+            @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                (@Finset.instSetLike.{0} NormalizedHeight))
+              (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+          h))
+      ⋯
+      (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+        (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E)
+        (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+          (@Subtype.val.{1} NormalizedHeight
+            (fun h =>
+              @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                  (@Finset.instSetLike.{0} NormalizedHeight))
+                (@HeightEnsemble.heights.{u_1} ι seeds E) h)
+            h))
+        ⋯ (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds E i)))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.signData_sign_eq_actualComponentSigns' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.selectedFieldCoherent_markedSignPullback.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → InfiniteVolume.Lattice} (E : @HeightEnsemble.{u_1} ι seeds)
+  (G : (ι → Bool) → Real),
+  @ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent
+    (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E) fun {ω} h ε =>
+    G fun i =>
+      ε
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+          (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds E) ω h
+          (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds E i))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.selectedFieldCoherent_markedSignPullback' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.expect_conditioned_native_signPullback.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → InfiniteVolume.Lattice} [inst_1 : DecidableEq.{u_1 + 1} ι]
+  (E : @HeightEnsemble.{u_1} ι seeds) (g : InfiniteVolume.Lattice → Int)
+  [Nonempty.{1} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g))]
+  (G : (ι → Bool) → Real),
+  @Eq.{1} Real
+    (𝔼 h,
+      G fun i =>
+        @ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+          (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+            (@HeightEnsemble.condition.{u_1} ι seeds E g))
+          (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+            (@Subtype.val.{1} NormalizedHeight
+              (fun h =>
+                @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                    (@Finset.instSetLike.{0} NormalizedHeight))
+                  (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+              h))
+          ⋯
+          (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+              (@HeightEnsemble.condition.{u_1} ι seeds E g))
+            (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                      (@Finset.instSetLike.{0} NormalizedHeight))
+                    (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                h))
+            ⋯
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds
+              (@HeightEnsemble.condition.{u_1} ι seeds E g) i)))
+    (𝔼 ε, G ε)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.expect_conditioned_native_signPullback' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.integral_conditioned_native_signPullback.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → InfiniteVolume.Lattice} [inst_1 : DecidableEq.{u_1 + 1} ι]
+  (E : @HeightEnsemble.{u_1} ι seeds) (g : InfiniteVolume.Lattice → Int)
+  [inst_2 : Nonempty.{1} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g))]
+  [inst_3 : MeasurableSpace.{0} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g))]
+  [@MeasurableSingletonClass.{0} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g))
+      inst_3]
+  (G : (ι → Bool) → Real),
+  have μ :=
+    @PMF.toMeasure.{0} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) inst_3
+      (@PMF.uniformOfFintype.{0} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g))
+        (@HeightEnsemble.instFintypeConfig.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) inst_2);
+  And
+    (@MeasureTheory.Integrable.{0, 0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+      (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) inst_3
+      (fun h =>
+        G fun i =>
+          @ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+              (@HeightEnsemble.condition.{u_1} ι seeds E g))
+            (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                      (@Finset.instSetLike.{0} NormalizedHeight))
+                    (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                h))
+            ⋯
+            (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                (@HeightEnsemble.condition.{u_1} ι seeds E g))
+              (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                        (@Finset.instSetLike.{0} NormalizedHeight))
+                      (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                  h))
+              ⋯
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds
+                (@HeightEnsemble.condition.{u_1} ι seeds E g) i)))
+      μ)
+    (And
+      (@MeasureTheory.Integrable.{0, 0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+        (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) inst_3 (fun x => 𝔼 ε, G ε)
+        μ)
+      (@Eq.{1} Real
+        (@MeasureTheory.integral.{0, 0}
+          (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) Real
+          Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          inst_3 μ fun h =>
+          G fun i =>
+            @ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                (@HeightEnsemble.condition.{u_1} ι seeds E g))
+              (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                        (@Finset.instSetLike.{0} NormalizedHeight))
+                      (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                  h))
+              ⋯
+              (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                  (@HeightEnsemble.condition.{u_1} ι seeds E g))
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                    h))
+                ⋯
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds
+                  (@HeightEnsemble.condition.{u_1} ι seeds E g) i)))
+        (@MeasureTheory.integral.{0, 0}
+          (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) Real
+          Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          inst_3 μ fun x => 𝔼 ε, G ε)))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.integral_conditioned_native_signPullback' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.expect_conditioned_native_sign_fiber.{u_1} : ∀
+  {ι : Type u_1} [inst : Fintype.{u_1} ι] {seeds : ι → InfiniteVolume.Lattice} [DecidableEq.{u_1 + 1} ι]
+  (E : @HeightEnsemble.{u_1} ι seeds) (g : InfiniteVolume.Lattice → Int)
+  [Nonempty.{1} (@HeightEnsemble.Config.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g))] (σ : ι → Bool),
+  @Eq.{1} Real
+    (𝔼 h,
+      @ite.{1} Real
+        (@Eq.{u_1 + 1} (ι → Bool)
+          (fun i =>
+            @ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                (@HeightEnsemble.condition.{u_1} ι seeds E g))
+              (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                        (@Finset.instSetLike.{0} NormalizedHeight))
+                      (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                  h))
+              ⋯
+              (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                  (@HeightEnsemble.condition.{u_1} ι seeds E g))
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                    h))
+                ⋯
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds
+                  (@HeightEnsemble.condition.{u_1} ι seeds E g) i)))
+          σ)
+        (@Fintype.decidablePiFintype.{0, u_1} ι (fun a => Bool) (fun a => instDecidableEqBool) inst
+          (fun i =>
+            @ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                (@HeightEnsemble.condition.{u_1} ι seeds E g))
+              (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                        (@Finset.instSetLike.{0} NormalizedHeight))
+                      (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                  h))
+              ⋯
+              (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{u_1} ι inst seeds
+                  (@HeightEnsemble.condition.{u_1} ι seeds E g))
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{u_1} ι seeds (@HeightEnsemble.condition.{u_1} ι seeds E g)) h)
+                    h))
+                ⋯
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{u_1} ι inst seeds
+                  (@HeightEnsemble.condition.{u_1} ι seeds E g) i)))
+          σ)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (@Inv.inv.{0} Real Real.instInv
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+        (@Fintype.card.{u_1} ι inst)))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.expect_conditioned_native_sign_fiber' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds : Bool → InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds' does not depend on any axioms
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddFace_nestedSeeds : ∀ (b : Bool),
+  OddFace (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds b)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddFace_nestedSeeds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.flipAmount : Bool → Int
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.flipAmount' does not depend on any axioms
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw : (Bool → Bool) → InfiniteVolume.Lattice → Int
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_zero : ∀ (s : Bool → Bool),
+  @Eq.{1} Int
+    (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s
+      (@OfNat.ofNat.{0} InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.potential_inner_five : @Eq.{1} Int
+  (componentPotential NestedTent.height NestedTent.seedInner NestedTent.finite_inner
+    (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5)))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.potential_inner_five' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.evenSpin_eq_of_add_four_mul_nested : ∀
+  {h k : InfiniteVolume.Lattice → Int} {u : InfiniteVolume.Lattice} (a : Int),
+  @Eq.{1} Int (k u)
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h u)
+        (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+          (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4))) a)) →
+    @Eq.{1} Int (evenSpin k u) (evenSpin h u)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.evenSpin_eq_of_add_four_mul_nested' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.evenSpin_nestedRaw : ∀ (s : Bool → Bool)
+  {u : InfiniteVolume.Lattice},
+  EvenFace u →
+    @Eq.{1} Int (evenSpin (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s) u)
+      (evenSpin NestedTent.height u)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.evenSpin_nestedRaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_mem_inner : ∀ (s : Bool → Bool)
+  {u v : InfiniteVolume.Lattice},
+  Adjacent u v →
+    EvenFace u →
+      @Membership.mem.{0, 0} InfiniteVolume.Lattice (Set.{0} (Prod.{0, 0} Int Int))
+          (@Set.instMembership.{0} (Prod.{0, 0} Int Int)) (complementComponent NestedTent.height NestedTent.seedInner)
+          v →
+        @Eq.{1} Int
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s v)
+            (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s u))
+          (@ite.{1} Int (@Eq.{1} Bool (s true) true) (instDecidableEqBool (s true) true)
+            (@Neg.neg.{0} Int Int.instNegInt
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (NestedTent.height v)
+                (NestedTent.height u)))
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (NestedTent.height v)
+              (NestedTent.height u)))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_mem_inner' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_mem_child : ∀ (s : Bool → Bool)
+  {u v : InfiniteVolume.Lattice},
+  Adjacent u v →
+    EvenFace u →
+      @Membership.mem.{0, 0} InfiniteVolume.Lattice (Set.{0} (Prod.{0, 0} Int Int))
+          (@Set.instMembership.{0} (Prod.{0, 0} Int Int)) (complementComponent NestedTent.height NestedTent.seedChild)
+          v →
+        @Eq.{1} Int
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s v)
+            (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s u))
+          (@ite.{1} Int (@Eq.{1} Bool (s false) true) (instDecidableEqBool (s false) true)
+            (@Neg.neg.{0} Int Int.instNegInt
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (NestedTent.height v)
+                (NestedTent.height u)))
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (NestedTent.height v)
+              (NestedTent.height u)))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_mem_child' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_not_mem : ∀ (s : Bool → Bool)
+  {u v : InfiniteVolume.Lattice},
+  Adjacent u v →
+    EvenFace u →
+      v ∉ complementComponent NestedTent.height NestedTent.seedInner →
+        v ∉ complementComponent NestedTent.height NestedTent.seedChild →
+          @Eq.{1} Int
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+              (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s v)
+              (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s u))
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (NestedTent.height v)
+              (NestedTent.height u))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_not_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_abs_step_of_even : ∀ (s : Bool → Bool)
+  {u v : InfiniteVolume.Lattice},
+  Adjacent u v →
+    EvenFace u →
+      @Eq.{1} Int
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s v)
+            (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s u)))
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_abs_step_of_even' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight : (Bool → Bool) → NormalizedHeight
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_apply : ∀ (s : Bool → Bool)
+  (z : InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int)
+      (fun h =>
+        And
+          (@Eq.{1} Int
+            (h
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+            (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+          (OneLipschitz h))
+      (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight s) z)
+    (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s z)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddSpin_nestedRaw_inner : ∀ (s : Bool → Bool),
+  @Eq.{1} Int (oddSpin (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s) NestedTent.seedInner)
+    (@ite.{1} Int (@Eq.{1} Bool (s true) true) (instDecidableEqBool (s true) true)
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddSpin_nestedRaw_inner' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddSpin_nestedRaw_child : ∀ (s : Bool → Bool),
+  @Eq.{1} Int (oddSpin (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s) NestedTent.seedChild)
+    (@ite.{1} Int (@Eq.{1} Bool (s false) true) (instDecidableEqBool (s false) true)
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddSpin_nestedRaw_child' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnvironment : (Bool → Bool) → Environment
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.baseEnvironment : Environment
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.baseEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedHeight_nestedEnvironment : ∀ (s : Bool → Bool),
+  @Eq.{1} (Prod.{0, 0} Int Int → Int)
+    (normalizedHeight (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnvironment s))
+    (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedHeight_nestedEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedHeight_baseEnvironment : @Eq.{1}
+  (Prod.{0, 0} Int Int → Int)
+  (normalizedHeight ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.baseEnvironment) NestedTent.height
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedHeight_baseEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.selectedField_nestedEnvironment : ∀ (s : Bool → Bool),
+  @Eq.{1} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+    (ComponentBandBridge.CompatibleO1.selectedField
+      (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnvironment s))
+    (ComponentBandBridge.CompatibleO1.selectedField
+      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.baseEnvironment)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.selectedField_nestedEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.complementComponent_nestedRaw : ∀ (s : Bool → Bool)
+  (seed : InfiniteVolume.Lattice),
+  @Eq.{1} (Set.{0} (Prod.{0, 0} Int Int))
+    (complementComponent (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s) seed)
+    (complementComponent NestedTent.height seed)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.complementComponent_nestedRaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.componentPotential_nestedRaw : ∀ (s : Bool → Bool)
+  (seed : InfiniteVolume.Lattice)
+  (hC :
+    @Set.Finite.{0} (Prod.{0, 0} Int Int)
+      (complementComponent (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s) seed))
+  (z : InfiniteVolume.Lattice),
+  @Eq.{1} Int (componentPotential (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s) seed hC z)
+    (componentPotential NestedTent.height seed ⋯ z)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.componentPotential_nestedRaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedToggle : Bool → (Bool → Bool) → Bool → Bool
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedToggle' does not depend on any axioms
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedComponentFlip_nestedHeight : ∀ (s : Bool → Bool)
+  (i : Bool)
+  (hC :
+    @Set.Finite.{0} (Prod.{0, 0} Int Int)
+      (complementComponent (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s)
+        (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds i))),
+  @Eq.{1} NormalizedHeight
+    (@normalizedComponentFlip (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight s)
+      (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds i) ⋯ hC)
+    (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight
+      (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedToggle i s))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedComponentFlip_nestedHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble : @HeightEnsemble.{0} Bool
+  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_mem_ensemble : ∀ (s : Bool → Bool),
+  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+      (@Finset.instSetLike.{0} NormalizedHeight))
+    (@HeightEnsemble.heights.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble)
+    (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight s)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_mem_ensemble' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble_nonempty : Nonempty.{1}
+  (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble_nonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry : InfiniteVolume.Lattice → Int
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry' depends on axioms: [propext]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_mem_condition : ∀ (s : Bool → Bool),
+  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+      (@Finset.instSetLike.{0} NormalizedHeight))
+    (@HeightEnsemble.heights.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+      (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+    (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight s)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_mem_condition' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedCondition_nonempty : Nonempty.{1}
+  (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+    (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedCondition_nonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_native_sign_fiber : ∀ (σ : Bool → Bool),
+  @Eq.{1} Real
+    (𝔼 h,
+      @ite.{1} Real
+        (@Eq.{1} (Bool → Bool)
+          (fun i =>
+            @ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+              (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                        (@Finset.instSetLike.{0} NormalizedHeight))
+                      (@HeightEnsemble.heights.{0} Bool
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        (@HeightEnsemble.condition.{0} Bool
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                      h)
+                  h))
+              ⋯
+              (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@HeightEnsemble.condition.{0} Bool
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{0} Bool
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          (@HeightEnsemble.condition.{0} Bool
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                        h)
+                    h))
+                ⋯
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{0} Bool Bool.fintype
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@HeightEnsemble.condition.{0} Bool
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+                  i)))
+          σ)
+        (@Fintype.decidablePiFintype.{0, 0} Bool (fun a => Bool) (fun a => instDecidableEqBool) Bool.fintype
+          (fun i =>
+            @ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+              (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                        (@Finset.instSetLike.{0} NormalizedHeight))
+                      (@HeightEnsemble.heights.{0} Bool
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        (@HeightEnsemble.condition.{0} Bool
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                      h)
+                  h))
+              ⋯
+              (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@HeightEnsemble.condition.{0} Bool
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                  (@Subtype.val.{1} NormalizedHeight
+                    (fun h =>
+                      @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                          (@Finset.instSetLike.{0} NormalizedHeight))
+                        (@HeightEnsemble.heights.{0} Bool
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          (@HeightEnsemble.condition.{0} Bool
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                        h)
+                    h))
+                ⋯
+                (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{0} Bool Bool.fintype
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  (@HeightEnsemble.condition.{0} Bool
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+                  i)))
+          σ)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+      (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_native_sign_fiber' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.innerAlt : InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.innerAlt' does not depend on any axioms
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddOpenStep_innerAlt : OddOpenStep NestedTent.height
+  NestedTent.seedInner ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.innerAlt
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddOpenStep_innerAlt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.childAlt : InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.childAlt' does not depend on any axioms
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddOpenStep_childAlt : OddOpenStep NestedTent.height
+  NestedTent.seedChild ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.childAlt
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddOpenStep_childAlt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.innerAlt_mem_inner : @Membership.mem.{0, 0}
+  InfiniteVolume.Lattice (Set.{0} (Prod.{0, 0} Int Int)) (@Set.instMembership.{0} (Prod.{0, 0} Int Int))
+  (complementComponent NestedTent.height NestedTent.seedInner)
+  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.innerAlt
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.innerAlt_mem_inner' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.childAlt_mem_child : @Membership.mem.{0, 0}
+  InfiniteVolume.Lattice (Set.{0} (Prod.{0, 0} Int Int)) (@Set.instMembership.{0} (Prod.{0, 0} Int Int))
+  (complementComponent NestedTent.height NestedTent.seedChild)
+  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.childAlt
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.childAlt_mem_child' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_inner_nonSingleton : ∀ (s : Bool → Bool),
+  ∃ v,
+    And
+      (@Membership.mem.{0, 0} InfiniteVolume.Lattice (Set.{0} (Prod.{0, 0} Int Int))
+        (@Set.instMembership.{0} (Prod.{0, 0} Int Int))
+        (complementComponent (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s)
+          NestedTent.seedInner)
+        v)
+      (@Ne.{1} InfiniteVolume.Lattice v NestedTent.seedInner)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_inner_nonSingleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_child_nonSingleton : ∀ (s : Bool → Bool),
+  ∃ v,
+    And
+      (@Membership.mem.{0, 0} InfiniteVolume.Lattice (Set.{0} (Prod.{0, 0} Int Int))
+        (@Set.instMembership.{0} (Prod.{0, 0} Int Int))
+        (complementComponent (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s)
+          NestedTent.seedChild)
+        v)
+      (@Ne.{1} InfiniteVolume.Lattice v NestedTent.seedChild)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_child_nonSingleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_components_active_at_inner : ∀ (s : Bool → Bool),
+  And
+    (@Ne.{1} Int
+      (componentPotential (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s) NestedTent.seedInner ⋯
+        NestedTent.seedInner)
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    (@Ne.{1} Int
+      (componentPotential (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw s) NestedTent.seedChild ⋯
+        NestedTent.seedInner)
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_components_active_at_inner' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig : (Bool → Bool) →
+  @HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign_inner : ∀ (s : Bool → Bool),
+  @Eq.{1} Bool
+    (@FiniteSignAction.Data.sign.{0, 0} Bool
+      (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble)
+      instDecidableEqBool
+      (@HeightEnsemble.signData.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble instDecidableEqBool)
+      (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig s) true)
+    (s true)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign_inner' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign_child : ∀ (s : Bool → Bool),
+  @Eq.{1} Bool
+    (@FiniteSignAction.Data.sign.{0, 0} Bool
+      (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble)
+      instDecidableEqBool
+      (@HeightEnsemble.signData.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble instDecidableEqBool)
+      (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig s) false)
+    (s false)
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign_child' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign : ∀ (s : Bool → Bool),
+  @Eq.{1} (Bool → Bool)
+    (@FiniteSignAction.Data.sign.{0, 0} Bool
+      (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble)
+      instDecidableEqBool
+      (@HeightEnsemble.signData.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble instDecidableEqBool)
+      (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig s))
+    s
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable : (Bool → Bool) → Real
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable_values : And
+  (@Eq.{1} Real (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable fun x => false)
+    (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)))
+  (And
+    (@Eq.{1} Real (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable fun b => b.not)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+    (And
+      (@Eq.{1} Real (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable fun b => b)
+        (@OfNat.ofNat.{0} Real (nat_lit 7) (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast ⋯)))
+      (@Eq.{1} Real (ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable fun x => true)
+        (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯)))))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable_values' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.expect_nestedTestObservable : @Eq.{1} Real
+  (𝔼 ε, ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable ε)
+  (@OfNat.ofNat.{0} Real (nat_lit 5) (@instOfNatAtLeastTwo.{0} Real (nat_lit 5) Real.instNatCast ⋯))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.expect_nestedTestObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_native_integral_eq_five : have μ :=
+  @PMF.toMeasure.{0}
+    (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+      (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.instMeasurableSpaceConfigBoolConditionNestedEnsembleNestedSelectedGeometry
+    (@PMF.uniformOfFintype.{0}
+      (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+      (@HeightEnsemble.instFintypeConfig.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedCondition_nonempty);
+And
+  (@MeasureTheory.Integrable.{0, 0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+    (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+      (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+    ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.instMeasurableSpaceConfigBoolConditionNestedEnsembleNestedSelectedGeometry
+    (fun h =>
+      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable fun i =>
+        @ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+          (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+          (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+            (@Subtype.val.{1} NormalizedHeight
+              (fun h =>
+                @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                    (@Finset.instSetLike.{0} NormalizedHeight))
+                  (@HeightEnsemble.heights.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                    (@HeightEnsemble.condition.{0} Bool
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                  h)
+              h))
+          ⋯
+          (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                      (@Finset.instSetLike.{0} NormalizedHeight))
+                    (@HeightEnsemble.heights.{0} Bool
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      (@HeightEnsemble.condition.{0} Bool
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                    h)
+                h))
+            ⋯
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{0} Bool Bool.fintype
+              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+              i)))
+    μ)
+  (And
+    (@MeasureTheory.Integrable.{0, 0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+      (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+        (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.instMeasurableSpaceConfigBoolConditionNestedEnsembleNestedSelectedGeometry
+      (fun x => @OfNat.ofNat.{0} Real (nat_lit 5) (@instOfNatAtLeastTwo.{0} Real (nat_lit 5) Real.instNatCast ⋯)) μ)
+    (@Eq.{1} Real
+      (@MeasureTheory.integral.{0, 0}
+        (@HeightEnsemble.Config.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+          (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+            ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+        Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.instMeasurableSpaceConfigBoolConditionNestedEnsembleNestedSelectedGeometry
+        μ fun h =>
+        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable fun i =>
+          @ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+            (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+              ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+              (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+            (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+              (@Subtype.val.{1} NormalizedHeight
+                (fun h =>
+                  @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                      (@Finset.instSetLike.{0} NormalizedHeight))
+                    (@HeightEnsemble.heights.{0} Bool
+                      ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                      (@HeightEnsemble.condition.{0} Bool
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                    h)
+                h))
+            ⋯
+            (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds.{0} Bool Bool.fintype
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+              (ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+                (@Subtype.val.{1} NormalizedHeight
+                  (fun h =>
+                    @Membership.mem.{0, 0} NormalizedHeight (Finset.{0} NormalizedHeight)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} NormalizedHeight) NormalizedHeight
+                        (@Finset.instSetLike.{0} NormalizedHeight))
+                      (@HeightEnsemble.heights.{0} Bool
+                        ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                        (@HeightEnsemble.condition.{0} Bool
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                          ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry))
+                      h)
+                  h))
+              ⋯
+              (@ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex.{0} Bool Bool.fintype
+                ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                (@HeightEnsemble.condition.{0} Bool ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+                  ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry)
+                i)))
+      (@OfNat.ofNat.{0} Real (nat_lit 5) (@instOfNatAtLeastTwo.{0} Real (nat_lit 5) Real.instNatCast ⋯))))
+'SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_native_integral_eq_five' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

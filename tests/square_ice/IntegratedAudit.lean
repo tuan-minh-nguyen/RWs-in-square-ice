@@ -8909,3 +8909,309 @@ open scoped BigOperators ENNReal
 
 #check @SquareIce.ActualCutArmNonvacuous.Client.deterministic_cutArm_client
 #print axioms SquareIce.ActualCutArmNonvacuous.Client.deterministic_cutArm_client
+
+-- Registered from tests/square_ice/BalancedPlaneHighProbabilityAudit.lean
+#check @SquareIce.TorusLimit.balanced_reflect
+#print axioms SquareIce.TorusLimit.balanced_reflect
+
+#check @SquareIce.TorusLimit.balancedReflectEquiv
+#print axioms SquareIce.TorusLimit.balancedReflectEquiv
+
+#check @SquareIce.TorusLimit.balancedMeasure_reflect
+#print axioms SquareIce.TorusLimit.balancedMeasure_reflect
+
+#check @SquareIce.TorusLimit.periodicLift_balancedReflectEquiv
+#print axioms SquareIce.TorusLimit.periodicLift_balancedReflectEquiv
+
+#check @SquareIce.TorusLimit.balancedFiniteVolumeMeasure_reflect
+#print axioms SquareIce.TorusLimit.balancedFiniteVolumeMeasure_reflect
+
+#check @SquareIce.TorusLimit.measurePreserving_reflect_balancedFiniteVolume
+#print axioms SquareIce.TorusLimit.measurePreserving_reflect_balancedFiniteVolume
+
+#check @SquareIce.TorusLimit.balancedProbability_map_reflect
+#print axioms SquareIce.TorusLimit.balancedProbability_map_reflect
+
+#check @SquareIce.TorusLimit.measurePreserving_reflect_of_balanced_cluster
+#print axioms SquareIce.TorusLimit.measurePreserving_reflect_of_balanced_cluster
+
+#check @SquareIce.TorusLimit.exists_stationary_reversal_reflect_invariant_balanced_cluster
+#print axioms SquareIce.TorusLimit.exists_stationary_reversal_reflect_invariant_balanced_cluster
+
+#check @SquareIce.TorusLimit.tendsto_evenTorusVerticalPeriodIntersectionProbability_of_probability_tendsto_one
+#print axioms SquareIce.TorusLimit.tendsto_evenTorusVerticalPeriodIntersectionProbability_of_probability_tendsto_one
+
+#check @SquareIce.TorusLimit.tendsto_balancedProbability_real_of_evenTorus_probability_tendsto_one
+#print axioms SquareIce.TorusLimit.tendsto_balancedProbability_real_of_evenTorus_probability_tendsto_one
+
+#check @SquareIce.TorusLimit.balanced_tendsto_of_evenTorus_probability_tendsto_one
+#print axioms SquareIce.TorusLimit.balanced_tendsto_of_evenTorus_probability_tendsto_one
+
+#check @SquareIce.TorusLimit.balanced_tendsto_of_fullTorusLimit_of_probability_tendsto_one
+#print axioms SquareIce.TorusLimit.balanced_tendsto_of_fullTorusLimit_of_probability_tendsto_one
+
+#check @SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_balancedLimit_and_transpose
+#print axioms SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_balancedLimit_and_transpose
+
+#check @SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_fullTorusLimit_of_probability_tendsto_one
+#print axioms SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_fullTorusLimit_of_probability_tendsto_one
+
+#check @SquareIce.TorusLimit.Client.twoTorus_height_reflection
+#print axioms SquareIce.TorusLimit.Client.twoTorus_height_reflection
+
+#check @SquareIce.TorusLimit.Client.exists_cluster_height_reflection
+#print axioms SquareIce.TorusLimit.Client.exists_cluster_height_reflection
+
+#check @SquareIce.TorusLimit.Client.exists_cluster_nonSymmetricArrow_observable
+#print axioms SquareIce.TorusLimit.Client.exists_cluster_nonSymmetricArrow_observable
+
+#check @SquareIce.TorusLimit.Client.exists_balanced_with_nonbalanced_transpose
+#print axioms SquareIce.TorusLimit.Client.exists_balanced_with_nonbalanced_transpose
+
+#check @SquareIce.TorusLimit.Client.highProbabilityModel_balanced_tendsto
+#print axioms SquareIce.TorusLimit.Client.highProbabilityModel_balanced_tendsto
+
+#check @SquareIce.TorusLimit.Client.highProbabilityModel_nonSymmetricArrow_observable
+#print axioms SquareIce.TorusLimit.Client.highProbabilityModel_nonSymmetricArrow_observable
+
+
+-- Registered from tests/square_ice/CoherentE3Audit.lean
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.evenSpin_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.evenSpin_eq_of_selectedField_eq
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.componentForm_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.componentForm_eq_of_selectedField_eq
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.componentPotential_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.componentPotential_eq_of_selectedField_eq
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.dualFill_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.dualFill_eq_of_selectedField_eq
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.dualRadius_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.dualRadius_eq_of_selectedField_eq
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.physicalComponent_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.physicalComponent_eq_of_selectedField_eq
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.physicalComponents_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.physicalComponents_eq_of_selectedField_eq
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.transportSigns
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.transportSigns
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.transportSigns_componentIndex
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.transportSigns_componentIndex
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.apply
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.bounded
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.bounded
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.coherent
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedSignObservable.coherent
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent.mul
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.SelectedFieldCoherent.mul
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.unsignedNormalizedSummand_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.unsignedNormalizedSummand_eq_of_selectedField_eq
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.radiusActiveAt_iff_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.radiusActiveAt_iff_of_selectedField_eq
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.selectedFieldCoherent_conditionalNormalizedBand
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.selectedFieldCoherent_conditionalNormalizedBand
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.selectedFieldCoherent_bandProduct
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.selectedFieldCoherent_bandProduct
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.conditionalBandObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.conditionalBandObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.not_selectedFieldCoherent_modulatedSpinObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.not_selectedFieldCoherent_modulatedSpinObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.environment
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.normalizedHeight_environment
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.normalizedHeight_environment
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedSeeds
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.markedIndex
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.goodSeeds_markedSeeds
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.goodSeeds_markedSeeds
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.signData_sign_eq_actualComponentSigns
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.signData_sign_eq_actualComponentSigns
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.selectedFieldCoherent_markedSignPullback
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.selectedFieldCoherent_markedSignPullback
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.expect_conditioned_native_signPullback
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.expect_conditioned_native_signPullback
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.integral_conditioned_native_signPullback
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.integral_conditioned_native_signPullback
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.expect_conditioned_native_sign_fiber
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.HeightEnsembleBridge.expect_conditioned_native_sign_fiber
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSeeds
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddFace_nestedSeeds
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddFace_nestedSeeds
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.flipAmount
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.flipAmount
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_zero
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_zero
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.potential_inner_five
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.potential_inner_five
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.evenSpin_eq_of_add_four_mul_nested
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.evenSpin_eq_of_add_four_mul_nested
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.evenSpin_nestedRaw
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.evenSpin_nestedRaw
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_mem_inner
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_mem_inner
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_mem_child
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_mem_child
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_not_mem
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_step_of_not_mem
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_abs_step_of_even
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedRaw_abs_step_of_even
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_apply
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_apply
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddSpin_nestedRaw_inner
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddSpin_nestedRaw_inner
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddSpin_nestedRaw_child
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddSpin_nestedRaw_child
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnvironment
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnvironment
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.baseEnvironment
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.baseEnvironment
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedHeight_nestedEnvironment
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedHeight_nestedEnvironment
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedHeight_baseEnvironment
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedHeight_baseEnvironment
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.selectedField_nestedEnvironment
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.selectedField_nestedEnvironment
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.complementComponent_nestedRaw
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.complementComponent_nestedRaw
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.componentPotential_nestedRaw
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.componentPotential_nestedRaw
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedToggle
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedToggle
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedComponentFlip_nestedHeight
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.normalizedComponentFlip_nestedHeight
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_mem_ensemble
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_mem_ensemble
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble_nonempty
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedEnsemble_nonempty
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedSelectedGeometry
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_mem_condition
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedHeight_mem_condition
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedCondition_nonempty
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedCondition_nonempty
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_native_sign_fiber
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_native_sign_fiber
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.innerAlt
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.innerAlt
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddOpenStep_innerAlt
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddOpenStep_innerAlt
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.childAlt
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.childAlt
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddOpenStep_childAlt
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.oddOpenStep_childAlt
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.innerAlt_mem_inner
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.innerAlt_mem_inner
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.childAlt_mem_child
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.childAlt_mem_child
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_inner_nonSingleton
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_inner_nonSingleton
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_child_nonSingleton
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_child_nonSingleton
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_components_active_at_inner
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_components_active_at_inner
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign_inner
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign_inner
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign_child
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign_child
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedConfig_sign
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable_values
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nestedTestObservable_values
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.expect_nestedTestObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.expect_nestedTestObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_native_integral_eq_five
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CoherentE3.NestedClient.nested_native_integral_eq_five

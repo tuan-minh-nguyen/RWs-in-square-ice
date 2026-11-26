@@ -11,7 +11,9 @@ The exact statement schema `SquareIce.MainMomentStatement` is present, but the
 main theorem is **not proved**. No declaration or claim in this directory should
 be interpreted as a completed formalization merely because Lean compiles it.
 Every remaining statistical-mechanics and analytic input is listed in
-[DEPENDENCIES.md](DEPENDENCIES.md).
+[DEPENDENCIES.md](DEPENDENCIES.md). The current full-QIP priority and route are
+in [QIP_STRATEGY.md](QIP_STRATEGY.md); older conditional-target notes are
+retained as scoped historical records.
 
 Accepted and integrated bounded components:
 
@@ -157,14 +159,15 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,190 Lean files** and all
-**795 registered audits**, with **1,776 integrated probes / 1,718 distinct
-probe names**, **19,725 permitted axiom groups** and **285 axiom-free
+The latest **completed global pipeline** checked **1,194 Lean files** and all
+**797 registered audits**, with **1,877 integrated probes / 1,819 distinct
+probe names**, **19,917 permitted axiom groups** and **295 axiom-free
 declarations in the run**. Declarations use only `propext`, `Classical.choice`,
-and `Quot.sound`. See `BUILD_1190_dependency_aware.log`,
-`verification/run-1190.log` and the machine-derived
-`verification/o1-sign-radius-1190-pass.json` for the measured gate. The gate
-ran for 1,086.977 seconds and all 2,011 frozen root inputs stayed unchanged.
+and `Quot.sound`. See `BUILD_1194_dependency_aware.log`,
+`verification/run-1194.log` and the machine-derived
+`verification/o1-coherent-balanced-1194-pass.json` for the measured gate. The
+gate ran for 1,261.779 seconds and all 2,017 frozen root inputs stayed
+unchanged.
 
 The five new O1 modules prove a selected-field flat-pair quarter law, refute
 the literal unrestricted `E3PhysicalComponentSignInput` on an actual finite
@@ -331,16 +334,16 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 1190 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 1194 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **795** registered audit files passed, with **19,725** permitted axiom groups,
-**285 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_1190_dependency_aware.log` and
-`verification/run-1190.log`; exact machine counts are in
-`verification/o1-sign-radius-1190-pass.json`. The root has 1,119 aggregate imports
-and 1,776 integrated probes, of which 1,718 names are distinct. The verifier accepts
-`--jobs N`; this gate used two jobs. Main probabilistic inputs remain undischarged.
-No from-empty-cache rebuild is claimed.
+All **797** registered audit files passed, with **19,917** permitted axiom groups,
+**295 axiom-free declarations in the run**, and only `propext`, `Classical.choice`,
+and `Quot.sound`. The retained logs are `BUILD_1194_dependency_aware.log` and
+`verification/run-1194.log`; exact machine counts are in
+`verification/o1-coherent-balanced-1194-pass.json`. The root has 1,123 aggregate
+imports and 1,877 integrated probes, of which 1,819 names are distinct. The
+verifier accepts `--jobs N`; this gate used two jobs. Main probabilistic inputs
+remain undischarged. No from-empty-cache rebuild is claimed.
 
 An actual full-plane quenched skeleton and annealed joint law now exist for any
 supplied `StationaryModel`; ordinary full-plane tilt/moment identities and
@@ -349,7 +352,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_1190_dependency_aware.log` and `verification/run-1190.log`.
+checks are `BUILD_1194_dependency_aware.log` and `verification/run-1194.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

@@ -1263,3 +1263,11 @@ import SquareIce.Probability.ActualE3ObstructionClient
 import SquareIce.Probability.ActualCutArmNonvacuous
 
 import SquareIce.Probability.ActualCutArmNonvacuousClient
+
+import SquareIce.TorusLimit.BalancedPlaneHighProbability
+
+import SquareIce.TorusLimit.BalancedPlaneHighProbabilityClient
+
+import SquareIce.Components.CoherentE3
+
+import SquareIce.Components.CoherentE3NestedClient

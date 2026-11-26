@@ -1,5 +1,11 @@
 # Conditional QIP campaign target
 
+> The current full-QIP work order is [QIP_STRATEGY.md](QIP_STRATEGY.md).
+> This file remains the historical record of the scoped conditional programme;
+> its conditional goal is a milestone, not the current endpoint or a completion
+> claim. Historical wave statuses below are retained as evidence, not rewritten
+> as current results.
+
 ## Decision and trust boundary
 
 The current goal is to formalise **the literal square-ice `qip` conditional on

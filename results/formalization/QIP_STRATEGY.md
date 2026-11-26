@@ -1,0 +1,213 @@
+# Full square-ice QIP: current strategy and critical path
+
+## Status and acceptance of strategy versus proof
+
+This is the working plan for the **full formalisation**, not a claim that QIP is
+proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
+remain open. The latest completed gate has 1,194 modules, 797 audits and
+1,123 aggregate imports; the preceding integration commit is `8795eb4`. A
+native rectangular-torus package with 96 declarations was accepted, and its
+combined six-module private integration candidate has passed its preflight,
+but it has not yet been applied or passed its full gate. The arbitrary-limit
+and balanced high-probability premises are still unproved. Every accepted
+fragment below is bounded by its actual hypotheses.
+
+The literal paper target is in `attachments/autoformalise-the-lean-code-rnuv/main.tex`,
+`qip` (lines 335–344). The corresponding definition, not a proof, is
+`SquareIce.FullPlaneWalk.QuenchedJ1.qip` in
+`SquareIce/Probability/QuenchedJ1Statement.lean`. Its three parts are:
+
+1. almost-everywhere quenched convergence of the scaled whole trajectory on
+   every bounded horizon in the real Skorokhod J1 topology to standard planar
+   Brownian motion;
+2. the corresponding annealed whole-path convergence;
+3. normalized covariance tending to `I_2`.
+
+The manuscript scale agrees with the implemented `paperSpatialScale`: both are
+`a_T = sqrt(T * sbar(sqrt T))`, where `sbar(r)^2` is the actual cutoff-energy
+quantity, not an arbitrarily supplied scale. No covariance-only or
+finite-dimensional substitute is acceptable for `qip`.
+
+## Recommended critical path
+
+### 0. One actual model with one physical normalization
+
+E1 first has to supply the intended plane law, not an arbitrary stationary
+model. Balanced reflection is now proved, and the native rectangular family
+has exact square/even-square reduction. An arbitrary rectangular limit still
+has to be supplied or proved; the additional diagonal balancedness probability
+`evenTorusVerticalPeriodProbability k → 1` remains a separate input. DKKLM's
+ordered-cylinder conditioning bound does not prove this diagonal assertion.
+
+On that common model, identify the actual selected/conditional sign field,
+bounded relevant components, radius/count laws and section-normalized height.
+The new coherent-E3 coefficient class fixes the earlier unrestricted
+sign-modulated-observable defect, and a finite two-component flip ensemble
+proves genuine conditional fair signs. It is not the full-plane law. The
+finite-DLR/coherent-consumer directions are therefore ahead of downstream
+moment asymptotics, not optional alternative sketches.
+
+Assert E2/E3/E5 and the other cited theorem inputs only in source-faithful
+form with visible hypotheses. They form a useful **conditional proof stage**,
+but those premises are subsequently native obligations for the full proof.
+
+### 1. Complete the natural continuous-time joint process
+
+Prove a compatible whole-future clock/arrival construction, not just fixed
+marginal Poisson counts. It must preserve the corrected spatial past, include
+all future intervals and subsequent outgoing choices, and expose the real
+natural filtration and conditional expectations. An artificial IID sequence
+or a restart that loses the past cannot support the QIP.
+
+Then adapt the forward/backward martingale decomposition at this actual
+process with the original environment-process state and stationarity.
+Fixed-time count laws, grid compensations and prefix constructions are inputs
+to this work, not substitutes for it.
+
+### 2. Establish physical cell statistics and the small-mass response
+
+The necessary chain is physical height components → quantitative changing
+cell statistics → spectral/full-field current control → one-/two-sided
+small-mass logarithmic response. Specific scalar-cell estimates, finite-mass
+Green–Kubo formulas, kernel endpoint bounds and geometric motif clients do not
+replace that chain.
+
+Priorities here are the remaining nonperiodic source/spectral estimates,
+actual changing-cell moment controls, corrected Schur/nonlinear defects and
+the missing analytical mechanisms (true Moser/CBC/Mikhlin/transference inputs
+where the proof uses them). A named theorem may be used as a transient
+source-faithful hypothesis; the desired physical response itself must not be
+buried in `ExternalInputs`.
+
+This route is mandatory for the physically correct normalization and for
+`MainMomentStatement`. It does not automatically produce a J1 process limit.
+
+### 3. Pass from finite-time controls to the continuous joint bracket
+
+Use existing compensated-square and grid results to construct actual
+joint-natural covariation and match its deterministic normalized limiting
+bracket. Include same-block cross terms and the terminal residue, with
+pointwise-in-time integrability, a right-continuous process version and the required
+predictability. The paper's `qbrsum` needs a summable bracket error on the
+eventually selected subsequence, rather than a theorem with the desired
+normalized convergence as a field.
+
+The relevant condition cannot be discharged by defining a new `QIPInput` that
+already contains normalized bracket convergence.
+
+### 4. Prove quenched tightness and the martingale FCLT
+
+The relevant manuscript steps are `qerrsum`, `qbrsum` and `qjump`: summable
+uniform drift/bracket errors and fourth-moment jump control after scaling,
+followed by a quenched FCLT. Using Whitt requires actual stopping/localization,
+predictable-bracket and jump conditions with original versus augmented path
+law handled on a common space.
+
+Finite Aldous calculations, a fixed-time fourth-jump sum and J1 measurability
+are useful, but are not a substitute for mesh-uniform modulus/tightness and
+quenched subsequence selection. Large-kernel or rough-cutoff counterexamples
+must not be hidden in an assumed convergent approximation. Preserve the
+largest-jump and truncated-current conventions so that the spatial corrector
+is removed uniformly on bounded horizons.
+
+The related local PDF is a three-dimensional Manhattan/Matheron–de Marsily
+paper (`Quenched_invariance_principle_for_random_walks_divergence_free_environments.pdf`).
+Its mechanisms are relevant, but its model, geometry and analytic estimates
+are not square ice. Local `main-2.tex` and the square-ice manuscript must be
+used to compare actual arguments, not to import the conclusion of another
+model.
+
+### 5. Assemble the three real QIP conclusions
+
+Use existing path-restriction/corrector-removal and quenched-to-annealed
+transports only after proving the corrected-process convergence. Carry the
+same standard Brownian model through all three conclusions. Prove its
+continuity/local-horizon measurability and planar isotropy where those lemmas
+are genuinely missing.
+
+Covariance requires normalized corrected terminal moments and vanishing
+corrector/drift residuals, plus real UI or appropriate moment domination.
+A raw clock-count majorant that blows up under the physical scale cannot
+serve as terminal UI. The axis sum alone needs the existing diagonal and
+isotropy reduction for the off-diagonal identity covariance.
+
+The proposed conditional target `CitedExternalInputs → qip` is an assembly
+milestone. It is not completion unless every premise is either proved natively
+or the report explicitly retains the conditional status. Full QIP subsequently
+requires discharging genuine source inputs E1–E7 as applicable, with no custom
+axioms or placeholders. E8 can remain ordinary published theorem applications
+only after all their native hypotheses are established.
+
+## Live division of work
+
+Two approved but finite-scoped `smwxzl6km` fragments supply the E1 reflection /
+high-probability reduction and coherent finite sign kernel. The rectangular
+`smwy0ftvr` member is accepted with the same bounded distinction.
+
+Swarm `smwy13iux` addresses an actual finite-DLR sign fibre and the corrected
+coherent-E3 consumer interface. Swarm `smwy191jj` assigns eight separate
+critical directions:
+
+- m1: physical full-field small-mass/cell/response step;
+- m2: continuous corrected-natural covariation and bracket;
+- m3: actual whole-future natural clock/increment structure;
+- m4: model and physical-scale identification;
+- m5: final annealed/covariance transport;
+- m6: critical final-path audit and bounded transport lemma;
+- m7: tightness, largest jump and Whitt/FCLT;
+- m8: analytical support chain without the failed raw-Wiener approximation.
+
+These assignments are not results. Each output needs a source-fidelity and
+non-vacuity review, independent source build, full axiom report and the full
+root registry before it is a trusted verified fragment.
+
+## What not to repeat
+
+- Do not weaken `qip`, substitute arbitrary stationary data, or prove a theorem
+  whose fields already contain the missing bracket/response/tightness result.
+- Do not mistake a custom finite height/sign ensemble for the intended Gibbs
+  conditional law.
+- Do not revive the unrestricted E3 physical coefficient quantifier. The
+  actual finite counterexample is real, while its positivity at an intended
+  balanced limit is unknown.
+- Do not revive strong all-environment `ActualBandData`; genuine unbounded
+  components make that carrier uninhabitable. Use the native AE interface.
+- Do not confuse the DKKLM ordered balanced limit with its arbitrary raw
+  rectangular limit or infer square-diagonal balancedness from Lemma 18.7's
+  displayed conditioning bound.
+- Do not use Gaussian/Wick/free-fermion closures for square-ice signs, infer
+  spatial independence from finite conditioned paths, or conflate related
+  Manhattan/GFF models with square ice.
+- Avoid the rejected summable-Wiener closure and sharp-cutoff Cauchy routes;
+  the repository retains exact counterexamples rather than a reason to conceal
+  them.
+- Distinguish finite-grid/one-window identities from joint-natural continuous
+  brackets and global tightness. Check actual terminal UI rather than raw-count
+  upper bounds at the physical scale.
+
+## Integration and retention policy
+
+Preserve all native proof sources, papers, manuals, proof reports, full-@
+declarations, axiom reports, provenance and transcripts. Current verification
+uses Lean 4.33.1 and pinned Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`. Expected foundational axioms are
+`propext`, `Classical.choice`, `Quot.sound` only. The full registry is an
+incremental dependency-aware check, not a from-empty rebuild or a formal proof
+of every cited theorem named in a hypothesis.
+
+Obsolete information is old superseded *claims*, not the original evidence for
+them. `QIP_CONDITIONAL_TARGET.md` and `QIP_EXTERNAL_REMAINING.md` are retained
+as the history of the scoped conditional programme; this file states the full
+endpoint and is the current work order. Old historical records must not be
+silently rewritten to claim current results.
+
+The separate user-requested cleanup concerns identified rebuildable files.
+`scripts/cleanup_obsolete_caches.py` defaults to dry-run and has an explicit
+`--apply` switch. Its scope is inactive member/review build caches and the old
+release-check build, excluding active-swarm/current-gate/review paths. Only
+`.olean`, `.olean.private`, `.olean.server` and `.ilean` files are candidates.
+No source, report, audit text, Git repository, root build or live workspace is
+removed. The dry run audited 292,003 such files, nominal 31.4 GiB; whether the
+space was reclaimed must be measured separately since hard links are common.
+The detailed dry-run/apply records live at `.scratch/cache-cleanup/`; the
+project-root `.lake` build is outside the cleanup.

@@ -1,0 +1,152 @@
+@SquareIce.TorusLimit.balanced_reflect : ∀ {n : ℕ} [inst : NeZero n] (ω : SquareIce.Environment.Torus.IceEnvironment n),
+  SquareIce.TorusLimit.Balanced ω → SquareIce.TorusLimit.Balanced (SquareIce.CelisoReflection.reflect ω)
+'SquareIce.TorusLimit.balanced_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.balancedReflectEquiv : (n : ℕ) →
+  [inst : NeZero n] → SquareIce.TorusLimit.BalancedEnvironment n ≃ SquareIce.TorusLimit.BalancedEnvironment n
+'SquareIce.TorusLimit.balancedReflectEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.balancedMeasure_reflect : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.BalancedEnvironment n)],
+  MeasureTheory.Measure.map (⇑(SquareIce.TorusLimit.balancedReflectEquiv n)) (SquareIce.TorusLimit.balancedMeasure n) =
+    SquareIce.TorusLimit.balancedMeasure n
+'SquareIce.TorusLimit.balancedMeasure_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.periodicLift_balancedReflectEquiv : ∀ {n : ℕ} [inst : NeZero n]
+  (ω : SquareIce.TorusLimit.BalancedEnvironment n),
+  SquareIce.TorusLimit.periodicLift ↑((SquareIce.TorusLimit.balancedReflectEquiv n) ω) =
+    SquareIce.CelisoReflection.reflectEnvironment (SquareIce.TorusLimit.periodicLift ↑ω)
+'SquareIce.TorusLimit.periodicLift_balancedReflectEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.balancedFiniteVolumeMeasure_reflect : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.BalancedEnvironment n)],
+  MeasureTheory.Measure.map SquareIce.CelisoReflection.reflectEnvironment
+      (SquareIce.TorusLimit.balancedFiniteVolumeMeasure n) =
+    SquareIce.TorusLimit.balancedFiniteVolumeMeasure n
+'SquareIce.TorusLimit.balancedFiniteVolumeMeasure_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.measurePreserving_reflect_balancedFiniteVolume : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.BalancedEnvironment n)],
+  MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment
+    (SquareIce.TorusLimit.balancedFiniteVolumeMeasure n) (SquareIce.TorusLimit.balancedFiniteVolumeMeasure n)
+'SquareIce.TorusLimit.measurePreserving_reflect_balancedFiniteVolume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.balancedProbability_map_reflect : ∀ (k : ℕ),
+  (SquareIce.TorusLimit.balancedProbability k).map ⋯ = SquareIce.TorusLimit.balancedProbability k
+'SquareIce.TorusLimit.balancedProbability_map_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.measurePreserving_reflect_of_balanced_cluster : ∀
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto (SquareIce.TorusLimit.balancedProbability ∘ φ) Filter.atTop (nhds π) →
+    MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment ↑π ↑π
+'SquareIce.TorusLimit.measurePreserving_reflect_of_balanced_cluster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.exists_stationary_reversal_reflect_invariant_balanced_cluster : ∃ D π φ,
+  D.π = ↑π ∧
+    StrictMono φ ∧
+      Filter.Tendsto (SquareIce.TorusLimit.balancedProbability ∘ φ) Filter.atTop (nhds π) ∧
+        MeasureTheory.MeasurePreserving SquareIce.reverse D.π D.π ∧
+          MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment D.π D.π
+'SquareIce.TorusLimit.exists_stationary_reversal_reflect_invariant_balanced_cluster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.tendsto_evenTorusVerticalPeriodIntersectionProbability_of_probability_tendsto_one : ∀
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  Filter.Tendsto SquareIce.TorusLimit.evenTorusProbability Filter.atTop (nhds π) →
+    Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1) →
+      ∀ {C : Set SquareIce.Environment},
+        C ∈ SquareIce.TorusLimit.finiteArrowCylinders →
+          Filter.Tendsto (fun k => SquareIce.TorusLimit.evenTorusVerticalPeriodIntersectionProbability k C) Filter.atTop
+            (nhds ((↑π).real C))
+'SquareIce.TorusLimit.tendsto_evenTorusVerticalPeriodIntersectionProbability_of_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.tendsto_balancedProbability_real_of_evenTorus_probability_tendsto_one : ∀
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  Filter.Tendsto SquareIce.TorusLimit.evenTorusProbability Filter.atTop (nhds π) →
+    Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1) →
+      ∀ {C : Set SquareIce.Environment},
+        C ∈ SquareIce.TorusLimit.finiteArrowCylinders →
+          Filter.Tendsto (fun k => (↑(SquareIce.TorusLimit.balancedProbability k)).real C) Filter.atTop
+            (nhds ((↑π).real C))
+'SquareIce.TorusLimit.tendsto_balancedProbability_real_of_evenTorus_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.balanced_tendsto_of_evenTorus_probability_tendsto_one : ∀
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment),
+  Filter.Tendsto SquareIce.TorusLimit.evenTorusProbability Filter.atTop (nhds π) →
+    Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1) →
+      Filter.Tendsto SquareIce.TorusLimit.balancedProbability Filter.atTop (nhds π)
+'SquareIce.TorusLimit.balanced_tendsto_of_evenTorus_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.balanced_tendsto_of_fullTorusLimit_of_probability_tendsto_one : ∀
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment),
+  Filter.Tendsto SquareIce.TorusLimit.torusProbability Filter.atTop (nhds π) →
+    Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1) →
+      Filter.Tendsto SquareIce.TorusLimit.balancedProbability Filter.atTop (nhds π)
+'SquareIce.TorusLimit.balanced_tendsto_of_fullTorusLimit_of_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_balancedLimit_and_transpose : (π :
+    MeasureTheory.ProbabilityMeasure SquareIce.Environment) →
+  Filter.Tendsto SquareIce.TorusLimit.balancedProbability Filter.atTop (nhds π) →
+    MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment ↑π ↑π →
+      SquareIce.TorusLimit.E1.BalancedPlaneLimit
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_balancedLimit_and_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_fullTorusLimit_of_probability_tendsto_one : (π :
+    MeasureTheory.ProbabilityMeasure SquareIce.Environment) →
+  Filter.Tendsto SquareIce.TorusLimit.torusProbability Filter.atTop (nhds π) →
+    Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1) →
+      SquareIce.TorusLimit.E1.BalancedPlaneLimit
+'SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_fullTorusLimit_of_probability_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.Client.twoTorus_height_reflection : ∫ (ω : SquareIce.Environment),
+    ↑(SquareIce.normalizedHeight ω (3, -2)) ∂↑(SquareIce.TorusLimit.balancedProbability 0) =
+  ∫ (ω : SquareIce.Environment),
+    ↑(SquareIce.normalizedHeight ω
+        (SquareIce.CelisoReflection.reflectPoint (3, -2))) ∂↑(SquareIce.TorusLimit.balancedProbability 0)
+'SquareIce.TorusLimit.Client.twoTorus_height_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.Client.exists_cluster_height_reflection : ∃ D π φ,
+  D.π = ↑π ∧
+    StrictMono φ ∧
+      Filter.Tendsto (SquareIce.TorusLimit.balancedProbability ∘ φ) Filter.atTop (nhds π) ∧
+        ∫ (ω : SquareIce.Environment), ↑(SquareIce.normalizedHeight ω (3, -2)) ∂D.π =
+          ∫ (ω : SquareIce.Environment),
+            ↑(SquareIce.normalizedHeight ω (SquareIce.CelisoReflection.reflectPoint (3, -2))) ∂D.π
+'SquareIce.TorusLimit.Client.exists_cluster_height_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.Client.exists_cluster_nonSymmetricArrow_observable : ∃ D π φ,
+  D.π = ↑π ∧
+    StrictMono φ ∧
+      Filter.Tendsto (SquareIce.TorusLimit.balancedProbability ∘ φ) Filter.atTop (nhds π) ∧
+        ∫ (ω : SquareIce.Environment), if SquareIce.InfiniteVolume.arrow 0 ω (3, -2) = 1 then 7 else -3 ∂D.π = 2
+'SquareIce.TorusLimit.Client.exists_cluster_nonSymmetricArrow_observable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.Client.exists_balanced_with_nonbalanced_transpose : ∀ (k : ℕ),
+  ∃ ω, ¬SquareIce.TorusLimit.Balanced (SquareIce.TorusLimit.transpose ↑ω)
+'SquareIce.TorusLimit.Client.exists_balanced_with_nonbalanced_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.Client.highProbabilityModel_balanced_tendsto : ∀
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment)
+  (hfull : Filter.Tendsto SquareIce.TorusLimit.torusProbability Filter.atTop (nhds π))
+  (hq : Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1)),
+  have E := SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_fullTorusLimit_of_probability_tendsto_one π hfull hq;
+  E.law = π ∧
+    Filter.Tendsto SquareIce.TorusLimit.balancedProbability Filter.atTop (nhds E.law) ∧
+      MeasureTheory.MeasurePreserving SquareIce.CelisoReflection.reflectEnvironment E.model.π E.model.π ∧
+        MeasureTheory.MeasurePreserving SquareIce.TorusLimit.transposeEnvironment E.model.π E.model.π
+'SquareIce.TorusLimit.Client.highProbabilityModel_balanced_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.Client.highProbabilityModel_nonSymmetricArrow_observable : ∀
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment)
+  (hfull : Filter.Tendsto SquareIce.TorusLimit.torusProbability Filter.atTop (nhds π))
+  (hq : Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1)),
+  have E := SquareIce.TorusLimit.E1.BalancedPlaneLimit.of_fullTorusLimit_of_probability_tendsto_one π hfull hq;
+  ∫ (ω : SquareIce.Environment), if SquareIce.InfiniteVolume.arrow 0 ω (3, -2) = 1 then 7 else -3 ∂E.model.π = 2
+'SquareIce.TorusLimit.Client.highProbabilityModel_nonSymmetricArrow_observable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
