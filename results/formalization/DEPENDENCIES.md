@@ -1502,3 +1502,59 @@ Synchronization: the exact integration commit
 connected repository. A fresh `main` fetch returned that same OID. This
 readback covers the verified integration and receipts above, not a completed
 O1 proof or principal theorem.
+
+
+**Verified native O1 follow-up integration.** The complete coordinator gate
+passed `BUILD_1076.log` and `verification/run-1076.log` in 886 seconds:
+**1,076 modules / 744 registered audits / 1,005 aggregate imports / 1,268
+artifacts**, with **3,546 unique integrated probes**, **15,641 permitted axiom
+groups** and **57 axiom-free declarations** (no new ones). Ten independently
+replayed and accepted packages added 20 modules, 10 direct audits and 156
+public declarations. All are board acceptances with bounded mathematical
+scopes. Machine records are in `verification/o1-followup-pass.json`; source
+and log hashes are in `o1-followup-sources-and-audits.sha256` and
+`run-1076-checkpoint.sha256`.
+
+The first six directions, from `smwx9lfml`, prove translated/modal
+orthogonality and finite spectral additivity; exact physical-component
+unsigned covariance and a common one-E1 model package; grouped selected-field
+same-scale moments on the genuine varying component partitions; actual
+crossing-arm increment summability for $\beta>10$; positive-circuit
+measurability and bounded-radius transport; and literal qhtail $L^2$
+generation. They do not instantiate the E3/DKKLM or E5 hypotheses and do not
+prove the full `qadd` inequality, the physical beta parameter, or principal
+QIP/moment claims.
+
+The four follow-ups, from `smwxamiep`, prove the grouped
+`componentMoment = rootedShellEnergy` dictionary using a physical/root
+quotient equivalence and complete multiplicity cancellation. The exact scale
+dictionary is native band $j+2$ \leftrightarrow source $S_{j+1}$. Together with E3/E5 and the
+explicit initial envelopes $1$ and $18$, this gives nonnegative original
+cumulative second moments bounded by $(325+C_p)(1+\log_2(2^N))$, not an
+arbitrary spectral-variance identification. `CumulativeQhtailCorrectedMass`
+proves the corresponding original height second-moment Parseval identity and
+$|V-H|\le K+2T+4Z$, retaining its tail/atom and the separate mass equation.
+`CumulativePhysicalCovarianceRange` proves physical-component separation and
+the exact finite-period zero-atom formula. `ActualProtectiveCircuitOrientation`
+adds both source orientations and the inner-circuit bound without falsely
+equating their probabilities through arrow reversal; reversal preserves
+`evenSpin`. Its NestedTent client also shows the quiet event is a strict subset
+of `ShellConstantAt`.
+
+**Not closed by these packages:** arbitrary bands/all $2p$ and the full
+logarithmic `qadd` energy bound; the genuine large-period/nonperiodic Cesàro
+and spectral-gradient inputs for `qhcomp`; the base-plus-tail covariance and
+phase identification; faithful pinned E3 instantiation; local protective
+phase reconstruction and its conditional power tail; simultaneous discharge
+on the intended full-plane law; and `qip`, conditional QIP and
+`thm:main`/`MainMomentStatement`. The level-$0$ finite-period zero atom is
+positive for a nonzero observable and is not deleted. The remaining next-wave
+directions are the general band moments, large-box zero-atom control, full
+`qhcomp` and pinned E3; they are not declared solved by this gate.
+
+A rejected 1068-stage integrated audit spelling wrapper lacked 17
+`SquareIce.` prefixes. The failure was retained and corrected only in probe
+names; the rebuilt complete registry above passed. Independent root imports
+were fully qualified for `ActualNormalizedSourceEnergyClient`. No principle of
+proof weakening, empty carrier, Gaussian substitution, foreign OLean, unknown
+axiom or cancelled ChatGPT/O2 guide was introduced.

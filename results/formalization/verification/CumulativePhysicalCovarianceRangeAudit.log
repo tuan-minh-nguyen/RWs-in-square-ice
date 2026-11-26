@@ -1,0 +1,149 @@
+'SquareIce.Analysis.CumulativePhysicalCovarianceRange.unsignedCrossKernel_dyadic_eq_zero_of_lInfinityDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhysicalCovarianceRange.unsignedCrossKernel_dyadic_eq_zero_of_lInfinityDist : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  {n : ℕ} {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω),
+  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).AllFiniteAt ω →
+    ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+      2 ^ n ≤ SquareIce.Components.lInfinityDist x y →
+        SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel
+            (SquareIce.ComponentBandBridge.dyadicScale n) (SquareIce.ComponentBandBridge.dyadicScale n) s hgood x y =
+          0
+'SquareIce.Analysis.CumulativePhysicalCovarianceRange.ae_originalUnsignedCrossKernel_dyadic_eq_zero_of_lInfinityDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhysicalCovarianceRange.ae_originalUnsignedCrossKernel_dyadic_eq_zero_of_lInfinityDist : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ) {x y : SquareIce.InfiniteVolume.Lattice},
+  2 ^ n ≤ SquareIce.Components.lInfinityDist x y →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel D hfinite n n x y ω = 0
+'SquareIce.Analysis.CumulativePhysicalCovarianceRange.integral_originalSameBandMoment_eq_zero_of_lInfinityDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhysicalCovarianceRange.integral_originalSameBandMoment_eq_zero_of_lInfinityDist : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (n : ℕ) {x y : SquareIce.InfiniteVolume.Lattice},
+      2 ^ n ≤ SquareIce.Components.lInfinityDist x y →
+        ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) x ω *
+              SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) y ω ∂D.π =
+          0
+'SquareIce.Analysis.CumulativePhysicalCovarianceRange.integral_originalPhaseSameBandMoment_eq_zero_of_lInfinityDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhysicalCovarianceRange.integral_originalPhaseSameBandMoment_eq_zero_of_lInfinityDist : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (n : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {x y : SquareIce.InfiniteVolume.Lattice},
+      2 ^ n ≤ SquareIce.Components.lInfinityDist x y →
+        ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) σ x ω *
+              SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) σ y ω ∂D.π =
+          0
+'SquareIce.Analysis.CumulativePhysicalCovarianceRange.inner_translate_dyadic_eq_zero_of_lInfinityDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhysicalCovarianceRange.inner_translate_dyadic_eq_zero_of_lInfinityDist : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (n : ℕ) {z w : SquareIce.InfiniteVolume.Lattice},
+      2 ^ n ≤ SquareIce.Components.lInfinityDist z w →
+        inner ℂ
+            ((SquareIce.InfiniteVolume.PhaseAugmented.translateLp D 2 z)
+              (SquareIce.Analysis.CumulativePhysicalOrthogonality.dyadicObservable D hfinite n))
+            ((SquareIce.InfiniteVolume.PhaseAugmented.translateLp D 2 w)
+              (SquareIce.Analysis.CumulativePhysicalOrthogonality.dyadicObservable D hfinite n)) =
+          0
+'SquareIce.Analysis.CumulativePhysicalCovarianceRange.inner_translate_cumulative_eq_zero_of_lInfinityDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhysicalCovarianceRange.inner_translate_cumulative_eq_zero_of_lInfinityDist : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (N : ℕ) {z w : SquareIce.InfiniteVolume.Lattice},
+      2 ^ N ≤ SquareIce.Components.lInfinityDist z w →
+        inner ℂ
+            ((SquareIce.InfiniteVolume.PhaseAugmented.translateLp D 2 z)
+              (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite N))
+            ((SquareIce.InfiniteVolume.PhaseAugmented.translateLp D 2 w)
+              (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite N)) =
+          0
+'SquareIce.Analysis.CumulativePhysicalCovarianceRange.cumulativeZeroAtom_levelZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhysicalCovarianceRange.cumulativeZeroAtom_levelZero : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (period : ℕ) [inst : NeZero period],
+      SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D period →
+        ↑period ^ 2 * SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeZeroAtom D hfinite period 0 =
+          ‖SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite 0‖ ^ 2
+'SquareIce.Analysis.CumulativePhysicalCovarianceRange.cumulativeZeroAtom_levelZero_pos_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativePhysicalCovarianceRange.cumulativeZeroAtom_levelZero_pos_of_ne_zero : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (period : ℕ) [inst : NeZero period],
+      SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D period →
+        SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite 0 ≠ 0 →
+          0 < SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeZeroAtom D hfinite period 0
+'SquareIce.Analysis.CumulativePhysicalCovarianceRangeClient.balancedPlane_levelZero_adjacent_covariance_and_zeroAtom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativePhysicalCovarianceRangeClient.balancedPlane_levelZero_adjacent_covariance_and_zeroAtom : ∀
+  (P : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (A :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      P.model.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface P.model A),
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput P.model →
+    SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod P.model 2 →
+      SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable P.model ⋯ 0 ≠ 0 →
+        inner ℂ
+              ((SquareIce.InfiniteVolume.PhaseAugmented.translateLp P.model 2 0)
+                (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable P.model ⋯ 0))
+              ((SquareIce.InfiniteVolume.PhaseAugmented.translateLp P.model 2 (1, 0))
+                (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable P.model ⋯ 0)) =
+            0 ∧
+          4 * SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeZeroAtom P.model ⋯ 2 0 =
+              ‖SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable P.model ⋯ 0‖ ^ 2 ∧
+            0 < SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeZeroAtom P.model ⋯ 2 0

@@ -798,6 +798,16 @@ AUDITS = [
     "ComponentNormalizedProtectiveTailAudit.lean",
     "ComponentConditionalOrthogonalityAudit.lean",
     "CompatibleSquareIceGeometryAudit.lean",
+    "CumulativePhysicalOrthogonalityAudit.lean",
+    "CompatibleSquareIceUnsignedCovarianceAudit.lean",
+    "PhysicalComponentConditionalMomentsAudit.lean",
+    "ActualCrossingArmIncrementTailAudit.lean",
+    "ActualPositiveCircuitRadiusAudit.lean",
+    "CumulativeNormalizedQhtailAudit.lean",
+    "CumulativeQhtailCorrectedMassAudit.lean",
+    "CumulativePhysicalCovarianceRangeAudit.lean",
+    "ActualProtectiveCircuitOrientationAudit.lean",
+    "ActualNormalizedSourceEnergyAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

@@ -73,40 +73,61 @@ have to be discharged.
 faithful target, not an asserted theorem. Compiling many supporting fragments
 does not change that status.
 
-### Verified integrated checkpoint: conditional O1 package and Wave 100
+### Verified integrated checkpoint: native O1 geometry and cumulative estimates
 
 The current root has passed the complete build and axiom audit:
 
-- **1,056 local modules / 734 registered audits / 985 aggregate imports**;
-- **1,248 artifacts** (1,056 ordinary OLEans plus 192 retained Carleson sidecars);
-- **3,390 unique integrated probes / 15,329 permitted axiom groups**;
-- **57 axiom-free declarations reported by the full run**, eight new;
+- **1,076 local modules / 744 registered audits / 1,005 aggregate imports**;
+- **1,268 artifacts** (1,076 ordinary OLEans plus 192 retained Carleson sidecars);
+- **3,546 unique integrated probes / 15,641 permitted axiom groups**;
+- **57 axiom-free declarations reported by the full run**, no new ones;
 - only `propext`, `Classical.choice`, and `Quot.sound`, with no scanned
   placeholders or `sorryAx`.
 
 The authoritative outputs are
-[`BUILD_1056.log`](results/formalization/BUILD_1056.log) and
-[`verification/run-1056.log`](results/formalization/verification/run-1056.log),
+[`BUILD_1076.log`](results/formalization/BUILD_1076.log) and
+[`verification/run-1076.log`](results/formalization/verification/run-1076.log),
 with a complete machine checkpoint in
-[`verification/o1-targeted-pass.json`](results/formalization/verification/o1-targeted-pass.json).
+[`verification/o1-followup-pass.json`](results/formalization/verification/o1-followup-pass.json).
 The gate is incremental against verified baseline caches, not from empty;
-build plus all audits took 985 seconds. It adds 22 modules, 11 direct audits
-and 317 public declarations: four accepted Wave 100 packages, three accepted
-O1 packages, and four separately coordinator-reviewed late O1 artifacts.
-The late artifacts are not board acceptances.
-[`WAVE99.md`](results/formalization/WAVE99.md) retains the preceding
-historical gate; the exact new composition and exclusions are in the machine
-checkpoint.
+build plus all audits took 886 seconds. It adds 20 modules, 10 direct audits
+and 156 public declarations from ten independently replayed accepted packages
+in `smwx9lfml` and `smwxamiep`.
+[`WAVE99.md`](results/formalization/WAVE99.md) and the older wave records
+retain their historical scopes. The current ledger is
+[`DEPENDENCIES.md`](results/formalization/DEPENDENCIES.md).
 
-The new O1 fragments conditionally transport one balanced full-plane law,
-construct cumulative one-copy height generation, physical-component
-conditional orthogonality, corrected external-boundary nesting, and
-radius/count/protective-tail consequences on one compatible model. The actual
-E3 independent conditional sign law, full E4 nesting/positive-circuit
-probability inputs, E5 crossing/radius laws, `qadd`, `qhtail`, `qhcomp`, and
-their simultaneous discharge on the intended model remain unproved. The new
-Wave 100 moment and visibility packages do not establish Aldous tightness or
-old-filtration visibility.
+Six initial directions and four follow-up directions are accepted with
+bounded scopes. They establish translated/modal orthogonality and exact finite
+spectral additivity, selected-field grouped same-scale moments, and the
+physical/root quotient dictionary `componentMoment = rootedShellEnergy`.
+Consequently native band $j+2$ corresponds to source $S_{j+1}$ and, under E3
+and the explicit E5 interfaces, the original cumulative second moment satisfies
+$0\le M_N\le(325+C_p)(1+\log_2(2^N))$. This is not an identification of
+spectral energy with physical variance.
+
+`CumulativeNormalizedQhtail` proves square-ice height reconstruction in
+$L^2$. `CumulativeQhtailCorrectedMass` obtains the corresponding Parseval
+identity for the original increment second moment and the conditional spectral
+comparison $|V-H|\le K+2T+4Z$. `ActualCrossingArmIncrementTail` supplies actual
+shell second-moment summability for crossing-arm exponent $\beta>10$.
+`ActualPositiveCircuitRadius` and `ActualProtectiveCircuitOrientation` supply
+measurable positive/two-orientation circuit events and bounded-radius
+probability transport with only a $1-p$ estimate.
+`CumulativePhysicalCovarianceRange` proves finite covariance range and exactly
+period-squared times the level-zero atom equals cutoff second-moment mass.
+In particular a nonzero level-zero observable has a **positive finite-period**
+zero atom: it is not silently discarded.
+
+Required external E1/E3/E4/E5 clauses remain hypotheses, not proved
+instances. General band moments/all $2p$, the full logarithmic `qadd` bound,
+large-period/nonperiodic Cesàro and gradient estimates, final `qhcomp`, actual
+pinned E3, full conditional protective-phase probabilities, and simultaneous
+discharge on the intended full-plane law remain open. Arrow reversal preserves
+`evenSpin` rather than interchanging orientations; the strict quiet-cover
+client does not establish a circuit-to-`ShellConstantAt` theorem.
+O1, literal `qip`, conditional QIP and `thm:main`/`MainMomentStatement` remain
+unproved.
 
 Among the verified pieces are height/arrow and six-vertex dictionaries,
 finite torus laws and balanced weak clusters, finite cell operators,
@@ -168,7 +189,7 @@ original external theorem.
 Naming an external statement as a hypothesis is not a proof of that hypothesis
 or of its intended instantiation. Conversely, an externally published theorem
 is not thereby a formally proved theorem in this repository. All statuses
-below refer to the verified O1-plus-Wave-100 root. The detailed native ledger is
+below refer to the verified native-O1 root described above. The detailed native ledger is
 [`QIP_EXTERNAL_REMAINING.md`](results/formalization/QIP_EXTERNAL_REMAINING.md).
 
 #### DKKLM: full-plane law, components, signs and arms
@@ -212,7 +233,7 @@ arXiv:1911.00092v2](https://arxiv.org/abs/1911.00092v2).
 
 | Cited statement | Local status | Proved evidence and exact remaining clause |
 |---|---|---|
-| **Theorem 1.1:** uniform two-sided logarithmic height-variance bounds, transferred through tori/full-plane height limits | **Partial proved** | `log_height_variance_of_cluster` and `log_height_variance_of_finiteArrowCylinder_tendsto` transfer supplied finite-volume bounds through weak limits. `zeroWinding_log_height_variance_of_dchlrr_of_cluster` packages this through the explicit `PositiveLogTorusDCHLRRInput`. `PaperTransverseScaleBridge` derives the squared-scale comparison only after supplying that input and the separate `qhcomp` estimate $|V-H|\le K_0$. `PhysicalCutoffZeroMode` sharpens the finite spectral comparison to $|V-4(M-Z)|\le G/2$ and shows why dropping zero-gradient mass is not free, but its corrected-mass and gradient premises are explicit. The full-plane spectral measure, torus-uniform input and geometric `qhcomp` are not proved, nor is the Gibbs/model identification. `AugmentedCutoffSpectral` gives a genuine finite-period Fourier resolution on the literal augmented action and proves the corrected zero-atom multiplier sandwich, but not a nonperiodic spectral measure, original-height comparison or small-mass response. The late `CumulativeNonperiodicSpectral` package constructs the one-copy nonperiodic cumulative cutoff and retains all cross-mode terms; cumulative spectral additivity, conditional orthogonality and `qhcomp` remain open. Exact zero/unit-distance calculations and distance-$\ge2$ normalization are handled separately; the false unshifted unit-distance upper bound is not silently assumed. |
+| **Theorem 1.1:** uniform two-sided logarithmic height-variance bounds, transferred through tori/full-plane height limits | **Partial proved** | `log_height_variance_of_cluster` and `log_height_variance_of_finiteArrowCylinder_tendsto` transfer supplied finite-volume bounds through weak limits. `zeroWinding_log_height_variance_of_dchlrr_of_cluster` packages this through the explicit `PositiveLogTorusDCHLRRInput`. `PaperTransverseScaleBridge` derives the squared-scale comparison only after supplying that input and the separate `qhcomp` estimate $|V-H|\le K_0$. `PhysicalCutoffZeroMode` sharpens the finite spectral comparison to $|V-4(M-Z)|\le G/2$ and shows why dropping zero-gradient mass is not free, but its corrected-mass and gradient premises are explicit. The full-plane spectral measure, torus-uniform input and geometric `qhcomp` are not proved, nor is the Gibbs/model identification. `AugmentedCutoffSpectral` gives a genuine finite-period Fourier resolution on the literal augmented action and proves the corrected zero-atom multiplier sandwich, but not a nonperiodic spectral measure, original-height comparison or small-mass response. `CumulativeNonperiodicSpectral` constructs the one-copy cutoff, and `CumulativePhysicalOrthogonality` subsequently proves cumulative second-moment, modal-weight and transverse-energy additivity under E3 and each supplied periodic resolution. `CumulativeQhtailCorrectedMass` provides the actual Parseval and corrected-mass bridges, keeping $2M+T$ and the zero atom explicit. Neither a nonperiodic spectral measure nor full `qhcomp` is established. Exact zero/unit-distance calculations and distance-$\ge2$ normalization are handled separately; the false unshifted unit-distance upper bound is not silently assumed. |
 
 #### Ray–Spinka: proper 3-colourings, height and mixing
 

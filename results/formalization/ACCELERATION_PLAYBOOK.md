@@ -12,31 +12,35 @@ It maps the **remaining native proof obligations** to concrete proof
 mechanisms, exact source versions, clients, and integration checks. It is not a
 list of GitHub projects whose advertised theorem names can simply be imported.
 
-Current verified checkpoint: **conditional O1 package and Wave 100**,
+Current verified checkpoint: **native O1 geometry and cumulative estimates**,
 developed from mathematical commit
-`6cc86159b7ad2e77339499b3b77bbcbfe3cd121e`:
-**1,056 modules / 734 audits / 985 aggregate imports / 1,248 artifacts**,
-**3,390 unique integrated probes**, **15,329 permitted axiom groups** and
-**57 axiom-free declarations in the full run** (eight new). The complete gate
-is `BUILD_1056.log` plus `verification/run-1056.log`, completed in 985 seconds
-against verified caches, not from empty. Machine counts, all 317 new
-declarations and the four separately reviewed late O1 artifacts are recorded
-in `verification/o1-targeted-pass.json`. [WAVE99.md](WAVE99.md) is the
-historical preceding checkpoint, not the current one.
+`fbc34a2eb5ebb301e2a501890b0ea5fe3df0e575`:
+**1,076 modules / 744 audits / 1,005 aggregate imports / 1,268 artifacts**,
+**3,546 unique integrated probes**, **15,641 permitted axiom groups** and
+**57 axiom-free declarations in the full run** (no new ones). The complete gate
+is `BUILD_1076.log` plus `verification/run-1076.log`, completed in 886 seconds
+against verified caches, not from empty. Machine counts and all 156 new public
+declarations are in `verification/o1-followup-pass.json`; source/registry
+hashes are in `verification/o1-followup-sources-and-audits.sha256`.
+[WAVE99.md](WAVE99.md) and older wave ledgers are historical.
 
-New work must consume the existing balanced-E1 conditional transport,
-one-copy cumulative generation and orthogonality, actual exterior nesting,
-component count/radius/protective-tail interfaces, and one-model geometry.
-The newly visible `E3PhysicalComponentSignInput`, `DKKLMFullPlaneInterface`,
-`ActualRadiusCircuitInterface` and `ActualSameScaleCrossingInterface` remain
-external hypotheses, not instances. In particular physical components, not
-independent marked odd seeds, carry conditional signs. Other retained native
-pieces include the corrector-marked prefix decoders, countable arbitrary-real
-stopping-window fourth bound, explicit $\nu^{-4}$ full-process jump estimate
-and its bounded-source instantiation, completed-arrival mixed càdlàg residual,
-and exact $\pi$ distance of the singular-Wiener coset from the summable raw
-image. None derives its physical statistical inputs or the literal paper
-targets merely by compiling.
+New work must consume, not duplicate: the translated/modal E3 orthogonality and
+finite cumulative additivity; grouped same-scale physical-component moments;
+the quotient/multiplicity dictionary `componentMoment = rootedShellEnergy` and
+native band $j+2$ ↔ source $S_{j+1}$; actual crossing-arm summability for
+$\beta>10$; the $L^2$ qhtail generation and Parseval identities; the comparison
+$|V-H|\le K+2T+4Z$; two-orientation circuit transport; and the finite covariance
+range. The exact finite-period formula for the level-$0$ zero atom prevents
+simply setting it to zero. Quiet events are strict subsets of
+`ShellConstantAt`, and arrow reversal does not interchange circuit signs.
+
+The following still remain open: general $2p$ and arbitrary-band moments, full
+logarithmic transverse energy, large-period/nonperiodic Cesàro and gradient
+bounds, true `qhcomp`, actual pinned E3, full protective-phase reconstruction
+and its conditional tail, simultaneous native assembly on the intended law,
+and the physical/covariation/tightness obligations outside O1. The cited E3,
+E4 and E5 interfaces remain hypotheses, not proved instances. None of these
+bounds is replaced by variance–spectral-energy equivalence.
 
 Counterexamples remain statement-specific safeguards: the old unenriched
 prefix reconstruction still fails; finite range is not generally bounded
@@ -46,12 +50,16 @@ a cross-mode formula is not spectral orthogonality; and the vanishing old
 striped ratio says nothing about the full complement. Keep those negative
 results for their mathematical content, not as progress claims.
 
-The next critical inputs are cross-band orthogonality/`qadd`, large-radius
-increment control/`qhtail`, corrected mass and `qhcomp`, the physical
-small-mass response, actual occupation and residual-moment statistics,
-component/radius/scale tails, normalized natural covariation, visibility of
+The next critical inputs are general band moments and the *quantitative*
+`qadd` transverse bound, large-period/nonperiodic Cesàro and gradient control,
+actual base-covariance and zero-mode work for `qhcomp`, actual pinned E3 and
+its simultaneous conditional law, physical source/local-reconstruction
+probabilities, the physical small-mass response, actual occupation and
+residual-moment statistics, normalized natural covariation, visibility of
 the additional state marks (or another valid observation), full singular phase
-representation, and maximal-path/Aldous/$J_1$ tightness. Preserve the rough
+representation, and maximal-path/Aldous/$J_1$ tightness. Earlier finite
+orthogonality, group-moment, shell-generation and covariance-range lemmas are
+inputs, not completed versions of those stronger targets. Preserve the rough
 40% native-effort estimate, broad 30–50% excluding cited external inputs, only
 as subjective planning—not a measured proof fraction. The GitHub state of
 each checkpoint must be confirmed by a fresh fetch and its recorded exact

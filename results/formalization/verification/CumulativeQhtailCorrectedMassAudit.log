@@ -1,0 +1,90 @@
+@SquareIce.Analysis.CumulativeQhtailCorrectedMass.qhtail_integral_originalHeightIncrement_sq_eq_tsum : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {x : SquareIce.InfiniteVolume.Lattice}
+      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x),
+      (Summable fun j =>
+          ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j x ω ^ 2 ∂D.π) →
+        ∫ (ω : SquareIce.Environment), ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0) ^ 2 ∂D.π =
+          ∑' (j : ℕ),
+            ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j x ω ^ 2 ∂D.π
+'SquareIce.Analysis.CumulativeQhtailCorrectedMass.qhtail_integral_originalHeightIncrement_sq_eq_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeQhtailCorrectedMass.qhtail_manuscriptHeightEnergy_eq_two_tsum : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (r : ℝ) (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 (⌊r⌋, 0)),
+      (Summable fun j =>
+          ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j (⌊r⌋, 0) ω ^
+              2 ∂D.π) →
+        SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy D.π r =
+          2 *
+            ∑' (j : ℕ),
+              ∫ (ω : SquareIce.Environment),
+                SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j (⌊r⌋, 0)
+                    ω ^
+                  2 ∂D.π
+'SquareIce.Analysis.CumulativeQhtailCorrectedMass.qhtail_manuscriptHeightEnergy_eq_two_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeQhtailCorrectedMass.qhtailTailEnergy : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → SquareIce.InfiniteVolume.Lattice → ℝ
+'SquareIce.Analysis.CumulativeQhtailCorrectedMass.qhtailTailEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeQhtailCorrectedMass.cumulativeSpectralEnergy_manuscriptHeightEnergy_abs_le_of_qhtail : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {period : ℕ} [inst : NeZero period],
+      SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D period →
+        ∀ (level : ℕ) (r : ℝ) (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 (⌊r⌋, 0)),
+          (Summable fun j =>
+              ∫ (ω : SquareIce.Environment),
+                SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j (⌊r⌋, 0)
+                    ω ^
+                  2 ∂D.π) →
+            ∀ {K : ℝ},
+              2 * ‖SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite level‖ ^ 2 +
+                    SquareIce.Analysis.CumulativeQhtailCorrectedMass.qhtailTailEnergy D hfinite level (⌊r⌋, 0) =
+                  ∑' (j : ℕ),
+                    ∫ (ω : SquareIce.Environment),
+                      SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j
+                          (⌊r⌋, 0) ω ^
+                        2 ∂D.π →
+                SquareIce.Analysis.AugmentedCutoffSpectral.spectralGradientMass D
+                      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite level) ≤
+                    2 * K →
+                  |SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy D
+                          (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeObservable D hfinite level) -
+                        SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy D.π r| ≤
+                    K + 2 * SquareIce.Analysis.CumulativeQhtailCorrectedMass.qhtailTailEnergy D hfinite level (⌊r⌋, 0) +
+                      4 * SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeZeroAtom D hfinite period level
+'SquareIce.Analysis.CumulativeQhtailCorrectedMass.cumulativeSpectralEnergy_manuscriptHeightEnergy_abs_le_of_qhtail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeQhtailCorrectedMassClient.originSeed_pathShellEnergy_sample : SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandPathSum
+      SquareIce.FiniteOrbitExample.actualBand (SquareIce.FiniteOrbitExample.sampleEnv (0, 1))
+      SquareIce.Analysis.CumulativeNormalizedQhtailClient.originSeedPath ^
+    2 =
+  1
+'SquareIce.Analysis.CumulativeQhtailCorrectedMassClient.originSeed_pathShellEnergy_sample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

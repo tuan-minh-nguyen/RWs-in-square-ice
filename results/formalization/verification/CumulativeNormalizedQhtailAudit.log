@@ -1,0 +1,211 @@
+'SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandGradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandGradient : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData D ι →
+      SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandGradient_eq_globalNormalizedBandGradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandGradient_eq_globalNormalizedBandGradient : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated →
+    ∀ (u v : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+      SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandGradient B u v ω =
+        SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedBandGradient B u v ω
+'SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandGradient_eq_normalizedIncrementBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandGradient_eq_normalizedIncrementBetween : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.Adjacent u v →
+    SquareIce.EvenFace u →
+      ∀ (ω : SquareIce.Environment),
+        SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandGradient B u v ω =
+          SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween B v u ω
+'SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandFaceGradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandFaceGradient : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData D ι →
+      SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandFaceGradient_eq_normalizedIncrementBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandFaceGradient_eq_normalizedIncrementBetween : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.Adjacent u v →
+    ∀ (ω : SquareIce.Environment),
+      SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandFaceGradient B u v ω =
+        SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween B v u ω
+'SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandPathSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandPathSum : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData D ι →
+      SquareIce.Environment →
+        {u v : SquareIce.InfiniteVolume.Lattice} →
+          SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v → ℝ
+'SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandPathSum_eq_normalizedIncrementBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandPathSum_eq_normalizedIncrementBetween : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {u v : SquareIce.InfiniteVolume.Lattice} (ω : SquareIce.Environment)
+  (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v),
+  SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandPathSum B ω p =
+    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween B v u ω
+'SquareIce.Analysis.CumulativeNormalizedQhtail.cumulativeNormalizedPathSum_eq_sum_dyadicIncrementBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedQhtail.cumulativeNormalizedPathSum_eq_sum_dyadicIncrementBetween : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) {u v : SquareIce.InfiniteVolume.Lattice} {ω : SquareIce.Environment}
+  (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v),
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) →
+    SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum N ω p =
+      ∑ n ∈ Finset.range (N + 1),
+        SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween
+          (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) v u ω
+'SquareIce.Analysis.CumulativeNormalizedQhtail.integral_dyadicIncrementBetween_mul_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedQhtail.integral_dyadicIncrementBetween_mul_of_ne : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {m n : ℕ},
+      m ≠ n →
+        ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+          ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) x y ω *
+                SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) x y ω ∂D.π =
+            0
+'SquareIce.Analysis.CumulativeNormalizedQhtail.dyadicIncrementBetweenLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedQhtail.dyadicIncrementBetweenLp : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → ↥(MeasureTheory.Lp ℝ 2 D.π)
+'SquareIce.Analysis.CumulativeNormalizedQhtail.summable_dyadicIncrementBetweenLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedQhtail.summable_dyadicIncrementBetweenLp : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (x y : SquareIce.InfiniteVolume.Lattice),
+      (Summable fun j =>
+          ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) x y ω ^
+              2 ∂D.π) →
+        Summable fun j => SquareIce.Analysis.CumulativeNormalizedQhtail.dyadicIncrementBetweenLp D hfinite j x y
+'SquareIce.Analysis.CumulativeNormalizedQhtail.qhtail_l2_generation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedQhtail.qhtail_l2_generation : ∀ {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {x : SquareIce.InfiniteVolume.Lattice}
+      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x),
+      (Summable fun j =>
+          ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j x ω ^ 2 ∂D.π) →
+        MeasureTheory.MemLp (fun ω => ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0)) 2 D.π ∧
+          ((fun ω => ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0)) =ᵐ[D.π] fun ω =>
+              ↑↑(∑' (j : ℕ), SquareIce.Analysis.CumulativeNormalizedQhtail.dyadicIncrementBetweenLp D hfinite j x 0)
+                ω) ∧
+            Filter.Tendsto
+              (fun N =>
+                MeasureTheory.eLpNorm
+                  (fun ω =>
+                    SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum N ω p -
+                      ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0))
+                  2 D.π)
+              Filter.atTop (nhds 0)
+'SquareIce.Analysis.CumulativeNormalizedQhtail.qhtail_l2_generation_of_power_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedQhtail.qhtail_l2_generation_of_power_failure : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {x : SquareIce.InfiniteVolume.Lattice}
+      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x) (G : ℕ → Set SquareIce.Environment),
+      (∀ (j : ℕ), MeasurableSet (G j)) →
+        (∀ (j : ℕ),
+            G j ⊆
+              {ω |
+                SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) x ω}) →
+          ∀ {M C β : ℝ},
+            0 ≤ C →
+              0 < β →
+                (∀ (j : ℕ),
+                    ∫ (ω : SquareIce.Environment),
+                        SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j x
+                            ω ^
+                          4 ∂D.π ≤
+                      M) →
+                  (∀ (j : ℕ), D.π.real (G j)ᶜ ≤ C * (2⁻¹ ^ β) ^ j) →
+                    MeasureTheory.MemLp (fun ω => ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0)) 2
+                        D.π ∧
+                      ((fun ω => ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0)) =ᵐ[D.π] fun ω =>
+                          ↑↑(∑' (j : ℕ),
+                                  SquareIce.Analysis.CumulativeNormalizedQhtail.dyadicIncrementBetweenLp D hfinite j x
+                                    0)
+                            ω) ∧
+                        Filter.Tendsto
+                          (fun N =>
+                            MeasureTheory.eLpNorm
+                              (fun ω =>
+                                SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum N ω p -
+                                  ↑(SquareIce.normalizedHeight ω x - SquareIce.normalizedHeight ω 0))
+                              2 D.π)
+                          Filter.atTop (nhds 0)
+'SquareIce.Analysis.CumulativeNormalizedQhtailClient.originSeedPath' depends on axioms: [propext]
+SquareIce.Analysis.CumulativeNormalizedQhtailClient.originSeedPath : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath
+  0 SquareIce.FiniteOrbitExample.seed
+'SquareIce.Analysis.CumulativeNormalizedQhtailClient.normalizedBandPathSum_originSeed_sample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedQhtailClient.normalizedBandPathSum_originSeed_sample : SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandPathSum
+    SquareIce.FiniteOrbitExample.actualBand (SquareIce.FiniteOrbitExample.sampleEnv (0, 1))
+    SquareIce.Analysis.CumulativeNormalizedQhtailClient.originSeedPath =
+  SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement
+    SquareIce.FiniteOrbitExample.actualBand SquareIce.FiniteOrbitExample.seed
+    (SquareIce.FiniteOrbitExample.sampleEnv (0, 1))
+'SquareIce.Analysis.CumulativeNormalizedQhtailClient.normalizedBandPathSum_originSeed_sample_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedQhtailClient.normalizedBandPathSum_originSeed_sample_ne_zero : SquareIce.Analysis.CumulativeNormalizedQhtail.normalizedBandPathSum
+    SquareIce.FiniteOrbitExample.actualBand (SquareIce.FiniteOrbitExample.sampleEnv (0, 1))
+    SquareIce.Analysis.CumulativeNormalizedQhtailClient.originSeedPath ≠
+  0

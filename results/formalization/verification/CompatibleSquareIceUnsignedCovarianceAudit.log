@@ -1,0 +1,212 @@
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel : ℝ →
+  ℝ →
+    (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) →
+      {ω : SquareIce.Environment} →
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω →
+          SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → ℝ
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.expect_conditionalNormalizedBand_mul_eq_unsignedCrossKernel : ∀
+  (t u : ℝ) (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (x y : SquareIce.InfiniteVolume.Lattice),
+  (Finset.univ.expect fun ε =>
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t s hgood x ε *
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand u s hgood y ε) =
+    SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel t u s hgood x y
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.expect_conditionalNormalizedBand_mul_eq_unsignedCrossKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel_self_nonneg : ∀ (t : ℝ)
+  (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  0 ≤ SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel t t s hgood x x
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel_self_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel_dyadic_eq_zero_of_ne : ∀ {m n : ℕ},
+  m ≠ n →
+    ∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+      (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+      (x y : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel
+          (SquareIce.ComponentBandBridge.dyadicScale m) (SquareIce.ComponentBandBridge.dyadicScale n) s hgood x y =
+        0
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel_dyadic_eq_zero_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → ℕ → SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.ae_originalUnsignedCrossKernel_self_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+  ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+    0 ≤ SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel D hfinite n n x x ω
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.ae_originalUnsignedCrossKernel_self_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.integral_originalCrossMoment_eq_unsignedCrossKernel : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (m n : ℕ) (x y : SquareIce.InfiniteVolume.Lattice),
+      ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) x ω *
+            SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) y ω ∂D.π =
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel D hfinite m n x y
+            ω ∂D.π
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.integral_originalCrossMoment_eq_unsignedCrossKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.integral_originalSecondMoment_eq_unsignedCrossKernel : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (n : ℕ) (x : SquareIce.InfiniteVolume.Lattice),
+      ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) x ω ^
+            2 ∂D.π =
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel D hfinite n n x x
+            ω ∂D.π
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.integral_originalSecondMoment_eq_unsignedCrossKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.integral_originalCrossMoment_of_ne_of_unsignedKernel : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {m n : ℕ},
+      m ≠ n →
+        ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+          ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) x ω *
+                SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) y ω ∂D.π =
+            0
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.integral_originalCrossMoment_of_ne_of_unsignedKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel_eq_single : ∀ (t u : ℝ)
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (x y : SquareIce.InfiniteVolume.Lattice) {i : SquareIce.ComponentBandBridge.OddFaceIndex},
+  i ∈ s →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt t i x ω →
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt u i y ω →
+        (∀ j ∈ s, j ≠ i → ¬SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt t j x ω) →
+          (∀ j ∈ s, j ≠ i → ¬SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt u j y ω) →
+            SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel t u s hgood x y =
+              SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand i x ω *
+                SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand i y ω
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel_eq_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.balancedPlane_simultaneous_unsignedCovariance : ∀
+  (P : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (A :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      P.model.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface P.model A),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface P.model A →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput P.model →
+      ∀ {scale : ℝ} (X : SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries),
+        SquareIce.ComponentBandBridge.AEActualBandData.DKKLMFullPlaneInterface X →
+          ∀ (m n : ℕ) (x y : SquareIce.InfiniteVolume.Lattice),
+            ∫ (ω : SquareIce.Environment),
+                  SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand P.model ⋯ m) x ω *
+                    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand P.model ⋯ n) y ω ∂P.model.π =
+                ∫ (ω : SquareIce.Environment),
+                  SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel P.model ⋯ m
+                    n x y ω ∂P.model.π ∧
+              (∀ᵐ (ω : SquareIce.Environment) ∂P.model.π,
+                  (∀ {u v : SquareIce.InfiniteVolume.Lattice}
+                      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v),
+                      Filter.Tendsto
+                        (fun N => SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum N ω p)
+                        Filter.atTop (nhds ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u))) ∧
+                    ∃ (hf : (SquareIce.TorusLimit.actualSaturatedBandData P.model A hradius scale).AllFiniteAt ω) (N :
+                      SquareIce.Components.DKKLMInput (X.geometry hf)),
+                      SquareIce.Components.PlanarSupportInput (X.geometry hf) ∧
+                        ∀ (z : SquareIce.InfiniteVolume.Lattice), X.SameScaleAlternationAt hf N z) ∧
+                ∃ Cp,
+                  0 < Cp ∧
+                    ∀ (z : SquareIce.InfiniteVolume.Lattice) (j : ℕ),
+                      ∫ (ω : SquareIce.Environment),
+                          SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) z j ∂P.model.π ≤
+                        Cp
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.balancedPlane_simultaneous_unsignedCovariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex : SquareIce.ComponentBandBridge.OddFaceIndex
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_goodSeeds_singleton : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+  {SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex}
+  (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_goodSeeds_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_radiusActive_zero : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt
+  (SquareIce.ComponentBandBridge.dyadicScale 0)
+  SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex SquareIce.FiniteOrbitExample.seed
+  (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_radiusActive_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_unsignedNormalizedSummand_ne_zero : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand
+    SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex SquareIce.FiniteOrbitExample.seed
+    (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) ≠
+  0
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_unsignedNormalizedSummand_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_unsignedCrossKernel_singleton : SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel
+    (SquareIce.ComponentBandBridge.dyadicScale 0) (SquareIce.ComponentBandBridge.dyadicScale 0)
+    {SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex}
+    SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_goodSeeds_singleton
+    SquareIce.FiniteOrbitExample.seed SquareIce.FiniteOrbitExample.seed =
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand
+      SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex SquareIce.FiniteOrbitExample.seed
+      (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) ^
+    2
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_unsignedCrossKernel_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_unsignedCrossKernel_singleton_pos : 0 <
+  SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.unsignedCrossKernel
+    (SquareIce.ComponentBandBridge.dyadicScale 0) (SquareIce.ComponentBandBridge.dyadicScale 0)
+    {SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodUnsignedIndex}
+    SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_goodSeeds_singleton
+    SquareIce.FiniteOrbitExample.seed SquareIce.FiniteOrbitExample.seed
+'SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.goodOrbitSample_unsignedCrossKernel_singleton_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

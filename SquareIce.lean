@@ -1071,3 +1071,39 @@ import SquareIce.Components.ComponentConditionalOrthogonality
 import SquareIce.Components.CompatibleSquareIceGeometry
 import SquareIce.Components.CompatibleSquareIceSignCovariance
 import SquareIce.Components.CompatibleSquareIceGeometryClient
+
+-- O1: E3 orthogonality / cumulative additivity and unsigned covariance (m5/d1, m6/d2).
+import SquareIce.Analysis.CumulativePhysicalOrthogonality
+import SquareIce.Analysis.CumulativePhysicalOrthogonalityClient
+import SquareIce.Components.CompatibleSquareIceUnsignedCovariance
+import SquareIce.Components.CompatibleSquareIceUnsignedCovarianceClient
+
+-- O1 accepted: same-scale component moments and actual crossing-arm tails (m4/d5, m3/d3).
+import SquareIce.Components.PhysicalComponentConditionalMoments
+import SquareIce.Components.PhysicalComponentConditionalMomentsClient
+import SquareIce.Components.ActualCrossingArmIncrementTail
+import SquareIce.Components.ActualCrossingArmIncrementTailClient
+
+-- O1 accepted: literal positive-circuit measurability and radius transport (m1/d4).
+import SquareIce.Components.ActualPositiveCircuitRadius
+import SquareIce.Components.ActualPositiveCircuitRadiusClient
+
+-- O1 accepted: exact dyadic shell generation of the literal normalized height (m2/d6).
+import SquareIce.Analysis.CumulativeNormalizedQhtail
+import SquareIce.Analysis.CumulativeNormalizedQhtailClient
+
+-- O1 follow-on: exact second-moment decomposition and corrected-mass comparison (m2/d4).
+import SquareIce.Analysis.CumulativeQhtailCorrectedMass
+import SquareIce.Analysis.CumulativeQhtailCorrectedMassClient
+
+-- O1 follow-on: covariance range and finite-period zero-atom calculation (m3/d2).
+import SquareIce.Analysis.CumulativePhysicalCovarianceRange
+import SquareIce.Analysis.CumulativePhysicalCovarianceRangeClient
+
+-- O1 follow-on: two-orientation circuits and the quiet-cover boundary (m4/d3).
+import SquareIce.Components.ActualProtectiveCircuitOrientation
+import SquareIce.Components.ActualProtectiveCircuitOrientationClient
+
+-- O1 follow-on: native source-energy dictionary and logarithmic original second moment (m1/d1).
+import SquareIce.Components.ActualNormalizedSourceEnergy
+import SquareIce.Components.ActualNormalizedSourceEnergyClient

@@ -14,11 +14,11 @@ stronger external theorem. **Not proved at all** means that no consequential
 portion of the cited result has been established locally; surrounding APIs do
 not change that status.
 
-The current verified O1-plus-Wave-100 scope has 1,056 modules and 734
-registered audits. Status below still refers to the exact external clause
-and its intended application, not to whether a useful conditional transport
-or bounded fragment has been integrated. The complete current gate is
-`BUILD_1056.log` plus `verification/run-1056.log`.
+The current verified native-O1 scope has 1,076 modules and 744 registered
+audits. Status below still refers to the exact external clause and its intended
+application, not to whether a useful conditional transport or bounded fragment
+has been integrated. The complete current gate is `BUILD_1076.log` plus
+`verification/run-1076.log`.
 
 ## DKKLM — full-plane law, geometry, signs and arms
 
@@ -28,8 +28,8 @@ or bounded fragment has been integrated. The complete current gate is
 | Definitions 14.4–14.5 and Theorem 17.1(i): bounded complementary components almost surely | **Partial proved** | Literal `FiniteComponentAt`, zero-on-infinite potentials, and the simultaneous marked countable intersection `AllFiniteAt` exist. There is a proved implication `radius-tail ⇒ a.e. finiteness` and moment gates from that tail. The actual component-finiteness/tail statement at the cited model is not discharged by these definitions and implications. |
 | Theorem 17.1(ii), Lemma 14.7 and Lemma 18.7(iii): conditional independent symmetric signs and identification of the pinned arrow marginal | **Partial proved** | Exact real sign marginals and finite wired/profile fibres with free-component fair-sign calculations exist; there is also a generic projective fair-sign law. None is yet the actual full-plane DKKLM conditional sign law, including the pinning and selected-field conditioning. |
 | Definition 20.1 and Lemma 20.4(iv): nested external boundaries and alternating selected signs | **Partial proved** | `NestedTent`/`CircuitGeometry` and finite component/reconstruction geometry are available. The required full-plane nesting/selected-sign alternation statement has not been proved. |
-| Lemma 19.1 and Theorem 19.7: rectangle-crossing and quadratic alternating-arm tails, and the derived per-seed radius tail | **Partial proved** | Pivotal/wired-arm and radius/moment machinery and finite specializations exist, and `ActualCylinderRadiusMoments` proves consequences conditional on the tail. The actual uniform crossing/arm exponents or the literal per-seed DKKLM radius tail have not been proved. |
-| Corollary 16.6 and Theorem 17.1(vi): selected-spin circuits with uniformly positive probability | **Partial proved** | Finite wired/rooted/circuit constructions and residual/arm estimates exist. The full selected-circuit positive-probability statement for the intended full-plane law is missing. |
+| Lemma 19.1 and Theorem 19.7: rectangle-crossing and quadratic alternating-arm tails, and the derived per-seed radius tail | **Partial proved** | Pivotal/wired-arm and radius/moment machinery and finite specializations exist, and `ActualCylinderRadiusMoments` proves consequences conditional on the tail. `ActualCrossingArmIncrementTail` converts the explicit crossing law and `ActualRadiusCircuitInterface` into genuine fourth estimates, protective-failure bounds and shell second-moment summability whenever $\beta>10$. Those do not prove the published crossing/arm exponent, its polynomial tail at the intended model, or discharge the geometric interfaces. |
+| Corollary 16.6 and Theorem 17.1(vi): selected-spin circuits with uniformly positive probability | **Partial proved** | Finite wired/rooted/circuit constructions and residual/arm estimates exist. `ActualPositiveCircuitRadius` and `ActualProtectiveCircuitOrientation` prove literal positive/two-orientation cylinder measurability, inner-circuit radius control and their $1-p$ failure/radius consequences under the explicit `ActualUniformPositiveCircuitInput`. The positive finite-circuit probability on the intended full-plane law, phase-conditional protective exponent and local reconstruction remain missing; reversal does not interchange circuit signs. |
 
 No irrelevant global DKKLM GFF theorem outside the required square-ice
 specialization is asserted as an extra external dependency.
@@ -512,3 +512,14 @@ and its moment/covariation/small-mass estimates retain the stated physical
 statistical assumptions. None of those fragments changes any external clause
 to full proved. Literal `qip`, conditional QIP and `MainMomentStatement`
 remain unproved.
+
+The current native O1 follow-up (`BUILD_1076.log` and
+`verification/run-1076.log`) supplies finite spectral additivity, grouped
+class/source-energy and normalized second-moment identities, an actual
+Parseval/height-generation layer, and bounded circuit/radius consequences.
+These are supplied with the same explicit physical-component E3 and
+radius/crossing premises, plus a named base-mass, gradient and periodic
+resolution where needed. The full `qadd` energy bound, final `qhcomp`, actual
+pinned full-plane sign law, and protective conditional-phase probability
+theorem remain outside that accepted scope; all statuses above therefore stay
+unchanged.

@@ -10,20 +10,20 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified scope: **1,056 local modules / 734 registered audits / 985
-aggregate imports / 1,248 artifacts**. The complete combined scan uses only
+Current verified scope: **1,076 local modules / 744 registered audits / 1,005
+aggregate imports / 1,268 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. The completed cache-assisted
-gate is `BUILD_1056.log` plus `verification/run-1056.log`, with exact metrics
-in `verification/o1-targeted-pass.json`. This does not prove either principal
+gate is `BUILD_1076.log` plus `verification/run-1076.log`, with exact metrics
+in `verification/o1-followup-pass.json`. This does not prove either principal
 target or complete O1. Accepted fragments and a solved wave board must never
 be counted as proof of the full paper.
 
-The current conditional O1-plus-Wave-100 integration has 22 new modules, 11
-direct audits and 317 public declarations. Four Wave 100 packages and three
-O1 packages were accepted; four O1 packages D/F/G/H were independently
-coordinator-reviewed late artifacts, not board acceptances. Their exact
-scopes and exclusions are in `verification/o1-targeted-pass.json` and the
-current integration record in `DEPENDENCIES.md`.
+After the earlier 1,056-module checkpoint, six initial O1 directions and four
+follow-up directions were independently replayed, accepted and integrated:
+20 new modules, 10 independent root audits and 156 public declarations. All
+ten are board acceptances at their bounded mathematical scopes, not promotions
+of abandoned/incomplete clients. Exact composition and exclusions from earlier
+stages are in `verification/o1-followup-pass.json` and `DEPENDENCIES.md`.
 
 Read this file together with:
 
@@ -216,6 +216,26 @@ covariance zero from the explicit `E3PhysicalComponentSignInput`.
 `ComponentNormalizedProtectiveTail` and the compatible-model package assemble
 bounded protective-tail and cumulative consequences without discharging their
 statistical input hypotheses. These conditional transports do not complete O1.
+
+The accepted follow-up adds `CumulativePhysicalOrthogonality` for translated
+and modal orthogonality/finite spectral additivity and
+`CumulativeNormalizedQhtail` for actual shell-generation in $L^2$. Its
+Parseval successor `CumulativeQhtailCorrectedMass` derives
+$\int(h(x)-h(0))^2=\sum_j\mathbb E\Delta_j^2$ and retains the error
+$K+2T+4Z$. `ActualCrossingArmIncrementTail` supplies summable actual shell
+second moments when its supplied crossing-arm exponent exceeds ten.
+`PhysicalComponentConditionalMoments` and
+`CompatibleSquareIceUnsignedCovariance` preserve coherent physical-component
+signs, including duplicate marks. `ActualNormalizedSourceEnergy` identifies
+that grouped moment with rooted shell energy, so native band $j+2$ maps to
+source $S_{j+1}$ and gives a logarithmic original normalized second-moment
+bound. `CumulativePhysicalCovarianceRange` gives the finite covariance range
+and proves that a nonzero level-$0$ observable has nonzero finite-period zero
+atom. `ActualPositiveCircuitRadius` and
+`ActualProtectiveCircuitOrientation` supply measurable opposite-orientation
+circuits and bounded-radius probabilities, but not the conditional protective
+power tail or `ShellConstantAt` inclusion. These are real native steps, not
+full `qadd`, `qhcomp`, pinned E3 or principal-target completion.
 
 Missing objectives:
 
