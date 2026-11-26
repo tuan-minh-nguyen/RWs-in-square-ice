@@ -612,3 +612,31 @@ two-torus density is $3/5$ and the complement is retained, not silently
 identified with one. The finite singleton orbit is moreover not reversal
 preserving, so it is not a proxy for the intended full-plane law. Conditional
 QIP, literal `qip`, `MainMomentStatement` and `thm:main` remain unproved.
+
+## Wave 94 boundary update
+
+The remaining projected current/unfinished correction now has an exact signed
+kernel cancellation. On every real-time count stratum its expected magnitude
+matches the remaining-current occupation with the opposite sign, so
+`jointNaturalCurrentResidueProjection` is AE zero at all deterministic times,
+including separately proved zero initialization. Hence its projections form a
+martingale, and under `R,hnull` the literal corrected diagonal square minus
+physical occupation is a martingale. This is genuine new native compensation.
+
+It is **not** an assertion that the physical current/unfinished residual is
+zero or common-negligible along paths. Nor is it a null-completion or general
+prefix-reconstruction theorem: the explicit nonconstant diagonal-arrow
+counterexample rules out that generic strict-prefix route. No common all-time
+conditional-expectation representative or normalized limit is implied.
+
+The mixed Hermitian dictionary retains all self/cross products and its
+completed-holding residual. It does not automatically extend the diagonal
+cancellation into a planar covariance limit. Balanced/density refinement is
+real but may return `p=0`; there is still no positive floor, full-sequence
+convergence or DKKLM/Gibbs identification. Complement winding remains necessary.
+
+Current-field constant-stream primal degeneracy and sextic thresholds leave the
+actual changing-field statistic unequivocally open. The new unit-radius exit
+probability and exact raw relative-path kernel are accurate special cases, not
+larger-radius corrector localization or tightness. Literal `qip`, conditional
+QIP and the corollary `thm:main` / `MainMomentStatement` remain unproved.

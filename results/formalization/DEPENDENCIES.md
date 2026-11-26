@@ -1200,3 +1200,55 @@ native work-order guide is `ACCELERATION_PLAYBOOK.md`. Actual changing-cell
 statistics, physical small-mass logarithms, normalized natural brackets,
 conditional Gibbs/sign/radius convergence, corrector maximum and escape law,
 Whitt/FCLT/tightness and both literal principal targets remain open.
+
+**Status correction after Wave 94.** Six accepted `smwwnq029` bounded
+submissions are integrated, together with two independently reviewed late
+artifacts B and C (neither was accepted by the board). The root is now
+**960 modules / 683 audits / 889 aggregate imports / 1,152 artifacts**.
+Exactly **136 new public declarations** have direct and aggregate probes:
+Exactly 272 permitted axiom groups, giving **13,093** total, with **2,260**
+unique integrated probes and **45 unique axiom-free declarations** (none new).
+The submission baseline is [`WAVE94.md`](WAVE94.md); the machine record is
+`verification/wave94-targeted-pass.json`.
+
+The common balanced/zero-winding/density refinement is real, but only gives a
+density `p∈[0,1]` and gap-preserving charged/complement limits—not positivity
+`p>0`, full convergence or DKKLM/Gibbs identification. Lost single-axis prefix
+information has a genuine nonconstant diagonal-arrow counterexample, not a
+straw zero observable. Whole raw relative futures now have exact history-
+dependent full-path kernel disintegrations on count strata, with zero-count
+initial law and an exact first unit spatial jump. Literal sextic fourth-jump
+tails have a `k≥2` summable estimate and exact `k=1` harmonic obstruction,
+conditional on still-missing native cell/radius statistics. Constant face
+fields force zero Dirichlet/primal budgets, requiring a zero-budget comparison;
+their common-scale omitted forcing is retained and finite-orbit coarse/tiled
+gap is exactly 3. Unit-radius exit has exact quenched probability `1−exp(−2t)`
+(and probability one on its full-horizon event), not a large-radius bound.
+
+Important O5 advance: the signed complete unfinished self/cross residue has
+conditional mean negative enough to cancel remaining-current occupation. The
+joint natural current-residue projection is AE zero at every deterministic
+time, so its projections form a martingale, and the squared increment minus a
+strongly adapted occupation version has zero conditional mean. With `R,hnull`
+this proves an actual occupation-only diagonal compensated square. **This is
+not the statement that the physical residual is zero.** It is separate AE
+conditional-mean cancellation at each time; common negligible residuals,
+cadlag versions, actual `R,hnull`, normalized mixed covariation and the limit
+remain open. The genuine Hermitian occupation/product dictionary retains the
+mixed self/cross products and completed-holding residual, not erasing them.
+
+Late C required a coordinator mechanical private untop helper and interval
+associativity repair; its original preserved source and failed elaboration
+log remain distinct. No public statement was weakened. The complete root
+build passed 960 modules, but initial aggregate wrapper generation omitted
+`#print axioms`; that format error is preserved in
+`verification/run-960-audit-generation-failed.log`, corrected, and the whole
+683-audit gate passed. All new fields/hidden residual terms remain visible.
+
+The requested presentation now makes QIP primary and `thm:main` its corollary
+in the root README. Third-party licences for recycled SquareIce code are all
+consolidated into one `SquareIce/THIRD_PARTY_NOTICES.md`, with all seven
+original texts preserved verbatim and a special Atlas-use notice kept; seven
+redundant original notice files were removed after verification. Principal
+QIP, conditional QIP, `thm:main` / `MainMomentStatement`, normalized planar
+covariation, full response and tightness remain unproved.

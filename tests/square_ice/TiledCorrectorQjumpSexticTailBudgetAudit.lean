@@ -1,0 +1,64 @@
+import SquareIce.Probability.TiledCorrectorQjumpSexticTailBudget
+import SquareIce.Probability.TiledCorrectorQjumpSexticTailBudgetClient
+
+set_option pp.universes true
+
+#check @SquareIce.FullPlaneWalk.paperQjumpSexticScaleTerm_le_pseries
+#print axioms SquareIce.FullPlaneWalk.paperQjumpSexticScaleTerm_le_pseries
+
+#check @SquareIce.FullPlaneWalk.summable_and_tsum_paperQjumpSexticScaleTerm_tail_le
+#print axioms SquareIce.FullPlaneWalk.summable_and_tsum_paperQjumpSexticScaleTerm_tail_le
+
+#check @SquareIce.FullPlaneWalk.dyadicChangingFieldError_le_sexticScale
+#print axioms SquareIce.FullPlaneWalk.dyadicChangingFieldError_le_sexticScale
+
+#check @SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_tail_le_sexticScale
+#print axioms SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_tail_le_sexticScale
+
+#check @SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_le_sexticScale_pi_sq
+#print axioms SquareIce.FullPlaneWalk.summable_and_tsum_dyadicChangingFieldError_le_sexticScale_pi_sq
+
+#check @SquareIce.FullPlaneWalk.saturatedSexticRadius
+#print axioms SquareIce.FullPlaneWalk.saturatedSexticRadius
+
+#check @SquareIce.FullPlaneWalk.saturatedSexticAmplitude
+#print axioms SquareIce.FullPlaneWalk.saturatedSexticAmplitude
+
+#check @SquareIce.FullPlaneWalk.saturatedSexticAmplitude_pos
+#print axioms SquareIce.FullPlaneWalk.saturatedSexticAmplitude_pos
+
+#check @SquareIce.FullPlaneWalk.saturatedSexticAmplitude_sq
+#print axioms SquareIce.FullPlaneWalk.saturatedSexticAmplitude_sq
+
+#check @SquareIce.FullPlaneWalk.saturatedSexticRadius_decay_k_one
+#print axioms SquareIce.FullPlaneWalk.saturatedSexticRadius_decay_k_one
+
+#check @SquareIce.FullPlaneWalk.saturatedSexticAmplitude_growth
+#print axioms SquareIce.FullPlaneWalk.saturatedSexticAmplitude_growth
+
+#check @SquareIce.FullPlaneWalk.saturatedSexticScaleTerm_eq_harmonic
+#print axioms SquareIce.FullPlaneWalk.saturatedSexticScaleTerm_eq_harmonic
+
+#check @SquareIce.FullPlaneWalk.not_summable_saturatedSexticScaleTerm
+#print axioms SquareIce.FullPlaneWalk.not_summable_saturatedSexticScaleTerm
+
+#check @SquareIce.FullPlaneWalk.saturatedSextic_k_one_counterexample
+#print axioms SquareIce.FullPlaneWalk.saturatedSextic_k_one_counterexample
+
+#check @SquareIce.FullPlaneWalk.summableSexticRadius
+#print axioms SquareIce.FullPlaneWalk.summableSexticRadius
+
+#check @SquareIce.FullPlaneWalk.summableSexticRadius_decay_k_two
+#print axioms SquareIce.FullPlaneWalk.summableSexticRadius_decay_k_two
+
+#check @SquareIce.FullPlaneWalk.summableSexticScaleTerm_eq_inv_cube
+#print axioms SquareIce.FullPlaneWalk.summableSexticScaleTerm_eq_inv_cube
+
+#check @SquareIce.FullPlaneWalk.summable_and_tsum_summableSexticScaleTerm_le_pi_sq
+#print axioms SquareIce.FullPlaneWalk.summable_and_tsum_summableSexticScaleTerm_le_pi_sq
+
+#check @SquareIce.FullPlaneWalk.saturatedSexticScaleTerm_one_client
+#print axioms SquareIce.FullPlaneWalk.saturatedSexticScaleTerm_one_client
+
+#check @SquareIce.FullPlaneWalk.saturatedSexticScaleTerm_two_client
+#print axioms SquareIce.FullPlaneWalk.saturatedSexticScaleTerm_two_client

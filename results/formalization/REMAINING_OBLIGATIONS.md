@@ -10,8 +10,8 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **945 local modules / 675 registered audits / 874
-aggregate imports / 1,137 artifacts**. The complete combined scan uses only
+Current verified root: **960 local modules / 683 registered audits / 889
+aggregate imports / 1,152 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
@@ -21,6 +21,10 @@ Read this file together with:
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
+- `WAVE94.md`, six accepted bounded native mechanisms and two independently
+  reviewed late artifacts, including complete projected-current cancellation
+  and the mixed Hermitian occupation dictionary; abandoned B/C are not
+  retroactively counted as board acceptances;
 - `WAVE93.md`, six accepted native physical/interface mechanisms and two
   independently reviewed late artifacts; D and E are not retroactively counted
   as accepted directions;

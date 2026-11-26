@@ -1,5 +1,11 @@
 # Public upstream sources and reuse ledger
 
+**Current single-file notice location:** all complete third-party licences and
+notices for recycled `SquareIce/` code are consolidated in
+[`SquareIce/THIRD_PARTY_NOTICES.md`](../../SquareIce/THIRD_PARTY_NOTICES.md).
+Older records below that name per-package files refer to the former package
+layout; every complete notice was preserved verbatim in that one file.
+
 The user supplied three public repositories for proof reuse. They were fetched
 read-only into `.scratch/upstream/` for exact source inspection. Their upstream
 repositories were not changed.

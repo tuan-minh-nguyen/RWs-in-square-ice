@@ -921,3 +921,22 @@ import SquareIce.Probability.RawSpatialEscapeTopology
 import SquareIce.Probability.RawSpatialEscapeTopologyClient
 import SquareIce.TorusLimit.BalancedCenteredDensityComparison
 import SquareIce.TorusLimit.BalancedCenteredDensityComparisonClient
+
+-- Wave 94 accepted directions D, A, H, G, F and E.
+import SquareIce.TorusLimit.BalancedCommonCluster
+import SquareIce.TorusLimit.BalancedCommonClusterClient
+import SquareIce.Probability.CorrectedNaturalPrefixLoss
+import SquareIce.Probability.CorrectedNaturalPrefixLossClient
+import SquareIce.Probability.QuenchedRawRelativeFuture
+import SquareIce.Probability.QuenchedRawRelativeFutureClient
+import SquareIce.Probability.TiledCorrectorQjumpSexticTailBudget
+import SquareIce.Probability.TiledCorrectorQjumpSexticTailBudgetClient
+import SquareIce.Analysis.ConstantStreamCommonScale
+import SquareIce.Analysis.ConstantStreamCommonScaleClient
+import SquareIce.Probability.RawFiniteExitProbability
+import SquareIce.Probability.RawFiniteExitProbabilityClient
+
+-- Wave 94 independently reviewed and coordinator-repaired artifacts B, C; not board acceptances.
+import SquareIce.Probability.CorrectedNaturalProjectedCurrentMartingale
+import SquareIce.Probability.CorrectedNaturalProjectedCurrentMartingaleClient
+import SquareIce.Probability.CorrectedNaturalNormalizedGridHermitian

@@ -739,6 +739,14 @@ AUDITS = [
     "ConstantStreamCoarseResponseAudit.lean",
     "RawSpatialEscapeTopologyAudit.lean",
     "BalancedCenteredDensityComparisonAudit.lean",
+    "BalancedCommonClusterAudit.lean",
+    "CorrectedNaturalPrefixLossAudit.lean",
+    "QuenchedRawRelativeFutureAudit.lean",
+    "TiledCorrectorQjumpSexticTailBudgetAudit.lean",
+    "ConstantStreamCommonScaleAudit.lean",
+    "RawFiniteExitProbabilityAudit.lean",
+    "CorrectedNaturalProjectedCurrentMartingaleAudit.lean",
+    "CorrectedNaturalNormalizedGridHermitianAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

@@ -18,7 +18,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current scope after Wave 93 has 945 modules and 675 registered audits. Status
+The current scope after Wave 94 has 960 modules and 683 registered audits. Status
 below still refers to the exact external clause and its intended application,
 not to whether a useful bounded fragment has been integrated.
 
@@ -377,3 +377,24 @@ Whole-past/future independence is proved only for the canonical rate-two
 clock at a deterministic split. No corresponding spatial/skeleton law was
 introduced. No cited external theorem clause changes to proved by the
 Wave 93 integrations, and conditional QIP remains open.
+
+## Wave 94 external-input boundary
+
+Sequential weak-measure compactness supplies a shared balanced,
+both-zero-winding and density subsequence, with charged and full complementary
+integral limits and genuinely centred height-moment corollaries. It does not
+show positivity of the limiting density or convergence of the full sequence,
+so it cannot replace DKKLM/Gibbs identification or the required density floor.
+A respective upper moment estimate still needs the complete complementary
+winding term rather than only the charged sector.
+
+The fixed-orbit singleton sign client and the new finite/orbit/coarse responses
+remain model-specific evidence, not the intended full-plane law. A nonconstant
+local arrow counterexample to strict-prefix reconstruction shows which
+prefix information is genuinely missing; it is *not* a universal obstruction
+to joint or AE variants. Clock/raw future disintegration, signed kernel
+residue cancellation, unit-exit probabilities and sextic radius tails are
+native mechanisms and do not justify any global DKKLM, DCHLRR, Whitt or
+Ray–Spinka input as proved. No extra hypothesis or generic Gaussian/Wick model
+is introduced by these modules. Literal `qip`, conditional QIP and the
+moment-corollary remain unproved.

@@ -3,8 +3,8 @@ Port notice (2026): adapted for SquareIce from Lattice-Probability,
 `LatticeProb/Analysis/OperatorSemigroup.lean`, upstream commit
 0b6994229ccf31047ae7b654ecbec59496594700.  The upstream repository is
 Copyright 2026 Ahmed Bou-Rabee and includes software developed at Anthropic,
-PBC.  It is distributed under Apache License 2.0; see `license/Apache-2.0.txt`
-and `license/UPSTREAM-NOTICE.txt` beside this port.
+PBC.  It is distributed under Apache License 2.0. The complete upstream licence and
+NOTICE are reproduced in SquareIce/THIRD_PARTY_NOTICES.md.
 
 Changes in this file: the namespace is now `SquareIce.Analysis`, this
 attribution notice was added, and the documentation was adjusted for the port.

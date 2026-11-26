@@ -12,8 +12,8 @@ The execution companion [ACCELERATION_PLAYBOOK.md](ACCELERATION_PLAYBOOK.md)
 records the next native mechanisms, completed Wave 93 substitutions, proof
 packet layouts and root-gate rules in substantially more detail.
 
-The current verified native scope is **945 modules / 675 audits / 874 aggregate
-imports / 1,137 artifacts**, with only `propext`, `Classical.choice` and
+The current verified native scope is **960 modules / 683 audits / 889 aggregate
+imports / 1,152 artifacts**, with only `propext`, `Classical.choice` and
 `Quot.sound` in the complete audit. The principal moment target, literal `qip`
 and the proposed conditional `CitedExternalInputs → qip` remain open. A
 successful source reproduction or a research direction marked accepted is not

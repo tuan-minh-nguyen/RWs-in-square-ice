@@ -6,20 +6,22 @@ This is the execution companion to
 [PUBLIC_REUSE_PLAYBOOK.md](PUBLIC_REUSE_PLAYBOOK.md)
 and the immutable source index in
 [PUBLIC_REUSE_RECEIPTS.md](PUBLIC_REUSE_RECEIPTS.md).
+The requested five-wave GitHub reporting cadence and source-scout rule are in
+[FIVE_WAVE_CADENCE.md](FIVE_WAVE_CADENCE.md).
 It maps the **remaining native proof obligations** to concrete proof
 mechanisms, exact source versions, clients, and integration checks. It is not a
 list of GitHub projects whose advertised theorem names can simply be imported.
 
-Current verified root after Wave 93, based on
-`fc45b0e8c2104a2bd45a65abc51e43d18d9609c5`:
-**945 modules / 675 audits / 874 aggregate imports / 1,137 artifacts**,
-**2,124 integrated probes**, **12,821 permitted axiom groups**, and
-**45 unique axiom-free declarations**. The completed root gate is
-`BUILD_945.log` plus `verification/run-945.log`, with exact machine counts in
-`verification/wave93-targeted-pass.json`. Wave 93 contributes 169 new direct
-and 169 new aggregate probes; the three earlier arithmetic projections off by
-three are superseded by this measurement. These counts certify the integrated
-fragments. They do **not** measure proof completion.
+Current verified checkpoint: **Wave 94**, developed from commit
+`2015c5f52e07f54fc569500fc677aaa25eee7c57` together with independently
+reviewed late artifacts:
+**960 modules / 683 audits / 889 aggregate imports / 1,152 artifacts**,
+**2,260 unique integrated probes**, **13,093 permitted axiom groups** and
+**45 unique axiom-free declarations**. The complete gate is
+`BUILD_960.log` plus `verification/run-960.log`; machine-derived counts and
+preserved repair receipts are in `verification/wave94-targeted-pass.json`.
+Wave 94 contributes 136 direct and 136 aggregate probes. These are inclusive
+validation counts for fragments, not a measure of proof completion.
 
 The following are explicitly unproved and must not be inferred from any source
 package or closed-board status:
@@ -216,13 +218,21 @@ Pick one physical occupation candidate and prove:
    `condExp` correction, keeping all unfinished self/cross terms.
 
 Wave 93 proved the left-continuous-to-predictable theorem and the diagonal
-finite-grid identity under explicit `R,hnull`. The complete correction is
-still present, and the product compensation property is equivalent to the
-projected residue being a martingale. Before assigning this as new work, read
-`CorrectedNaturalNormalizedGridOccupation.lean`; do not reproduce those
-schemas. The next proof must discharge the actual reconstruction/null
-completion, establish that projected residue property or native negligibility,
-and extend the diagonal computation to the required planar random bracket.
+finite-grid identity under explicit `R,hnull`. Wave 94 subsequently discharges
+the projected-current residue almost surely at every deterministic time via
+signed kernel cancellation, giving its martingale projection and the diagonal
+occupation-only compensated square under those same explicit inputs.
+Read `CorrectedNaturalNormalizedGridOccupation` and
+`CorrectedNaturalProjectedCurrentMartingale`; do not repeat those proofs.
+
+This cancellation is **not** the assertion that the residual path is zero.
+`CorrectedNaturalPrefixLoss` is a real single-axis counterexample to generic
+strict-prefix reconstruction. The next proof must choose appropriate
+observations or a completed null-visible interface to discharge actual
+`R,hnull`, construct the common covariation representative, and retain the
+mixed Hermitian residual in `CorrectedNaturalNormalizedGridHermitian`
+instead of asserting off-diagonal cancellation. Normalized planar refinement
+and bracket convergence are still open.
 
 Then and only then attempt the full typeclass
 `CorrectedPredictableCovariationCondition` with one common measurable continuous
@@ -314,7 +324,7 @@ Always reread the selected whole proof body before any adaptation.
 | `HighContrastHomogenization`, `7a13dbcd8d6609264a713373f5c69ceeac870472`, Lean 4.35-rc2, Apache 2.0 | Actual coarse-matrix averaging, source/parent transport and centred cancellation | Harness coefficient expansion only after obtaining nonzero-stream coarse entries and covariance residuals. Upstream's unit range, coarse ellipticity, independent-product bounds, positive normalizer and appropriate centre/zero property are unproved in square ice; do not assert them. |
 | [`scottnarmstrong/elboim-sly`](https://github.com/scottnarmstrong/elboim-sly), `3191c5f9c55c0662ee0bc92b8c79ff27f22f7d46`, source Lean 4.35, Apache 2.0 | `ElboimSly.Paper.Heavy.Six.lean`: `greedy_separated` and `es6_six_of_blockprob` | Separate local finite-clique packing from countable global independence. Its real hypotheses are local blockwise bad probability and independence of separated events, not arbitrary clock increment independence. Re-elaborate pinning in the native finite model rather than carrying upstream OLeans. Do not use it as a substitute for spatial correctors. |
 | [`TauCetiProject/TauCeti`](https://github.com/TauCetiProject/TauCeti), selected PR36784 revision `85cb88f567651e41d29f2ac3100d1b3d7ed92b58`, Apache 2.0 | `TauCeti/Probability/Martingale/ContinuousStopping.lean`, optional sampling and dyadic-ceiling convergence; different later Lean series than the project | Re-use CE-UI, raw-filtration right-continuity and set-integral identification. The actual theorem uses **strong progressivity plus almost-sure right-continuity**; an AE path restriction alone does not build a progressive modification. Its PR/closed status is provenance only, not proof admission. |
-| [`cgarryZA/LevyStochCalc`](https://github.com/cgarryZA/LevyStochCalc), `59d2f3a8da3b6bb807e595b26721177099622dc3`, Lean 4.32, Apache 2.0 | `Martingale/RightCont.lean`, `Martingale/SquareCompensator.lean`; Brownian/Poisson-region support files as needed | Useful for conditional increment square based on past-event set-integrals and a right-L1 filtration change. No new actual compensator or raw clock independence is thereby supplied; issuance of that object remains native work. |
+| [`cgarryZA/LevyStochCalc`](https://github.com/cgarryZA/LevyStochCalc), `59d2f3a8da3b6bb807e595b26721177099622dc3`, Lean 4.32, Apache 2.0 | `LevyStochCalc/Martingale/RightCont.lean`, `LevyStochCalc/Martingale/SquareCompensator.lean`; Brownian/Poisson-region support files as needed | Useful for conditional increment square based on past-event set-integrals and a right-L1 filtration change. No new actual compensator or raw clock independence is thereby supplied; issuance of that object remains native work. |
 | [`Cimino10/FejerProject`](https://github.com/Cimino10/FejerProject), `339e782c23aa9e831d11036d601e945fed5e18f8`, Lean 4.34-rc2, Apache 2.0 | `FejerProject/Fejer.lean`, which has an independently successful native probe here | Use exact normalized nonnegative Fejér means, exact mass-one/off-origin decomposition and a $C^2$ one-periodic second-derivative coefficient bound. Then replace desired estimates by a raw-action norm-closure operator approximation. Does nothing for a discontinuous singular sawtooth, let alone augmented-action CCW. |
 | [`TauCetiProject/TauCeti`](https://github.com/TauCetiProject/TauCeti), `781a1ed67b94206acb2f2305182fcfc924b33493`, Lean 4.37-rc1, Apache 2.0 | Exact continuous-torus Fourier-diagonal/multiplier results/actions relevant to an orthogonal-basis multiplier norm | Choose this route for the **one-dimensional Wiener theorem**, beginning with the actual diagonal operator norm; do not apply continuous Euclidean Mikhlin conditions to the raw augmented square-ice action. Corresponding higher-dimensional augmented CCW remains unproved. |
 | [`zijie123123/PottsDiscontinuity-lean`](https://github.com/zijie123123/PottsDiscontinuity-lean), `435fb57856860eda7a65c8fec9e5fb29eff2b46b`, Lean 4.35-rc3, Apache 2.0 | `SixVertex/Defs.lean`, directly probeable definitions | Build only an `IceEnvironment`/`IceRule`, finite torus and winding dictionary. A vertical half-filling is horizontal zero winding; balancedness and both-zero-winding are separately derived. Perron support/exploration pieces do not imply DKKLM-balanced limits or component signs. |

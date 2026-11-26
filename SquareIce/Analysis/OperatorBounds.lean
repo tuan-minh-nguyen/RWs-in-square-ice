@@ -1,7 +1,8 @@
 /-
 Quantitative extensions of the SquareIce bounded-generator Laplace resolvent API.
 Original additions in this file are distributed under Apache License 2.0; see
-`license/Apache-2.0.txt`.
+`LICENSE` in the project root. Recycled upstream notice details are retained
+in SquareIce/THIRD_PARTY_NOTICES.md.
 -/
 import SquareIce.Analysis.OperatorSemigroup
 
