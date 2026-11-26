@@ -1,8 +1,9 @@
 # Square-ice formalization
 
 Source paper: `attachments/autoformalise-the-lean-code-rnuv/main.tex`.
-Initial target: exact `thm:main` (both the Laplace and time second-moment bounds).
-The stronger quenched invariance principle `qip` is a separate later target.
+Targets: the exact `thm:main` moment statement (both Laplace and time bounds)
+and its stronger parent, the quenched invariance principle `qip`. Both remain
+unproved.
 
 ## Trust boundary
 
@@ -156,33 +157,21 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1018 Lean files** and all
-**715 registered audits**, with **2,928 unique integrated probes**,
-**14,421 permitted axiom groups** and **49 axiom-free declarations in the run**.
+The latest **completed global pipeline** checked **1034 Lean files** and all
+**723 registered audits**, with **3,073 unique integrated probes**,
+**14,711 permitted axiom groups** and **49 axiom-free declarations in the run**.
 Declarations use only `propext`, `Classical.choice`, and `Quot.sound`. See
-[WAVE98.md](WAVE98.md), `BUILD_1018.log` and `verification/run-1018.log` for
+[WAVE99.md](WAVE99.md), `BUILD_1034.log` and `verification/run-1034.log` for
 the measured gate; this is not a proof of the full paper.
 
-Wave 93 integrates thirteen modules and eight direct audits (169 new public
-declarations, each also probed through the aggregate). Six directions were
-accepted with bounded verdicts; directions D and E remain independent late
-artifacts, not accepted board solutions. The new mechanisms are the complete
-common-scale actual tiled residual, actual singleton-band height-edge/sign
-computations, whole-path fixed-split canonical-clock independence, literal
-physical occupation predictability plus normalized diagonal finite-grid law,
-a one-dimensional summable-Wiener norm obstruction and the exact full
-constant-stream coarse response. The late artifacts add continuous/raw exit
-topology and balanced charged/complementary moment comparisons.
-
-None of these supplies actual changing-cell scale statistics, the physical
-small-mass logarithmic response, complete natural product-covariation and
-correction negligibility, the intended DKKLM/Gibbs conditional sign law,
-corrector escape/tightness or final Whitt/FCLT assembly. The faithful `qip`,
-conditional QIP, `MainMomentStatement` and `thm:main` are not established.
-The exact statements and scopes are in [WAVE93.md](WAVE93.md), the native work
-orders in [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md), and downstream
-guidance in [ACCELERATION_PLAYBOOK.md](ACCELERATION_PLAYBOOK.md). Historic
-checkpoints such as [WAVE81.md](WAVE81.md) retain their original scope.
+Wave 99 has seven accepted bounded directions and one separately reviewed late
+cumulative-field artifact. Its new mechanisms and remaining hypotheses are
+summarized in that file. The principal open work is unchanged in kind: actual
+changing-cell scale statistics, physical small-mass response, normalized
+natural covariation, the intended conditional geometry, and tightness/final
+assembly. Native work orders are in
+[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md). Older wave ledgers retain
+their original historical scope.
 
 For the exact native work orders and cited-input boundaries, see
 [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md). For mechanism-level
@@ -288,21 +277,16 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 1018 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 1034 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **715** registered audit files passed, with **14,421** permitted axiom groups,
+All **723** registered audit files passed, with **14,711** permitted axiom groups,
 **49 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_1018.log` and
-`verification/run-1018.log`; exact machine counts are in
-`verification/wave98-targeted-pass.json`. See [WAVE98.md](WAVE98.md) and
-the preceding checkpoints for the integration history.
-The thirteen new Wave 98 sources and aggregate were freshly elaborated in the
-member overlays and staged root builds; unchanged baseline modules reused
-verified cache. No from-empty-cache rebuild is claimed. The verifier accepts
-`--jobs N`; its two-worker controlled benchmark remains in
-[PERFORMANCE_AUDIT_JOBS.md](PERFORMANCE_AUDIT_JOBS.md).
-The root has 947 aggregate imports, 1,210 artifacts and 2,928 unique
-integrated probes. Main probabilistic inputs remain undischarged.
+`Quot.sound`. The retained logs are `BUILD_1034.log` and
+`verification/run-1034.log`; exact machine counts are in
+`verification/wave99-targeted-pass.json`. The root has 963 aggregate imports,
+1,226 artifacts and 3,073 unique integrated probes. The verifier accepts
+`--jobs N`. Main probabilistic inputs remain undischarged. No from-empty-cache
+rebuild is claimed.
 
 An actual full-plane quenched skeleton and annealed joint law now exist for any
 supplied `StationaryModel`; ordinary full-plane tilt/moment identities and
@@ -311,7 +295,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_1018.log` and `verification/run-1018.log`.
+checks are `BUILD_1034.log` and `verification/run-1034.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

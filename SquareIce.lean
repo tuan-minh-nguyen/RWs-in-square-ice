@@ -1023,3 +1023,23 @@ import SquareIce.Analysis.AugmentedCutoffSpectralClient
 import SquareIce.Probability.CorrectedNaturalCommonHermitianCovariation
 import SquareIce.Probability.BoundedCovariantFullFieldQjump
 import SquareIce.Probability.CorrectedNaturalJointCorrectorCollision
+
+-- Wave 99 accepted bounded directions H, D, E, G, C, F and B.
+import SquareIce.Probability.ContinuousCorrectedCountableStoppedWindowFourth
+import SquareIce.Probability.ContinuousCorrectedCountableStoppedWindowFourthClient
+import SquareIce.Components.NonSingletonActualComponentSigns
+import SquareIce.Components.NonSingletonActualComponentSignsClient
+import SquareIce.Probability.CorrectedNaturalCorrectorMarkedVisibility
+import SquareIce.Probability.CorrectedNaturalCorrectorMarkedVisibilityClient
+import SquareIce.Analysis.SingularSheetPhaseClosureObstruction
+import SquareIce.Analysis.SingularSheetPhaseClosureObstructionClient
+import SquareIce.Probability.SmallMassFullFieldQjump
+import SquareIce.Probability.SmallMassFullFieldQjumpClient
+import SquareIce.Probability.CorrectedNaturalCommonOptionalRepresentative
+import SquareIce.Probability.CorrectedNaturalCommonOptionalRepresentativeClient
+import SquareIce.Probability.PhysicalCorrectedTerminalRealMoment
+import SquareIce.Probability.PhysicalCorrectedTerminalRealMomentClient
+
+-- Wave 99 coordinator-reviewed late artifact A; not a board acceptance.
+import SquareIce.Analysis.CumulativeNonperiodicSpectral
+import SquareIce.Analysis.CumulativeNonperiodicSpectralClient

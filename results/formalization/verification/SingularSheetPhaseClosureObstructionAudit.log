@@ -1,0 +1,123 @@
+@DiscreteMikhlin.SingularSheetPhaseClosureObstruction.pi_le_norm_rawConvolution_sub_singularWienerOperator : ∀
+  {K L : SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+  Summable K →
+    Summable L →
+      Real.pi ≤
+        ‖SquareIce.Transference.Untruncated.rawConvolutionOperator 2 L -
+            DiscreteMikhlin.SingularSheetNonSummableApproximation.singularWienerOperator K‖
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.pi_le_norm_rawConvolution_sub_singularWienerOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetPhaseClosureObstruction.norm_rawConvolution_self_sub_singularWienerOperator : ∀
+  (K : SquareIce.MassiveMultiplier.TwoIndex → ℂ),
+  ‖SquareIce.Transference.Untruncated.rawConvolutionOperator 2 K -
+        DiscreteMikhlin.SingularSheetNonSummableApproximation.singularWienerOperator K‖ =
+    Real.pi
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.norm_rawConvolution_self_sub_singularWienerOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DiscreteMikhlin.SingularSheetPhaseClosureObstruction.isLeast_norm_rawConvolution_sub_singularWienerOperator : ∀
+  {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+  Summable K →
+    IsLeast
+      {r |
+        ∃ L,
+          ∃ (_ : Summable L),
+            r =
+              ‖SquareIce.Transference.Untruncated.rawConvolutionOperator 2 L -
+                  DiscreteMikhlin.SingularSheetNonSummableApproximation.singularWienerOperator K‖}
+      Real.pi
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.isLeast_norm_rawConvolution_sub_singularWienerOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DiscreteMikhlin.SingularSheetPhaseClosureObstruction.not_tendsto_rawConvolutionOperator_singularWienerOperator : ∀
+  {K : SquareIce.MassiveMultiplier.TwoIndex → ℂ},
+  Summable K →
+    ∀ (L : ℕ → SquareIce.MassiveMultiplier.TwoIndex → ℂ),
+      (∀ (n : ℕ), Summable (L n)) →
+        ¬Filter.Tendsto (fun n => SquareIce.Transference.Untruncated.rawConvolutionOperator 2 (L n)) Filter.atTop
+            (nhds (DiscreteMikhlin.SingularSheetNonSummableApproximation.singularWienerOperator K))
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.not_tendsto_rawConvolutionOperator_singularWienerOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetPhaseClosureObstruction.phaseSeriesLpOperator_scaledCutoffOneKernel : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ),
+  SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.phaseSeriesLpOperator D 2
+      (DiscreteMikhlin.SingularSheetNonSummableApproximation.scaledCutoffOneKernel N) =
+    DiscreteMikhlin.SingularSheetNonSummableApproximation.cutoffScale N •
+      SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.phaseSeriesLpOperator D 2
+        (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 1)
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.phaseSeriesLpOperator_scaledCutoffOneKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetPhaseClosureObstruction.rowPhaseSeries_scaledCutoffOneKernel : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ),
+  SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+      (DiscreteMikhlin.SingularSheetNonSummableApproximation.scaledCutoffOneKernel N) =
+    DiscreteMikhlin.SingularSheetNonSummableApproximation.cutoffScale N •
+      SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+        (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 1)
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.rowPhaseSeries_scaledCutoffOneKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetPhaseClosureObstruction.norm_phaseSeriesLpOperator_scaledCutoffOneKernel_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ),
+  ‖SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.phaseSeriesLpOperator D 2
+        (DiscreteMikhlin.SingularSheetNonSummableApproximation.scaledCutoffOneKernel N)‖ ≤
+    ‖SquareIce.Transference.Untruncated.rawConvolutionOperator (↑2)
+        (DiscreteMikhlin.SingularSheetNonSummableApproximation.scaledCutoffOneKernel N)‖
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.norm_phaseSeriesLpOperator_scaledCutoffOneKernel_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetPhaseClosureObstruction.tendsto_phaseSeriesLpOperator_scaledCutoffOneKernel : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  Filter.Tendsto
+    (fun N =>
+      SquareIce.InfiniteVolume.PhaseAugmented.FinitePTransference.phaseSeriesLpOperator D 2
+        (DiscreteMikhlin.SingularSheetNonSummableApproximation.scaledCutoffOneKernel N))
+    Filter.atTop (nhds 0)
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.tendsto_phaseSeriesLpOperator_scaledCutoffOneKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetPhaseClosureObstruction.Client.cutoffScale_ne_zero : ∀ (N : ℕ),
+  DiscreteMikhlin.SingularSheetNonSummableApproximation.cutoffScale N ≠ 0
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.Client.cutoffScale_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetPhaseClosureObstruction.Client.not_tendsto_rawConvolutionOperator_explicitApproximant : ∀
+  (N : ℕ) (L : ℕ → SquareIce.MassiveMultiplier.TwoIndex → ℂ),
+  (∀ (n : ℕ), Summable (L n)) →
+    ¬Filter.Tendsto (fun n => SquareIce.Transference.Untruncated.rawConvolutionOperator 2 (L n)) Filter.atTop
+        (nhds
+          (DiscreteMikhlin.SingularSheetNonSummableApproximation.singularWienerOperator
+            (DiscreteMikhlin.SingularSheetNonSummableApproximation.scaledCutoffOneKernel N)))
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.Client.not_tendsto_rawConvolutionOperator_explicitApproximant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetPhaseClosureObstruction.Client.norm_rowPhaseSeries_scaledCutoffOneKernel_odd_verticalOriginArrow : ∀
+  (N : ℕ),
+  ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+          (DiscreteMikhlin.SingularSheetNonSummableApproximation.scaledCutoffOneKernel N))
+        ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift SquareIce.FiniteOrbitExample.model)
+          (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2
+            SquareIce.FiniteOrbitExample.model))‖ =
+    1 / (↑N + 1) *
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 1))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift SquareIce.FiniteOrbitExample.model)
+            (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2
+              SquareIce.FiniteOrbitExample.model))‖
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.Client.norm_rowPhaseSeries_scaledCutoffOneKernel_odd_verticalOriginArrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetPhaseClosureObstruction.Client.rowPhaseSeries_scaledCutoffOneKernel_odd_verticalOriginArrow_ne_zero : ∀
+  (N : ℕ),
+  (SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+        (DiscreteMikhlin.SingularSheetNonSummableApproximation.scaledCutoffOneKernel N))
+      ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift SquareIce.FiniteOrbitExample.model)
+        (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2
+          SquareIce.FiniteOrbitExample.model)) ≠
+    0
+'DiscreteMikhlin.SingularSheetPhaseClosureObstruction.Client.rowPhaseSeries_scaledCutoffOneKernel_odd_verticalOriginArrow_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1430,6 +1430,24 @@ Authoritative artifacts are [`WAVE98.md`](WAVE98.md),
 `verification/run-1018-checkpoint.sha256` and
 `verification/wave98-sources-and-audits.sha256`. Compilation is incremental,
 not from empty. Literal `qip`, conditional QIP, `thm:main`, physical small-mass
-response, common normalized covariation and tightness remain unproved. Wave 98
-is the scheduled five-wave synchronization checkpoint, with remote fetch
-verification required before any synchronized-status claim.
+response, common normalized covariation and tightness remain unproved. The
+integrated Wave 98 commit and its subsequent synchronization receipt were
+verified remotely by fresh fetches.
+
+
+**Status correction after Wave 99.** Seven bounded directions were accepted;
+the cumulative nonperiodic cutoff package was independently reviewed as a
+late artifact, not a board acceptance. The full gate has **1034 modules, 723
+registered audits and 963 aggregate imports**. Exact scopes, all 145 new public
+declarations and gate metrics are in [WAVE99.md](WAVE99.md) and
+`verification/wave99-targeted-pass.json`.
+
+The cumulative field still requires cross-band orthogonality, large-radius
+increment control and corrected-mass comparison. Physical occupation,
+moment-residual, scale/radius/tail, common covariation and tightness inputs
+remain open. Enriched reconstruction uses extra visible marks and does not
+refute the old collision for the original observation. The exact $\pi$ coset
+distance excludes the old raw-summable closure route only; neither it nor the
+controlled phase defect supplies a singular phase representation. These
+remaining interfaces, rather than declaration counts, determine the next
+native work.

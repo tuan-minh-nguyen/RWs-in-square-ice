@@ -1,0 +1,180 @@
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.RealValuedObservable : SquareIce.FullPlaneWalk.BoundedObservable →
+  Prop
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.RealValuedObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.im_continuousCorrectedProcess_of_realValued : ∀
+  {F : SquareIce.FullPlaneWalk.BoundedObservable},
+  SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.RealValuedObservable F →
+    ∀ (clock : SquareIce.FullPlaneWalk.JumpClock) (i : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment)
+      (start : SquareIce.InfiniteVolume.Lattice) (C : ℕ → SquareIce.FullPlaneWalk.Choice) (t : ℝ),
+      (SquareIce.FullPlaneWalk.continuousCorrectedProcess clock i F ω start C t).im = 0
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.im_continuousCorrectedProcess_of_realValued' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalRealSecondMoment : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → NNReal → ℝ
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalRealSecondMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalImagSecondMoment : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → NNReal → ℝ
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalImagSecondMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalRealSecondMoment_add_imag : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s : NNReal),
+  SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalRealSecondMoment i F ω start s +
+      SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalImagSecondMoment i F ω start s =
+    SquareIce.FullPlaneWalk.PhysicalSecondMomentEnvelope.correctedTerminalSecondMoment i F ω start s
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalRealSecondMoment_add_imag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalRealSecondMoment_eq_of_realValued : ∀
+  {F : SquareIce.FullPlaneWalk.BoundedObservable},
+  SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.RealValuedObservable F →
+    ∀ (i : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+      (s : NNReal),
+      SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalRealSecondMoment i F ω start s =
+        SquareIce.FullPlaneWalk.PhysicalSecondMomentEnvelope.correctedTerminalSecondMoment i F ω start s
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalRealSecondMoment_eq_of_realValued' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.normalizedCorrectedRealSecondMoment : ℝ →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → NNReal → ℝ
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.normalizedCorrectedRealSecondMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.normalizedCorrectedRealSecondMoment_eq_complex_of_realValued : ∀
+  {F : SquareIce.FullPlaneWalk.BoundedObservable},
+  SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.RealValuedObservable F →
+    ∀ (a : ℝ) (i : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+      (s : NNReal),
+      SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.normalizedCorrectedRealSecondMoment a i F ω start s =
+        SquareIce.FullPlaneWalk.PhysicalNormalizedDiagonalBracket.normalizedCorrectedSecondMoment a i F ω start s
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.normalizedCorrectedRealSecondMoment_eq_complex_of_realValued' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.tendsto_normalizedCorrectedRealSecondMoment_of_occupation : ∀
+  {ι : Type u_1} {l : Filter ι} (a : ι → ℝ) (s : ι → NNReal) (L : ℝ),
+  Filter.Tendsto (fun n => (a n ^ 2)⁻¹) l (nhds 0) →
+    (∀ᶠ (n : ι) in l, 0 < s n) →
+      ∀ {F : SquareIce.FullPlaneWalk.BoundedObservable},
+        SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.RealValuedObservable F →
+          ∀ (i : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice),
+            Filter.Tendsto
+                (fun n =>
+                  SquareIce.FullPlaneWalk.PhysicalNormalizedDiagonalBracket.normalizedFixedTimePhysicalOccupation (a n)
+                    i F ω start (s n))
+                l (nhds L) →
+              Filter.Tendsto
+                (fun n =>
+                  SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.normalizedCorrectedRealSecondMoment (a n)
+                    i F ω start (s n))
+                l (nhds L)
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.tendsto_normalizedCorrectedRealSecondMoment_of_occupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.integral_annealedCorrectedTerminalCoordinate_sq_eq_mixture : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (sbar : ℝ → ℝ) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (T : NNReal) (i : SquareIce.InfiniteVolume.Axis),
+  MeasureTheory.MemLp (fun z => SquareIce.FullPlaneWalk.QuenchedJ1.annealedCorrectedTerminalCoordinate F sbar T i z) 2
+      (SquareIce.FullPlaneWalk.independentAnnealedLaw D 0) →
+    ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × SquareIce.Environment × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+        SquareIce.FullPlaneWalk.QuenchedJ1.annealedCorrectedTerminalCoordinate F sbar T i z ^
+          2 ∂SquareIce.FullPlaneWalk.independentAnnealedLaw D 0 =
+      ∫ (ω : SquareIce.Environment),
+        SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.normalizedCorrectedRealSecondMoment
+          (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T) i F ω 0 T ∂D.π
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.integral_annealedCorrectedTerminalCoordinate_sq_eq_mixture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.tendsto_integral_annealedCorrectedTerminalCoordinate_sq_of_occupation : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (sbar : ℝ → ℝ) {F : SquareIce.FullPlaneWalk.BoundedObservable},
+  SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.RealValuedObservable F →
+    ∀ (L : ℝ),
+      Filter.Tendsto (fun T => (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T ^ 2)⁻¹) Filter.atTop
+          (nhds 0) →
+        ∀ (i : SquareIce.InfiniteVolume.Axis),
+          (∀ (T : NNReal),
+              MeasureTheory.MemLp
+                (fun z => SquareIce.FullPlaneWalk.QuenchedJ1.annealedCorrectedTerminalCoordinate F sbar T i z) 2
+                (SquareIce.FullPlaneWalk.independentAnnealedLaw D 0)) →
+            ∀ (b : SquareIce.Environment → ℝ),
+              MeasureTheory.Integrable b D.π →
+                (∀ᶠ (T : NNReal) in Filter.atTop,
+                    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+                      ‖SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.normalizedCorrectedRealSecondMoment
+                            (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T) i F ω 0 T‖ ≤
+                        b ω) →
+                  (∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+                      Filter.Tendsto
+                        (fun T =>
+                          SquareIce.FullPlaneWalk.PhysicalNormalizedDiagonalBracket.normalizedFixedTimePhysicalOccupation
+                            (SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T) i F ω 0 T)
+                        Filter.atTop (nhds L)) →
+                    Filter.Tendsto
+                      (fun T =>
+                        ∫ (z :
+                          SquareIce.FullPlaneWalk.RateTwoClockSpace ×
+                            SquareIce.Environment × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+                          SquareIce.FullPlaneWalk.QuenchedJ1.annealedCorrectedTerminalCoordinate F sbar T i z ^
+                            2 ∂SquareIce.FullPlaneWalk.independentAnnealedLaw D 0)
+                      Filter.atTop (nhds L)
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.tendsto_integral_annealedCorrectedTerminalCoordinate_sq_of_occupation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMomentClient.realValuedObservable_diagonalArrowObservable : SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.RealValuedObservable
+  SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMomentClient.realValuedObservable_diagonalArrowObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMomentClient.diagonalArrow_terminalImagSecondMoment_eq_zero : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (s : NNReal),
+  SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.correctedTerminalImagSecondMoment i
+      SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable ω start s =
+    0
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMomentClient.diagonalArrow_terminalImagSecondMoment_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMomentClient.diagonalArrow_dyadic_normalizedRealSecondMoment : ∀
+  (ω : SquareIce.Environment),
+  SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.normalizedCorrectedRealSecondMoment 2 0
+      SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable ω 0 2 =
+    (2 ^ 2)⁻¹ *
+      SquareIce.FullPlaneWalk.PhysicalSecondMomentEnvelope.correctedTerminalSecondMoment 0
+        SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable ω 0 2
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMomentClient.diagonalArrow_dyadic_normalizedRealSecondMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMomentClient.diagonal_zeroCorrector_firstResidual_second_moment : ∀
+  (μ : MeasureTheory.Measure SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace)
+  [MeasureTheory.IsProbabilityMeasure μ] (sbar : ℝ → ℝ) {T : NNReal},
+  T ≠ 0 →
+    ∫ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+        SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalL2Residual
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable sbar T 0
+            (z.1, SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment,
+              z.2) ^
+          2 ∂μ =
+      ((SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T)⁻¹ * ↑T) ^ 2
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMomentClient.diagonal_zeroCorrector_firstResidual_second_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMomentClient.diagonal_zeroCorrector_secondResidual_second_moment : ∀
+  (μ : MeasureTheory.Measure SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace)
+  [MeasureTheory.IsProbabilityMeasure μ] (sbar : ℝ → ℝ) {T : NNReal},
+  T ≠ 0 →
+    ∫ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+        SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalL2Residual
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable sbar T 1
+            (z.1, SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment,
+              z.2) ^
+          2 ∂μ =
+      ((SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale sbar T)⁻¹ * ↑T) ^ 2
+'SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMomentClient.diagonal_zeroCorrector_secondResidual_second_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

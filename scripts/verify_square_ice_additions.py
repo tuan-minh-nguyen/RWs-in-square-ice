@@ -779,6 +779,14 @@ AUDITS = [
     "CorrectedNaturalCommonHermitianCovariationAudit.lean",
     "BoundedCovariantFullFieldQjumpAudit.lean",
     "CorrectedNaturalJointCorrectorCollisionAudit.lean",
+    "ContinuousCorrectedCountableStoppedWindowFourthAudit.lean",
+    "NonSingletonActualComponentSignsAudit.lean",
+    "CorrectedNaturalCorrectorMarkedVisibilityAudit.lean",
+    "SingularSheetPhaseClosureObstructionAudit.lean",
+    "SmallMassFullFieldQjumpAudit.lean",
+    "CorrectedNaturalCommonOptionalRepresentativeAudit.lean",
+    "PhysicalCorrectedTerminalRealMomentAudit.lean",
+    "CumulativeNonperiodicSpectralAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

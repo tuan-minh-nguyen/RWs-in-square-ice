@@ -14,14 +14,7 @@ stronger external theorem. **Not proved at all** means that no consequential
 portion of the cited result has been established locally; surrounding APIs do
 not change that status.
 
-**NguyenQ is explicitly not an external input to the conditional QIP.**
-Its mechanisms relevant to this paper are internal adaptation obligations. The
-supplied manuscript is used to check those arguments, not to assume conclusions
-or applicable intermediate propositions rather than prove them. Its unfinished
-native adaptation steps therefore remain work, but are excluded from this table
-of dependencies available as external hypotheses.
-
-The current verified scope after Wave 98 has 1018 modules and 715 registered
+The current verified scope after Wave 99 has 1034 modules and 723 registered
 audits. Status below still refers to the exact external clause and its intended
 application, not to whether a useful bounded fragment has been integrated.
 
@@ -64,17 +57,12 @@ or separated-region coupling, and does not change the coupling status above.
 | cited input | local status | what is actually established, and what is not |
 |---|---|---|
 | Amri–Kerfaf Theorem 2.8: discrete Mikhlin multiplier theorem | **Not proved at all** | The repository has square-ice-specific symbol/derivative and some exact multiplier estimates, but not the general discrete singular Mikhlin theorem in the correct generality. |
-| Calderón–Coifman–Weiss transference, for the required augmented measure-preserving action | **Partial proved** | `InfiniteVolume/PhaseNormClosureTransference.lean` proves exact individual raw-norm transfer and a genuine norm-closure extension using differences of summable kernels and completeness. The literal augmented-action dictionary is retained. It does not establish raw singular approximants or the complete general CCW theorem, and it supplies no non-summable pointwise kernel representation. |
+| Calderón–Coifman–Weiss transference, for the required augmented measure-preserving action | **Partial proved** | `InfiniteVolume/PhaseNormClosureTransference.lean` proves exact summable-kernel raw-norm transfer and norm-closure extension using differences of summable kernels and completeness. Non-summable raw norm approximants exist, but every `S+T_K` for summable `K` has exact distance $\pi$ from the summable raw image, so the old wrapper cannot target it. The scaled cutoff-one defect has a represented phase operator and converges in phase norm; no phase operator for the singular sheet or full `A_N`, no general CCW specialization and no universal raw/phase compatibility are proved. |
 | Moser iteration on the finite cell graph, together with both adjoint cell equations | **Partial proved** | Cell-minimizer adjoint/duality and source-absorption identities exist. Waves 72/73 add the literal joined-conductance cutoff identity, a local degree-controlled cutoff bound and a concrete lower-exponent graph-energy/moment inequality. The full local iteration and corresponding uniform cutoff estimate have not been proved. |
 | Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Partial proved** | `Analysis/JoukowskiTwoConstants.lean` proves a vector-valued Hadamard--Joukowski estimate on an ellipse/focal slit and vanishing slit-error limits. Wave 68 identifies the real positive-rate coarse/minimizer matrix and proves normalized expected Morera/Fubini continuation. Wave 69 applies these at one explicit radius-three coefficient-one geometry and proves the normalized-entry return, including a native real coarse-matrix slit version. Wave 72 proves native sampled-cell rectangle Fubini and differentiability from joint continuity and compact-local envelopes. The cell/statistical scale and literal outer/slit errors remain premises. This is not a general Ransford theorem, scale-uniform normalized `C_r(z)`, statistical real-slit estimate or original-unit physical rate-one response. |
-NguyenQ Sections 4.2, 4.4, 5.1 and 6.1 are deliberately absent from this
-external table: despite their partial native progress, they are not to be
-handled by bibliographic assumption. The required finite-cell, common-cutoff,
-Moser, additive-functional and changing-corrector arguments are proving-ground
-work inside this campaign. Notation borrowed from ABK Section 2 does not create
-an extra missing theorem: the cell/gauge formulas actually cited are already
-formulated and proved internally, while the remaining cell statistics are
-paper-specific obligations rather than an external ABK theorem.
+The remaining cell statistics are paper-specific obligations rather than an
+extra imported theorem. Cell/gauge formulas already proved internally are used
+directly.
 
 ## Stationary/path/martingale results
 
@@ -507,9 +495,18 @@ full-field budget and normalized dyadic summability are exact, but all source,
 mass, scale and tail hypotheses remain explicit; they do not close small-ν
 statistics or tightness.
 
-A genuinely non-summable affine approximation sequence now converges in raw
-operator norm while staying outside the summable raw-convolution image. The
-previous summable-Wiener norm-closure wrapper still cannot use these operators,
-so no phase-side transference is supplied. No DKKLM, DCHLRR, Ray–Spinka,
-Mikhlin/CCW, Ransford, Moser, Wu, Freedman or Whitt status becomes full proved.
-Literal `qip`, conditional QIP and `MainMomentStatement` remain unproved.
+A genuinely non-summable affine approximation sequence converges in raw
+operator norm while staying outside the summable raw-convolution image. Every
+`S+T_K` for summable `K` has exact distance $\pi$ from that image. The old
+summable-Wiener closure therefore cannot target these operators, but a phase
+representation of `S` or full `A_N` is still absent. No universal impossibility
+for other phase-side or augmented CCW routes follows.
+
+The next verified boundary after this historical Wave 98 discussion is
+[WAVE99.md](WAVE99.md). Its cumulative nonperiodic field retains a cross-mode
+covariance exactly, its non-singleton four-point component sector is conditional
+and model-specific, its corrector-marked observation is explicitly enriched,
+and its moment/covariation/small-mass estimates retain the stated physical
+statistical assumptions. None of those fragments changes any external clause
+to full proved. Literal `qip`, conditional QIP and `MainMomentStatement`
+remain unproved.

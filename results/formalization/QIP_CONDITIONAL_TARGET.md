@@ -150,12 +150,12 @@ original assumptions in Lean.
 
 ## Status now
 
-This documents a **scoped campaign goal**, not completion. The successive
-verified fragment checkpoints remain valid, but do not prove this goal; the
-current integrated scope is recorded in `WAVE81.md`. No weakening of `qip`
-or unconditional completion claim has been made. The expected deliverable is a checked conditional assembly
-followed by an expansion that replaces sourced premises one by one with actual
-native proofs.
+This documents a **scoped campaign goal**, not completion. Current verified
+native scope and exact remaining hypotheses are in [WAVE99.md](WAVE99.md) and
+[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md); older wave sections below
+are historical. No weakening of `qip` or unconditional completion claim has
+been made. The expected deliverable is a checked conditional assembly followed
+by replacing sourced premises with native proofs.
 
 
 ## Narrowed dependency partition after the source availability update

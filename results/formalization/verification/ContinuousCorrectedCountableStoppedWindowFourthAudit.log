@@ -1,0 +1,136 @@
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm : {ι : Type u_1} →
+  (i : SquareIce.InfiniteVolume.Axis) →
+    (F : SquareIce.FullPlaneWalk.BoundedObservable) →
+      (ω : SquareIce.Environment) →
+        (start : SquareIce.InfiniteVolume.Lattice) →
+          (T : NNReal) →
+            (ι →
+                SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.CorrectedNaturalBoundedStoppingTime i F ω start T) →
+              (ι →
+                  SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.CorrectedNaturalBoundedStoppingTime i F ω start
+                    T) →
+                SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → ℝ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedStoppedWindowNorm_le_countableMax : ∀ {ι : Type u_1}
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal)
+  (τ σ : ι → SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.CorrectedNaturalBoundedStoppingTime i F ω start T)
+  (q : ι) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  ‖MeasureTheory.stoppedValue
+          (fun t z =>
+            SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω
+              start z.2 ↑t)
+          (↑(σ q)) z -
+        MeasureTheory.stoppedValue
+          (fun t z =>
+            SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω
+              start z.2 ↑t)
+          (↑(τ q)) z‖ ≤
+    SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm i F ω start T τ σ z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedStoppedWindowNorm_le_countableMax' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm_nonneg : ∀ {ι : Type u_1}
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal)
+  (τ σ : ι → SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.CorrectedNaturalBoundedStoppingTime i F ω start T)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  0 ≤ SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm i F ω start T τ σ z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm_le_two_mul_boundedPathMax : ∀
+  {ι : Type u_1} [Nonempty ι] (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal)
+  (τ σ : ι → SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.CorrectedNaturalBoundedStoppingTime i F ω start T),
+  (∀ (q : ι) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), ↑(τ q) z ≤ ↑(σ q) z) →
+    ∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm i F ω start T τ σ z ≤
+        2 * SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedBoundedPathMaxNorm i F ω start T z
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm_le_two_mul_boundedPathMax' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm_pow_four_le : ∀
+  {ι : Type u_1} [Nonempty ι] (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal)
+  (τ σ : ι → SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.CorrectedNaturalBoundedStoppingTime i F ω start T),
+  (∀ (q : ι) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), ↑(τ q) z ≤ ↑(σ q) z) →
+    ∀ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm i F ω start T τ σ z ^
+          4 ≤
+        16 *
+          SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedBoundedPathMaxNorm i F ω start T z ^ 4
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm_pow_four_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.aemeasurable_correctedCountableStoppedWindowMaxNorm : ∀
+  {ι : Type u_1} [Countable ι] (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal)
+  (τ σ : ι → SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.CorrectedNaturalBoundedStoppingTime i F ω start T),
+  AEMeasurable
+    (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm i F ω start T τ σ)
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.aemeasurable_correctedCountableStoppedWindowMaxNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integrable_correctedCountableStoppedWindowMaxNorm_fourth : ∀
+  {ι : Type u_1} [Countable ι] [Nonempty ι] (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (T : NNReal)
+  (τ σ : ι → SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.CorrectedNaturalBoundedStoppingTime i F ω start T),
+  (∀ (q : ι) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), ↑(τ q) z ≤ ↑(σ q) z) →
+    MeasureTheory.Integrable
+      (fun z =>
+        SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm i F ω start T τ σ z ^
+          4)
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integrable_correctedCountableStoppedWindowMaxNorm_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_correctedCountableStoppedWindowMaxNorm_fourth_le : ∀
+  {ι : Type u_1} [Countable ι] [Nonempty ι] (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (T : NNReal)
+  (τ σ : ι → SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.CorrectedNaturalBoundedStoppingTime i F ω start T),
+  (∀ (q : ι) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), ↑(τ q) z ≤ ↑(σ q) z) →
+    ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+        SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm i F ω start T τ σ z ^
+          4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+      16 * SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedFourthMomentBudget F T
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_correctedCountableStoppedWindowMaxNorm_fourth_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_correctedCountableStoppedWindowMaxNorm_fourth_div_le : ∀
+  {ι : Type u_1} [Countable ι] [Nonempty ι] (i : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (T : NNReal)
+  (τ σ : ι → SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.CorrectedNaturalBoundedStoppingTime i F ω start T),
+  (∀ (q : ι) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace), ↑(τ q) z ≤ ↑(σ q) z) →
+    ∀ (a : ℝ),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+          SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedCountableStoppedWindowMaxNorm i F ω start T τ σ
+                z ^
+              4 /
+            a ^ 4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+        16 * SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedFourthMomentBudget F T / a ^ 4
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_correctedCountableStoppedWindowMaxNorm_fourth_div_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHitting_delayed_fourth_client : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  have X := fun t z =>
+    SquareIce.FullPlaneWalk.continuousCorrectedProcess (SquareIce.FullPlaneWalk.realizedJumpClock z.1) i F ω start z.2
+      ↑t;
+  have hit :=
+    SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start
+      (Metric.closedBall 0 1) 1 {1 / 2, 1};
+  ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+      ‖MeasureTheory.stoppedValue X (fun z => hit z + ↑(1 / 2)) z - MeasureTheory.stoppedValue X hit z‖ ^
+        4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+    16 * SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.continuousCorrectedFourthMomentBudget F 2
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.finiteGridHitting_delayed_fourth_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

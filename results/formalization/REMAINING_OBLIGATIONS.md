@@ -10,19 +10,19 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified mathematical root: commit
-`bbd517608f736706c73dd3ecd6b3dba69c2aac1a`, with **1018 local modules / 715
-registered audits / 947 aggregate imports / 1,210 artifacts**. The complete
-combined scan uses only `propext`, `Classical.choice` and `Quot.sound`. This
-does not prove either principal target. Accepted fragments and a solved wave
-board must never be counted as proof of the full paper.
+Current verified scope: **1034 local modules / 723 registered audits / 963
+aggregate imports / 1,226 artifacts**. The complete combined scan uses only
+`propext`, `Classical.choice` and `Quot.sound`. The completed cache-assisted
+gate is `BUILD_1034.log` plus `verification/run-1034.log`, with exact metrics
+in `verification/wave99-targeted-pass.json`. This does not prove either
+principal target. Accepted fragments and a solved wave board must never be
+counted as proof of the full paper.
 
 Read this file together with:
 
-- `WAVE98.md`, the latest five accepted bounded directions and three
-  separately reviewed late artifacts; no late abandoned direction is counted
-  as a board acceptance, and every physical/covariance/spectral boundary in
-  that record remains in force;
+- `WAVE99.md`, the latest seven accepted bounded directions and one separate
+  coordinator-reviewed late cumulative-field artifact; its exact counterexample,
+  statistical and model-specific boundaries do not promote any principal target;
 - `WAVE95.md`, six accepted bounded directions and two independently reviewed
   late artifacts, including conditional time-to-Laplace moment assembly,
   positive-count mixed cancellation, weighted vertex reflection and the finite
@@ -401,27 +401,22 @@ all other sides honestly retained. Each is part of O4, not its completion.
 
 ### O5 — Actual continuous-natural predictable covariation and normalized convergence
 
-**Status: arbitrary corrected-natural stopping times give a stopped-process
-martingale and genuine fixed-horizon optional class-DL families. The actual
-joint corrected vector now also has arbitrary bounded sampling, a stopped
-joint martingale on its raw natural filtration, factor-four fourth-moment
-control and joint optional class DL. On completed arrivals, the stopped
-square/holding difference is a martingale, with integrated absolute control,
-not conditional negligibility, of remaining-current occupation and unfinished
-residue. Explicit prefix reconstruction, genuine supergeometric dilation and
-the uniform-limit mechanism now yield a strongly adapted continuous occupation
-version which is AE-indistinguishable from the literal continuous occupation.
-The actual model-level reconstruction and unconditional natural strong
-predictability are still open, as are the product compensator, full normalized
-predictable covariation and bracket convergence.**
+**Status: arbitrary corrected-natural stopping times have fixed-horizon
+stopped martingales, class-DL families and a countable arbitrary-real stopping-
+window fourth bound. Mixed stopped holding defects are integrable with zero
+mean under explicit stopping, finiteness and summable-tail inputs. The actual
+first-arrival completed/holding residual is strongly adapted and integrable on
+`completedArrivalRealTimeFiltration`, and on one good-clock AE event its real
+extension is càdlàg with an every-time two-axis product decomposition.**
 
-Wave 95 adds a separately reviewed mixed positive-count cancellation: on the
-literal conditional quenched law, the complete current occupation plus
-unfinished mixed residue has conditional mean zero, with completed-holding
-and all self/cross terms retained. This is not an all-count or joint-natural
-martingale. The zero-arrival case, deconditioning, common continuous-time
-versions and normalized limits remain explicit gates. The one-axis AE
-reconstruction obstruction does not settle joint visibility or null completion.
+This is not a common conditional right version on the joint corrected-natural
+past or arbitrary real ordered optional sampling. The corrector/state-marked
+observation gives only an explicit enlarged first-prefix decoder; availability
+of those marks and old `R,hnull` visibility remain unproved. The one-axis and
+explicit two-axis collisions still rule out generic unenriched nonzero-
+corrector reconstruction, not all enriched or null-completed interfaces.
+Normalized predictable covariation and bracket convergence remain open. The
+exact current interface is in `CorrectedNaturalCommonOptionalRepresentative`.
 
 Exact required object: `B` in
 `CorrectedPredictableCovariationCondition` with, for every `n,i,j`:
@@ -479,8 +474,11 @@ close only the separate Whitt bracket-jump premise.
 
 ### O6 — qerr, qcur, qjump and normalized changing-cell statistics
 
-**Status: quantitative conditional annealed tails now exist as well as bounded
-conditional/count-specific pieces, not yet the actual source-scale laws.**
+**Status: quantitative conditional annealed tails exist. The new full-process
+bound removes `ν⁻¹≤s` with an explicit $\nu^{-4}$ cost and literal dyadic-band
+normalization; it still retains component finiteness, scale comparison and a
+summable mass/radius/scale tail. These are not uniform small-$\nu$ asymptotics
+or the actual source-scale laws.**
 
 Needed are probabilistic estimates at the changing time-scale `T_n`, actual
 corrector policy and slowly varying scale, not just fixed observation limits.
@@ -516,15 +514,17 @@ new common-fibre or kernel assumption.
 
 ### O7 — Aldous modulus, maximal-path tightness and corrector/J1 conversion
 
-**Status: path measurability is done. There is now a genuine bounded-horizon
-fourth-moment maximum, but neither a normalized Aldous modulus nor tightness;
-growing-cell/maximal-path estimates at the actual scaling remain the central
-probability/topology gap.**
+**Status: path measurability is done. Every nonempty countable family of
+ordered bounded corrected-natural real stopping windows now has a simultaneous
+fourth-moment bound with constant sixteen and no cardinality factor. Its right
+side remains a terminal budget, so there is still neither a normalized Aldous
+modulus nor tightness; growing-cell/maximal-path estimates at the actual
+scaling remain the central probability/topology gap.**
 
-A spatial finite-grid stopped increment is now governed uniformly, but this
-does not give the required quantifier `sup_τ` over stopping times, nor a
-`J₁` compactness proof. Moreover uniformly bounded `F.bound` is not the
-unbounded physical corrector `u_n`; these are fundamentally different objects.
+The bound is not a supremum over the uncountable class of all optional rules
+and does not vanish as the lag tends to zero. Uniformly bounded `F.bound` is
+not the unbounded physical corrector `u_n`; these are fundamentally different
+objects.
 
 Needed separate ingredients:
 
@@ -876,3 +876,25 @@ comparison/small-mass response, exact physical statistics behind the L² limits,
 full selected-sign/component laws and sector positivity, common normalized
 natural covariation, phase-compatible closure, maximal-path tightness and
 corrector removal. No conditional QIP or principal moment statement is proved.
+
+
+### Wave 99 mechanisms and next exact gaps
+
+| New bounded mechanism | What it does not yet establish |
+|---|---|
+| Arbitrary real optional endpoints in a countable stopping-window family | The common fourth budget is terminal and not lag-small. Supply uncountable stopping/Aldous control, normalized small-lag rates, growing-corrector localization and $J_1$ tightness. |
+| Exact four-point non-singleton component on a clopen height cylinder | One deterministic sign sector with positive actual orbit mass, not a fair/independent selected-spin law, general radius tail, Gibbs identification or limiting positive lower bound. |
+| Corrector/state-marked first-prefix reconstruction | Derive the extra marks from a physical natural observation or provide a valid alternative; the old filtration's `R,hnull`, arbitrary prefixes and covariation remain unproved. |
+| Exact distance $\pi$ from every `S+T_K` to the summable raw image and vanishing scaled phase defect | No phase operator for the singular sheet or full `A_N`, no exclusion of all non-summable routes and no CCW/Mikhlin/physical response conclusion. |
+| Explicit small-mass $\nu^{-4}$ full-process fourth-jump envelopes | Discharge actual component/scale/radius/tail laws and eliminate the inverse-mass cost where the paper needs it. No uniform small-$\nu$ asymptotic or tightness follows. |
+| Common càdlàg completed-arrival mixed residual and stopped holding-defect mean | Not a joint corrected-natural conditional right version or arbitrary real optional sampling. Construct normalized predictable covariation and its convergence with terminal residues intact. |
+| Real corrected terminal moments from occupation plus an environment-preserving annealed mixture | Prove actual AE occupation limits, an integrable dominant, terminal `MemLp`, the plus-axis limit to two and the separate residual $L^2$ rate. No covariance or moment theorem is supplied merely by this bridge. |
+| Late cumulative one-copy nonperiodic cutoff and spectral weights | Not an accepted board direction. Exact level-one weights contain a cross-mode pairing; no all-translate orthogonality, spectral additivity, cumulative corrected mass, `qhcomp`, spectral measure or small-$\lambda$ response is proved. |
+
+The next work should use the new cumulative field to attack an actual
+corrected-mass comparison or identify its missing geometric orthogonality,
+while treating the real-moment and completed-arrival bridges as interfaces,
+not as proofs of their physical statistical hypotheses. The small-mass process
+bound is useful only with its explicit $\nu^{-4}$ and dyadic tail visible.
+Literal `qip`, conditional QIP, `thm:main` and `MainMomentStatement` remain
+open.

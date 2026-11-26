@@ -1,0 +1,90 @@
+@SquareIce.FiniteOrbitExample.oddOpenStep_congr_of_eqOn_adjacent : ∀ {h k : SquareIce.InfiniteVolume.Lattice → ℤ}
+  {v w : SquareIce.InfiniteVolume.Lattice},
+  (∀ (u : ℤ × ℤ), SquareIce.Adjacent u v → h u = k u) → (SquareIce.OddOpenStep h v w ↔ SquareIce.OddOpenStep k v w)
+'SquareIce.FiniteOrbitExample.oddOpenStep_congr_of_eqOn_adjacent' depends on axioms: [propext]
+SquareIce.FiniteOrbitExample.complementComponent_sampleHeight_zero : SquareIce.complementComponent
+    (SquareIce.FiniteOrbitExample.sampleHeight 0) SquareIce.FiniteOrbitExample.seed =
+  ↑(SquareIce.FiniteOrbitExample.envelope 0)
+'SquareIce.FiniteOrbitExample.complementComponent_sampleHeight_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FiniteOrbitExample.defectStepCoordinates : SquareIce.InfiniteVolume.Lattice →
+  Finset SquareIce.InfiniteVolume.Lattice
+'SquareIce.FiniteOrbitExample.defectStepCoordinates' depends on axioms: [propext, Quot.sound]
+SquareIce.FiniteOrbitExample.defectCoordinates : Finset SquareIce.InfiniteVolume.Lattice
+'SquareIce.FiniteOrbitExample.defectCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FiniteOrbitExample.mem_defectCoordinates_of_mem_envelope : ∀ {v : SquareIce.InfiniteVolume.Lattice},
+  v ∈ SquareIce.FiniteOrbitExample.envelope 0 → v ∈ SquareIce.FiniteOrbitExample.defectCoordinates
+'SquareIce.FiniteOrbitExample.mem_defectCoordinates_of_mem_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FiniteOrbitExample.mem_defectCoordinates_of_mem_envelope_of_adjacent : ∀
+  {v u : SquareIce.InfiniteVolume.Lattice},
+  v ∈ SquareIce.FiniteOrbitExample.envelope 0 →
+    SquareIce.Adjacent u v → u ∈ SquareIce.FiniteOrbitExample.defectCoordinates
+'SquareIce.FiniteOrbitExample.mem_defectCoordinates_of_mem_envelope_of_adjacent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FiniteOrbitExample.defectCylinder : Set SquareIce.Environment
+'SquareIce.FiniteOrbitExample.defectCylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FiniteOrbitExample.mem_defectCylinder_iff : ∀ {ω : SquareIce.Environment},
+  ω ∈ SquareIce.FiniteOrbitExample.defectCylinder ↔
+    ∀ z ∈ SquareIce.FiniteOrbitExample.defectCoordinates,
+      SquareIce.normalizedHeight ω z = SquareIce.FiniteOrbitExample.sampleHeight 0 z
+'SquareIce.FiniteOrbitExample.mem_defectCylinder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FiniteOrbitExample.isClopen_defectCylinder : IsClopen SquareIce.FiniteOrbitExample.defectCylinder
+'SquareIce.FiniteOrbitExample.isClopen_defectCylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FiniteOrbitExample.sampleEnv_zero_mem_defectCylinder : SquareIce.FiniteOrbitExample.sampleEnv 0 ∈
+  SquareIce.FiniteOrbitExample.defectCylinder
+'SquareIce.FiniteOrbitExample.sampleEnv_zero_mem_defectCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FiniteOrbitExample.complementComponent_eq_envelope_of_mem_defectCylinder : ∀ {ω : SquareIce.Environment},
+  ω ∈ SquareIce.FiniteOrbitExample.defectCylinder →
+    SquareIce.complementComponent (SquareIce.normalizedHeight ω) SquareIce.FiniteOrbitExample.seed =
+      ↑(SquareIce.FiniteOrbitExample.envelope 0)
+'SquareIce.FiniteOrbitExample.complementComponent_eq_envelope_of_mem_defectCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FiniteOrbitExample.finiteComponent_of_mem_defectCylinder : ∀ {ω : SquareIce.Environment},
+  ω ∈ SquareIce.FiniteOrbitExample.defectCylinder →
+    SquareIce.ComponentBandBridge.FiniteComponentAt SquareIce.FiniteOrbitExample.seed ω
+'SquareIce.FiniteOrbitExample.finiteComponent_of_mem_defectCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FiniteOrbitExample.ncard_component_of_mem_defectCylinder : ∀ {ω : SquareIce.Environment},
+  ω ∈ SquareIce.FiniteOrbitExample.defectCylinder →
+    (SquareIce.complementComponent (SquareIce.normalizedHeight ω) SquareIce.FiniteOrbitExample.seed).ncard = 4
+'SquareIce.FiniteOrbitExample.ncard_component_of_mem_defectCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FiniteOrbitExample.oddSpin_eq_neg_one_of_mem_defectCylinder : ∀ {ω : SquareIce.Environment},
+  ω ∈ SquareIce.FiniteOrbitExample.defectCylinder →
+    ∀ {w : SquareIce.InfiniteVolume.Lattice},
+      w ∈ SquareIce.complementComponent (SquareIce.normalizedHeight ω) SquareIce.FiniteOrbitExample.seed →
+        SquareIce.oddSpin (SquareIce.normalizedHeight ω) w = -1
+'SquareIce.FiniteOrbitExample.oddSpin_eq_neg_one_of_mem_defectCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FiniteOrbitExample.complementComponent_sampleEnv_zero : SquareIce.complementComponent
+    (SquareIce.normalizedHeight (SquareIce.FiniteOrbitExample.sampleEnv 0)) SquareIce.FiniteOrbitExample.seed =
+  ↑(SquareIce.FiniteOrbitExample.envelope 0)
+'SquareIce.FiniteOrbitExample.complementComponent_sampleEnv_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FiniteOrbitExample.sampleEnv_zero_component_nonSingleton : (3, 0) ∈
+    SquareIce.complementComponent (SquareIce.normalizedHeight (SquareIce.FiniteOrbitExample.sampleEnv 0))
+      SquareIce.FiniteOrbitExample.seed ∧
+  (3, 0) ≠ SquareIce.FiniteOrbitExample.seed
+'SquareIce.FiniteOrbitExample.sampleEnv_zero_component_nonSingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FiniteOrbitExample.oddSpin_sampleEnv_zero_outer : SquareIce.oddSpin
+    (SquareIce.normalizedHeight (SquareIce.FiniteOrbitExample.sampleEnv 0)) (3, 0) =
+  -1
+'SquareIce.FiniteOrbitExample.oddSpin_sampleEnv_zero_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.FiniteOrbitExample.measureReal_orbit_defectCylinder_pos : 0 <
+  SquareIce.FiniteOrbitExample.orbitMeasure.real SquareIce.FiniteOrbitExample.defectCylinder
+'SquareIce.FiniteOrbitExample.measureReal_orbit_defectCylinder_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

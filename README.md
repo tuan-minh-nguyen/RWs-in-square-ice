@@ -73,27 +73,28 @@ have to be discharged.
 faithful target, not an asserted theorem. Compiling many supporting fragments
 does not change that status.
 
-### Verified integrated checkpoint: Wave 98
+### Verified integrated checkpoint: Wave 99
 
-The full integrated Wave 98 root has passed the complete build and axiom audit:
+The full integrated Wave 99 root has passed the complete build and axiom audit:
 
-- **1018 local modules / 715 registered audits / 947 aggregate imports**;
-- **1,210 artifacts** (1018 ordinary OLEans plus 192 retained Carleson sidecars);
-- **2,928 unique integrated probes / 14,421 permitted axiom groups**;
+- **1034 local modules / 723 registered audits / 963 aggregate imports**;
+- **1,226 artifacts** (1034 ordinary OLEans plus 192 retained Carleson sidecars);
+- **3,073 unique integrated probes / 14,711 permitted axiom groups**;
 - **49 axiom-free declarations reported by the full run** (no new ones);
 - only `propext`, `Classical.choice`, and `Quot.sound`, with no scanned
   placeholders or `sorryAx`.
 
 The authoritative outputs are
-[`BUILD_1018.log`](results/formalization/BUILD_1018.log) and
-[`verification/run-1018.log`](results/formalization/verification/run-1018.log),
+[`BUILD_1034.log`](results/formalization/BUILD_1034.log) and
+[`verification/run-1034.log`](results/formalization/verification/run-1034.log),
 with a complete machine checkpoint in
-[`verification/wave98-targeted-pass.json`](results/formalization/verification/wave98-targeted-pass.json).
-The gate is incremental against verified baseline caches, not from empty.
-Wave 98 integrates five accepted bounded directions and separately reviews
-three late artifact sets; the latter are not board acceptances. Full scope and
-exact limitations are in [`WAVE98.md`](results/formalization/WAVE98.md).
-The preceding verified gate is [`WAVE97.md`](results/formalization/WAVE97.md).
+[`verification/wave99-targeted-pass.json`](results/formalization/verification/wave99-targeted-pass.json).
+The gate is incremental against verified baseline caches, not from empty;
+build plus all audits took 894 seconds. Wave 99 integrates seven accepted
+bounded directions and one independently reviewed late spectral artifact,
+which is not a board acceptance. Full scope and exact limitations are in
+[`WAVE99.md`](results/formalization/WAVE99.md).
+The preceding verified gate is [`WAVE98.md`](results/formalization/WAVE98.md).
 
 Among the verified pieces are height/arrow and six-vertex dictionaries,
 finite torus laws and balanced weak clusters, finite cell operators,
@@ -104,13 +105,17 @@ results. Every remaining model hypothesis and statistical premise stays
 explicit. A finite client, a conditional theorem or an accepted wave fragment
 is not the full QIP.
 
-Wave 97 is the preceding fully integrated checkpoint. The rough native-effort
-estimate remains approximately 40%, with a broad 30–50% range **excluding**
-cited external results: it is a subjective work-package estimate, not a measured
-fraction of the formal proof. Signed cancellation of the current and unfinished
-correction advances covariation, but it does not put the actual residual path,
-changing-cell statistics, small-mass response or normalized QIP to zero. Late
-artifacts remain explicitly distinct from board acceptances.
+The rough native-effort estimate remains approximately 40%, with a broad
+30–50% range **excluding** cited external results: it is a subjective work-
+package estimate, not a measured fraction of the formal proof. Signed
+cancellation of the current and unfinished correction advances covariation,
+but it does not put the actual residual path, changing-cell statistics,
+small-mass response or normalized QIP to zero. Late artifacts remain
+explicitly distinct from board acceptances. Corrector-marked reconstruction
+uses a genuinely enriched observation and does not remove the older collision
+for the unenriched observation. Small-mass full-field control likewise does
+not restore a general finite-range/bounded-covariant equivalence, and the
+scaled phase defect does not represent the singular sheet on the phase side.
 
 ### Main outstanding native work
 
@@ -125,8 +130,7 @@ The coordinated conditional target is `CitedExternalInputs → qip` from
 **precisely scoped and source-audited** external mathematical results. These
 cited inputs are not silently imported as Lean axioms. Their native
 specializations and every paper-specific interface must still be proved.
-`NguyenQ` and the physical response/bracket/statistics are internal native
-work, not black-box citations. See
+The physical response, brackets and statistics are native work. See
 [`REMAINING_OBLIGATIONS.md`](results/formalization/REMAINING_OBLIGATIONS.md),
 [`QIP_CONDITIONAL_TARGET.md`](results/formalization/QIP_CONDITIONAL_TARGET.md),
 [`QIP_EXTERNAL_REMAINING.md`](results/formalization/QIP_EXTERNAL_REMAINING.md)
@@ -152,7 +156,7 @@ original external theorem.
 Naming an external statement as a hypothesis is not a proof of that hypothesis
 or of its intended instantiation. Conversely, an externally published theorem
 is not thereby a formally proved theorem in this repository. All statuses
-below refer to the verified Wave 98 root. The detailed native ledger is
+below refer to the verified Wave 99 root. The detailed native ledger is
 [`QIP_EXTERNAL_REMAINING.md`](results/formalization/QIP_EXTERNAL_REMAINING.md).
 
 #### DKKLM: full-plane law, components, signs and arms
@@ -182,7 +186,11 @@ supplied zero-winding weak cluster, including finite height-local remote
 conditioning. Complete selected-spin/component laws, sector positivity and the
 intended Gibbs identification are still missing. `FlatFamilyRadiusStatistics`
 further proves marked singleton/radius-one geometry and strict marked-tail
-exclusion, with nonuniform finite positivity only. No status is promoted.
+exclusion, with nonuniform finite positivity only.
+`NonSingletonActualComponentSigns` adds an exact four-point component and
+constant physical sign on a clopen finite-height cylinder strictly charged by
+one actual stationary orbit law. This is one deterministic local sector, not
+a fair/independent or general selected-spin law. No status is promoted.
 
 #### DCHLRR: logarithmic height variance
 
@@ -192,7 +200,7 @@ arXiv:1911.00092v2](https://arxiv.org/abs/1911.00092v2).
 
 | Cited statement | Local status | Proved evidence and exact remaining clause |
 |---|---|---|
-| **Theorem 1.1:** uniform two-sided logarithmic height-variance bounds, transferred through tori/full-plane height limits | **Partial proved** | `log_height_variance_of_cluster` and `log_height_variance_of_finiteArrowCylinder_tendsto` transfer supplied finite-volume bounds through weak limits. `zeroWinding_log_height_variance_of_dchlrr_of_cluster` packages this through the explicit `PositiveLogTorusDCHLRRInput`. `PaperTransverseScaleBridge` derives the squared-scale comparison only after supplying that input and the separate `qhcomp` estimate $|V-H|\le K_0$. `PhysicalCutoffZeroMode` sharpens the finite spectral comparison to $|V-4(M-Z)|\le G/2$ and shows why dropping zero-gradient mass is not free, but its corrected-mass and gradient premises are explicit. The full-plane spectral measure, torus-uniform input and geometric `qhcomp` are not proved, nor is the Gibbs/model identification. `AugmentedCutoffSpectral` now gives a genuine finite-period Fourier resolution on the literal augmented action and proves the corrected zero-atom multiplier sandwich, but not the cumulative nonperiodic cutoff spectrum, original-height comparison or small-mass response. Exact zero/unit-distance calculations and distance-$\ge2$ normalization are handled separately; the false unshifted unit-distance upper bound is not silently assumed. |
+| **Theorem 1.1:** uniform two-sided logarithmic height-variance bounds, transferred through tori/full-plane height limits | **Partial proved** | `log_height_variance_of_cluster` and `log_height_variance_of_finiteArrowCylinder_tendsto` transfer supplied finite-volume bounds through weak limits. `zeroWinding_log_height_variance_of_dchlrr_of_cluster` packages this through the explicit `PositiveLogTorusDCHLRRInput`. `PaperTransverseScaleBridge` derives the squared-scale comparison only after supplying that input and the separate `qhcomp` estimate $|V-H|\le K_0$. `PhysicalCutoffZeroMode` sharpens the finite spectral comparison to $|V-4(M-Z)|\le G/2$ and shows why dropping zero-gradient mass is not free, but its corrected-mass and gradient premises are explicit. The full-plane spectral measure, torus-uniform input and geometric `qhcomp` are not proved, nor is the Gibbs/model identification. `AugmentedCutoffSpectral` gives a genuine finite-period Fourier resolution on the literal augmented action and proves the corrected zero-atom multiplier sandwich, but not a nonperiodic spectral measure, original-height comparison or small-mass response. The late `CumulativeNonperiodicSpectral` package constructs the one-copy nonperiodic cumulative cutoff and retains all cross-mode terms; cumulative spectral additivity, conditional orthogonality and `qhcomp` remain open. Exact zero/unit-distance calculations and distance-$\ge2$ normalization are handled separately; the false unshifted unit-distance upper bound is not silently assumed. |
 
 #### Ray–Spinka: proper 3-colourings, height and mixing
 
@@ -210,7 +218,7 @@ Ergodic Theory Dynam. Systems **43**(6) (2023), 2002–2027.
 | Cited statement | Local status | Proved evidence and exact remaining clause |
 |---|---|---|
 | **Amri–Kerfaf, *On the translation invariant operators on $\ell^p(\mathbb Z^d)$*, Theorem 2.8:** discrete Mikhlin multiplier theorem | **Not proved at all** in the required generality | Square-ice-specific symbol, derivative and multiplier fragments are not the full discrete Mikhlin theorem. Gaussian or free-cell estimates are not substitutes. |
-| **Coifman–Weiss, *Transference Methods in Analysis* (1977):** augmented measure-preserving-action transference | **Partial proved** | [`PhaseNormClosureTransference.lean`](SquareIce/InfiniteVolume/PhaseNormClosureTransference.lean) proves exact summable-kernel raw-norm transfer and norm-closure extension. Non-summable/nonperiodic singular approximants and the complete CCW specialization are absent. `SingularSheetRawWienerObstruction` now proves that **no sequence of absolutely summable two-index kernels** converges to the genuine raw singular sheet in counting-measure raw $L^2$ operator norm, with exact norm $\pi$ and sharp zero-approximant distance. `SingularSheetNonSummableApproximation` now constructs a genuinely non-summable affine family that converges in operator norm with defects between $\sqrt2/(N+1)$ and $2/(N+1)$, on its zero/delta clients. But the earlier summable-Wiener norm-closure wrapper still does not accept its operators, so phase transference remains open. |
+| **Coifman–Weiss, *Transference Methods in Analysis* (1977):** augmented measure-preserving-action transference | **Partial proved** | [`PhaseNormClosureTransference.lean`](SquareIce/InfiniteVolume/PhaseNormClosureTransference.lean) proves exact summable-kernel raw-norm transfer and norm-closure extension, but not complete CCW. `SingularSheetNonSummableApproximation` constructs non-summable raw norm approximants with defects $\sqrt2/(N+1)\le\|A_N-S\|\le2/(N+1)$. `SingularSheetPhaseClosureObstruction` sharpens the boundary: every `S+T_K` for summable `K` has exact distance $\pi$ from the summable raw-convolution image, so the old closure wrapper cannot target it. The scaled cutoff-one defect has phase-norm control and limit zero, but there is no phase representation of the singular sheet or full `A_N`. The controlled summable defect does not contradict the independent six-periodic raw/phase mismatch or prove general transference. |
 | **Ransford, *Potential Theory in the Complex Plane*:** log-subharmonic maximum principle on the disk/slit | **Partial proved** | [`JoukowskiTwoConstants.lean`](SquareIce/Analysis/JoukowskiTwoConstants.lean) proves an ellipse/focal-slit variant; native coarse-matrix/real continuation and sampled-cell Fubini refinements also exist. This is neither a general Ransford proof nor the normalized scale-uniform statistical response; residual outer/slit and scale estimates stay explicit. |
 | **Moser (1960), *A new proof of De Giorgi's theorem…*:** finite-cell version with both adjoint equations | **Partial proved** | Finite-cell duality, source absorption, cutoffs and weighted moment/reflection results exist. `CellJoinedReflectedEnergy` proves the optional-seam nine-fibre weighted energy bound with factor 18, not merely the older vertex-moment bound. Complete adjoint Moser iteration and physical changing-cell bounds are not proved. |
 | **Wu (1999):** forward/backward additive-functional decomposition in the required jump-current form | **Partial proved** | Genuine forward natural-filtration and completed-arrival martingales exist. `CorrectedNaturalMixedPreStopping` now combines all count strata through unconditional integrability and real conditional quenched laws, proving all-count pre-stopping cancellation and a fixed-time joint-natural projection martingale. This is not a common continuous representative or reversible forward/backward pair. Late completed-arrival UI and ordered first-arrival martingale mechanisms strengthen the stopped mixed covariation, but two-time predictable covariation on the full natural filtration, optional/common versions and full residual-current control remain open. |
@@ -232,14 +240,12 @@ Ergodic Theory Dynam. Systems **43**(6) (2023), 2002–2027.
 - **The deterministic height/colouring dictionary:** the anchored unique lift
   above is fully proved and is used directly rather than re-assumed.
 
-`NguyenQ` Sections 4.2, 4.4, 5.1 and 6.1 are **not external assumptions**:
-their cell, source, current, corrector and forward/backward arguments are
-native obligations to reprove. Likewise `qip`, `MainMomentStatement`,
-normalized predictable brackets, physical small-mass response, maximal-path
-tightness, corrector removal and terminal-product uniform integrability are
-principal targets or native work, not external theorems to import by name.
-Generic Gaussian, independent-shell, free-cube, free-field or i.i.d. models
-are not legitimate substitutes for the actual square-ice geometry.
+`qip`, `MainMomentStatement`, normalized predictable brackets, physical
+small-mass response, maximal-path tightness, corrector removal and
+terminal-product uniform integrability are principal targets or native work,
+not external theorems to import by name. Generic Gaussian, independent-shell,
+free-cube, free-field or i.i.d. models are not legitimate substitutes for the
+actual square-ice geometry.
 
 ## Source reuse and workflow
 

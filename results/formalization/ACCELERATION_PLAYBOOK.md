@@ -12,37 +12,41 @@ It maps the **remaining native proof obligations** to concrete proof
 mechanisms, exact source versions, clients, and integration checks. It is not a
 list of GitHub projects whose advertised theorem names can simply be imported.
 
-Current verified checkpoint: **Wave 98**, developed from commit
-`58a2cd9d33a17e29ceafc8e70642c9c38f032f6a`, with five independently accepted
-and three separately reviewed late artifact sets:
-**1018 modules / 715 audits / 947 aggregate imports / 1,210 artifacts**,
-**2,928 unique integrated probes**, **14,421 permitted axiom groups** and
+Current verified checkpoint: **Wave 99**, developed from mathematical commit
+`bbd517608f736706c73dd3ecd6b3dba69c2aac1a`, with seven independently accepted
+directions and one separately reviewed late artifact:
+**1034 modules / 723 audits / 963 aggregate imports / 1,226 artifacts**,
+**3,073 unique integrated probes**, **14,711 permitted axiom groups** and
 **49 axiom-free declarations in the full run** (no new ones). The complete gate
-is `BUILD_1018.log` plus `verification/run-1018.log`; machine-derived counts
-are in `verification/wave98-targeted-pass.json`. Wave 98 contributes 288 direct
-and 288 aggregate probes and forests of stopped/field/spectral interfaces, not a
-proof completion estimate. Read [WAVE98.md](WAVE98.md) before choosing next work.
+is `BUILD_1034.log` plus `verification/run-1034.log`, completed in 894 seconds
+against verified caches, not from empty. Machine counts are in
+`verification/wave99-targeted-pass.json`; exact scopes are in [WAVE99.md](WAVE99.md).
 
-Lag-sensitive second-moment corridor control, affine non-summable raw
-approximation, exact marked flat-singleton radius statistics, polarized
-covariance and periodic augmented spectral resolution are now proved. Do not
-repeat those mechanisms. Completed-arrival stopped UI/martingales,
-bounded-covariant full-field fourth jumps, and the explicit nonzero-corrector
-prefix collision are late coordinator-reviewed artifacts, not accepted board
-solutions. They do not give common natural covariation, unconditional small-ν
-statistics, cumulative nonperiodic cutoff spectra or general reconstruction.
+New work must consume, not repeat, the cumulative nonperiodic one-copy field,
+corrector-marked first-prefix decoder, exact four-point sign sector,
+countable arbitrary-real stopping-window fourth bound, explicit $\nu^{-4}$
+full-process jump estimate, real annealed corrected-moment mixture, completed-
+arrival mixed càdlàg residual, and exact $\pi$ distance of the singular-Wiener
+coset from the summable raw image. None derives its physical statistical
+inputs or the literal paper targets merely by compiling.
 
-The next critical applications are the actual cumulative spectral measure and
-corrected-mass/small-mass response, original-height `qhcomp`, general observable
-reconstruction and null visibility, full selected-sign/component laws and sector
-positivity, proper normalized natural brackets, optional-time representatives,
-phase-compatible transference and actual maximal-path tightness. Preserve the
-wide effort estimate (about 40% native work, broad 30–50% excluding external
-inputs) only as a subjective planning range, not as a measured proof fraction.
-Wave 98 is the remote synchronization checkpoint. The exact integrated commit
-`bbd517608f736706c73dd3ecd6b3dba69c2aac1a` was pushed without force and read
-back by a fresh fetch of `main`; the interval and remaining blockers are recorded
-in `FIVE_WAVE_CADENCE.md`.
+Counterexamples remain statement-specific safeguards: the old unenriched
+prefix reconstruction still fails; finite range is not generally bounded
+covariance; the scaled summable phase defect is not a phase representation of
+the singular sheet; a small-$\\nu$ bound is not a uniform small-$\\nu$ limit;
+a cross-mode formula is not spectral orthogonality; and the vanishing old
+striped ratio says nothing about the full complement. Keep those negative
+results for their mathematical content, not as progress claims.
+
+The next critical inputs are cross-band orthogonality/`qadd`, large-radius
+increment control/`qhtail`, corrected mass and `qhcomp`, the physical
+small-mass response, actual occupation and residual-moment statistics,
+component/radius/scale tails, normalized natural covariation, visibility of
+the additional state marks (or another valid observation), full singular phase
+representation, and maximal-path/Aldous/$J_1$ tightness. Preserve the rough
+40% native-effort estimate, broad 30–50% excluding cited external inputs, only
+as subjective planning—not a measured proof fraction. Wave 98 and its receipt
+are already remotely synchronized; the next such checkpoint is Wave 103.
 
 The following are explicitly unproved and must not be inferred from any source
 package or closed-board status:
@@ -247,13 +251,14 @@ Read `CorrectedNaturalNormalizedGridOccupation` and
 `CorrectedNaturalProjectedCurrentMartingale`; do not repeat those proofs.
 
 This cancellation is **not** the assertion that the residual path is zero.
-`CorrectedNaturalPrefixLoss` is a real single-axis counterexample to generic
-strict-prefix reconstruction. The next proof must choose appropriate
-observations or a completed null-visible interface to discharge actual
-`R,hnull`, construct the common covariation representative, and retain the
-mixed Hermitian residual in `CorrectedNaturalNormalizedGridHermitian`
-instead of asserting off-diagonal cancellation. Normalized planar refinement
-and bracket convergence are still open.
+`CorrectedNaturalPrefixLoss` and the explicit two-axis collision rule out their
+respective unenriched nonzero-corrector decoders.
+`CorrectedNaturalCorrectorMarkedVisibility` shows what an explicitly enriched
+observation can recover on a good one-arrival stratum, but not why those marks
+would be available in the old filtration. Thus it neither repairs `R,hnull`
+nor produces arbitrary-prefix visibility. Use that contrast rather than
+repeating the old counterexample or treating its alternative as a discharge.
+Normalized planar refinement and common conditional covariation are still open.
 
 Then and only then attempt the full typeclass
 `CorrectedPredictableCovariationCondition` with one common measurable continuous

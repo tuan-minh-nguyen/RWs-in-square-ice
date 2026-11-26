@@ -1,0 +1,55 @@
+import SquareIce.Components.NonSingletonActualComponentSignsClient
+
+#check @SquareIce.FiniteOrbitExample.oddOpenStep_congr_of_eqOn_adjacent
+#print axioms SquareIce.FiniteOrbitExample.oddOpenStep_congr_of_eqOn_adjacent
+
+#check @SquareIce.FiniteOrbitExample.complementComponent_sampleHeight_zero
+#print axioms SquareIce.FiniteOrbitExample.complementComponent_sampleHeight_zero
+
+#check @SquareIce.FiniteOrbitExample.defectStepCoordinates
+#print axioms SquareIce.FiniteOrbitExample.defectStepCoordinates
+
+#check @SquareIce.FiniteOrbitExample.defectCoordinates
+#print axioms SquareIce.FiniteOrbitExample.defectCoordinates
+
+#check @SquareIce.FiniteOrbitExample.mem_defectCoordinates_of_mem_envelope
+#print axioms SquareIce.FiniteOrbitExample.mem_defectCoordinates_of_mem_envelope
+
+#check @SquareIce.FiniteOrbitExample.mem_defectCoordinates_of_mem_envelope_of_adjacent
+#print axioms SquareIce.FiniteOrbitExample.mem_defectCoordinates_of_mem_envelope_of_adjacent
+
+#check @SquareIce.FiniteOrbitExample.defectCylinder
+#print axioms SquareIce.FiniteOrbitExample.defectCylinder
+
+#check @SquareIce.FiniteOrbitExample.mem_defectCylinder_iff
+#print axioms SquareIce.FiniteOrbitExample.mem_defectCylinder_iff
+
+#check @SquareIce.FiniteOrbitExample.isClopen_defectCylinder
+#print axioms SquareIce.FiniteOrbitExample.isClopen_defectCylinder
+
+#check @SquareIce.FiniteOrbitExample.sampleEnv_zero_mem_defectCylinder
+#print axioms SquareIce.FiniteOrbitExample.sampleEnv_zero_mem_defectCylinder
+
+#check @SquareIce.FiniteOrbitExample.complementComponent_eq_envelope_of_mem_defectCylinder
+#print axioms SquareIce.FiniteOrbitExample.complementComponent_eq_envelope_of_mem_defectCylinder
+
+#check @SquareIce.FiniteOrbitExample.finiteComponent_of_mem_defectCylinder
+#print axioms SquareIce.FiniteOrbitExample.finiteComponent_of_mem_defectCylinder
+
+#check @SquareIce.FiniteOrbitExample.ncard_component_of_mem_defectCylinder
+#print axioms SquareIce.FiniteOrbitExample.ncard_component_of_mem_defectCylinder
+
+#check @SquareIce.FiniteOrbitExample.oddSpin_eq_neg_one_of_mem_defectCylinder
+#print axioms SquareIce.FiniteOrbitExample.oddSpin_eq_neg_one_of_mem_defectCylinder
+
+#check @SquareIce.FiniteOrbitExample.complementComponent_sampleEnv_zero
+#print axioms SquareIce.FiniteOrbitExample.complementComponent_sampleEnv_zero
+
+#check @SquareIce.FiniteOrbitExample.sampleEnv_zero_component_nonSingleton
+#print axioms SquareIce.FiniteOrbitExample.sampleEnv_zero_component_nonSingleton
+
+#check @SquareIce.FiniteOrbitExample.oddSpin_sampleEnv_zero_outer
+#print axioms SquareIce.FiniteOrbitExample.oddSpin_sampleEnv_zero_outer
+
+#check @SquareIce.FiniteOrbitExample.measureReal_orbit_defectCylinder_pos
+#print axioms SquareIce.FiniteOrbitExample.measureReal_orbit_defectCylinder_pos
