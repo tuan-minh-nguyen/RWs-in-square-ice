@@ -1496,3 +1496,9 @@ plane proofs. Those clauses, actual radius/crossing statistics, `qadd`,
 remain required. The literal `qip`, conditional QIP and
 `thm:main`/`MainMomentStatement` remain unproved. The proposed ChatGPT/O2
 handout was cancelled by the user and is not a pending synchronization item.
+
+Synchronization: the exact integration commit
+`751c8585776d1514d87fc4eedeeb7f9ea8cf9811` was pushed normally to the
+connected repository. A fresh `main` fetch returned that same OID. This
+readback covers the verified integration and receipts above, not a completed
+O1 proof or principal theorem.
