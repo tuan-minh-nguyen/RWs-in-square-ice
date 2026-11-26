@@ -1,0 +1,76 @@
+# Return to O1 after the current swarms
+
+## Explicit user direction
+
+The person asked: “After this swarms let go back to O1.”  This is a current
+priority instruction, not an old standing project preference.  The active
+Ray–Spinka pair is `smwxwo44n`; do not open another Ray–Spinka wave after it.
+Let that pair finish, referee its reports independently, and finish the
+verified integration checkpoints rather than discard validated work.  The
+repeated m1/m4 reports from `smwxvbw5q` and m1/m2 from `smwxvvotc` were already
+accepted; do not judge them again or claim they are pending new mathematics.
+
+## Integration to finish first
+
+- Current gated batch: eight modules, four audits, 111 direct declarations;
+  proposed total 1,175 modules, 788 audits, 1,104 aggregate imports.  Build
+  exit is zero; the full registry audit also passed in job `jmwxweznl`, with all
+  frozen inputs unchanged.
+- Next staged batch: five modules, two audits, 65 direct declarations;
+  proposed total 1,180 modules, 790 audits, 1,109 aggregate imports.  Private
+  combined preflight passed, including the merged integrated audit.  It is now
+  applied and its independent dependency-aware gate has also passed.
+- Apply only the explicit staged paths.  Commit after the corresponding full
+  build and per-declaration root axiom registry passes.  These are
+  dependency-aware incremental gates, not independent from-empty rebuilds.
+
+## O1 is the actual-model/statistical dictionary
+
+Authoritative scope: `results/formalization/REMAINING_OBLIGATIONS.md`, section
+“O1 — Actual model, geometric cutoff and sign/statistical dictionary”.
+Do not redo finite spectral additivity, conditioned moment transports,
+CBC/FKG, elementary finite height/colour correspondence or the already checked
+finite alternating/native bridge.
+
+Genuine open work to address afterward:
+
+1. Instantiate the intended full-plane law and its isometry/reversal
+   compatibility, not an arbitrary `StationaryModel`.  In particular inspect
+   `SquareIce/TorusLimit/BalancedPlaneE1.lean`: `BalancedPlaneLimit` retains
+   its supplied full diagonal balanced-torus limit and transpose/reflection
+   inputs; E1/E3 are not therefore discharged from an arbitrary cluster.
+2. Prove the actual conditional fair-sign law jointly with selected geometry.
+   `E3PhysicalComponentSignInput` in
+   `SquareIce/Components/CompatibleSquareIceSignCovariance.lean` requires a
+   varying-component bounded-observable identity under
+   `selectedGeometrySigma`, including simultaneous component events and
+   integrability.  It is not a covariance/zero or independent-seed proxy.
+3. Discharge genuine geometric inputs for `ActualRadiusCircuitInterface` and
+   `ActualSameScaleCrossingInterface`.  The first has the exact implication
+   `E.K ω seed (L/8) 4 = 0 → componentRadiusTop (normalizedHeight ω) seed ≤
+   ENNReal.ofReal L` (for `64 ≤ L`).  `Tails.lean` deliberately leaves K/Z
+   geometric meanings and the trapping proof outside its algebraic interface;
+   do not manufacture toy counts merely to make K zero or assume the desired
+   radius trap as a field.  `ActualSameScaleCrossingInterface` requires the
+   actual source count bound, not a disconnected arm-estimate assumption.
+4. Build simultaneous odd-seed saturated dyadic data on one common AE event,
+   with radius/count/moment laws and a single geometry/sign conditioning
+   sigma-field.  Identify normalized height, component sign and primal/dual
+   local source together.  Strong all-environment `ActualBandData` is
+   uninhabitable; use the genuine AE alternative and do not revive that false
+   universal claim.  Preserve phase-augmented lattice actions.
+5. Translate these into the actual changing-cell/cutoff statistics, then
+   evaluate the native moment/Schur comparisons only after the common model is
+   fixed.  A finite diamond experiment, a conditional theorem under a
+   self-referential hypothesis, or an arbitrary stationary law is not a model
+   instantiation.
+
+Suggested first independent directions: an E1/E3 actual sign-and-field
+conditional-law bridge, and a native radius/crossing geometric trap whose
+exact K/count conventions and actual component constructions are proved.
+Read the local finite DLR, fibre/absolute-law and external-boundary sources
+before fixing the targets; do not repeat the already discarded broad claims
+about independence or full torus/Gibbs identification.  Genuine partial
+results must have non-vacuous clients and clearly named source hypotheses.
+
+Literal `qip`, `thm:main`, `MainMomentStatement` and full O1 remain open.

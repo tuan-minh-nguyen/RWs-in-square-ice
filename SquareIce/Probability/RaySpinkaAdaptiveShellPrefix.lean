@@ -65,9 +65,10 @@ theorem shellResampling_stageReflection_one (γ : LoopGeometry v)
     rw [hδ.2.2 z hz]
     ring
 
-/-- The previously unresolved nonempty first prefix is saturated on every
-actual survival fibre, using only the source's simple-diagonal child class at
-the actual old and reflected roots. -/
+/-- Historical raw-list first-prefix identity, not nonterminal source
+saturation.  By `SourceLoopCatalogueObstruction`, `hS h.1` forces the raw
+selector to stop; hence the surviving nonterminal fibre is empty.  A valid
+statement requires a source-simple catalogue rather than this raw predicate. -/
 theorem prefixStageSaturation_one (γ : LoopGeometry v)
     (a : (γ.enclosed : Set (ℤ × ℤ))) (ha : a.1 ∈ γ.circuit)
     (H : ℤ) (hH : H % 2 = 0) (n : ℕ) (hn : 1 ≤ n)

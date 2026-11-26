@@ -1220,3 +1220,16 @@ import SquareIce.Probability.RaySpinkaInitialLoopPosterior
 import SquareIce.Probability.RaySpinkaInitialLoopPosteriorClient
 import SquareIce.Probability.RaySpinkaPlanarBlockingObstruction
 import SquareIce.Probability.RaySpinkaPlanarBlockingObstructionClient
+
+import SquareIce.Probability.RaySpinkaDCHLRRArcSelection
+import SquareIce.Probability.RaySpinkaDCHLRRArcSelectionClient
+import SquareIce.Probability.RaySpinkaSourceLoopCatalogueObstruction
+import SquareIce.Probability.RaySpinkaSourceLoopCatalogueObstructionClient
+
+import SquareIce.Probability.RaySpinkaStrictDiagonalNesting
+
+import SquareIce.Probability.RaySpinkaStrictDiagonalNestingClient
+
+import SquareIce.Probability.RaySpinkaLevelTwoWinding
+
+import SquareIce.Probability.RaySpinkaLevelTwoWindingClient

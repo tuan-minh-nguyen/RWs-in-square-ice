@@ -779,8 +779,12 @@ theorem simpleDiagonalChildEnvelope {h : ℤ × ℤ → ℤ}
     exact sameHeight_union_envelope hγ.1 hδ.1 hlevel
 
 
-/-- The precise catalogue restriction needed to use the source theorems with
-a source-only catalogue of loops. -/
+/-- Historical raw-list catalogue restriction.  This does **not** restrict the
+catalogue to source loops: every eligible raw representative must be simple.
+`SourceLoopCatalogueObstruction` proves that head duplication preserves
+eligibility but not simplicity, so this predicate holds precisely when the raw
+selector stops.  In particular, pairing it with an eligible or selected child
+is vacuous.  A source-simple subtype/restricted selector is still needed. -/
 def SimpleDiagonalChildrenOnly {h : ℤ × ℤ → ℤ}
     (parent : EssentialLoopDatum h v) : Prop :=
   ∀ γ : LoopGeometry v, EssentialChildGeometry γ parent → SimpleDiagonalLoop γ

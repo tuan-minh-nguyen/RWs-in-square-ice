@@ -848,6 +848,10 @@ AUDITS = [
     "RaySpinkaAdaptiveShellSaturationAudit.lean",
     "RaySpinkaInitialLoopPosteriorAudit.lean",
     "RaySpinkaPlanarBlockingObstructionAudit.lean",
+    "RaySpinkaDCHLRRArcSelectionAudit.lean",
+    "RaySpinkaSourceLoopCatalogueObstructionAudit.lean",
+    "RaySpinkaStrictDiagonalNestingAudit.lean",
+    "RaySpinkaLevelTwoWindingAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

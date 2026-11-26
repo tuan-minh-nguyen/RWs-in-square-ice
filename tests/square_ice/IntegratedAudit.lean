@@ -7750,3 +7750,334 @@ set_option pp.explicit true
 #check @SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.Client.checker_uniformMeasure_real_singleton
 #print axioms SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.Client.checker_uniformMeasure_real_singleton
 
+
+-- Registered from tests/square_ice/RaySpinkaDCHLRRArcSelectionAudit.lean
+/- Full explicit signatures and per-declaration axiom audits. -/
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.positiveAchievingEvent
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.positiveAchievingEvent
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.positiveAchievingEvent_eq_flippedNegative
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.positiveAchievingEvent_eq_flippedNegative
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.increasing_positiveAchievingEvent
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.increasing_positiveAchievingEvent
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.achievingCrossing_iff_exists_of_start_arc_cover
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.achievingCrossing_iff_exists_of_start_arc_cover
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.positiveAchievingEvent_eq_iUnion
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.positiveAchievingEvent_eq_iUnion
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.negativeAchievingEvent_eq_iUnion
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.negativeAchievingEvent_eq_iUnion
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.weightedProbability_one_eq_signedUniform
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.weightedProbability_one_eq_signedUniform
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.planarSignedUniformMeasure_fkg
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.planarSignedUniformMeasure_fkg
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.DecreasingEvent
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.DecreasingEvent
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.signedHomNeg_order_reflecting
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.signedHomNeg_order_reflecting
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.planarSignedUniformMeasure_real_preimage_neg
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.planarSignedUniformMeasure_real_preimage_neg
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.planarSignedUniformMeasure_fkg_decreasing
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.planarSignedUniformMeasure_fkg_decreasing
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.decreasing_finiteInter
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.decreasing_finiteInter
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.planarSignedUniformMeasure_prod_le_inter_decreasing
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.planarSignedUniformMeasure_prod_le_inter_decreasing
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.exists_positiveAchieving_one_sub_le_rpow
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.exists_positiveAchieving_one_sub_le_rpow
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.positiveAchieving_probability_eq_negative
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.positiveAchieving_probability_eq_negative
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.exists_negativeAchieving_one_sub_le_rpow
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.exists_negativeAchieving_one_sub_le_rpow
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.exists_positiveAchieving_family_one_sub_le_rpow
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.exists_positiveAchieving_family_one_sub_le_rpow
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.exists_negativeAchieving_family_one_sub_le_rpow
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.exists_negativeAchieving_family_one_sub_le_rpow
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.nonpositiveCrossingEvent
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.nonpositiveCrossingEvent
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.decreasing_negativeAchievingEvent
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.decreasing_negativeAchievingEvent
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.decreasing_nonpositiveCrossingEvent
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.decreasing_nonpositiveCrossingEvent
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.rpow_inv_eight_mul
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.rpow_inv_eight_mul
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.exists_negativeAchieving_one_sub_le_rpow_eight
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.exists_negativeAchieving_one_sub_le_rpow_eight
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.bridgePreparationEvent
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.bridgePreparationEvent
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.measureReal_sub_two_le_preparation
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.measureReal_sub_two_le_preparation
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.one_third_pow_four_le_bridgePreparation
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.one_third_pow_four_le_bridgePreparation
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.pow_four_le_four_inter_of_decreasing
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.pow_four_le_four_inter_of_decreasing
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.one_third_pow_four_le_bridgePreparation_of_decreasing
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.one_third_pow_four_le_bridgePreparation_of_decreasing
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.eightArc
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.eightArc
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.eightArc_cover
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.eightArc_cover
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.baseNegative
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.baseNegative
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.branchNegative
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.branchNegative
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.branchNegative_eq_base
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.branchNegative_eq_base
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.negativeTwo_mem_branch
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.negativeTwo_mem_branch
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.negativeTwo_mem_base
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.negativeTwo_mem_base
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.positiveTwo_not_mem_base
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.positiveTwo_not_mem_base
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.baseNegative_probability_pos
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.baseNegative_probability_pos
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.selectionP
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.selectionP
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.selectionP_nonneg
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.selectionP_nonneg
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.selectionP_lt_one
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.selectionP_lt_one
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.selectionP_base_estimate
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.selectionP_base_estimate
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_eight_arc_selection
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_eight_arc_selection
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_eight_arc_selection_positive
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_eight_arc_selection_positive
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_flip_probability
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_flip_probability
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_positive_branch_fkg
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_positive_branch_fkg
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.baseNegative_decreasing
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.baseNegative_decreasing
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_negative_pow_four_le_inter
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_negative_pow_four_le_inter
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_bridge_preparation_lower
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_bridge_preparation_lower
+
+#check @SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_bridge_preparation_positive
+#print axioms SquareIce.RaySpinka.DCHLRRArcSelection.Client.actual_bridge_preparation_positive
+
+
+-- Registered from tests/square_ice/RaySpinkaSourceLoopCatalogueObstructionAudit.lean
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.mem_duplicateHead
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.mem_duplicateHead
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.duplicateHeadGeometry
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.duplicateHeadGeometry
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.duplicateHeadGeometry_circuitHeight
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.duplicateHeadGeometry_circuitHeight
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.duplicateHead_eligible
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.duplicateHead_eligible
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.not_simpleDiagonalLoop_duplicateHead
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.not_simpleDiagonalLoop_duplicateHead
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.not_simpleDiagonalChildrenOnly_of_eligible
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.not_simpleDiagonalChildrenOnly_of_eligible
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.simpleDiagonalChildrenOnly_iff_no_eligible
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.simpleDiagonalChildrenOnly_iff_no_eligible
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.simpleDiagonalChildrenOnly_iff_genuineOutermost_none
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.simpleDiagonalChildrenOnly_iff_genuineOutermost_none
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.not_selected_of_simpleDiagonalChildrenOnly
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.not_selected_of_simpleDiagonalChildrenOnly
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.sourceOutermostChild_of_revealedFiberStable
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.sourceOutermostChild_of_revealedFiberStable
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.not_revealedFiberStable_of_not_sourceOutermostChild
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.not_revealedFiberStable_of_not_sourceOutermostChild
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.Client.duplicated_closedFour_initial_eligible
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.Client.duplicated_closedFour_initial_eligible
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.Client.duplicated_closedFour_not_simpleDiagonalLoop
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.Client.duplicated_closedFour_not_simpleDiagonalLoop
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.Client.closedFour_initial_sourceOutermost
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.Client.closedFour_initial_sourceOutermost
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.Client.closedFour_initial_genuineOutermost_ne_none
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.Client.closedFour_initial_genuineOutermost_ne_none
+
+#check @SquareIce.RaySpinka.SourceLoopCatalogueObstruction.Client.closedFour_initial_faithful_obstruction
+#print axioms SquareIce.RaySpinka.SourceLoopCatalogueObstruction.Client.closedFour_initial_faithful_obstruction
+
+-- Registered from tests/square_ice/RaySpinkaStrictDiagonalNestingAudit.lean
+#check @SquareIce.RaySpinka.StrictNesting.shape
+#print axioms SquareIce.RaySpinka.StrictNesting.shape
+#check @SquareIce.RaySpinka.StrictNesting.shape_circuit
+#print axioms SquareIce.RaySpinka.StrictNesting.shape_circuit
+#check @SquareIce.RaySpinka.StrictNesting.shape_enclosed
+#print axioms SquareIce.RaySpinka.StrictNesting.shape_enclosed
+#check @SquareIce.RaySpinka.StrictNesting.shape_exterior
+#print axioms SquareIce.RaySpinka.StrictNesting.shape_exterior
+#check @SquareIce.RaySpinka.StrictNesting.outer_circuit_not_mem_inner_enclosed
+#print axioms SquareIce.RaySpinka.StrictNesting.outer_circuit_not_mem_inner_enclosed
+#check @SquareIce.RaySpinka.StrictNesting.essentialChild_circuits_disjoint
+#print axioms SquareIce.RaySpinka.StrictNesting.essentialChild_circuits_disjoint
+#check @SquareIce.RaySpinka.StrictNesting.essentialChild_parent_circuit_not_mem_enclosed
+#print axioms SquareIce.RaySpinka.StrictNesting.essentialChild_parent_circuit_not_mem_enclosed
+#check @SquareIce.RaySpinka.StrictNesting.Client.initialSixParent
+#print axioms SquareIce.RaySpinka.StrictNesting.Client.initialSixParent
+#check @SquareIce.RaySpinka.StrictNesting.Client.closedSix_closedFour_circuits_disjoint
+#print axioms SquareIce.RaySpinka.StrictNesting.Client.closedSix_closedFour_circuits_disjoint
+#check @SquareIce.RaySpinka.StrictNesting.Client.closedSix_circuit_not_mem_closedFour_enclosed
+#print axioms SquareIce.RaySpinka.StrictNesting.Client.closedSix_circuit_not_mem_closedFour_enclosed
+#check @SquareIce.RaySpinka.StrictNesting.Client.initialSixParent_circuit_not_mem_closedFour_enclosed
+#print axioms SquareIce.RaySpinka.StrictNesting.Client.initialSixParent_circuit_not_mem_closedFour_enclosed
+#check @SquareIce.RaySpinka.StrictNesting.Client.outerSixAnchor_not_mem_closedFour_enclosed_strict
+#print axioms SquareIce.RaySpinka.StrictNesting.Client.outerSixAnchor_not_mem_closedFour_enclosed_strict
+
+-- Registered from tests/square_ice/RaySpinkaLevelTwoWindingAudit.lean
+/- Every new public declaration: full explicit argument signature and axioms. -/
+
+#check @SquareIce.RaySpinka.PlanarDuality.pathTrace_nil
+#print axioms SquareIce.RaySpinka.PlanarDuality.pathTrace_nil
+
+#check @SquareIce.RaySpinka.PlanarDuality.pathTrace_singleton
+#print axioms SquareIce.RaySpinka.PlanarDuality.pathTrace_singleton
+
+#check @SquareIce.RaySpinka.PlanarDuality.mem_pathTrace_of_consecutive
+#print axioms SquareIce.RaySpinka.PlanarDuality.mem_pathTrace_of_consecutive
+
+#check @SquareIce.RaySpinka.PlanarDuality.Consecutive.reverse
+#print axioms SquareIce.RaySpinka.PlanarDuality.Consecutive.reverse
+
+#check @SquareIce.RaySpinka.PlanarDuality.pathTrace_reverse
+#print axioms SquareIce.RaySpinka.PlanarDuality.pathTrace_reverse
+
+#check @SquareIce.RaySpinka.PlanarDuality.pathTrace_cons_cons
+#print axioms SquareIce.RaySpinka.PlanarDuality.pathTrace_cons_cons
+
+#check @SquareIce.RaySpinka.PlanarDuality.isPreconnected_pathTrace
+#print axioms SquareIce.RaySpinka.PlanarDuality.isPreconnected_pathTrace
+
+#check @SquareIce.RaySpinka.PlanarDuality.winding_eq_of_mem_pathTrace
+#print axioms SquareIce.RaySpinka.PlanarDuality.winding_eq_of_mem_pathTrace
+
+#check @SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_boundary_of_winding_ne
+#print axioms SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_boundary_of_winding_ne
+
+#check @SquareIce.RaySpinka.PlanarDuality.exists_common_vertex_of_winding_ne_of_boundary_subset
+#print axioms SquareIce.RaySpinka.PlanarDuality.exists_common_vertex_of_winding_ne_of_boundary_subset
+
+#check @SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_of_ordinary_le_cross_gt_of_winding_ne
+#print axioms SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_of_ordinary_le_cross_gt_of_winding_ne
+
+#check @SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_of_winding_ne_of_boundary_subset
+#print axioms SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_of_winding_ne_of_boundary_subset
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitVertices
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitVertices
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.highCircuit
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.highCircuit
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon_isSimple
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon_isSimple
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.highCircuit_chain
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.highCircuit_chain
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon_boundary_subset
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon_boundary_subset
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.evenFace_of_mem_circuitVertices
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.evenFace_of_mem_circuitVertices
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_high
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_high
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_two_of_mem
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_two_of_mem
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_zero_of_not_mem
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_zero_of_not_mem
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_one_of_not_mem
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_one_of_not_mem
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_isHeight
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_isHeight
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_center
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_center
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_exterior
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_exterior
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_center_ne_exterior
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_center_ne_exterior
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix_chain
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix_chain
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.center_mem_ordinaryPrefix
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.center_mem_ordinaryPrefix
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix_reverse_trace
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix_reverse_trace
+
+#check @SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.no_low_path_between_center_and_exterior
+#print axioms SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.no_low_path_between_center_and_exterior

@@ -97,6 +97,17 @@ in `smwx9lfml` and `smwxamiep`.
 retain their historical scopes. The current ledger is
 [`DEPENDENCIES.md`](results/formalization/DEPENDENCIES.md).
 
+A subsequent Ray–Spinka integration has also passed **1,175 modules, 788
+registered audits and 1,104 aggregate imports**, with **5,356 unique integrated
+probes**, **19,151 permitted-axiom groups**, **249 axiom-free declarations** and
+only the permitted logical axioms. Its complete logs are
+[`BUILD_1175_dependency_aware.log`](results/formalization/BUILD_1175_dependency_aware.log)
+and [`verification/run-1175.log`](results/formalization/verification/run-1175.log),
+with [`verification/ray-spinka-selection-source-obstruction-pass.json`](results/formalization/verification/ray-spinka-selection-source-obstruction-pass.json).
+It does not discharge the O1 model/statistical inputs below or either principal
+target. The preceding 1,076-module O1 checkpoint is retained as historical
+background, not as the latest file count.
+
 Six initial directions and four follow-up directions are accepted with
 bounded scopes. They establish translated/modal orthogonality and exact finite
 spectral additivity, selected-field grouped same-scale moments, and the

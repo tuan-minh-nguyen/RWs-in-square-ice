@@ -666,8 +666,10 @@ theorem shellResampling_of_shellFiber {γ δ : LoopGeometry v}
     have heq := h.2.2 zz hz
     simpa [zz, extendedHeight, extendInterior, hzγ, childLevel] using heq
 
-/-- Source-faithful adaptive saturation on every literal integrated shell
-fibre. This is not conditioned on an additional event. -/
+/-- Conditional raw-fibre identity.  The supplied `hδ` contradicts `hS h₀` by
+`SourceLoopCatalogueObstruction.not_simpleDiagonalChildrenOnly_of_eligible`.
+This is retained as an algebraic raw-list interface, not as a source-faithful
+nonterminal saturation theorem. -/
 theorem genuineEssentialTrace_one_shellFiber {γ δ : LoopGeometry v}
     (a : (γ.enclosed : Set (ℤ × ℤ))) (H : ℤ) (hH : H % 2 = 0)
     (h₀ : InteriorExtension γ a H)

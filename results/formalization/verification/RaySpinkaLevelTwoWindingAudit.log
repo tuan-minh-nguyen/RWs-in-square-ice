@@ -1,0 +1,183 @@
+SquareIce.RaySpinka.PlanarDuality.pathTrace_nil : SquareIce.RaySpinka.PlanarDuality.PathTrace [] = ∅
+'SquareIce.RaySpinka.PlanarDuality.pathTrace_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.pathTrace_singleton : ∀ (a : SquareIce.RaySpinka.PlanarDuality.Vertex),
+  SquareIce.RaySpinka.PlanarDuality.PathTrace [a] = ∅
+'SquareIce.RaySpinka.PlanarDuality.pathTrace_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.PlanarDuality.mem_pathTrace_of_consecutive : ∀ {γ : List SquareIce.RaySpinka.PlanarDuality.Vertex}
+  {u v : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  SquareIce.RaySpinka.PlanarDuality.Consecutive γ u v →
+    SquareIce.RaySpinka.PlanarDuality.toPlane u ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ ∧
+      SquareIce.RaySpinka.PlanarDuality.toPlane v ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ
+'SquareIce.RaySpinka.PlanarDuality.mem_pathTrace_of_consecutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.PlanarDuality.Consecutive.reverse : ∀ {V : Type u_1} {γ : List V} {u v : V},
+  SquareIce.RaySpinka.PlanarDuality.Consecutive γ u v → SquareIce.RaySpinka.PlanarDuality.Consecutive γ.reverse v u
+'SquareIce.RaySpinka.PlanarDuality.Consecutive.reverse' depends on axioms: [propext]
+SquareIce.RaySpinka.PlanarDuality.pathTrace_reverse : ∀ (γ : List SquareIce.RaySpinka.PlanarDuality.Vertex),
+  SquareIce.RaySpinka.PlanarDuality.PathTrace γ.reverse = SquareIce.RaySpinka.PlanarDuality.PathTrace γ
+'SquareIce.RaySpinka.PlanarDuality.pathTrace_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.pathTrace_cons_cons : ∀ (a b : SquareIce.RaySpinka.PlanarDuality.Vertex)
+  (tail : List SquareIce.RaySpinka.PlanarDuality.Vertex),
+  SquareIce.RaySpinka.PlanarDuality.PathTrace (a :: b :: tail) =
+    segment ℝ (SquareIce.RaySpinka.PlanarDuality.toPlane a) (SquareIce.RaySpinka.PlanarDuality.toPlane b) ∪
+      SquareIce.RaySpinka.PlanarDuality.PathTrace (b :: tail)
+'SquareIce.RaySpinka.PlanarDuality.pathTrace_cons_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.isPreconnected_pathTrace : ∀ (γ : List SquareIce.RaySpinka.PlanarDuality.Vertex),
+  IsPreconnected (SquareIce.RaySpinka.PlanarDuality.PathTrace γ)
+'SquareIce.RaySpinka.PlanarDuality.isPreconnected_pathTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.winding_eq_of_mem_pathTrace : ∀ (P : Pick.LatticePolygon)
+  {γ : List SquareIce.RaySpinka.PlanarDuality.Vertex},
+  SquareIce.RaySpinka.PlanarDuality.PathTrace γ ⊆ P.boundaryᶜ →
+    ∀ {p q : ℝ × ℝ},
+      p ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ →
+        q ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ → P.winding p = P.winding q
+'SquareIce.RaySpinka.PlanarDuality.winding_eq_of_mem_pathTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_boundary_of_winding_ne : ∀ (P : Pick.LatticePolygon)
+  {γ : List SquareIce.RaySpinka.PlanarDuality.Vertex} {p q : ℝ × ℝ},
+  p ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ →
+    q ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ →
+      P.winding p ≠ P.winding q → (SquareIce.RaySpinka.PlanarDuality.PathTrace γ ∩ P.boundary).Nonempty
+'SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_boundary_of_winding_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.exists_common_vertex_of_winding_ne_of_boundary_subset : ∀ (P : Pick.LatticePolygon)
+  {γ δ : List SquareIce.RaySpinka.PlanarDuality.Vertex},
+  List.IsChain SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent γ →
+    List.IsChain SquareIce.RaySpinka.PlanarDuality.CrossAdjacent δ →
+      ∀ {p q : ℝ × ℝ},
+        p ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ →
+          q ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ →
+            P.winding p ≠ P.winding q → P.boundary ⊆ SquareIce.RaySpinka.PlanarDuality.PathTrace δ → ∃ z ∈ γ, z ∈ δ
+'SquareIce.RaySpinka.PlanarDuality.exists_common_vertex_of_winding_ne_of_boundary_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_of_ordinary_le_cross_gt_of_winding_ne : ∀
+  (P : Pick.LatticePolygon) {γ δ : List SquareIce.RaySpinka.PlanarDuality.Vertex},
+  List.IsChain SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent γ →
+    List.IsChain SquareIce.RaySpinka.PlanarDuality.CrossAdjacent δ →
+      ∀ (h : SquareIce.RaySpinka.PlanarDuality.Vertex → ℤ),
+        (∀ z ∈ γ, h z ≤ 1) →
+          (∀ z ∈ δ, 1 < h z) →
+            ∀ {p q : ℝ × ℝ},
+              p ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ →
+                q ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ →
+                  P.boundary ⊆ SquareIce.RaySpinka.PlanarDuality.PathTrace δ → P.winding p = P.winding q
+'SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_of_ordinary_le_cross_gt_of_winding_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_of_winding_ne_of_boundary_subset : ∀
+  (P : Pick.LatticePolygon) {γ δ : List SquareIce.RaySpinka.PlanarDuality.Vertex} {p q : ℝ × ℝ},
+  p ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ →
+    q ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ →
+      P.winding p ≠ P.winding q →
+        P.boundary ⊆ SquareIce.RaySpinka.PlanarDuality.PathTrace δ →
+          (SquareIce.RaySpinka.PlanarDuality.PathTrace γ ∩ SquareIce.RaySpinka.PlanarDuality.PathTrace δ).Nonempty
+'SquareIce.RaySpinka.PlanarDuality.nonempty_inter_pathTrace_of_winding_ne_of_boundary_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitVertices : List SquareIce.RaySpinka.PlanarDuality.Vertex
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitVertices' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.highCircuit : List SquareIce.RaySpinka.PlanarDuality.Vertex
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.highCircuit' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon : Pick.LatticePolygon
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon' depends on axioms: [propext]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon_isSimple : SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon.IsSimple
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon_isSimple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.highCircuit_chain : List.IsChain
+  SquareIce.RaySpinka.PlanarDuality.CrossAdjacent SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.highCircuit
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.highCircuit_chain' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon_boundary_subset : SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon.boundary ⊆
+  SquareIce.RaySpinka.PlanarDuality.PathTrace SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.highCircuit
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon_boundary_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.evenFace_of_mem_circuitVertices : ∀
+  {v : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  v ∈ SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitVertices → SquareIce.EvenFace v
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.evenFace_of_mem_circuitVertices' depends on axioms: [propext]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight : SquareIce.RaySpinka.PlanarDuality.Vertex → ℤ
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_high : ∀
+  z ∈ SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.highCircuit,
+  1 < SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight z
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_two_of_mem : ∀
+  {v : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  v ∈ SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitVertices →
+    SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight v = 2
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_two_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_zero_of_not_mem : ∀
+  {v : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  v ∉ SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitVertices →
+    SquareIce.EvenFace v → SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight v = 0
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_zero_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_one_of_not_mem : ∀
+  {v : SquareIce.RaySpinka.PlanarDuality.Vertex},
+  v ∉ SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitVertices →
+    ¬SquareIce.EvenFace v → SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight v = 1
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_eq_one_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_isHeight : SquareIce.IsHeight
+  SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight_isHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_center : SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon.winding
+    (SquareIce.RaySpinka.PlanarDuality.toPlane (1, 0)) =
+  -1
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_exterior : SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon.winding
+    (SquareIce.RaySpinka.PlanarDuality.toPlane (3, 0)) =
+  0
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_center_ne_exterior : SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon.winding
+    (SquareIce.RaySpinka.PlanarDuality.toPlane (1, 0)) ≠
+  SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitPolygon.winding
+    (SquareIce.RaySpinka.PlanarDuality.toPlane (3, 0))
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.winding_center_ne_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix : List SquareIce.RaySpinka.PlanarDuality.Vertex
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix_chain : List.IsChain
+  SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix_chain' does not depend on any axioms
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.center_mem_ordinaryPrefix : SquareIce.RaySpinka.PlanarDuality.toPlane
+    (1, 0) ∈
+  SquareIce.RaySpinka.PlanarDuality.PathTrace SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.center_mem_ordinaryPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix_reverse_trace : SquareIce.RaySpinka.PlanarDuality.PathTrace
+    SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix.reverse =
+  SquareIce.RaySpinka.PlanarDuality.PathTrace SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.ordinaryPrefix_reverse_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.no_low_path_between_center_and_exterior : ∀
+  (γ : List SquareIce.RaySpinka.PlanarDuality.Vertex),
+  List.IsChain SquareIce.RaySpinka.PlanarDuality.OrdinaryAdjacent γ →
+    (∀ z ∈ γ, SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.circuitHeight z ≤ 1) →
+      SquareIce.RaySpinka.PlanarDuality.toPlane (1, 0) ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ →
+        SquareIce.RaySpinka.PlanarDuality.toPlane (3, 0) ∈ SquareIce.RaySpinka.PlanarDuality.PathTrace γ → False
+'SquareIce.RaySpinka.PlanarDuality.LevelTwoClient.no_low_path_between_center_and_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
