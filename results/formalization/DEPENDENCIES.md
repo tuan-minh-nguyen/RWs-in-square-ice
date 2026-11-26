@@ -1359,3 +1359,42 @@ record `verification/wave96-targeted-pass.json` and hashes in
 `BUILD_988.log` and `verification/run-988.log`. Compilation was cache-assisted,
 not from empty. Literal `qip`, conditional QIP, `thm:main`, physical response,
 normalized covariation, changing-cell statistics and tightness remain unproved.
+
+
+**Status correction after Wave 97.** Swarm `smwx0j8qy` ended with six accepted
+bounded directions: H diagonal terminal trace control, C the finite-range/
+bounded-covariant scalar moment bridge and nonperiodicity obstruction, D
+arbitrary finite actual flat-family sign laws, B all-count pre-stopping mixed
+projection, F the summable raw-Wiener obstruction, and E zero-mode-aware finite
+spectral comparison. Two abandoned directions supplied separately reviewed and
+coordinator-repaired late artifacts: normalized conditional physical-occupation
+grid identities and deterministic diagonal arbitrary strict-prefix visibility.
+They remain explicitly outside the board's accepted count.
+
+The full gate is **1005 modules / 707 audits / 934 aggregate imports / 1,197
+artifacts**, with **2,640 unique integrated probes**, **13,845 permitted axiom
+groups**, and **49 axiom-free declarations reported by the run**. There are
+fifteen new modules and eight direct audits, contributing 146 accepted and 21
+late declarations. Each direct/aggregate set has 165 permitted axiom groups
+because `FlatFamilyAt` and `pairFlatSeeds` are axiom-free. No nonstandard axiom,
+placeholder or `sorryAx` remains. Compilation was incremental, not from empty.
+
+The trace theorem does not discharge the physical trace budget. The cell
+bridge is scalar and has a genuine finite-range counterexample for the physical
+east stream, not a changing-process envelope. The sign theorem is restricted to
+flat singleton components and finite remote cylinders. Pre-stopping projection
+is not a common predictable covariation. Raw summable-kernel approximation is
+refuted, not promoted to a phase theorem. Zero-gradient mass correction does
+not construct the full-plane spectrum or small-mass response. Strict-prefix
+visibility is for the deterministic diagonal zero-corrector model, not a
+general physical reconstruction result.
+
+Authoritative artifacts are [`WAVE97.md`](WAVE97.md),
+[`BUILD_1005.log`](BUILD_1005.log) and
+[`verification/run-1005.log`](verification/run-1005.log), with
+`verification/wave97-targeted-pass.json`,
+`verification/run-1005-checkpoint.sha256` and
+`verification/wave97-sources-and-audits.sha256`. Literal `qip`, conditional QIP,
+`thm:main`, physical response, common normalized covariation and tightness
+remain unproved. Wave 98 is the next five-wave GitHub checkpoint; it has no
+automatic remote-synchronization claim at this stage.

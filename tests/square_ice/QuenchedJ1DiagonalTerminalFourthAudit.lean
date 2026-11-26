@@ -1,0 +1,21 @@
+import SquareIce.Probability.QuenchedJ1DiagonalTerminalFourthClient
+
+/-! Full schemas and axiom audits for the Wave 97 diagonal terminal package. -/
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalCross_norm_sq_le_diagonal_average
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalCross_norm_sq_le_diagonal_average
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealedTerminalCross_norm_sq_le_diagonal_average
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealedTerminalCross_norm_sq_le_diagonal_average
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.terminal_product_sq_bounds_of_diagonal_trace
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.terminal_product_sq_bounds_of_diagonal_trace
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.terminal_product_sq_uniform_iff_diagonal_trace
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.terminal_product_sq_uniform_iff_diagonal_trace
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.normalizedIdentityCovariance_of_diagonal_trace_terminal_product_sq_bound
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.normalizedIdentityCovariance_of_diagonal_trace_terminal_product_sq_bound
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.uniformIntegrable_annealedTerminalCross_of_diagonal_trace
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.uniformIntegrable_annealedTerminalCross_of_diagonal_trace

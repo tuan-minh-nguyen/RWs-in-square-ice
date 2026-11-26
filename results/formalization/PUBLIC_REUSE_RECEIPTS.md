@@ -408,3 +408,19 @@ conditional-variance/Aldous sources remain mechanisms to inspect before any
 adaptation. Their statements do not construct SquareIce's projected natural
 covariation, physical terminal UI or changing-corrector tightness. Wave 96's
 native striped counting construction used no external Lean implementation.
+
+## Wave 97 native outcomes and reuse boundary
+
+All seven integrated packages are native against the pinned root: no external
+Lean implementation or foreign OLean was imported. The raw two-index Wiener
+obstruction reuses the already integrated native Wiener jump theorem through a
+zero-row isometry/projection, and the flat-family package reuses native
+`FiniteSignAction`/periodized flat-star mechanisms. None licenses a stronger
+DKKLM law or phase approximation result.
+
+The F member recorded a narrow search for Wiener-symbol/multiplier code and no
+code candidate; that is not a nonexistence claim. Existing LevyStochCalc,
+conditional-variance/FCLT and tightness receipts remain leads only for the
+remaining common natural-covariation and UI obligations. The late coordinator
+repairs were proof-state/integral-coercion, integer-coordinate and typed-sample
+fixes, not a licence to restate a stronger physical model.

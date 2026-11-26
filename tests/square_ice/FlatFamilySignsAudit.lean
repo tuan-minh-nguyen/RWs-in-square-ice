@@ -1,0 +1,124 @@
+import SquareIce.TorusLimit.FlatFamilySignsClient
+
+#check @SquareIce.TorusLimit.FlatStar.FlatFamilyAt
+#print axioms SquareIce.TorusLimit.FlatStar.FlatFamilyAt
+#check @SquareIce.TorusLimit.FlatStar.PhysicalFamilySignsAt
+#print axioms SquareIce.TorusLimit.FlatStar.PhysicalFamilySignsAt
+#check @SquareIce.TorusLimit.FlatStar.FlatFamilyEvent
+#print axioms SquareIce.TorusLimit.FlatStar.FlatFamilyEvent
+#check @SquareIce.TorusLimit.FlatStar.FlatFamilySignedAtHeight
+#print axioms SquareIce.TorusLimit.FlatStar.FlatFamilySignedAtHeight
+#check @SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent
+#print axioms SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent
+#check @SquareIce.TorusLimit.FlatStar.FlatFamilyCertificateAt
+#print axioms SquareIce.TorusLimit.FlatStar.FlatFamilyCertificateAt
+#check @SquareIce.TorusLimit.FlatStar.FlatFamilySignedCertificateAt
+#print axioms SquareIce.TorusLimit.FlatStar.FlatFamilySignedCertificateAt
+#check @SquareIce.TorusLimit.FlatStar.FiniteFlatFamilyEvent
+#print axioms SquareIce.TorusLimit.FlatStar.FiniteFlatFamilyEvent
+#check @SquareIce.TorusLimit.FlatStar.FiniteFlatFamilySignedEvent
+#print axioms SquareIce.TorusLimit.FlatStar.FiniteFlatFamilySignedEvent
+#check @SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment
+#print axioms SquareIce.TorusLimit.FlatStar.FlatFamilyEnvironment
+#check @SquareIce.TorusLimit.FlatStar.flipFamily
+#print axioms SquareIce.TorusLimit.FlatStar.flipFamily
+#check @SquareIce.TorusLimit.FlatStar.zeroWindingHeight_flipFamily
+#print axioms SquareIce.TorusLimit.FlatStar.zeroWindingHeight_flipFamily
+#check @SquareIce.TorusLimit.FlatStar.flipFamily_involutive
+#print axioms SquareIce.TorusLimit.FlatStar.flipFamily_involutive
+#check @SquareIce.TorusLimit.FlatStar.physicalFamilySign_flipFamily_same
+#print axioms SquareIce.TorusLimit.FlatStar.physicalFamilySign_flipFamily_same
+#check @SquareIce.TorusLimit.FlatStar.physicalFamilySign_flipFamily_other
+#print axioms SquareIce.TorusLimit.FlatStar.physicalFamilySign_flipFamily_other
+#check @SquareIce.TorusLimit.FlatStar.flatFamilySignData
+#print axioms SquareIce.TorusLimit.FlatStar.flatFamilySignData
+#check @SquareIce.TorusLimit.FlatStar.card_flatFamily_eq_two_pow_mul_signFiber
+#print axioms SquareIce.TorusLimit.FlatStar.card_flatFamily_eq_two_pow_mul_signFiber
+#check @SquareIce.TorusLimit.FlatStar.card_zeroWinding_flatFamily_eq_two_pow_mul_flatFamilySigned
+#print axioms SquareIce.TorusLimit.FlatStar.card_zeroWinding_flatFamily_eq_two_pow_mul_flatFamilySigned
+#check @SquareIce.TorusLimit.FlatStar.sum_zeroWinding_flatFamilySigned_eq_flatFamily
+#print axioms SquareIce.TorusLimit.FlatStar.sum_zeroWinding_flatFamilySigned_eq_flatFamily
+#check @SquareIce.TorusLimit.FlatStar.nonempty_flatFamilyEnvironment_flatOdd
+#print axioms SquareIce.TorusLimit.FlatStar.nonempty_flatFamilyEnvironment_flatOdd
+#check @SquareIce.TorusLimit.FlatStar.exists_flatFamily_sign
+#print axioms SquareIce.TorusLimit.FlatStar.exists_flatFamily_sign
+#check @SquareIce.TorusLimit.FlatStar.FamilyCoordinates
+#print axioms SquareIce.TorusLimit.FlatStar.FamilyCoordinates
+#check @SquareIce.TorusLimit.FlatStar.seed_mem_familyCoordinates
+#print axioms SquareIce.TorusLimit.FlatStar.seed_mem_familyCoordinates
+#check @SquareIce.TorusLimit.FlatStar.starCoordinates_subset_familyCoordinates
+#print axioms SquareIce.TorusLimit.FlatStar.starCoordinates_subset_familyCoordinates
+#check @SquareIce.TorusLimit.FlatStar.flatFamilyAt_congr_of_eqOn
+#print axioms SquareIce.TorusLimit.FlatStar.flatFamilyAt_congr_of_eqOn
+#check @SquareIce.TorusLimit.FlatStar.physicalFamilySignsAt_congr_of_eqOn
+#print axioms SquareIce.TorusLimit.FlatStar.physicalFamilySignsAt_congr_of_eqOn
+#check @SquareIce.TorusLimit.FlatStar.isClopen_flatFamilyEvent
+#print axioms SquareIce.TorusLimit.FlatStar.isClopen_flatFamilyEvent
+#check @SquareIce.TorusLimit.FlatStar.isClopen_flatFamilySignedEvent
+#print axioms SquareIce.TorusLimit.FlatStar.isClopen_flatFamilySignedEvent
+#check @SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatFamilyEvent
+#print axioms SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatFamilyEvent
+#check @SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatFamilySignedEvent
+#print axioms SquareIce.TorusLimit.FlatStar.isClopen_finiteFlatFamilySignedEvent
+#check @SquareIce.TorusLimit.FlatStar.periodicLift_mem_finiteFlatFamilyEvent_iff
+#print axioms SquareIce.TorusLimit.FlatStar.periodicLift_mem_finiteFlatFamilyEvent_iff
+#check @SquareIce.TorusLimit.FlatStar.periodicLift_mem_finiteFlatFamilySignedEvent_iff
+#print axioms SquareIce.TorusLimit.FlatStar.periodicLift_mem_finiteFlatFamilySignedEvent_iff
+#check @SquareIce.TorusLimit.FlatStar.finiteFlatFamilyObservable
+#print axioms SquareIce.TorusLimit.FlatStar.finiteFlatFamilyObservable
+#check @SquareIce.TorusLimit.FlatStar.finiteFlatFamilySignedObservable
+#print axioms SquareIce.TorusLimit.FlatStar.finiteFlatFamilySignedObservable
+#check @SquareIce.TorusLimit.FlatStar.finiteFlatFamilyObservable_lift
+#print axioms SquareIce.TorusLimit.FlatStar.finiteFlatFamilyObservable_lift
+#check @SquareIce.TorusLimit.FlatStar.finiteFlatFamilySignedObservable_lift
+#print axioms SquareIce.TorusLimit.FlatStar.finiteFlatFamilySignedObservable_lift
+#check @SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_finiteFlatFamilySigned_eq
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_finiteFlatFamilySigned_eq
+#check @SquareIce.TorusLimit.FlatStar.eventually_flatFamily_residueSeparation
+#print axioms SquareIce.TorusLimit.FlatStar.eventually_flatFamily_residueSeparation
+#check @SquareIce.TorusLimit.FlatStar.finiteFlatFamilyEvent_eq_full_of_separated
+#print axioms SquareIce.TorusLimit.FlatStar.finiteFlatFamilyEvent_eq_full_of_separated
+#check @SquareIce.TorusLimit.FlatStar.finiteFlatFamilySignedEvent_eq_full_of_separated
+#print axioms SquareIce.TorusLimit.FlatStar.finiteFlatFamilySignedEvent_eq_full_of_separated
+#check @SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_eq_of_zeroWinding_cluster
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_eq_of_zeroWinding_cluster
+#check @SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_pos_of_zeroWinding_cluster
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_pos_of_zeroWinding_cluster
+#check @SquareIce.TorusLimit.FlatStar.normalizedHeight_periodicLift_flipFamily_eqOn
+#print axioms SquareIce.TorusLimit.FlatStar.normalizedHeight_periodicLift_flipFamily_eqOn
+#check @SquareIce.TorusLimit.FlatStar.eventually_flatFamily_remoteAvoidance
+#print axioms SquareIce.TorusLimit.FlatStar.eventually_flatFamily_remoteAvoidance
+#check @SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_inter_remote_of_zeroWinding_cluster
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_inter_remote_of_zeroWinding_cluster
+#check @SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_inter_normalizedHeightCylinder
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_inter_normalizedHeightCylinder
+#check @SquareIce.TorusLimit.FlatStar.cond_flatFamilySigned_real_of_remote
+#print axioms SquareIce.TorusLimit.FlatStar.cond_flatFamilySigned_real_of_remote
+#check @SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_inter_remote_pos
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_inter_remote_pos
+#check @SquareIce.TorusLimit.FlatStar.threeFlatSeeds
+#print axioms SquareIce.TorusLimit.FlatStar.threeFlatSeeds
+#check @SquareIce.TorusLimit.FlatStar.threeFlatSeeds_odd
+#print axioms SquareIce.TorusLimit.FlatStar.threeFlatSeeds_odd
+#check @SquareIce.TorusLimit.FlatStar.threeFlatSeeds_injective
+#print axioms SquareIce.TorusLimit.FlatStar.threeFlatSeeds_injective
+#check @SquareIce.TorusLimit.FlatStar.threeFlatSeeds_separated_eight
+#print axioms SquareIce.TorusLimit.FlatStar.threeFlatSeeds_separated_eight
+#check @SquareIce.TorusLimit.FlatStar.nonempty_threeFlatFamily_eight
+#print axioms SquareIce.TorusLimit.FlatStar.nonempty_threeFlatFamily_eight
+#check @SquareIce.TorusLimit.FlatStar.exists_threeFlatFamily_sign_eight
+#print axioms SquareIce.TorusLimit.FlatStar.exists_threeFlatFamily_sign_eight
+#check @SquareIce.TorusLimit.FlatStar.alternatingThreeSigns
+#print axioms SquareIce.TorusLimit.FlatStar.alternatingThreeSigns
+#check @SquareIce.TorusLimit.FlatStar.exists_threeFlatFamily_alternatingSigns_eight
+#print axioms SquareIce.TorusLimit.FlatStar.exists_threeFlatFamily_alternatingSigns_eight
+#check @SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_eight_threeFlatSigned
+#print axioms SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_eight_threeFlatSigned
+#check @SquareIce.TorusLimit.FlatStar.pairFlatSeeds
+#print axioms SquareIce.TorusLimit.FlatStar.pairFlatSeeds
+#check @SquareIce.TorusLimit.FlatStar.flatFamilyEvent_pair
+#print axioms SquareIce.TorusLimit.FlatStar.flatFamilyEvent_pair
+#check @SquareIce.TorusLimit.FlatStar.flatFamilySignedEvent_pair
+#print axioms SquareIce.TorusLimit.FlatStar.flatFamilySignedEvent_pair
+#check @SquareIce.TorusLimit.FlatStar.flatFamily_pair_cluster_quarter
+#print axioms SquareIce.TorusLimit.FlatStar.flatFamily_pair_cluster_quarter

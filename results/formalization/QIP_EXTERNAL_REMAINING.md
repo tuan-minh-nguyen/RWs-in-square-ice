@@ -21,7 +21,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current verified scope after Wave 96 has 990 modules and 699 registered
+The current verified scope after Wave 97 has 1005 modules and 707 registered
 audits. Status below still refers to the exact external clause and its intended
 application, not to whether a useful bounded fragment has been integrated.
 
@@ -455,3 +455,34 @@ both-zero-winding configurations. No limit or floor follows for the full
 complement or its integrals, and no DKKLM/DCHLRR/Ray–Spinka status changes to
 full proved. Literal `qip`, conditional QIP and `MainMomentStatement` remain
 unproved.
+
+## Wave 97 external-input boundary
+
+The arbitrary finite actual flat-singleton sign laws extend the local DKKLM
+fragments to all finite index families and finite height-local remote
+conditioning, using genuine periodized component reversals. They are not the
+full selected-spin law on arbitrary/nested components, full exterior
+conditioning, DKKLM/Gibbs identification, radius law or sector positivity.
+
+`CorrectedNaturalMixedPreStopping` establishes all-count conditional
+cancellation and a fixed-time joint-natural projection martingale, but not the
+reversible Wu pair, common/predictable covariation or Whitt/FCLT inputs. The
+normalized conditional-occupation grid remains a late fixed-grid artifact with
+reconstruction/null-visibility hypotheses. Uniform terminal trace bounds,
+common normalized brackets and tightness remain unproved.
+
+The finite-range/bounded-covariant bridge is scalar and exact only with a
+source bound; a genuine vertical-fold client proves that a physical east-arrow
+field is not finite-range. No changing-process qjump bridge or small-ν/Moser
+statistic follows. The zero-mode-aware finite spectral sandwich replaces the
+leading term by `4(M-Z)`, with explicit corrected-mass and gradient premises
+for `qhcomp`; it does not construct the physical full-plane spectrum or prove
+geometric `qhcomp` or small-mass response.
+
+Finally, every absolutely summable two-index raw kernel is at distance at least
+π from the genuine raw singular sheet in raw L² operator norm, whose norm is
+exactly π. This closes that summable approximation route without proving any
+non-summable, phase-side, augmented CCW or general discrete Mikhlin statement.
+No DKKLM, DCHLRR, Ray–Spinka, Mikhlin/CCW, Ransford, Moser, Wu, Freedman or
+Whitt status changes to full proved. Literal `qip`, conditional QIP and
+`MainMomentStatement` remain unproved.

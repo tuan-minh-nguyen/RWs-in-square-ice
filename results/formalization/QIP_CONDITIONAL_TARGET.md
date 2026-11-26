@@ -718,3 +718,35 @@ Literal `qip`, conditional QIP, unconditional `MainMomentStatement` and
 all-count mixed projection, a faithful changing-cell consumer, a same-model
 Gibbs/sign/radius package, physical `qhcomp`/spectral response, singular
 approximation, normalized brackets, tightness and terminal UI.
+
+## Wave 97 boundary update
+
+The diagonal terminal trace reduction gives all entrywise UI/covariance bounds
+from one scalar trace budget, but the physical budget and quenched J1 limit
+remain unproved. Changing-cell work now has an exact finite-range/source-
+bounded moment bridge and scalar sextic-ratio summability with factor 100,
+yet the vertical-fold client proves that the physical east stream is not
+finite-range. The changing-process jump envelope is therefore still missing.
+
+All-count pre-stopping mixed conditional cancellation and the fixed-time
+joint-natural projection martingale are proved. This advances the covariation
+interface without constructing a common predictable process or normalizing and
+taking its limit. The deterministic diagonal arbitrary-prefix visibility result
+is an independently reviewed late artifact, not a general nonzero-corrector
+reconstruction theorem.
+
+The actual flat-singleton sign family has exact joint fair-sign fibres and
+finite remote-height factorization on every supplied zero-winding cluster.
+Full selected-spin/component laws and cluster positivity remain open. The zero-
+mode spectral comparison correctly subtracts zero-gradient mass only under
+corrected-mass and gradient premises. Full-plane spectral construction, the
+geometric qhcomp and small-mass response are not supplied. The new summable
+raw-Wiener obstruction closes raw L² operator-norm approximation but solves no
+non-summable/phase-side Mikhlin/CCW problem.
+
+Literal `qip`, conditional QIP, `thm:main` and `MainMomentStatement` remain
+unproved. The next conditional work must prove the actual terminal trace,
+changing-process envelope, general physical reconstruction/null completion,
+global component/sign laws and sector positivity, physical spectrum/response,
+alternative singular approximation, common normalized covariation and
+tightness, without turning these bounded reductions into new hidden premises.

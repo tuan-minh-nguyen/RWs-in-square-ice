@@ -1,0 +1,158 @@
+SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.JointCorrectedPath : NNReal → Type
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.JointCorrectedPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointPrefixRawPath : {s : NNReal} →
+  SquareIce.InfiniteVolume.Lattice →
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.JointCorrectedPath s →
+      SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.JointCorrectedPath s
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointPrefixRawPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.nextArrivalObservation : {s : NNReal} →
+  SquareIce.InfiniteVolume.Lattice →
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.JointCorrectedPath s → ℝ → ℝ
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.nextArrivalObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointArrivalObservation : {s : NNReal} →
+  SquareIce.InfiniteVolume.Lattice →
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.JointCorrectedPath s → ℕ → ℝ
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointArrivalObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointGapObservation : {s : NNReal} →
+  SquareIce.InfiniteVolume.Lattice →
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.JointCorrectedPath s → ℕ → ℝ
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointGapObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.measurable_jointArrivalObservation : ∀ {s : NNReal}
+  (start : SquareIce.InfiniteVolume.Lattice) (n : ℕ),
+  Measurable fun p => SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointArrivalObservation start p n
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.measurable_jointArrivalObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.measurable_jointGapObservation : ∀ {s : NNReal}
+  (start : SquareIce.InfiniteVolume.Lattice) (n : ℕ),
+  Measurable fun p => SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointGapObservation start p n
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.measurable_jointGapObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.nextArrivalObservation_eq_arrivalTime : ∀ {s : NNReal}
+  (start : SquareIce.InfiniteVolume.Lattice) {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    ∀ {n : ℕ},
+      SquareIce.FullPlaneWalk.arrivalTime z.1 n ≤ ↑s →
+        SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.nextArrivalObservation start
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedPastPath
+              SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start s
+              z)
+            (SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.previousArrivalTime✝ z.1 n) =
+          SquareIce.FullPlaneWalk.arrivalTime z.1 n
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.nextArrivalObservation_eq_arrivalTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointArrivalObservation_eq_arrivalTime : ∀ {s : NNReal}
+  (start : SquareIce.InfiniteVolume.Lattice) {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace}
+  {k n : ℕ},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k →
+    n < k →
+      SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointArrivalObservation start
+          (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedPastPath
+            SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start s z)
+          n =
+        SquareIce.FullPlaneWalk.arrivalTime z.1 n
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointArrivalObservation_eq_arrivalTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointGapObservation_eq_gap : ∀ {s : NNReal}
+  (start : SquareIce.InfiniteVolume.Lattice) {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace}
+  {k n : ℕ},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k →
+    n < k →
+      SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointGapObservation start
+          (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedPastPath
+            SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start s z)
+          n =
+        z.1 n
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointGapObservation_eq_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointChoiceObservation : {s : NNReal} →
+  SquareIce.InfiniteVolume.Lattice →
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.JointCorrectedPath s →
+      ℕ → SquareIce.FullPlaneWalk.Choice
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointChoiceObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.measurable_jointChoiceObservation : ∀ {s : NNReal}
+  (start : SquareIce.InfiniteVolume.Lattice) (n : ℕ),
+  Measurable fun p => SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointChoiceObservation start p n
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.measurable_jointChoiceObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointChoiceObservation_eq_choice : ∀ {s : NNReal}
+  (start : SquareIce.InfiniteVolume.Lattice) {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace}
+  {k n : ℕ},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s k →
+    n < k →
+      SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointChoiceObservation start
+          (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedPastPath
+            SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start s z)
+          n =
+        z.2 n
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointChoiceObservation_eq_choice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointPastObservation : {s : NNReal} →
+  SquareIce.InfiniteVolume.Lattice →
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.JointCorrectedPath s →
+      (a : ℕ) → SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.RealTimePastData a
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointPastObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.measurable_jointPastObservation : ∀ {s : NNReal}
+  (start : SquareIce.InfiniteVolume.Lattice) (a : ℕ),
+  Measurable fun p => SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointPastObservation start p a
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.measurable_jointPastObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointPastObservation_eq_realTimePast : ∀ {s : NNReal}
+  (start : SquareIce.InfiniteVolume.Lattice) {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace}
+  {a : ℕ},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s (a + 1) →
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointPastObservation start
+        (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedPastPath
+          SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start s z)
+        a =
+      SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a z
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointPastObservation_eq_realTimePast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.map_jointPastObservation_restrict_good : ∀ {s : NNReal}
+  (start : SquareIce.InfiniteVolume.Lattice) (a : ℕ),
+  MeasureTheory.Measure.map
+      (fun z =>
+        SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.jointPastObservation start
+          (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.jointCorrectedPastPath
+            SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start s z)
+          a)
+      ((SquareIce.FullPlaneWalk.independentQuenchedLaw
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+            start).restrict
+        (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s (a + 1))) =
+    MeasureTheory.Measure.map (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast a)
+      ((SquareIce.FullPlaneWalk.independentQuenchedLaw
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+            start).restrict
+        (SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s (a + 1)))
+'SquareIce.FullPlaneWalk.CorrectedNaturalJointPrefixVisibility.map_jointPastObservation_restrict_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

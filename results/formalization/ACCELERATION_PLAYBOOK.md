@@ -12,22 +12,27 @@ It maps the **remaining native proof obligations** to concrete proof
 mechanisms, exact source versions, clients, and integration checks. It is not a
 list of GitHub projects whose advertised theorem names can simply be imported.
 
-Current verified checkpoint: **Wave 96**, developed from commit
-`54f912b5fbf56facf1f8a5211ffe8054e6202902`, with six independently accepted
+Current verified checkpoint: **Wave 97**, developed from commit
+`e0d4f459b7b3b514f9b3f06d26d9164d91f429f4`, with six independently accepted
 and two separately reviewed late artifact sets:
-**990 modules / 699 audits / 919 aggregate imports / 1,182 artifacts**,
-**2,473 unique integrated probes**, **13,515 permitted axiom groups** and
-**47 unique axiom-free declarations**. The complete gate is
-`BUILD_990.log` plus `verification/run-990.log`; machine-derived counts are
-in `verification/wave96-targeted-pass.json`. Wave 96 contributes 126 direct
-and 126 aggregate probes. These are inclusive validation counts for fragments,
-not a measure of proof completion. Read [WAVE96.md](WAVE96.md) before choosing
-initial mixed compensation, reflected seam energy, terminal covariance,
-transverse-scale, controlled raw/phase, changing-cell or nonlocal winding work.
-The zero-arrival mixed stratum and seam energy bound are now proved; their
-all-count projection and changing-cell/Moser applications remain open. The
-old striped ratio itself tends to zero, so it cannot supply a positive density
-floor for the full complement.
+**1005 modules / 707 audits / 934 aggregate imports / 1,197 artifacts**,
+**2,640 unique integrated probes**, **13,845 permitted axiom groups** and
+**49 axiom-free declarations in the full run** (two new). The complete gate is
+`BUILD_1005.log` plus `verification/run-1005.log`; machine-derived counts are
+in `verification/wave97-targeted-pass.json`. Wave 97 contributes 167 direct
+and 167 aggregate probes (165 permitted axiom groups and two axiom-free
+declarations in each). These are validation counts for fragments, not proof
+completion. Read [WAVE97.md](WAVE97.md) before choosing next work.
+
+The zero-arrival stratification, all-count mixed pre-stopping projection,
+scalar bounded-covariant/finite-range moment bridge, flat-family physical sign
+law, summable raw-Wiener obstruction and zero-mode spectral correction are now
+proved. Do not repeat them. Their missing applications remain open: physical
+terminal trace bounds, the changing-process jump envelope, general nonzero-
+corrector/null-visible reconstruction, global selected-sign/component laws and
+sector positivity, the actual cutoff spectral measure/small-mass response,
+non-summable or phase-side approximation, and common normalized covariation,
+terminal UI and tightness. Late normalized finite-grid and deterministic joint-prefix artifacts are not substitutes for those applications.
 
 The following are explicitly unproved and must not be inferred from any source
 package or closed-board status:

@@ -833,3 +833,21 @@ mixed projection, a faithful bounded-covariant/finite-range consumer, a
 same-model Gibbs/sign/radius package, physical `qhcomp` and small-mass response,
 singular approximation, normalized natural brackets, terminal UI, maximal-path
 tightness and corrector removal. None is discharged by the closed Wave 96 board.
+
+
+### Wave 97 mechanisms and the next exact gaps
+
+| New bounded mechanism | Exact remaining obligation |
+|---|---|
+| Diagonal terminal trace reduction | Prove the actual normalized terminal trace estimate and quenched $J_1$. Entrywise UI with a supplied trace budget is not that estimate. |
+| Finite-range/bounded-covariant scalar cell bridge | Construct the actual changing-process jump envelope or prove a new faithful alternative outside finite range. Scalar ratios do not supply it. |
+| Actual arbitrary finite flat-singleton sign law | Establish the selected-sign law on general bounded/nested components, all required remote specifications, sector positivity and DKKLM/Gibbs identification. |
+| All-count mixed pre-stopping projection | Construct common predictable joint-natural covariation and normalized convergence, optional/common versions and Whitt/tightness hypotheses; no pathwise residue disappearance. |
+| Summable raw-Wiener obstruction | Use a non-summable or alternative phase-side approximation/transference route; summable operator-norm approximation is now refuted with sharp constant $\pi$. |
+| Zero-mode finite spectral sandwich | Construct the physical cutoff spectrum and prove corrected-mass identification, gradient tail and geometric `qhcomp`, then small-mass response. |
+| Late normalized conditional-occupation grid | Discharge reconstruction/null visibility on the actual model and prove a common normalized bracket/mesh limit; fixed-grid formulas alone are not Whitt input. |
+| Late deterministic arbitrary strict-prefix visibility | Generalize beyond the diagonal zero-corrector environment or prove a precise obstruction for the physical nonzero-corrector/null-visible interface. |
+
+Literal `qip`, conditional QIP, `thm:main` and `MainMomentStatement` remain
+unproved. The next wave must not relabel these conditional reductions or model-
+specific late artifacts as solutions to the outstanding physical conclusions.

@@ -1,0 +1,48 @@
+import SquareIce.Components.PhysicalCutoffZeroModeClient
+
+#check @SquareIce.Transverse.degenerateModes
+#print axioms SquareIce.Transverse.degenerateModes
+#check @SquareIce.Transverse.degenerateMass
+#print axioms SquareIce.Transverse.degenerateMass
+#check @SquareIce.Transverse.degenerateMass_nonneg
+#print axioms SquareIce.Transverse.degenerateMass_nonneg
+#check @SquareIce.Transverse.energySum_bounds_with_degenerateMass
+#print axioms SquareIce.Transverse.energySum_bounds_with_degenerateMass
+#check @SquareIce.Transverse.degenerateMass_le_massSum
+#print axioms SquareIce.Transverse.degenerateMass_le_massSum
+#check @SquareIce.Transverse.zeroGradientMass
+#print axioms SquareIce.Transverse.zeroGradientMass
+#check @SquareIce.Transverse.physicalEnergySum_nonneg
+#print axioms SquareIce.Transverse.physicalEnergySum_nonneg
+#check @SquareIce.Transverse.physicalEnergySum_bounds_with_zeroGradientMass
+#print axioms SquareIce.Transverse.physicalEnergySum_bounds_with_zeroGradientMass
+#check @SquareIce.Transverse.abs_physicalEnergySum_sub_four_mul_correctedMass_le
+#print axioms SquareIce.Transverse.abs_physicalEnergySum_sub_four_mul_correctedMass_le
+#check @SquareIce.Transverse.four_mul_zeroGradientMass_le_of_uncorrected_lower
+#print axioms SquareIce.Transverse.four_mul_zeroGradientMass_le_of_uncorrected_lower
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude_physicalEnergySum_sq
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude_physicalEnergySum_sq
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.physicalEnergySum_manuscriptHeightEnergy_abs_le
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.physicalEnergySum_manuscriptHeightEnergy_abs_le
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.physicalEnergySum_qhcomp_of_correctedMass_identification
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.physicalEnergySum_qhcomp_of_correctedMass_identification
+#check @SquareIce.Transverse.zeroPiSupport
+#print axioms SquareIce.Transverse.zeroPiSupport
+#check @SquareIce.Transverse.zeroPiWeight
+#print axioms SquareIce.Transverse.zeroPiWeight
+#check @SquareIce.Transverse.zeroPiWeight_nonneg
+#print axioms SquareIce.Transverse.zeroPiWeight_nonneg
+#check @SquareIce.Transverse.zeroPi_massSum
+#print axioms SquareIce.Transverse.zeroPi_massSum
+#check @SquareIce.Transverse.zeroPi_zeroGradientMass
+#print axioms SquareIce.Transverse.zeroPi_zeroGradientMass
+#check @SquareIce.Transverse.zeroPi_physicalEnergySum
+#print axioms SquareIce.Transverse.zeroPi_physicalEnergySum
+#check @SquareIce.Transverse.zeroPi_transverseEnergyAmplitude_sq
+#print axioms SquareIce.Transverse.zeroPi_transverseEnergyAmplitude_sq
+#check @SquareIce.Transverse.zeroPi_physicalGradientMassSum
+#print axioms SquareIce.Transverse.zeroPi_physicalGradientMassSum
+#check @SquareIce.Transverse.zeroPi_correctedMass_eq_energy
+#print axioms SquareIce.Transverse.zeroPi_correctedMass_eq_energy
+#check @SquareIce.Transverse.one_le_of_zeroPi_uncorrected_lower
+#print axioms SquareIce.Transverse.one_le_of_zeroPi_uncorrected_lower

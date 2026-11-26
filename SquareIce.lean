@@ -987,3 +987,22 @@ import SquareIce.Probability.CorrectedNaturalJointInitialVisibilityClient
 -- Wave 96 accepted E: only the old striped ratio vanishes, not the full complement.
 import SquareIce.TorusLimit.BalancedStripedRatioVanishing
 import SquareIce.TorusLimit.BalancedStripedRatioVanishingClient
+
+-- Wave 97 accepted bounded directions H, C, D, B, F and E.
+import SquareIce.Probability.QuenchedJ1DiagonalTerminalFourth
+import SquareIce.Probability.QuenchedJ1DiagonalTerminalFourthClient
+import SquareIce.Probability.BoundedCovariantFiniteRangeBridge
+import SquareIce.Probability.BoundedCovariantFiniteRangeBridgeClient
+import SquareIce.TorusLimit.FlatFamilyComponentSigns
+import SquareIce.TorusLimit.FlatFamilyRemoteSigns
+import SquareIce.TorusLimit.FlatFamilySignsClient
+import SquareIce.Probability.CorrectedNaturalMixedPreStopping
+import SquareIce.Probability.CorrectedNaturalMixedPreStoppingClient
+import SquareIce.Analysis.SingularSheetRawWienerObstruction
+import SquareIce.Analysis.SingularSheetRawWienerObstructionClient
+import SquareIce.Components.PhysicalCutoffZeroMode
+import SquareIce.Components.PhysicalCutoffZeroModeClient
+
+-- Wave 97 coordinator-reviewed late artifacts G and A; neither is a board acceptance.
+import SquareIce.Probability.CorrectedNaturalNormalizedGridPredictableOccupation
+import SquareIce.Probability.CorrectedNaturalJointPrefixVisibility
