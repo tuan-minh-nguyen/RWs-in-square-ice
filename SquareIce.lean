@@ -1182,3 +1182,7 @@ import SquareIce.TorusLimit.AdaptedRawStationaryOrderedCouplingClient
 
 import SquareIce.Probability.RaySpinkaFinitePlanarBridge
 import SquareIce.Probability.RaySpinkaFinitePlanarBridgeClient
+
+import SquareIce.Probability.RaySpinkaFinitePlanarDictionary
+import SquareIce.Probability.RaySpinkaFiniteRectangles
+import SquareIce.Probability.RaySpinkaFinitePlanarDictionaryClient

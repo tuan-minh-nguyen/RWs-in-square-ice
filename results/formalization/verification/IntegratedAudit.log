@@ -14602,3 +14602,49 @@ anchored_height_two_values : ∃ h,
 'SquareIce.RaySpinkaGeneralHeight.FiniteEdgeClient.anchored_height_two_values' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@existsUnique_heightOn_of_isFiniteSimplyConnected : ∀ {D : Set (ℤ × ℤ)},
+  IsFiniteSimplyConnected D →
+    ∀ {c : ↑D → ZMod 3},
+      IsProperColoringOn D c →
+        ∀ (a : ↑D) (h₀ : ℤ), ↑h₀ = c a → ∃! h, IsHeightOn D h ∧ h a = h₀ ∧ ∀ (v : ↑D), ↑(h v) = c v
+'SquareIce.RaySpinkaGeneralHeight.existsUnique_heightOn_of_isFiniteSimplyConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@heightModThree_bijective_of_isFiniteSimplyConnected : ∀ {D : Set (ℤ × ℤ)},
+  IsFiniteSimplyConnected D → ∀ (a : ↑D) (h₀ : ℤ), Function.Bijective (heightModThree D a h₀)
+'SquareIce.RaySpinkaGeneralHeight.heightModThree_bijective_of_isFiniteSimplyConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@anchoredHeightColoringEquiv_of_isFiniteSimplyConnected : {D : Set (ℤ × ℤ)} →
+  IsFiniteSimplyConnected D → (a : ↑D) → (h₀ : ℤ) → AnchoredHeight D a h₀ ≃ AnchoredColoringAtCast D a h₀
+'SquareIce.RaySpinkaGeneralHeight.anchoredHeightColoringEquiv_of_isFiniteSimplyConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinkaFiniteRectangles.Rectangle : ℤ → ℤ → Set SquareIce.RaySpinkaFiniteRectangles.Pt✝
+'SquareIce.RaySpinkaFiniteRectangles.Rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaFiniteRectangles.rectangle_isFiniteSimplyConnected : ∀ {X Y : ℤ},
+  0 ≤ X → 0 ≤ Y → IsFiniteSimplyConnected (RaySpinkaFiniteRectangles.Rectangle X Y)
+'SquareIce.RaySpinkaFiniteRectangles.rectangle_isFiniteSimplyConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaFiniteRectangles.coordinateColoring : {X Y : ℤ} → ↑(RaySpinkaFiniteRectangles.Rectangle X Y) → ZMod 3
+'SquareIce.RaySpinkaFiniteRectangles.coordinateColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaFiniteRectangles.coordinateColoring_isProper : ∀ {X Y : ℤ},
+  IsProperColoringOn (RaySpinkaFiniteRectangles.Rectangle X Y) RaySpinkaFiniteRectangles.coordinateColoring
+'SquareIce.RaySpinkaFiniteRectangles.coordinateColoring_isProper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaFiniteRectangles.coordinateColoring_curlFree : ∀ {X Y : ℤ},
+  0 ≤ X → 0 ≤ Y → ColorCurlFreeOn (RaySpinkaFiniteRectangles.Rectangle X Y) RaySpinkaFiniteRectangles.coordinateColoring
+'SquareIce.RaySpinkaFiniteRectangles.coordinateColoring_curlFree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinkaFiniteDictionary.squareOrigin : ↑(RaySpinkaFiniteRectangles.Rectangle 1 1)
+'SquareIce.RaySpinkaFiniteDictionary.squareOrigin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaFiniteDictionary.square_anchored_height_exists_unique : ∃! h,
+  IsHeightOn (RaySpinkaFiniteRectangles.Rectangle 1 1) h ∧
+    h RaySpinkaFiniteDictionary.squareOrigin = 0 ∧
+      ∀ (v : ↑(RaySpinkaFiniteRectangles.Rectangle 1 1)), ↑(h v) = RaySpinkaFiniteRectangles.coordinateColoring v
+'SquareIce.RaySpinkaFiniteDictionary.square_anchored_height_exists_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
