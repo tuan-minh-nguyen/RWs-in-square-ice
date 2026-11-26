@@ -225,4 +225,8 @@ compensation, absolute Hilbert-$L^2$ omitted-band tails, and actual corrected
 normalized path strong measurability. Raw rectangular convergence and geometric
 slice floors remain required. No uniform-in-$L$ balancedness estimate, full E1,
 normalized predictable bracket, changing-cell statistics or QIP is claimed.
-These nine candidate modules still require their combined integration gate.
+Their nine modules and 116 declarations passed the complete 1,225-module,
+812-audit gate in 978.5 seconds with all 2,063 frozen root inputs unchanged;
+2,300 integrated probes / 2,242 distinct names and 20,721 permitted axiom
+groups were recorded. Full E1, the changing-cell statistical core, normalized
+bracket convergence, tightness and QIP remain open.

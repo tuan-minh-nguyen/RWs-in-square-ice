@@ -4,14 +4,14 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has 1,216 modules, 808 audits and
-1,145 aggregate imports, with 2,050 frozen inputs unchanged. The four
-finite-DLR/Hermitian/corrector-removal/local-celmass2 packages account for 128
-new audited declarations. Two dedicated audits lost imports during
-coordinator packaging; these were restored exactly and the complete registry
-rerun passed. The arbitrary-limit and balanced high-probability premises are
-still unproved. Every accepted fragment below is bounded by its actual
-hypotheses.
+remain open. The latest completed gate has 1,225 modules, 812 audits and
+1,154 aggregate imports, with 2,063 frozen inputs unchanged. The four
+finite-DLR/Hermitian/corrector-removal/local-celmass2 packages were verified at
+the preceding 1,216-module checkpoint; another nine modules from `smwy59aqs`
+add 116 audited declarations. The arbitrary-limit, balanced high-probability,
+actual occupation-adaptation, changing-cell nonlocal and remaining Whitt/FCLT
+inputs are still unproved. Every accepted fragment below is bounded by its
+actual hypotheses.
 
 The literal paper target is in `attachments/autoformalise-the-lean-code-rnuv/main.tex`,
 `qip` (lines 335–344). The corresponding definition, not a proof, is
@@ -167,8 +167,9 @@ of the actual normalized accelerated corrected path. The adaptation and
 right-continuity premises, crossing-arm/radius interface, raw torus convergence
 and geometric slice floors, and all bracket/tightness/corrector estimates remain
 explicit. No square-diagonal balancedness estimate or QIP conclusion follows.
-These nine new source modules are an integration candidate until their combined
-root gate passes.
+Their nine new source modules and 116 declarations have now passed the combined
+1,225-module/812-audit gate. These verified integrations do not change the scope
+above or prove QIP.
 
 ## What not to repeat
 

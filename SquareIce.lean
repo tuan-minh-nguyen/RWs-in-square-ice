@@ -1315,3 +1315,21 @@ import SquareIce.Probability.QuenchedJ1StrongCorrectorRemovalClient
 import SquareIce.InfiniteVolume.Celmass2LocalStatistics
 
 import SquareIce.InfiniteVolume.Celmass2LocalStatisticsClient
+
+import SquareIce.Probability.CorrectedNaturalHermitianCompensator
+
+import SquareIce.Probability.CorrectedNaturalHermitianCompensatorClient
+
+import SquareIce.Components.NativeNormalizedOmittedL2Tail
+
+import SquareIce.Components.NativeNormalizedOmittedL2TailClient
+
+import SquareIce.TorusLimit.OrderedBalancedSliceEstimate
+
+import SquareIce.TorusLimit.OrderedBalancedSliceEstimateClient
+
+import SquareIce.Probability.CadlagContinuousDrift
+
+import SquareIce.Probability.ClockSubordinatedContinuousDrift
+
+import SquareIce.Probability.CorrectedPathStrongMeasurabilityClient

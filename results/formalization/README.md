@@ -159,17 +159,18 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,216 Lean files** and all
-**808 registered audits**, with **2,184 integrated probes / 2,126 distinct
-probe names**, **20,493 permitted axiom groups** and **331 axiom-free
+The latest **completed global pipeline** checked **1,225 Lean files** and all
+**812 registered audits**, with **2,300 integrated probes / 2,242 distinct
+probe names**, **20,721 permitted axiom groups** and **335 axiom-free
 declarations in the run**. Declarations use only `propext`, `Classical.choice`,
-and `Quot.sound`. See `BUILD_1216_dependency_aware.log`,
-`verification/run-1216.log` and the machine-derived
-`verification/qip-four-support-1216-pass.json` for the measured gate. The
-successful full-registry rerun took 947.768 seconds and all 2,050 frozen root
-inputs stayed unchanged. An initial registry rejection found two missing audit
-imports in coordinator staging; the exact replayed audit files were restored,
-with no proof statement changed, before that successful run.
+and `Quot.sound`. See `BUILD_1225_dependency_aware.log`,
+`verification/run-1225.log` and the machine-derived
+`verification/qip-four-support-1225-pass.json` for the measured gate. The
+full registry completed in 978.5 seconds and all 2,063 frozen root
+inputs stayed unchanged. At the preceding 1,216 checkpoint, the first registry
+attempt rejected two missing audit imports in coordinator staging; the exact
+replayed audit files were restored, with no proof statement changed, before
+that checkpoint's successful run.
 
 Four further reviewed packages supply the exact four-state zero-winding
 four-torus sign fibre, the all-count physical Hermitian bridge, actual
@@ -178,6 +179,15 @@ Their full gate includes all 128 audited declarations. Finite exterior DLR,
 changing-field statistics, joint-natural predictability, the bracket limit,
 actual corrected-path convergence, corrector smallness, tightness, full QIP
 and `thm:main` remain open.
+
+The next four accepted packages add nine modules and 116 declarations. They
+prove joint-natural residual compensation and conditional physical grid
+identities, absolute native Hilbert-$L^2$ omitted-tail bounds, ordered
+rectangular conditioning from raw convergence and slice floors, and strong J1
+measurability of the actual accelerated corrected path. Adaptation and
+right-continuity hypotheses, radius/crossing inputs, raw torus convergence,
+bracket convergence, changing-cell statistics and the actual path/corrector
+limits remain outside their scope.
 
 Earlier ten accepted packages supplied the orthogonality and same-scale
 covariance needed for cumulative additivity, the quotient/multiplicity

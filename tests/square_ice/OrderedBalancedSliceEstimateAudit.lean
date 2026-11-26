@@ -1,0 +1,159 @@
+import SquareIce.TorusLimit.OrderedBalancedSliceEstimateClient
+
+/-! Complete signature and axiom audit for the ordered balanced slice package. -/
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_zero
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_zero
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_succ
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_succ
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.mem_sliceUnion_of_lt
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.mem_sliceUnion_of_lt
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_subset
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion_subset
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.measurableSet_sliceUnion
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.measurableSet_sliceUnion
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.mul_measureReal_le_inter_of_le_cond
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.mul_measureReal_le_inter_of_le_cond
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.measureReal_compl_sliceUnion_le
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.measureReal_compl_sliceUnion_le
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.one_sub_pow_le_measureReal_of_slice_subset
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.one_sub_pow_le_measureReal_of_slice_subset
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.tendsto_measureReal_sliceUnion
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.tendsto_measureReal_sliceUnion
+
+#check @SquareIce.TorusLimit.RectBalanced
+#print axioms SquareIce.TorusLimit.RectBalanced
+
+#check @SquareIce.TorusLimit.RectBalancedEnvironment
+#print axioms SquareIce.TorusLimit.RectBalancedEnvironment
+
+#check @SquareIce.TorusLimit.rectBalancedEnvironmentFintype
+#print axioms SquareIce.TorusLimit.rectBalancedEnvironmentFintype
+
+#check @SquareIce.TorusLimit.rectBalancedEnvironmentMeasurableSpace
+#print axioms SquareIce.TorusLimit.rectBalancedEnvironmentMeasurableSpace
+
+#check @SquareIce.TorusLimit.rectBalancedEnvironmentMeasurableSingletonClass
+#print axioms SquareIce.TorusLimit.rectBalancedEnvironmentMeasurableSingletonClass
+
+#check @SquareIce.TorusLimit.rectBalancedProbability
+#print axioms SquareIce.TorusLimit.rectBalancedProbability
+
+#check @SquareIce.TorusLimit.rectBalancedProbability_eq_card
+#print axioms SquareIce.TorusLimit.rectBalancedProbability_eq_card
+
+#check @SquareIce.TorusLimit.rectBalanced_square_iff
+#print axioms SquareIce.TorusLimit.rectBalanced_square_iff
+
+#check @SquareIce.TorusLimit.one_sub_pow_le_rectBalancedProbability
+#print axioms SquareIce.TorusLimit.one_sub_pow_le_rectBalancedProbability
+
+#check @SquareIce.TorusLimit.tendsto_rectBalancedProbability_of_slice_floor
+#print axioms SquareIce.TorusLimit.tendsto_rectBalancedProbability_of_slice_floor
+
+#check @SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure
+#print axioms SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure
+
+#check @SquareIce.TorusLimit.rectBalancedChargedProbability
+#print axioms SquareIce.TorusLimit.rectBalancedChargedProbability
+
+#check @SquareIce.TorusLimit.rectNonbalancedError
+#print axioms SquareIce.TorusLimit.rectNonbalancedError
+
+#check @SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure_real_apply
+#print axioms SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure_real_apply
+
+#check @SquareIce.TorusLimit.rectBalancedProbability_pos_of_slice_floor
+#print axioms SquareIce.TorusLimit.rectBalancedProbability_pos_of_slice_floor
+
+#check @SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure_isProbability
+#print axioms SquareIce.TorusLimit.rectBalancedFiniteVolumeMeasure_isProbability
+
+#check @SquareIce.TorusLimit.rectFiniteVolumeMeasure_real_preimage
+#print axioms SquareIce.TorusLimit.rectFiniteVolumeMeasure_real_preimage
+
+#check @SquareIce.TorusLimit.rectCharged_eq_raw_sub_error
+#print axioms SquareIce.TorusLimit.rectCharged_eq_raw_sub_error
+
+#check @SquareIce.TorusLimit.rectNonbalancedError_le_one_sub_probability
+#print axioms SquareIce.TorusLimit.rectNonbalancedError_le_one_sub_probability
+
+#check @SquareIce.TorusLimit.tendsto_rectBalancedFiniteVolumeMeasure_real_of_slice_floor
+#print axioms SquareIce.TorusLimit.tendsto_rectBalancedFiniteVolumeMeasure_real_of_slice_floor
+
+#check @SquareIce.TorusLimit.rectBalancedProbabilityMeasure
+#print axioms SquareIce.TorusLimit.rectBalancedProbabilityMeasure
+
+#check @SquareIce.TorusLimit.rectBalancedProbabilityMeasure_toMeasure
+#print axioms SquareIce.TorusLimit.rectBalancedProbabilityMeasure_toMeasure
+
+#check @SquareIce.TorusLimit.tendsto_rectBalancedProbabilityMeasure_of_slice_floor
+#print axioms SquareIce.TorusLimit.tendsto_rectBalancedProbabilityMeasure_of_slice_floor
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_iceEnvironment_two
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_iceEnvironment_two
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_rectIceEnvironment_two
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_rectIceEnvironment_two
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_rectBalancedEnvironment_two
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.card_rectBalancedEnvironment_two
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.rectBalancedProbability_two
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.rectBalancedProbability_two
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.square_twoTorusSample
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.square_twoTorusSample
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample_balanced
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample_balanced
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_balanced
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_balanced
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_ne
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_ne
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample_real_mass
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSample_real_mass
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_real_mass
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.reverse_twoTorusSample_real_mass
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_zero
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_zero
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_one
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_one
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.sliceUnion_twoTorusSamples_one
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.sliceUnion_twoTorusSamples_one
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_subset_balanced
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_subset_balanced
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_cond_floor
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorusSamples_cond_floor
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorus_twoSlice_lower_bound
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorus_twoSlice_lower_bound
+
+#check @SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorus_twoSlice_lt_exact
+#print axioms SquareIce.TorusLimit.OrderedBalancedSliceEstimate.Client.twoTorus_twoSlice_lt_exact

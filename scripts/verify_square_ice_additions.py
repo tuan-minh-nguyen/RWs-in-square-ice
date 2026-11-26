@@ -872,6 +872,10 @@ AUDITS = [
     "CorrectedNaturalPhysicalHermitianBridgeAudit.lean",
     "QuenchedJ1StrongCorrectorRemovalAudit.lean",
     "Celmass2LocalStatisticsAudit.lean",
+    "CorrectedNaturalHermitianCompensatorAudit.lean",
+    "NativeNormalizedOmittedL2TailAudit.lean",
+    "OrderedBalancedSliceEstimateAudit.lean",
+    "CorrectedPathStrongMeasurabilityAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
