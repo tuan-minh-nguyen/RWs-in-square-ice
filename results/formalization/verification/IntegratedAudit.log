@@ -19149,3 +19149,2303 @@ RaySpinka.GenuineExplorationHistory.boolFairAverage : (Bool → ℝ) → ℝ
 'SquareIce.RaySpinka.GenuineExplorationHistory.Client.survivingUniformLaw_one_sign_cylinder' depends on axioms: [propext,
  Classical.choice.{u},
  Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.IsAchievingPath.{u_1} : {V : Type u_1} →
+  Set.{u_1} V → Set.{u_1} V → Set.{u_1} V → (V → V → Prop) → (V → Prop) → (List.{u_1} V → Prop) → List.{u_1} V → Prop
+'SquareIce.RaySpinka.DCHLRRInterlacing.IsAchievingPath' does not depend on any axioms
+@RaySpinka.DCHLRRInterlacing.AchievingCrossing.{u_1} : {V : Type u_1} →
+  Set.{u_1} V → Set.{u_1} V → Set.{u_1} V → (V → V → Prop) → (V → Prop) → (List.{u_1} V → Prop) → Prop
+'SquareIce.RaySpinka.DCHLRRInterlacing.AchievingCrossing' does not depend on any axioms
+@RaySpinka.DCHLRRInterlacing.negativeAchievingEvent : {D : Set.{0} InfiniteVolume.Lattice} →
+  [Fintype.{0} ↑D] →
+    (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      Set.{0} ↑D →
+        Set.{0} ↑D → (List.{0} ↑D → Prop) → (↑D → ↑D → Prop) → Set.{0} ↑D → Set.{0} (RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinka.DCHLRRInterlacing.negativeAchievingEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.flippedNegativeAchievingEvent : {D : Set.{0} InfiniteVolume.Lattice} →
+  [Fintype.{0} ↑D] →
+    (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      Eq.{1} C.Bpos EmptyCollection.emptyCollection.{0} →
+        Set.{0} ↑D →
+          Set.{0} ↑D → (List.{0} ↑D → Prop) → (↑D → ↑D → Prop) → Set.{0} ↑D → Set.{0} (RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinka.DCHLRRInterlacing.flippedNegativeAchievingEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.flippedNegativeAchievingEvent_eq_positive : ∀ {D : Set.{0} InfiniteVolume.Lattice}
+  [inst : Fintype.{0} ↑D] (C : RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  (hC : Eq.{1} C.Bpos EmptyCollection.emptyCollection.{0}) (S B : Set.{0} ↑D) (Geometry : List.{0} ↑D → Prop)
+  (r : ↑D → ↑D → Prop) (A : Set.{0} ↑D),
+  Eq.{1} (RaySpinka.DCHLRRInterlacing.flippedNegativeAchievingEvent C hC S B Geometry r A)
+    (Set.ofPred.{0} fun h =>
+      RaySpinka.DCHLRRInterlacing.AchievingCrossing.{0} S A B r (fun z => LT.lt.{0} 0 (↑↑h z)) Geometry)
+'SquareIce.RaySpinka.DCHLRRInterlacing.flippedNegativeAchievingEvent_eq_positive' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.flippedNegativeAchieving_probability : ∀ {D : Set.{0} InfiniteVolume.Lattice}
+  [inst : Fintype.{0} ↑D] (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  (hC : Eq.{1} C.Bpos EmptyCollection.emptyCollection.{0}) (S B : Set.{0} ↑D) (Geometry : List.{0} ↑D → Prop)
+  (r : ↑D → ↑D → Prop) (A : Set.{0} ↑D),
+  Eq.{1}
+    (MeasureTheory.Measure.real.{0} (RaySpinka.SignedCrossingSign.planarSignedUniformMeasure C)
+      (RaySpinka.DCHLRRInterlacing.flippedNegativeAchievingEvent C hC S B Geometry r A))
+    (MeasureTheory.Measure.real.{0} (RaySpinka.SignedCrossingSign.planarSignedUniformMeasure C)
+      (RaySpinka.DCHLRRInterlacing.negativeAchievingEvent C S B Geometry r A))
+'SquareIce.RaySpinka.DCHLRRInterlacing.flippedNegativeAchieving_probability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.SevenInterlacingEvents : {D : Set.{0} InfiniteVolume.Lattice} →
+  [Fintype.{0} ↑D] →
+    (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      Eq.{1} C.Bpos EmptyCollection.emptyCollection.{0} →
+        Set.{0} ↑D →
+          Set.{0} ↑D →
+            (List.{0} ↑D → Prop) →
+              (↑D → ↑D → Prop) → (Fin 7 → Set.{0} ↑D) → Fin 7 → Set.{0} (RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinka.DCHLRRInterlacing.SevenInterlacingEvents' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.SevenInterlacingJoint : {D : Set.{0} InfiniteVolume.Lattice} →
+  [Fintype.{0} ↑D] →
+    (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      Eq.{1} C.Bpos EmptyCollection.emptyCollection.{0} →
+        Set.{0} ↑D →
+          Set.{0} ↑D →
+            (List.{0} ↑D → Prop) → (↑D → ↑D → Prop) → (Fin 7 → Set.{0} ↑D) → Set.{0} (RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinka.DCHLRRInterlacing.SevenInterlacingJoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.SevenInterlacingJoint_eq_iInter : ∀ {D : Set.{0} InfiniteVolume.Lattice}
+  [inst : Fintype.{0} ↑D] (C : RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  (hC : Eq.{1} C.Bpos EmptyCollection.emptyCollection.{0}) (S B : Set.{0} ↑D) (Geometry : List.{0} ↑D → Prop)
+  (r : ↑D → ↑D → Prop) (I : Fin 7 → Set.{0} ↑D),
+  Eq.{1} (RaySpinka.DCHLRRInterlacing.SevenInterlacingJoint C hC S B Geometry r I)
+    (⋂ k, RaySpinka.DCHLRRInterlacing.SevenInterlacingEvents C hC S B Geometry r I k)
+'SquareIce.RaySpinka.DCHLRRInterlacing.SevenInterlacingJoint_eq_iInter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.one_sub_card_mul_le_joint_probability.{u_1,
+    u_2} : ∀ {α : Type u_1} {ι : Type u_2} [inst : Fintype.{u_2} ι] [inst_1 : MeasurableSpace.{u_1} α]
+  (μ : MeasureTheory.Measure.{u_1} α) [MeasureTheory.IsProbabilityMeasure.{u_1} μ] (E : ι → Set.{u_1} α) (q : ℝ),
+  (∀ (k : ι), MeasurableSet.{u_1} (E k)) →
+    (∀ (k : ι), LE.le.{0} (HSub.hSub.{0, 0, 0} 1 q) (MeasureTheory.Measure.real.{u_1} μ (E k))) →
+      LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} ι)) q))
+        (MeasureTheory.Measure.real.{u_1} μ (Set.ofPred.{u_1} fun x => ∀ (k : ι), Membership.mem.{u_1, u_1} (E k) x))
+'SquareIce.RaySpinka.DCHLRRInterlacing.one_sub_card_mul_le_joint_probability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.dchlrr_equation_4_2 : ∀ {D : Set.{0} InfiniteVolume.Lattice} [inst : Fintype.{0} ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  (hC : Eq.{1} C.Bpos EmptyCollection.emptyCollection.{0}) (S B : Set.{0} ↑D) (Geometry : List.{0} ↑D → Prop)
+  (r : ↑D → ↑D → Prop) (I : Fin 7 → Set.{0} ↑D) (q : ℝ),
+  (∀ (k : Fin 7),
+      LE.le.{0} (HSub.hSub.{0, 0, 0} 1 q)
+        (MeasureTheory.Measure.real.{0} (RaySpinka.SignedCrossingSign.planarSignedUniformMeasure C)
+          (RaySpinka.DCHLRRInterlacing.negativeAchievingEvent C S B Geometry r (I k)))) →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 7 q))
+      (MeasureTheory.Measure.real.{0} (RaySpinka.SignedCrossingSign.planarSignedUniformMeasure C)
+        (RaySpinka.DCHLRRInterlacing.SevenInterlacingJoint C hC S B Geometry r I))
+'SquareIce.RaySpinka.DCHLRRInterlacing.dchlrr_equation_4_2' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.horizontalNonnegativeEvent : {D : Set.{0} InfiniteVolume.Lattice} →
+  [Fintype.{0} ↑D] →
+    (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      Set.{0} ↑D → Set.{0} ↑D → Set.{0} ↑D → (↑D → ↑D → Prop) → Set.{0} (RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinka.DCHLRRInterlacing.horizontalNonnegativeEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.one_div_172_le_of_dchlrr_final : ∀ {q : ℝ},
+  LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 7 q))
+      (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (1 / 24) (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 q) 4))) →
+    LE.le.{0} (1 / 172) q
+'SquareIce.RaySpinka.DCHLRRInterlacing.one_div_172_le_of_dchlrr_final' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.dchlrr_explicit_constant : ∀ {p Cscale : ℝ},
+  LE.le.{0} 0 p →
+    LT.lt.{0} 0 Cscale →
+      LE.le.{0}
+          (HSub.hSub.{0, 0, 0} 1
+            (HMul.hMul.{0, 0, 0} 7 (HPow.hPow.{0, 0, 0} p (Inv.inv.{0} (HMul.hMul.{0, 0, 0} 8 Cscale)))))
+          (HSub.hSub.{0, 0, 0} 1
+            (HMul.hMul.{0, 0, 0} (1 / 24)
+              (HPow.hPow.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} p (Inv.inv.{0} (HMul.hMul.{0, 0, 0} 8 Cscale)))) 4))) →
+        LE.le.{0} (HPow.hPow.{0, 0, 0} (1 / 172) (HMul.hMul.{0, 0, 0} 8 Cscale)) p
+'SquareIce.RaySpinka.DCHLRRInterlacing.dchlrr_explicit_constant' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.dchlrr_explicit_constant_pos : ∀ (Cscale : ℝ),
+  LT.lt.{0} 0 (HPow.hPow.{0, 0, 0} (1 / 172) (HMul.hMul.{0, 0, 0} 8 Cscale))
+'SquareIce.RaySpinka.DCHLRRInterlacing.dchlrr_explicit_constant_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.dchlrr_proposition_4_1_of_arc_and_bridge_bounds : ∀ {D : Set.{0} InfiniteVolume.Lattice}
+  [inst : Fintype.{0} ↑D] (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  (hC : Eq.{1} C.Bpos EmptyCollection.emptyCollection.{0}) (S A B : Set.{0} ↑D) (Geometry : List.{0} ↑D → Prop)
+  (rHorizontal rVertical : ↑D → ↑D → Prop) (I : Fin 7 → Set.{0} ↑D) (Cscale : ℝ),
+  LT.lt.{0} 0 Cscale →
+    (∀ (k : Fin 7),
+        LE.le.{0}
+          (HSub.hSub.{0, 0, 0} 1
+            (HPow.hPow.{0, 0, 0}
+              (MeasureTheory.Measure.real.{0} (RaySpinka.SignedCrossingSign.planarSignedUniformMeasure C)
+                (RaySpinka.DCHLRRInterlacing.horizontalNonnegativeEvent C S A B rHorizontal))
+              (Inv.inv.{0} (HMul.hMul.{0, 0, 0} 8 Cscale))))
+          (MeasureTheory.Measure.real.{0} (RaySpinka.SignedCrossingSign.planarSignedUniformMeasure C)
+            (RaySpinka.DCHLRRInterlacing.negativeAchievingEvent C S B Geometry rVertical (I k)))) →
+      LE.le.{0}
+          (MeasureTheory.Measure.real.{0} (RaySpinka.SignedCrossingSign.planarSignedUniformMeasure C)
+            (RaySpinka.DCHLRRInterlacing.SevenInterlacingJoint C hC S B Geometry rVertical I))
+          (HSub.hSub.{0, 0, 0} 1
+            (HMul.hMul.{0, 0, 0} (1 / 24)
+              (HPow.hPow.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0} 1
+                  (HPow.hPow.{0, 0, 0}
+                    (MeasureTheory.Measure.real.{0} (RaySpinka.SignedCrossingSign.planarSignedUniformMeasure C)
+                      (RaySpinka.DCHLRRInterlacing.horizontalNonnegativeEvent C S A B rHorizontal))
+                    (Inv.inv.{0} (HMul.hMul.{0, 0, 0} 8 Cscale))))
+                4))) →
+        LE.le.{0} (HPow.hPow.{0, 0, 0} (1 / 172) (HMul.hMul.{0, 0, 0} 8 Cscale))
+          (MeasureTheory.Measure.real.{0} (RaySpinka.SignedCrossingSign.planarSignedUniformMeasure C)
+            (RaySpinka.DCHLRRInterlacing.horizontalNonnegativeEvent C S A B rHorizontal))
+'SquareIce.RaySpinka.DCHLRRInterlacing.dchlrr_proposition_4_1_of_arc_and_bridge_bounds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.point_ext : ∀ (v : ↑RaySpinkaPlanarFKG.Client.oddPoint),
+  Eq.{1} v RaySpinkaPlanarFKG.Client.odd
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.point_ext' depends on axioms: [propext]
+RaySpinka.DCHLRRInterlacing.Client.source_Bpos_empty : Eq.{1} RaySpinkaPlanarFKG.Client.source.Bpos
+  EmptyCollection.emptyCollection.{0}
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.source_Bpos_empty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.signedOfInterval : (z : ℤ) →
+  LE.le.{0} (-2) z ∧ LE.le.{0} z 2 → RaySpinkaPlanarFKG.SignedHom RaySpinkaPlanarFKG.Client.source
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.signedOfInterval' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.negativeTwo : RaySpinkaPlanarFKG.SignedHom RaySpinkaPlanarFKG.Client.source
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.negativeTwo' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.positiveTwo : RaySpinkaPlanarFKG.SignedHom RaySpinkaPlanarFKG.Client.source
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.positiveTwo' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.negativeTwo_value : Eq.{1}
+  (↑↑RaySpinka.DCHLRRInterlacing.Client.negativeTwo RaySpinkaPlanarFKG.Client.odd) (-2)
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.negativeTwo_value' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.positiveTwo_value : Eq.{1}
+  (↑↑RaySpinka.DCHLRRInterlacing.Client.positiveTwo RaySpinkaPlanarFKG.Client.odd) 2
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.positiveTwo_value' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.negativeTwo_mem_negativeAchieving : Membership.mem.{0, 0}
+  (RaySpinka.DCHLRRInterlacing.negativeAchievingEvent RaySpinkaPlanarFKG.Client.source Set.univ.{0} Set.univ.{0}
+    (fun x => True) RaySpinka.AbsoluteCrossingSelection.Client.pointRelation Set.univ.{0})
+  RaySpinka.DCHLRRInterlacing.Client.negativeTwo
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.negativeTwo_mem_negativeAchieving' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.positiveTwo_not_mem_negativeAchieving : RaySpinka.DCHLRRInterlacing.Client.positiveTwo ∉
+  RaySpinka.DCHLRRInterlacing.negativeAchievingEvent RaySpinkaPlanarFKG.Client.source Set.univ.{0} Set.univ.{0}
+    (fun x => True) RaySpinka.AbsoluteCrossingSelection.Client.pointRelation Set.univ.{0}
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.positiveTwo_not_mem_negativeAchieving' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.positiveTwo_mem_positiveAchieving : Membership.mem.{0, 0}
+  (Set.ofPred.{0} fun h =>
+    RaySpinka.DCHLRRInterlacing.AchievingCrossing.{0} Set.univ.{0} Set.univ.{0} Set.univ.{0}
+      RaySpinka.AbsoluteCrossingSelection.Client.pointRelation (fun z => LT.lt.{0} 0 (↑↑h z)) fun x => True)
+  RaySpinka.DCHLRRInterlacing.Client.positiveTwo
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.positiveTwo_mem_positiveAchieving' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.positiveTwo_mem_flippedNegativeAchieving : Membership.mem.{0, 0}
+  (RaySpinka.DCHLRRInterlacing.flippedNegativeAchievingEvent RaySpinkaPlanarFKG.Client.source
+    RaySpinka.DCHLRRInterlacing.Client.source_Bpos_empty Set.univ.{0} Set.univ.{0} (fun x => True)
+    RaySpinka.AbsoluteCrossingSelection.Client.pointRelation Set.univ.{0})
+  RaySpinka.DCHLRRInterlacing.Client.positiveTwo
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.positiveTwo_mem_flippedNegativeAchieving' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.neg_positiveTwo_eq_negativeTwo : Eq.{1}
+  ((RaySpinka.SignedCrossingSign.signedHomNegEquiv RaySpinkaPlanarFKG.Client.source
+      RaySpinka.DCHLRRInterlacing.Client.source_Bpos_empty)
+    RaySpinka.DCHLRRInterlacing.Client.positiveTwo)
+  RaySpinka.DCHLRRInterlacing.Client.negativeTwo
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.neg_positiveTwo_eq_negativeTwo' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.actual_source_union_bound : ∀ (q : ℝ),
+  (∀ (_k : Fin 7),
+      LE.le.{0} (HSub.hSub.{0, 0, 0} 1 q)
+        (MeasureTheory.Measure.real.{0}
+          (RaySpinka.SignedCrossingSign.planarSignedUniformMeasure RaySpinkaPlanarFKG.Client.source)
+          (RaySpinka.DCHLRRInterlacing.negativeAchievingEvent RaySpinkaPlanarFKG.Client.source Set.univ.{0} Set.univ.{0}
+            (fun x => True) RaySpinka.AbsoluteCrossingSelection.Client.pointRelation Set.univ.{0}))) →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 7 q))
+      (MeasureTheory.Measure.real.{0}
+        (RaySpinka.SignedCrossingSign.planarSignedUniformMeasure RaySpinkaPlanarFKG.Client.source)
+        (Set.ofPred.{0} fun h =>
+          ∀ (_k : Fin 7),
+            Membership.mem.{0, 0}
+              (RaySpinka.DCHLRRInterlacing.negativeAchievingEvent RaySpinkaPlanarFKG.Client.source Set.univ.{0}
+                Set.univ.{0} (fun x => True) RaySpinka.AbsoluteCrossingSelection.Client.pointRelation Set.univ.{0})
+              h))
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.actual_source_union_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.DCHLRRInterlacing.Client.explicit_constant_C_one : ∀ {p : ℝ},
+  LE.le.{0} 0 p →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 7 (HPow.hPow.{0, 0, 0} p (1 / 8))))
+        (HSub.hSub.{0, 0, 0} 1
+          (HMul.hMul.{0, 0, 0} (1 / 24)
+            (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} p (1 / 8))) 4))) →
+      LE.le.{0} (HPow.hPow.{0, 0, 0} (1 / 172) 8) p
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.explicit_constant_C_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.one_div_171_final_inequality : LE.le.{0}
+  (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 7 (1 / 171)))
+  (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (1 / 24) (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (1 / 171)) 4)))
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.one_div_171_final_inequality' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.DCHLRRInterlacing.Client.near_threshold_client : LE.le.{0} (HPow.hPow.{0, 0, 0} (1 / 172) 8)
+  (HPow.hPow.{0, 0, 0} (1 / 171) 8)
+'SquareIce.RaySpinka.DCHLRRInterlacing.Client.near_threshold_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.ShellResampling : {v : Prod.{0, 0} ℤ ℤ} →
+  RaySpinka.LoopGeometry v → (Prod.{0, 0} ℤ ℤ → ℤ) → (Prod.{0, 0} ℤ ℤ → ℤ) → Prop
+'SquareIce.RaySpinka.AdaptiveShellSaturation.ShellResampling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.essentialChildGeometry_shellResampling : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  {h h' : Prod.{0, 0} ℤ ℤ → ℤ} {parent : RaySpinka.EssentialLoopDatum h v} {parent' : RaySpinka.EssentialLoopDatum h' v}
+  {δ : RaySpinka.LoopGeometry v},
+  RaySpinka.EssentialChildGeometry δ parent →
+    Eq.{1} parent'.certificate.enclosed parent.certificate.enclosed →
+      Eq.{1} parent'.height parent.height →
+        RaySpinka.AdaptiveShellSaturation.ShellResampling δ h h' → RaySpinka.EssentialChildGeometry δ parent'
+'SquareIce.RaySpinka.AdaptiveShellSaturation.essentialChildGeometry_shellResampling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.shellReflection : {v : Prod.{0, 0} ℤ ℤ} →
+  RaySpinka.LoopGeometry v → (Prod.{0, 0} ℤ ℤ → ℤ) → Prod.{0, 0} ℤ ℤ → ℤ
+'SquareIce.RaySpinka.AdaptiveShellSaturation.shellReflection' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.shellReflection_of_not_mem : ∀ {v : Prod.{0, 0} ℤ ℤ} (δ : RaySpinka.LoopGeometry v)
+  (h : Prod.{0, 0} ℤ ℤ → ℤ) {z : Prod.{0, 0} ℤ ℤ},
+  z ∉ δ.enclosed → Eq.{1} (RaySpinka.AdaptiveShellSaturation.shellReflection δ h z) (h z)
+'SquareIce.RaySpinka.AdaptiveShellSaturation.shellReflection_of_not_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.shellReflection_of_mem : ∀ {v : Prod.{0, 0} ℤ ℤ} (δ : RaySpinka.LoopGeometry v)
+  (h : Prod.{0, 0} ℤ ℤ → ℤ) {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} δ.enclosed z →
+    Eq.{1} (RaySpinka.AdaptiveShellSaturation.shellReflection δ h z)
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (δ.circuitHeight h)) (h z))
+'SquareIce.RaySpinka.AdaptiveShellSaturation.shellReflection_of_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.shellResampling_shellReflection : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (δ : RaySpinka.LoopGeometry v) (h : Prod.{0, 0} ℤ ℤ → ℤ),
+  (∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} δ.circuit z → Eq.{1} (h z) (δ.circuitHeight h)) →
+    RaySpinka.AdaptiveShellSaturation.ShellResampling δ h (RaySpinka.AdaptiveShellSaturation.shellReflection δ h)
+'SquareIce.RaySpinka.AdaptiveShellSaturation.shellResampling_shellReflection' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.enclosed_subset_revealed_of_shellResampling_simple : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  {h h' : Prod.{0, 0} ℤ ℤ → ℤ} {parent : RaySpinka.EssentialLoopDatum h v} {parent' : RaySpinka.EssentialLoopDatum h' v}
+  {δ η : RaySpinka.LoopGeometry v},
+  RaySpinka.GenuineExplorationLawM2.EssentialChildEnvelope parent →
+    Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? parent) (some.{0} δ) →
+      RaySpinka.EssentialChildGeometry η parent' →
+        List.Forall.{0} RaySpinka.EvenVertex δ.circuit →
+          RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop η →
+            Eq.{1} parent'.certificate.enclosed parent.certificate.enclosed →
+              Eq.{1} parent'.certificate.exterior parent.certificate.exterior →
+                Eq.{1} parent'.height parent.height →
+                  RaySpinka.AdaptiveShellSaturation.ShellResampling δ h h' → η.enclosed ⊆ δ.enclosed
+'SquareIce.RaySpinka.AdaptiveShellSaturation.enclosed_subset_revealed_of_shellResampling_simple' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.enclosed_subset_revealed_of_shellResampling : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  {h h' : Prod.{0, 0} ℤ ℤ → ℤ} {parent : RaySpinka.EssentialLoopDatum h v} {parent' : RaySpinka.EssentialLoopDatum h' v}
+  {δ η : RaySpinka.LoopGeometry v},
+  RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly parent →
+    RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly parent' →
+      Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? parent) (some.{0} δ) →
+        RaySpinka.EssentialChildGeometry η parent' →
+          Eq.{1} parent'.certificate.enclosed parent.certificate.enclosed →
+            Eq.{1} parent'.certificate.exterior parent.certificate.exterior →
+              Eq.{1} parent'.height parent.height →
+                RaySpinka.AdaptiveShellSaturation.ShellResampling δ h h' → η.enclosed ⊆ δ.enclosed
+'SquareIce.RaySpinka.AdaptiveShellSaturation.enclosed_subset_revealed_of_shellResampling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.exists_genuineOutermost_shellResampling : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  {h h' : Prod.{0, 0} ℤ ℤ → ℤ} {parent : RaySpinka.EssentialLoopDatum h v} {parent' : RaySpinka.EssentialLoopDatum h' v}
+  {δ : RaySpinka.LoopGeometry v},
+  RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly parent →
+    RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly parent' →
+      Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? parent) (some.{0} δ) →
+        Eq.{1} parent'.certificate.enclosed parent.certificate.enclosed →
+          Eq.{1} parent'.certificate.exterior parent.certificate.exterior →
+            Eq.{1} parent'.height parent.height →
+              RaySpinka.AdaptiveShellSaturation.ShellResampling δ h h' →
+                ∃ ε,
+                  Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? parent') (some.{0} ε) ∧
+                    Eq.{1} ε.enclosed δ.enclosed ∧ Eq.{1} (ε.circuitHeight h') (δ.circuitHeight h)
+'SquareIce.RaySpinka.AdaptiveShellSaturation.exists_genuineOutermost_shellResampling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.genuineEssentialTrace_one_shellResampling : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  {h h' : Prod.{0, 0} ℤ ℤ → ℤ} {parent : RaySpinka.EssentialLoopDatum h v} {parent' : RaySpinka.EssentialLoopDatum h' v}
+  {δ : RaySpinka.LoopGeometry v},
+  RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly parent →
+    RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly parent' →
+      Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? parent) (some.{0} δ) →
+        Eq.{1} parent'.certificate.enclosed parent.certificate.enclosed →
+          Eq.{1} parent'.certificate.exterior parent.certificate.exterior →
+            Eq.{1} parent'.height parent.height →
+              RaySpinka.AdaptiveShellSaturation.ShellResampling δ h h' →
+                Eq.{1}
+                  (List.map.{0, 0} (fun ζ => Prod.mk.{0, 0} ζ.certificate.enclosed ζ.height)
+                    (RaySpinka.genuineEssentialTrace 1 parent'))
+                  (List.map.{0, 0} (fun ζ => Prod.mk.{0, 0} ζ.certificate.enclosed ζ.height)
+                    (RaySpinka.genuineEssentialTrace 1 parent))
+'SquareIce.RaySpinka.AdaptiveShellSaturation.genuineEssentialTrace_one_shellResampling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.shellResampling_of_shellFiber : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  {γ δ : RaySpinka.LoopGeometry v} (a : ↑↑γ.enclosed) (H : ℤ) (hH : Eq.{1} (HMod.hMod.{0, 0, 0} H 2) 0)
+  (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)
+  (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀))
+  (h : RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ hδ),
+  RaySpinka.AdaptiveShellSaturation.ShellResampling δ (RaySpinka.GenuineExplorationLawM2.extendedHeight γ h₀)
+    (RaySpinka.GenuineExplorationLawM2.extendedHeight γ ↑h)
+'SquareIce.RaySpinka.AdaptiveShellSaturation.shellResampling_of_shellFiber' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.genuineEssentialTrace_one_shellFiber : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  {γ δ : RaySpinka.LoopGeometry v} (a : ↑↑γ.enclosed) (H : ℤ) (hH : Eq.{1} (HMod.hMod.{0, 0, 0} H 2) 0)
+  (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)
+  (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀)),
+  Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀))
+      (some.{0} δ) →
+    (∀ (h : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H),
+        RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly
+          (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h)) →
+      ∀ (h : RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ hδ),
+        Eq.{1}
+          (List.map.{0, 0} (fun ζ => Prod.mk.{0, 0} ζ.certificate.enclosed ζ.height)
+            (RaySpinka.genuineEssentialTrace 1 (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH ↑h)))
+          (List.map.{0, 0} (fun ζ => Prod.mk.{0, 0} ζ.certificate.enclosed ζ.height)
+            (RaySpinka.genuineEssentialTrace 1 (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀)))
+'SquareIce.RaySpinka.AdaptiveShellSaturation.genuineEssentialTrace_one_shellFiber' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.shellResampling_stageReflection_one : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ : RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a) (H : ℤ)
+  (hH : Eq.{1} (HMod.hMod.{0, 0, 0} H 2) 0) (n : ℕ)
+  (hstrict : RaySpinka.GenuineExplorationHistory.StrictStageInterior γ a H hH n 1)
+  (h : RaySpinka.GenuineExplorationHistory.SurvivingExtension γ a H hH n) {δ : RaySpinka.LoopGeometry v},
+  Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH ↑h))
+      (some.{0} δ) →
+    RaySpinka.AdaptiveShellSaturation.ShellResampling δ (RaySpinka.GenuineExplorationLawM2.extendedHeight γ ↑h)
+      (RaySpinka.GenuineExplorationLawM2.extendedHeight γ
+        (RaySpinka.GenuineExplorationHistory.stageReflection γ a ha H hH n 1 hstrict h))
+'SquareIce.RaySpinka.AdaptiveShellSaturation.shellResampling_stageReflection_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.prefixStageSaturation_one : ∀ {v : Prod.{0, 0} ℤ ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a) (H : ℤ) (hH : Eq.{1} (HMod.hMod.{0, 0, 0} H 2) 0)
+  (n : ℕ),
+  LE.le.{0} 1 n →
+    ∀ (hstrict : RaySpinka.GenuineExplorationHistory.StrictStageInterior γ a H hH n 1),
+      (∀ (h : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H),
+          RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildrenOnly
+            (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h)) →
+        RaySpinka.GenuineExplorationHistory.PrefixStageSaturation γ a ha H hH n 1 hstrict
+'SquareIce.RaySpinka.AdaptiveShellSaturation.prefixStageSaturation_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.AdaptiveShellSaturation.Client.closedSourceCircuit : List.{0} (Prod.{0, 0} ℤ ℤ)
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.closedSourceCircuit' does not depend on any axioms
+@RaySpinka.AdaptiveShellSaturation.Client.mem_closedSourceCircuit : ∀ {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} RaySpinka.AdaptiveShellSaturation.Client.closedSourceCircuit z ↔
+    Membership.mem.{0, 0} RaySpinka.outerDiamondCircuit z
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.mem_closedSourceCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.AdaptiveShellSaturation.Client.closedSourceGeometry : RaySpinka.LoopGeometry 0
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.closedSourceGeometry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.AdaptiveShellSaturation.Client.closedSource_height : Eq.{1}
+  (RaySpinka.AdaptiveShellSaturation.Client.closedSourceGeometry.circuitHeight RaySpinka.sixConeHeight) 2
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.closedSource_height' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.AdaptiveShellSaturation.Client.closedSource_eligible : RaySpinka.EssentialChildGeometry
+  RaySpinka.AdaptiveShellSaturation.Client.closedSourceGeometry RaySpinka.sixConeParent
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.closedSource_eligible' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.AdaptiveShellSaturation.Client.closedSource_simpleDiagonalLoop : RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop
+  RaySpinka.AdaptiveShellSaturation.Client.closedSourceGeometry
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.closedSource_simpleDiagonalLoop' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.Client.reflectedConeParent : {δ : RaySpinka.LoopGeometry 0} →
+  Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? RaySpinka.sixConeParent) (some.{0} δ) →
+    RaySpinka.EssentialLoopDatum (RaySpinka.AdaptiveShellSaturation.shellReflection δ RaySpinka.sixConeHeight) 0
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.reflectedConeParent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.Client.isHeight_reflectedCone : ∀ {δ : RaySpinka.LoopGeometry 0},
+  Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? RaySpinka.sixConeParent) (some.{0} δ) →
+    IsHeight (RaySpinka.AdaptiveShellSaturation.shellReflection δ RaySpinka.sixConeHeight)
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.isHeight_reflectedCone' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.Client.reflectedCone_origin : ∀ {δ : RaySpinka.LoopGeometry 0},
+  Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? RaySpinka.sixConeParent) (some.{0} δ) →
+    Eq.{1} (RaySpinka.AdaptiveShellSaturation.shellReflection δ RaySpinka.sixConeHeight 0) (-2)
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.reflectedCone_origin' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.Client.closedSource_reflected_apply : ∀ {δ : RaySpinka.LoopGeometry 0},
+  Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? RaySpinka.sixConeParent) (some.{0} δ) →
+    ∀ {z : Prod.{0, 0} ℤ ℤ},
+      Membership.mem.{0, 0} RaySpinka.AdaptiveShellSaturation.Client.closedSourceGeometry.circuit z →
+        Eq.{1} (RaySpinka.AdaptiveShellSaturation.shellReflection δ RaySpinka.sixConeHeight z) 2
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.closedSource_reflected_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.Client.closedSource_reflected_height : ∀ {δ : RaySpinka.LoopGeometry 0},
+  Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? RaySpinka.sixConeParent) (some.{0} δ) →
+    Eq.{1}
+      (RaySpinka.AdaptiveShellSaturation.Client.closedSourceGeometry.circuitHeight
+        (RaySpinka.AdaptiveShellSaturation.shellReflection δ RaySpinka.sixConeHeight))
+      2
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.closedSource_reflected_height' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.Client.closedSource_contained_after_reflection : ∀ {δ : RaySpinka.LoopGeometry 0},
+  Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? RaySpinka.sixConeParent) (some.{0} δ) →
+    RaySpinka.AdaptiveShellSaturation.Client.closedSourceGeometry.enclosed ⊆ δ.enclosed
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.closedSource_contained_after_reflection' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.AdaptiveShellSaturation.Client.closedSource_reflected_domain : ∀ {δ : RaySpinka.LoopGeometry 0},
+  Eq.{1} (RaySpinka.genuineOutermostEssentialGeometry? RaySpinka.sixConeParent) (some.{0} δ) →
+    Eq.{1} RaySpinka.AdaptiveShellSaturation.Client.closedSourceGeometry.enclosed δ.enclosed
+'SquareIce.RaySpinka.AdaptiveShellSaturation.Client.closedSource_reflected_domain' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.zero_even : Eq.{1} (HMod.hMod.{0, 0, 0} 0 2) 0
+'SquareIce.RaySpinka.InitialLoopPosterior.zero_even' does not depend on any axioms
+@RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit : {v : Prod.{0, 0} ℤ ℤ} → RaySpinka.LoopGeometry v → Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.parityHeight_eq_zero_of_circuit : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  {γ : RaySpinka.LoopGeometry v},
+  RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ →
+    ∀ {z : Prod.{0, 0} ℤ ℤ}, Membership.mem.{0, 0} γ.circuit z → Eq.{1} (parityHeight z) 0
+'SquareIce.RaySpinka.InitialLoopPosterior.parityHeight_eq_zero_of_circuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.initialToInterior : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      Membership.mem.{0, 0} γ.circuit ↑a →
+        RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ →
+          Height01 γ.enclosed → RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a 0
+'SquareIce.RaySpinka.InitialLoopPosterior.initialToInterior' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.interiorToInitial : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ →
+        RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a 0 → Height01 γ.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.interiorToInitial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.initialInteriorEquiv : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      Membership.mem.{0, 0} γ.circuit ↑a →
+        RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ →
+          Equiv.{1, 1} (Height01 γ.enclosed) (RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a 0)
+'SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.initialInteriorEquiv_apply : ∀ {v : Prod.{0, 0} ℤ ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) (h : Height01 γ.enclosed),
+  Eq.{1} ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h)
+    (RaySpinka.InitialLoopPosterior.initialToInterior γ a ha hγ h)
+'SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.uniformHeight01Law_map_initialInteriorEquiv : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ : RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) (hD : FiniteSimplyConnected γ.enclosed)
+  [inst : Fintype.{0} (RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a 0)]
+  [inst_1 : Nonempty.{1} (RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a 0)],
+  Eq.{1}
+    (PMF.map.{0, 0} (⇑(RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ))
+      (uniformHeight01Law γ.enclosed hD))
+    (RaySpinka.GenuineExplorationLawM2.interiorUniformLaw γ a 0)
+'SquareIce.RaySpinka.InitialLoopPosterior.uniformHeight01Law_map_initialInteriorEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.initialParent : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h : Height01 γ.enclosed) →
+            RaySpinka.EssentialLoopDatum
+              (RaySpinka.GenuineExplorationLawM2.extendedHeight γ
+                ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h))
+              v
+'SquareIce.RaySpinka.InitialLoopPosterior.initialParent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.SourceOutermostChild : {v : Prod.{0, 0} ℤ ℤ} →
+  {h : Prod.{0, 0} ℤ ℤ → ℤ} → RaySpinka.LoopGeometry v → RaySpinka.EssentialLoopDatum h v → Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.RemainingShell : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : Height01 γ.enclosed) →
+            RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀) →
+              Height01 γ.enclosed → Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.RevealedOuterLoop : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : Height01 γ.enclosed) →
+            RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀) →
+              Height01 γ.enclosed → Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.RevealedOuterLoop' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.RevealedFiberStable : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : Height01 γ.enclosed) →
+            RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀) → Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiberStable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.remainingShell_self : ∀ {v : Prod.{0, 0} ℤ ℤ} (γ δ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) (h₀ : Height01 γ.enclosed)
+  (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)),
+  RaySpinka.InitialLoopPosterior.RemainingShell γ δ a ha hγ h₀ hδ h₀
+'SquareIce.RaySpinka.InitialLoopPosterior.remainingShell_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.remainingShell_iff_mem_shellFiber : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ δ : RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) (h₀ : Height01 γ.enclosed)
+  (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀))
+  (h : Height01 γ.enclosed),
+  RaySpinka.InitialLoopPosterior.RemainingShell γ δ a ha hγ h₀ hδ h ↔
+    (∀ (z : ↑↑γ.enclosed),
+        ↑z ∉ δ.enclosed →
+          Eq.{1} (↑↑((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h) z)
+            (↑↑((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) z)) ∧
+      ∀ (z : ↑↑γ.enclosed),
+        Membership.mem.{0, 0} δ.circuit ↑z →
+          Eq.{1} (↑↑((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h) z)
+            (RaySpinka.GenuineExplorationLawM2.childLevel γ δ RaySpinka.InitialLoopPosterior.zero_even
+              ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ)
+'SquareIce.RaySpinka.InitialLoopPosterior.remainingShell_iff_mem_shellFiber' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.RevealedFiber : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : Height01 γ.enclosed) →
+            RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀) → Type
+'SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.revealedFiberEquivShell : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : Height01 γ.enclosed) →
+            (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)) →
+              RaySpinka.InitialLoopPosterior.RevealedFiberStable γ δ a ha hγ h₀ hδ →
+                Equiv.{1, 1} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)
+                  (RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a 0 RaySpinka.InitialLoopPosterior.zero_even
+                    ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ)
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedFiberEquivShell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.revealedLoopChildEquiv : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : Height01 γ.enclosed) →
+            (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)) →
+              (b : ↑↑δ.enclosed) →
+                Membership.mem.{0, 0} δ.circuit ↑b →
+                  ↑a ∉ δ.enclosed →
+                    (∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} γ.circuit z → z ∉ δ.enclosed) →
+                      RaySpinka.InitialLoopPosterior.RevealedFiberStable γ δ a ha hγ h₀ hδ →
+                        Equiv.{1, 1} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)
+                          (RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                            (RaySpinka.GenuineExplorationLawM2.childLevel γ δ RaySpinka.InitialLoopPosterior.zero_even
+                              ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ))
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopChildEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.revealedOuterLoop_self : ∀ {v : Prod.{0, 0} ℤ ℤ} (γ δ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) (h₀ : Height01 γ.enclosed)
+  (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)),
+  RaySpinka.InitialLoopPosterior.RevealedFiberStable γ δ a ha hγ h₀ hδ →
+    RaySpinka.InitialLoopPosterior.RevealedOuterLoop γ δ a ha hγ h₀ hδ h₀
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedOuterLoop_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.revealedLoopPosterior : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : Height01 γ.enclosed) →
+            (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)) →
+              (b : ↑↑δ.enclosed) →
+                Membership.mem.{0, 0} δ.circuit ↑b →
+                  ↑a ∉ δ.enclosed →
+                    (∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} γ.circuit z → z ∉ δ.enclosed) →
+                      RaySpinka.InitialLoopPosterior.RevealedFiberStable γ δ a ha hγ h₀ hδ →
+                        [Fintype.{0} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)] →
+                          [Nonempty.{1} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)] →
+                            [Fintype.{0}
+                                  (RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                                    (RaySpinka.GenuineExplorationLawM2.childLevel γ δ
+                                      RaySpinka.InitialLoopPosterior.zero_even
+                                      ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ))] →
+                              [Nonempty.{1}
+                                    (RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                                      (RaySpinka.GenuineExplorationLawM2.childLevel γ δ
+                                        RaySpinka.InitialLoopPosterior.zero_even
+                                        ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ))] →
+                                PMF.{0}
+                                  (RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                                    (RaySpinka.GenuineExplorationLawM2.childLevel γ δ
+                                      RaySpinka.InitialLoopPosterior.zero_even
+                                      ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ))
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopPosterior' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.revealedLoopPosterior_eq_interiorUniformLaw : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ δ : RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) (h₀ : Height01 γ.enclosed)
+  (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀))
+  (b : ↑↑δ.enclosed) (hb : Membership.mem.{0, 0} δ.circuit ↑b) (haδ : ↑a ∉ δ.enclosed)
+  (hstrict : ∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} γ.circuit z → z ∉ δ.enclosed)
+  (hstable : RaySpinka.InitialLoopPosterior.RevealedFiberStable γ δ a ha hγ h₀ hδ)
+  [inst : Fintype.{0} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)]
+  [inst_1 : Nonempty.{1} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)]
+  [inst_2 :
+    Fintype.{0}
+      (RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+        (RaySpinka.GenuineExplorationLawM2.childLevel γ δ RaySpinka.InitialLoopPosterior.zero_even
+          ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ))]
+  [inst_3 :
+    Nonempty.{1}
+      (RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+        (RaySpinka.GenuineExplorationLawM2.childLevel γ δ RaySpinka.InitialLoopPosterior.zero_even
+          ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ))],
+  Eq.{1} (RaySpinka.InitialLoopPosterior.revealedLoopPosterior γ δ a ha hγ h₀ hδ b hb haδ hstrict hstable)
+    (RaySpinka.GenuineExplorationLawM2.interiorUniformLaw δ b
+      (RaySpinka.GenuineExplorationLawM2.childLevel γ δ RaySpinka.InitialLoopPosterior.zero_even
+        ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ))
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopPosterior_eq_interiorUniformLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : Height01 γ.enclosed) →
+            (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)) →
+              [Fintype.{0} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)] →
+                [Nonempty.{1} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)] →
+                  PMF.{0} (Height01 γ.enclosed)
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.uniformPmfMeasure_map_subtype_condition.{u_1} : ∀ {α : Type u_1}
+  [inst : Fintype.{u_1} α] [inst_1 : Nonempty.{u_1 + 1} α] [inst_2 : MeasurableSpace.{u_1} α]
+  [MeasurableSingletonClass.{u_1} α] (p : α → Prop) [inst_4 : Fintype.{u_1} (Subtype.{u_1 + 1} p)]
+  [inst_5 : Nonempty.{u_1 + 1} (Subtype.{u_1 + 1} p)] [inst_6 : MeasurableSpace.{u_1} (Subtype.{u_1 + 1} p)]
+  [MeasurableSingletonClass.{u_1} (Subtype.{u_1 + 1} p)],
+  Measurable.{u_1, u_1} Subtype.val.{u_1 + 1} →
+    MeasurableSet.{u_1} (Set.ofPred.{u_1} fun x => p x) →
+      Eq.{u_1 + 1}
+        (MeasureTheory.Measure.map.{u_1, u_1} Subtype.val.{u_1 + 1}
+          (PMF.toMeasure.{u_1} (PMF.uniformOfFintype.{u_1} (Subtype.{u_1 + 1} p))))
+        (ProbabilityTheory.cond.{u_1} (PMF.toMeasure.{u_1} (PMF.uniformOfFintype.{u_1} α))
+          (Set.ofPred.{u_1} fun x => p x))
+'SquareIce.RaySpinka.InitialLoopPosterior.uniformPmfMeasure_map_subtype_condition' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw_toMeasure : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ δ : RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) (hD : FiniteSimplyConnected γ.enclosed)
+  (h₀ : Height01 γ.enclosed)
+  (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀))
+  [inst : Fintype.{0} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)]
+  [inst_1 : Nonempty.{1} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)]
+  [inst_2 : MeasurableSpace.{0} (Height01 γ.enclosed)] [MeasurableSingletonClass.{0} (Height01 γ.enclosed)]
+  [inst_4 : MeasurableSpace.{0} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)]
+  [MeasurableSingletonClass.{0} (RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)],
+  Eq.{1} (PMF.toMeasure.{0} (RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw γ δ a ha hγ h₀ hδ))
+    (ProbabilityTheory.cond.{0} (PMF.toMeasure.{0} (uniformHeight01Law γ.enclosed hD))
+      (Set.ofPred.{0} fun h => RaySpinka.InitialLoopPosterior.RevealedOuterLoop γ δ a ha hγ h₀ hδ h))
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw_toMeasure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.VertexStep : Set.{0} (Prod.{0, 0} ℤ ℤ) → Prod.{0, 0} ℤ ℤ → Prod.{0, 0} ℤ ℤ → Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.VertexStep' does not depend on any axioms
+@RaySpinka.InitialLoopPosterior.Client.vertexStep_symm : ∀ {S : Set.{0} (Prod.{0, 0} ℤ ℤ)} {a b : Prod.{0, 0} ℤ ℤ},
+  RaySpinka.InitialLoopPosterior.Client.VertexStep S a b → RaySpinka.InitialLoopPosterior.Client.VertexStep S b a
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.vertexStep_symm' does not depend on any axioms
+@RaySpinka.InitialLoopPosterior.Client.vertexReach_symm : ∀ {S : Set.{0} (Prod.{0, 0} ℤ ℤ)} {a b : Prod.{0, 0} ℤ ℤ},
+  Relation.ReflTransGen.{0} (RaySpinka.InitialLoopPosterior.Client.VertexStep S) a b →
+    Relation.ReflTransGen.{0} (RaySpinka.InitialLoopPosterior.Client.VertexStep S) b a
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.vertexReach_symm' does not depend on any axioms
+@RaySpinka.InitialLoopPosterior.Client.reach_origin_within_diamond : ∀ {n : ℕ} {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} (RaySpinka.diamond n) z →
+    Relation.ReflTransGen.{0} (RaySpinka.InitialLoopPosterior.Client.VertexStep ↑(RaySpinka.diamond n)) z 0
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.reach_origin_within_diamond' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.diamond_vertexConnected : ∀ (n : ℕ), VertexConnected ↑(RaySpinka.diamond n)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.diamond_vertexConnected' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.Client.not_mem_diamond_of_avoiding_repeatedReach : ∀ {n : ℕ} {z w : Prod.{0, 0} ℤ ℤ},
+  z ∉ RaySpinka.diamond n →
+    Relation.ReflTransGen.{0} (RaySpinka.AvoidingColoringStep (RaySpinka.repeatedCircuit n)) z w →
+      w ∉ RaySpinka.diamond n
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.not_mem_diamond_of_avoiding_repeatedReach' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.Client.complementReach_of_avoiding_repeatedReach : ∀ {n : ℕ} {z w : Prod.{0, 0} ℤ ℤ},
+  z ∉ RaySpinka.diamond n →
+    Relation.ReflTransGen.{0} (RaySpinka.AvoidingColoringStep (RaySpinka.repeatedCircuit n)) z w →
+      Relation.ReflTransGen.{0} (RaySpinka.InitialLoopPosterior.Client.VertexStep (compl.{0} ↑(RaySpinka.diamond n))) z
+        w
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.complementReach_of_avoiding_repeatedReach' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.diamond_complement_vertexConnected : ∀ (n : ℕ),
+  VertexConnected (compl.{0} ↑(RaySpinka.diamond n))
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.diamond_complement_vertexConnected' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.diamondSix_finiteSimplyConnected : FiniteSimplyConnected (RaySpinka.diamond 6)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.diamondSix_finiteSimplyConnected' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedSixCircuit : List.{0} (Prod.{0, 0} ℤ ℤ)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixCircuit' does not depend on any axioms
+@RaySpinka.InitialLoopPosterior.Client.mem_closedSixCircuit_iff_latticeRadius : ∀ {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} RaySpinka.InitialLoopPosterior.Client.closedSixCircuit z ↔ Eq.{1} (RaySpinka.latticeRadius z) 6
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.mem_closedSixCircuit_iff_latticeRadius' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.Client.mem_closedSixCircuit : ∀ {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} RaySpinka.InitialLoopPosterior.Client.closedSixCircuit z ↔
+    Membership.mem.{0, 0} RaySpinka.outerSixCircuit z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.mem_closedSixCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedSixGeometry : RaySpinka.LoopGeometry 0
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedSix_simpleDiagonalLoop : RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop
+  RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSix_simpleDiagonalLoop' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit : RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit
+  RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight : Height01 (RaySpinka.diamond 6)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.outerSixAnchor : ↑↑RaySpinka.InitialLoopPosterior.Client.closedSixGeometry.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit : Membership.mem.{0, 0}
+  RaySpinka.InitialLoopPosterior.Client.closedSixGeometry.circuit ↑RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFourCircuit : List.{0} (Prod.{0, 0} ℤ ℤ)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourCircuit' does not depend on any axioms
+@RaySpinka.InitialLoopPosterior.Client.mem_closedFourCircuit : ∀ {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} RaySpinka.InitialLoopPosterior.Client.closedFourCircuit z ↔
+    Membership.mem.{0, 0} RaySpinka.outerDiamondCircuit z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.mem_closedFourCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFourGeometry : RaySpinka.LoopGeometry 0
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFour_simpleDiagonalLoop : RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop
+  RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_simpleDiagonalLoop' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFourAnchor : ↑↑RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFourAnchor_circuit : Membership.mem.{0, 0}
+  RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.circuit
+  ↑RaySpinka.InitialLoopPosterior.Client.closedFourAnchor
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor_circuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_not_mem_closedFour : ↑RaySpinka.InitialLoopPosterior.Client.outerSixAnchor ∉
+  RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_not_mem_closedFour' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.outerSix_circuit_avoids_closedFour : ∀ (z : Prod.{0, 0} ℤ ℤ),
+  Membership.mem.{0, 0} RaySpinka.InitialLoopPosterior.Client.closedSixGeometry.circuit z →
+    z ∉ RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_circuit_avoids_closedFour' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.extended_initial_of_mem : ∀ (h : Height01 (RaySpinka.diamond 6))
+  {z : Prod.{0, 0} ℤ ℤ} (hz : Membership.mem.{0, 0} (RaySpinka.diamond 6) z),
+  Eq.{1}
+    (RaySpinka.GenuineExplorationLawM2.extendedHeight RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+          RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+          RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+          RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+        h)
+      z)
+    (↑h (Subtype.mk.{1} z hz))
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.extended_initial_of_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.Client.extended_sixConeInitial_of_mem : ∀ {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} (RaySpinka.diamond 6) z →
+    Eq.{1}
+      (RaySpinka.GenuineExplorationLawM2.extendedHeight RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+            RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+            RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+            RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+          RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)
+        z)
+      (RaySpinka.sixConeHeight z)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.extended_sixConeInitial_of_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFour_circuitHeight_reference : Eq.{1}
+  (RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.circuitHeight
+    (RaySpinka.GenuineExplorationLawM2.extendedHeight RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+          RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+          RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+          RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+        RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)))
+  2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_circuitHeight_reference' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial : RaySpinka.EssentialChildGeometry
+  RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+  (RaySpinka.InitialLoopPosterior.initialParent RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    RaySpinka.InitialLoopPosterior.Client.outerSixAnchor RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+    RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+    RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.agrees_sixCone_outside_four_of_shell : ∀ (h : Height01 (RaySpinka.diamond 6)),
+  RaySpinka.InitialLoopPosterior.RemainingShell RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    ∀ {z : Prod.{0, 0} ℤ ℤ},
+      Membership.mem.{0, 0} (RaySpinka.diamond 6) z →
+        z ∉ RaySpinka.diamond 4 →
+          Eq.{1}
+            (RaySpinka.GenuineExplorationLawM2.extendedHeight RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+              ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+                  RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                  RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+                  RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+                  RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+                h)
+              z)
+            (RaySpinka.sixConeHeight z)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.agrees_sixCone_outside_four_of_shell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.Client.avoidingReach_symm_client : ∀ {C : List.{0} (Prod.{0, 0} ℤ ℤ)}
+  {z w : Prod.{0, 0} ℤ ℤ},
+  Relation.ReflTransGen.{0} (RaySpinka.AvoidingColoringStep C) z w →
+    Relation.ReflTransGen.{0} (RaySpinka.AvoidingColoringStep C) w z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.avoidingReach_symm_client' does not depend on any axioms
+@RaySpinka.InitialLoopPosterior.Client.not_mem_diamond_four_of_outerAvoidingReach : ∀ {z w : Prod.{0, 0} ℤ ℤ},
+  z ∉ RaySpinka.diamond 4 →
+    Relation.ReflTransGen.{0} (RaySpinka.AvoidingColoringStep RaySpinka.outerDiamondCircuit) z w →
+      w ∉ RaySpinka.diamond 4
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.not_mem_diamond_four_of_outerAvoidingReach' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.InitialLoopPosterior.Client.avoidingReach_of_outsideFour : ∀ {C : List.{0} (Prod.{0, 0} ℤ ℤ)},
+  (∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} C z → Membership.mem.{0, 0} (RaySpinka.diamond 4) z) →
+    ∀ {z w : Prod.{0, 0} ℤ ℤ},
+      z ∉ RaySpinka.diamond 4 →
+        Relation.ReflTransGen.{0} (RaySpinka.AvoidingColoringStep RaySpinka.outerDiamondCircuit) z w →
+          Relation.ReflTransGen.{0} (RaySpinka.AvoidingColoringStep C) z w
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.avoidingReach_of_outsideFour' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.reach_competitor_exterior_of_outsideFour : ∀ (h : Height01 (RaySpinka.diamond 6))
+  {δ : RaySpinka.LoopGeometry 0},
+  RaySpinka.EssentialChildGeometry δ
+      (RaySpinka.InitialLoopPosterior.initialParent RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) →
+    (∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} δ.circuit z → Membership.mem.{0, 0} (RaySpinka.diamond 4) z) →
+      ∀ {z : Prod.{0, 0} ℤ ℤ},
+        z ∉ RaySpinka.diamond 4 → Relation.ReflTransGen.{0} (RaySpinka.AvoidingColoringStep δ.circuit) z δ.exterior
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.reach_competitor_exterior_of_outsideFour' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.enclosed_subset_four_of_circuit_subset : ∀ (h : Height01 (RaySpinka.diamond 6))
+  {δ : RaySpinka.LoopGeometry 0},
+  RaySpinka.EssentialChildGeometry δ
+      (RaySpinka.InitialLoopPosterior.initialParent RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) →
+    (∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} δ.circuit z → Membership.mem.{0, 0} (RaySpinka.diamond 4) z) →
+      δ.enclosed ⊆ RaySpinka.diamond 4
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.enclosed_subset_four_of_circuit_subset' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.outerCircuit_subset_of_enclosed_eq_four : ∀ (h : Height01 (RaySpinka.diamond 6))
+  {δ : RaySpinka.LoopGeometry 0},
+  RaySpinka.EssentialChildGeometry δ
+      (RaySpinka.InitialLoopPosterior.initialParent RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) →
+    Eq.{1} δ.enclosed (RaySpinka.diamond 4) →
+      (∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} δ.circuit z → Membership.mem.{0, 0} (RaySpinka.diamond 4) z) →
+        ∀ (z : Prod.{0, 0} ℤ ℤ),
+          Membership.mem.{0, 0} RaySpinka.outerDiamondCircuit z → Membership.mem.{0, 0} δ.circuit z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerCircuit_subset_of_enclosed_eq_four' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFour_childLevel_reference : Eq.{1}
+  (RaySpinka.GenuineExplorationLawM2.childLevel RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.zero_even
+    ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+      RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)
+    RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial)
+  2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_childLevel_reference' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFour_circuitHeight_of_shell : ∀ (h : Height01 (RaySpinka.diamond 6)),
+  RaySpinka.InitialLoopPosterior.RemainingShell RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    Eq.{1}
+      (RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.circuitHeight
+        (RaySpinka.GenuineExplorationLawM2.extendedHeight RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+          ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+              RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+              RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+              RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+            h)))
+      2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_circuitHeight_of_shell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFour_eligible_of_shell : ∀ (h : Height01 (RaySpinka.diamond 6)),
+  RaySpinka.InitialLoopPosterior.RemainingShell RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    RaySpinka.EssentialChildGeometry RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+      (RaySpinka.InitialLoopPosterior.initialParent RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_eligible_of_shell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.competitor_circuit_subset_four_of_shell : ∀ (h : Height01 (RaySpinka.diamond 6)),
+  RaySpinka.InitialLoopPosterior.RemainingShell RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    ∀ {η : RaySpinka.LoopGeometry 0},
+      RaySpinka.EssentialChildGeometry η
+          (RaySpinka.InitialLoopPosterior.initialParent RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+            RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+            RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+            RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) →
+        ∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} η.circuit z → Membership.mem.{0, 0} (RaySpinka.diamond 4) z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.competitor_circuit_subset_four_of_shell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFour_revealedFiberStable : RaySpinka.InitialLoopPosterior.RevealedFiberStable
+  RaySpinka.InitialLoopPosterior.Client.closedSixGeometry RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+  RaySpinka.InitialLoopPosterior.Client.outerSixAnchor RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+  RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+  RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+  RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_revealedFiberStable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.genuineOutermost_of_closedFour_shell : ∀ (h : Height01 (RaySpinka.diamond 6)),
+  RaySpinka.InitialLoopPosterior.RemainingShell RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    ∀ {γ : RaySpinka.LoopGeometry 0},
+      Eq.{1}
+          (RaySpinka.genuineOutermostEssentialGeometry?
+            (RaySpinka.InitialLoopPosterior.initialParent RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+              RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+              RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+              RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h))
+          (some.{0} γ) →
+        Eq.{1} γ.enclosed (RaySpinka.diamond 4) ∧
+          Eq.{1}
+            (γ.circuitHeight
+              (RaySpinka.GenuineExplorationLawM2.extendedHeight RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+                    RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                    RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+                    RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+                    RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+                  h)))
+            2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.genuineOutermost_of_closedFour_shell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.SixInitial : Type
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.SixInitial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber : Type
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.SixChildInterior : Type
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.SixChildInterior' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixInitialFintype : Fintype.{0} RaySpinka.InitialLoopPosterior.Client.SixInitial
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialFintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixInitialNonempty : Nonempty.{1} RaySpinka.InitialLoopPosterior.Client.SixInitial
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixRevealedFintype : Fintype.{0}
+  RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedFintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixRevealedNonempty : Nonempty.{1}
+  RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixRevealedLoopChildEquiv : Equiv.{1, 1}
+  RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber RaySpinka.InitialLoopPosterior.Client.SixChildInterior
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedLoopChildEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixChildFintype : Fintype.{0}
+  RaySpinka.InitialLoopPosterior.Client.SixChildInterior
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixChildFintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixChildNonempty : Nonempty.{1}
+  RaySpinka.InitialLoopPosterior.Client.SixChildInterior
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixChildNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixParentInteriorFintype : Fintype.{0}
+  (RaySpinka.GenuineExplorationLawM2.InteriorExtension RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    RaySpinka.InitialLoopPosterior.Client.outerSixAnchor 0)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixParentInteriorFintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixParentInteriorNonempty : Nonempty.{1}
+  (RaySpinka.GenuineExplorationLawM2.InteriorExtension RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    RaySpinka.InitialLoopPosterior.Client.outerSixAnchor 0)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixParentInteriorNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixInitialMeasurableSpace : MeasurableSpace.{0}
+  RaySpinka.InitialLoopPosterior.Client.SixInitial
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialMeasurableSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixInitialMeasurableSingletonClass : MeasurableSingletonClass.{0}
+  RaySpinka.InitialLoopPosterior.Client.SixInitial
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixRevealedMeasurableSpace : MeasurableSpace.{0}
+  RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedMeasurableSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixRevealedMeasurableSingletonClass : MeasurableSingletonClass.{0}
+  RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixCone_uniformHeight01Law_map_initialInterior : Eq.{1}
+  (PMF.map.{0, 0}
+    (⇑(RaySpinka.InitialLoopPosterior.initialInteriorEquiv RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit))
+    (uniformHeight01Law (RaySpinka.diamond 6) RaySpinka.InitialLoopPosterior.Client.diamondSix_finiteSimplyConnected))
+  (RaySpinka.GenuineExplorationLawM2.interiorUniformLaw RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    RaySpinka.InitialLoopPosterior.Client.outerSixAnchor 0)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixCone_uniformHeight01Law_map_initialInterior' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixCone_revealedLoopConditionedLaw_toMeasure : Eq.{1}
+  (PMF.toMeasure.{0}
+    (RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial))
+  (ProbabilityTheory.cond.{0}
+    (PMF.toMeasure.{0}
+      (uniformHeight01Law RaySpinka.InitialLoopPosterior.Client.closedSixGeometry.enclosed
+        RaySpinka.InitialLoopPosterior.Client.diamondSix_finiteSimplyConnected))
+    (Set.ofPred.{0} fun h =>
+      RaySpinka.InitialLoopPosterior.RevealedOuterLoop RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+        RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+        RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h))
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixCone_revealedLoopConditionedLaw_toMeasure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixCone_revealedLoopPosterior_eq_interiorUniformLaw : Eq.{1}
+  (RaySpinka.InitialLoopPosterior.revealedLoopPosterior RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+    RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+    RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+    RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+    RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial
+    RaySpinka.InitialLoopPosterior.Client.closedFourAnchor
+    RaySpinka.InitialLoopPosterior.Client.closedFourAnchor_circuit
+    RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_not_mem_closedFour
+    RaySpinka.InitialLoopPosterior.Client.outerSix_circuit_avoids_closedFour
+    RaySpinka.InitialLoopPosterior.Client.closedFour_revealedFiberStable)
+  (RaySpinka.GenuineExplorationLawM2.interiorUniformLaw RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+    RaySpinka.InitialLoopPosterior.Client.closedFourAnchor
+    (RaySpinka.GenuineExplorationLawM2.childLevel RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.zero_even
+      ((RaySpinka.InitialLoopPosterior.initialInteriorEquiv RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+          RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+          RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+          RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+        RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)
+      RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial))
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixCone_revealedLoopPosterior_eq_interiorUniformLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFourAnchor_even : RaySpinka.EvenVertex
+  ↑RaySpinka.InitialLoopPosterior.Client.closedFourAnchor
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor_even' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.closedFourCircuit_even : ∀ (z : Prod.{0, 0} ℤ ℤ),
+  Membership.mem.{0, 0} RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.circuit z → RaySpinka.EvenVertex z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourCircuit_even' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild : RaySpinka.GenuineExplorationLawM2.InteriorExtension
+  RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.Client.closedFourAnchor 2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild : RaySpinka.GenuineExplorationLawM2.InteriorExtension
+  RaySpinka.InitialLoopPosterior.Client.closedFourGeometry RaySpinka.InitialLoopPosterior.Client.closedFourAnchor 2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.oddChildPoint : ↑↑RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.oddChildPoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild_odd_value : Eq.{1}
+  (↑↑RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild RaySpinka.InitialLoopPosterior.Client.oddChildPoint) 3
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild_odd_value' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild_odd_value : Eq.{1}
+  (↑↑RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild
+    RaySpinka.InitialLoopPosterior.Client.oddChildPoint)
+  1
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild_odd_value' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild_ne_reflected : Ne.{1}
+  RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild
+  RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild_ne_reflected' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.levelTwoChildEquiv : Equiv.{1, 1}
+  (RaySpinka.GenuineExplorationLawM2.InteriorExtension RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+    RaySpinka.InitialLoopPosterior.Client.closedFourAnchor 2)
+  RaySpinka.InitialLoopPosterior.Client.SixChildInterior
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.levelTwoChildEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.InitialLoopPosterior.Client.sixChildInterior_nontrivial : ∃ c₁ c₂, Ne.{1} c₁ c₂
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixChildInterior_nontrivial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.PlanarDuality.BlockingObstruction.not_crossingIn_gt_of_source_le.{u_1} : ∀ {V : Type u_1}
+  (D A B : Set.{u_1} V) (r : V → V → Prop) (h : V → Int) (m : Int),
+  (∀ (z : V),
+      @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) A z →
+        @LE.le.{0} Int Int.instLEInt (h z) m) →
+    Not
+      (@RaySpinka.PlanarDuality.CrossingIn.{u_1} V D A B r h
+        (@Set.ofPred.{0} Int fun t => @LT.lt.{0} Int Int.instLTInt m t))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.not_crossingIn_gt_of_source_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.PlanarDuality.BlockingObstruction.not_crossingIn_le_of_isolated.{u_1} : ∀ {V : Type u_1}
+  {D A B : Set.{u_1} V} {r : V → V → Prop} (h : V → Int) (m : Int),
+  @Disjoint.{u_1} (Set.{u_1} V)
+      (@CompletePartialOrder.toPartialOrder.{u_1} (Set.{u_1} V)
+        (@CompleteLattice.toCompletePartialOrder.{u_1} (Set.{u_1} V)
+          (@CompleteBooleanAlgebra.toCompleteLattice.{u_1} (Set.{u_1} V)
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{u_1} (Set.{u_1} V)
+              (@Set.instCompleteAtomicBooleanAlgebra.{u_1} V)))))
+      (@CompletePartialOrder.toOrderBot.{u_1} (Set.{u_1} V)
+        (@CompleteLattice.toCompletePartialOrder.{u_1} (Set.{u_1} V)
+          (@CompleteBooleanAlgebra.toCompleteLattice.{u_1} (Set.{u_1} V)
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{u_1} (Set.{u_1} V)
+              (@Set.instCompleteAtomicBooleanAlgebra.{u_1} V)))))
+      A B →
+    (∀ (u v : V), @LE.le.{0} Int Int.instLEInt (h u) m → @LE.le.{0} Int Int.instLEInt (h v) m → Not (r u v)) →
+      Not
+        (@RaySpinka.PlanarDuality.CrossingIn.{u_1} V D A B r h
+          (@Set.ofPred.{0} Int fun t => @LE.le.{0} Int Int.instLEInt t m))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.not_crossingIn_le_of_isolated' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex : Type
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.PlanarDuality.BlockingObstruction.cv : (v : RaySpinka.PlanarDuality.Vertex) →
+  autoParam.{0}
+      (@Membership.mem.{0, 0} RaySpinka.PlanarDuality.Vertex (Finset.{0} RaySpinka.PlanarDuality.Vertex)
+        (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.Vertex) RaySpinka.PlanarDuality.Vertex
+          (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.Vertex))
+        RaySpinka.PlanarDuality.diamondDomain v)
+      RaySpinka.PlanarDuality.BlockingObstruction.cv._auto_1 →
+    RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.cv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.CheckerOrdinary : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex →
+  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex → Prop
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.CheckerOrdinary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.CheckerCross : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex →
+  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex → Prop
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.CheckerCross' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerOrdinaryDecidable : (v w :
+    RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex) →
+  Decidable (RaySpinka.PlanarDuality.BlockingObstruction.CheckerOrdinary v w)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerOrdinaryDecidable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerCrossDecidable : (v w :
+    RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex) →
+  Decidable (RaySpinka.PlanarDuality.BlockingObstruction.CheckerCross v w)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerCrossDecidable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerModel : @RaySpinka.SymmetricQuad.FiniteHomModel.{0}
+  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+  (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerModel' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight : RaySpinka.PlanarDuality.Vertex → Int
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerHom : @RaySpinka.SymmetricQuad.Hom.{0}
+  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+  (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+  RaySpinka.PlanarDuality.BlockingObstruction.checkerModel
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerHom' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.outsideFive_not_mem_diamond : @Prod.mk.{0, 0} Int Int
+    (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5)))
+    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) ∉
+  RaySpinka.PlanarDuality.diamondDomain
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.outsideFive_not_mem_diamond' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerHomFinite : Finite.{1}
+  (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerHomFinite' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerHomNonempty : Nonempty.{1}
+  (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerHomNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checker_frozen_iff_boundaryList : ∀
+  (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+  Iff
+    (@Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+      (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+        RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex))
+      (@RaySpinka.SymmetricQuad.FiniteHomModel.frozen.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+      v)
+    (@Membership.mem.{0, 0} RaySpinka.PlanarDuality.Vertex (List.{0} RaySpinka.PlanarDuality.Vertex)
+      (@List.instMembership.{0} RaySpinka.PlanarDuality.Vertex) RaySpinka.PlanarDuality.boundaryList
+      (@Subtype.val.{1} RaySpinka.PlanarDuality.Vertex
+        (fun v =>
+          @Membership.mem.{0, 0} RaySpinka.PlanarDuality.Vertex (Finset.{0} RaySpinka.PlanarDuality.Vertex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.Vertex) RaySpinka.PlanarDuality.Vertex
+              (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.Vertex))
+            RaySpinka.PlanarDuality.diamondDomain v)
+        v))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checker_frozen_iff_boundaryList' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad : RaySpinka.SymmetricQuad.Quad.{0}
+  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.evenFace_of_mem_checker_ab : ∀
+  (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+  @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+      (@Set.instMembership.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+      (@RaySpinka.SymmetricQuad.Quad.ab.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+      v →
+    EvenFace
+      (@Subtype.val.{1} RaySpinka.PlanarDuality.Vertex
+        (fun v =>
+          @Membership.mem.{0, 0} RaySpinka.PlanarDuality.Vertex (Finset.{0} RaySpinka.PlanarDuality.Vertex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.Vertex) RaySpinka.PlanarDuality.Vertex
+              (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.Vertex))
+            RaySpinka.PlanarDuality.diamondDomain v)
+        v)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.evenFace_of_mem_checker_ab' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.evenFace_of_mem_checker_cd : ∀
+  (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+  @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+      (@Set.instMembership.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+      (@RaySpinka.SymmetricQuad.Quad.cd.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+      v →
+    EvenFace
+      (@Subtype.val.{1} RaySpinka.PlanarDuality.Vertex
+        (fun v =>
+          @Membership.mem.{0, 0} RaySpinka.PlanarDuality.Vertex (Finset.{0} RaySpinka.PlanarDuality.Vertex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.Vertex) RaySpinka.PlanarDuality.Vertex
+              (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.Vertex))
+            RaySpinka.PlanarDuality.diamondDomain v)
+        v)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.evenFace_of_mem_checker_cd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.evenFace_of_mem_checker_bc : ∀
+  (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+  @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+      (@Set.instMembership.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+      (@RaySpinka.SymmetricQuad.Quad.bc.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+      v →
+    EvenFace
+      (@Subtype.val.{1} RaySpinka.PlanarDuality.Vertex
+        (fun v =>
+          @Membership.mem.{0, 0} RaySpinka.PlanarDuality.Vertex (Finset.{0} RaySpinka.PlanarDuality.Vertex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.Vertex) RaySpinka.PlanarDuality.Vertex
+              (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.Vertex))
+            RaySpinka.PlanarDuality.diamondDomain v)
+        v)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.evenFace_of_mem_checker_bc' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.evenFace_of_mem_checker_da : ∀
+  (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+  @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+      (@Set.instMembership.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+      (@RaySpinka.SymmetricQuad.Quad.da.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+      v →
+    EvenFace
+      (@Subtype.val.{1} RaySpinka.PlanarDuality.Vertex
+        (fun v =>
+          @Membership.mem.{0, 0} RaySpinka.PlanarDuality.Vertex (Finset.{0} RaySpinka.PlanarDuality.Vertex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.Vertex) RaySpinka.PlanarDuality.Vertex
+              (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.Vertex))
+            RaySpinka.PlanarDuality.diamondDomain v)
+        v)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.evenFace_of_mem_checker_da' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight_eq_zero_of_even : ∀ {v : RaySpinka.PlanarDuality.Vertex},
+  EvenFace v →
+    @Eq.{1} Int (RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight v)
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight_eq_zero_of_even' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight_eq_one_of_not_even : ∀ {v : RaySpinka.PlanarDuality.Vertex},
+  Not (EvenFace v) →
+    @Eq.{1} Int (RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight v)
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight_eq_one_of_not_even' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight_le_zero_iff_even : ∀ (v : RaySpinka.PlanarDuality.Vertex),
+  Iff
+    (@LE.le.{0} Int Int.instLEInt (RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight v)
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    (EvenFace v)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight_le_zero_iff_even' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checker_boundarySeparated_zero : @RaySpinka.PlanarDuality.BoundarySeparated.{0}
+  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+  (@Subtype.val.{1} (RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex → Int)
+    (fun h =>
+      And
+        (∀ (v w : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+          @RaySpinka.SymmetricQuad.FiniteHomModel.Adj.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+              (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+              RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v w →
+            @Eq.{1} Int
+              (@abs.{0} Int instLatticeInt Int.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h v) (h w)))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+        (∀ (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+          @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+              (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex))
+              (@RaySpinka.SymmetricQuad.FiniteHomModel.frozen.{0}
+                RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+              v →
+            @Membership.mem.{0, 0} Int (Set.{0} Int) (@Set.instMembership.{0} Int)
+              (@RaySpinka.SymmetricQuad.FiniteHomModel.κ.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v)
+              (h v)))
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerHom)
+  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checker_boundarySeparated_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checker_not_diagonal_gt_zero_crossing : Not
+  (@RaySpinka.PlanarDuality.CrossingIn.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    (@RaySpinka.SymmetricQuad.Quad.D.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+    (@RaySpinka.SymmetricQuad.Quad.ab.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+    (@RaySpinka.SymmetricQuad.Quad.cd.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+    RaySpinka.PlanarDuality.BlockingObstruction.CheckerCross
+    (@Subtype.val.{1} (RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex → Int)
+      (fun h =>
+        And
+          (∀ (v w : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+            @RaySpinka.SymmetricQuad.FiniteHomModel.Adj.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v w →
+              @Eq.{1} Int
+                (@abs.{0} Int instLatticeInt Int.instAddGroup
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h v) (h w)))
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (∀ (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+            @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                  (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex))
+                (@RaySpinka.SymmetricQuad.FiniteHomModel.frozen.{0}
+                  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                  (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                  RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+                v →
+              @Membership.mem.{0, 0} Int (Set.{0} Int) (@Set.instMembership.{0} Int)
+                (@RaySpinka.SymmetricQuad.FiniteHomModel.κ.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                  (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                  RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v)
+                (h v)))
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerHom)
+    (@Set.ofPred.{0} Int fun t =>
+      @LT.lt.{0} Int Int.instLTInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) t))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checker_not_diagonal_gt_zero_crossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerDualArcs_disjoint : @Disjoint.{0}
+  (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+  (@CompletePartialOrder.toPartialOrder.{0} (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+    (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+      (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+        (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0}
+          (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+          (@Set.instCompleteAtomicBooleanAlgebra.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)))))
+  (@CompletePartialOrder.toOrderBot.{0} (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+    (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+      (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+        (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0}
+          (Set.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+          (@Set.instCompleteAtomicBooleanAlgebra.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)))))
+  (@RaySpinka.SymmetricQuad.Quad.bc.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+  (@RaySpinka.SymmetricQuad.Quad.da.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerDualArcs_disjoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@RaySpinka.PlanarDuality.BlockingObstruction.not_even_of_checkerOrdinary_even : ∀
+  {v w : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex},
+  RaySpinka.PlanarDuality.BlockingObstruction.CheckerOrdinary v w →
+    EvenFace
+        (@Subtype.val.{1} RaySpinka.PlanarDuality.Vertex
+          (fun v =>
+            @Membership.mem.{0, 0} RaySpinka.PlanarDuality.Vertex (Finset.{0} RaySpinka.PlanarDuality.Vertex)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.Vertex) RaySpinka.PlanarDuality.Vertex
+                (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.Vertex))
+              RaySpinka.PlanarDuality.diamondDomain v)
+          v) →
+      Not
+        (EvenFace
+          (@Subtype.val.{1} RaySpinka.PlanarDuality.Vertex
+            (fun v =>
+              @Membership.mem.{0, 0} RaySpinka.PlanarDuality.Vertex (Finset.{0} RaySpinka.PlanarDuality.Vertex)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.Vertex)
+                  RaySpinka.PlanarDuality.Vertex (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.Vertex))
+                RaySpinka.PlanarDuality.diamondDomain v)
+            w))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.not_even_of_checkerOrdinary_even' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerOrdinary_isolated_at_zero : ∀
+  (u v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+  @LE.le.{0} Int Int.instLEInt
+      (@Subtype.val.{1} (RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex → Int)
+        (fun h =>
+          And
+            (∀ (v w : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+              @RaySpinka.SymmetricQuad.FiniteHomModel.Adj.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                  (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                  RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v w →
+                @Eq.{1} Int
+                  (@abs.{0} Int instLatticeInt Int.instAddGroup
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h v) (h w)))
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+            (∀ (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+              @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                  (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                    RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                    (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex))
+                  (@RaySpinka.SymmetricQuad.FiniteHomModel.frozen.{0}
+                    RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                    (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                    RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+                  v →
+                @Membership.mem.{0, 0} Int (Set.{0} Int) (@Set.instMembership.{0} Int)
+                  (@RaySpinka.SymmetricQuad.FiniteHomModel.κ.{0}
+                    RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                    (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                    RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v)
+                  (h v)))
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerHom u)
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) →
+    @LE.le.{0} Int Int.instLEInt
+        (@Subtype.val.{1} (RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex → Int)
+          (fun h =>
+            And
+              (∀ (v w : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+                @RaySpinka.SymmetricQuad.FiniteHomModel.Adj.{0}
+                    RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                    (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                    RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v w →
+                  @Eq.{1} Int
+                    (@abs.{0} Int instLatticeInt Int.instAddGroup
+                      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h v) (h w)))
+                    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+              (∀ (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+                @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                    (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                    (@SetLike.instMembership.{0, 0}
+                      (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                      RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                      (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex))
+                    (@RaySpinka.SymmetricQuad.FiniteHomModel.frozen.{0}
+                      RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+                    v →
+                  @Membership.mem.{0, 0} Int (Set.{0} Int) (@Set.instMembership.{0} Int)
+                    (@RaySpinka.SymmetricQuad.FiniteHomModel.κ.{0}
+                      RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v)
+                    (h v)))
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerHom v)
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) →
+      Not (RaySpinka.PlanarDuality.BlockingObstruction.CheckerOrdinary u v)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerOrdinary_isolated_at_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checker_not_ordinary_le_zero_crossing : Not
+  (@RaySpinka.PlanarDuality.CrossingIn.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    (@RaySpinka.SymmetricQuad.Quad.D.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+    (@RaySpinka.SymmetricQuad.Quad.bc.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+    (@RaySpinka.SymmetricQuad.Quad.da.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+    RaySpinka.PlanarDuality.BlockingObstruction.CheckerOrdinary
+    (@Subtype.val.{1} (RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex → Int)
+      (fun h =>
+        And
+          (∀ (v w : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+            @RaySpinka.SymmetricQuad.FiniteHomModel.Adj.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v w →
+              @Eq.{1} Int
+                (@abs.{0} Int instLatticeInt Int.instAddGroup
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h v) (h w)))
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (∀ (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+            @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                  (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex))
+                (@RaySpinka.SymmetricQuad.FiniteHomModel.frozen.{0}
+                  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                  (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                  RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+                v →
+              @Membership.mem.{0, 0} Int (Set.{0} Int) (@Set.instMembership.{0} Int)
+                (@RaySpinka.SymmetricQuad.FiniteHomModel.κ.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                  (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                  RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v)
+                (h v)))
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerHom)
+    (@Set.ofPred.{0} Int fun t =>
+      @LE.le.{0} Int Int.instLEInt t (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checker_not_ordinary_le_zero_crossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checker_not_horizontalGe_one : RaySpinka.PlanarDuality.BlockingObstruction.checkerHom ∉
+  @RaySpinka.SymmetricQuad.horizontalGe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checker_not_horizontalGe_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checker_not_verticalLe_zero : RaySpinka.PlanarDuality.BlockingObstruction.checkerHom ∉
+  @RaySpinka.SymmetricQuad.verticalLe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+    (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checker_not_verticalLe_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checker_hdual_ne : @Ne.{1}
+  (Set.{0}
+    (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+  (@RaySpinka.SymmetricQuad.horizontalGe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+  (@compl.{0}
+    (Set.{0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (@Set.instCompl.{0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (@RaySpinka.SymmetricQuad.verticalLe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checker_hdual_ne' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.source_quad_levelZero_obstruction : And
+  RaySpinka.PlanarDuality.diamondCircuitPolygon.IsSimple
+  (And
+    (Finite.{1}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (And
+      (Nonempty.{1}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+      (And
+        (@RaySpinka.PlanarDuality.BoundarySeparated.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+          (@Subtype.val.{1} (RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex → Int)
+            (fun h =>
+              And
+                (∀ (v w : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+                  @RaySpinka.SymmetricQuad.FiniteHomModel.Adj.{0}
+                      RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v w →
+                    @Eq.{1} Int
+                      (@abs.{0} Int instLatticeInt Int.instAddGroup
+                        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h v) (h w)))
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (∀ (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+                  @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                      (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                      (@SetLike.instMembership.{0, 0}
+                        (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                        RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                        (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex))
+                      (@RaySpinka.SymmetricQuad.FiniteHomModel.frozen.{0}
+                        RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex
+                          RaySpinka.PlanarDuality.diamondDomain)
+                        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+                      v →
+                    @Membership.mem.{0, 0} Int (Set.{0} Int) (@Set.instMembership.{0} Int)
+                      (@RaySpinka.SymmetricQuad.FiniteHomModel.κ.{0}
+                        RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex
+                          RaySpinka.PlanarDuality.diamondDomain)
+                        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v)
+                      (h v)))
+            RaySpinka.PlanarDuality.BlockingObstruction.checkerHom)
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+        (@Ne.{1}
+          (Set.{0}
+            (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+              (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+              RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+          (@RaySpinka.SymmetricQuad.horizontalGe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+            (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+            RaySpinka.PlanarDuality.BlockingObstruction.checkerModel
+            RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (@compl.{0}
+            (Set.{0}
+              (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+            (@Set.instCompl.{0}
+              (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+            (@RaySpinka.SymmetricQuad.verticalLe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+              (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+              RaySpinka.PlanarDuality.BlockingObstruction.checkerModel
+              RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))))))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.source_quad_levelZero_obstruction' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight_le_one : ∀ (v : RaySpinka.PlanarDuality.Vertex),
+  @LE.le.{0} Int Int.instLEInt (RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight v)
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checkerHeight_le_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checker_not_diagonal_gt_one_crossing : Not
+  (@RaySpinka.PlanarDuality.CrossingIn.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    (@RaySpinka.SymmetricQuad.Quad.D.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+    (@RaySpinka.SymmetricQuad.Quad.ab.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+    (@RaySpinka.SymmetricQuad.Quad.cd.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+    RaySpinka.PlanarDuality.BlockingObstruction.CheckerCross
+    (@Subtype.val.{1} (RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex → Int)
+      (fun h =>
+        And
+          (∀ (v w : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+            @RaySpinka.SymmetricQuad.FiniteHomModel.Adj.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v w →
+              @Eq.{1} Int
+                (@abs.{0} Int instLatticeInt Int.instAddGroup
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h v) (h w)))
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (∀ (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+            @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                  (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex))
+                (@RaySpinka.SymmetricQuad.FiniteHomModel.frozen.{0}
+                  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                  (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                  RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+                v →
+              @Membership.mem.{0, 0} Int (Set.{0} Int) (@Set.instMembership.{0} Int)
+                (@RaySpinka.SymmetricQuad.FiniteHomModel.κ.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                  (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                  RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v)
+                (h v)))
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerHom)
+    (@Set.ofPred.{0} Int fun t =>
+      @LT.lt.{0} Int Int.instLTInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) t))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checker_not_diagonal_gt_one_crossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checker_not_horizontalGe_two : RaySpinka.PlanarDuality.BlockingObstruction.checkerHom ∉
+  @RaySpinka.SymmetricQuad.horizontalGe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checker_not_horizontalGe_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.checker_verticalLe_one : @Membership.mem.{0, 0}
+  (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+  (Set.{0}
+    (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+  (@Set.instMembership.{0}
+    (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+  (@RaySpinka.SymmetricQuad.verticalLe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+  RaySpinka.PlanarDuality.BlockingObstruction.checkerHom
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.checker_verticalLe_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.Client.levelZero_obstruction_client : And
+  RaySpinka.PlanarDuality.diamondCircuitPolygon.IsSimple
+  (And
+    (Finite.{1}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (And
+      (Nonempty.{1}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+      (And
+        (@RaySpinka.PlanarDuality.BoundarySeparated.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+          (@Subtype.val.{1} (RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex → Int)
+            (fun h =>
+              And
+                (∀ (v w : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+                  @RaySpinka.SymmetricQuad.FiniteHomModel.Adj.{0}
+                      RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v w →
+                    @Eq.{1} Int
+                      (@abs.{0} Int instLatticeInt Int.instAddGroup
+                        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h v) (h w)))
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+                (∀ (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+                  @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                      (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                      (@SetLike.instMembership.{0, 0}
+                        (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                        RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                        (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex))
+                      (@RaySpinka.SymmetricQuad.FiniteHomModel.frozen.{0}
+                        RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex
+                          RaySpinka.PlanarDuality.diamondDomain)
+                        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+                      v →
+                    @Membership.mem.{0, 0} Int (Set.{0} Int) (@Set.instMembership.{0} Int)
+                      (@RaySpinka.SymmetricQuad.FiniteHomModel.κ.{0}
+                        RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex
+                          RaySpinka.PlanarDuality.diamondDomain)
+                        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v)
+                      (h v)))
+            RaySpinka.PlanarDuality.BlockingObstruction.checkerHom)
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+        (@Ne.{1}
+          (Set.{0}
+            (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+              (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+              RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+          (@RaySpinka.SymmetricQuad.horizontalGe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+            (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+            RaySpinka.PlanarDuality.BlockingObstruction.checkerModel
+            RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+          (@compl.{0}
+            (Set.{0}
+              (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+            (@Set.instCompl.{0}
+              (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+            (@RaySpinka.SymmetricQuad.verticalLe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+              (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+              RaySpinka.PlanarDuality.BlockingObstruction.checkerModel
+              RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+              (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))))))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.Client.levelZero_obstruction_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.Client.no_hdual_for_checkerQuad : Not
+  (@Eq.{1}
+    (Set.{0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (@RaySpinka.SymmetricQuad.horizontalGe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    (@compl.{0}
+      (Set.{0}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+      (@Set.instCompl.{0}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+      (@RaySpinka.SymmetricQuad.verticalLe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.Client.no_hdual_for_checkerQuad' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.Client.checker_separates_the_two_levelZero_events : And
+  (RaySpinka.PlanarDuality.BlockingObstruction.checkerHom ∉
+    @RaySpinka.SymmetricQuad.horizontalGe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+  (@Membership.mem.{0, 0}
+    (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+    (Set.{0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (@Set.instMembership.{0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (@compl.{0}
+      (Set.{0}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+      (@Set.instCompl.{0}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+      (@RaySpinka.SymmetricQuad.verticalLe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerHom)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.Client.checker_separates_the_two_levelZero_events' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.Client.sourceLevels_in_the_same_configuration : And
+  (RaySpinka.PlanarDuality.BlockingObstruction.checkerHom ∉
+    @RaySpinka.SymmetricQuad.horizontalGe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+      (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+  (@Membership.mem.{0, 0}
+    (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+    (Set.{0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (@Set.instMembership.{0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (@RaySpinka.SymmetricQuad.verticalLe.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerHom)
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.Client.sourceLevels_in_the_same_configuration' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.Client.sourceLevels_central_crossing : @RaySpinka.PlanarDuality.CrossingIn.{0}
+  RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+  (@RaySpinka.SymmetricQuad.Quad.D.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+  (@RaySpinka.SymmetricQuad.Quad.bc.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+  (@RaySpinka.SymmetricQuad.Quad.da.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerQuad)
+  RaySpinka.PlanarDuality.BlockingObstruction.CheckerOrdinary
+  (@Subtype.val.{1} (RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex → Int)
+    (fun h =>
+      And
+        (∀ (v w : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+          @RaySpinka.SymmetricQuad.FiniteHomModel.Adj.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+              (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+              RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v w →
+            @Eq.{1} Int
+              (@abs.{0} Int instLatticeInt Int.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (h v) (h w)))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+        (∀ (v : RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex),
+          @Membership.mem.{0, 0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+              (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex)
+                RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.instSetLike.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex))
+              (@RaySpinka.SymmetricQuad.FiniteHomModel.frozen.{0}
+                RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+              v →
+            @Membership.mem.{0, 0} Int (Set.{0} Int) (@Set.instMembership.{0} Int)
+              (@RaySpinka.SymmetricQuad.FiniteHomModel.κ.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+                (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+                RaySpinka.PlanarDuality.BlockingObstruction.checkerModel v)
+              (h v)))
+    RaySpinka.PlanarDuality.BlockingObstruction.checkerHom)
+  (@Set.ofPred.{0} Int fun t =>
+    @LE.le.{0} Int Int.instLEInt t (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.Client.sourceLevels_central_crossing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.Client.checker_uniformMeasure_singleton : @Eq.{1} ENNReal
+  (@DFunLike.coe.{1, 1, 1}
+    (@MeasureTheory.Measure.{0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+      (@RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSpace.{0}
+        RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (Set.{0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (fun x => ENNReal)
+    (@MeasureTheory.Measure.instFunLike.{0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+      (@RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSpace.{0}
+        RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+    (@RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure.{0}
+      RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerHomFinite
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerHomNonempty)
+    (@singleton.{0, 0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+      (Set.{0}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+      (@Set.instSingletonSet.{0}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerHom))
+  (@Inv.inv.{0} ENNReal ENNReal.instInv
+    (@Nat.cast.{0} ENNReal
+      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+      (@Fintype.card.{0}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+        (@RaySpinka.SymmetricQuad.FiniteHomModel.homFintype.{0}
+          RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerHomFinite))))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.Client.checker_uniformMeasure_singleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+RaySpinka.PlanarDuality.BlockingObstruction.Client.checker_uniformMeasure_real_singleton : @Eq.{1} Real
+  (@MeasureTheory.Measure.real.{0}
+    (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+    (@RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSpace.{0}
+      RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+    (@RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure.{0}
+      RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+      (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerModel
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerHomFinite
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerHomNonempty)
+    (@singleton.{0, 0}
+      (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+        (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+        RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+      (Set.{0}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+      (@Set.instSingletonSet.{0}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel))
+      RaySpinka.PlanarDuality.BlockingObstruction.checkerHom))
+  (@Inv.inv.{0} Real Real.instInv
+    (@Nat.cast.{0} Real Real.instNatCast
+      (@Fintype.card.{0}
+        (@RaySpinka.SymmetricQuad.Hom.{0} RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel)
+        (@RaySpinka.SymmetricQuad.FiniteHomModel.homFintype.{0}
+          RaySpinka.PlanarDuality.BlockingObstruction.CheckerVertex
+          (@Finset.Subtype.fintype.{0} RaySpinka.PlanarDuality.Vertex RaySpinka.PlanarDuality.diamondDomain)
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerModel
+          RaySpinka.PlanarDuality.BlockingObstruction.checkerHomFinite))))
+'SquareIce.RaySpinka.PlanarDuality.BlockingObstruction.Client.checker_uniformMeasure_real_singleton' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

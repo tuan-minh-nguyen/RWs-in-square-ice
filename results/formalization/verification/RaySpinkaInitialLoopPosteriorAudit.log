@@ -1,0 +1,957 @@
+SquareIce.RaySpinka.InitialLoopPosterior.zero_even : Eq.{1} (HMod.hMod.{0, 0, 0} 0 2) 0
+'SquareIce.RaySpinka.InitialLoopPosterior.zero_even' does not depend on any axioms
+@SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit : {v : Prod.{0, 0} ℤ ℤ} →
+  SquareIce.RaySpinka.LoopGeometry v → Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.parityHeight_eq_zero_of_circuit : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  {γ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ →
+    ∀ {z : Prod.{0, 0} ℤ ℤ},
+      Membership.mem.{0, 0} γ.circuit z → Eq.{1} (SquareIce.RaySpinka.FiniteAlternating.parityHeight z) 0
+'SquareIce.RaySpinka.InitialLoopPosterior.parityHeight_eq_zero_of_circuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.initialToInterior : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      Membership.mem.{0, 0} γ.circuit ↑a →
+        SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ →
+          SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed →
+            SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a 0
+'SquareIce.RaySpinka.InitialLoopPosterior.initialToInterior' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.interiorToInitial : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ →
+        SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a 0 →
+          SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.interiorToInitial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      Membership.mem.{0, 0} γ.circuit ↑a →
+        SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ →
+          Equiv.{1, 1} (SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed)
+            (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a 0)
+'SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv_apply : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ : SquareIce.RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ)
+  (h : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed),
+  Eq.{1} ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h)
+    (SquareIce.RaySpinka.InitialLoopPosterior.initialToInterior γ a ha hγ h)
+'SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.uniformHeight01Law_map_initialInteriorEquiv : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ : SquareIce.RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ)
+  (hD : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected γ.enclosed)
+  [inst : Fintype.{0} (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a 0)]
+  [inst_1 : Nonempty.{1} (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a 0)],
+  Eq.{1}
+    (PMF.map.{0, 0} (⇑(SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ))
+      (SquareIce.RaySpinka.FiniteAlternating.uniformHeight01Law γ.enclosed hD))
+    (SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw γ a 0)
+'SquareIce.RaySpinka.InitialLoopPosterior.uniformHeight01Law_map_initialInteriorEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.initialParent : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed) →
+            SquareIce.RaySpinka.EssentialLoopDatum
+              (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight γ
+                ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h))
+              v
+'SquareIce.RaySpinka.InitialLoopPosterior.initialParent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild : {v : Prod.{0, 0} ℤ ℤ} →
+  {h : Prod.{0, 0} ℤ ℤ → ℤ} → SquareIce.RaySpinka.LoopGeometry v → SquareIce.RaySpinka.EssentialLoopDatum h v → Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed) →
+            SquareIce.RaySpinka.EssentialChildGeometry δ
+                (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀) →
+              SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed → Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.RevealedOuterLoop : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed) →
+            SquareIce.RaySpinka.EssentialChildGeometry δ
+                (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀) →
+              SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed → Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.RevealedOuterLoop' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiberStable : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed) →
+            SquareIce.RaySpinka.EssentialChildGeometry δ
+                (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀) →
+              Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiberStable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.remainingShell_self : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ)
+  (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed)
+  (hδ :
+    SquareIce.RaySpinka.EssentialChildGeometry δ (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)),
+  SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell γ δ a ha hγ h₀ hδ h₀
+'SquareIce.RaySpinka.InitialLoopPosterior.remainingShell_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.remainingShell_iff_mem_shellFiber : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ)
+  (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed)
+  (hδ :
+    SquareIce.RaySpinka.EssentialChildGeometry δ (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀))
+  (h : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed),
+  SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell γ δ a ha hγ h₀ hδ h ↔
+    (∀ (z : ↑↑γ.enclosed),
+        ↑z ∉ δ.enclosed →
+          Eq.{1} (↑↑((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h) z)
+            (↑↑((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) z)) ∧
+      ∀ (z : ↑↑γ.enclosed),
+        Membership.mem.{0, 0} δ.circuit ↑z →
+          Eq.{1} (↑↑((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h) z)
+            (SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel γ δ
+              SquareIce.RaySpinka.InitialLoopPosterior.zero_even
+              ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ)
+'SquareIce.RaySpinka.InitialLoopPosterior.remainingShell_iff_mem_shellFiber' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed) →
+            SquareIce.RaySpinka.EssentialChildGeometry δ
+                (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀) →
+              Type
+'SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.revealedFiberEquivShell : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed) →
+            (hδ :
+                SquareIce.RaySpinka.EssentialChildGeometry δ
+                  (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)) →
+              SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiberStable γ δ a ha hγ h₀ hδ →
+                Equiv.{1, 1} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)
+                  (SquareIce.RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a 0
+                    SquareIce.RaySpinka.InitialLoopPosterior.zero_even
+                    ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ)
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedFiberEquivShell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopChildEquiv : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed) →
+            (hδ :
+                SquareIce.RaySpinka.EssentialChildGeometry δ
+                  (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)) →
+              (b : ↑↑δ.enclosed) →
+                Membership.mem.{0, 0} δ.circuit ↑b →
+                  ↑a ∉ δ.enclosed →
+                    (∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} γ.circuit z → z ∉ δ.enclosed) →
+                      SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiberStable γ δ a ha hγ h₀ hδ →
+                        Equiv.{1, 1} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)
+                          (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                            (SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel γ δ
+                              SquareIce.RaySpinka.InitialLoopPosterior.zero_even
+                              ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ))
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopChildEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.revealedOuterLoop_self : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ)
+  (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed)
+  (hδ :
+    SquareIce.RaySpinka.EssentialChildGeometry δ (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)),
+  SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiberStable γ δ a ha hγ h₀ hδ →
+    SquareIce.RaySpinka.InitialLoopPosterior.RevealedOuterLoop γ δ a ha hγ h₀ hδ h₀
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedOuterLoop_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopPosterior : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed) →
+            (hδ :
+                SquareIce.RaySpinka.EssentialChildGeometry δ
+                  (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)) →
+              (b : ↑↑δ.enclosed) →
+                Membership.mem.{0, 0} δ.circuit ↑b →
+                  ↑a ∉ δ.enclosed →
+                    (∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} γ.circuit z → z ∉ δ.enclosed) →
+                      SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiberStable γ δ a ha hγ h₀ hδ →
+                        [Fintype.{0} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)] →
+                          [Nonempty.{1} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)] →
+                            [Fintype.{0}
+                                  (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                                    (SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel γ δ
+                                      SquareIce.RaySpinka.InitialLoopPosterior.zero_even
+                                      ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀)
+                                      hδ))] →
+                              [Nonempty.{1}
+                                    (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                                      (SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel γ δ
+                                        SquareIce.RaySpinka.InitialLoopPosterior.zero_even
+                                        ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀)
+                                        hδ))] →
+                                PMF.{0}
+                                  (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                                    (SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel γ δ
+                                      SquareIce.RaySpinka.InitialLoopPosterior.zero_even
+                                      ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀)
+                                      hδ))
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopPosterior' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopPosterior_eq_interiorUniformLaw : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ)
+  (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed)
+  (hδ :
+    SquareIce.RaySpinka.EssentialChildGeometry δ (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀))
+  (b : ↑↑δ.enclosed) (hb : Membership.mem.{0, 0} δ.circuit ↑b) (haδ : ↑a ∉ δ.enclosed)
+  (hstrict : ∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} γ.circuit z → z ∉ δ.enclosed)
+  (hstable : SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiberStable γ δ a ha hγ h₀ hδ)
+  [inst : Fintype.{0} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)]
+  [inst_1 : Nonempty.{1} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)]
+  [inst_2 :
+    Fintype.{0}
+      (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+        (SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel γ δ SquareIce.RaySpinka.InitialLoopPosterior.zero_even
+          ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ))]
+  [inst_3 :
+    Nonempty.{1}
+      (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+        (SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel γ δ SquareIce.RaySpinka.InitialLoopPosterior.zero_even
+          ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ))],
+  Eq.{1} (SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopPosterior γ δ a ha hγ h₀ hδ b hb haδ hstrict hstable)
+    (SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw δ b
+      (SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel γ δ SquareIce.RaySpinka.InitialLoopPosterior.zero_even
+        ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv γ a ha hγ) h₀) hδ))
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopPosterior_eq_interiorUniformLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw : {v : Prod.{0, 0} ℤ ℤ} →
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (ha : Membership.mem.{0, 0} γ.circuit ↑a) →
+        (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ) →
+          (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed) →
+            (hδ :
+                SquareIce.RaySpinka.EssentialChildGeometry δ
+                  (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀)) →
+              [Fintype.{0} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)] →
+                [Nonempty.{1} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)] →
+                  PMF.{0} (SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed)
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.uniformPmfMeasure_map_subtype_condition.{u_1} : ∀ {α : Type u_1}
+  [inst : Fintype.{u_1} α] [inst_1 : Nonempty.{u_1 + 1} α] [inst_2 : MeasurableSpace.{u_1} α]
+  [MeasurableSingletonClass.{u_1} α] (p : α → Prop) [inst_4 : Fintype.{u_1} (Subtype.{u_1 + 1} p)]
+  [inst_5 : Nonempty.{u_1 + 1} (Subtype.{u_1 + 1} p)] [inst_6 : MeasurableSpace.{u_1} (Subtype.{u_1 + 1} p)]
+  [MeasurableSingletonClass.{u_1} (Subtype.{u_1 + 1} p)],
+  Measurable.{u_1, u_1} Subtype.val.{u_1 + 1} →
+    MeasurableSet.{u_1} (Set.ofPred.{u_1} fun x => p x) →
+      Eq.{u_1 + 1}
+        (MeasureTheory.Measure.map.{u_1, u_1} Subtype.val.{u_1 + 1}
+          (PMF.toMeasure.{u_1} (PMF.uniformOfFintype.{u_1} (Subtype.{u_1 + 1} p))))
+        (ProbabilityTheory.cond.{u_1} (PMF.toMeasure.{u_1} (PMF.uniformOfFintype.{u_1} α))
+          (Set.ofPred.{u_1} fun x => p x))
+'SquareIce.RaySpinka.InitialLoopPosterior.uniformPmfMeasure_map_subtype_condition' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw_toMeasure : ∀ {v : Prod.{0, 0} ℤ ℤ}
+  (γ δ : SquareIce.RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (ha : Membership.mem.{0, 0} γ.circuit ↑a)
+  (hγ : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit γ)
+  (hD : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected γ.enclosed)
+  (h₀ : SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed)
+  (hδ :
+    SquareIce.RaySpinka.EssentialChildGeometry δ (SquareIce.RaySpinka.InitialLoopPosterior.initialParent γ a ha hγ h₀))
+  [inst : Fintype.{0} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)]
+  [inst_1 : Nonempty.{1} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)]
+  [inst_2 : MeasurableSpace.{0} (SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed)]
+  [MeasurableSingletonClass.{0} (SquareIce.RaySpinka.FiniteAlternating.Height01 γ.enclosed)]
+  [inst_4 : MeasurableSpace.{0} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)]
+  [MeasurableSingletonClass.{0} (SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiber γ δ a ha hγ h₀ hδ)],
+  Eq.{1} (PMF.toMeasure.{0} (SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw γ δ a ha hγ h₀ hδ))
+    (ProbabilityTheory.cond.{0}
+      (PMF.toMeasure.{0} (SquareIce.RaySpinka.FiniteAlternating.uniformHeight01Law γ.enclosed hD))
+      (Set.ofPred.{0} fun h => SquareIce.RaySpinka.InitialLoopPosterior.RevealedOuterLoop γ δ a ha hγ h₀ hδ h))
+'SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw_toMeasure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.VertexStep : Set.{0} (Prod.{0, 0} ℤ ℤ) →
+  Prod.{0, 0} ℤ ℤ → Prod.{0, 0} ℤ ℤ → Prop
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.VertexStep' does not depend on any axioms
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.vertexStep_symm : ∀ {S : Set.{0} (Prod.{0, 0} ℤ ℤ)}
+  {a b : Prod.{0, 0} ℤ ℤ},
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.VertexStep S a b →
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.VertexStep S b a
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.vertexStep_symm' does not depend on any axioms
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.vertexReach_symm : ∀ {S : Set.{0} (Prod.{0, 0} ℤ ℤ)}
+  {a b : Prod.{0, 0} ℤ ℤ},
+  Relation.ReflTransGen.{0} (SquareIce.RaySpinka.InitialLoopPosterior.Client.VertexStep S) a b →
+    Relation.ReflTransGen.{0} (SquareIce.RaySpinka.InitialLoopPosterior.Client.VertexStep S) b a
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.vertexReach_symm' does not depend on any axioms
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.reach_origin_within_diamond : ∀ {n : ℕ} {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} (SquareIce.RaySpinka.diamond n) z →
+    Relation.ReflTransGen.{0}
+      (SquareIce.RaySpinka.InitialLoopPosterior.Client.VertexStep ↑(SquareIce.RaySpinka.diamond n)) z 0
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.reach_origin_within_diamond' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.diamond_vertexConnected : ∀ (n : ℕ),
+  SquareIce.RaySpinka.FiniteAlternating.VertexConnected ↑(SquareIce.RaySpinka.diamond n)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.diamond_vertexConnected' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.not_mem_diamond_of_avoiding_repeatedReach : ∀ {n : ℕ}
+  {z w : Prod.{0, 0} ℤ ℤ},
+  z ∉ SquareIce.RaySpinka.diamond n →
+    Relation.ReflTransGen.{0} (SquareIce.RaySpinka.AvoidingColoringStep (SquareIce.RaySpinka.repeatedCircuit n)) z w →
+      w ∉ SquareIce.RaySpinka.diamond n
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.not_mem_diamond_of_avoiding_repeatedReach' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.complementReach_of_avoiding_repeatedReach : ∀ {n : ℕ}
+  {z w : Prod.{0, 0} ℤ ℤ},
+  z ∉ SquareIce.RaySpinka.diamond n →
+    Relation.ReflTransGen.{0} (SquareIce.RaySpinka.AvoidingColoringStep (SquareIce.RaySpinka.repeatedCircuit n)) z w →
+      Relation.ReflTransGen.{0}
+        (SquareIce.RaySpinka.InitialLoopPosterior.Client.VertexStep (compl.{0} ↑(SquareIce.RaySpinka.diamond n))) z w
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.complementReach_of_avoiding_repeatedReach' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.diamond_complement_vertexConnected : ∀ (n : ℕ),
+  SquareIce.RaySpinka.FiniteAlternating.VertexConnected (compl.{0} ↑(SquareIce.RaySpinka.diamond n))
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.diamond_complement_vertexConnected' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.diamondSix_finiteSimplyConnected : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected
+  (SquareIce.RaySpinka.diamond 6)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.diamondSix_finiteSimplyConnected' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixCircuit : List.{0} (Prod.{0, 0} ℤ ℤ)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixCircuit' does not depend on any axioms
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.mem_closedSixCircuit_iff_latticeRadius : ∀ {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixCircuit z ↔
+    Eq.{1} (SquareIce.RaySpinka.latticeRadius z) 6
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.mem_closedSixCircuit_iff_latticeRadius' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.mem_closedSixCircuit : ∀ {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixCircuit z ↔
+    Membership.mem.{0, 0} SquareIce.RaySpinka.outerSixCircuit z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.mem_closedSixCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry : SquareIce.RaySpinka.LoopGeometry 0
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSix_simpleDiagonalLoop : SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSix_simpleDiagonalLoop' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit : SquareIce.RaySpinka.InitialLoopPosterior.InitialBoundaryCircuit
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight : SquareIce.RaySpinka.FiniteAlternating.Height01
+  (SquareIce.RaySpinka.diamond 6)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor : ↑↑SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit : Membership.mem.{0, 0}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry.circuit
+  ↑SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourCircuit : List.{0} (Prod.{0, 0} ℤ ℤ)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourCircuit' does not depend on any axioms
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.mem_closedFourCircuit : ∀ {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourCircuit z ↔
+    Membership.mem.{0, 0} SquareIce.RaySpinka.outerDiamondCircuit z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.mem_closedFourCircuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry : SquareIce.RaySpinka.LoopGeometry 0
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_simpleDiagonalLoop : SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_simpleDiagonalLoop' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor : ↑↑SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor_circuit : Membership.mem.{0, 0}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.circuit
+  ↑SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor_circuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_not_mem_closedFour : ↑SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor ∉
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_not_mem_closedFour' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_circuit_avoids_closedFour : ∀ (z : Prod.{0, 0} ℤ ℤ),
+  Membership.mem.{0, 0} SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry.circuit z →
+    z ∉ SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_circuit_avoids_closedFour' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.extended_initial_of_mem : ∀
+  (h : SquareIce.RaySpinka.FiniteAlternating.Height01 (SquareIce.RaySpinka.diamond 6)) {z : Prod.{0, 0} ℤ ℤ}
+  (hz : Membership.mem.{0, 0} (SquareIce.RaySpinka.diamond 6) z),
+  Eq.{1}
+    (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+        h)
+      z)
+    (↑h (Subtype.mk.{1} z hz))
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.extended_initial_of_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.extended_sixConeInitial_of_mem : ∀ {z : Prod.{0, 0} ℤ ℤ},
+  Membership.mem.{0, 0} (SquareIce.RaySpinka.diamond 6) z →
+    Eq.{1}
+      (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+            SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+            SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+            SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+            SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)
+        z)
+      (SquareIce.RaySpinka.sixConeHeight z)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.extended_sixConeInitial_of_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_circuitHeight_reference : Eq.{1}
+  (SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.circuitHeight
+    (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)))
+  2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_circuitHeight_reference' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial : SquareIce.RaySpinka.EssentialChildGeometry
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+  (SquareIce.RaySpinka.InitialLoopPosterior.initialParent
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.agrees_sixCone_outside_four_of_shell : ∀
+  (h : SquareIce.RaySpinka.FiniteAlternating.Height01 (SquareIce.RaySpinka.diamond 6)),
+  SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    ∀ {z : Prod.{0, 0} ℤ ℤ},
+      Membership.mem.{0, 0} (SquareIce.RaySpinka.diamond 6) z →
+        z ∉ SquareIce.RaySpinka.diamond 4 →
+          Eq.{1}
+            (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+              ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+                  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                  SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+                  SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+                  SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+                h)
+              z)
+            (SquareIce.RaySpinka.sixConeHeight z)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.agrees_sixCone_outside_four_of_shell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.avoidingReach_symm_client : ∀ {C : List.{0} (Prod.{0, 0} ℤ ℤ)}
+  {z w : Prod.{0, 0} ℤ ℤ},
+  Relation.ReflTransGen.{0} (SquareIce.RaySpinka.AvoidingColoringStep C) z w →
+    Relation.ReflTransGen.{0} (SquareIce.RaySpinka.AvoidingColoringStep C) w z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.avoidingReach_symm_client' does not depend on any axioms
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.not_mem_diamond_four_of_outerAvoidingReach : ∀ {z w : Prod.{0, 0} ℤ ℤ},
+  z ∉ SquareIce.RaySpinka.diamond 4 →
+    Relation.ReflTransGen.{0} (SquareIce.RaySpinka.AvoidingColoringStep SquareIce.RaySpinka.outerDiamondCircuit) z w →
+      w ∉ SquareIce.RaySpinka.diamond 4
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.not_mem_diamond_four_of_outerAvoidingReach' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.RaySpinka.InitialLoopPosterior.Client.avoidingReach_of_outsideFour : ∀ {C : List.{0} (Prod.{0, 0} ℤ ℤ)},
+  (∀ (z : Prod.{0, 0} ℤ ℤ), Membership.mem.{0, 0} C z → Membership.mem.{0, 0} (SquareIce.RaySpinka.diamond 4) z) →
+    ∀ {z w : Prod.{0, 0} ℤ ℤ},
+      z ∉ SquareIce.RaySpinka.diamond 4 →
+        Relation.ReflTransGen.{0} (SquareIce.RaySpinka.AvoidingColoringStep SquareIce.RaySpinka.outerDiamondCircuit) z
+            w →
+          Relation.ReflTransGen.{0} (SquareIce.RaySpinka.AvoidingColoringStep C) z w
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.avoidingReach_of_outsideFour' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.reach_competitor_exterior_of_outsideFour : ∀
+  (h : SquareIce.RaySpinka.FiniteAlternating.Height01 (SquareIce.RaySpinka.diamond 6))
+  {δ : SquareIce.RaySpinka.LoopGeometry 0},
+  SquareIce.RaySpinka.EssentialChildGeometry δ
+      (SquareIce.RaySpinka.InitialLoopPosterior.initialParent
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) →
+    (∀ (z : Prod.{0, 0} ℤ ℤ),
+        Membership.mem.{0, 0} δ.circuit z → Membership.mem.{0, 0} (SquareIce.RaySpinka.diamond 4) z) →
+      ∀ {z : Prod.{0, 0} ℤ ℤ},
+        z ∉ SquareIce.RaySpinka.diamond 4 →
+          Relation.ReflTransGen.{0} (SquareIce.RaySpinka.AvoidingColoringStep δ.circuit) z δ.exterior
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.reach_competitor_exterior_of_outsideFour' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.enclosed_subset_four_of_circuit_subset : ∀
+  (h : SquareIce.RaySpinka.FiniteAlternating.Height01 (SquareIce.RaySpinka.diamond 6))
+  {δ : SquareIce.RaySpinka.LoopGeometry 0},
+  SquareIce.RaySpinka.EssentialChildGeometry δ
+      (SquareIce.RaySpinka.InitialLoopPosterior.initialParent
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) →
+    (∀ (z : Prod.{0, 0} ℤ ℤ),
+        Membership.mem.{0, 0} δ.circuit z → Membership.mem.{0, 0} (SquareIce.RaySpinka.diamond 4) z) →
+      δ.enclosed ⊆ SquareIce.RaySpinka.diamond 4
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.enclosed_subset_four_of_circuit_subset' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.outerCircuit_subset_of_enclosed_eq_four : ∀
+  (h : SquareIce.RaySpinka.FiniteAlternating.Height01 (SquareIce.RaySpinka.diamond 6))
+  {δ : SquareIce.RaySpinka.LoopGeometry 0},
+  SquareIce.RaySpinka.EssentialChildGeometry δ
+      (SquareIce.RaySpinka.InitialLoopPosterior.initialParent
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) →
+    Eq.{1} δ.enclosed (SquareIce.RaySpinka.diamond 4) →
+      (∀ (z : Prod.{0, 0} ℤ ℤ),
+          Membership.mem.{0, 0} δ.circuit z → Membership.mem.{0, 0} (SquareIce.RaySpinka.diamond 4) z) →
+        ∀ (z : Prod.{0, 0} ℤ ℤ),
+          Membership.mem.{0, 0} SquareIce.RaySpinka.outerDiamondCircuit z → Membership.mem.{0, 0} δ.circuit z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.outerCircuit_subset_of_enclosed_eq_four' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_childLevel_reference : Eq.{1}
+  (SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+    SquareIce.RaySpinka.InitialLoopPosterior.zero_even
+    ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial)
+  2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_childLevel_reference' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_circuitHeight_of_shell : ∀
+  (h : SquareIce.RaySpinka.FiniteAlternating.Height01 (SquareIce.RaySpinka.diamond 6)),
+  SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    Eq.{1}
+      (SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.circuitHeight
+        (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+          ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+            h)))
+      2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_circuitHeight_of_shell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_eligible_of_shell : ∀
+  (h : SquareIce.RaySpinka.FiniteAlternating.Height01 (SquareIce.RaySpinka.diamond 6)),
+  SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    SquareIce.RaySpinka.EssentialChildGeometry SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+      (SquareIce.RaySpinka.InitialLoopPosterior.initialParent
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_eligible_of_shell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.competitor_circuit_subset_four_of_shell : ∀
+  (h : SquareIce.RaySpinka.FiniteAlternating.Height01 (SquareIce.RaySpinka.diamond 6)),
+  SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    ∀ {η : SquareIce.RaySpinka.LoopGeometry 0},
+      SquareIce.RaySpinka.EssentialChildGeometry η
+          (SquareIce.RaySpinka.InitialLoopPosterior.initialParent
+            SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+            SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+            SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+            SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) →
+        ∀ (z : Prod.{0, 0} ℤ ℤ),
+          Membership.mem.{0, 0} η.circuit z → Membership.mem.{0, 0} (SquareIce.RaySpinka.diamond 4) z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.competitor_circuit_subset_four_of_shell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_revealedFiberStable : SquareIce.RaySpinka.InitialLoopPosterior.RevealedFiberStable
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_revealedFiberStable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.genuineOutermost_of_closedFour_shell : ∀
+  (h : SquareIce.RaySpinka.FiniteAlternating.Height01 (SquareIce.RaySpinka.diamond 6)),
+  SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    ∀ {γ : SquareIce.RaySpinka.LoopGeometry 0},
+      Eq.{1}
+          (SquareIce.RaySpinka.genuineOutermostEssentialGeometry?
+            (SquareIce.RaySpinka.InitialLoopPosterior.initialParent
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h))
+          (some.{0} γ) →
+        Eq.{1} γ.enclosed (SquareIce.RaySpinka.diamond 4) ∧
+          Eq.{1}
+            (γ.circuitHeight
+              (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+                SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+                    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+                    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+                    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+                  h)))
+            2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.genuineOutermost_of_closedFour_shell' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.SixInitial : Type
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.SixInitial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber : Type
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.SixChildInterior : Type
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.SixChildInterior' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialFintype : Fintype.{0}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixInitial
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialFintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialNonempty : Nonempty.{1}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixInitial
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedFintype : Fintype.{0}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedFintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedNonempty : Nonempty.{1}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedLoopChildEquiv : Equiv.{1, 1}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixChildInterior
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedLoopChildEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixChildFintype : Fintype.{0}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixChildInterior
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixChildFintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixChildNonempty : Nonempty.{1}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixChildInterior
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixChildNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixParentInteriorFintype : Fintype.{0}
+  (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor 0)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixParentInteriorFintype' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixParentInteriorNonempty : Nonempty.{1}
+  (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor 0)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixParentInteriorNonempty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialMeasurableSpace : MeasurableSpace.{0}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixInitial
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialMeasurableSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialMeasurableSingletonClass : MeasurableSingletonClass.{0}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixInitial
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixInitialMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedMeasurableSpace : MeasurableSpace.{0}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedMeasurableSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedMeasurableSingletonClass : MeasurableSingletonClass.{0}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixRevealedFiber
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixRevealedMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixCone_uniformHeight01Law_map_initialInterior : Eq.{1}
+  (PMF.map.{0, 0}
+    (⇑(SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit))
+    (SquareIce.RaySpinka.FiniteAlternating.uniformHeight01Law (SquareIce.RaySpinka.diamond 6)
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.diamondSix_finiteSimplyConnected))
+  (SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor 0)
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixCone_uniformHeight01Law_map_initialInterior' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixCone_revealedLoopConditionedLaw_toMeasure : Eq.{1}
+  (PMF.toMeasure.{0}
+    (SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopConditionedLaw
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial))
+  (ProbabilityTheory.cond.{0}
+    (PMF.toMeasure.{0}
+      (SquareIce.RaySpinka.FiniteAlternating.uniformHeight01Law
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry.enclosed
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.diamondSix_finiteSimplyConnected))
+    (Set.ofPred.{0} fun h =>
+      SquareIce.RaySpinka.InitialLoopPosterior.RevealedOuterLoop
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h))
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixCone_revealedLoopConditionedLaw_toMeasure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixCone_revealedLoopPosterior_eq_interiorUniformLaw : Eq.{1}
+  (SquareIce.RaySpinka.InitialLoopPosterior.revealedLoopPosterior
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor_circuit
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_not_mem_closedFour
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_circuit_avoids_closedFour
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_revealedFiberStable)
+  (SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor
+    (SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.zero_even
+      ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial))
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixCone_revealedLoopPosterior_eq_interiorUniformLaw' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor_even : SquareIce.RaySpinka.EvenVertex
+  ↑SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor_even' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourCircuit_even : ∀ (z : Prod.{0, 0} ℤ ℤ),
+  Membership.mem.{0, 0} SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.circuit z →
+    SquareIce.RaySpinka.EvenVertex z
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourCircuit_even' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild : SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor 2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild : SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor 2
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.oddChildPoint : ↑↑SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry.enclosed
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.oddChildPoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild_odd_value : Eq.{1}
+  (↑↑SquareIce.RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.oddChildPoint)
+  3
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild_odd_value' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild_odd_value : Eq.{1}
+  (↑↑SquareIce.RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.oddChildPoint)
+  1
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild_odd_value' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild_ne_reflected : Ne.{1}
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.reflectedAlternatingTwoChild
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.alternatingTwoChild_ne_reflected' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.levelTwoChildEquiv : Equiv.{1, 1}
+  (SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourAnchor 2)
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.SixChildInterior
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.levelTwoChildEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.RaySpinka.InitialLoopPosterior.Client.sixChildInterior_nontrivial : ∃ c₁ c₂, Ne.{1} c₁ c₂
+'SquareIce.RaySpinka.InitialLoopPosterior.Client.sixChildInterior_nontrivial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

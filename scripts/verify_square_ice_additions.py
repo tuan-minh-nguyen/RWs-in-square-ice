@@ -844,6 +844,10 @@ AUDITS = [
     "RaySpinkaSimpleDiagonalGeometryAudit.lean",
     "RaySpinkaPlanarDualityM2Audit.lean",
     "RaySpinkaGenuineExplorationHistoryAudit.lean",
+    "RaySpinkaDCHLRRInterlacingAudit.lean",
+    "RaySpinkaAdaptiveShellSaturationAudit.lean",
+    "RaySpinkaInitialLoopPosteriorAudit.lean",
+    "RaySpinkaPlanarBlockingObstructionAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
