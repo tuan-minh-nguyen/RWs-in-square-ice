@@ -87,3 +87,47 @@ model, each limited to 400 steps, on the E1/selected-field sign law and native
 radius/crossing geometry. Additional reports are accepted only after exact
 statement and non-vacuity review plus independent reproduction. No further
 Ray–Spinka research wave has been opened after the requested return.
+
+## E3 evidence and detailed work programme
+
+The first O1 run has now finished with two bounded, independently replayed
+acceptances:
+
+- the selected-field flat-pair quarter law gives each fixed physical sign pair
+  exactly one quarter of the mass on every selected-field event at any actual
+  zero-winding weak cluster;
+
+- `zeroWindingFiniteVolumeStationaryModel 2` positively charges the actual
+  all-plus flat-pair event and refutes the literal unrestricted
+  `E3PhysicalComponentSignInput`. The bounded gated observable has positive
+  actual integral but zero independently resampled fair average. Its actual
+  integrability is proved, so this is not an integral-convention artifact.
+
+This is an actual conditional-kernel coherence defect, not a counterexample to
+DKKLM or to the separate two-sign fibre law. A future corrected interface must
+require selected-geometry-measurable coefficients or an explicit valid
+pullback kernel. It may not keep allowing arbitrary coefficients which inspect
+actual signs. Nullity of that test event for the intended balanced limit remains
+unknown, not something proven by this finite obstruction.
+
+A second bounded acceptance constructs an odd-centred proper tent with two
+opposite-sign geometric agreement circuits and Jordan separation. It proves no
+signed arm from radius 5 to radius 14 exists, gives the literal scaled cut-arm
+counter zero at the intended scale, and obtains finite nonempty complement
+component with `componentRadiusTop ≤ 120`. The geometric Dirac mass client is
+not the intended probability model or a tail theorem.
+
+`actualRadiusCircuitInterface_of_K_eq` implements the existing exact radius bridge
+when a supplied `E.K` equals the published cut-arm counter. It does not
+construct the required probability tails, positivity, or source-count `Z`.
+
+The full implementation guide, dependency graph and detailed external-source
+possibilities/limitations are now in
+[`O1_COMPLETION_PLAN.md`](O1_COMPLETION_PLAN.md). The next work uses swarm
+`smwxzl6km`: a coherent sign-coefficient/kernel repair and an honest intended
+balanced-plane realization. None is yet a completed O1 argument; the citations
+are not going to be turned into declarations of the desired model.
+
+The five native sign/radius modules have passed direct/private-root-aggregate
+preflight, and their full **1,190-module/795-audit** dependency-aware gate is
+running (`jmwxzya9j`). Commit them only after that full gate passes.
