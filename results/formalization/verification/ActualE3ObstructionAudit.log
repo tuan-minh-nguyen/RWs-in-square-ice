@@ -1,0 +1,294 @@
+@SquareIce.TorusLimit.SelectedFieldE3.measurable_normalizedHeight_remote : ∀ {x y u : SquareIce.InfiniteVolume.Lattice},
+  x ≠ u → y ≠ u → Measurable fun ω => SquareIce.normalizedHeight ω u
+'SquareIce.TorusLimit.SelectedFieldE3.measurable_normalizedHeight_remote' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.SelectedFieldE3.measurable_selectedField_remote : ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x → SquareIce.OddFace y → Measurable SquareIce.ComponentBandBridge.CompatibleO1.selectedField
+'SquareIce.TorusLimit.SelectedFieldE3.measurable_selectedField_remote' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.SelectedFieldE3.selectedGeometrySigma_le_remote : ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x →
+    SquareIce.OddFace y →
+      SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma ≤
+        SquareIce.TorusLimit.remoteHeightMeasurableSpace x y
+'SquareIce.TorusLimit.SelectedFieldE3.selectedGeometrySigma_le_remote' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.SelectedFieldE3.measureReal_flatSigned_inter_selectedGeometry : ∀
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto φ Filter.atTop Filter.atTop →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+        SquareIce.OddFace x →
+          SquareIce.OddFace y →
+            x ≠ y →
+              ∀ (s : Bool → Bool) {A : Set SquareIce.Environment},
+                MeasurableSet A →
+                  (↑π).real (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s ∩ A) =
+                    1 / 4 * (↑π).real (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y ∩ A)
+'SquareIce.TorusLimit.SelectedFieldE3.measureReal_flatSigned_inter_selectedGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.SelectedFieldE3.cond_flatSigned_real_of_selectedGeometry : ∀
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto φ Filter.atTop Filter.atTop →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+        SquareIce.OddFace x →
+          SquareIce.OddFace y →
+            x ≠ y →
+              ∀ (s : Bool → Bool) {A : Set SquareIce.Environment},
+                MeasurableSet A →
+                  0 < (↑π).real (SquareIce.TorusLimit.FlatStar.FlatPairEvent x y ∩ A) →
+                    (↑π)[|SquareIce.TorusLimit.FlatStar.FlatPairEvent x y ∩ A].real
+                        (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y s) =
+                      1 / 4
+'SquareIce.TorusLimit.SelectedFieldE3.cond_flatSigned_real_of_selectedGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.SelectedFieldE3.goodSeeds_flatPair_full : ∀ {x y : SquareIce.InfiniteVolume.Lattice}
+  (hx : SquareIce.OddFace x) (hy : SquareIce.OddFace y) {ω : SquareIce.Environment},
+  SquareIce.TorusLimit.FlatStar.FlatPairAtHeight (SquareIce.normalizedHeight ω) x y →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {⟨x, hx⟩, ⟨y, hy⟩} ω
+'SquareIce.TorusLimit.SelectedFieldE3.goodSeeds_flatPair_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.SelectedFieldE3.physicalComponents_flatPair_full : ∀ {x y : SquareIce.InfiniteVolume.Lattice}
+  (hx : SquareIce.OddFace x) (hy : SquareIce.OddFace y) {ω : SquareIce.Environment},
+  SquareIce.TorusLimit.FlatStar.FlatPairAtHeight (SquareIce.normalizedHeight ω) x y →
+    ∀ (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {⟨x, hx⟩, ⟨y, hy⟩} ω),
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents {⟨x, hx⟩, ⟨y, hy⟩} hgood =
+        {{⟨x, hx⟩}, {⟨y, hy⟩}}
+'SquareIce.TorusLimit.SelectedFieldE3.physicalComponents_flatPair_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.SelectedFieldE3.card_physicalComponents_flatPair_full : ∀ {x y : SquareIce.InfiniteVolume.Lattice}
+  (hx : SquareIce.OddFace x) (hy : SquareIce.OddFace y),
+  x ≠ y →
+    ∀ {ω : SquareIce.Environment},
+      SquareIce.TorusLimit.FlatStar.FlatPairAtHeight (SquareIce.normalizedHeight ω) x y →
+        ∀ (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {⟨x, hx⟩, ⟨y, hy⟩} ω),
+          (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents {⟨x, hx⟩, ⟨y, hy⟩}
+                hgood).card =
+            2
+'SquareIce.TorusLimit.SelectedFieldE3.card_physicalComponents_flatPair_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_first_full : ∀
+  {x y : SquareIce.InfiniteVolume.Lattice} (hx : SquareIce.OddFace x) (hy : SquareIce.OddFace y)
+  {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {⟨x, hx⟩, ⟨y, hy⟩} ω)
+  (i : ↥{⟨x, hx⟩, ⟨y, hy⟩}),
+  ↑i = ⟨x, hx⟩ →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns hgood
+        (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex hgood i) =
+      SquareIce.TorusLimit.FlatStar.PhysicalSignsAt (SquareIce.normalizedHeight ω) x y true
+'SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_first_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_second_full : ∀
+  {x y : SquareIce.InfiniteVolume.Lattice} (hx : SquareIce.OddFace x) (hy : SquareIce.OddFace y)
+  {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {⟨x, hx⟩, ⟨y, hy⟩} ω)
+  (i : ↥{⟨x, hx⟩, ⟨y, hy⟩}),
+  ↑i = ⟨y, hy⟩ →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns hgood
+        (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex hgood i) =
+      SquareIce.TorusLimit.FlatStar.PhysicalSignsAt (SquareIce.normalizedHeight ω) x y false
+'SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_second_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair : Bool → Bool
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair' does not depend on any axioms
+@SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.goodSeeds_of_flatPairAtHeight : ∀
+  {x y : SquareIce.InfiniteVolume.Lattice} (hx : SquareIce.OddFace x) (hy : SquareIce.OddFace y)
+  {ω : SquareIce.Environment},
+  SquareIce.TorusLimit.FlatStar.FlatPairAtHeight (SquareIce.normalizedHeight ω) x y →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds {⟨x, hx⟩, ⟨y, hy⟩} ω
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.goodSeeds_of_flatPairAtHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.allPlusFlatPair : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.allPlusFlatPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.InfiniteVolume.Lattice →
+    {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+      ↥s →
+        {ω : SquareIce.Environment} →
+          (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+            (↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood) → Bool) → ℝ
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.abs_gatedModulatedSpinObservable_le : ∀
+  (x y : SquareIce.InfiniteVolume.Lattice) {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (i : ↥s)
+  {ω : SquareIce.Environment} (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (ε : ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood) → Bool),
+  |SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable x y i hgood ε| ≤ 1
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.abs_gatedModulatedSpinObservable_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.expect_gatedModulatedSpinObservable : ∀
+  (x y : SquareIce.InfiniteVolume.Lattice) {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (i : ↥s)
+  {ω : SquareIce.Environment} (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω),
+  (Finset.univ.expect fun ε =>
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable x y i hgood ε) =
+    0
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.expect_gatedModulatedSpinObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable_actual : ∀
+  (x y : SquareIce.InfiniteVolume.Lattice) {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} (i : ↥s),
+  ↑↑i = x →
+    ∀ {ω : SquareIce.Environment}
+      (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω),
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable x y i hgood
+          (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns hgood) =
+        (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y
+              SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair).indicator
+          1 ω
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.not_E3PhysicalComponentSignInput_of_flatSigned_pos : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {x y : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace x →
+    SquareIce.OddFace y →
+      0 <
+          D.π.real
+            (SquareIce.TorusLimit.FlatStar.FlatSignedEvent x y
+              SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair) →
+        ¬SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.not_E3PhysicalComponentSignInput_of_flatSigned_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX : SquareIce.InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX' does not depend on any axioms
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY : SquareIce.InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY' does not depend on any axioms
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX : SquareIce.OddFace
+  SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX' depends on axioms: [propext]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY : SquareIce.OddFace
+  SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY' depends on axioms: [propext]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX_ne_obstructionY : SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX ≠
+  SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX_ne_obstructionY' depends on axioms: [propext]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstruction_residue_ne_two : SquareIce.TorusLimit.vertexMod 2
+    SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX ≠
+  SquareIce.TorusLimit.vertexMod 2 SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstruction_residue_ne_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatPairEvent_two : SquareIce.TorusLimit.FlatStar.FiniteFlatPairEvent
+    2 SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY =
+  SquareIce.TorusLimit.FlatStar.FlatPairEvent SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatPairEvent_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatSignedEvent_two : SquareIce.TorusLimit.FlatStar.FiniteFlatSignedEvent
+    2 SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+    SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair =
+  SquareIce.TorusLimit.FlatStar.FlatSignedEvent SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+    SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatSignedEvent_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.measureReal_zeroWinding_two_flatSigned_plusPair_pos : 0 <
+  (SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel 2).π.real
+    (SquareIce.TorusLimit.FlatStar.FlatSignedEvent
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.measureReal_zeroWinding_two_flatSigned_plusPair_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWindingFiniteVolumeStationaryModel_two_not_E3 : ¬SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput
+    (SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel 2)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWindingFiniteVolumeStationaryModel_two_not_E3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWinding_two_flatSigned_mass_eq_quarter : (SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel
+          2).π.real
+    (SquareIce.TorusLimit.FlatStar.FlatSignedEvent
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair) =
+  1 / 4 *
+    (SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel 2).π.real
+      (SquareIce.TorusLimit.FlatStar.FlatPairEvent
+        SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+        SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWinding_two_flatSigned_mass_eq_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionFlatOdd : SquareIce.TorusLimit.ZeroWindingEnvironment
+  2
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionFlatOdd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample : SquareIce.Environment
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.normalizedHeight_obstructionSample : SquareIce.normalizedHeight
+    SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample =
+  SquareIce.TorusLimit.flatOddHeight
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.normalizedHeight_obstructionSample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.flatPair_obstructionSample : SquareIce.TorusLimit.FlatStar.FlatPairAtHeight
+  (SquareIce.normalizedHeight SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample)
+  SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+  SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.flatPair_obstructionSample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+  {⟨SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX,
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX⟩,
+    ⟨SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY,
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY⟩}
+  SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.card_obstructionSample_physicalComponents : (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+      {⟨SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX,
+          SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX⟩,
+        ⟨SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY,
+          SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY⟩}
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds).card =
+  2
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.card_obstructionSample_physicalComponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.physicalSigns_obstructionSample : SquareIce.TorusLimit.FlatStar.PhysicalSignsAt
+    (SquareIce.normalizedHeight SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample)
+    SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY =
+  SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.physicalSigns_obstructionSample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample_actualComponentSigns_first : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+    SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds
+    (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+      SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds
+      ⟨⟨SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX,
+          SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX⟩,
+        ⋯⟩) =
+  true
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample_actualComponentSigns_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

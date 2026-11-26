@@ -33776,3 +33776,1640 @@ RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.sourceQuad_normalizati
 'SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.sourceQuad_normalization_certificate' depends on axioms: [propext,
  Classical.choice.{u},
  Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.measurable_normalizedHeight_remote : ∀ {x y u : InfiniteVolume.Lattice},
+  @Ne.{1} InfiniteVolume.Lattice x u →
+    @Ne.{1} InfiniteVolume.Lattice y u →
+      @Measurable.{0, 0} Environment Int (TorusLimit.remoteHeightMeasurableSpace x y)
+        (@inferInstance.{1} (MeasurableSpace.{0} Int) Int.instMeasurableSpace) fun ω => normalizedHeight ω u
+'SquareIce.TorusLimit.SelectedFieldE3.measurable_normalizedHeight_remote' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.measurable_selectedField_remote : ∀ {x y : InfiniteVolume.Lattice},
+  OddFace x →
+    OddFace y →
+      @Measurable.{0, 0} Environment (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+        (TorusLimit.remoteHeightMeasurableSpace x y)
+        (@inferInstance.{1} (MeasurableSpace.{0} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int))
+          (@MeasurableSpace.pi.{0, 0} ComponentBandBridge.CompatibleO1.SelectedFaceIndex (fun a => Int) fun a =>
+            Int.instMeasurableSpace))
+        ComponentBandBridge.CompatibleO1.selectedField
+'SquareIce.TorusLimit.SelectedFieldE3.measurable_selectedField_remote' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.selectedGeometrySigma_le_remote : ∀ {x y : InfiniteVolume.Lattice},
+  OddFace x →
+    OddFace y →
+      @LE.le.{0} (MeasurableSpace.{0} Environment) (@MeasurableSpace.instLE.{0} Environment)
+        ComponentBandBridge.CompatibleO1.selectedGeometrySigma (TorusLimit.remoteHeightMeasurableSpace x y)
+'SquareIce.TorusLimit.SelectedFieldE3.selectedGeometrySigma_le_remote' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.measureReal_flatSigned_inter_selectedGeometry : ∀
+  {π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment} {φ : Nat → Nat},
+  @Filter.Tendsto.{0, 0} Nat Nat φ (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder) →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          TorusLimit.zeroWindingProbability φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+            InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π) →
+      ∀ {x y : InfiniteVolume.Lattice},
+        OddFace x →
+          OddFace y →
+            @Ne.{1} InfiniteVolume.Lattice x y →
+              ∀ (s : Bool → Bool) {A : Set.{0} Environment},
+                @MeasurableSet.{0} Environment ComponentBandBridge.CompatibleO1.selectedGeometrySigma A →
+                  @Eq.{1} Real
+                    (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                        InfiniteVolume.instMeasurableSpaceEnvironment π)
+                      (@Inter.inter.{0} (Set.{0} Environment) (@Set.instInter.{0} Environment)
+                        (TorusLimit.FlatStar.FlatSignedEvent x y s) A))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                        (@OfNat.ofNat.{0} Real (nat_lit 4)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+                      (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                          InfiniteVolume.instMeasurableSpaceEnvironment π)
+                        (@Inter.inter.{0} (Set.{0} Environment) (@Set.instInter.{0} Environment)
+                          (TorusLimit.FlatStar.FlatPairEvent x y) A)))
+'SquareIce.TorusLimit.SelectedFieldE3.measureReal_flatSigned_inter_selectedGeometry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.cond_flatSigned_real_of_selectedGeometry : ∀
+  {π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment} {φ : Nat → Nat},
+  @Filter.Tendsto.{0, 0} Nat Nat φ (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder) →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          TorusLimit.zeroWindingProbability φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+            InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π) →
+      ∀ {x y : InfiniteVolume.Lattice},
+        OddFace x →
+          OddFace y →
+            @Ne.{1} InfiniteVolume.Lattice x y →
+              ∀ (s : Bool → Bool) {A : Set.{0} Environment},
+                @MeasurableSet.{0} Environment ComponentBandBridge.CompatibleO1.selectedGeometrySigma A →
+                  @LT.lt.{0} Real Real.instLT
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                          InfiniteVolume.instMeasurableSpaceEnvironment π)
+                        (@Inter.inter.{0} (Set.{0} Environment) (@Set.instInter.{0} Environment)
+                          (TorusLimit.FlatStar.FlatPairEvent x y) A)) →
+                    @Eq.{1} Real
+                      (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@ProbabilityTheory.cond.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                            InfiniteVolume.instMeasurableSpaceEnvironment π)
+                          (@Inter.inter.{0} (Set.{0} Environment) (@Set.instInter.{0} Environment)
+                            (TorusLimit.FlatStar.FlatPairEvent x y) A))
+                        (TorusLimit.FlatStar.FlatSignedEvent x y s))
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                        (@OfNat.ofNat.{0} Real (nat_lit 4)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+'SquareIce.TorusLimit.SelectedFieldE3.cond_flatSigned_real_of_selectedGeometry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.goodSeeds_flatPair_full : ∀ {x y : InfiniteVolume.Lattice} (hx : OddFace x) (hy : OddFace y)
+  {ω : Environment},
+  TorusLimit.FlatStar.FlatPairAtHeight (normalizedHeight ω) x y →
+    ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+      ω
+'SquareIce.TorusLimit.SelectedFieldE3.goodSeeds_flatPair_full' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.physicalComponents_flatPair_full : ∀ {x y : InfiniteVolume.Lattice} (hx : OddFace x)
+  (hy : OddFace y) {ω : Environment},
+  TorusLimit.FlatStar.FlatPairAtHeight (normalizedHeight ω) x y →
+    ∀
+      (hgood :
+        ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+          (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+              @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+            (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+          ω),
+      @Eq.{1} (Finset.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex))
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+          (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+              @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+            (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+          ω hgood)
+        (@insert.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (Finset.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex))
+          (@Finset.instInsert.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex) fun a b =>
+            @Finset.decidableEq.{0} ComponentBandBridge.OddFaceIndex
+              (fun a b =>
+                @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                  (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+              a b)
+          (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx))
+          (@singleton.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (Finset.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex))
+            (@Finset.instSingleton.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex))
+            (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy))))
+'SquareIce.TorusLimit.SelectedFieldE3.physicalComponents_flatPair_full' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.card_physicalComponents_flatPair_full : ∀ {x y : InfiniteVolume.Lattice} (hx : OddFace x)
+  (hy : OddFace y),
+  @Ne.{1} InfiniteVolume.Lattice x y →
+    ∀ {ω : Environment},
+      TorusLimit.FlatStar.FlatPairAtHeight (normalizedHeight ω) x y →
+        ∀
+          (hgood :
+            ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+              (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+                  @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                    (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+                (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+                (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                  (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+                  (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+              ω),
+          @Eq.{1} Nat
+            (@Finset.card.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                  (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+                    @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                      (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+                  (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+                  (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                    (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+                    (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+                ω hgood))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+'SquareIce.TorusLimit.SelectedFieldE3.card_physicalComponents_flatPair_full' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_first_full : ∀ {x y : InfiniteVolume.Lattice} (hx : OddFace x)
+  (hy : OddFace y) {ω : Environment}
+  (hgood :
+    ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+      ω)
+  (i :
+    ↥(@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))),
+  @Eq.{1} ComponentBandBridge.OddFaceIndex
+      (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+        (fun x_1 =>
+          @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+            (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+                @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                  (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+              (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+                (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+            x_1)
+        i)
+      (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx) →
+    @Eq.{1} Bool
+      (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+        (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+            @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+              (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+          (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+        ω hgood
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+          (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+              @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+            (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+          ω hgood i))
+      (TorusLimit.FlatStar.PhysicalSignsAt (normalizedHeight ω) x y true)
+'SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_first_full' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_second_full : ∀ {x y : InfiniteVolume.Lattice}
+  (hx : OddFace x) (hy : OddFace y) {ω : Environment}
+  (hgood :
+    ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+      ω)
+  (i :
+    ↥(@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))),
+  @Eq.{1} ComponentBandBridge.OddFaceIndex
+      (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+        (fun x_1 =>
+          @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+            (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+                @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                  (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+              (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+                (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+            x_1)
+        i)
+      (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy) →
+    @Eq.{1} Bool
+      (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+        (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+            @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+              (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+          (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+        ω hgood
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+          (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+              @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+            (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+          ω hgood i))
+      (TorusLimit.FlatStar.PhysicalSignsAt (normalizedHeight ω) x y false)
+'SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_second_full' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair : Bool → Bool
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair' does not depend on any axioms
+@ComponentBandBridge.CompatibleO1.SelectedFieldE3.goodSeeds_of_flatPairAtHeight : ∀ {x y : InfiniteVolume.Lattice}
+  (hx : OddFace x) (hy : OddFace y) {ω : Environment},
+  TorusLimit.FlatStar.FlatPairAtHeight (normalizedHeight ω) x y →
+    ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+      ω
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.goodSeeds_of_flatPairAtHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.allPlusFlatPair : InfiniteVolume.Lattice →
+  InfiniteVolume.Lattice → Environment → Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.allPlusFlatPair' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable : InfiniteVolume.Lattice →
+  InfiniteVolume.Lattice →
+    {s : Finset.{0} ComponentBandBridge.OddFaceIndex} →
+      ↥s →
+        {ω : Environment} →
+          (hgood : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+            (↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hgood) → Bool) → Real
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.abs_gatedModulatedSpinObservable_le : ∀ (x y : InfiniteVolume.Lattice)
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex} (i : ↥s) {ω : Environment}
+  (hgood : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (ε : ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hgood) → Bool),
+  @LE.le.{0} Real Real.instLE
+    (@abs.{0} Real Real.lattice Real.instAddGroup
+      (@ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable x y s i ω hgood ε))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.abs_gatedModulatedSpinObservable_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.expect_gatedModulatedSpinObservable : ∀ (x y : InfiniteVolume.Lattice)
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex} (i : ↥s) {ω : Environment}
+  (hgood : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω),
+  @Eq.{1} Real (𝔼 ε, @ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable x y s i ω hgood ε)
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.expect_gatedModulatedSpinObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable_actual : ∀ (x y : InfiniteVolume.Lattice)
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex} (i : ↥s),
+  @Eq.{1} InfiniteVolume.Lattice
+      (@Subtype.val.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+        (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+          (fun x =>
+            @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+              s x)
+          i))
+      x →
+    ∀ {ω : Environment} (hgood : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω),
+      @Eq.{1} Real
+        (@ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable x y s i ω hgood
+          (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns s ω hgood))
+        (@Set.indicator.{0, 0} Environment Real Real.instZero
+          (TorusLimit.FlatStar.FlatSignedEvent x y ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair)
+          (@OfNat.ofNat.{0} (Environment → Real) (nat_lit 1)
+            (@One.toOfNat1.{0} (Environment → Real)
+              (@Pi.instOne.{0, 0} Environment (fun a => Real) fun i => Real.instOne)))
+          ω)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable_actual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.SelectedFieldE3.not_E3PhysicalComponentSignInput_of_flatSigned_pos : ∀
+  {D : InfiniteVolume.StationaryModel} {x y : InfiniteVolume.Lattice},
+  OddFace x →
+    OddFace y →
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment D.π
+            (TorusLimit.FlatStar.FlatSignedEvent x y ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair)) →
+        Not (ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.not_E3PhysicalComponentSignInput_of_flatSigned_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX : InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX' does not depend on any axioms
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY : InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY' does not depend on any axioms
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX : OddFace
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX' depends on axioms: [propext]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY : OddFace
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY' depends on axioms: [propext]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX_ne_obstructionY : @Ne.{1} InfiniteVolume.Lattice
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX_ne_obstructionY' depends on axioms: [propext]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstruction_residue_ne_two : @Ne.{1}
+  (Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+  (TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX)
+  (TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstruction_residue_ne_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatPairEvent_two : @Eq.{1} (Set.{0} Environment)
+  (TorusLimit.FlatStar.FiniteFlatPairEvent (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY)
+  (TorusLimit.FlatStar.FlatPairEvent ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatPairEvent_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatSignedEvent_two : @Eq.{1} (Set.{0} Environment)
+  (TorusLimit.FlatStar.FiniteFlatSignedEvent (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair)
+  (TorusLimit.FlatStar.FlatSignedEvent ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatSignedEvent_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.measureReal_zeroWinding_two_flatSigned_plusPair_pos : @LT.lt.{0} Real
+  Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+    (@TorusLimit.zeroWindingFiniteVolumeStationaryModel (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.instNonemptyZeroWindingEnvironmentOfNatNat).π
+    (TorusLimit.FlatStar.FlatSignedEvent ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.measureReal_zeroWinding_two_flatSigned_plusPair_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWindingFiniteVolumeStationaryModel_two_not_E3 : Not
+  (ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput
+    (@TorusLimit.zeroWindingFiniteVolumeStationaryModel (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.instNonemptyZeroWindingEnvironmentOfNatNat))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWindingFiniteVolumeStationaryModel_two_not_E3' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWinding_two_flatSigned_mass_eq_quarter : @Eq.{1} Real
+  (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+    (@TorusLimit.zeroWindingFiniteVolumeStationaryModel (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.instNonemptyZeroWindingEnvironmentOfNatNat).π
+    (TorusLimit.FlatStar.FlatSignedEvent ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair))
+  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+      (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+    (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+      (@TorusLimit.zeroWindingFiniteVolumeStationaryModel (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          ⋯ ComponentBandBridge.CompatibleO1.SelectedFieldE3.instNonemptyZeroWindingEnvironmentOfNatNat).π
+      (TorusLimit.FlatStar.FlatPairEvent ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY)))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWinding_two_flatSigned_mass_eq_quarter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionFlatOdd : @TorusLimit.ZeroWindingEnvironment
+  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionFlatOdd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample : Environment
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.normalizedHeight_obstructionSample : @Eq.{1}
+  (Prod.{0, 0} Int Int → Int) (normalizedHeight ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample)
+  TorusLimit.flatOddHeight
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.normalizedHeight_obstructionSample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.flatPair_obstructionSample : TorusLimit.FlatStar.FlatPairAtHeight
+  (normalizedHeight ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample)
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.flatPair_obstructionSample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+  (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+    (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+      @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+        (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+    (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+    (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+      (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+      (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY)))
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.card_obstructionSample_physicalComponents : @Eq.{1} Nat
+  (@Finset.card.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+    (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+            ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+            ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY)))
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds))
+  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.card_obstructionSample_physicalComponents' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.physicalSigns_obstructionSample : @Eq.{1} (Bool → Bool)
+  (TorusLimit.FlatStar.PhysicalSignsAt
+    (normalizedHeight ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample)
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY)
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.physicalSigns_obstructionSample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample_actualComponentSigns_first : @Eq.{1} Bool
+  (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+    (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+      (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+        @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+          (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+      (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+      (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY)))
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds
+    (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+            ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+            ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY)))
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds
+      (@Subtype.mk.{1} ComponentBandBridge.OddFaceIndex
+        (fun x =>
+          @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+            (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+                @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                  (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+                ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+                ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+              (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+                (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+                  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+                  ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY)))
+            x)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+        ⋯)))
+  true
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample_actualComponentSigns_first' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.measurable_normalizedHeight_remote : ∀ {x y u : InfiniteVolume.Lattice},
+  @Ne.{1} InfiniteVolume.Lattice x u →
+    @Ne.{1} InfiniteVolume.Lattice y u →
+      @Measurable.{0, 0} Environment Int (TorusLimit.remoteHeightMeasurableSpace x y)
+        (@inferInstance.{1} (MeasurableSpace.{0} Int) Int.instMeasurableSpace) fun ω => normalizedHeight ω u
+'SquareIce.TorusLimit.SelectedFieldE3.measurable_normalizedHeight_remote' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.measurable_selectedField_remote : ∀ {x y : InfiniteVolume.Lattice},
+  OddFace x →
+    OddFace y →
+      @Measurable.{0, 0} Environment (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int)
+        (TorusLimit.remoteHeightMeasurableSpace x y)
+        (@inferInstance.{1} (MeasurableSpace.{0} (ComponentBandBridge.CompatibleO1.SelectedFaceIndex → Int))
+          (@MeasurableSpace.pi.{0, 0} ComponentBandBridge.CompatibleO1.SelectedFaceIndex (fun a => Int) fun a =>
+            Int.instMeasurableSpace))
+        ComponentBandBridge.CompatibleO1.selectedField
+'SquareIce.TorusLimit.SelectedFieldE3.measurable_selectedField_remote' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.selectedGeometrySigma_le_remote : ∀ {x y : InfiniteVolume.Lattice},
+  OddFace x →
+    OddFace y →
+      @LE.le.{0} (MeasurableSpace.{0} Environment) (@MeasurableSpace.instLE.{0} Environment)
+        ComponentBandBridge.CompatibleO1.selectedGeometrySigma (TorusLimit.remoteHeightMeasurableSpace x y)
+'SquareIce.TorusLimit.SelectedFieldE3.selectedGeometrySigma_le_remote' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.measureReal_flatSigned_inter_selectedGeometry : ∀
+  {π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment} {φ : Nat → Nat},
+  @Filter.Tendsto.{0, 0} Nat Nat φ (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder) →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          TorusLimit.zeroWindingProbability φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+            InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π) →
+      ∀ {x y : InfiniteVolume.Lattice},
+        OddFace x →
+          OddFace y →
+            @Ne.{1} InfiniteVolume.Lattice x y →
+              ∀ (s : Bool → Bool) {A : Set.{0} Environment},
+                @MeasurableSet.{0} Environment ComponentBandBridge.CompatibleO1.selectedGeometrySigma A →
+                  @Eq.{1} Real
+                    (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                        InfiniteVolume.instMeasurableSpaceEnvironment π)
+                      (@Inter.inter.{0} (Set.{0} Environment) (@Set.instInter.{0} Environment)
+                        (TorusLimit.FlatStar.FlatSignedEvent x y s) A))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                        (@OfNat.ofNat.{0} Real (nat_lit 4)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+                      (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                          InfiniteVolume.instMeasurableSpaceEnvironment π)
+                        (@Inter.inter.{0} (Set.{0} Environment) (@Set.instInter.{0} Environment)
+                          (TorusLimit.FlatStar.FlatPairEvent x y) A)))
+'SquareIce.TorusLimit.SelectedFieldE3.measureReal_flatSigned_inter_selectedGeometry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.cond_flatSigned_real_of_selectedGeometry : ∀
+  {π : @MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment} {φ : Nat → Nat},
+  @Filter.Tendsto.{0, 0} Nat Nat φ (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder) →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          TorusLimit.zeroWindingProbability φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} (@MeasureTheory.ProbabilityMeasure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} Environment
+            InfiniteVolume.instMeasurableSpaceEnvironment EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π) →
+      ∀ {x y : InfiniteVolume.Lattice},
+        OddFace x →
+          OddFace y →
+            @Ne.{1} InfiniteVolume.Lattice x y →
+              ∀ (s : Bool → Bool) {A : Set.{0} Environment},
+                @MeasurableSet.{0} Environment ComponentBandBridge.CompatibleO1.selectedGeometrySigma A →
+                  @LT.lt.{0} Real Real.instLT
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                          InfiniteVolume.instMeasurableSpaceEnvironment π)
+                        (@Inter.inter.{0} (Set.{0} Environment) (@Set.instInter.{0} Environment)
+                          (TorusLimit.FlatStar.FlatPairEvent x y) A)) →
+                    @Eq.{1} Real
+                      (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@ProbabilityTheory.cond.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} Environment
+                            InfiniteVolume.instMeasurableSpaceEnvironment π)
+                          (@Inter.inter.{0} (Set.{0} Environment) (@Set.instInter.{0} Environment)
+                            (TorusLimit.FlatStar.FlatPairEvent x y) A))
+                        (TorusLimit.FlatStar.FlatSignedEvent x y s))
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                        (@OfNat.ofNat.{0} Real (nat_lit 4)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+'SquareIce.TorusLimit.SelectedFieldE3.cond_flatSigned_real_of_selectedGeometry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.goodSeeds_flatPair_full : ∀ {x y : InfiniteVolume.Lattice} (hx : OddFace x) (hy : OddFace y)
+  {ω : Environment},
+  TorusLimit.FlatStar.FlatPairAtHeight (normalizedHeight ω) x y →
+    ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+      ω
+'SquareIce.TorusLimit.SelectedFieldE3.goodSeeds_flatPair_full' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.physicalComponents_flatPair_full : ∀ {x y : InfiniteVolume.Lattice} (hx : OddFace x)
+  (hy : OddFace y) {ω : Environment},
+  TorusLimit.FlatStar.FlatPairAtHeight (normalizedHeight ω) x y →
+    ∀
+      (hgood :
+        ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+          (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+              @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+            (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+          ω),
+      @Eq.{1} (Finset.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex))
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+          (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+              @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+            (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+          ω hgood)
+        (@insert.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (Finset.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex))
+          (@Finset.instInsert.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex) fun a b =>
+            @Finset.decidableEq.{0} ComponentBandBridge.OddFaceIndex
+              (fun a b =>
+                @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                  (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+              a b)
+          (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx))
+          (@singleton.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (Finset.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex))
+            (@Finset.instSingleton.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex))
+            (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy))))
+'SquareIce.TorusLimit.SelectedFieldE3.physicalComponents_flatPair_full' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.card_physicalComponents_flatPair_full : ∀ {x y : InfiniteVolume.Lattice} (hx : OddFace x)
+  (hy : OddFace y),
+  @Ne.{1} InfiniteVolume.Lattice x y →
+    ∀ {ω : Environment},
+      TorusLimit.FlatStar.FlatPairAtHeight (normalizedHeight ω) x y →
+        ∀
+          (hgood :
+            ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+              (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+                  @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                    (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+                (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+                (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                  (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+                  (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+              ω),
+          @Eq.{1} Nat
+            (@Finset.card.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+                (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                  (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+                    @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                      (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+                  (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+                  (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                    (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+                    (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+                ω hgood))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+'SquareIce.TorusLimit.SelectedFieldE3.card_physicalComponents_flatPair_full' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_first_full : ∀ {x y : InfiniteVolume.Lattice} (hx : OddFace x)
+  (hy : OddFace y) {ω : Environment}
+  (hgood :
+    ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+      ω)
+  (i :
+    ↥(@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))),
+  @Eq.{1} ComponentBandBridge.OddFaceIndex
+      (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+        (fun x_1 =>
+          @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+            (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+                @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                  (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+              (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+                (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+            x_1)
+        i)
+      (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx) →
+    @Eq.{1} Bool
+      (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+        (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+            @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+              (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+          (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+        ω hgood
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+          (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+              @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+            (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+          ω hgood i))
+      (TorusLimit.FlatStar.PhysicalSignsAt (normalizedHeight ω) x y true)
+'SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_first_full' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_second_full : ∀ {x y : InfiniteVolume.Lattice}
+  (hx : OddFace x) (hy : OddFace y) {ω : Environment}
+  (hgood :
+    ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+      ω)
+  (i :
+    ↥(@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))),
+  @Eq.{1} ComponentBandBridge.OddFaceIndex
+      (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+        (fun x_1 =>
+          @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+            (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+                @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                  (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+              (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+                (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+            x_1)
+        i)
+      (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy) →
+    @Eq.{1} Bool
+      (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+        (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+            @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+              (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+          (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+        ω hgood
+        (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+          (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+              @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+            (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+            (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+          ω hgood i))
+      (TorusLimit.FlatStar.PhysicalSignsAt (normalizedHeight ω) x y false)
+'SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_second_full' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair : Bool → Bool
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair' does not depend on any axioms
+@ComponentBandBridge.CompatibleO1.SelectedFieldE3.goodSeeds_of_flatPairAtHeight : ∀ {x y : InfiniteVolume.Lattice}
+  (hx : OddFace x) (hy : OddFace y) {ω : Environment},
+  TorusLimit.FlatStar.FlatPairAtHeight (normalizedHeight ω) x y →
+    ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) x hx)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x) y hy)))
+      ω
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.goodSeeds_of_flatPairAtHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.allPlusFlatPair : InfiniteVolume.Lattice →
+  InfiniteVolume.Lattice → Environment → Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.allPlusFlatPair' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable : InfiniteVolume.Lattice →
+  InfiniteVolume.Lattice →
+    {s : Finset.{0} ComponentBandBridge.OddFaceIndex} →
+      ↥s →
+        {ω : Environment} →
+          (hgood : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+            (↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hgood) → Bool) → Real
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.abs_gatedModulatedSpinObservable_le : ∀ (x y : InfiniteVolume.Lattice)
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex} (i : ↥s) {ω : Environment}
+  (hgood : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (ε : ↥(@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s ω hgood) → Bool),
+  @LE.le.{0} Real Real.instLE
+    (@abs.{0} Real Real.lattice Real.instAddGroup
+      (@ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable x y s i ω hgood ε))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.abs_gatedModulatedSpinObservable_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.expect_gatedModulatedSpinObservable : ∀ (x y : InfiniteVolume.Lattice)
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex} (i : ↥s) {ω : Environment}
+  (hgood : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω),
+  @Eq.{1} Real (𝔼 ε, @ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable x y s i ω hgood ε)
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.expect_gatedModulatedSpinObservable' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable_actual : ∀ (x y : InfiniteVolume.Lattice)
+  {s : Finset.{0} ComponentBandBridge.OddFaceIndex} (i : ↥s),
+  @Eq.{1} InfiniteVolume.Lattice
+      (@Subtype.val.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+        (@Subtype.val.{1} ComponentBandBridge.OddFaceIndex
+          (fun x =>
+            @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+              s x)
+          i))
+      x →
+    ∀ {ω : Environment} (hgood : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω),
+      @Eq.{1} Real
+        (@ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable x y s i ω hgood
+          (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns s ω hgood))
+        (@Set.indicator.{0, 0} Environment Real Real.instZero
+          (TorusLimit.FlatStar.FlatSignedEvent x y ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair)
+          (@OfNat.ofNat.{0} (Environment → Real) (nat_lit 1)
+            (@One.toOfNat1.{0} (Environment → Real)
+              (@Pi.instOne.{0, 0} Environment (fun a => Real) fun i => Real.instOne)))
+          ω)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable_actual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ComponentBandBridge.CompatibleO1.SelectedFieldE3.not_E3PhysicalComponentSignInput_of_flatSigned_pos : ∀
+  {D : InfiniteVolume.StationaryModel} {x y : InfiniteVolume.Lattice},
+  OddFace x →
+    OddFace y →
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment D.π
+            (TorusLimit.FlatStar.FlatSignedEvent x y ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair)) →
+        Not (ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.not_E3PhysicalComponentSignInput_of_flatSigned_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX : InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX' does not depend on any axioms
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY : InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY' does not depend on any axioms
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX : OddFace
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX' depends on axioms: [propext]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY : OddFace
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY' depends on axioms: [propext]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX_ne_obstructionY : @Ne.{1} InfiniteVolume.Lattice
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX_ne_obstructionY' depends on axioms: [propext]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstruction_residue_ne_two : @Ne.{1}
+  (Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+  (TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX)
+  (TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstruction_residue_ne_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatPairEvent_two : @Eq.{1} (Set.{0} Environment)
+  (TorusLimit.FlatStar.FiniteFlatPairEvent (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY)
+  (TorusLimit.FlatStar.FlatPairEvent ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatPairEvent_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatSignedEvent_two : @Eq.{1} (Set.{0} Environment)
+  (TorusLimit.FlatStar.FiniteFlatSignedEvent (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair)
+  (TorusLimit.FlatStar.FlatSignedEvent ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair)
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatSignedEvent_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.measureReal_zeroWinding_two_flatSigned_plusPair_pos : @LT.lt.{0} Real
+  Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+  (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+    (@TorusLimit.zeroWindingFiniteVolumeStationaryModel (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.instNonemptyZeroWindingEnvironmentOfNatNat).π
+    (TorusLimit.FlatStar.FlatSignedEvent ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.measureReal_zeroWinding_two_flatSigned_plusPair_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWindingFiniteVolumeStationaryModel_two_not_E3 : Not
+  (ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput
+    (@TorusLimit.zeroWindingFiniteVolumeStationaryModel (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.instNonemptyZeroWindingEnvironmentOfNatNat))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWindingFiniteVolumeStationaryModel_two_not_E3' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWinding_two_flatSigned_mass_eq_quarter : @Eq.{1} Real
+  (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+    (@TorusLimit.zeroWindingFiniteVolumeStationaryModel (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.instNonemptyZeroWindingEnvironmentOfNatNat).π
+    (TorusLimit.FlatStar.FlatSignedEvent ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair))
+  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+      (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+    (@MeasureTheory.Measure.real.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+      (@TorusLimit.zeroWindingFiniteVolumeStationaryModel (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          ⋯ ComponentBandBridge.CompatibleO1.SelectedFieldE3.instNonemptyZeroWindingEnvironmentOfNatNat).π
+      (TorusLimit.FlatStar.FlatPairEvent ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY)))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWinding_two_flatSigned_mass_eq_quarter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionFlatOdd : @TorusLimit.ZeroWindingEnvironment
+  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionFlatOdd' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample : Environment
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.normalizedHeight_obstructionSample : @Eq.{1}
+  (Prod.{0, 0} Int Int → Int) (normalizedHeight ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample)
+  TorusLimit.flatOddHeight
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.normalizedHeight_obstructionSample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.flatPair_obstructionSample : TorusLimit.FlatStar.FlatPairAtHeight
+  (normalizedHeight ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample)
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.flatPair_obstructionSample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds : ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+  (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+    (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+      @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+        (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+    (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+    (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+      (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+      (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY)))
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.card_obstructionSample_physicalComponents : @Eq.{1} Nat
+  (@Finset.card.{0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+    (@ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+            ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+            ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY)))
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds))
+  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.card_obstructionSample_physicalComponents' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.physicalSigns_obstructionSample : @Eq.{1} (Bool → Bool)
+  (TorusLimit.FlatStar.PhysicalSignsAt
+    (normalizedHeight ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample)
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY)
+  ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.physicalSigns_obstructionSample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample_actualComponentSigns_first : @Eq.{1} Bool
+  (@ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns
+    (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+      (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+        @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+          (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+      (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+        ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+      (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY)))
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+    ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds
+    (@ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex
+      (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+        (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+          @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+        (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+          (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+          (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+            ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+            ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY)))
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+      ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds
+      (@Subtype.mk.{1} ComponentBandBridge.OddFaceIndex
+        (fun x =>
+          @Membership.mem.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              ComponentBandBridge.OddFaceIndex (@Finset.instSetLike.{0} ComponentBandBridge.OddFaceIndex))
+            (@insert.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+              (@Finset.instInsert.{0} ComponentBandBridge.OddFaceIndex fun a b =>
+                @Subtype.instDecidableEq.{1} InfiniteVolume.Lattice OddFace
+                  (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) a b)
+              (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+                ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+                ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+              (@singleton.{0, 0} ComponentBandBridge.OddFaceIndex (Finset.{0} ComponentBandBridge.OddFaceIndex)
+                (@Finset.instSingleton.{0} ComponentBandBridge.OddFaceIndex)
+                (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+                  ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+                  ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY)))
+            x)
+        (@Subtype.mk.{1} InfiniteVolume.Lattice (fun x => OddFace x)
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+          ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX)
+        ⋯)))
+  true
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample_actualComponentSigns_first' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.sum_zmod_eq_sum_fin : ∀ (n : Nat)
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] (f : ZMod n → Int),
+  @Eq.{1} Int (∑ j, f j)
+    (∑ i,
+      f
+        (@DFunLike.coe.{1, 1, 1}
+          (@RingEquiv.{0, 0} (Fin n) (ZMod n) (@Fin.instMul n)
+            (@Distrib.toMul.{0} (ZMod n)
+              (@instDistribOfSemiring.{0} (ZMod n)
+                (@CommSemiring.toSemiring.{0} (ZMod n) (@CommRing.toCommSemiring.{0} (ZMod n) (ZMod.commRing n)))))
+            (@Fin.instAdd n)
+            (@Distrib.toAdd.{0} (ZMod n)
+              (@instDistribOfSemiring.{0} (ZMod n)
+                (@CommSemiring.toSemiring.{0} (ZMod n) (@CommRing.toCommSemiring.{0} (ZMod n) (ZMod.commRing n))))))
+          (Fin n) (fun x => ZMod n)
+          (@EquivLike.toFunLike.{1, 1, 1}
+            (@RingEquiv.{0, 0} (Fin n) (ZMod n) (@Fin.instMul n)
+              (@Distrib.toMul.{0} (ZMod n)
+                (@instDistribOfSemiring.{0} (ZMod n)
+                  (@CommSemiring.toSemiring.{0} (ZMod n) (@CommRing.toCommSemiring.{0} (ZMod n) (ZMod.commRing n)))))
+              (@Fin.instAdd n)
+              (@Distrib.toAdd.{0} (ZMod n)
+                (@instDistribOfSemiring.{0} (ZMod n)
+                  (@CommSemiring.toSemiring.{0} (ZMod n) (@CommRing.toCommSemiring.{0} (ZMod n) (ZMod.commRing n))))))
+            (Fin n) (ZMod n)
+            (@RingEquiv.instEquivLike.{0, 0} (Fin n) (ZMod n) (@Fin.instMul n)
+              (@Distrib.toMul.{0} (ZMod n)
+                (@instDistribOfSemiring.{0} (ZMod n)
+                  (@CommSemiring.toSemiring.{0} (ZMod n) (@CommRing.toCommSemiring.{0} (ZMod n) (ZMod.commRing n)))))
+              (@Fin.instAdd n)
+              (@Distrib.toAdd.{0} (ZMod n)
+                (@instDistribOfSemiring.{0} (ZMod n)
+                  (@CommSemiring.toSemiring.{0} (ZMod n) (@CommRing.toCommSemiring.{0} (ZMod n) (ZMod.commRing n)))))))
+          (@ZMod.finEquiv n inst) i))
+'SquareIce.ActualCutArmNonvacuous.sum_zmod_eq_sum_fin' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.actualCutArmK : Environment → InfiniteVolume.Lattice → Real → Real → Nat
+'SquareIce.ActualCutArmNonvacuous.actualCutArmK' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ActualCutArmNonvacuous.actualRadiusCircuitInterface_of_K_eq : ∀ (D : InfiniteVolume.StationaryModel)
+  (E :
+    @CrossingArmTails.{0, 0, 0} Environment InfiniteVolume.Lattice InfiniteVolume.Lattice
+      InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  (∀ (ω : Environment) (seed : InfiniteVolume.Lattice) (R r : Real),
+      @Eq.{1} Nat
+        (@CrossingArmTails.K.{0, 0, 0} Environment InfiniteVolume.Lattice InfiniteVolume.Lattice
+          InfiniteVolume.instMeasurableSpaceEnvironment D.π E ω seed R r)
+        (ActualCutArmNonvacuous.actualCutArmK ω seed R r)) →
+    TorusLimit.ActualRadiusCircuitInterface D E
+'SquareIce.ActualCutArmNonvacuous.actualRadiusCircuitInterface_of_K_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddSeed : InfiniteVolume.Lattice
+'SquareIce.ActualCutArmNonvacuous.oddSeed' does not depend on any axioms
+ActualCutArmNonvacuous.oddTentHeight : InfiniteVolume.Lattice → Int
+'SquareIce.ActualCutArmNonvacuous.oddTentHeight' depends on axioms: [propext]
+ActualCutArmNonvacuous.oddTentHeight_zero : @Eq.{1} Int
+  (ActualCutArmNonvacuous.oddTentHeight
+    (@OfNat.ofNat.{0} InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.ActualCutArmNonvacuous.oddTentHeight_zero' depends on axioms: [propext]
+ActualCutArmNonvacuous.oddTentHeight_oneLipschitz : OneLipschitz ActualCutArmNonvacuous.oddTentHeight
+'SquareIce.ActualCutArmNonvacuous.oddTentHeight_oneLipschitz' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddFace_oddSeed : OddFace ActualCutArmNonvacuous.oddSeed
+'SquareIce.ActualCutArmNonvacuous.oddFace_oddSeed' depends on axioms: [propext]
+ActualCutArmNonvacuous.oddTentHeight_eq_profile : ∀ (z : InfiniteVolume.Lattice),
+  @Eq.{1} Int (ActualCutArmNonvacuous.oddTentHeight z)
+    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+      (NestedTent.profile
+        (NestedTent.radius
+          (@HSub.hSub.{0, 0, 0} InfiniteVolume.Lattice InfiniteVolume.Lattice InfiniteVolume.Lattice
+            (@instHSub.{0} InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) z
+            ActualCutArmNonvacuous.oddSeed)))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+'SquareIce.ActualCutArmNonvacuous.oddTentHeight_eq_profile' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ActualCutArmNonvacuous.five_le_radius_of_le_latticeRadius : ∀ {z : InfiniteVolume.Lattice},
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+      (latticeRadius ActualCutArmNonvacuous.oddSeed z) →
+    @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5)))
+      (NestedTent.radius
+        (@HSub.hSub.{0, 0, 0} InfiniteVolume.Lattice InfiniteVolume.Lattice InfiniteVolume.Lattice
+          (@instHSub.{0} InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) z
+          ActualCutArmNonvacuous.oddSeed))
+'SquareIce.ActualCutArmNonvacuous.five_le_radius_of_le_latticeRadius' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ActualCutArmNonvacuous.radius_eq_of_five_le_of_profile_eq : ∀ {z w : InfiniteVolume.Lattice},
+  @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5)))
+      (NestedTent.radius
+        (@HSub.hSub.{0, 0, 0} InfiniteVolume.Lattice InfiniteVolume.Lattice InfiniteVolume.Lattice
+          (@instHSub.{0} InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) z
+          ActualCutArmNonvacuous.oddSeed)) →
+    @LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 5) (@instOfNat (nat_lit 5)))
+        (NestedTent.radius
+          (@HSub.hSub.{0, 0, 0} InfiniteVolume.Lattice InfiniteVolume.Lattice InfiniteVolume.Lattice
+            (@instHSub.{0} InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) w
+            ActualCutArmNonvacuous.oddSeed)) →
+      @Eq.{1} Int
+          (NestedTent.profile
+            (NestedTent.radius
+              (@HSub.hSub.{0, 0, 0} InfiniteVolume.Lattice InfiniteVolume.Lattice InfiniteVolume.Lattice
+                (@instHSub.{0} InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) z
+                ActualCutArmNonvacuous.oddSeed)))
+          (NestedTent.profile
+            (NestedTent.radius
+              (@HSub.hSub.{0, 0, 0} InfiniteVolume.Lattice InfiniteVolume.Lattice InfiniteVolume.Lattice
+                (@instHSub.{0} InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) w
+                ActualCutArmNonvacuous.oddSeed))) →
+        @Eq.{1} Int
+          (NestedTent.radius
+            (@HSub.hSub.{0, 0, 0} InfiniteVolume.Lattice InfiniteVolume.Lattice InfiniteVolume.Lattice
+              (@instHSub.{0} InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) z
+              ActualCutArmNonvacuous.oddSeed))
+          (NestedTent.radius
+            (@HSub.hSub.{0, 0, 0} InfiniteVolume.Lattice InfiniteVolume.Lattice InfiniteVolume.Lattice
+              (@instHSub.{0} InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) w
+              ActualCutArmNonvacuous.oddSeed))
+'SquareIce.ActualCutArmNonvacuous.radius_eq_of_five_le_of_profile_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.no_oddTentArm : ∀ (κ : Int)
+  (a :
+    SignedAgreementArm ActualCutArmNonvacuous.oddTentHeight κ ActualCutArmNonvacuous.oddSeed
+      (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 14) (instOfNatNat (nat_lit 14)))),
+  False
+'SquareIce.ActualCutArmNonvacuous.no_oddTentArm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@ActualCutArmNonvacuous.not_oddTentAlternatingArms : ∀ {m : Nat},
+  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m →
+    Not
+      (AlternatingArms ActualCutArmNonvacuous.oddTentHeight ActualCutArmNonvacuous.oddSeed
+        (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 14) (instOfNatNat (nat_lit 14))) m)
+'SquareIce.ActualCutArmNonvacuous.not_oddTentAlternatingArms' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddTent_alternatingArmNumber : @Eq.{1} Nat
+  (alternatingArmNumber ActualCutArmNonvacuous.oddTentHeight ActualCutArmNonvacuous.oddSeed
+    (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 14) (instOfNatNat (nat_lit 14))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+'SquareIce.ActualCutArmNonvacuous.oddTent_alternatingArmNumber' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddInnerCircuit : List.{0} InfiniteVolume.Lattice
+'SquareIce.ActualCutArmNonvacuous.oddInnerCircuit' does not depend on any axioms
+ActualCutArmNonvacuous.oddOuterCircuit : List.{0} InfiniteVolume.Lattice
+'SquareIce.ActualCutArmNonvacuous.oddOuterCircuit' does not depend on any axioms
+ActualCutArmNonvacuous.oddInnerCircuit_signed : SignedAgreementCircuit ActualCutArmNonvacuous.oddTentHeight
+  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+  ActualCutArmNonvacuous.oddInnerCircuit
+'SquareIce.ActualCutArmNonvacuous.oddInnerCircuit_signed' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddOuterCircuit_signed : SignedAgreementCircuit ActualCutArmNonvacuous.oddTentHeight
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) ActualCutArmNonvacuous.oddOuterCircuit
+'SquareIce.ActualCutArmNonvacuous.oddOuterCircuit_signed' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddInnerCircuit_annulus : CircuitInAnnulus ActualCutArmNonvacuous.oddSeed
+  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 15) (instOfNatNat (nat_lit 15))) ActualCutArmNonvacuous.oddInnerCircuit
+'SquareIce.ActualCutArmNonvacuous.oddInnerCircuit_annulus' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddOuterCircuit_annulus : CircuitInAnnulus ActualCutArmNonvacuous.oddSeed
+  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 15) (instOfNatNat (nat_lit 15))) ActualCutArmNonvacuous.oddOuterCircuit
+'SquareIce.ActualCutArmNonvacuous.oddOuterCircuit_annulus' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddInnerPolygon : Pick.LatticePolygon
+'SquareIce.ActualCutArmNonvacuous.oddInnerPolygon' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ActualCutArmNonvacuous.oddOuterPolygon : Pick.LatticePolygon
+'SquareIce.ActualCutArmNonvacuous.oddOuterPolygon' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ActualCutArmNonvacuous.oddInnerPolygon_eq_circuit : @Eq.{1} Pick.LatticePolygon ActualCutArmNonvacuous.oddInnerPolygon
+  (@agreementCircuitPolygon ActualCutArmNonvacuous.oddTentHeight
+    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+    ActualCutArmNonvacuous.oddInnerCircuit ActualCutArmNonvacuous.oddInnerCircuit_signed)
+'SquareIce.ActualCutArmNonvacuous.oddInnerPolygon_eq_circuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddOuterPolygon_eq_circuit : @Eq.{1} Pick.LatticePolygon ActualCutArmNonvacuous.oddOuterPolygon
+  (@agreementCircuitPolygon ActualCutArmNonvacuous.oddTentHeight
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) ActualCutArmNonvacuous.oddOuterCircuit
+    ActualCutArmNonvacuous.oddOuterCircuit_signed)
+'SquareIce.ActualCutArmNonvacuous.oddOuterPolygon_eq_circuit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddInnerCircuit_winding_seed : @Eq.{1} Int
+  ((@agreementCircuitPolygon ActualCutArmNonvacuous.oddTentHeight
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+        ActualCutArmNonvacuous.oddInnerCircuit ActualCutArmNonvacuous.oddInnerCircuit_signed).winding
+    (Pick.toReal ActualCutArmNonvacuous.oddSeed))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+'SquareIce.ActualCutArmNonvacuous.oddInnerCircuit_winding_seed' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddOuterCircuit_winding_seed : @Eq.{1} Int
+  ((@agreementCircuitPolygon ActualCutArmNonvacuous.oddTentHeight
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) ActualCutArmNonvacuous.oddOuterCircuit
+        ActualCutArmNonvacuous.oddOuterCircuit_signed).winding
+    (Pick.toReal ActualCutArmNonvacuous.oddSeed))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+'SquareIce.ActualCutArmNonvacuous.oddOuterCircuit_winding_seed' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddInner_seed_not_boundary : Pick.toReal ActualCutArmNonvacuous.oddSeed ∉
+  (@agreementCircuitPolygon ActualCutArmNonvacuous.oddTentHeight
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      ActualCutArmNonvacuous.oddInnerCircuit ActualCutArmNonvacuous.oddInnerCircuit_signed).boundary
+'SquareIce.ActualCutArmNonvacuous.oddInner_seed_not_boundary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddOuter_seed_not_boundary : Pick.toReal ActualCutArmNonvacuous.oddSeed ∉
+  (@agreementCircuitPolygon ActualCutArmNonvacuous.oddTentHeight
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) ActualCutArmNonvacuous.oddOuterCircuit
+      ActualCutArmNonvacuous.oddOuterCircuit_signed).boundary
+'SquareIce.ActualCutArmNonvacuous.oddOuter_seed_not_boundary' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddInner_seed_inside : @Membership.mem.{0, 0} (Prod.{0, 0} Real Real)
+  (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+  (boundedComplementInterior
+    (@agreementCircuitPolygon ActualCutArmNonvacuous.oddTentHeight
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      ActualCutArmNonvacuous.oddInnerCircuit ActualCutArmNonvacuous.oddInnerCircuit_signed))
+  (Pick.toReal ActualCutArmNonvacuous.oddSeed)
+'SquareIce.ActualCutArmNonvacuous.oddInner_seed_inside' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddOuter_seed_inside : @Membership.mem.{0, 0} (Prod.{0, 0} Real Real)
+  (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+  (boundedComplementInterior
+    (@agreementCircuitPolygon ActualCutArmNonvacuous.oddTentHeight
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) ActualCutArmNonvacuous.oddOuterCircuit
+      ActualCutArmNonvacuous.oddOuterCircuit_signed))
+  (Pick.toReal ActualCutArmNonvacuous.oddSeed)
+'SquareIce.ActualCutArmNonvacuous.oddOuter_seed_inside' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddTent_alternatingCutCircuits : AlternatingCutCircuits ActualCutArmNonvacuous.oddTentHeight
+  ActualCutArmNonvacuous.oddSeed (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 15) (instOfNatNat (nat_lit 15)))
+'SquareIce.ActualCutArmNonvacuous.oddTent_alternatingCutCircuits' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddTent_cutArmCounter : @Eq.{1} Nat
+  (cutArmCounter ActualCutArmNonvacuous.oddTentHeight ActualCutArmNonvacuous.oddSeed
+    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 15) (instOfNatNat (nat_lit 15))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+'SquareIce.ActualCutArmNonvacuous.oddTent_cutArmCounter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddTent_scaledCutArmCounter : @Eq.{1} Nat
+  (scaledCutArmCounter ActualCutArmNonvacuous.oddTentHeight ActualCutArmNonvacuous.oddSeed
+    (@OfNat.ofNat.{0} Real (nat_lit 15) (@instOfNatAtLeastTwo.{0} Real (nat_lit 15) Real.instNatCast ⋯))
+    (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+'SquareIce.ActualCutArmNonvacuous.oddTent_scaledCutArmCounter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddTentEnvironment : Environment
+'SquareIce.ActualCutArmNonvacuous.oddTentEnvironment' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ActualCutArmNonvacuous.normalizedHeight_oddTentEnvironment : @Eq.{1} (Prod.{0, 0} Int Int → Int)
+  (normalizedHeight ActualCutArmNonvacuous.oddTentEnvironment) ActualCutArmNonvacuous.oddTentHeight
+'SquareIce.ActualCutArmNonvacuous.normalizedHeight_oddTentEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddTentEnvironment_actualCutArmK : @Eq.{1} Nat
+  (ActualCutArmNonvacuous.actualCutArmK ActualCutArmNonvacuous.oddTentEnvironment ActualCutArmNonvacuous.oddSeed
+    (@OfNat.ofNat.{0} Real (nat_lit 15) (@instOfNatAtLeastTwo.{0} Real (nat_lit 15) Real.instNatCast ⋯))
+    (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+'SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_actualCutArmK' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddTentEnvironment_actualCutArmK_at_120 : @Eq.{1} Nat
+  (ActualCutArmNonvacuous.actualCutArmK ActualCutArmNonvacuous.oddTentEnvironment ActualCutArmNonvacuous.oddSeed
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@OfNat.ofNat.{0} Real (nat_lit 120) (@instOfNatAtLeastTwo.{0} Real (nat_lit 120) Real.instNatCast ⋯))
+      (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+    (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+'SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_actualCutArmK_at_120' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.finite_complementComponent_oddTentEnvironment : @Set.Finite.{0} (Prod.{0, 0} Int Int)
+  (complementComponent (normalizedHeight ActualCutArmNonvacuous.oddTentEnvironment) ActualCutArmNonvacuous.oddSeed)
+'SquareIce.ActualCutArmNonvacuous.finite_complementComponent_oddTentEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddTentEnvironment_componentRadiusTop_le : @LE.le.{0} ENNReal ENNReal.instLE
+  (ComponentBandBridge.componentRadiusTop (normalizedHeight ActualCutArmNonvacuous.oddTentEnvironment)
+    ActualCutArmNonvacuous.oddSeed)
+  (ENNReal.ofReal
+    (@OfNat.ofNat.{0} Real (nat_lit 120) (@instOfNatAtLeastTwo.{0} Real (nat_lit 120) Real.instNatCast ⋯)))
+'SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_componentRadiusTop_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.oddTentEnvironment_complementComponent_subset : @LE.le.{0} (Set.{0} (Prod.{0, 0} Int Int))
+  (@Set.instLE.{0} (Prod.{0, 0} Int Int))
+  (complementComponent (normalizedHeight ActualCutArmNonvacuous.oddTentEnvironment) ActualCutArmNonvacuous.oddSeed)
+  (@SetLike.coe.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+    (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int))
+    (centeredFaceBox ActualCutArmNonvacuous.oddSeed (@OfNat.ofNat.{0} Nat (nat_lit 15) (instOfNatNat (nat_lit 15)))))
+'SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_complementComponent_subset' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.Client.dirac_badRadius_eq_zero : @Eq.{1} ENNReal
+  (@DFunLike.coe.{1, 1, 1} (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (Set.{0} Environment) (fun x => ENNReal)
+    (@MeasureTheory.Measure.instFunLike.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+    (@MeasureTheory.Measure.dirac.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+      ActualCutArmNonvacuous.oddTentEnvironment)
+    (@Set.ofPred.{0} Environment fun ω =>
+      @LT.lt.{0} ENNReal (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+        (ENNReal.ofReal
+          (@OfNat.ofNat.{0} Real (nat_lit 120) (@instOfNatAtLeastTwo.{0} Real (nat_lit 120) Real.instNatCast ⋯)))
+        (ComponentBandBridge.componentRadiusTop (normalizedHeight ω) ActualCutArmNonvacuous.oddSeed)))
+  (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+'SquareIce.ActualCutArmNonvacuous.Client.dirac_badRadius_eq_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+ActualCutArmNonvacuous.Client.deterministic_cutArm_client : And (OddFace ActualCutArmNonvacuous.oddSeed)
+  (And
+    (SignedAgreementCircuit ActualCutArmNonvacuous.oddTentHeight
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) ActualCutArmNonvacuous.oddOuterCircuit)
+    (And
+      (SignedAgreementCircuit ActualCutArmNonvacuous.oddTentHeight
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+        ActualCutArmNonvacuous.oddInnerCircuit)
+      (And
+        (@Eq.{1} Nat
+          (ActualCutArmNonvacuous.actualCutArmK ActualCutArmNonvacuous.oddTentEnvironment ActualCutArmNonvacuous.oddSeed
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 120) (@instOfNatAtLeastTwo.{0} Real (nat_lit 120) Real.instNatCast ⋯))
+              (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+            (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        (And
+          (@Set.Finite.{0} (Prod.{0, 0} Int Int)
+            (complementComponent (normalizedHeight ActualCutArmNonvacuous.oddTentEnvironment)
+              ActualCutArmNonvacuous.oddSeed))
+          (And
+            (@Membership.mem.{0, 0} InfiniteVolume.Lattice (Set.{0} (Prod.{0, 0} Int Int))
+              (@Set.instMembership.{0} (Prod.{0, 0} Int Int))
+              (complementComponent (normalizedHeight ActualCutArmNonvacuous.oddTentEnvironment)
+                ActualCutArmNonvacuous.oddSeed)
+              ActualCutArmNonvacuous.oddSeed)
+            (And
+              (@LE.le.{0} ENNReal ENNReal.instLE
+                (ComponentBandBridge.componentRadiusTop (normalizedHeight ActualCutArmNonvacuous.oddTentEnvironment)
+                  ActualCutArmNonvacuous.oddSeed)
+                (ENNReal.ofReal
+                  (@OfNat.ofNat.{0} Real (nat_lit 120)
+                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 120) Real.instNatCast ⋯))))
+              (@Eq.{1} ENNReal
+                (@DFunLike.coe.{1, 1, 1}
+                  (@MeasureTheory.Measure.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+                  (Set.{0} Environment) (fun x => ENNReal)
+                  (@MeasureTheory.Measure.instFunLike.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment)
+                  (@MeasureTheory.Measure.dirac.{0} Environment InfiniteVolume.instMeasurableSpaceEnvironment
+                    ActualCutArmNonvacuous.oddTentEnvironment)
+                  (@Set.ofPred.{0} Environment fun ω =>
+                    @LT.lt.{0} ENNReal
+                      (@Preorder.toLT.{0} ENNReal (@PartialOrder.toPreorder.{0} ENNReal ENNReal.instPartialOrder))
+                      (ENNReal.ofReal
+                        (@OfNat.ofNat.{0} Real (nat_lit 120)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 120) Real.instNatCast ⋯)))
+                      (ComponentBandBridge.componentRadiusTop (normalizedHeight ω) ActualCutArmNonvacuous.oddSeed)))
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero)))))))))
+'SquareIce.ActualCutArmNonvacuous.Client.deterministic_cutArm_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

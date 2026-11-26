@@ -8618,3 +8618,294 @@ open scoped BigOperators ENNReal
 
 #check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.sourceQuad_normalization_certificate
 #print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.sourceQuad_normalization_certificate
+
+-- Registered from tests/square_ice/SelectedFieldE3Audit.lean
+-- Selected-field weak-cluster law and exact physical-component dictionary.
+#check @SquareIce.TorusLimit.SelectedFieldE3.measurable_normalizedHeight_remote
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.measurable_normalizedHeight_remote
+#check @SquareIce.TorusLimit.SelectedFieldE3.measurable_selectedField_remote
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.measurable_selectedField_remote
+#check @SquareIce.TorusLimit.SelectedFieldE3.selectedGeometrySigma_le_remote
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.selectedGeometrySigma_le_remote
+#check @SquareIce.TorusLimit.SelectedFieldE3.measureReal_flatSigned_inter_selectedGeometry
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.measureReal_flatSigned_inter_selectedGeometry
+#check @SquareIce.TorusLimit.SelectedFieldE3.cond_flatSigned_real_of_selectedGeometry
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.cond_flatSigned_real_of_selectedGeometry
+#check @SquareIce.TorusLimit.SelectedFieldE3.goodSeeds_flatPair_full
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.goodSeeds_flatPair_full
+#check @SquareIce.TorusLimit.SelectedFieldE3.physicalComponents_flatPair_full
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.physicalComponents_flatPair_full
+#check @SquareIce.TorusLimit.SelectedFieldE3.card_physicalComponents_flatPair_full
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.card_physicalComponents_flatPair_full
+#check @SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_first_full
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_first_full
+#check @SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_second_full
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_second_full
+
+-- The selected-field incoherence obstruction for the unrestricted E3 record.
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.goodSeeds_of_flatPairAtHeight
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.goodSeeds_of_flatPairAtHeight
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.allPlusFlatPair
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.allPlusFlatPair
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.abs_gatedModulatedSpinObservable_le
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.abs_gatedModulatedSpinObservable_le
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.expect_gatedModulatedSpinObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.expect_gatedModulatedSpinObservable
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable_actual
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable_actual
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.not_E3PhysicalComponentSignInput_of_flatSigned_pos
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.not_E3PhysicalComponentSignInput_of_flatSigned_pos
+
+-- Charged actual finite stationary client and explicit physical sample.
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX_ne_obstructionY
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX_ne_obstructionY
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstruction_residue_ne_two
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstruction_residue_ne_two
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatPairEvent_two
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatPairEvent_two
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatSignedEvent_two
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatSignedEvent_two
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.measureReal_zeroWinding_two_flatSigned_plusPair_pos
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.measureReal_zeroWinding_two_flatSigned_plusPair_pos
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWindingFiniteVolumeStationaryModel_two_not_E3
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWindingFiniteVolumeStationaryModel_two_not_E3
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWinding_two_flatSigned_mass_eq_quarter
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWinding_two_flatSigned_mass_eq_quarter
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionFlatOdd
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionFlatOdd
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.normalizedHeight_obstructionSample
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.normalizedHeight_obstructionSample
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.flatPair_obstructionSample
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.flatPair_obstructionSample
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.card_obstructionSample_physicalComponents
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.card_obstructionSample_physicalComponents
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.physicalSigns_obstructionSample
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.physicalSigns_obstructionSample
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample_actualComponentSigns_first
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample_actualComponentSigns_first
+
+-- Registered from tests/square_ice/ActualE3ObstructionAudit.lean
+-- Selected-field weak-cluster law and exact physical-component dictionary.
+#check @SquareIce.TorusLimit.SelectedFieldE3.measurable_normalizedHeight_remote
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.measurable_normalizedHeight_remote
+#check @SquareIce.TorusLimit.SelectedFieldE3.measurable_selectedField_remote
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.measurable_selectedField_remote
+#check @SquareIce.TorusLimit.SelectedFieldE3.selectedGeometrySigma_le_remote
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.selectedGeometrySigma_le_remote
+#check @SquareIce.TorusLimit.SelectedFieldE3.measureReal_flatSigned_inter_selectedGeometry
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.measureReal_flatSigned_inter_selectedGeometry
+#check @SquareIce.TorusLimit.SelectedFieldE3.cond_flatSigned_real_of_selectedGeometry
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.cond_flatSigned_real_of_selectedGeometry
+#check @SquareIce.TorusLimit.SelectedFieldE3.goodSeeds_flatPair_full
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.goodSeeds_flatPair_full
+#check @SquareIce.TorusLimit.SelectedFieldE3.physicalComponents_flatPair_full
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.physicalComponents_flatPair_full
+#check @SquareIce.TorusLimit.SelectedFieldE3.card_physicalComponents_flatPair_full
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.card_physicalComponents_flatPair_full
+#check @SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_first_full
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_first_full
+#check @SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_second_full
+#print axioms SquareIce.TorusLimit.SelectedFieldE3.actualComponentSigns_flatPair_second_full
+
+-- The selected-field incoherence obstruction for the unrestricted E3 record.
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.plusPair
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.goodSeeds_of_flatPairAtHeight
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.goodSeeds_of_flatPairAtHeight
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.allPlusFlatPair
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.allPlusFlatPair
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.abs_gatedModulatedSpinObservable_le
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.abs_gatedModulatedSpinObservable_le
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.expect_gatedModulatedSpinObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.expect_gatedModulatedSpinObservable
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable_actual
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.gatedModulatedSpinObservable_actual
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.not_E3PhysicalComponentSignInput_of_flatSigned_pos
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.not_E3PhysicalComponentSignInput_of_flatSigned_pos
+
+-- Charged actual finite stationary client and explicit physical sample.
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionY
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionX
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.oddFace_obstructionY
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX_ne_obstructionY
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionX_ne_obstructionY
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstruction_residue_ne_two
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstruction_residue_ne_two
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatPairEvent_two
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatPairEvent_two
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatSignedEvent_two
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.finiteFlatSignedEvent_two
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.measureReal_zeroWinding_two_flatSigned_plusPair_pos
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.measureReal_zeroWinding_two_flatSigned_plusPair_pos
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWindingFiniteVolumeStationaryModel_two_not_E3
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWindingFiniteVolumeStationaryModel_two_not_E3
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWinding_two_flatSigned_mass_eq_quarter
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWinding_two_flatSigned_mass_eq_quarter
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionFlatOdd
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionFlatOdd
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.normalizedHeight_obstructionSample
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.normalizedHeight_obstructionSample
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.flatPair_obstructionSample
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.flatPair_obstructionSample
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionGoodSeeds
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.card_obstructionSample_physicalComponents
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.card_obstructionSample_physicalComponents
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.physicalSigns_obstructionSample
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.physicalSigns_obstructionSample
+#check @SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample_actualComponentSigns_first
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.obstructionSample_actualComponentSigns_first
+
+-- Registered from tests/square_ice/ActualCutArmNonvacuousAudit.lean
+/-! 42 complete full-signature and axiom audits for this package. -/
+
+#check @SquareIce.ActualCutArmNonvacuous.sum_zmod_eq_sum_fin
+#print axioms SquareIce.ActualCutArmNonvacuous.sum_zmod_eq_sum_fin
+
+#check @SquareIce.ActualCutArmNonvacuous.actualCutArmK
+#print axioms SquareIce.ActualCutArmNonvacuous.actualCutArmK
+
+#check @SquareIce.ActualCutArmNonvacuous.actualRadiusCircuitInterface_of_K_eq
+#print axioms SquareIce.ActualCutArmNonvacuous.actualRadiusCircuitInterface_of_K_eq
+
+#check @SquareIce.ActualCutArmNonvacuous.oddSeed
+#print axioms SquareIce.ActualCutArmNonvacuous.oddSeed
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTentHeight
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTentHeight
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTentHeight_zero
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTentHeight_zero
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTentHeight_oneLipschitz
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTentHeight_oneLipschitz
+
+#check @SquareIce.ActualCutArmNonvacuous.oddFace_oddSeed
+#print axioms SquareIce.ActualCutArmNonvacuous.oddFace_oddSeed
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTentHeight_eq_profile
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTentHeight_eq_profile
+
+#check @SquareIce.ActualCutArmNonvacuous.five_le_radius_of_le_latticeRadius
+#print axioms SquareIce.ActualCutArmNonvacuous.five_le_radius_of_le_latticeRadius
+
+#check @SquareIce.ActualCutArmNonvacuous.radius_eq_of_five_le_of_profile_eq
+#print axioms SquareIce.ActualCutArmNonvacuous.radius_eq_of_five_le_of_profile_eq
+
+#check @SquareIce.ActualCutArmNonvacuous.no_oddTentArm
+#print axioms SquareIce.ActualCutArmNonvacuous.no_oddTentArm
+
+#check @SquareIce.ActualCutArmNonvacuous.not_oddTentAlternatingArms
+#print axioms SquareIce.ActualCutArmNonvacuous.not_oddTentAlternatingArms
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTent_alternatingArmNumber
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTent_alternatingArmNumber
+
+#check @SquareIce.ActualCutArmNonvacuous.oddInnerCircuit
+#print axioms SquareIce.ActualCutArmNonvacuous.oddInnerCircuit
+
+#check @SquareIce.ActualCutArmNonvacuous.oddOuterCircuit
+#print axioms SquareIce.ActualCutArmNonvacuous.oddOuterCircuit
+
+#check @SquareIce.ActualCutArmNonvacuous.oddInnerCircuit_signed
+#print axioms SquareIce.ActualCutArmNonvacuous.oddInnerCircuit_signed
+
+#check @SquareIce.ActualCutArmNonvacuous.oddOuterCircuit_signed
+#print axioms SquareIce.ActualCutArmNonvacuous.oddOuterCircuit_signed
+
+#check @SquareIce.ActualCutArmNonvacuous.oddInnerCircuit_annulus
+#print axioms SquareIce.ActualCutArmNonvacuous.oddInnerCircuit_annulus
+
+#check @SquareIce.ActualCutArmNonvacuous.oddOuterCircuit_annulus
+#print axioms SquareIce.ActualCutArmNonvacuous.oddOuterCircuit_annulus
+
+#check @SquareIce.ActualCutArmNonvacuous.oddInnerPolygon
+#print axioms SquareIce.ActualCutArmNonvacuous.oddInnerPolygon
+
+#check @SquareIce.ActualCutArmNonvacuous.oddOuterPolygon
+#print axioms SquareIce.ActualCutArmNonvacuous.oddOuterPolygon
+
+#check @SquareIce.ActualCutArmNonvacuous.oddInnerPolygon_eq_circuit
+#print axioms SquareIce.ActualCutArmNonvacuous.oddInnerPolygon_eq_circuit
+
+#check @SquareIce.ActualCutArmNonvacuous.oddOuterPolygon_eq_circuit
+#print axioms SquareIce.ActualCutArmNonvacuous.oddOuterPolygon_eq_circuit
+
+#check @SquareIce.ActualCutArmNonvacuous.oddInnerCircuit_winding_seed
+#print axioms SquareIce.ActualCutArmNonvacuous.oddInnerCircuit_winding_seed
+
+#check @SquareIce.ActualCutArmNonvacuous.oddOuterCircuit_winding_seed
+#print axioms SquareIce.ActualCutArmNonvacuous.oddOuterCircuit_winding_seed
+
+#check @SquareIce.ActualCutArmNonvacuous.oddInner_seed_not_boundary
+#print axioms SquareIce.ActualCutArmNonvacuous.oddInner_seed_not_boundary
+
+#check @SquareIce.ActualCutArmNonvacuous.oddOuter_seed_not_boundary
+#print axioms SquareIce.ActualCutArmNonvacuous.oddOuter_seed_not_boundary
+
+#check @SquareIce.ActualCutArmNonvacuous.oddInner_seed_inside
+#print axioms SquareIce.ActualCutArmNonvacuous.oddInner_seed_inside
+
+#check @SquareIce.ActualCutArmNonvacuous.oddOuter_seed_inside
+#print axioms SquareIce.ActualCutArmNonvacuous.oddOuter_seed_inside
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTent_alternatingCutCircuits
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTent_alternatingCutCircuits
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTent_cutArmCounter
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTent_cutArmCounter
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTent_scaledCutArmCounter
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTent_scaledCutArmCounter
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTentEnvironment
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTentEnvironment
+
+#check @SquareIce.ActualCutArmNonvacuous.normalizedHeight_oddTentEnvironment
+#print axioms SquareIce.ActualCutArmNonvacuous.normalizedHeight_oddTentEnvironment
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_actualCutArmK
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_actualCutArmK
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_actualCutArmK_at_120
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_actualCutArmK_at_120
+
+#check @SquareIce.ActualCutArmNonvacuous.finite_complementComponent_oddTentEnvironment
+#print axioms SquareIce.ActualCutArmNonvacuous.finite_complementComponent_oddTentEnvironment
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_componentRadiusTop_le
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_componentRadiusTop_le
+
+#check @SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_complementComponent_subset
+#print axioms SquareIce.ActualCutArmNonvacuous.oddTentEnvironment_complementComponent_subset
+
+#check @SquareIce.ActualCutArmNonvacuous.Client.dirac_badRadius_eq_zero
+#print axioms SquareIce.ActualCutArmNonvacuous.Client.dirac_badRadius_eq_zero
+
+#check @SquareIce.ActualCutArmNonvacuous.Client.deterministic_cutArm_client
+#print axioms SquareIce.ActualCutArmNonvacuous.Client.deterministic_cutArm_client

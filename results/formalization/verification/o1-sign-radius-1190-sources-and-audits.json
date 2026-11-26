@@ -1,0 +1,42 @@
+{
+  "root_before_integration_commit": "9a9b1d647b0db4d2bdc2bbc5eef5a82ba61ab675",
+  "gate": {
+    "modules": 1190,
+    "audits": 795,
+    "aggregate_imports": 1119,
+    "frozen_inputs": 2011,
+    "root_inputs_unchanged": true,
+    "build_exit_status": 0,
+    "audit_exit_status": 0,
+    "elapsed_seconds": 1086.977,
+    "root_before_integration_commit": "9a9b1d647b0db4d2bdc2bbc5eef5a82ba61ab675",
+    "toolchain": "Lean 4.33.1 (commit 819816b2)",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "command_sequence": [
+      "TMPDIR=$PWD/.scratch/tmp python3 scripts/build_square_ice.py --incremental",
+      "python3 scripts/verify_square_ice_additions.py --jobs 2"
+    ],
+    "integrated_probe_entries": 1776,
+    "distinct_integrated_probe_names": 1718,
+    "new_probe_entries": 116,
+    "distinct_new_probe_names": 79,
+    "duplicate_new_probe_entries": 37,
+    "permitted_axiom_groups": 19725,
+    "axiom_free_declarations": 285,
+    "scope": "Selected-field quarter law and a concrete counterexample to unrestricted E3, plus an actual zero cut-arm/radius client. No Gibbs or arm tail theorem.",
+    "note": "The full gate is dependency-aware and uses the verified cache where eligible, not a from-empty-cache rebuild. A solved swarm board does not imply a completed paper theorem."
+  },
+  "files": {
+    "SquareIce/Probability/SelectedFieldFlatPairSigns.lean": "07613d0b1da94e4c91f82fc111392182b9722596c3777d2ca3b78911fc8e0352",
+    "SquareIce/Probability/ActualE3Obstruction.lean": "e513d954dd933e922ff7fd2ae2d48e8baf45a7bddee9a8143d1543efaeca558b",
+    "SquareIce/Probability/ActualE3ObstructionClient.lean": "7089ac2cda00817058b6afaa5876f39b51800ececc29065d3f3c6febfba87759",
+    "SquareIce/Probability/ActualCutArmNonvacuous.lean": "7caab5f73a76823768cd893229e25d17f1bdfa14be9cd3bb0b97621a8029f252",
+    "SquareIce/Probability/ActualCutArmNonvacuousClient.lean": "bfe5f8f690b81917f7e70fa3d58bd41edaefb2688c873ace407abdb0c349d259",
+    "tests/square_ice/SelectedFieldE3Audit.lean": "347dab7c1d9a44e7e989761f2a7888af84bdfea5026d46772e86b0a37ccf8b36",
+    "tests/square_ice/ActualE3ObstructionAudit.lean": "347dab7c1d9a44e7e989761f2a7888af84bdfea5026d46772e86b0a37ccf8b36",
+    "tests/square_ice/ActualCutArmNonvacuousAudit.lean": "5b3b5f9a33a39f62f74ee6f9a7f5227cf6af97514cb7662860779895e2f10cdc",
+    "SquareIce.lean": "4005217289e67531a801867d26d13f9c02f05b46b5e00a164259c4faf58cfaea",
+    "scripts/verify_square_ice_additions.py": "8b80bddd38862e3a0c26b7cbc9b69770405e72217bcebde2f24d508980783c54",
+    "tests/square_ice/IntegratedAudit.lean": "ac5c084fe12d545a27a574c05050f89d53ecb97d221aa52a3bbd37838e6907bb"
+  }
+}

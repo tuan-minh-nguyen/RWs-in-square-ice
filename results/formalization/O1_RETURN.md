@@ -128,6 +128,48 @@ possibilities/limitations are now in
 balanced-plane realization. None is yet a completed O1 argument; the citations
 are not going to be turned into declarations of the desired model.
 
-The five native sign/radius modules have passed direct/private-root-aggregate
-preflight, and their full **1,190-module/795-audit** dependency-aware gate is
-running (`jmwxzya9j`). Commit them only after that full gate passes.
+The five native sign/radius modules have passed their full **1,190-module,
+795-audit, 1,119-import gate** in job `jmwy09ow6`. Elapsed time was 1,086.977
+seconds, build took 44.8 seconds, all 2,011 frozen root inputs remained
+unchanged, and both build and audit exited zero. The logs counted 79 distinct
+new declarations; there are 116 probe entries because one 37-declaration audit
+was registered twice under two file names. The next package, discussed below,
+is still staged rather than integrated.
+The earlier gate invocation `jmwxzya9j` failed only because its driver used a
+path relative to the directory above the project; that driver error was fixed.
+No mathematical result from that failed invocation was counted.
+
+Swarm `smwxzl6km` has now ended with two independently replayed, explicitly
+bounded acceptances; that board result is not completion of O1.
+
+- `m1/d2` proves reflection invariance of every balanced finite-volume law and
+  every balanced weak cluster. Full unconditioned square convergence plus
+  probability-one asymptotic balancedness gives the complete balanced limit
+  without a mixing premise. The full unconditioned limit and
+  `evenTorusVerticalPeriodProbability → 1` remain explicit unproved inputs;
+  DKKLM Lemma 18.7's displayed ordered-cylinder bound does not prove the
+  diagonal input. All 21 declarations passed independent replay.
+- `m2/d1` repairs the coefficient side of physical sign conditioning with a
+  native transported varying-component coherence condition. Actual band
+  coefficients are coherent, while the old sign-modulated counterexample
+  mechanism is not. A finite `HeightEnsemble` bridge proves native conditional
+  fair signs with both integrability witnesses and nonempty conditioned fibres.
+  Its client uses two disjoint, non-singleton, active radius-three/radius-five
+  components, with all four native sign pairs having mass `1/4` on the common
+  selected-geometry fibre. All 80 declarations passed independent replay. This
+  is not a full-plane sign law, a weak-limit transfer or an arbitrary nested
+  full-plane kernel. The two client linter warnings at lines 119 and 147 are
+  style warnings, not proof gaps.
+
+The combined four-module/101-declaration package has passed private aggregate,
+individual and merged-audit preflight. It is staged in
+`.scratch/o1-coherent-balanced-integration`, not yet applied. The proposed
+integration is **1,194 modules, 797 audits and 1,123 aggregate imports**, and it
+still requires its own full root gate. The private wrapper's one failed scan
+was a comment-word false positive, not a Lean failure; the successful replay
+uses the repository's comment/string-stripping scan and exact staged hashes.
+
+A distinct one-member follow-up, `smwy0ftvr`, is constructing the actual
+rectangular-torus realization and its square-diagonal transport. No such
+native rectangular family or arbitrary rectangular limit is claimed before its
+independent review.
