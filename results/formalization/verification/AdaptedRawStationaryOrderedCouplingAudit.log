@@ -1,0 +1,293 @@
+@SquareIce.TorusLimit.RaySpinkaM2.absoluteAdaptedCondition_inf_of_nonnegativeOrder : ∀ {n : ℕ} [NeZero n]
+  {D D' : SquareIce.TorusLimit.AdaptedBoundaryData n},
+  SquareIce.TorusLimit.AdaptedBoundaryNonnegativeOrder D D' →
+    ∀ {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n},
+      SquareIce.TorusLimit.AbsoluteAdaptedCondition D ξ →
+        SquareIce.TorusLimit.AbsoluteAdaptedCondition D' η → SquareIce.TorusLimit.AbsoluteAdaptedCondition D (ξ ⊓ η)
+@SquareIce.TorusLimit.RaySpinkaM2.absoluteAdaptedCondition_sup_of_nonnegativeOrder : ∀ {n : ℕ} [NeZero n]
+  {D D' : SquareIce.TorusLimit.AdaptedBoundaryData n},
+  SquareIce.TorusLimit.AdaptedBoundaryNonnegativeOrder D D' →
+    ∀ {ξ η : SquareIce.TorusLimit.NonnegativeTorusHeight n},
+      SquareIce.TorusLimit.AbsoluteAdaptedCondition D ξ →
+        SquareIce.TorusLimit.AbsoluteAdaptedCondition D' η → SquareIce.TorusLimit.AbsoluteAdaptedCondition D' (ξ ⊔ η)
+@SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum : {n : ℕ} →
+  [inst : NeZero n] →
+    (D : SquareIce.TorusLimit.AdaptedBoundaryData n) →
+      [Nonempty (SquareIce.TorusLimit.AdaptedProfile n D)] → SquareIce.TorusLimit.AdaptedProfile n D
+@SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMaximum : {n : ℕ} →
+  [inst : NeZero n] →
+    (D : SquareIce.TorusLimit.AdaptedBoundaryData n) →
+      [Nonempty (SquareIce.TorusLimit.AdaptedProfile n D)] → SquareIce.TorusLimit.AdaptedProfile n D
+@SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum_le : ∀ {n : ℕ} [inst : NeZero n]
+  (D : SquareIce.TorusLimit.AdaptedBoundaryData n) [inst_1 : Nonempty (SquareIce.TorusLimit.AdaptedProfile n D)]
+  (ξ : SquareIce.TorusLimit.AdaptedProfile n D), SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum D ≤ ξ
+@SquareIce.TorusLimit.RaySpinkaM2.adaptedProfile_le_maximum : ∀ {n : ℕ} [inst : NeZero n]
+  (D : SquareIce.TorusLimit.AdaptedBoundaryData n) [inst_1 : Nonempty (SquareIce.TorusLimit.AdaptedProfile n D)]
+  (ξ : SquareIce.TorusLimit.AdaptedProfile n D), ξ ≤ SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMaximum D
+@SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum_le_maximum_of_nonnegativeOrder : ∀ {n : ℕ} [inst : NeZero n]
+  (D D' : SquareIce.TorusLimit.AdaptedBoundaryData n) [inst_1 : Nonempty (SquareIce.TorusLimit.AdaptedProfile n D)]
+  [inst_2 : Nonempty (SquareIce.TorusLimit.AdaptedProfile n D')],
+  SquareIce.TorusLimit.AdaptedBoundaryNonnegativeOrder D D' →
+    ↑(SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum D) ≤
+      ↑(SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMaximum D')
+'SquareIce.TorusLimit.RaySpinkaM2.absoluteAdaptedCondition_inf_of_nonnegativeOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.absoluteAdaptedCondition_sup_of_nonnegativeOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.adaptedProfile_le_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum_le_maximum_of_nonnegativeOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling : {Ω : Type u_1} →
+  [inst : Fintype Ω] →
+    [LE Ω] → SquareIce.TorusLimit.SupportedFiniteLaw Ω → SquareIce.TorusLimit.SupportedFiniteLaw Ω → Type u_1
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.weight : {Ω : Type u_1} →
+  [inst : Fintype Ω] →
+    [inst_1 : LE Ω] →
+      {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω} →
+        SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν → Ω × Ω → ℝ
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.nonneg : ∀ {Ω : Type u_1} [inst : Fintype Ω] [inst_1 : LE Ω]
+  {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω}
+  (self : SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν) (p : Ω × Ω), 0 ≤ self.weight p
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.sum_weight : ∀ {Ω : Type u_1} [inst : Fintype Ω]
+  [inst_1 : LE Ω] {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω}
+  (self : SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν), ∑ p, self.weight p = 1
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.fst_margin : ∀ {Ω : Type u_1} [inst : Fintype Ω]
+  [inst_1 : LE Ω] {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω}
+  (self : SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν) (x : Ω),
+  ∑ y, self.weight (x, y) = μ.weight x / ∑ z, μ.weight z
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.snd_margin : ∀ {Ω : Type u_1} [inst : Fintype Ω]
+  [inst_1 : LE Ω] {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω}
+  (self : SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν) (y : Ω),
+  ∑ x, self.weight (x, y) = ν.weight y / ∑ z, ν.weight z
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.ordered : ∀ {Ω : Type u_1} [inst : Fintype Ω]
+  [inst_1 : LE Ω] {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω}
+  (self : SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν) (p : Ω × Ω), self.weight p ≠ 0 → p.1 ≤ p.2
+@SquareIce.TorusLimit.RaySpinkaM2.exists_normalizedOrderedCoupling_of_coupledRun : ∀ {ι : Type u_1} {Ω : Type u_2}
+  [Fintype ι] [inst : Fintype Ω] [inst_1 : LE Ω] (μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω) [Nonempty μ.State]
+  [Nonempty ν.State] (outside : ι → Ω → Ω → Prop),
+  (∀ (v : ι) (x : Ω), outside v x x) →
+    ∀
+      (C :
+        (v : ι) →
+          (p : Ω × Ω) →
+            μ.SupportedPair ν p →
+              p.1 ≤ p.2 →
+                SquareIce.TorusLimit.LocalOrderedFiberCoupling μ.weight ν.weight (outside v) (outside v) p.1 p.2)
+      (schedule : ℕ → ι) (x : μ.State) (y : ν.State),
+      ↑x ≤ ↑y →
+        (∀ (z : Ω),
+            Filter.Tendsto
+              (fun n =>
+                SquareIce.TorusLimit.PositiveFiniteLaw.iterateUpdates μ.weight outside schedule
+                  (SquareIce.TorusLimit.PositiveFiniteLaw.pointMass ↑x) n z)
+              Filter.atTop (nhds (μ.weight z / ∑ w, μ.weight w))) →
+          (∀ (z : Ω),
+              Filter.Tendsto
+                (fun n =>
+                  SquareIce.TorusLimit.PositiveFiniteLaw.iterateUpdates ν.weight outside schedule
+                    (SquareIce.TorusLimit.PositiveFiniteLaw.pointMass ↑y) n z)
+                Filter.atTop (nhds (ν.weight z / ∑ w, ν.weight w))) →
+            Nonempty (SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν)
+@SquareIce.TorusLimit.RaySpinkaM2.tendsto_adaptedRaw_pointMass_vertexRoundRobin_apply : ∀ {n : ℕ} [inst : NeZero n]
+  (D : SquareIce.TorusLimit.AdaptedBoundaryData n) [Nonempty (SquareIce.TorusLimit.AdaptedProfile n D)]
+  (x : SquareIce.TorusLimit.AdaptedProfile n D) (z : SquareIce.TorusLimit.NonnegativeTorusHeight n),
+  Filter.Tendsto
+    (fun k =>
+      SquareIce.TorusLimit.PositiveFiniteLaw.iterateUpdates (SquareIce.TorusLimit.adaptedRawWeight D)
+        (fun v => SquareIce.TorusLimit.AdaptedSameOutside v) (SquareIce.TorusLimit.PositiveFiniteLaw.vertexRoundRobin n)
+        (SquareIce.TorusLimit.PositiveFiniteLaw.pointMass ↑x) k z)
+    Filter.atTop (nhds (SquareIce.TorusLimit.adaptedRawWeight D z / ∑ ξ, SquareIce.TorusLimit.adaptedRawWeight D ξ))
+@SquareIce.TorusLimit.RaySpinkaM2.adaptedRawNormalizedOrderedCoupling : {n : ℕ} →
+  [inst : NeZero n] →
+    (D D' : SquareIce.TorusLimit.AdaptedBoundaryData n) →
+      [Nonempty (SquareIce.TorusLimit.AdaptedProfile n D)] →
+        [Nonempty (SquareIce.TorusLimit.AdaptedProfile n D')] →
+          SquareIce.TorusLimit.AdaptedBoundaryNonnegativeOrder D D' →
+            SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling
+              (SquareIce.TorusLimit.adaptedRawSupportedFiniteLaw D)
+              (SquareIce.TorusLimit.adaptedRawSupportedFiniteLaw D')
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.normalized_sum_mul_le : ∀ {Ω : Type u_1} [inst : Fintype Ω]
+  [inst_1 : LE Ω] {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω}
+  (C : SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν) {F : Ω → ℝ},
+  (∀ {a b : Ω}, a ≤ b → F a ≤ F b) →
+    (∑ x, μ.weight x * F x) / ∑ z, μ.weight z ≤ (∑ y, ν.weight y * F y) / ∑ z, ν.weight z
+@SquareIce.TorusLimit.RaySpinkaM2.adaptedRaw_normalized_sum_mul_le_of_orderedCoupling : ∀ {n : ℕ} [inst : NeZero n]
+  (D D' : SquareIce.TorusLimit.AdaptedBoundaryData n) [Nonempty (SquareIce.TorusLimit.AdaptedProfile n D)]
+  [Nonempty (SquareIce.TorusLimit.AdaptedProfile n D')],
+  SquareIce.TorusLimit.AdaptedBoundaryNonnegativeOrder D D' →
+    ∀ {F : SquareIce.TorusLimit.NonnegativeTorusHeight n → ℝ},
+      (∀ {a b : SquareIce.TorusLimit.NonnegativeTorusHeight n}, a ≤ b → F a ≤ F b) →
+        (∑ ξ, SquareIce.TorusLimit.adaptedRawWeight D ξ * F ξ) / ∑ ξ, SquareIce.TorusLimit.adaptedRawWeight D ξ ≤
+          (∑ ξ, SquareIce.TorusLimit.adaptedRawWeight D' ξ * F ξ) / ∑ ξ, SquareIce.TorusLimit.adaptedRawWeight D' ξ
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.sum_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.fst_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.snd_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.exists_normalizedOrderedCoupling_of_coupledRun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.tendsto_adaptedRaw_pointMass_vertexRoundRobin_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.adaptedRawNormalizedOrderedCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.normalized_sum_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.adaptedRaw_normalized_sum_mul_le_of_orderedCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.toPMF : {Ω : Type u_1} →
+  [inst : Fintype Ω] →
+    [inst_1 : LE Ω] →
+      {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω} →
+        SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν → PMF (Ω × Ω)
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.toPMF_apply : ∀ {Ω : Type u_1} [inst : Fintype Ω]
+  [inst_1 : LE Ω] {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω}
+  (C : SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν) (p : Ω × Ω),
+  C.toPMF p = ENNReal.ofReal (C.weight p)
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.ordered_of_mem_support : ∀ {Ω : Type u_1} [inst : Fintype Ω]
+  [inst_1 : LE Ω] {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω}
+  (C : SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν) {p : Ω × Ω}, p ∈ C.toPMF.support → p.1 ≤ p.2
+@SquareIce.TorusLimit.RaySpinkaM2.adaptedRawNormalizedOrderedPMF : {n : ℕ} →
+  [inst : NeZero n] →
+    (D D' : SquareIce.TorusLimit.AdaptedBoundaryData n) →
+      [Nonempty (SquareIce.TorusLimit.AdaptedProfile n D)] →
+        [Nonempty (SquareIce.TorusLimit.AdaptedProfile n D')] →
+          SquareIce.TorusLimit.AdaptedBoundaryNonnegativeOrder D D' →
+            PMF (SquareIce.TorusLimit.NonnegativeTorusHeight n × SquareIce.TorusLimit.NonnegativeTorusHeight n)
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.toPMF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.toPMF_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.ordered_of_mem_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.adaptedRawNormalizedOrderedPMF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF : {Ω : Type u_1} →
+  [inst : Fintype Ω] → (μ : SquareIce.TorusLimit.SupportedFiniteLaw Ω) → [Nonempty μ.State] → PMF Ω
+@SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF_apply : ∀ {Ω : Type u_1} [inst : Fintype Ω]
+  (μ : SquareIce.TorusLimit.SupportedFiniteLaw Ω) [inst_1 : Nonempty μ.State] (x : Ω),
+  (SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF μ) x = ENNReal.ofReal (μ.weight x / ∑ z, μ.weight z)
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.map_fst : ∀ {Ω : Type u_1} [inst : Fintype Ω]
+  [inst_1 : LE Ω] {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω} [inst_2 : Nonempty μ.State]
+  (C : SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν),
+  PMF.map Prod.fst C.toPMF = SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF μ
+@SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.map_snd : ∀ {Ω : Type u_1} [inst : Fintype Ω]
+  [inst_1 : LE Ω] {μ ν : SquareIce.TorusLimit.SupportedFiniteLaw Ω} [inst_2 : Nonempty ν.State]
+  (C : SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling μ ν),
+  PMF.map Prod.snd C.toPMF = SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF ν
+'SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.map_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.map_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeData : SquareIce.TorusLimit.AdaptedBoundaryData 2
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeDataProfileNonempty : Nonempty
+  (SquareIce.TorusLimit.AdaptedProfile 2 SquareIce.TorusLimit.RaySpinkaM2.Client.freeData)
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeDataOrder : SquareIce.TorusLimit.AdaptedBoundaryNonnegativeOrder
+  SquareIce.TorusLimit.RaySpinkaM2.Client.freeData SquareIce.TorusLimit.RaySpinkaM2.Client.freeData
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling : SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling
+  (SquareIce.TorusLimit.adaptedRawSupportedFiniteLaw SquareIce.TorusLimit.RaySpinkaM2.Client.freeData)
+  (SquareIce.TorusLimit.adaptedRawSupportedFiniteLaw SquareIce.TorusLimit.RaySpinkaM2.Client.freeData)
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_sum_weight : ∑ p,
+    SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling.weight p =
+  1
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_ordered : ∀
+  (p : SquareIce.TorusLimit.NonnegativeTorusHeight 2 × SquareIce.TorusLimit.NonnegativeTorusHeight 2),
+  SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling.weight p ≠ 0 → p.1 ≤ p.2
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_fst_margin : ∀ (ξ : SquareIce.TorusLimit.NonnegativeTorusHeight 2),
+  ∑ η, SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling.weight (ξ, η) =
+    SquareIce.TorusLimit.adaptedRawWeight SquareIce.TorusLimit.RaySpinkaM2.Client.freeData ξ /
+      ∑ ζ, SquareIce.TorusLimit.adaptedRawWeight SquareIce.TorusLimit.RaySpinkaM2.Client.freeData ζ
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_snd_margin : ∀ (η : SquareIce.TorusLimit.NonnegativeTorusHeight 2),
+  ∑ ξ, SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling.weight (ξ, η) =
+    SquareIce.TorusLimit.adaptedRawWeight SquareIce.TorusLimit.RaySpinkaM2.Client.freeData η /
+      ∑ ζ, SquareIce.TorusLimit.adaptedRawWeight SquareIce.TorusLimit.RaySpinkaM2.Client.freeData ζ
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeData_minimum_le_maximum : ↑(SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum
+      SquareIce.TorusLimit.RaySpinkaM2.Client.freeData) ≤
+  ↑(SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMaximum SquareIce.TorusLimit.RaySpinkaM2.Client.freeData)
+@SquareIce.TorusLimit.RaySpinkaM2.Client.freeData_cbc : ∀ {F : SquareIce.TorusLimit.NonnegativeTorusHeight 2 → ℝ},
+  (∀ {a b : SquareIce.TorusLimit.NonnegativeTorusHeight 2}, a ≤ b → F a ≤ F b) →
+    (∑ ξ, SquareIce.TorusLimit.adaptedRawWeight SquareIce.TorusLimit.RaySpinkaM2.Client.freeData ξ * F ξ) /
+        ∑ ξ, SquareIce.TorusLimit.adaptedRawWeight SquareIce.TorusLimit.RaySpinkaM2.Client.freeData ξ ≤
+      (∑ ξ, SquareIce.TorusLimit.adaptedRawWeight SquareIce.TorusLimit.RaySpinkaM2.Client.freeData ξ * F ξ) /
+        ∑ ξ, SquareIce.TorusLimit.adaptedRawWeight SquareIce.TorusLimit.RaySpinkaM2.Client.freeData ξ
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeDataProfileNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeDataOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_sum_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_fst_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_snd_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeData_minimum_le_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeData_cbc' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_pmf_isProbability : MeasureTheory.IsProbabilityMeasure
+  SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling.toPMF.toMeasure
+@SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_pmf_ordered : ∀
+  {p : SquareIce.TorusLimit.NonnegativeTorusHeight 2 × SquareIce.TorusLimit.NonnegativeTorusHeight 2},
+  p ∈ SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling.toPMF.support → p.1 ≤ p.2
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_pmf_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_pmf_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_map_fst : PMF.map Prod.fst
+    SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling.toPMF =
+  SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF
+    (SquareIce.TorusLimit.adaptedRawSupportedFiniteLaw SquareIce.TorusLimit.RaySpinkaM2.Client.freeData)
+SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_map_snd : PMF.map Prod.snd
+    SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling.toPMF =
+  SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF
+    (SquareIce.TorusLimit.adaptedRawSupportedFiniteLaw SquareIce.TorusLimit.RaySpinkaM2.Client.freeData)
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_map_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_map_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -157,12 +157,12 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,089 Lean files** and all
-**750 registered audits**, with **3,663 unique integrated probes**,
-**15,873 permitted axiom groups** and **73 axiom-free declarations in the run**.
+The latest **completed global pipeline** checked **1,135 Lean files** and all
+**770 registered audits**, with **4,334 unique integrated probes**,
+**17,203 permitted axiom groups** and **153 axiom-free declarations in the run**.
 Declarations use only `propext`, `Classical.choice`, and `Quot.sound`. See
-`BUILD_1089_dependency_aware.log`, `verification/run-1089.log` and the
-machine-derived `verification/o1-native-followup-pass.json` for the measured
+`BUILD_1135_dependency_aware.log`, `verification/run-1135.log` and the
+machine-derived `verification/ray-spinka-assembly-pass.json` for the measured
 gate; this is not a proof of the full paper or of O1.
 
 Earlier ten accepted packages supplied the orthogonality and same-scale
@@ -179,6 +179,17 @@ decomposition, and an E3 default-integral obstruction with selected-field
 flip geometry. A final O1 package adds four modules, two audits and 30 public
 declarations for the uniform phase-tail/compatible-period retained-atom
 comparison and the exact dyadic-interval logarithmic transverse upper estimate.
+
+A separate [Ray–Spinka integration](RAY_SPINKA_REVIEW.md) adds 46 reviewed
+modules and 18 audits. It includes the source-faithful abstract Proposition
+2.2 assembly on the original visible-domain laws, a proved counterexample to
+the proposed arbitrary-domain planar curl bridge, conditional stopped-loss
+MGF/decrement machinery, and a finite-torus normalized ordered product PMF.
+The corrected finite-domain curl theorem has since been accepted separately;
+it follows in the next integration. Theorem 3.1, its corollaries, general
+planar FKG/RSW, genuine exploration, the intended-law identification, `qip`
+and `thm:main` remain open. Conditional reductions and bounded torus results
+are not promoted to those theorems.
 
 These remain bounded conditional results. Full $\mathcal V(\psi_{R,L})\le C(1+
 \log(L/R))$, general $2p$ band moments, genuine `qhcomp`, the large-period
@@ -294,14 +305,14 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 1089 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 1135 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **750** registered audit files passed, with **15,873** permitted axiom groups,
-**73 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_1089_dependency_aware.log` and
-`verification/run-1089.log`; exact machine counts are in
-`verification/o1-native-followup-pass.json`. The root has 1,018 aggregate imports,
-1,281 artifacts and 3,663 unique integrated probes. The verifier accepts
+All **770** registered audit files passed, with **17,203** permitted axiom groups,
+**153 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
+`Quot.sound`. The retained logs are `BUILD_1135_dependency_aware.log` and
+`verification/run-1135.log`; exact machine counts are in
+`verification/ray-spinka-assembly-pass.json`. The root has 1,064 aggregate imports,
+1,327 artifacts and 4,334 unique integrated probes. The verifier accepts
 `--jobs N`. Main probabilistic inputs remain undischarged. No from-empty-cache
 rebuild is claimed.
 
@@ -312,7 +323,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_1089_dependency_aware.log` and `verification/run-1089.log`.
+checks are `BUILD_1135_dependency_aware.log` and `verification/run-1135.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

@@ -1,0 +1,107 @@
+# Ray–Spinka proof and verification ledger (in development)
+
+Source: G. Ray and Y. Spinka, *Proper 3-colorings of $\mathbb Z^2$ are
+Bernoulli*, [arXiv:2004.00028v1](https://arxiv.org/abs/2004.00028v1). The
+coordinator downloaded that primary version and read both its full text and
+TeX source. The user's two Lean candidates were preserved unchanged under
+`attachments/`; compilation was done on repaired copies.
+
+This is a statement-level review record. **The whole Ray–Spinka theorem
+package is not proved.** “Reviewed” below
+means that the coordinator read the mathematical declarations and proof bodies
+and independently replayed the candidate, its client and a current-root
+aggregate. All public declarations in these independently checked packages used
+only `propext`, `Classical.choice` and `Quot.sound` (or fewer). There was no
+`sorry`, `admit`, `sorryAx`, custom axiom or `native_decide`. An axiom report alone
+is not source fidelity; each entry therefore also records the mathematical
+missing inputs.
+
+## Exact current mathematical status
+
+| Original result | Independently replayed fragment | What is still missing |
+|---|---|---|
+| Definition 2.1 | [`RaySpinkaLocalMixingLimitM7.lean`](../../SquareIce/Probability/RaySpinkaLocalMixingLimitM7.lean), namespace `SquareIce.RaySpinka.M7`, defines `FieldLaw`, `RateFunction`, exact asymmetric outside-independence and pointwise disagreement bounds for arbitrary family pairs. | The integrated `RaySpinkaVisibleRestriction` assembly below is now the common presentation. The deterministic `Fin 3` client is not a proper-colouring model. |
+| Proposition 2.2 | [`RaySpinkaLocalMixingLimitM7.lean`](../../SquareIce/Probability/RaySpinkaLocalMixingLimitM7.lean) proves the exact Definition 2.1 interfaces, marginal comparison, Cauchy cylinders and the common all-padding weak limit. [`RaySpinkaLimitCoupling.lean`](../../SquareIce/Probability/RaySpinkaLimitCoupling.lean) constructs both ordered weak-limit couplings and the limit–limit coupling. Their completed assembly [`RaySpinkaVisibleRestriction.lean`](../../SquareIce/Probability/RaySpinkaVisibleRestriction.lean) proves `raySpinka_proposition_2_2`: an actual full probability measure, all-padding convergence and exact local mixing of `range μ ∪ {fullFieldLaw π}` at the same rate. The original visible product types, exact marginals, first-exterior/whole-second independence and every $k\le n$ estimate are retained. | The abstract proposition is proved under its natural rate, local-mixing and domain-exhaustion hypotheses. **Theorem 3.1 is separate:** neither the proper-colouring family’s local mixing nor its probabilistic hypotheses are supplied by the nonconstant deterministic Dirac client. Proper-colouring support, the intended square-ice law and Bernoullicity are not consequences claimed here. |
+| Full-plane anchored dictionary in Section 3.1 | Already present in [`HeightColoring.lean`](../../SquareIce/HeightColoring.lean): `existsUnique_height_of_properColoring`, its zero-based specialization and `height_isProperColoring`. | **No new determinant-sized theorem is being reused as proof of the finite probability law, local mixing or Bernoullicity.** |
+| Finite alternating-boundary dictionary and uniform pushforward in Section 3.1 | [`FiniteAlternating.lean`](../../.ultramath/smwxfbq6y/m3/SquareIce/RaySpinka/FiniteAlternating.lean) proves `Height01 D ≃ Coloring (squareLatticeModel D 0 1)` for a finite *nonempty and nearest-neighbour connected* `D` whose complement is also nonempty and connected. It proves exact $0/1$ internal-boundary values, external anchor existence, parity (`height01_even_iff` and both directions), and<br>`uniformHeight01Law_map_mod_three` to the existing normalized `squareLatticeUniformLaw`, with exact reciprocal-cardinality point masses. | This part is complete with the source's alternating-boundary normalization. Its finite uniform measure is not a full-plane uniform law. Neither local mixing nor the general one-anchor planar case follows from it alone. |
+| General simply connected, one-anchor dictionary in Section 3.1 | [`RaySpinkaGeneralHeight.lean`](../../SquareIce/Probability/RaySpinkaGeneralHeight.lean) proves anchored uniqueness on connected domains, existence iff `ColorCurlFreeOn`, the anchored bijection iff all proper colour circulations vanish, source gradient orientation, plaquette identity, inclusion coherence and parity; **48 declarations**. [`RaySpinkaPuncturedCounterexample.lean`](../../SquareIce/Probability/RaySpinkaPuncturedCounterexample.lean) proves `requested_planar_bridge_is_false` for the literal arbitrary-$D$ assertion, using $D=\mathbb Z^2\setminus\{(0,0)\}$ and circulation $-6$. | Connectivity of both $D$ and $D^c$ is insufficient for infinite $D$. For **finite** $D$, the separately accepted `smwxjftsd/m1` supplies `colorCurlFreeOn_of_isFiniteSimplyConnected` with no extra hypotheses and has passed direct/current-root replay; its root integration follows this checkpoint. No arbitrary-domain assertion or full probabilistic Section 3 theorem is claimed. |
+| Corollary 4.2 | [`RaySpinkaCor42Geometry.lean`](../../.ultramath/smwxfbq6y/m8/SquareIce/Probability/RaySpinkaCor42Geometry.lean) proves vertical-shift covariance of genuine essential traces and the deterministic $20/26$ discrete intermediate-value result across any nearest-neighbour connecting path; **24 declarations**. [`RaySpinkaWalkHitting.lean`](../../.ultramath/smwxfbq6y/m4/RaySpinkaWalkHitting.lean) proves avoidance of $3\mathbb Z$ by an arbitrary-start fair sign walk has probability at most $2/2^n=2e^{-n\log2}$; **20 declarations**. | Absolute-height FKG/CBC and an actual ordered triple coupling; source $\times$-loops and planar nesting; Proposition 4.1/RSW and contained-loop lower tails; the independent fair essential signs and loop-count estimates; the separate $\pm26$ range on the bounded-oscillation branch and the final bounded oscillation probability bound. **The paper's `(4.1)` citation for the contained-count deficit is a typo: the required estimate is `(4.2)`.** |
+| Corollary 4.3 | [`RaySpinkaReturnWindow.lean`](../../.ultramath/smwxfbq6y/m2/RaySpinkaReturnWindow.lean) proves the parity-corrected short-window argument. [`RaySpinkaCor43ReturnGeometry.lean`](../../.ultramath/smwxfbq6y/m1/SquareIce/Probability/RaySpinkaCor43ReturnGeometry.lean) and [`RaySpinkaCor43SignReturn.lean`](../../.ultramath/smwxfbq6y/m1/SquareIce/Probability/RaySpinkaCor43SignReturn.lean) select the first inside zero-mod-6 loop and show that its integer height is zero under an actual essential-return event; **36 declarations**. [`RaySpinkaWalkHittingClient.lean`](../../.ultramath/smwxfbq6y/m4/RaySpinkaWalkHittingClient.lean) obtains the exact-zero event, not just a return, with probability $\ge1/(2\sqrt{N''})$ in the *fair sign-walk model*. | The actual essential-history conditional i.i.d. sign law; transport to varying $N,N'$; Proposition 4.1 and the event $N\ge2$, $N'\le C\log\Delta$ with probability $\ge1/2$ for sufficiently large $k$; and finally $K,c>0$ for $c/\sqrt{\log\Delta}$. These are not conditional reductions masquerading as the complete corollary. |
+| Equation (4.7) | The eight `RaySpinkaEquation47*M5.lean` modules in [`SquareIce/Probability`](../../SquareIce/Probability) prove the stopped/failure geometry, two-annulus conditional estimate, MGF iteration and `measureReal_stopped_failure_le_exp_of_annulus_estimates`, with $K=1+4Ce^c\lambda/(c/4-\lambda)$. Their 65-declaration direct/fresh replay passed. | This is a **bounded conditional decrement theorem**, not (4.7) itself. The two history-conditioned Corollary 4.2 annulus families, certified-loop conversion, genuine stopped exploration and its posterior domain–Markov laws, and final source-statistic/parameter instantiation remain open. RSW/Proposition 4.1 was not assumed. |
+| Finite-torus absolute-height comparison | [`AdaptedRawStationaryOrderedCoupling.lean`](../../SquareIce/TorusLimit/AdaptedRawStationaryOrderedCoupling.lean) constructs a normalized ordered product PMF by compactness of the actual coupled heat-bath trajectories. It proves exact raw margins, ordered support, and `adaptedRaw_normalized_sum_mul_le_of_orderedCoupling` using the explicit minimum/maximum initialization. The original $2^{k(\xi)}$ profile weight is retained. | This is a finite-torus `Bpos`/`Bsym` result, **not arbitrary planar Propositions 3.3–3.4**. General planar `Hom(D,B,\kappa)`, sign fibres, conditional exploration couplings and signed-height FKG remain open. |
+| Equation (4.8) and the $c/2$ two-step estimate | [`RaySpinkaHistoryTwoStepSuccess.lean`](../../.ultramath/smwxg75gx/m3/RaySpinkaHistoryTwoStepSuccess.lean) proves domination transfers exact zero height, exact history/posterior identities and the $c/2$ composition. It specializes the latter to `adaptiveExteriorSecondStage` and the complete adaptive two-stage independent coupling; **22 declarations** including the concrete posterior client. | Its two probability inputs remain genuine required work: controlled-loop mass $\ge1/2$ and universal second-step success mass $\ge c>0$ on every required charged history with the actual essential sign law. No universal $c$, threshold argument or waiting-time estimate was supplied by the bridge. |
+| Original coupling in Section 4.2 and Theorem 3.1 | Existing adaptive independence, common-interior fibres, finite return statistics and the bridge above remain useful bounded mechanisms. | Exact finite marginals, asymmetric exterior independence, genuine stopping/exploration, successful common-interior agreement and a **power-law** uniformly over all simply connected finite $D$ and all distinct $(i,j)$. Covariance decay, finite extension positivity and particular configurations are insufficient. |
+| Full-plane proper-colouring law and its transfer to square ice | [`FullPlaneColoringIdentificationM7.lean`](../../.ultramath/smwxg75gx/m7/SquareIce/TorusLimit/FullPlaneColoringIdentificationM7.lean), [`ShiftedColoringLawM7.lean`](../../.ultramath/smwxg75gx/m7/SquareIce/TorusLimit/ShiftedColoringLawM7.lean) and [`SquareIceNativeColoringTransferM7.lean`](../../.ultramath/smwxg75gx/m7/SquareIce/TorusLimit/SquareIceNativeColoringTransferM7.lean) give an exact measurable dictionary `Environment × ZMod 3 ≃ᵐ ProperColoring`, prove global colour-shift invariance forces a product with the uniform independent colour, transport the native gauge/translation covariance, and reduce balanced-law identification to fixed height-cylinder equality. **69 declarations**. The raw translation gauge correctly adds the translated vertex's height, rather than keeping a constant colour fibre. | Still needed are a supplied actual balanced limit and its stated interfaces, candidate Ray–Spinka colour-shift invariance, and the **actual anchored-cylinder comparison**. The global identification as Ray–Spinka's intended law is not complete. Nor are finite-volume Gibbs/local-mixing and native-observable mixing transfer supplied. |
+
+## Verification and integration status
+
+- The O1 board `smwxe7ebi` closed with four accepted bounded solutions. The
+  arbitrary-real moment theorem has no weakened dyadic carrier: under the
+  supplied radius/crossing/E3/E5 interfaces, all real $R,L$ with $1\le R$ and
+  every $p\ge1$ have $0\le\int|\mathrm{normalizedBandBetween}|^{2p}
+  \le C_p\,J(R,L)^p$. Its replay audited **60 declarations**. This remains
+  conditional because the global intended-law interfaces are not discharged.
+  It is not a proof of O1, `qip`, `thm:main` or `MainMomentStatement`.
+- Independent replays also checked: finite alternating correspondence,
+  short-window proof (5 declarations), sign-walk/client (20), general-height
+  algebra (48), Corollary 4.2 geometry (24), actual return geometry (36),
+  measure-limit half (47), ordered coupling extension (49), and two-step bridge
+  (22). Two abandoned downstream directions left bounded artifacts: their
+  full-plane dictionary/transport package (**69 declarations**) and
+  height-crossing/sign package ([`RaySpinkaHeightRSWMechanisms.lean`](../../.ultramath/smwxg75gx/m6/SquareIce/Probability/RaySpinkaHeightRSWMechanisms.lean),
+  **49 declarations**) were read and replayed
+  individually by the coordinator. The latter proves ordinary and diagonal
+  absolute-crossing bounds under zero-even finite uniform height, not RSW or
+  Proposition 4.1. Their direction abandonment/notification failures do not
+  count as solved directions and no full corollary completion is inferred.
+- The Proposition 2.2 board `smwxfbq6y` ended with eight accepted bounded
+  components; those fragments alone did not establish the original-family
+  conclusion. The subsequently reviewed complete assembly is recorded above.
+- A dependency-awareness defect in `scripts/build_square_ice.py` was confirmed:
+  the old mode compared only each module's own timestamp. The repaired script
+  records content fingerprints of the entire local dependency cluster and the
+  build configuration. A missing or malformed manifest forces recompilation.
+  [`tests/test_build_square_ice.py`](../../tests/test_build_square_ice.py)
+  passes all **four** tests, including a changed leaf forcing its dependents
+  to rebuild while an unrelated sibling remains cached.
+- The original Proposition 2.2 board `smwxfbq6y` ended with all eight bounded
+  directions accepted; `smwxifai4` then supplied two independently replayed
+  assemblies of the complete original-family conclusion. One is integrated;
+  the other remains an independent mathematical check, not duplicate code.
+- `smwxh6vu6` refuted the arbitrary-domain planar bridge. Its accepted
+  countermodel is integrated. The corrected finite-domain result from
+  `smwxjftsd/m1` has now also been accepted after full replay; its integration
+  is intentionally a separate follow-up to the 1,135-module gate below.
+- After the 1,089-module / 750-audit baseline gate passed, remote `5073bf0` was
+  merged without rewriting history. The resulting checkpoint `c154deb` preserved
+  the two remote height/colouring audits and was pushed after those two audits
+  compiled. Full next gate: **1,135 modules, 770 audits, 1,064 aggregate
+  imports**, with **17,203 permitted axiom groups**, **153 axiom-free
+  declarations**, and only standard axioms. The logs are
+  `BUILD_1135_dependency_aware.log` and `verification/run-1135.log`; the gate
+  elapsed 1,061 seconds and verified unchanged root inputs.
+- The new 46 modules and 18 standalone audits were preflighted separately,
+  including the complete merged audit. No existing mathematical source was
+  overwritten. This remains a dependency-aware incremental gate, not an
+  independent from-empty-cache rebuild or a release/proof-completion claim.
+
+## Primary mathematical inputs still needing proof or explicit external status
+
+1. **General absolute-height FKG/CBC and ordered coupling:** not only the
+   globally one-sign result or an expectation inequality without its Strassen
+   coupling.
+2. **Height RSW/Proposition 4.1:** the appropriate uniform-height crossing,
+   nesting and contained/intersecting essential-loop tails. DCHLRR's distinct
+   height model must not be silently replaced by finite torus bounds or
+   Bernoulli-percolation RSW.
+3. **Genuine essential exploration:** literal outermost-loop selector and
+   domain–Markov conditional environment, with fair independent increments,
+   not just nested loop data.
+4. **Uniform coupling estimates:** (4.7), (4.8), the genuine separated-region
+   coupling and Theorem 3.1.
+5. **Full-plane intended law and square-ice transfer:** identification through
+   the actual finite-volume/uniqueness characterization, not by choosing an
+   arbitrary translation-invariant or zero-slope-looking stationary law.
+
+These are open native mathematical obligations; none is imported as a Lean
+axiom or silently discharged by a conditional theorem.

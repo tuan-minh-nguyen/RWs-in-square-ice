@@ -1,0 +1,331 @@
+SquareIce.RaySpinka.VisibleRestriction.pad_eq_extendField.{u_1, u_2} {V : Type u_1} {A : Type u_2} [MeasurableSpace A]
+  (a₀ : A) (p : SquareIce.RaySpinka.M7.FieldLaw V A) :
+  SquareIce.RaySpinka.M7.FieldLaw.pad a₀ p = SquareIce.RaySpinka.LimitCoupling.extendField a₀ p.domain
+SquareIce.RaySpinka.VisibleRestriction.paddedLaw_eq_extendLaw.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [MeasurableSpace A] (a₀ : A) (p : SquareIce.RaySpinka.M7.FieldLaw V A) :
+  SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ p = SquareIce.RaySpinka.LimitCoupling.extendLaw a₀ p.domain p.law
+SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw.{u_1, u_2} {V : Type u_1} {A : Type u_2} [MeasurableSpace A]
+  (π : MeasureTheory.ProbabilityMeasure (V → A)) : SquareIce.RaySpinka.M7.FieldLaw V A
+SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw_domain.{u_1, u_2} {V : Type u_1} {A : Type u_2} [MeasurableSpace A]
+  (π : MeasureTheory.ProbabilityMeasure (V → A)) :
+  (SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw π).domain = Set.univ
+SquareIce.RaySpinka.VisibleRestriction.extendLaw_fullFieldLaw.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [MeasurableSpace A] (a₀ : A) (π : MeasureTheory.ProbabilityMeasure (V → A)) :
+  SquareIce.RaySpinka.LimitCoupling.extendLaw a₀ (SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw π).domain
+      (SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw π).law =
+    π
+SquareIce.RaySpinka.VisibleRestriction.paddedLaw_fullFieldLaw.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [MeasurableSpace A] (a₀ : A) (π : MeasureTheory.ProbabilityMeasure (V → A)) :
+  SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw π) = π
+SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw.{u_1, u_2} {V : Type u_1} {A : Type u_2} [MeasurableSpace A]
+  (D E : Set V) (Q : MeasureTheory.ProbabilityMeasure ((V → A) × (V → A))) :
+  MeasureTheory.ProbabilityMeasure ((↑D → A) × (↑E → A))
+SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_fst.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [MeasurableSpace A] (D E : Set V) (Q : MeasureTheory.ProbabilityMeasure ((V → A) × (V → A)))
+  (μ : MeasureTheory.ProbabilityMeasure (V → A)) (hfst : Q.map ⋯ = μ) :
+  (SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw D E Q).map ⋯ =
+    SquareIce.RaySpinka.LimitCoupling.restrictLaw D μ
+SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_snd.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [MeasurableSpace A] (D E : Set V) (Q : MeasureTheory.ProbabilityMeasure ((V → A) × (V → A)))
+  (ν : MeasureTheory.ProbabilityMeasure (V → A)) (hsnd : Q.map ⋯ = ν) :
+  (SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw D E Q).map ⋯ =
+    SquareIce.RaySpinka.LimitCoupling.restrictLaw E ν
+SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_independent.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [MeasurableSpace A] (D E C : Set V) (Q : MeasureTheory.ProbabilityMeasure ((V → A) × (V → A)))
+  (hind : ProbabilityTheory.IndepFun (fun ω s => ω.1 ↑s) Prod.snd ↑Q) :
+  ProbabilityTheory.IndepFun (fun q s => q.1 ⟨↑s, ⋯⟩) Prod.snd
+    ↑(SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw D E Q)
+SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_disagreementReal_of_mem.{u_1, u_2} {V : Type u_1}
+  {A : Type u_2} [Finite A] [TopologicalSpace A] [DiscreteTopology A] [MeasurableSpace A] [BorelSpace A] (D E : Set V)
+  (Q : MeasureTheory.ProbabilityMeasure ((V → A) × (V → A))) (v : V) (hvD : v ∈ D) (hvE : v ∈ E) :
+  (↑(SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw D E Q)).real
+      (SquareIce.RaySpinka.LimitCoupling.domainDisagreementAt D E v hvD hvE) =
+    (↑Q).real (SquareIce.RaySpinka.LimitCoupling.disagreementAt v)
+SquareIce.RaySpinka.VisibleRestriction.exists_visibleCoupling_of_exteriorCoupling.{u_1, u_2} {V : Type u_1}
+  {A : Type u_2} [Countable V] [Finite A] [TopologicalSpace A] [DiscreteTopology A] [MeasurableSpace A] [BorelSpace A]
+  (a₀ : A) (p q : SquareIce.RaySpinka.M7.FieldLaw V A) (C : Set V) (r : V → ℝ)
+  (c :
+    SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ p)
+      (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ q) p.domain C r) :
+  ∃ ν,
+    MeasureTheory.Measure.map Prod.fst ↑ν = ↑p.law ∧
+      MeasureTheory.Measure.map Prod.snd ↑ν = ↑q.law ∧
+        ProbabilityTheory.IndepFun (fun z s => z.1 ⟨↑s, ⋯⟩) Prod.snd ↑ν ∧
+          ∀ (v : V) (hvD : v ∈ p.domain) (hvE : v ∈ q.domain),
+            (↑ν).real (SquareIce.RaySpinka.LimitCoupling.domainDisagreementAt p.domain q.domain v hvD hvE) ≤ r v
+SquareIce.RaySpinka.VisibleRestriction.boxRate.{u_1} {V : Type u_1} (box : ℕ → Finset V) (ρ : ℕ → ℝ) (n : ℕ) (v : V) : ℝ
+SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_not_mem.{u_1} {V : Type u_1} {box : ℕ → Finset V}
+  (hbox : Monotone box) (ρ : ℕ → ℝ) {n : ℕ} {v : V} (hv : v ∉ box n) :
+  SquareIce.RaySpinka.VisibleRestriction.boxRate box ρ n v = 1
+SquareIce.RaySpinka.VisibleRestriction.boxRate_le_rate.{u_1} {V : Type u_1} {box : ℕ → Finset V} (_hbox : Monotone box)
+  {ρ : ℕ → ℝ} (hρ : SquareIce.RaySpinka.M7.RateFunction ρ) {n k : ℕ} (hk : k ≤ n) {v : V} (hv : v ∈ box k) :
+  SquareIce.RaySpinka.VisibleRestriction.boxRate box ρ n v ≤ ρ (n - k)
+SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_no_cover.{u_1} {V : Type u_1} {box : ℕ → Finset V} {ρ : ℕ → ℝ}
+  {n : ℕ} {v : V} (h : ¬∃ k ≤ n, v ∈ box k) : SquareIce.RaySpinka.VisibleRestriction.boxRate box ρ n v = 1
+SquareIce.RaySpinka.VisibleRestriction.exists_boxRate_eq_rate.{u_1} {V : Type u_1} {box : ℕ → Finset V} {ρ : ℕ → ℝ}
+  {n : ℕ} {v : V} (h : ∃ k ≤ n, v ∈ box k) :
+  ∃ k ≤ n, v ∈ box k ∧ SquareIce.RaySpinka.VisibleRestriction.boxRate box ρ n v = ρ (n - k)
+SquareIce.RaySpinka.VisibleRestriction.extendCouplingLaw_disagreementReal_le_one.{u_1, u_2} {V : Type u_1}
+  {A : Type u_2} [MeasurableSpace A] (a₀ : A) (D E : Set V) (Q : MeasureTheory.ProbabilityMeasure ((↑D → A) × (↑E → A)))
+  (v : V) :
+  (↑(SquareIce.RaySpinka.LimitCoupling.extendCouplingLaw a₀ D E Q)).real
+      (SquareIce.RaySpinka.LimitCoupling.disagreementAt v) ≤
+    1
+SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_visibleCoupling.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [Countable V] [Finite A] [TopologicalSpace A] [DiscreteTopology A] [MeasurableSpace A] [BorelSpace A] (a₀ : A)
+  (p q : SquareIce.RaySpinka.M7.FieldLaw V A) (C : Set V) (r : V → ℝ)
+  (ν : MeasureTheory.ProbabilityMeasure ((↑p.domain → A) × (↑q.domain → A)))
+  (hfst : MeasureTheory.Measure.map Prod.fst ↑ν = ↑p.law) (hsnd : MeasureTheory.Measure.map Prod.snd ↑ν = ↑q.law)
+  (hind : ProbabilityTheory.IndepFun (fun z s => z.1 ⟨↑s, ⋯⟩) Prod.snd ↑ν)
+  (hbound :
+    ∀ (v : V) (hvD : v ∈ p.domain) (hvE : v ∈ q.domain),
+      (↑ν).real (SquareIce.RaySpinka.LimitCoupling.domainDisagreementAt p.domain q.domain v hvD hvE) ≤ r v)
+  (hlarge : ∀ (v : V), v ∉ p.domain ∨ v ∉ q.domain → 1 ≤ r v) :
+  SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ p)
+    (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ q) p.domain C r
+SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_locallyMixing_visibleCoupling.{u_1, u_2} {V : Type u_1}
+  {A : Type u_2} [Countable V] [Finite A] [TopologicalSpace A] [DiscreteTopology A] [MeasurableSpace A] [BorelSpace A]
+  {box : ℕ → Finset V} {hbox : Monotone box} {ρ : ℕ → ℝ} {n : ℕ} (a₀ : A) (p q : SquareIce.RaySpinka.M7.FieldLaw V A)
+  (hp : ↑(box n) ⊆ p.domain) (hq : ↑(box n) ⊆ q.domain)
+  (ν : MeasureTheory.ProbabilityMeasure ((↑p.domain → A) × (↑q.domain → A)))
+  (hfst : MeasureTheory.Measure.map Prod.fst ↑ν = ↑p.law) (hsnd : MeasureTheory.Measure.map Prod.snd ↑ν = ↑q.law)
+  (hind : ProbabilityTheory.IndepFun (fun z => p.outsideRestriction (box n) z.1) Prod.snd ↑ν)
+  (hne : ∀ (k : ℕ) (hk : k ≤ n) (v : V) (hv : v ∈ box k), (↑ν).real {z | z.1 ⟨v, ⋯⟩ ≠ z.2 ⟨v, ⋯⟩} ≤ ρ (n - k)) :
+  SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ p)
+    (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ q) p.domain (↑(box n))
+    (SquareIce.RaySpinka.VisibleRestriction.boxRate box ρ n)
+SquareIce.RaySpinka.VisibleRestriction.exists_locallyMixingCoupling_of_exteriorCoupling.{u_1, u_2} {V : Type u_1}
+  {A : Type u_2} [Countable V] [Finite A] [TopologicalSpace A] [DiscreteTopology A] [MeasurableSpace A] [BorelSpace A]
+  {box : ℕ → Finset V} {hbox : Monotone box} {ρ : ℕ → ℝ} {n : ℕ} (a₀ : A) (p q : SquareIce.RaySpinka.M7.FieldLaw V A)
+  (hp : ↑(box n) ⊆ p.domain) (hq : ↑(box n) ⊆ q.domain) (r : V → ℝ)
+  (c :
+    SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ p)
+      (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ q) p.domain (↑(box n)) r)
+  (hr : ∀ k ≤ n, ∀ v ∈ box k, r v ≤ ρ (n - k)) :
+  ∃ ν,
+    MeasureTheory.Measure.map Prod.fst ↑ν = ↑p.law ∧
+      MeasureTheory.Measure.map Prod.snd ↑ν = ↑q.law ∧
+        ProbabilityTheory.IndepFun (fun z => p.outsideRestriction (box n) z.1) Prod.snd ↑ν ∧
+          ∀ (k : ℕ) (hk : k ≤ n) (v : V) (hv : v ∈ box k), (↑ν).real {z | z.1 ⟨v, ⋯⟩ ≠ z.2 ⟨v, ⋯⟩} ≤ ρ (n - k)
+SquareIce.RaySpinka.VisibleRestriction.normalizeAt.{u_1, u_2} {V : Type u_1} {A : Type u_2} [MeasurableSpace A]
+  (box : ℕ → Finset V) (n : ℕ) (μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A) (N i : ℕ) :
+  SquareIce.RaySpinka.M7.FieldLaw V A
+SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_valid.{u_1, u_2} {V : Type u_1} {A : Type u_2} [MeasurableSpace A]
+  {box : ℕ → Finset V} {n : ℕ} {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} {N i : ℕ} (hi : ↑(box n) ⊆ (μ i).domain) :
+  SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N i = μ i
+SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_invalid.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [MeasurableSpace A] {box : ℕ → Finset V} {n : ℕ} {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} {N i : ℕ}
+  (hi : ¬↑(box n) ⊆ (μ i).domain) : SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N i = μ N
+SquareIce.RaySpinka.VisibleRestriction.eventually_box_domain.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [MeasurableSpace A] {box : ℕ → Finset V} {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} {n : ℕ}
+  (hD : ∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) : ∀ᶠ (i : ℕ) in Filter.atTop, ↑(box n) ⊆ (μ i).domain
+SquareIce.RaySpinka.VisibleRestriction.exists_valid_index.{u_1, u_2} {V : Type u_1} {A : Type u_2} [MeasurableSpace A]
+  {box : ℕ → Finset V} {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} {n : ℕ}
+  (hD : ∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) : ∃ i, ↑(box n) ⊆ (μ i).domain
+SquareIce.RaySpinka.VisibleRestriction.normalizeAt_domain.{u_1, u_2} {V : Type u_1} {A : Type u_2} [MeasurableSpace A]
+  {box : ℕ → Finset V} {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} {n N i : ℕ} (hN : ↑(box n) ⊆ (μ N).domain) :
+  ↑(box n) ⊆ (SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N i).domain
+SquareIce.RaySpinka.VisibleRestriction.eventually_normalizeAt_eq.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [MeasurableSpace A] {box : ℕ → Finset V} {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} {n N : ℕ}
+  (hD : ∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) :
+  (fun i => SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N i) =ᶠ[Filter.atTop] μ
+SquareIce.RaySpinka.VisibleRestriction.tendsto_paddedLaw_normalizeAt.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [Countable V] [Finite A] [TopologicalSpace A] [DiscreteTopology A] [MeasurableSpace A] [BorelSpace A]
+  {box : ℕ → Finset V} {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} {n N : ℕ} {a₀ : A}
+  {π : MeasureTheory.ProbabilityMeasure (V → A)} (hD : ∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain)
+  (hπ : Filter.Tendsto (fun i => SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) Filter.atTop (nhds π)) :
+  Filter.Tendsto
+    (fun i =>
+      SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N i))
+    Filter.atTop (nhds π)
+SquareIce.RaySpinka.VisibleRestriction.normalizeAt_exhausts.{u_1, u_2} {V : Type u_1} {A : Type u_2} [MeasurableSpace A]
+  {box : ℕ → Finset V} {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} {n N : ℕ}
+  (hD : ∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) (v : V) :
+  ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N i).domain
+SquareIce.RaySpinka.VisibleRestriction.normalizeAt_mem_range.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [MeasurableSpace A] {box : ℕ → Finset V} {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} {n N i : ℕ} :
+  SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N i ∈ Set.range μ
+SquareIce.RaySpinka.VisibleRestriction.normalizedSourceCoupling.{u_1, u_2} {V : Type u_1} {A : Type u_2} [Countable V]
+  [Finite A] [TopologicalSpace A] [DiscreteTopology A] [MeasurableSpace A] [BorelSpace A] {box : ℕ → Finset V}
+  {hbox : Monotone box} {ρ : ℕ → ℝ} {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} {n N : ℕ} (hn : 1 ≤ n)
+  (hLM : SquareIce.RaySpinka.M7.LocallyMixing box hbox (Set.range μ) ρ) (hN : ↑(box n) ⊆ (μ N).domain) (a₀ : A)
+  (i j : ℕ) :
+  SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling
+    (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N i))
+    (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N j))
+    (SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N i).domain (↑(box n))
+    (SquareIce.RaySpinka.VisibleRestriction.boxRate box ρ n)
+SquareIce.RaySpinka.VisibleRestriction.nonempty_orderedLimitCouplings_normalizeAt.{u_1, u_2} {V : Type u_1}
+  {A : Type u_2} [Countable V] [Finite A] [TopologicalSpace A] [DiscreteTopology A] [MeasurableSpace A] [BorelSpace A]
+  {box : ℕ → Finset V} {hbox : Monotone box} {ρ : ℕ → ℝ} {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} {n N : ℕ}
+  (hn : 1 ≤ n) (hLM : SquareIce.RaySpinka.M7.LocallyMixing box hbox (Set.range μ) ρ)
+  (hD : ∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) (hN : ↑(box n) ⊆ (μ N).domain) (a₀ : A)
+  {π : MeasureTheory.ProbabilityMeasure (V → A)}
+  (hπ : Filter.Tendsto (fun i => SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) Filter.atTop (nhds π)) :
+  Nonempty
+    (SquareIce.RaySpinka.LimitCoupling.OrderedLimitCouplings
+      (fun i =>
+        SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N i))
+      π (fun i => (SquareIce.RaySpinka.VisibleRestriction.normalizeAt box n μ N i).domain) (↑(box n))
+      (SquareIce.RaySpinka.VisibleRestriction.boxRate box ρ n))
+SquareIce.RaySpinka.VisibleRestriction.locallyMixing_range_union_fullFieldLaw.{u_1, u_2} {V : Type u_1} {A : Type u_2}
+  [Countable V] [Finite A] [TopologicalSpace A] [DiscreteTopology A] [MeasurableSpace A] [BorelSpace A]
+  {box : ℕ → Finset V} {hbox : Monotone box} {ρ : ℕ → ℝ} (hρ : SquareIce.RaySpinka.M7.RateFunction ρ)
+  {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} (hLM : SquareIce.RaySpinka.M7.LocallyMixing box hbox (Set.range μ) ρ)
+  (hD : ∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) (a₀ : A) {π : MeasureTheory.ProbabilityMeasure (V → A)}
+  (hπ : Filter.Tendsto (fun i => SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) Filter.atTop (nhds π)) :
+  SquareIce.RaySpinka.M7.LocallyMixing box hbox (Set.range μ ∪ {SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw π})
+    ρ
+SquareIce.RaySpinka.VisibleRestriction.exists_probabilityMeasure_tendsto_all_padding_and_locallyMixing.{u_1, u_2}
+  {V : Type u_1} {A : Type u_2} [Countable V] [Finite A] [Nonempty A] [TopologicalSpace A] [DiscreteTopology A]
+  [MeasurableSpace A] [BorelSpace A] {box : ℕ → Finset V} {hbox : Monotone box} {ρ : ℕ → ℝ}
+  (hρ : SquareIce.RaySpinka.M7.RateFunction ρ) (hcover : ∀ (v : V), ∃ k, v ∈ box k)
+  (μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A) (hLM : SquareIce.RaySpinka.M7.LocallyMixing box hbox (Set.range μ) ρ)
+  (hD : ∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) :
+  ∃ π,
+    (∀ (a₀ : A), Filter.Tendsto (fun i => SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) Filter.atTop (nhds π)) ∧
+      SquareIce.RaySpinka.M7.LocallyMixing box hbox
+        (Set.range μ ∪ {SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw π}) ρ
+SquareIce.RaySpinka.VisibleRestriction.raySpinka_proposition_2_2.{u_2} {A : Type u_2} [Finite A] [Nonempty A]
+  [TopologicalSpace A] [DiscreteTopology A] [MeasurableSpace A] [BorelSpace A] {d : ℕ} {ρ : ℕ → ℝ}
+  (hρ : SquareIce.RaySpinka.M7.RateFunction ρ) (μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw (Fin d → ℤ) A)
+  (hLM : SquareIce.RaySpinka.M7.LocallyMixing (SquareIce.RaySpinka.M7.integerBox d) ⋯ (Set.range μ) ρ)
+  (hD : ∀ (v : Fin d → ℤ), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) :
+  ∃ π,
+    (∀ (a₀ : A), Filter.Tendsto (fun i => SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) Filter.atTop (nhds π)) ∧
+      SquareIce.RaySpinka.M7.LocallyMixing (SquareIce.RaySpinka.M7.integerBox d) ⋯
+        (Set.range μ ∪ {SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw π}) ρ
+SquareIce.RaySpinka.VisibleRestriction.Client.walkColour (x : Fin 2 → ℤ) : Fin 3
+SquareIce.RaySpinka.VisibleRestriction.Client.walkColour_nonconstant :
+  (SquareIce.RaySpinka.VisibleRestriction.Client.walkColour fun x => 0) ≠
+    SquareIce.RaySpinka.VisibleRestriction.Client.walkColour fun x => 1
+SquareIce.RaySpinka.VisibleRestriction.Client.walkField (i : ℕ) : SquareIce.RaySpinka.M7.FieldLaw (Fin 2 → ℤ) (Fin 3)
+SquareIce.RaySpinka.VisibleRestriction.Client.walkVisible (i : ℕ) :
+  ↑(SquareIce.RaySpinka.VisibleRestriction.Client.walkField i).domain → Fin 3
+SquareIce.RaySpinka.VisibleRestriction.Client.walkField_law (i : ℕ) :
+  (SquareIce.RaySpinka.VisibleRestriction.Client.walkField i).law =
+    MeasureTheory.diracProba (SquareIce.RaySpinka.VisibleRestriction.Client.walkVisible i)
+SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate : ℕ → ℝ
+SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate_rateFunction :
+  SquareIce.RaySpinka.M7.RateFunction SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate
+SquareIce.RaySpinka.VisibleRestriction.Client.walkField_locallyMixing :
+  SquareIce.RaySpinka.M7.LocallyMixing (SquareIce.RaySpinka.M7.integerBox 2) ⋯
+    (Set.range SquareIce.RaySpinka.VisibleRestriction.Client.walkField)
+    SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate
+SquareIce.RaySpinka.VisibleRestriction.Client.walkField_exhausts (v : Fin 2 → ℤ) :
+  ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (SquareIce.RaySpinka.VisibleRestriction.Client.walkField i).domain
+SquareIce.RaySpinka.VisibleRestriction.Client.deterministic_threeColour_client :
+  ∃ π,
+    (∀ (a₀ : Fin 3),
+        Filter.Tendsto
+          (fun i =>
+            SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (SquareIce.RaySpinka.VisibleRestriction.Client.walkField i))
+          Filter.atTop (nhds π)) ∧
+      SquareIce.RaySpinka.M7.LocallyMixing (SquareIce.RaySpinka.M7.integerBox 2) ⋯
+        (Set.range SquareIce.RaySpinka.VisibleRestriction.Client.walkField ∪
+          {SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw π})
+        SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate
+'SquareIce.RaySpinka.VisibleRestriction.pad_eq_extendField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.paddedLaw_eq_extendLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.extendLaw_fullFieldLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.paddedLaw_fullFieldLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_disagreementReal_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.exists_visibleCoupling_of_exteriorCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.boxRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.boxRate_le_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_no_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.exists_boxRate_eq_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.extendCouplingLaw_disagreementReal_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_visibleCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_locallyMixing_visibleCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.exists_locallyMixingCoupling_of_exteriorCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.normalizeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_invalid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.eventually_box_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.exists_valid_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.normalizeAt_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.eventually_normalizeAt_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.tendsto_paddedLaw_normalizeAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.normalizeAt_exhausts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.normalizeAt_mem_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.normalizedSourceCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.nonempty_orderedLimitCouplings_normalizeAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.locallyMixing_range_union_fullFieldLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.exists_probabilityMeasure_tendsto_all_padding_and_locallyMixing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.raySpinka_proposition_2_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.Client.walkColour' depends on axioms: [propext]
+'SquareIce.RaySpinka.VisibleRestriction.Client.walkColour_nonconstant' depends on axioms: [propext, Classical.choice]
+'SquareIce.RaySpinka.VisibleRestriction.Client.walkField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.Client.walkVisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.Client.walkField_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate_rateFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.Client.walkField_locallyMixing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.Client.walkField_exhausts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.RaySpinka.VisibleRestriction.Client.deterministic_threeColour_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

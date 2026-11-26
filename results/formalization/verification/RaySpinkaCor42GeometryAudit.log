@@ -1,0 +1,174 @@
+@SquareIce.RaySpinka.Cor42Geometry.exists_six_multiple_of_twenty_gap : ∀ {H₀ H₁ x y : ℤ},
+  26 ≤ |H₁ - H₀| → H₀ ≤ x → x ≤ H₀ + 20 → H₁ ≤ y → y ≤ H₁ + 20 → ∃ q, q % 6 = 0 ∧ (x ≤ q ∧ q ≤ y ∨ y ≤ q ∧ q ≤ x)
+'SquareIce.RaySpinka.Cor42Geometry.exists_six_multiple_of_twenty_gap' depends on axioms: [propext, Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.exists_on_path_of_between : ∀ {h : ℤ × ℤ → ℤ},
+  SquareIce.IsHeight h →
+    ∀ {γ : List (ℤ × ℤ)},
+      List.IsChain SquareIce.ColoringAdjacent γ →
+        ∀ (hne : γ ≠ []) {m : ℤ},
+          h (γ.head hne) ≤ m ∧ m ≤ h (γ.getLast hne) ∨ h (γ.getLast hne) ≤ m ∧ m ≤ h (γ.head hne) → ∃ z ∈ γ, h z = m
+'SquareIce.RaySpinka.Cor42Geometry.exists_on_path_of_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift : ℤ → (ℤ × ℤ → ℤ) → ℤ × ℤ → ℤ
+'SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift' does not depend on any axioms
+SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich : (ℤ × ℤ → ℤ) → (ℤ × ℤ → ℤ) → (ℤ × ℤ → ℤ) → Prop
+'SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich' does not depend on any axioms
+@SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_upper : ∀ {lower middle upper : ℤ × ℤ → ℤ},
+  SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich lower middle upper →
+    ∀ (z : ℤ × ℤ), lower z ≤ middle z ∧ middle z ≤ upper z
+'SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_upper' does not depend on any axioms
+@SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_lower_add_twenty : ∀
+  {lower middle upper : ℤ × ℤ → ℤ},
+  SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich lower middle upper →
+    ∀ (z : ℤ × ℤ), lower z ≤ middle z ∧ middle z ≤ lower z + 20
+'SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_lower_add_twenty' does not depend on any axioms
+@SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} →
+    SquareIce.RaySpinka.EssentialLoopDatum h v →
+      (a : ℤ) → SquareIce.RaySpinka.EssentialLoopDatum (SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift a h) v
+'SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_enclosed : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  (parent : SquareIce.RaySpinka.EssentialLoopDatum h v) (a : ℤ),
+  (SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum parent a).certificate.enclosed =
+    parent.certificate.enclosed
+'SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_enclosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_circuit : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  (parent : SquareIce.RaySpinka.EssentialLoopDatum h v) (a : ℤ),
+  (SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum parent a).certificate.circuit = parent.certificate.circuit
+'SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_circuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_height : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  (parent : SquareIce.RaySpinka.EssentialLoopDatum h v) (a : ℤ),
+  (SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum parent a).height = parent.height + 2 * a
+'SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.circuitHeight_verticalHeightShift : ∀ {v : ℤ × ℤ}
+  (γ : SquareIce.RaySpinka.LoopGeometry v) (h : ℤ × ℤ → ℤ) (a : ℤ),
+  γ.circuitHeight (SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift a h) = γ.circuitHeight h + 2 * a
+'SquareIce.RaySpinka.Cor42Geometry.circuitHeight_verticalHeightShift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift : ∀ {v : ℤ × ℤ} {h h' : ℤ × ℤ → ℤ}
+  {γ : SquareIce.RaySpinka.LoopGeometry v} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v}
+  {parent' : SquareIce.RaySpinka.EssentialLoopDatum h' v} {a : ℤ},
+  (∀ (z : ℤ × ℤ), h' z = SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift a h z) →
+    parent'.certificate.enclosed = parent.certificate.enclosed →
+      parent'.height = parent.height + 2 * a →
+        SquareIce.RaySpinka.EssentialChildGeometry γ parent → SquareIce.RaySpinka.EssentialChildGeometry γ parent'
+'SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift_iff : ∀ {v : ℤ × ℤ} {h h' : ℤ × ℤ → ℤ}
+  {γ : SquareIce.RaySpinka.LoopGeometry v} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v}
+  {parent' : SquareIce.RaySpinka.EssentialLoopDatum h' v} {a : ℤ},
+  (∀ (z : ℤ × ℤ), h' z = SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift a h z) →
+    parent'.certificate.enclosed = parent.certificate.enclosed →
+      parent'.height = parent.height + 2 * a →
+        (SquareIce.RaySpinka.EssentialChildGeometry γ parent' ↔ SquareIce.RaySpinka.EssentialChildGeometry γ parent)
+'SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.outermostEssentialGeometry?_verticalShift : ∀ {v : ℤ × ℤ} {h h' : ℤ × ℤ → ℤ}
+  {G : Finset (SquareIce.RaySpinka.LoopGeometry v)} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v}
+  {parent' : SquareIce.RaySpinka.EssentialLoopDatum h' v} {a : ℤ},
+  (∀ (z : ℤ × ℤ), h' z = SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift a h z) →
+    parent'.certificate.enclosed = parent.certificate.enclosed →
+      parent'.height = parent.height + 2 * a →
+        SquareIce.RaySpinka.outermostEssentialGeometry? G parent' =
+          SquareIce.RaySpinka.outermostEssentialGeometry? G parent
+'SquareIce.RaySpinka.Cor42Geometry.outermostEssentialGeometry?_verticalShift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.genuineOutermostEssentialGeometry?_verticalShift : ∀ {v : ℤ × ℤ} {h h' : ℤ × ℤ → ℤ}
+  {parent : SquareIce.RaySpinka.EssentialLoopDatum h v} {parent' : SquareIce.RaySpinka.EssentialLoopDatum h' v} {a : ℤ},
+  (∀ (z : ℤ × ℤ), h' z = SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift a h z) →
+    parent'.certificate.enclosed = parent.certificate.enclosed →
+      parent'.height = parent.height + 2 * a →
+        SquareIce.RaySpinka.genuineOutermostEssentialGeometry? parent' =
+          SquareIce.RaySpinka.genuineOutermostEssentialGeometry? parent
+'SquareIce.RaySpinka.Cor42Geometry.genuineOutermostEssentialGeometry?_verticalShift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_covariance : ∀ {v : ℤ × ℤ} {h h' : ℤ × ℤ → ℤ}
+  {parent : SquareIce.RaySpinka.EssentialLoopDatum h v} {parent' : SquareIce.RaySpinka.EssentialLoopDatum h' v} {a : ℤ},
+  (∀ (z : ℤ × ℤ), h' z = SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift a h z) →
+    parent'.certificate.enclosed = parent.certificate.enclosed →
+      parent'.height = parent.height + 2 * a →
+        ∀ (fuel : ℕ),
+          List.map (fun δ => (δ.certificate.circuit, δ.certificate.enclosed, δ.height))
+              (SquareIce.RaySpinka.genuineEssentialTrace fuel parent') =
+            List.map (fun δ => (δ.certificate.circuit, δ.certificate.enclosed, δ.height + 2 * a))
+              (SquareIce.RaySpinka.genuineEssentialTrace fuel parent)
+'SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  (parent : SquareIce.RaySpinka.EssentialLoopDatum h v) (a : ℤ) (fuel : ℕ),
+  List.map (fun δ => (δ.certificate.circuit, δ.certificate.enclosed, δ.height))
+      (SquareIce.RaySpinka.genuineEssentialTrace fuel
+        (SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum parent a)) =
+    List.map (fun δ => (δ.certificate.circuit, δ.certificate.enclosed, δ.height + 2 * a))
+      (SquareIce.RaySpinka.genuineEssentialTrace fuel parent)
+'SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.genuineDomainTrace_verticalShift : ∀ {v : ℤ × ℤ} {h h' : ℤ × ℤ → ℤ}
+  {parent : SquareIce.RaySpinka.EssentialLoopDatum h v} {parent' : SquareIce.RaySpinka.EssentialLoopDatum h' v} {a : ℤ},
+  (∀ (z : ℤ × ℤ), h' z = SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift a h z) →
+    parent'.certificate.enclosed = parent.certificate.enclosed →
+      parent'.height = parent.height + 2 * a →
+        ∀ (fuel : ℕ),
+          SquareIce.RaySpinka.genuineDomainTrace fuel parent' = SquareIce.RaySpinka.genuineDomainTrace fuel parent
+'SquareIce.RaySpinka.Cor42Geometry.genuineDomainTrace_verticalShift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_heights : ∀ {v : ℤ × ℤ} {h h' : ℤ × ℤ → ℤ}
+  {parent : SquareIce.RaySpinka.EssentialLoopDatum h v} {parent' : SquareIce.RaySpinka.EssentialLoopDatum h' v} {a : ℤ},
+  (∀ (z : ℤ × ℤ), h' z = SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift a h z) →
+    parent'.certificate.enclosed = parent.certificate.enclosed →
+      parent'.height = parent.height + 2 * a →
+        ∀ (fuel : ℕ),
+          List.map (fun δ => δ.height) (SquareIce.RaySpinka.genuineEssentialTrace fuel parent') =
+            List.map (fun δ => δ.height + 2 * a) (SquareIce.RaySpinka.genuineEssentialTrace fuel parent)
+'SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_heights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.Cor42Geometry.exists_modSix_on_path_between_essential_circuits : ∀ {v : ℤ × ℤ}
+  {lower middle upper : ℤ × ℤ → ℤ},
+  SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich lower middle upper →
+    SquareIce.IsHeight middle →
+      ∀ (outer inner : SquareIce.RaySpinka.EssentialLoopDatum lower v) {γ : List (ℤ × ℤ)},
+        List.IsChain SquareIce.ColoringAdjacent γ →
+          ∀ (hne : γ ≠ []),
+            γ.head hne ∈ outer.certificate.circuit →
+              γ.getLast hne ∈ inner.certificate.circuit → 26 ≤ |inner.height - outer.height| → ∃ z ∈ γ, middle z % 6 = 0
+'SquareIce.RaySpinka.Cor42Geometry.exists_modSix_on_path_between_essential_circuits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.Cor42Geometry.Client.twentyGapClient_unique_24 : ∃! q,
+  q % 6 = 0 ∧ (20 ≤ q ∧ q ≤ 26 ∨ 26 ≤ q ∧ q ≤ 20)
+'SquareIce.RaySpinka.Cor42Geometry.Client.twentyGapClient_unique_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.Cor42Geometry.Client.clientPath : List (ℤ × ℤ)
+'SquareIce.RaySpinka.Cor42Geometry.Client.clientPath' does not depend on any axioms
+SquareIce.RaySpinka.Cor42Geometry.Client.pathClient_unique_level_two : ∃! z,
+  z ∈ SquareIce.RaySpinka.Cor42Geometry.Client.clientPath ∧
+    SquareIce.RaySpinka.Cor42Geometry.Client.diagonalClientHeight✝ z = 2
+'SquareIce.RaySpinka.Cor42Geometry.Client.pathClient_unique_level_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.Cor42Geometry.Client.positiveSecond_shifted_trace_length_two : ∀ (a : ℤ),
+  (List.map (fun δ => (δ.certificate.circuit, δ.certificate.enclosed, δ.height))
+        (SquareIce.RaySpinka.genuineEssentialTrace 2
+          (SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum
+            (SquareIce.RaySpinka.positiveSecondParentOf SquareIce.RaySpinka.positiveSecondVariantHeight
+              SquareIce.RaySpinka.positiveSecondVariantHeight_agrees)
+            a))).length =
+    2
+'SquareIce.RaySpinka.Cor42Geometry.Client.positiveSecond_shifted_trace_length_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

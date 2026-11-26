@@ -1,0 +1,50 @@
+import SquareIce.Probability.RaySpinkaCor42GeometryClient
+
+#check @SquareIce.RaySpinka.Cor42Geometry.exists_six_multiple_of_twenty_gap
+#print axioms SquareIce.RaySpinka.Cor42Geometry.exists_six_multiple_of_twenty_gap
+#check @SquareIce.RaySpinka.Cor42Geometry.exists_on_path_of_between
+#print axioms SquareIce.RaySpinka.Cor42Geometry.exists_on_path_of_between
+#check @SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift
+#check @SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich
+#print axioms SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich
+#check @SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_upper
+#print axioms SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_upper
+#check @SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_lower_add_twenty
+#print axioms SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_lower_add_twenty
+#check @SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum
+#print axioms SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum
+#check @SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_enclosed
+#print axioms SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_enclosed
+#check @SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_circuit
+#print axioms SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_circuit
+#check @SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_height
+#print axioms SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_height
+#check @SquareIce.RaySpinka.Cor42Geometry.circuitHeight_verticalHeightShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.circuitHeight_verticalHeightShift
+#check @SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift
+#check @SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift_iff
+#print axioms SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift_iff
+#check @SquareIce.RaySpinka.Cor42Geometry.outermostEssentialGeometry?_verticalShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.outermostEssentialGeometry?_verticalShift
+#check @SquareIce.RaySpinka.Cor42Geometry.genuineOutermostEssentialGeometry?_verticalShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.genuineOutermostEssentialGeometry?_verticalShift
+#check @SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_covariance
+#print axioms SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_covariance
+#check @SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift
+#check @SquareIce.RaySpinka.Cor42Geometry.genuineDomainTrace_verticalShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.genuineDomainTrace_verticalShift
+#check @SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_heights
+#print axioms SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_heights
+#check @SquareIce.RaySpinka.Cor42Geometry.exists_modSix_on_path_between_essential_circuits
+#print axioms SquareIce.RaySpinka.Cor42Geometry.exists_modSix_on_path_between_essential_circuits
+#check @SquareIce.RaySpinka.Cor42Geometry.Client.twentyGapClient_unique_24
+#print axioms SquareIce.RaySpinka.Cor42Geometry.Client.twentyGapClient_unique_24
+#check @SquareIce.RaySpinka.Cor42Geometry.Client.clientPath
+#print axioms SquareIce.RaySpinka.Cor42Geometry.Client.clientPath
+#check @SquareIce.RaySpinka.Cor42Geometry.Client.pathClient_unique_level_two
+#print axioms SquareIce.RaySpinka.Cor42Geometry.Client.pathClient_unique_level_two
+#check @SquareIce.RaySpinka.Cor42Geometry.Client.positiveSecond_shifted_trace_length_two
+#print axioms SquareIce.RaySpinka.Cor42Geometry.Client.positiveSecond_shifted_trace_length_two

@@ -1,0 +1,95 @@
+import SquareIce.Probability.RaySpinkaVisibleRestrictionClient
+
+#check SquareIce.RaySpinka.VisibleRestriction.pad_eq_extendField
+#check SquareIce.RaySpinka.VisibleRestriction.paddedLaw_eq_extendLaw
+#check SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw
+#check SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw_domain
+#check SquareIce.RaySpinka.VisibleRestriction.extendLaw_fullFieldLaw
+#check SquareIce.RaySpinka.VisibleRestriction.paddedLaw_fullFieldLaw
+#check SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw
+#check SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_fst
+#check SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_snd
+#check SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_independent
+#check SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_disagreementReal_of_mem
+#check SquareIce.RaySpinka.VisibleRestriction.exists_visibleCoupling_of_exteriorCoupling
+#check SquareIce.RaySpinka.VisibleRestriction.boxRate
+#check SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_not_mem
+#check SquareIce.RaySpinka.VisibleRestriction.boxRate_le_rate
+#check SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_no_cover
+#check SquareIce.RaySpinka.VisibleRestriction.exists_boxRate_eq_rate
+#check SquareIce.RaySpinka.VisibleRestriction.extendCouplingLaw_disagreementReal_le_one
+#check SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_visibleCoupling
+#check SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_locallyMixing_visibleCoupling
+#check SquareIce.RaySpinka.VisibleRestriction.exists_locallyMixingCoupling_of_exteriorCoupling
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_valid
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_invalid
+#check SquareIce.RaySpinka.VisibleRestriction.eventually_box_domain
+#check SquareIce.RaySpinka.VisibleRestriction.exists_valid_index
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt_domain
+#check SquareIce.RaySpinka.VisibleRestriction.eventually_normalizeAt_eq
+#check SquareIce.RaySpinka.VisibleRestriction.tendsto_paddedLaw_normalizeAt
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt_exhausts
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt_mem_range
+#check SquareIce.RaySpinka.VisibleRestriction.normalizedSourceCoupling
+#check SquareIce.RaySpinka.VisibleRestriction.nonempty_orderedLimitCouplings_normalizeAt
+#check SquareIce.RaySpinka.VisibleRestriction.locallyMixing_range_union_fullFieldLaw
+#check SquareIce.RaySpinka.VisibleRestriction.exists_probabilityMeasure_tendsto_all_padding_and_locallyMixing
+#check SquareIce.RaySpinka.VisibleRestriction.raySpinka_proposition_2_2
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkColour
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkColour_nonconstant
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkField
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkVisible
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkField_law
+#check SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate
+#check SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate_rateFunction
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkField_locallyMixing
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkField_exhausts
+#check SquareIce.RaySpinka.VisibleRestriction.Client.deterministic_threeColour_client
+
+#print axioms SquareIce.RaySpinka.VisibleRestriction.pad_eq_extendField
+#print axioms SquareIce.RaySpinka.VisibleRestriction.paddedLaw_eq_extendLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw_domain
+#print axioms SquareIce.RaySpinka.VisibleRestriction.extendLaw_fullFieldLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.paddedLaw_fullFieldLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_fst
+#print axioms SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_snd
+#print axioms SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_independent
+#print axioms SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_disagreementReal_of_mem
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exists_visibleCoupling_of_exteriorCoupling
+#print axioms SquareIce.RaySpinka.VisibleRestriction.boxRate
+#print axioms SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_not_mem
+#print axioms SquareIce.RaySpinka.VisibleRestriction.boxRate_le_rate
+#print axioms SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_no_cover
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exists_boxRate_eq_rate
+#print axioms SquareIce.RaySpinka.VisibleRestriction.extendCouplingLaw_disagreementReal_le_one
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_visibleCoupling
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_locallyMixing_visibleCoupling
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exists_locallyMixingCoupling_of_exteriorCoupling
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_valid
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_invalid
+#print axioms SquareIce.RaySpinka.VisibleRestriction.eventually_box_domain
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exists_valid_index
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt_domain
+#print axioms SquareIce.RaySpinka.VisibleRestriction.eventually_normalizeAt_eq
+#print axioms SquareIce.RaySpinka.VisibleRestriction.tendsto_paddedLaw_normalizeAt
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt_exhausts
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt_mem_range
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizedSourceCoupling
+#print axioms SquareIce.RaySpinka.VisibleRestriction.nonempty_orderedLimitCouplings_normalizeAt
+#print axioms SquareIce.RaySpinka.VisibleRestriction.locallyMixing_range_union_fullFieldLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exists_probabilityMeasure_tendsto_all_padding_and_locallyMixing
+#print axioms SquareIce.RaySpinka.VisibleRestriction.raySpinka_proposition_2_2
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkColour
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkColour_nonconstant
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkField
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkVisible
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkField_law
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate_rateFunction
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkField_locallyMixing
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkField_exhausts
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.deterministic_threeColour_client

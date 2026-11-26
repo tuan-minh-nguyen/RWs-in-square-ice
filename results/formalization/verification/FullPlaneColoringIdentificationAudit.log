@@ -1,0 +1,291 @@
+SquareIce.TorusLimit.M7.ProperColoring : Type
+'SquareIce.TorusLimit.M7.ProperColoring' does not depend on any axioms
+SquareIce.TorusLimit.M7.shiftProperColoring : SquareIce.TorusLimit.M7.ProperColoring →
+  ZMod 3 → SquareIce.TorusLimit.M7.ProperColoring
+'SquareIce.TorusLimit.M7.shiftProperColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.iceColoring : SquareIce.Environment → SquareIce.TorusLimit.M7.ProperColoring
+'SquareIce.TorusLimit.M7.iceColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.shiftedIceColoring : SquareIce.Environment × ZMod 3 → SquareIce.TorusLimit.M7.ProperColoring
+'SquareIce.TorusLimit.M7.shiftedIceColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.centeredColoring : SquareIce.TorusLimit.M7.ProperColoring →
+  SquareIce.TorusLimit.M7.ProperColoring
+'SquareIce.TorusLimit.M7.centeredColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.disintegratedHeight : SquareIce.TorusLimit.M7.ProperColoring → SquareIce.NormalizedHeight
+'SquareIce.TorusLimit.M7.disintegratedHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.environmentOfColoring : SquareIce.TorusLimit.M7.ProperColoring → SquareIce.Environment
+'SquareIce.TorusLimit.M7.environmentOfColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.disintegratedHeight_cast : ∀ (c : SquareIce.TorusLimit.M7.ProperColoring)
+  (v : SquareIce.InfiniteVolume.Lattice), ↑(↑(SquareIce.TorusLimit.M7.disintegratedHeight c) v) = ↑c v - ↑c 0
+'SquareIce.TorusLimit.M7.disintegratedHeight_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.normalizedHeight_environmentOfColoring : ∀ (c : SquareIce.TorusLimit.M7.ProperColoring)
+  (v : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.normalizedHeight (SquareIce.TorusLimit.M7.environmentOfColoring c) v =
+    ↑(SquareIce.TorusLimit.M7.disintegratedHeight c) v
+'SquareIce.TorusLimit.M7.normalizedHeight_environmentOfColoring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.disintegratedHeight_shiftedIceColoring : ∀ (p : SquareIce.Environment × ZMod 3),
+  SquareIce.TorusLimit.M7.disintegratedHeight (SquareIce.TorusLimit.M7.shiftedIceColoring p) =
+    SquareIce.environmentHeightEquiv p.1
+'SquareIce.TorusLimit.M7.disintegratedHeight_shiftedIceColoring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.environmentOfColoring_shiftedIceColoring : ∀ (p : SquareIce.Environment × ZMod 3),
+  SquareIce.TorusLimit.M7.environmentOfColoring (SquareIce.TorusLimit.M7.shiftedIceColoring p) = p.1
+'SquareIce.TorusLimit.M7.environmentOfColoring_shiftedIceColoring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.coloringIceEquiv : SquareIce.Environment × ZMod 3 ≃ SquareIce.TorusLimit.M7.ProperColoring
+'SquareIce.TorusLimit.M7.coloringIceEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.measurable_shiftProperColoring : Measurable fun q =>
+  SquareIce.TorusLimit.M7.shiftProperColoring q.1 q.2
+'SquareIce.TorusLimit.M7.measurable_shiftProperColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.measurable_iceColoring : Measurable SquareIce.TorusLimit.M7.iceColoring
+'SquareIce.TorusLimit.M7.measurable_iceColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.measurable_shiftedIceColoring : Measurable SquareIce.TorusLimit.M7.shiftedIceColoring
+'SquareIce.TorusLimit.M7.measurable_shiftedIceColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.measurable_centeredColoring : Measurable SquareIce.TorusLimit.M7.centeredColoring
+'SquareIce.TorusLimit.M7.measurable_centeredColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.measurable_disintegratedHeight_apply : ∀ (v : SquareIce.InfiniteVolume.Lattice),
+  Measurable fun c => ↑(SquareIce.TorusLimit.M7.disintegratedHeight c) v
+'SquareIce.TorusLimit.M7.measurable_disintegratedHeight_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.measurable_environmentOfColoring : Measurable SquareIce.TorusLimit.M7.environmentOfColoring
+'SquareIce.TorusLimit.M7.measurable_environmentOfColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv : SquareIce.Environment × ZMod 3 ≃ᵐ
+  SquareIce.TorusLimit.M7.ProperColoring
+'SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.uniformShiftMeasure : MeasureTheory.Measure (ZMod 3)
+'SquareIce.TorusLimit.M7.uniformShiftMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.uniformShiftMeasure_isProbability : MeasureTheory.IsProbabilityMeasure
+  SquareIce.TorusLimit.M7.uniformShiftMeasure
+'SquareIce.TorusLimit.M7.uniformShiftMeasure_isProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.uniformShiftProbability : MeasureTheory.ProbabilityMeasure (ZMod 3)
+'SquareIce.TorusLimit.M7.uniformShiftProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.uniformShiftProbability_toMeasure : ↑SquareIce.TorusLimit.M7.uniformShiftProbability =
+  SquareIce.TorusLimit.M7.uniformShiftMeasure
+'SquareIce.TorusLimit.M7.uniformShiftProbability_toMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.uniformShiftMeasure_apply : ∀ (T : Set (ZMod 3)),
+  SquareIce.TorusLimit.M7.uniformShiftMeasure T = ↑(Fintype.card ↑T) / 3
+'SquareIce.TorusLimit.M7.uniformShiftMeasure_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.M7.fiberShift : {α : Type u_1} → ZMod 3 → α × ZMod 3 → α × ZMod 3
+'SquareIce.TorusLimit.M7.fiberShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.M7.measurable_fiberShift : ∀ {α : Type u_1} [inst : MeasurableSpace α] (t : ZMod 3),
+  Measurable (SquareIce.TorusLimit.M7.fiberShift t)
+'SquareIce.TorusLimit.M7.measurable_fiberShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.M7.eq_prod_uniformShift_of_fiberShift_invariant : ∀ {α : Type u_1} [inst : MeasurableSpace α]
+  (ν : MeasureTheory.ProbabilityMeasure (α × ZMod 3)),
+  (∀ (t : ZMod 3), MeasureTheory.Measure.map (SquareIce.TorusLimit.M7.fiberShift t) ↑ν = ↑ν) →
+    ↑ν = (MeasureTheory.Measure.map Prod.fst ↑ν).prod SquareIce.TorusLimit.M7.uniformShiftMeasure
+'SquareIce.TorusLimit.M7.eq_prod_uniformShift_of_fiberShift_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv_apply : ∀ (p : SquareIce.Environment × ZMod 3),
+  SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv p = SquareIce.TorusLimit.M7.shiftedIceColoring p
+'SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.colorTranslation : ZMod 3 →
+  SquareIce.TorusLimit.M7.ProperColoring → SquareIce.TorusLimit.M7.ProperColoring
+'SquareIce.TorusLimit.M7.colorTranslation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.measurable_colorTranslation : ∀ (t : ZMod 3),
+  Measurable (SquareIce.TorusLimit.M7.colorTranslation t)
+'SquareIce.TorusLimit.M7.measurable_colorTranslation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.shiftedColoringLaw : MeasureTheory.ProbabilityMeasure SquareIce.Environment →
+  MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring
+'SquareIce.TorusLimit.M7.shiftedColoringLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.shiftedColoringLaw_toMeasure : ∀ (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment),
+  ↑(SquareIce.TorusLimit.M7.shiftedColoringLaw π) =
+    MeasureTheory.Measure.map SquareIce.TorusLimit.M7.shiftedIceColoring
+      ((↑π).prod SquareIce.TorusLimit.M7.uniformShiftMeasure)
+'SquareIce.TorusLimit.M7.shiftedColoringLaw_toMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.disintegratedColoringLaw : MeasureTheory.ProbabilityMeasure
+    SquareIce.TorusLimit.M7.ProperColoring →
+  MeasureTheory.ProbabilityMeasure (SquareIce.Environment × ZMod 3)
+'SquareIce.TorusLimit.M7.disintegratedColoringLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.disintegratedColoringLaw_toMeasure : ∀
+  (μ : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring),
+  ↑(SquareIce.TorusLimit.M7.disintegratedColoringLaw μ) =
+    MeasureTheory.Measure.map ⇑SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv.symm ↑μ
+'SquareIce.TorusLimit.M7.disintegratedColoringLaw_toMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.anchoredEnvironmentLaw : MeasureTheory.ProbabilityMeasure
+    SquareIce.TorusLimit.M7.ProperColoring →
+  MeasureTheory.ProbabilityMeasure SquareIce.Environment
+'SquareIce.TorusLimit.M7.anchoredEnvironmentLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.anchoredEnvironmentLaw_toMeasure : ∀
+  (μ : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring),
+  ↑(SquareIce.TorusLimit.M7.anchoredEnvironmentLaw μ) =
+    MeasureTheory.Measure.map SquareIce.TorusLimit.M7.environmentOfColoring ↑μ
+'SquareIce.TorusLimit.M7.anchoredEnvironmentLaw_toMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.map_fst_disintegratedColoringLaw : ∀
+  (μ : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring),
+  MeasureTheory.Measure.map Prod.fst ↑(SquareIce.TorusLimit.M7.disintegratedColoringLaw μ) =
+    ↑(SquareIce.TorusLimit.M7.anchoredEnvironmentLaw μ)
+'SquareIce.TorusLimit.M7.map_fst_disintegratedColoringLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.colorTranslation_shiftedIceColoring : ∀ (p : SquareIce.Environment × ZMod 3) (t : ZMod 3),
+  SquareIce.TorusLimit.M7.colorTranslation t (SquareIce.TorusLimit.M7.shiftedIceColoring p) =
+    SquareIce.TorusLimit.M7.shiftedIceColoring (SquareIce.TorusLimit.M7.fiberShift t p)
+'SquareIce.TorusLimit.M7.colorTranslation_shiftedIceColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.disintegrated_colorTranslation : ∀ (c : SquareIce.TorusLimit.M7.ProperColoring) (t : ZMod 3),
+  SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv.symm (SquareIce.TorusLimit.M7.colorTranslation t c) =
+    SquareIce.TorusLimit.M7.fiberShift t (SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv.symm c)
+'SquareIce.TorusLimit.M7.disintegrated_colorTranslation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.map_fiberShift_disintegratedColoringLaw : ∀
+  (μ : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring),
+  (∀ (t : ZMod 3), MeasureTheory.Measure.map (SquareIce.TorusLimit.M7.colorTranslation t) ↑μ = ↑μ) →
+    ∀ (t : ZMod 3),
+      MeasureTheory.Measure.map (SquareIce.TorusLimit.M7.fiberShift t)
+          ↑(SquareIce.TorusLimit.M7.disintegratedColoringLaw μ) =
+        ↑(SquareIce.TorusLimit.M7.disintegratedColoringLaw μ)
+'SquareIce.TorusLimit.M7.map_fiberShift_disintegratedColoringLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.shiftedColoringLaw_anchoredEnvironmentLaw : ∀
+  (μ : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring),
+  (∀ (t : ZMod 3), MeasureTheory.Measure.map (SquareIce.TorusLimit.M7.colorTranslation t) ↑μ = ↑μ) →
+    SquareIce.TorusLimit.M7.shiftedColoringLaw (SquareIce.TorusLimit.M7.anchoredEnvironmentLaw μ) = μ
+'SquareIce.TorusLimit.M7.shiftedColoringLaw_anchoredEnvironmentLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.anchoredEnvironmentLaw_shiftedColoringLaw : ∀
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment),
+  SquareIce.TorusLimit.M7.anchoredEnvironmentLaw (SquareIce.TorusLimit.M7.shiftedColoringLaw π) = π
+'SquareIce.TorusLimit.M7.anchoredEnvironmentLaw_shiftedColoringLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.shiftedColoringLaw_injective : Function.Injective SquareIce.TorusLimit.M7.shiftedColoringLaw
+'SquareIce.TorusLimit.M7.shiftedColoringLaw_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.M7.eq_of_anchoredEnvironmentLaw_eq : ∀
+  {μ ν : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring},
+  (∀ (t : ZMod 3), MeasureTheory.Measure.map (SquareIce.TorusLimit.M7.colorTranslation t) ↑μ = ↑μ) →
+    (∀ (t : ZMod 3), MeasureTheory.Measure.map (SquareIce.TorusLimit.M7.colorTranslation t) ↑ν = ↑ν) →
+      SquareIce.TorusLimit.M7.anchoredEnvironmentLaw μ = SquareIce.TorusLimit.M7.anchoredEnvironmentLaw ν → μ = ν
+'SquareIce.TorusLimit.M7.eq_of_anchoredEnvironmentLaw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.originColorLaw : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring →
+  MeasureTheory.ProbabilityMeasure (ZMod 3)
+'SquareIce.TorusLimit.M7.originColorLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.originColorLaw_shiftedColoringLaw : ∀
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment),
+  SquareIce.TorusLimit.M7.originColorLaw (SquareIce.TorusLimit.M7.shiftedColoringLaw π) =
+    SquareIce.TorusLimit.M7.uniformShiftProbability
+'SquareIce.TorusLimit.M7.originColorLaw_shiftedColoringLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.originColorLaw_eq_uniform : ∀
+  (μ : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring),
+  (∀ (t : ZMod 3), MeasureTheory.Measure.map (SquareIce.TorusLimit.M7.colorTranslation t) ↑μ = ↑μ) →
+    SquareIce.TorusLimit.M7.originColorLaw μ = SquareIce.TorusLimit.M7.uniformShiftProbability
+'SquareIce.TorusLimit.M7.originColorLaw_eq_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.M7.eq_shiftedColoringLaw_iff : ∀
+  {μ : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring}
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  (∀ (t : ZMod 3), MeasureTheory.Measure.map (SquareIce.TorusLimit.M7.colorTranslation t) ↑μ = ↑μ) →
+    (μ = SquareIce.TorusLimit.M7.shiftedColoringLaw π ↔ SquareIce.TorusLimit.M7.anchoredEnvironmentLaw μ = π)
+'SquareIce.TorusLimit.M7.eq_shiftedColoringLaw_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.colorAddEquiv : ZMod 3 → ZMod 3 ≃ ZMod 3
+'SquareIce.TorusLimit.M7.colorAddEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.uniformShiftMeasure_map_add : ∀ (t : ZMod 3),
+  MeasureTheory.Measure.map (fun s => s + t) SquareIce.TorusLimit.M7.uniformShiftMeasure =
+    SquareIce.TorusLimit.M7.uniformShiftMeasure
+'SquareIce.TorusLimit.M7.uniformShiftMeasure_map_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.measurePreserving_fiberShift_product : ∀
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment) (t : ZMod 3),
+  MeasureTheory.MeasurePreserving (SquareIce.TorusLimit.M7.fiberShift t)
+    ((↑π).prod SquareIce.TorusLimit.M7.uniformShiftMeasure) ((↑π).prod SquareIce.TorusLimit.M7.uniformShiftMeasure)
+'SquareIce.TorusLimit.M7.measurePreserving_fiberShift_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.measurePreserving_colorTranslation_shiftedColoringLaw : ∀
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment) (t : ZMod 3),
+  MeasureTheory.MeasurePreserving (SquareIce.TorusLimit.M7.colorTranslation t)
+    ↑(SquareIce.TorusLimit.M7.shiftedColoringLaw π) ↑(SquareIce.TorusLimit.M7.shiftedColoringLaw π)
+'SquareIce.TorusLimit.M7.measurePreserving_colorTranslation_shiftedColoringLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.nativeColorTranslate : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.TorusLimit.M7.ProperColoring → SquareIce.TorusLimit.M7.ProperColoring
+'SquareIce.TorusLimit.M7.nativeColorTranslate' depends on axioms: [propext]
+SquareIce.TorusLimit.M7.measurable_nativeColorTranslate : ∀ (z : SquareIce.InfiniteVolume.Lattice),
+  Measurable (SquareIce.TorusLimit.M7.nativeColorTranslate z)
+'SquareIce.TorusLimit.M7.measurable_nativeColorTranslate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.squareIceGaugeTranslate : SquareIce.InfiniteVolume.Lattice →
+  SquareIce.Environment × ZMod 3 → SquareIce.Environment × ZMod 3
+'SquareIce.TorusLimit.M7.squareIceGaugeTranslate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.nativeColorTranslate_shiftedIceColoring : ∀ (p : SquareIce.Environment × ZMod 3)
+  (z : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.TorusLimit.M7.nativeColorTranslate z (SquareIce.TorusLimit.M7.shiftedIceColoring p) =
+    SquareIce.TorusLimit.M7.shiftedIceColoring (SquareIce.TorusLimit.M7.squareIceGaugeTranslate z p)
+'SquareIce.TorusLimit.M7.nativeColorTranslate_shiftedIceColoring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.measurable_squareIceGaugeTranslate : ∀ (z : SquareIce.InfiniteVolume.Lattice),
+  Measurable (SquareIce.TorusLimit.M7.squareIceGaugeTranslate z)
+'SquareIce.TorusLimit.M7.measurable_squareIceGaugeTranslate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.measurePreserving_squareIceGaugeTranslate : ∀
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment) (z : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.MeasurePreserving (SquareIce.translate z) ↑π ↑π →
+    MeasureTheory.MeasurePreserving (SquareIce.TorusLimit.M7.squareIceGaugeTranslate z)
+      ((↑π).prod SquareIce.TorusLimit.M7.uniformShiftMeasure) ((↑π).prod SquareIce.TorusLimit.M7.uniformShiftMeasure)
+'SquareIce.TorusLimit.M7.measurePreserving_squareIceGaugeTranslate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.measurePreserving_nativeColorTranslate_shiftedColoringLaw : ∀
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment) (z : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.MeasurePreserving (SquareIce.translate z) ↑π ↑π →
+    MeasureTheory.MeasurePreserving (SquareIce.TorusLimit.M7.nativeColorTranslate z)
+      ↑(SquareIce.TorusLimit.M7.shiftedColoringLaw π) ↑(SquareIce.TorusLimit.M7.shiftedColoringLaw π)
+'SquareIce.TorusLimit.M7.measurePreserving_nativeColorTranslate_shiftedColoringLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.continuous_shiftProperColoring : Continuous fun q =>
+  SquareIce.TorusLimit.M7.shiftProperColoring q.1 q.2
+'SquareIce.TorusLimit.M7.continuous_shiftProperColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.continuous_iceColoring : Continuous SquareIce.TorusLimit.M7.iceColoring
+'SquareIce.TorusLimit.M7.continuous_iceColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.continuous_shiftedIceColoring : Continuous SquareIce.TorusLimit.M7.shiftedIceColoring
+'SquareIce.TorusLimit.M7.continuous_shiftedIceColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.M7.tendsto_shiftedColoringLaw : ∀ {ι : Type u_1} {F : Filter ι}
+  (πs : ι → MeasureTheory.ProbabilityMeasure SquareIce.Environment)
+  (π : MeasureTheory.ProbabilityMeasure SquareIce.Environment),
+  Filter.Tendsto πs F (nhds π) →
+    Filter.Tendsto (fun i => SquareIce.TorusLimit.M7.shiftedColoringLaw (πs i)) F
+      (nhds (SquareIce.TorusLimit.M7.shiftedColoringLaw π))
+'SquareIce.TorusLimit.M7.tendsto_shiftedColoringLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.E1.balanced_coloring_identification : ∀ (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (μ : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring),
+  (∀ (t : ZMod 3), MeasureTheory.Measure.map (SquareIce.TorusLimit.M7.colorTranslation t) ↑μ = ↑μ) →
+    SquareIce.TorusLimit.M7.anchoredEnvironmentLaw μ = E.law → μ = SquareIce.TorusLimit.M7.shiftedColoringLaw E.law
+'SquareIce.TorusLimit.M7.E1.balanced_coloring_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.E1.balanced_shiftedColoring_tendsto : ∀ (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  Filter.Tendsto (fun k => SquareIce.TorusLimit.M7.shiftedColoringLaw (SquareIce.TorusLimit.balancedProbability k))
+    Filter.atTop (nhds (SquareIce.TorusLimit.M7.shiftedColoringLaw E.law))
+'SquareIce.TorusLimit.M7.E1.balanced_shiftedColoring_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.M7.E1.balanced_coloring_identification_of_height_cylinders : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (μ : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring),
+  (∀ (t : ZMod 3), MeasureTheory.Measure.map (SquareIce.TorusLimit.M7.colorTranslation t) ↑μ = ↑μ) →
+    (∀ C ∈ SquareIce.TorusLimit.finiteHeightCylinders,
+        (↑(SquareIce.TorusLimit.M7.anchoredEnvironmentLaw μ)).real C = (↑E.law).real C) →
+      μ = SquareIce.TorusLimit.M7.shiftedColoringLaw E.law
+'SquareIce.TorusLimit.M7.E1.balanced_coloring_identification_of_height_cylinders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.E1.balanced_shiftedColoringLaw_unique : ∀ (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  {ν : MeasureTheory.ProbabilityMeasure SquareIce.TorusLimit.M7.ProperColoring},
+  Filter.Tendsto (fun k => SquareIce.TorusLimit.M7.shiftedColoringLaw (SquareIce.TorusLimit.balancedProbability k))
+      Filter.atTop (nhds ν) →
+    ν = SquareIce.TorusLimit.M7.shiftedColoringLaw E.law
+'SquareIce.TorusLimit.M7.E1.balanced_shiftedColoringLaw_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.E1.measurePreserving_balanced_colorTranslation : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (t : ZMod 3),
+  MeasureTheory.MeasurePreserving (SquareIce.TorusLimit.M7.colorTranslation t)
+    ↑(SquareIce.TorusLimit.M7.shiftedColoringLaw E.law) ↑(SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)
+'SquareIce.TorusLimit.M7.E1.measurePreserving_balanced_colorTranslation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.M7.E1.measurePreserving_balanced_nativeColorTranslate : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (z : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.MeasurePreserving (SquareIce.TorusLimit.M7.nativeColorTranslate z)
+    ↑(SquareIce.TorusLimit.M7.shiftedColoringLaw E.law) ↑(SquareIce.TorusLimit.M7.shiftedColoringLaw E.law)
+'SquareIce.TorusLimit.M7.E1.measurePreserving_balanced_nativeColorTranslate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

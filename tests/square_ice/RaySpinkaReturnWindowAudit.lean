@@ -1,0 +1,12 @@
+import SquareIce.Probability.RaySpinkaReturnWindowClient
+
+#check @SquareIce.RaySpinka.SourceAudit.eq_zero_of_modThree_mem_zeroHeightReturnWindow
+#print axioms SquareIce.RaySpinka.SourceAudit.eq_zero_of_modThree_mem_zeroHeightReturnWindow
+#check @SquareIce.RaySpinka.SourceAudit.first_modThree_eq_zero_of_zeroHeightReturn
+#print axioms SquareIce.RaySpinka.SourceAudit.first_modThree_eq_zero_of_zeroHeightReturn
+#check @SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk
+#print axioms SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk
+#check @SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_step
+#print axioms SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_step
+#check @SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_return_example
+#print axioms SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_return_example

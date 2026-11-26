@@ -1,0 +1,199 @@
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.eq_zero_of_abs_le_of_eq_zero : ∀ {x y : ℤ}, x = 0 → |y| ≤ |x| → y = 0
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.eq_zero_of_abs_le_of_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop : {h h' : ℤ × ℤ → ℤ} →
+  {v : ℤ × ℤ} →
+    (γ : SquareIce.RaySpinka.CertifiedLevelLoop h v 6) →
+      (∀ z ∈ γ.circuit, h z = 0) → (∀ z ∈ γ.circuit, |h' z| ≤ |h z|) → SquareIce.RaySpinka.CertifiedLevelLoop h' v 6
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop_circuit : ∀ {h h' : ℤ × ℤ → ℤ} {v : ℤ × ℤ}
+  (γ : SquareIce.RaySpinka.CertifiedLevelLoop h v 6) (hzero : ∀ z ∈ γ.circuit, h z = 0)
+  (hdom : ∀ z ∈ γ.circuit, |h' z| ≤ |h z|),
+  (SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop γ hzero hdom).circuit = γ.circuit
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop_circuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop_enclosed : ∀ {h h' : ℤ × ℤ → ℤ} {v : ℤ × ℤ}
+  (γ : SquareIce.RaySpinka.CertifiedLevelLoop h v 6) (hzero : ∀ z ∈ γ.circuit, h z = 0)
+  (hdom : ∀ z ∈ γ.circuit, |h' z| ≤ |h z|),
+  (SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop γ hzero hdom).enclosed = γ.enclosed
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop_enclosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.commonZeroHeightLoop_of_abs_le : ∀ {v : ℤ × ℤ}
+  {new : SquareIce.RaySpinka.AdaptiveLoopState v} {h h' : ℤ × ℤ → ℤ}
+  (C : Finset (SquareIce.RaySpinka.CertifiedLevelLoop h v 6)) (hC : C.Nonempty),
+  (have γ := SquareIce.RaySpinka.outermostEnclosedLoop C hC;
+    new.prime = some γ.enclosed ∧ new.unprimed = γ.enclosed ∧ new.succeeded = true) →
+    (∀ z ∈ (SquareIce.RaySpinka.outermostEnclosedLoop C hC).circuit, h z = 0) →
+      (∀ z ∈ (SquareIce.RaySpinka.outermostEnclosedLoop C hC).circuit, |h' z| ≤ |h z|) →
+        SquareIce.RaySpinka.CommonZeroHeightLoop new h h'
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.commonZeroHeightLoop_of_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.ControlledLoopsGeometry : {v : ℤ × ℤ} →
+  ℕ → ℕ → SquareIce.RaySpinka.AdaptiveLoopState v → SquareIce.RaySpinka.AdaptiveLoopState v → Prop
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.ControlledLoopsGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.controlledLoopsGeometry_of_twoIterationTransition : ∀ {v : ℤ × ℤ} {a s : ℕ}
+  {h h' : ℤ × ℤ → ℤ} (T : SquareIce.RaySpinka.TwoIterationTransition v a s h h'),
+  SquareIce.RaySpinka.HistoryTwoStepSuccess.ControlledLoopsGeometry a s T.state0 T.state1
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.controlledLoopsGeometry_of_twoIterationTransition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw : {H : Type u_1} →
+  {Ω : Type u_2} → PMF H → (H → PMF Ω) → PMF (H × Ω)
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_map_fst : ∀ {H : Type u_1} {Ω : Type u_2} (μ : PMF H)
+  (κ : H → PMF Ω), PMF.map Prod.fst (SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw μ κ) = μ
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_map_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_map_snd : ∀ {H : Type u_1} {Ω : Type u_2} (μ : PMF H)
+  (κ : H → PMF Ω), PMF.map Prod.snd (SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw μ κ) = μ.bind κ
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_map_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_apply : ∀ {H : Type u_1} {Ω : Type u_2} (μ : PMF H)
+  (κ : H → PMF Ω) (h : H) (ω : Ω),
+  (SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw μ κ) (h, ω) = μ h * (κ h) ω
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_success_lowerBound : ∀ {H : Type u_1} {Ω : Type u_2}
+  (μ : PMF H) (κ : H → PMF Ω) (good : Set H) (success : Set (H × Ω)) (c : ENNReal),
+  1 / 2 ≤ μ.toOuterMeasure good →
+    (∀ h ∈ μ.support, h ∈ good → c ≤ (κ h).toOuterMeasure {ω | (h, ω) ∈ success}) →
+      c / 2 ≤ (SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw μ κ).toOuterMeasure success
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_success_lowerBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_success_pos : ∀ {H : Type u_1} {Ω : Type u_2}
+  (μ : PMF H) (κ : H → PMF Ω) (good : Set H) (success : Set (H × Ω)) {c : ENNReal},
+  0 < c →
+    1 / 2 ≤ μ.toOuterMeasure good →
+      (∀ h ∈ μ.support, h ∈ good → c ≤ (κ h).toOuterMeasure {ω | (h, ω) ∈ success}) →
+        0 < (SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw μ κ).toOuterMeasure success
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_success_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_twoIteration_success_lowerBound : ∀ {H : Type u_1}
+  {Ω : Type u_2} (μ : PMF H) (κ : H → PMF Ω) {v : ℤ × ℤ} (a s : ℕ)
+  (before middle : H → SquareIce.RaySpinka.AdaptiveLoopState v)
+  (after : H → Ω → SquareIce.RaySpinka.AdaptiveLoopState v) (height height' : H → Ω → ℤ × ℤ → ℤ) (c : ENNReal),
+  1 / 2 ≤
+      μ.toOuterMeasure
+        {h | SquareIce.RaySpinka.HistoryTwoStepSuccess.ControlledLoopsGeometry a s (before h) (middle h)} →
+    (∀ h ∈ μ.support,
+        SquareIce.RaySpinka.HistoryTwoStepSuccess.ControlledLoopsGeometry a s (before h) (middle h) →
+          c ≤
+            (κ h).toOuterMeasure
+              {ω | SquareIce.RaySpinka.CommonZeroHeightLoop (after h ω) (height h ω) (height' h ω)}) →
+      c / 2 ≤
+        (SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw μ κ).toOuterMeasure
+          {q | SquareIce.RaySpinka.CommonZeroHeightLoop (after q.1 q.2) (height q.1 q.2) (height' q.1 q.2)}
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_twoIteration_success_lowerBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorSecondStage_eq_map_historySecondStepLaw : ∀ {V : Type u_1}
+  {W : Type u_2} {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  {M : SquareIce.RaySpinka.FiniteColoringModel V} {N : SquareIce.RaySpinka.FiniteColoringModel W}
+  (μ : PMF (SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N)) (ι : H → K → V)
+  (τ : SquareIce.RaySpinka.Coloring M → H),
+  SquareIce.RaySpinka.adaptiveExteriorSecondStage μ ι τ =
+    PMF.map (fun q => (q.1.1, q.2, q.1.2))
+      (SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw μ fun z =>
+        SquareIce.RaySpinka.fiberResamplingLaw M (ι (τ z.1)) (SquareIce.RaySpinka.observedPattern M (ι (τ z.1)) z.1))
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorSecondStage_eq_map_historySecondStepLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorSecondStage_success_lowerBound : ∀ {V : Type u_1}
+  {W : Type u_2} {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : Fintype K]
+  {M : SquareIce.RaySpinka.FiniteColoringModel V} {N : SquareIce.RaySpinka.FiniteColoringModel W}
+  (μ : PMF (SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N)) (ι : H → K → V)
+  (τ : SquareIce.RaySpinka.Coloring M → H)
+  (good : Set (SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N))
+  (success : Set (SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N))
+  (c : ENNReal),
+  1 / 2 ≤ μ.toOuterMeasure good →
+    (∀ (a : SquareIce.RaySpinka.Coloring M) (d : SquareIce.RaySpinka.Coloring N),
+        (a, d) ∈ μ.support →
+          (a, d) ∈ good →
+            c ≤
+              (SquareIce.RaySpinka.fiberResamplingLaw M (ι (τ a))
+                    (SquareIce.RaySpinka.observedPattern M (ι (τ a)) a)).toOuterMeasure
+                {b | (a, b, d) ∈ success}) →
+      c / 2 ≤ (SquareIce.RaySpinka.adaptiveExteriorSecondStage μ ι τ).toOuterMeasure success
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorSecondStage_success_lowerBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorTwoStageIndependentCoupling_success_lowerBound : ∀
+  {V : Type u_1} {W : Type u_2} {H : Type u_3} {K : Type u_4} [inst : Fintype V] [inst_1 : Fintype W]
+  [inst_2 : Fintype K] (M : SquareIce.RaySpinka.FiniteColoringModel V) (N : SquareIce.RaySpinka.FiniteColoringModel W)
+  (ι₁ : H → K → V) (τ₁ : SquareIce.RaySpinka.Coloring M → H) (ι₂ : H → K → V) (τ₂ : SquareIce.RaySpinka.Coloring M → H)
+  [inst_3 : Nonempty (SquareIce.RaySpinka.Coloring M)] (ν : PMF (SquareIce.RaySpinka.Coloring N))
+  (good : Set (SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N))
+  (success : Set (SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring M × SquareIce.RaySpinka.Coloring N))
+  (c : ENNReal),
+  1 / 2 ≤ (SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling M N ι₁ τ₁ ν).toOuterMeasure good →
+    (∀ (a : SquareIce.RaySpinka.Coloring M) (d : SquareIce.RaySpinka.Coloring N),
+        (a, d) ∈ (SquareIce.RaySpinka.adaptiveExteriorIndependentCoupling M N ι₁ τ₁ ν).support →
+          (a, d) ∈ good →
+            c ≤
+              (SquareIce.RaySpinka.fiberResamplingLaw M (ι₂ (τ₂ a))
+                    (SquareIce.RaySpinka.observedPattern M (ι₂ (τ₂ a)) a)).toOuterMeasure
+                {b | (a, b, d) ∈ success}) →
+      c / 2 ≤ (SquareIce.RaySpinka.adaptiveExteriorTwoStageIndependentCoupling M N ι₁ τ₁ ι₂ τ₂ ν).toOuterMeasure success
+'SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorTwoStageIndependentCoupling_success_lowerBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw : PMF
+  ((SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel ×
+      SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel) ×
+    SquareIce.RaySpinka.Coloring SquareIce.RaySpinka.diamondModel)
+'SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_plus_alternating_minus : SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw
+    ((SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondCentreAlternating),
+      SquareIce.RaySpinka.diamondMinus_finite) =
+  SquareIce.RaySpinka.diamondConditionalPairLaw
+      (SquareIce.RaySpinka.diamondPlus_finite, SquareIce.RaySpinka.diamondCentreAlternating) *
+    (SquareIce.RaySpinka.fiberResamplingLaw SquareIce.RaySpinka.diamondModel
+        (SquareIce.RaySpinka.diamondOuterEastObservation
+          (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+        (SquareIce.RaySpinka.observedPattern SquareIce.RaySpinka.diamondModel
+          (SquareIce.RaySpinka.diamondOuterEastObservation
+            (SquareIce.RaySpinka.diamondOuterEastStop SquareIce.RaySpinka.diamondPlus_finite))
+          SquareIce.RaySpinka.diamondPlus_finite))
+      SquareIce.RaySpinka.diamondMinus_finite
+'SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_plus_alternating_minus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_retained : PMF.map Prod.fst
+    SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw =
+  SquareIce.RaySpinka.diamondConditionalPairLaw
+'SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_retained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_second : PMF.map Prod.snd
+    SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw =
+  SquareIce.RaySpinka.diamondConditionalPairLaw.bind fun z =>
+    SquareIce.RaySpinka.fiberResamplingLaw SquareIce.RaySpinka.diamondModel
+      (SquareIce.RaySpinka.diamondOuterEastObservation (SquareIce.RaySpinka.diamondOuterEastStop z.1))
+      (SquareIce.RaySpinka.observedPattern SquareIce.RaySpinka.diamondModel
+        (SquareIce.RaySpinka.diamondOuterEastObservation (SquareIce.RaySpinka.diamondOuterEastStop z.1)) z.1)
+'SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondTwoStage_success_tower_unit : 1 / 2 ≤
+  SquareIce.RaySpinka.diamondTwoStageTripleLaw.toOuterMeasure Set.univ
+'SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondTwoStage_success_tower_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

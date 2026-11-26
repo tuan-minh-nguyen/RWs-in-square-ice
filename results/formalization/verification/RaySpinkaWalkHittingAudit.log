@@ -1,0 +1,51 @@
+SquareIce.RaySpinka.essentialWalkPosition (a : ℤ) (w : List Bool) : ℤ
+'SquareIce.RaySpinka.essentialWalkPosition' depends on axioms: [propext]
+SquareIce.RaySpinka.AvoidsThreeZFrom (a : ℤ) : List Bool → Prop
+'SquareIce.RaySpinka.AvoidsThreeZFrom' does not depend on any axioms
+SquareIce.RaySpinka.AvoidThreeZEvent (a : ℤ) (n : ℕ) : Set (Fin n → Bool)
+'SquareIce.RaySpinka.AvoidThreeZEvent' does not depend on any axioms
+SquareIce.RaySpinka.avoidThreeZEventFintype (a : ℤ) (n : ℕ) : Fintype ↑(AvoidThreeZEvent a n)
+'SquareIce.RaySpinka.avoidThreeZEventFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.card_avoidThreeZEvent_le_two (a : ℤ) (n : ℕ) : Fintype.card ↑(AvoidThreeZEvent a n) ≤ 2
+'SquareIce.RaySpinka.card_avoidThreeZEvent_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.uniformWalkLaw_avoidThreeZ_le (a : ℤ) (n : ℕ) :
+  (uniformWalkLaw n).toOuterMeasure (AvoidThreeZEvent a n) ≤ 2 / ↑(2 ^ n)
+'SquareIce.RaySpinka.uniformWalkLaw_avoidThreeZ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.avoidThreeZProbability (a : ℤ) (n : ℕ) : ℝ
+'SquareIce.RaySpinka.avoidThreeZProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.avoidThreeZProbability_le (a : ℤ) (n : ℕ) : avoidThreeZProbability a n ≤ 2 / 2 ^ n
+'SquareIce.RaySpinka.avoidThreeZProbability_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.avoidThreeZProbability_le_two_mul_exp (a : ℤ) (n : ℕ) :
+  avoidThreeZProbability a n ≤ 2 * Real.exp (-↑n * Real.log 2)
+'SquareIce.RaySpinka.avoidThreeZProbability_le_two_mul_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.zeroHeightWalkLength_le_add_two (N' : ℕ) : zeroHeightWalkLength N' ≤ N' + 2
+'SquareIce.RaySpinka.zeroHeightWalkLength_le_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.zeroHeightWalkLength_le_add_of_two_le {N' N : ℕ} (hN : 2 ≤ N) : zeroHeightWalkLength N' ≤ N' + N
+'SquareIce.RaySpinka.zeroHeightWalkLength_le_add_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.essentialReturnWalkLength_le_length.{u_1} {X : Type u_1} {B : Finset X} {L : List (Finset X)}
+  {i : ℕ} (hn : NestedDomainChain L) (hi : firstInsideIndex? B L = some i) (hN : 2 ≤ insideCount B L) :
+  essentialReturnWalkLength B L ≤ L.length
+'SquareIce.RaySpinka.essentialReturnWalkLength_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.FirstInsideZeroHeightAt (N' : ℕ) (w : List Bool) : Prop
+'SquareIce.RaySpinka.FirstInsideZeroHeightAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.zeroHeightWalkLength_return_firstInside {N' : ℕ} {w : List Bool}
+  (hlen : zeroHeightWalkLength N' ≤ w.length)
+  (hreturn : essentialWalkPosition 0 (List.take (zeroHeightWalkLength N') w) = 0) : FirstInsideZeroHeightAt N' w
+'SquareIce.RaySpinka.zeroHeightWalkLength_return_firstInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.essentialWalkPosition_zero_ofFn {n : ℕ} (x : Fin n → Bool) :
+  essentialWalkPosition 0 (List.ofFn x) = walkEndpoint x
+'SquareIce.RaySpinka.essentialWalkPosition_zero_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.FirstInsideZeroHeightEvent (N' : ℕ) : Set (Fin (zeroHeightWalkLength N') → Bool)
+'SquareIce.RaySpinka.FirstInsideZeroHeightEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.walkReturn_subset_firstInsideZeroHeightEvent (N' : ℕ) :
+  {x | walkEndpoint x = 0} ⊆ FirstInsideZeroHeightEvent N'
+'SquareIce.RaySpinka.walkReturn_subset_firstInsideZeroHeightEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.firstInsideZeroHeightProbability (N' : ℕ) : ℝ
+'SquareIce.RaySpinka.firstInsideZeroHeightProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.firstInsideZeroHeightProbability_lower (N' : ℕ) :
+  1 / (2 * √↑(zeroHeightWalkLength N')) ≤ firstInsideZeroHeightProbability N'
+'SquareIce.RaySpinka.firstInsideZeroHeightProbability_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.firstInsideZeroHeightProbability_two : 1 / 4 ≤ firstInsideZeroHeightProbability 2
+'SquareIce.RaySpinka.firstInsideZeroHeightProbability_two' depends on axioms: [propext, Classical.choice, Quot.sound]

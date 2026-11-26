@@ -1,0 +1,291 @@
+SquareIce.RaySpinka.M7.FieldLaw : Type u_1 → (A : Type u_2) → [MeasurableSpace A] → Type (max u_1 u_2)
+'SquareIce.RaySpinka.M7.FieldLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.mk : {V : Type u_1} →
+  {A : Type u_2} →
+    [inst : MeasurableSpace A] →
+      (domain : Set V) → MeasureTheory.ProbabilityMeasure (↑domain → A) → SquareIce.RaySpinka.M7.FieldLaw V A
+'SquareIce.RaySpinka.M7.FieldLaw.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.domain : {V : Type u_1} →
+  {A : Type u_2} → [inst : MeasurableSpace A] → SquareIce.RaySpinka.M7.FieldLaw V A → Set V
+'SquareIce.RaySpinka.M7.FieldLaw.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.law : {V : Type u_1} →
+  {A : Type u_2} →
+    [inst : MeasurableSpace A] →
+      (self : SquareIce.RaySpinka.M7.FieldLaw V A) → MeasureTheory.ProbabilityMeasure (↑self.domain → A)
+'SquareIce.RaySpinka.M7.FieldLaw.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.M7.RateFunction : (ℕ → ℝ) → Prop
+'SquareIce.RaySpinka.M7.RateFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.RateFunction.mk : ∀ {ρ : ℕ → ℝ},
+  (∀ (n : ℕ), 0 ≤ ρ n) →
+    (∀ {m n : ℕ}, m ≤ n → ρ n ≤ ρ m) → Filter.Tendsto ρ Filter.atTop (nhds 0) → SquareIce.RaySpinka.M7.RateFunction ρ
+'SquareIce.RaySpinka.M7.RateFunction.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.RateFunction.nonneg : ∀ {ρ : ℕ → ℝ}, SquareIce.RaySpinka.M7.RateFunction ρ → ∀ (n : ℕ), 0 ≤ ρ n
+'SquareIce.RaySpinka.M7.RateFunction.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.RateFunction.nonincreasing : ∀ {ρ : ℕ → ℝ},
+  SquareIce.RaySpinka.M7.RateFunction ρ → ∀ {m n : ℕ}, m ≤ n → ρ n ≤ ρ m
+'SquareIce.RaySpinka.M7.RateFunction.nonincreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.RateFunction.tendsto_zero : ∀ {ρ : ℕ → ℝ},
+  SquareIce.RaySpinka.M7.RateFunction ρ → Filter.Tendsto ρ Filter.atTop (nhds 0)
+'SquareIce.RaySpinka.M7.RateFunction.tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.outsideRestriction : {V : Type u_1} →
+  {A : Type u_2} →
+    [inst : MeasurableSpace A] →
+      (p : SquareIce.RaySpinka.M7.FieldLaw V A) → (s : Finset V) → (↑p.domain → A) → ↑(p.domain \ ↑s) → A
+'SquareIce.RaySpinka.M7.FieldLaw.outsideRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.measurable_outsideRestriction : ∀ {V : Type u_1} {A : Type u_2}
+  [inst : MeasurableSpace A] (p : SquareIce.RaySpinka.M7.FieldLaw V A) (s : Finset V),
+  Measurable (p.outsideRestriction s)
+'SquareIce.RaySpinka.M7.FieldLaw.measurable_outsideRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.restriction : {V : Type u_1} →
+  {A : Type u_2} →
+    [inst : MeasurableSpace A] →
+      {p : SquareIce.RaySpinka.M7.FieldLaw V A} → {I : Finset V} → ↑I ⊆ p.domain → (↑p.domain → A) → ↥I → A
+'SquareIce.RaySpinka.M7.FieldLaw.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.measurable_restriction : ∀ {V : Type u_1} {A : Type u_2} [inst : MeasurableSpace A]
+  {p : SquareIce.RaySpinka.M7.FieldLaw V A} {I : Finset V} (hID : ↑I ⊆ p.domain),
+  Measurable (SquareIce.RaySpinka.M7.FieldLaw.restriction hID)
+'SquareIce.RaySpinka.M7.FieldLaw.measurable_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.pad : {V : Type u_1} →
+  {A : Type u_2} → [inst : MeasurableSpace A] → A → (p : SquareIce.RaySpinka.M7.FieldLaw V A) → (↑p.domain → A) → V → A
+'SquareIce.RaySpinka.M7.FieldLaw.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.measurable_pad : ∀ {V : Type u_1} {A : Type u_2} [inst : MeasurableSpace A] (a₀ : A)
+  (p : SquareIce.RaySpinka.M7.FieldLaw V A), Measurable (SquareIce.RaySpinka.M7.FieldLaw.pad a₀ p)
+'SquareIce.RaySpinka.M7.FieldLaw.measurable_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.paddedLaw : {V : Type u_1} →
+  {A : Type u_2} →
+    [inst : MeasurableSpace A] → A → SquareIce.RaySpinka.M7.FieldLaw V A → MeasureTheory.ProbabilityMeasure (V → A)
+'SquareIce.RaySpinka.M7.FieldLaw.paddedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.paddedLaw_toMeasure : ∀ {V : Type u_1} {A : Type u_2} [inst : MeasurableSpace A]
+  (a₀ : A) (p : SquareIce.RaySpinka.M7.FieldLaw V A),
+  ↑(SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ p) =
+    MeasureTheory.Measure.map (SquareIce.RaySpinka.M7.FieldLaw.pad a₀ p) ↑p.law
+'SquareIce.RaySpinka.M7.FieldLaw.paddedLaw_toMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.pad_restriction : ∀ {V : Type u_1} {A : Type u_2} [inst : MeasurableSpace A] (a₀ : A)
+  {p : SquareIce.RaySpinka.M7.FieldLaw V A} {I : Finset V} (hID : ↑I ⊆ p.domain) (f : ↑p.domain → A),
+  I.restrict (SquareIce.RaySpinka.M7.FieldLaw.pad a₀ p f) = SquareIce.RaySpinka.M7.FieldLaw.restriction hID f
+'SquareIce.RaySpinka.M7.FieldLaw.pad_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.marginal : {V : Type u_1} →
+  {A : Type u_2} →
+    [inst : MeasurableSpace A] →
+      {p : SquareIce.RaySpinka.M7.FieldLaw V A} →
+        {I : Finset V} → ↑I ⊆ p.domain → MeasureTheory.ProbabilityMeasure (↥I → A)
+'SquareIce.RaySpinka.M7.FieldLaw.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.marginal_toMeasure : ∀ {V : Type u_1} {A : Type u_2} [inst : MeasurableSpace A]
+  {p : SquareIce.RaySpinka.M7.FieldLaw V A} {I : Finset V} (hID : ↑I ⊆ p.domain),
+  ↑(SquareIce.RaySpinka.M7.FieldLaw.marginal hID) =
+    MeasureTheory.Measure.map (SquareIce.RaySpinka.M7.FieldLaw.restriction hID) ↑p.law
+'SquareIce.RaySpinka.M7.FieldLaw.marginal_toMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal : {V : Type u_1} →
+  {A : Type u_2} →
+    [inst : MeasurableSpace A] →
+      MeasureTheory.ProbabilityMeasure (V → A) → (I : Finset V) → MeasureTheory.ProbabilityMeasure (↥I → A)
+'SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal_toMeasure : ∀ {V : Type u_1} {A : Type u_2} [inst : MeasurableSpace A]
+  (π : MeasureTheory.ProbabilityMeasure (V → A)) (I : Finset V),
+  ↑(SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal π I) = MeasureTheory.Measure.map I.restrict ↑π
+'SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal_toMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal_paddedLaw : ∀ {V : Type u_1} {A : Type u_2} [inst : MeasurableSpace A]
+  (a₀ : A) {p : SquareIce.RaySpinka.M7.FieldLaw V A} {I : Finset V} (hID : ↑I ⊆ p.domain),
+  SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ p) I =
+    SquareIce.RaySpinka.M7.FieldLaw.marginal hID
+'SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal_paddedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.preimage_cylinder_pad : ∀ {V : Type u_1} {A : Type u_2} [inst : MeasurableSpace A]
+  (a₀ : A) {p : SquareIce.RaySpinka.M7.FieldLaw V A} {I : Finset V} (hID : ↑I ⊆ p.domain) (E : Set (↥I → A)),
+  SquareIce.RaySpinka.M7.FieldLaw.pad a₀ p ⁻¹' MeasureTheory.cylinder I E =
+    SquareIce.RaySpinka.M7.FieldLaw.restriction hID ⁻¹' E
+'SquareIce.RaySpinka.M7.FieldLaw.preimage_cylinder_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.FieldLaw.paddedLaw_cylinder_real : ∀ {V : Type u_1} {A : Type u_2} [inst : MeasurableSpace A]
+  (a₀ : A) {p : SquareIce.RaySpinka.M7.FieldLaw V A} {I : Finset V} (hID : ↑I ⊆ p.domain) (E : Set (↥I → A)),
+  MeasurableSet E →
+    (↑(SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ p)).real (MeasureTheory.cylinder I E) =
+      (↑(SquareIce.RaySpinka.M7.FieldLaw.marginal hID)).real E
+'SquareIce.RaySpinka.M7.FieldLaw.paddedLaw_cylinder_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.LocallyMixing : {V : Type u_1} →
+  {A : Type u_2} →
+    [inst : MeasurableSpace A] →
+      (box : ℕ → Finset V) → Monotone box → Set (SquareIce.RaySpinka.M7.FieldLaw V A) → (ℕ → ℝ) → Prop
+'SquareIce.RaySpinka.M7.LocallyMixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.locallyMixing_dist_marginal_real : ∀ {V : Type u_1} {A : Type u_2} [inst : MeasurableSpace A]
+  {box : ℕ → Finset V} {hbox : Monotone box} {M : Set (SquareIce.RaySpinka.M7.FieldLaw V A)} {ρ : ℕ → ℝ},
+  SquareIce.RaySpinka.M7.LocallyMixing box hbox M ρ →
+    ∀ {n k : ℕ},
+      1 ≤ n →
+        ∀ (hkn : k ≤ n) (I : Finset V) (hIk : I ⊆ box k) (p q : SquareIce.RaySpinka.M7.FieldLaw V A),
+          p ∈ M →
+            q ∈ M →
+              ∀ (hp : ↑(box n) ⊆ p.domain) (hq : ↑(box n) ⊆ q.domain) (E : Set (↥I → A)),
+                MeasurableSet E →
+                  dist ((↑(SquareIce.RaySpinka.M7.FieldLaw.marginal ⋯)).real E)
+                      ((↑(SquareIce.RaySpinka.M7.FieldLaw.marginal ⋯)).real E) ≤
+                    ↑I.card * ρ (n - k)
+'SquareIce.RaySpinka.M7.locallyMixing_dist_marginal_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.cauchySeq_paddedLaw_cylinder_real : ∀ {V : Type u_1} {A : Type u_2} [Finite A]
+  [inst : MeasurableSpace A] [DiscreteMeasurableSpace A] {box : ℕ → Finset V} {hbox : Monotone box} {ρ : ℕ → ℝ},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V), ∃ k, v ∈ box k) →
+      ∀ (μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A),
+        SquareIce.RaySpinka.M7.LocallyMixing box hbox (Set.range μ) ρ →
+          (∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) →
+            ∀ (a₀ : A) {I : Finset V} (E : Set (↥I → A)),
+              CauchySeq fun i =>
+                (↑(SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i))).real (MeasureTheory.cylinder I E)
+'SquareIce.RaySpinka.M7.cauchySeq_paddedLaw_cylinder_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.exists_probabilityMeasure_tendsto_paddedLaw : ∀ {V : Type u_1} {A : Type u_2}
+  [inst : Countable V] [inst_1 : Finite A] [inst_2 : TopologicalSpace A] [inst_3 : DiscreteTopology A]
+  [inst_4 : MeasurableSpace A] [inst_5 : BorelSpace A] {box : ℕ → Finset V} {hbox : Monotone box} {ρ : ℕ → ℝ},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V), ∃ k, v ∈ box k) →
+      ∀ (μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A),
+        SquareIce.RaySpinka.M7.LocallyMixing box hbox (Set.range μ) ρ →
+          (∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) →
+            ∀ (a₀ : A),
+              ∃ π, Filter.Tendsto (fun i => SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) Filter.atTop (nhds π)
+'SquareIce.RaySpinka.M7.exists_probabilityMeasure_tendsto_paddedLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.M7.eq_of_tendsto_paddedLaw : ∀ {V : Type u_1} {A : Type u_2} [inst : Countable V]
+  [inst_1 : Finite A] [inst_2 : TopologicalSpace A] [inst_3 : DiscreteTopology A] [inst_4 : MeasurableSpace A]
+  [inst_5 : BorelSpace A] {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A},
+  (∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) →
+    ∀ (a₀ a₁ : A) {π₀ π₁ : MeasureTheory.ProbabilityMeasure (V → A)},
+      Filter.Tendsto (fun i => SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) Filter.atTop (nhds π₀) →
+        Filter.Tendsto (fun i => SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₁ (μ i)) Filter.atTop (nhds π₁) → π₀ = π₁
+'SquareIce.RaySpinka.M7.eq_of_tendsto_paddedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.exists_probabilityMeasure_tendsto_all_padding : ∀ {V : Type u_1} {A : Type u_2}
+  [inst : Countable V] [inst_1 : Finite A] [Nonempty A] [inst_3 : TopologicalSpace A] [inst_4 : DiscreteTopology A]
+  [inst_5 : MeasurableSpace A] [inst_6 : BorelSpace A] {box : ℕ → Finset V} {hbox : Monotone box} {ρ : ℕ → ℝ},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V), ∃ k, v ∈ box k) →
+      ∀ (μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A),
+        SquareIce.RaySpinka.M7.LocallyMixing box hbox (Set.range μ) ρ →
+          (∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) →
+            ∃ π,
+              ∀ (a₀ : A),
+                Filter.Tendsto (fun i => SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) Filter.atTop (nhds π)
+'SquareIce.RaySpinka.M7.exists_probabilityMeasure_tendsto_all_padding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.M7.tendsto_ambientMarginal_paddedLaw : ∀ {V : Type u_1} {A : Type u_2} [inst : Countable V]
+  [inst_1 : Finite A] [inst_2 : TopologicalSpace A] [inst_3 : DiscreteTopology A] [inst_4 : MeasurableSpace A]
+  [inst_5 : BorelSpace A] {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A} (a₀ : A)
+  {π : MeasureTheory.ProbabilityMeasure (V → A)},
+  Filter.Tendsto (fun i => SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) Filter.atTop (nhds π) →
+    ∀ (I : Finset V),
+      Filter.Tendsto
+        (fun i =>
+          SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) I)
+        Filter.atTop (nhds (SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal π I))
+'SquareIce.RaySpinka.M7.tendsto_ambientMarginal_paddedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.eventually_ambientMarginal_paddedLaw_eq_original : ∀ {V : Type u_1} {A : Type u_2}
+  [inst : MeasurableSpace A] {μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A},
+  (∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) →
+    ∀ (a₀ : A) (I : Finset V),
+      ∀ᶠ (i : ℕ) in Filter.atTop,
+        ∃ (hi : ↑I ⊆ (μ i).domain),
+          SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) I =
+            SquareIce.RaySpinka.M7.FieldLaw.marginal hi
+'SquareIce.RaySpinka.M7.eventually_ambientMarginal_paddedLaw_eq_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.M7.exists_probabilityMeasure_limit_with_marginals : ∀ {V : Type u_1} {A : Type u_2}
+  [inst : Countable V] [inst_1 : Finite A] [Nonempty A] [inst_3 : TopologicalSpace A] [inst_4 : DiscreteTopology A]
+  [inst_5 : MeasurableSpace A] [inst_6 : BorelSpace A] {box : ℕ → Finset V} {hbox : Monotone box} {ρ : ℕ → ℝ},
+  SquareIce.RaySpinka.M7.RateFunction ρ →
+    (∀ (v : V), ∃ k, v ∈ box k) →
+      ∀ (μ : ℕ → SquareIce.RaySpinka.M7.FieldLaw V A),
+        SquareIce.RaySpinka.M7.LocallyMixing box hbox (Set.range μ) ρ →
+          (∀ (v : V), ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (μ i).domain) →
+            ∃ π,
+              (∀ (a₀ : A),
+                  Filter.Tendsto (fun i => SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) Filter.atTop (nhds π)) ∧
+                ∀ (a₀ : A) (I : Finset V),
+                  Filter.Tendsto
+                    (fun i =>
+                      SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal
+                        (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (μ i)) I)
+                    Filter.atTop (nhds (SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal π I))
+'SquareIce.RaySpinka.M7.exists_probabilityMeasure_limit_with_marginals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.M7.integerBox : (d : ℕ) → ℕ → Finset (Fin d → ℤ)
+'SquareIce.RaySpinka.M7.integerBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.mem_integerBox : ∀ {d n : ℕ} {x : Fin d → ℤ},
+  x ∈ SquareIce.RaySpinka.M7.integerBox d n ↔ ∀ (i : Fin d), -↑n ≤ x i ∧ x i ≤ ↑n
+'SquareIce.RaySpinka.M7.mem_integerBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.M7.integerBox_mono : ∀ (d : ℕ), Monotone (SquareIce.RaySpinka.M7.integerBox d)
+'SquareIce.RaySpinka.M7.integerBox_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.M7.exists_integerBox_cover : ∀ (d : ℕ) (x : Fin d → ℤ),
+  ∃ n, x ∈ SquareIce.RaySpinka.M7.integerBox d n
+'SquareIce.RaySpinka.M7.exists_integerBox_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.M7.card_integerBox : ∀ (d n : ℕ), (SquareIce.RaySpinka.M7.integerBox d n).card = (2 * n + 1) ^ d
+'SquareIce.RaySpinka.M7.card_integerBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.M7.locallyMixing_dist_integerBox_marginal_real : ∀ {A : Type u_1} [inst : MeasurableSpace A]
+  {d : ℕ} {M : Set (SquareIce.RaySpinka.M7.FieldLaw (Fin d → ℤ) A)} {ρ : ℕ → ℝ},
+  SquareIce.RaySpinka.M7.LocallyMixing (SquareIce.RaySpinka.M7.integerBox d) ⋯ M ρ →
+    ∀ {n k : ℕ},
+      1 ≤ n →
+        ∀ (hkn : k ≤ n) (p q : SquareIce.RaySpinka.M7.FieldLaw (Fin d → ℤ) A),
+          p ∈ M →
+            q ∈ M →
+              ∀ (hp : ↑(SquareIce.RaySpinka.M7.integerBox d n) ⊆ p.domain)
+                (hq : ↑(SquareIce.RaySpinka.M7.integerBox d n) ⊆ q.domain)
+                (E : Set (↥(SquareIce.RaySpinka.M7.integerBox d k) → A)),
+                MeasurableSet E →
+                  dist ((↑(SquareIce.RaySpinka.M7.FieldLaw.marginal ⋯)).real E)
+                      ((↑(SquareIce.RaySpinka.M7.FieldLaw.marginal ⋯)).real E) ≤
+                    ↑((2 * k + 1) ^ d) * ρ (n - k)
+'SquareIce.RaySpinka.M7.locallyMixing_dist_integerBox_marginal_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.M7.Client.constantColorLaw : (d : ℕ) → Fin 3 → SquareIce.RaySpinka.M7.FieldLaw (Fin d → ℤ) (Fin 3)
+'SquareIce.RaySpinka.M7.Client.constantColorLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.M7.Client.constantColorSequence : (d : ℕ) →
+  Fin 3 → ℕ → SquareIce.RaySpinka.M7.FieldLaw (Fin d → ℤ) (Fin 3)
+'SquareIce.RaySpinka.M7.Client.constantColorSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.M7.Client.zero_rateFunction : SquareIce.RaySpinka.M7.RateFunction fun x => 0
+'SquareIce.RaySpinka.M7.Client.zero_rateFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.M7.Client.constantColorSequence_locallyMixing : ∀ (d : ℕ) (a : Fin 3),
+  SquareIce.RaySpinka.M7.LocallyMixing (SquareIce.RaySpinka.M7.integerBox d) ⋯
+    (Set.range (SquareIce.RaySpinka.M7.Client.constantColorSequence d a)) fun x => 0
+'SquareIce.RaySpinka.M7.Client.constantColorSequence_locallyMixing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.M7.Client.constantColorSequence_exhausts : ∀ (d : ℕ) (a : Fin 3) (v : Fin d → ℤ),
+  ∀ᶠ (i : ℕ) in Filter.atTop, v ∈ (SquareIce.RaySpinka.M7.Client.constantColorSequence d a i).domain
+'SquareIce.RaySpinka.M7.Client.constantColorSequence_exhausts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.M7.Client.constantColor_limit : ∀ (d : ℕ) (a : Fin 3),
+  ∃ π,
+    (∀ (a₀ : Fin 3),
+        Filter.Tendsto
+          (fun i =>
+            SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (SquareIce.RaySpinka.M7.Client.constantColorSequence d a i))
+          Filter.atTop (nhds π)) ∧
+      ∀ (a₀ : Fin 3) (I : Finset (Fin d → ℤ)),
+        Filter.Tendsto
+          (fun i =>
+            SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal
+              (SquareIce.RaySpinka.M7.FieldLaw.paddedLaw a₀ (SquareIce.RaySpinka.M7.Client.constantColorSequence d a i))
+              I)
+          Filter.atTop (nhds (SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal π I))
+'SquareIce.RaySpinka.M7.Client.constantColor_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.M7.Client.constantColor_limit_padding_zero_one_two : ∀ (d : ℕ) (a : Fin 3),
+  ∃ π,
+    Filter.Tendsto
+        (fun i =>
+          SquareIce.RaySpinka.M7.FieldLaw.paddedLaw 0 (SquareIce.RaySpinka.M7.Client.constantColorSequence d a i))
+        Filter.atTop (nhds π) ∧
+      Filter.Tendsto
+          (fun i =>
+            SquareIce.RaySpinka.M7.FieldLaw.paddedLaw 1 (SquareIce.RaySpinka.M7.Client.constantColorSequence d a i))
+          Filter.atTop (nhds π) ∧
+        Filter.Tendsto
+          (fun i =>
+            SquareIce.RaySpinka.M7.FieldLaw.paddedLaw 2 (SquareIce.RaySpinka.M7.Client.constantColorSequence d a i))
+          Filter.atTop (nhds π)
+'SquareIce.RaySpinka.M7.Client.constantColor_limit_padding_zero_one_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

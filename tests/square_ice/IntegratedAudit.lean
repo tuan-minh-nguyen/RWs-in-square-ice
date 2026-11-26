@@ -4058,3 +4058,1509 @@ import SquareIce
 #print axioms SquareIce.Analysis.CumulativeQaddUpperClient.logb_eight_div_two
 #print axioms SquareIce.Analysis.CumulativeQaddUpperClient.cumulativeBand_one_three_upper
 #print axioms SquareIce.Analysis.CumulativeQaddUpperClient.exists_cumulativeBand_one_three_bound
+
+/-! Independent audit: PinnedFlatStarE3Audit.lean. -/
+open SquareIce
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.signToggle
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.signToggle
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.signToggleEquiv
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.signToggleEquiv
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.expect_signToggle
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.expect_signToggle
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.sign_transform_univ
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.sign_transform_univ
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.observable_transform
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.observable_transform
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.expect_signObservable_of_flip_invariant
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.expect_signObservable_of_flip_invariant
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.integral_signObservable_of_flip_invariant
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.integral_signObservable_of_flip_invariant
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.actualPlusObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.actualPlusObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.modulatedSpinObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.modulatedSpinObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.modulatedSpinObservable_actual
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.modulatedSpinObservable_actual
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.modulatedSpinObservable_bounded
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.modulatedSpinObservable_bounded
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.expect_modulatedSpinObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.expect_modulatedSpinObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.actualPlusObservable_nonneg
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.actualPlusObservable_nonneg
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.integral_actualPlusObservable_eq_zero_of_unrestricted_E3
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.integral_actualPlusObservable_eq_zero_of_unrestricted_E3
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.not_unrestricted_E3_of_actualPlus_integral_pos
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.not_unrestricted_E3_of_actualPlus_integral_pos
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.flatFirstEquiv
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.flatFirstEquiv
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.flatSecondEquiv
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.flatSecondEquiv
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.measurePreserving_flatFirstEquiv
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.measurePreserving_flatFirstEquiv
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.measurePreserving_flatSecondEquiv
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.measurePreserving_flatSecondEquiv
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.vertexMod_even_ne_odd
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.vertexMod_even_ne_odd
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.selectedField_periodicLift_flipFirst
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.selectedField_periodicLift_flipFirst
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.selectedField_periodicLift_flipSecond
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.selectedField_periodicLift_flipSecond
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.mem_periodicLift_flipFirst_iff
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.mem_periodicLift_flipFirst_iff
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.mem_periodicLift_flipSecond_iff
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.mem_periodicLift_flipSecond_iff
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.selectedSignObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.selectedSignObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.selectedSignObservable_flipFirst
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.selectedSignObservable_flipFirst
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.selectedSignObservable_flipSecond
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.selectedSignObservable_flipSecond
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.integral_flatPair_selected_signObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.integral_flatPair_selected_signObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.goodSeeds_flatPair
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.goodSeeds_flatPair
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.physicalComponent_eq_singleton_of_flatStar
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.physicalComponent_eq_singleton_of_flatStar
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.actualComponentSigns_componentIndex_bool
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.actualComponentSigns_componentIndex_bool
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.actualComponentSigns_flatPair_first
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.actualComponentSigns_flatPair_first
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.actualComponentSigns_flatPair_second
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.actualComponentSigns_flatPair_second
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientX
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientX
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientY
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientY
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.oddFace_clientX
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.oddFace_clientX
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.oddFace_clientY
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.oddFace_clientY
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.client_residue_ne
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.client_residue_ne
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientFlatOdd
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientFlatOdd
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientObservable_apply
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientObservable_apply
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientObservable_values
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.clientObservable_values
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.abs_clientObservable_le
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.abs_clientObservable_le
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.expect_clientObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.expect_clientObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.client_pinned_integral_eq_five
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.client_pinned_integral_eq_five
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.client_goodSeeds
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.PinnedE3.client_goodSeeds
+
+
+/-! Independent audit: ActualNormalizedArbitraryBandMomentsAudit.lean. -/
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodSeeds_mono
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodSeeds_mono
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.physicalComponent_eq_iff
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.physicalComponent_eq_iff
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentIndex_eq_iff
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentIndex_eq_iff
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentMoment_eq_markedPairs
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentMoment_eq_markedPairs
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentMoment_eq_of_subset_of_active_subset
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentMoment_eq_of_subset_of_active_subset
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.RadiusActiveBetween
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.RadiusActiveBetween
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.rootedActiveBetween_iff
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.rootedActiveBetween_iff
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.heightLocallyPersistent_radiusActiveBetween
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.heightLocallyPersistent_radiusActiveBetween
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.measurableSet_radiusActiveBetween
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.measurableSet_radiusActiveBetween
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.markedTermBetween
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.markedTermBetween
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandBetween
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandBetween
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.normalizedBandBetween
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.normalizedBandBetween
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.measurable_normalizedBandBetween
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.measurable_normalizedBandBetween
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalCylinder
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalCylinder
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.dyadicCandidates_subset_intervalCylinder
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.dyadicCandidates_subset_intervalCylinder
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.ae_goodSeeds_intervalCylinder
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.ae_goodSeeds_intervalCylinder
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.exists_dyadicActive_of_between
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.exists_dyadicActive_of_between
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.mem_intervalCylinder_of_between
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.mem_intervalCylinder_of_between
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.dyadic_level_unique
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.dyadic_level_unique
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandBetween_actualComponentSigns
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandBetween_actualComponentSigns
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.markedTermTrim
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.markedTermTrim
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.sum_markedTermTrim
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.sum_markedTermTrim
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentAmplitudeTrim
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentAmplitudeTrim
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandTrim
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandTrim
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandTrim_eq_componentAmplitudeTrim
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandTrim_eq_componentAmplitudeTrim
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandBetween_eq_sum_trim
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandBetween_eq_sum_trim
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentAmplitude
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentAmplitude
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandBetween_eq_intervalComponentAmplitude
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.conditionalNormalizedBandBetween_eq_intervalComponentAmplitude
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentEnergy
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentEnergy
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.expect_conditionalNormalizedBandBetween_pow_two_mul_le
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.expect_conditionalNormalizedBandBetween_pow_two_mul_le
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.radiusActiveBetween_eq_of_componentIndex_eq
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.radiusActiveBetween_eq_of_componentIndex_eq
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentAmplitudeTrim_eq_if
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentAmplitudeTrim_eq_if
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentAmplitudeTrim_sq_le
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentAmplitudeTrim_sq_le
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentAmplitudeTrim_mul_of_ne
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentAmplitudeTrim_mul_of_ne
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentAmplitude_sq
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentAmplitude_sq
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentEnergy_eq_sum_trim
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentEnergy_eq_sum_trim
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentEnergy_le_sum_componentMoment
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentEnergy_le_sum_componentMoment
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.rootedShellEnergy_mono_left
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.rootedShellEnergy_mono_left
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentMoment_intervalCylinder_le_sourceDyadicEnergy
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.componentMoment_intervalCylinder_le_sourceDyadicEnergy
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentEnergy_pow_le
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentEnergy_pow_le
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentEnergy_pow_le_source
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalComponentEnergy_pow_le_source
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.abs_unsignedNormalizedSummand_le_two_of_finite
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.abs_unsignedNormalizedSummand_le_two_of_finite
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.abs_normalizedSummand_le_two_of_finite
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.abs_normalizedSummand_le_two_of_finite
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.abs_conditionalNormalizedBandBetween_le
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.abs_conditionalNormalizedBandBetween_le
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.abs_normalizedBandBetween_le
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.abs_normalizedBandBetween_le
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.integrable_normalizedBandBetween_pow_two_mul
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.integrable_normalizedBandBetween_pow_two_mul
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.integral_normalizedBandBetween_le_of_source_bound
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.integral_normalizedBandBetween_le_of_source_bound
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.exists_uniform_normalizedBandBetween_moment_bound
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.exists_uniform_normalizedBandBetween_moment_bound
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.normalizedBandBetween_eq_of_subset
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.normalizedBandBetween_eq_of_subset
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.unsignedNormalizedSummand_ne_zero_of_radiusActiveBetween
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.unsignedNormalizedSummand_ne_zero_of_radiusActiveBetween
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.normalizedSummand_ne_zero_of_radiusActiveBetween
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.normalizedSummand_ne_zero_of_radiusActiveBetween
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.exists_uniform_normalizedBandBetween_abs_moment_bound
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.exists_uniform_normalizedBandBetween_abs_moment_bound
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.defectUpperRadius
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.defectUpperRadius
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.one_lt_defectUpperRadius
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.one_lt_defectUpperRadius
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodDefectSample_goodSeeds_singleton
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodDefectSample_goodSeeds_singleton
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodDefectSample_radiusActiveBetween
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodDefectSample_radiusActiveBetween
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodDefectSample_normalizedBandBetween_ne_zero
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodDefectSample_normalizedBandBetween_ne_zero
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodDefectSample_conditionalFourthMoment_pos
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodDefectSample_conditionalFourthMoment_pos
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.numeric_bandJ_one_two
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.numeric_bandJ_one_two
+
+#check @SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodUnsignedIndex_mem_defect_intervalCylinder
+#print axioms SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.goodUnsignedIndex_mem_defect_intervalCylinder
+
+
+/-! Independent audit: RaySpinkaReturnWindowAudit.lean. -/
+#check @SquareIce.RaySpinka.SourceAudit.eq_zero_of_modThree_mem_zeroHeightReturnWindow
+#print axioms SquareIce.RaySpinka.SourceAudit.eq_zero_of_modThree_mem_zeroHeightReturnWindow
+#check @SquareIce.RaySpinka.SourceAudit.first_modThree_eq_zero_of_zeroHeightReturn
+#print axioms SquareIce.RaySpinka.SourceAudit.first_modThree_eq_zero_of_zeroHeightReturn
+#check @SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk
+#print axioms SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk
+#check @SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_step
+#print axioms SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_step
+#check @SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_return_example
+#print axioms SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_return_example
+
+
+/-! Independent audit: FiniteAlternatingAudit.lean. -/
+open SquareIce.RaySpinka.FiniteAlternating
+
+#print axioms VertexConnected
+#print axioms FiniteSimplyConnected
+#print axioms FiniteSimplyConnected.rec
+#print axioms FiniteSimplyConnected.domain
+#print axioms FiniteSimplyConnected.complement
+#print axioms parityHeight
+#print axioms Height01
+#print axioms heightToColor
+#print axioms colorToHeight
+#print axioms heightColorEquiv
+#print axioms height01_even_iff
+#print axioms height01_even
+#print axioms height01_odd
+#print axioms height01Fintype
+#print axioms height01Card
+#print axioms uniformHeight01Law
+#print axioms uniformHeight01Law_map_mod_three
+#print axioms uniformHeight01Law_apply
+
+
+/-! Independent audit: RaySpinkaCor43ReturnGeometryAudit.lean. -/
+#check SquareIce.RaySpinka.Cor43.InsideZeroModSix
+#print axioms SquareIce.RaySpinka.Cor43.InsideZeroModSix
+#check SquareIce.RaySpinka.Cor43.firstInsideZeroModSixIndex?
+#print axioms SquareIce.RaySpinka.Cor43.firstInsideZeroModSixIndex?
+#check SquareIce.RaySpinka.Cor43.firstInsideZeroModSixIndex?_some_spec
+#print axioms SquareIce.RaySpinka.Cor43.firstInsideZeroModSixIndex?_some_spec
+#check SquareIce.RaySpinka.Cor43.firstInsideZeroModSixIndex?_eq_some_of_spec
+#print axioms SquareIce.RaySpinka.Cor43.firstInsideZeroModSixIndex?_eq_some_of_spec
+#check SquareIce.RaySpinka.Cor43.not_subset_of_getElem?_before_firstInsideIndex
+#print axioms SquareIce.RaySpinka.Cor43.not_subset_of_getElem?_before_firstInsideIndex
+#check SquareIce.RaySpinka.Cor43.subset_of_getElem?_of_firstInsideIndex_le
+#print axioms SquareIce.RaySpinka.Cor43.subset_of_getElem?_of_firstInsideIndex_le
+#check SquareIce.RaySpinka.Cor43.enclosed_subset_of_getElem?_of_firstInsideIndex_le
+#print axioms SquareIce.RaySpinka.Cor43.enclosed_subset_of_getElem?_of_firstInsideIndex_le
+#check SquareIce.RaySpinka.Cor43.firstInsideZeroModSixIndex_of_return
+#print axioms SquareIce.RaySpinka.Cor43.firstInsideZeroModSixIndex_of_return
+#check SquareIce.RaySpinka.Cor43.exists_firstInsideZeroModSix_eq_zero_of_return
+#print axioms SquareIce.RaySpinka.Cor43.exists_firstInsideZeroModSix_eq_zero_of_return
+#check SquareIce.RaySpinka.Cor43.genuineEssentialTrace_firstInsideZeroModSixIndex_of_return
+#print axioms SquareIce.RaySpinka.Cor43.genuineEssentialTrace_firstInsideZeroModSixIndex_of_return
+#check SquareIce.RaySpinka.Cor43.essentialSignSequence
+#print axioms SquareIce.RaySpinka.Cor43.essentialSignSequence
+#check SquareIce.RaySpinka.Cor43.essentialSignSequence_length
+#print axioms SquareIce.RaySpinka.Cor43.essentialSignSequence_length
+#check SquareIce.RaySpinka.Cor43.listWalkDisplacement
+#print axioms SquareIce.RaySpinka.Cor43.listWalkDisplacement
+#check SquareIce.RaySpinka.Cor43.essentialWalkChoices
+#print axioms SquareIce.RaySpinka.Cor43.essentialWalkChoices
+#check SquareIce.RaySpinka.Cor43.walkEndpoint_essentialWalkChoices
+#print axioms SquareIce.RaySpinka.Cor43.walkEndpoint_essentialWalkChoices
+#check SquareIce.RaySpinka.Cor43.height_eq_add_two_mul_walkStep
+#print axioms SquareIce.RaySpinka.Cor43.height_eq_add_two_mul_walkStep
+#check SquareIce.RaySpinka.Cor43.traceHeight_eq_parent_add_displacement
+#print axioms SquareIce.RaySpinka.Cor43.traceHeight_eq_parent_add_displacement
+#check SquareIce.RaySpinka.Cor43.traceHeight_eq_zero_of_walkEndpoint
+#print axioms SquareIce.RaySpinka.Cor43.traceHeight_eq_zero_of_walkEndpoint
+#check SquareIce.RaySpinka.Cor43.firstInsideZeroModSixIndex_of_walkReturn
+#print axioms SquareIce.RaySpinka.Cor43.firstInsideZeroModSixIndex_of_walkReturn
+
+#check SquareIce.RaySpinka.Cor43.Client.returnClientHeight
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClientHeight
+#check SquareIce.RaySpinka.Cor43.Client.returnClientHeight_of_mem_outer
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClientHeight_of_mem_outer
+#check SquareIce.RaySpinka.Cor43.Client.returnClientHeight_of_mem_middle
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClientHeight_of_mem_middle
+#check SquareIce.RaySpinka.Cor43.Client.returnClientParent
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClientParent
+#check SquareIce.RaySpinka.Cor43.Client.returnClientChild
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClientChild
+#check SquareIce.RaySpinka.Cor43.Client.returnClientGrandchild
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClientGrandchild
+#check SquareIce.RaySpinka.Cor43.Client.returnClient_child_subset_parent
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClient_child_subset_parent
+#check SquareIce.RaySpinka.Cor43.Client.returnClient_grandchild_subset_child
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClient_grandchild_subset_child
+#check SquareIce.RaySpinka.Cor43.Client.returnClient_grandchild_subset_test
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClient_grandchild_subset_test
+#check SquareIce.RaySpinka.Cor43.Client.returnClient_isChain
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClient_isChain
+#check SquareIce.RaySpinka.Cor43.Client.returnClient_nested
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClient_nested
+#check SquareIce.RaySpinka.Cor43.Client.returnClient_firstInsideIndex
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClient_firstInsideIndex
+#check SquareIce.RaySpinka.Cor43.Client.returnClient_two_inside
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClient_two_inside
+#check SquareIce.RaySpinka.Cor43.Client.returnClient_return
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClient_return
+#check SquareIce.RaySpinka.Cor43.Client.returnClient_signEndpoint
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClient_signEndpoint
+#check SquareIce.RaySpinka.Cor43.Client.returnClient_firstInsideZeroModSixIndex
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClient_firstInsideZeroModSixIndex
+#check SquareIce.RaySpinka.Cor43.Client.returnClient_selected_origin
+#print axioms SquareIce.RaySpinka.Cor43.Client.returnClient_selected_origin
+
+
+/-! Independent audit: RaySpinkaWalkHittingAudit.lean. -/
+namespace SquareIce.RaySpinka
+
+#check essentialWalkPosition
+#print axioms essentialWalkPosition
+#check AvoidsThreeZFrom
+#print axioms AvoidsThreeZFrom
+#check AvoidThreeZEvent
+#print axioms AvoidThreeZEvent
+#check avoidThreeZEventFintype
+#print axioms avoidThreeZEventFintype
+#check card_avoidThreeZEvent_le_two
+#print axioms card_avoidThreeZEvent_le_two
+#check uniformWalkLaw_avoidThreeZ_le
+#print axioms uniformWalkLaw_avoidThreeZ_le
+#check avoidThreeZProbability
+#print axioms avoidThreeZProbability
+#check avoidThreeZProbability_le
+#print axioms avoidThreeZProbability_le
+#check avoidThreeZProbability_le_two_mul_exp
+#print axioms avoidThreeZProbability_le_two_mul_exp
+#check zeroHeightWalkLength_le_add_two
+#print axioms zeroHeightWalkLength_le_add_two
+#check zeroHeightWalkLength_le_add_of_two_le
+#print axioms zeroHeightWalkLength_le_add_of_two_le
+#check essentialReturnWalkLength_le_length
+#print axioms essentialReturnWalkLength_le_length
+#check FirstInsideZeroHeightAt
+#print axioms FirstInsideZeroHeightAt
+#check zeroHeightWalkLength_return_firstInside
+#print axioms zeroHeightWalkLength_return_firstInside
+#check essentialWalkPosition_zero_ofFn
+#print axioms essentialWalkPosition_zero_ofFn
+#check FirstInsideZeroHeightEvent
+#print axioms FirstInsideZeroHeightEvent
+#check walkReturn_subset_firstInsideZeroHeightEvent
+#print axioms walkReturn_subset_firstInsideZeroHeightEvent
+#check firstInsideZeroHeightProbability
+#print axioms firstInsideZeroHeightProbability
+#check firstInsideZeroHeightProbability_lower
+#print axioms firstInsideZeroHeightProbability_lower
+#check firstInsideZeroHeightProbability_two
+#print axioms firstInsideZeroHeightProbability_two
+
+end SquareIce.RaySpinka
+
+
+/-! Independent audit: RaySpinkaLimitCouplingAudit.lean. -/
+#print axioms SquareIce.RaySpinka.LimitCoupling.indepFun_of_tendsto_probabilityMeasure
+#print axioms SquareIce.RaySpinka.LimitCoupling.indepFun_map_of_comp
+#print axioms SquareIce.RaySpinka.LimitCoupling.process_indepFun_of_tendsto_probabilityMeasure
+#print axioms SquareIce.RaySpinka.LimitCoupling.tendsto_measureReal_of_isClopen
+#print axioms SquareIce.RaySpinka.LimitCoupling.measureReal_le_of_tendsto_probabilityMeasure
+#print axioms SquareIce.RaySpinka.LimitCoupling.indepFun_exterior_of_tendsto_probabilityMeasure
+#print axioms SquareIce.RaySpinka.LimitCoupling.disagreementAt
+#print axioms SquareIce.RaySpinka.LimitCoupling.isClopen_disagreementAt
+#print axioms SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling
+#print axioms SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling.mk
+#print axioms SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling.rec
+#print axioms SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling.law
+#print axioms SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling.map_fst
+#print axioms SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling.map_snd
+#print axioms SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling.independent
+#print axioms SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling.disagreement_le
+#print axioms SquareIce.RaySpinka.LimitCoupling.ExteriorCoupling.joint_law_eq_prod
+#print axioms SquareIce.RaySpinka.LimitCoupling.exists_subseq_probabilityMeasure_prod_marginals
+#print axioms SquareIce.RaySpinka.LimitCoupling.exists_subseq_exteriorCoupling
+#print axioms SquareIce.RaySpinka.LimitCoupling.OrderedLimitCouplings
+#print axioms SquareIce.RaySpinka.LimitCoupling.OrderedLimitCouplings.mk
+#print axioms SquareIce.RaySpinka.LimitCoupling.OrderedLimitCouplings.rec
+#print axioms SquareIce.RaySpinka.LimitCoupling.OrderedLimitCouplings.approximant_limit
+#print axioms SquareIce.RaySpinka.LimitCoupling.OrderedLimitCouplings.limit_approximant
+#print axioms SquareIce.RaySpinka.LimitCoupling.OrderedLimitCouplings.limit_limit
+#print axioms SquareIce.RaySpinka.LimitCoupling.nonempty_orderedLimitCouplings
+#print axioms SquareIce.RaySpinka.LimitCoupling.restrictField
+#print axioms SquareIce.RaySpinka.LimitCoupling.extendField
+#print axioms SquareIce.RaySpinka.LimitCoupling.extendField_apply_of_mem
+#print axioms SquareIce.RaySpinka.LimitCoupling.extendField_apply_of_not_mem
+#print axioms SquareIce.RaySpinka.LimitCoupling.restrictField_extendField
+#print axioms SquareIce.RaySpinka.LimitCoupling.measurable_restrictField
+#print axioms SquareIce.RaySpinka.LimitCoupling.continuous_restrictField
+#print axioms SquareIce.RaySpinka.LimitCoupling.measurable_extendField
+#print axioms SquareIce.RaySpinka.LimitCoupling.continuous_extendField
+#print axioms SquareIce.RaySpinka.LimitCoupling.extendLaw
+#print axioms SquareIce.RaySpinka.LimitCoupling.restrictLaw
+#print axioms SquareIce.RaySpinka.LimitCoupling.restrictLaw_extendLaw
+#print axioms SquareIce.RaySpinka.LimitCoupling.extendCouplingLaw
+#print axioms SquareIce.RaySpinka.LimitCoupling.extendCouplingLaw_map_fst
+#print axioms SquareIce.RaySpinka.LimitCoupling.extendCouplingLaw_map_snd
+#print axioms SquareIce.RaySpinka.LimitCoupling.extendCouplingLaw_independent
+#print axioms SquareIce.RaySpinka.LimitCoupling.domainDisagreementAt
+#print axioms SquareIce.RaySpinka.LimitCoupling.isClopen_domainDisagreementAt
+#print axioms SquareIce.RaySpinka.LimitCoupling.extendCouplingLaw_disagreementReal_of_mem
+#print axioms SquareIce.RaySpinka.LimitCoupling.Client.booleanFieldLaw
+#print axioms SquareIce.RaySpinka.LimitCoupling.Client.booleanIndependentPair
+#print axioms SquareIce.RaySpinka.LimitCoupling.Client.booleanQ
+#print axioms SquareIce.RaySpinka.LimitCoupling.Client.booleanOrderedLimitCouplings
+
+
+/-! Independent audit: RaySpinkaGeneralHeightAudit.lean. -/
+#print axioms SquareIce.RaySpinkaGeneralHeight.latticeGraph
+#print axioms SquareIce.RaySpinkaGeneralHeight.IsHeightOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.IsProperColoringOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.walkIntegral
+#print axioms SquareIce.RaySpinkaGeneralHeight.walkIntegral_nil
+#print axioms SquareIce.RaySpinkaGeneralHeight.walkIntegral_cons
+#print axioms SquareIce.RaySpinkaGeneralHeight.ColorCurlFreeOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.walkIntegral_eq_of_closed
+#print axioms SquareIce.RaySpinkaGeneralHeight.IsGradientOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.primitiveOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.heightOn_isProperColoringOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.heightOn_ext_of_mod_three
+#print axioms SquareIce.RaySpinkaGeneralHeight.existsUnique_heightOn_of_colorCurlFreeOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.exists_heightOn_iff_colorCurlFreeOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.colorCurl_plaquetteOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.IsSimplyConnected
+#print axioms SquareIce.RaySpinkaGeneralHeight.IsFiniteSimplyConnected
+#print axioms SquareIce.RaySpinkaGeneralHeight.restrictToSubset
+#print axioms SquareIce.RaySpinkaGeneralHeight.restrictToSubset_apply
+#print axioms SquareIce.RaySpinkaGeneralHeight.isHeightOn_restrict
+#print axioms SquareIce.RaySpinkaGeneralHeight.isProperColoringOn_restrict
+#print axioms SquareIce.RaySpinkaGeneralHeight.colorCurlFreeOn_restrict
+#print axioms SquareIce.RaySpinkaGeneralHeight.restrictToSubset_modThree
+#print axioms SquareIce.RaySpinkaGeneralHeight.AnchoredHeight
+#print axioms SquareIce.RaySpinkaGeneralHeight.AnchoredColoringAtCast
+#print axioms SquareIce.RaySpinkaGeneralHeight.heightModThree
+#print axioms SquareIce.RaySpinkaGeneralHeight.heightModThree_bijective
+#print axioms SquareIce.RaySpinkaGeneralHeight.anchoredHeightColoringEquiv
+#print axioms SquareIce.RaySpinkaGeneralHeight.even_heightOn_of_even_anchor
+#print axioms SquareIce.RaySpinkaGeneralHeight.colorCurlFreeOn_of_heightOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.colorCurlFreeOn_univ
+#print axioms SquareIce.RaySpinkaGeneralHeight.colorIncrement_source_convention
+#print axioms SquareIce.RaySpinkaGeneralHeight.primitiveOn_restrict
+#print axioms SquareIce.RaySpinkaGeneralHeight.heightModThree_bijective_iff
+#print axioms SquareIce.RaySpinkaGeneralHeight.heightOn_ext_of_mod_three_isSimplyConnected
+#print axioms SquareIce.RaySpinkaGeneralHeight.exists_heightOn_iff_colorCurlFreeOn_isSimplyConnected
+
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.linearHeightOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.linearColoringOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.linearHeightOn_isHeightOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.linearColoringOn_isProperColoringOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.linearColoringOn_colorCurlFreeOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.existsUnique_linearHeightOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.originDomain
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.originAnchor
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.instSubsingletonElemProdIntOriginDomain
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.originDomain_preconnected
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.originDomain_colorCurlFreeOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.Client.originAnchoredHeightColoringEquiv
+
+
+/-! Independent audit: RaySpinkaLocalMixingLimitM7Audit.lean. -/
+/-!
+Full-signature and kernel-axiom audit for all authored public objects in the
+candidate module and its deterministic client.
+-/
+#check @SquareIce.RaySpinka.M7.FieldLaw
+#print axioms SquareIce.RaySpinka.M7.FieldLaw
+#check @SquareIce.RaySpinka.M7.FieldLaw.mk
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.mk
+#check @SquareIce.RaySpinka.M7.FieldLaw.domain
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.domain
+#check @SquareIce.RaySpinka.M7.FieldLaw.law
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.law
+#check @SquareIce.RaySpinka.M7.RateFunction
+#print axioms SquareIce.RaySpinka.M7.RateFunction
+#check @SquareIce.RaySpinka.M7.RateFunction.mk
+#print axioms SquareIce.RaySpinka.M7.RateFunction.mk
+#check @SquareIce.RaySpinka.M7.RateFunction.nonneg
+#print axioms SquareIce.RaySpinka.M7.RateFunction.nonneg
+#check @SquareIce.RaySpinka.M7.RateFunction.nonincreasing
+#print axioms SquareIce.RaySpinka.M7.RateFunction.nonincreasing
+#check @SquareIce.RaySpinka.M7.RateFunction.tendsto_zero
+#print axioms SquareIce.RaySpinka.M7.RateFunction.tendsto_zero
+
+#check @SquareIce.RaySpinka.M7.FieldLaw.outsideRestriction
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.outsideRestriction
+#check @SquareIce.RaySpinka.M7.FieldLaw.measurable_outsideRestriction
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.measurable_outsideRestriction
+#check @SquareIce.RaySpinka.M7.FieldLaw.restriction
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.restriction
+#check @SquareIce.RaySpinka.M7.FieldLaw.measurable_restriction
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.measurable_restriction
+#check @SquareIce.RaySpinka.M7.FieldLaw.pad
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.pad
+#check @SquareIce.RaySpinka.M7.FieldLaw.measurable_pad
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.measurable_pad
+#check @SquareIce.RaySpinka.M7.FieldLaw.paddedLaw
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.paddedLaw
+#check @SquareIce.RaySpinka.M7.FieldLaw.paddedLaw_toMeasure
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.paddedLaw_toMeasure
+#check @SquareIce.RaySpinka.M7.FieldLaw.pad_restriction
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.pad_restriction
+#check @SquareIce.RaySpinka.M7.FieldLaw.marginal
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.marginal
+#check @SquareIce.RaySpinka.M7.FieldLaw.marginal_toMeasure
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.marginal_toMeasure
+#check @SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal
+#check @SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal_toMeasure
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal_toMeasure
+#check @SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal_paddedLaw
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.ambientMarginal_paddedLaw
+#check @SquareIce.RaySpinka.M7.FieldLaw.preimage_cylinder_pad
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.preimage_cylinder_pad
+#check @SquareIce.RaySpinka.M7.FieldLaw.paddedLaw_cylinder_real
+#print axioms SquareIce.RaySpinka.M7.FieldLaw.paddedLaw_cylinder_real
+
+#check @SquareIce.RaySpinka.M7.LocallyMixing
+#print axioms SquareIce.RaySpinka.M7.LocallyMixing
+#check @SquareIce.RaySpinka.M7.locallyMixing_dist_marginal_real
+#print axioms SquareIce.RaySpinka.M7.locallyMixing_dist_marginal_real
+#check @SquareIce.RaySpinka.M7.cauchySeq_paddedLaw_cylinder_real
+#print axioms SquareIce.RaySpinka.M7.cauchySeq_paddedLaw_cylinder_real
+#check @SquareIce.RaySpinka.M7.exists_probabilityMeasure_tendsto_paddedLaw
+#print axioms SquareIce.RaySpinka.M7.exists_probabilityMeasure_tendsto_paddedLaw
+#check @SquareIce.RaySpinka.M7.eq_of_tendsto_paddedLaw
+#print axioms SquareIce.RaySpinka.M7.eq_of_tendsto_paddedLaw
+#check @SquareIce.RaySpinka.M7.exists_probabilityMeasure_tendsto_all_padding
+#print axioms SquareIce.RaySpinka.M7.exists_probabilityMeasure_tendsto_all_padding
+#check @SquareIce.RaySpinka.M7.tendsto_ambientMarginal_paddedLaw
+#print axioms SquareIce.RaySpinka.M7.tendsto_ambientMarginal_paddedLaw
+#check @SquareIce.RaySpinka.M7.eventually_ambientMarginal_paddedLaw_eq_original
+#print axioms SquareIce.RaySpinka.M7.eventually_ambientMarginal_paddedLaw_eq_original
+#check @SquareIce.RaySpinka.M7.exists_probabilityMeasure_limit_with_marginals
+#print axioms SquareIce.RaySpinka.M7.exists_probabilityMeasure_limit_with_marginals
+
+#check @SquareIce.RaySpinka.M7.integerBox
+#print axioms SquareIce.RaySpinka.M7.integerBox
+#check @SquareIce.RaySpinka.M7.mem_integerBox
+#print axioms SquareIce.RaySpinka.M7.mem_integerBox
+#check @SquareIce.RaySpinka.M7.integerBox_mono
+#print axioms SquareIce.RaySpinka.M7.integerBox_mono
+#check @SquareIce.RaySpinka.M7.exists_integerBox_cover
+#print axioms SquareIce.RaySpinka.M7.exists_integerBox_cover
+#check @SquareIce.RaySpinka.M7.card_integerBox
+#print axioms SquareIce.RaySpinka.M7.card_integerBox
+#check @SquareIce.RaySpinka.M7.locallyMixing_dist_integerBox_marginal_real
+#print axioms SquareIce.RaySpinka.M7.locallyMixing_dist_integerBox_marginal_real
+
+#check @SquareIce.RaySpinka.M7.Client.constantColorLaw
+#print axioms SquareIce.RaySpinka.M7.Client.constantColorLaw
+#check @SquareIce.RaySpinka.M7.Client.constantColorSequence
+#print axioms SquareIce.RaySpinka.M7.Client.constantColorSequence
+#check @SquareIce.RaySpinka.M7.Client.zero_rateFunction
+#print axioms SquareIce.RaySpinka.M7.Client.zero_rateFunction
+#check @SquareIce.RaySpinka.M7.Client.constantColorSequence_locallyMixing
+#print axioms SquareIce.RaySpinka.M7.Client.constantColorSequence_locallyMixing
+#check @SquareIce.RaySpinka.M7.Client.constantColorSequence_exhausts
+#print axioms SquareIce.RaySpinka.M7.Client.constantColorSequence_exhausts
+#check @SquareIce.RaySpinka.M7.Client.constantColor_limit
+#print axioms SquareIce.RaySpinka.M7.Client.constantColor_limit
+#check @SquareIce.RaySpinka.M7.Client.constantColor_limit_padding_zero_one_two
+#print axioms SquareIce.RaySpinka.M7.Client.constantColor_limit_padding_zero_one_two
+
+
+/-! Independent audit: RaySpinkaCor42GeometryAudit.lean. -/
+#check @SquareIce.RaySpinka.Cor42Geometry.exists_six_multiple_of_twenty_gap
+#print axioms SquareIce.RaySpinka.Cor42Geometry.exists_six_multiple_of_twenty_gap
+#check @SquareIce.RaySpinka.Cor42Geometry.exists_on_path_of_between
+#print axioms SquareIce.RaySpinka.Cor42Geometry.exists_on_path_of_between
+#check @SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.verticalHeightShift
+#check @SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich
+#print axioms SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich
+#check @SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_upper
+#print axioms SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_upper
+#check @SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_lower_add_twenty
+#print axioms SquareIce.RaySpinka.Cor42Geometry.TwentyBoundedSandwich.middle_le_lower_add_twenty
+#check @SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum
+#print axioms SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum
+#check @SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_enclosed
+#print axioms SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_enclosed
+#check @SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_circuit
+#print axioms SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_circuit
+#check @SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_height
+#print axioms SquareIce.RaySpinka.Cor42Geometry.shiftEssentialLoopDatum_height
+#check @SquareIce.RaySpinka.Cor42Geometry.circuitHeight_verticalHeightShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.circuitHeight_verticalHeightShift
+#check @SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift
+#check @SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift_iff
+#print axioms SquareIce.RaySpinka.Cor42Geometry.essentialChildGeometry_verticalShift_iff
+#check @SquareIce.RaySpinka.Cor42Geometry.outermostEssentialGeometry?_verticalShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.outermostEssentialGeometry?_verticalShift
+#check @SquareIce.RaySpinka.Cor42Geometry.genuineOutermostEssentialGeometry?_verticalShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.genuineOutermostEssentialGeometry?_verticalShift
+#check @SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_covariance
+#print axioms SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_covariance
+#check @SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift
+#check @SquareIce.RaySpinka.Cor42Geometry.genuineDomainTrace_verticalShift
+#print axioms SquareIce.RaySpinka.Cor42Geometry.genuineDomainTrace_verticalShift
+#check @SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_heights
+#print axioms SquareIce.RaySpinka.Cor42Geometry.genuineEssentialTrace_verticalShift_heights
+#check @SquareIce.RaySpinka.Cor42Geometry.exists_modSix_on_path_between_essential_circuits
+#print axioms SquareIce.RaySpinka.Cor42Geometry.exists_modSix_on_path_between_essential_circuits
+#check @SquareIce.RaySpinka.Cor42Geometry.Client.twentyGapClient_unique_24
+#print axioms SquareIce.RaySpinka.Cor42Geometry.Client.twentyGapClient_unique_24
+#check @SquareIce.RaySpinka.Cor42Geometry.Client.clientPath
+#print axioms SquareIce.RaySpinka.Cor42Geometry.Client.clientPath
+#check @SquareIce.RaySpinka.Cor42Geometry.Client.pathClient_unique_level_two
+#print axioms SquareIce.RaySpinka.Cor42Geometry.Client.pathClient_unique_level_two
+#check @SquareIce.RaySpinka.Cor42Geometry.Client.positiveSecond_shifted_trace_length_two
+#print axioms SquareIce.RaySpinka.Cor42Geometry.Client.positiveSecond_shifted_trace_length_two
+
+
+/-! Independent audit: RaySpinkaHistoryTwoStepSuccessAudit.lean. -/
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.eq_zero_of_abs_le_of_eq_zero
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.eq_zero_of_abs_le_of_eq_zero
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop_circuit
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop_circuit
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop_enclosed
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.recertifyZeroHeightLoop_enclosed
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.commonZeroHeightLoop_of_abs_le
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.commonZeroHeightLoop_of_abs_le
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.ControlledLoopsGeometry
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.ControlledLoopsGeometry
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.controlledLoopsGeometry_of_twoIterationTransition
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.controlledLoopsGeometry_of_twoIterationTransition
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_map_fst
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_map_fst
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_map_snd
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_map_snd
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_apply
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_apply
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_success_lowerBound
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_success_lowerBound
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_success_pos
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_success_pos
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_twoIteration_success_lowerBound
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.historySecondStepLaw_twoIteration_success_lowerBound
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorSecondStage_eq_map_historySecondStepLaw
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorSecondStage_eq_map_historySecondStepLaw
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorSecondStage_success_lowerBound
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorSecondStage_success_lowerBound
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorTwoStageIndependentCoupling_success_lowerBound
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccess.adaptiveExteriorTwoStageIndependentCoupling_success_lowerBound
+
+-- The client declarations are audited as well.
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_plus_alternating_minus
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_plus_alternating_minus
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_retained
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_retained
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_second
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondRetainedHistoryLaw_second
+#check @SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondTwoStage_success_tower_unit
+#print axioms SquareIce.RaySpinka.HistoryTwoStepSuccessClient.diamondTwoStage_success_tower_unit
+
+
+/-! Independent audit: RaySpinkaFiniteHeightAudit.lean. -/
+#check @SquareIce.RaySpinka.FiniteHeight.boundary_of_adjacent_outside
+#print axioms SquareIce.RaySpinka.FiniteHeight.boundary_of_adjacent_outside
+#check @SquareIce.RaySpinka.FiniteHeight.height01
+#print axioms SquareIce.RaySpinka.FiniteHeight.height01
+#check @SquareIce.RaySpinka.FiniteHeight.height01_color
+#print axioms SquareIce.RaySpinka.FiniteHeight.height01_color
+#check @SquareIce.RaySpinka.FiniteHeight.height01_isHeight
+#print axioms SquareIce.RaySpinka.FiniteHeight.height01_isHeight
+#check @SquareIce.RaySpinka.FiniteHeight.extendColor
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendColor
+#check @SquareIce.RaySpinka.FiniteHeight.extendColor_proper
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendColor_proper
+#check @SquareIce.RaySpinka.FiniteHeight.height_ext_of_color_of_base
+#print axioms SquareIce.RaySpinka.FiniteHeight.height_ext_of_color_of_base
+#check @SquareIce.RaySpinka.FiniteHeight.extendLift
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendLift
+#check @SquareIce.RaySpinka.FiniteHeight.extendLift_isHeight
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendLift_isHeight
+#check @SquareIce.RaySpinka.FiniteHeight.extendLift_color
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendLift_color
+#check @SquareIce.RaySpinka.FiniteHeight.ExteriorConnected
+#print axioms SquareIce.RaySpinka.FiniteHeight.ExteriorConnected
+#check @SquareIce.RaySpinka.FiniteHeight.extendLift_exterior
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendLift_exterior
+#check @SquareIce.RaySpinka.FiniteHeight.extendLift_boundary
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendLift_boundary
+#check @SquareIce.RaySpinka.FiniteHeight.Height01
+#print axioms SquareIce.RaySpinka.FiniteHeight.Height01
+#check @SquareIce.RaySpinka.FiniteHeight.heightToColor
+#print axioms SquareIce.RaySpinka.FiniteHeight.heightToColor
+#check @SquareIce.RaySpinka.FiniteHeight.extendHeight
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendHeight
+#check @SquareIce.RaySpinka.FiniteHeight.extendHeight_isHeight
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendHeight_isHeight
+#check @SquareIce.RaySpinka.FiniteHeight.extendHeight_color
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendHeight_color
+#check @SquareIce.RaySpinka.FiniteHeight.heightToColor_injective
+#print axioms SquareIce.RaySpinka.FiniteHeight.heightToColor_injective
+#check @SquareIce.RaySpinka.FiniteHeight.heightColorEquiv
+#print axioms SquareIce.RaySpinka.FiniteHeight.heightColorEquiv
+#check @SquareIce.RaySpinka.FiniteHeight.uniformHeightLaw_map_mod_three
+#print axioms SquareIce.RaySpinka.FiniteHeight.uniformHeightLaw_map_mod_three
+
+
+/-! Independent audit: RaySpinkaHeightRSWAudit.lean. -/
+#check @SquareIce.RaySpinka.HeightRSW.IsCrossingPath
+#check @SquareIce.RaySpinka.HeightRSW.Crossing
+#check @SquareIce.RaySpinka.HeightRSW.absCrossing_iff_pos_or_neg
+#check @SquareIce.RaySpinka.HeightRSW.absCrossingEvent
+#check @SquareIce.RaySpinka.HeightRSW.posCrossingEvent
+#check @SquareIce.RaySpinka.HeightRSW.negCrossingEvent
+#check @SquareIce.RaySpinka.HeightRSW.absCrossingEvent_eq_union
+#check @SquareIce.RaySpinka.HeightRSW.negCrossingEvent_eq_preimage
+#check @SquareIce.RaySpinka.HeightRSW.absCrossing_measureReal_le_two_mul_pos
+#check @SquareIce.RaySpinka.HeightRSW.EvenInternalBoundary
+#check @SquareIce.RaySpinka.HeightRSW.zeroEvenHeightNeg
+#check @SquareIce.RaySpinka.HeightRSW.zeroEvenHeightEquiv
+#check @SquareIce.RaySpinka.HeightRSW.height01MeasurableSpace
+#check @SquareIce.RaySpinka.HeightRSW.height01MeasurableSingletonClass
+#check @SquareIce.RaySpinka.HeightRSW.zeroEvenUniformMeasure
+#check @SquareIce.RaySpinka.HeightRSW.zeroEvenUniformMeasure_isProbability
+#check @SquareIce.RaySpinka.HeightRSW.OrdinaryAdjacent
+#check @SquareIce.RaySpinka.HeightRSW.zeroEvenAbsCrossingEvent
+#check @SquareIce.RaySpinka.HeightRSW.zeroEvenPosCrossingEvent
+#check @SquareIce.RaySpinka.HeightRSW.zeroEven_absCrossing_le_two_mul_pos
+#check @SquareIce.RaySpinka.HeightRSW.zeroEvenExtendedHeight
+#check @SquareIce.RaySpinka.HeightRSW.DiagonalAdjacentOn
+#check @SquareIce.RaySpinka.HeightRSW.zeroEvenDiagonalAbsCrossingEvent
+#check @SquareIce.RaySpinka.HeightRSW.zeroEvenDiagonalPosCrossingEvent
+#check @SquareIce.RaySpinka.HeightRSW.zeroEven_diagonalAbsCrossing_le_two_mul_pos
+#check @SquareIce.RaySpinka.HeightRSW.Client.radiusTwoDiamond_diagonal_sign_estimate
+#check @SquareIce.RaySpinka.HeightRSW.Client.radiusTwoDiamond_uniform_real_univ
+
+#check @SquareIce.RaySpinka.FiniteHeight.boundary_of_adjacent_outside
+#check @SquareIce.RaySpinka.FiniteHeight.height01
+#check @SquareIce.RaySpinka.FiniteHeight.height01_color
+#check @SquareIce.RaySpinka.FiniteHeight.height01_isHeight
+#check @SquareIce.RaySpinka.FiniteHeight.extendColor
+#check @SquareIce.RaySpinka.FiniteHeight.extendColor_proper
+#check @SquareIce.RaySpinka.FiniteHeight.height_ext_of_color_of_base
+#check @SquareIce.RaySpinka.FiniteHeight.extendLift
+#check @SquareIce.RaySpinka.FiniteHeight.extendLift_isHeight
+#check @SquareIce.RaySpinka.FiniteHeight.extendLift_color
+#check @SquareIce.RaySpinka.FiniteHeight.ExteriorConnected
+#check @SquareIce.RaySpinka.FiniteHeight.extendLift_exterior
+#check @SquareIce.RaySpinka.FiniteHeight.extendLift_boundary
+#check @SquareIce.RaySpinka.FiniteHeight.Height01
+#check @SquareIce.RaySpinka.FiniteHeight.heightToColor
+#check @SquareIce.RaySpinka.FiniteHeight.extendHeight
+#check @SquareIce.RaySpinka.FiniteHeight.extendHeight_isHeight
+#check @SquareIce.RaySpinka.FiniteHeight.extendHeight_color
+#check @SquareIce.RaySpinka.FiniteHeight.heightToColor_injective
+#check @SquareIce.RaySpinka.FiniteHeight.height01Fintype
+#check @SquareIce.RaySpinka.FiniteHeight.heightColorEquiv
+#check @SquareIce.RaySpinka.FiniteHeight.uniformHeightLaw_map_mod_three
+
+#print axioms SquareIce.RaySpinka.HeightRSW.IsCrossingPath
+#print axioms SquareIce.RaySpinka.HeightRSW.Crossing
+#print axioms SquareIce.RaySpinka.HeightRSW.absCrossing_iff_pos_or_neg
+#print axioms SquareIce.RaySpinka.HeightRSW.absCrossingEvent
+#print axioms SquareIce.RaySpinka.HeightRSW.posCrossingEvent
+#print axioms SquareIce.RaySpinka.HeightRSW.negCrossingEvent
+#print axioms SquareIce.RaySpinka.HeightRSW.absCrossingEvent_eq_union
+#print axioms SquareIce.RaySpinka.HeightRSW.negCrossingEvent_eq_preimage
+#print axioms SquareIce.RaySpinka.HeightRSW.absCrossing_measureReal_le_two_mul_pos
+#print axioms SquareIce.RaySpinka.HeightRSW.EvenInternalBoundary
+#print axioms SquareIce.RaySpinka.HeightRSW.zeroEvenHeightNeg
+#print axioms SquareIce.RaySpinka.HeightRSW.zeroEvenHeightEquiv
+#print axioms SquareIce.RaySpinka.HeightRSW.height01MeasurableSpace
+#print axioms SquareIce.RaySpinka.HeightRSW.height01MeasurableSingletonClass
+#print axioms SquareIce.RaySpinka.HeightRSW.zeroEvenUniformMeasure
+#print axioms SquareIce.RaySpinka.HeightRSW.zeroEvenUniformMeasure_isProbability
+#print axioms SquareIce.RaySpinka.HeightRSW.OrdinaryAdjacent
+#print axioms SquareIce.RaySpinka.HeightRSW.zeroEvenAbsCrossingEvent
+#print axioms SquareIce.RaySpinka.HeightRSW.zeroEvenPosCrossingEvent
+#print axioms SquareIce.RaySpinka.HeightRSW.zeroEven_absCrossing_le_two_mul_pos
+#print axioms SquareIce.RaySpinka.HeightRSW.zeroEvenExtendedHeight
+#print axioms SquareIce.RaySpinka.HeightRSW.DiagonalAdjacentOn
+#print axioms SquareIce.RaySpinka.HeightRSW.zeroEvenDiagonalAbsCrossingEvent
+#print axioms SquareIce.RaySpinka.HeightRSW.zeroEvenDiagonalPosCrossingEvent
+#print axioms SquareIce.RaySpinka.HeightRSW.zeroEven_diagonalAbsCrossing_le_two_mul_pos
+#print axioms SquareIce.RaySpinka.HeightRSW.Client.radiusTwoDiamond_diagonal_sign_estimate
+#print axioms SquareIce.RaySpinka.HeightRSW.Client.radiusTwoDiamond_uniform_real_univ
+
+#print axioms SquareIce.RaySpinka.FiniteHeight.boundary_of_adjacent_outside
+#print axioms SquareIce.RaySpinka.FiniteHeight.height01
+#print axioms SquareIce.RaySpinka.FiniteHeight.height01_color
+#print axioms SquareIce.RaySpinka.FiniteHeight.height01_isHeight
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendColor
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendColor_proper
+#print axioms SquareIce.RaySpinka.FiniteHeight.height_ext_of_color_of_base
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendLift
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendLift_isHeight
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendLift_color
+#print axioms SquareIce.RaySpinka.FiniteHeight.ExteriorConnected
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendLift_exterior
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendLift_boundary
+#print axioms SquareIce.RaySpinka.FiniteHeight.Height01
+#print axioms SquareIce.RaySpinka.FiniteHeight.heightToColor
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendHeight
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendHeight_isHeight
+#print axioms SquareIce.RaySpinka.FiniteHeight.extendHeight_color
+#print axioms SquareIce.RaySpinka.FiniteHeight.heightToColor_injective
+#print axioms SquareIce.RaySpinka.FiniteHeight.height01Fintype
+#print axioms SquareIce.RaySpinka.FiniteHeight.heightColorEquiv
+#print axioms SquareIce.RaySpinka.FiniteHeight.uniformHeightLaw_map_mod_three
+
+
+/-! Independent audit: FullPlaneColoringIdentificationAudit.lean. -/
+/-! Full-type and axiom audit for every public declaration introduced by m7. -/
+
+#check @SquareIce.TorusLimit.M7.ProperColoring
+#print axioms SquareIce.TorusLimit.M7.ProperColoring
+
+#check @SquareIce.TorusLimit.M7.shiftProperColoring
+#print axioms SquareIce.TorusLimit.M7.shiftProperColoring
+
+#check @SquareIce.TorusLimit.M7.iceColoring
+#print axioms SquareIce.TorusLimit.M7.iceColoring
+
+#check @SquareIce.TorusLimit.M7.shiftedIceColoring
+#print axioms SquareIce.TorusLimit.M7.shiftedIceColoring
+
+#check @SquareIce.TorusLimit.M7.centeredColoring
+#print axioms SquareIce.TorusLimit.M7.centeredColoring
+
+#check @SquareIce.TorusLimit.M7.disintegratedHeight
+#print axioms SquareIce.TorusLimit.M7.disintegratedHeight
+
+#check @SquareIce.TorusLimit.M7.environmentOfColoring
+#print axioms SquareIce.TorusLimit.M7.environmentOfColoring
+
+#check @SquareIce.TorusLimit.M7.disintegratedHeight_cast
+#print axioms SquareIce.TorusLimit.M7.disintegratedHeight_cast
+
+#check @SquareIce.TorusLimit.M7.normalizedHeight_environmentOfColoring
+#print axioms SquareIce.TorusLimit.M7.normalizedHeight_environmentOfColoring
+
+#check @SquareIce.TorusLimit.M7.disintegratedHeight_shiftedIceColoring
+#print axioms SquareIce.TorusLimit.M7.disintegratedHeight_shiftedIceColoring
+
+#check @SquareIce.TorusLimit.M7.environmentOfColoring_shiftedIceColoring
+#print axioms SquareIce.TorusLimit.M7.environmentOfColoring_shiftedIceColoring
+
+#check @SquareIce.TorusLimit.M7.coloringIceEquiv
+#print axioms SquareIce.TorusLimit.M7.coloringIceEquiv
+
+#check @SquareIce.TorusLimit.M7.measurable_shiftProperColoring
+#print axioms SquareIce.TorusLimit.M7.measurable_shiftProperColoring
+
+#check @SquareIce.TorusLimit.M7.measurable_iceColoring
+#print axioms SquareIce.TorusLimit.M7.measurable_iceColoring
+
+#check @SquareIce.TorusLimit.M7.measurable_shiftedIceColoring
+#print axioms SquareIce.TorusLimit.M7.measurable_shiftedIceColoring
+
+#check @SquareIce.TorusLimit.M7.measurable_centeredColoring
+#print axioms SquareIce.TorusLimit.M7.measurable_centeredColoring
+
+#check @SquareIce.TorusLimit.M7.measurable_disintegratedHeight_apply
+#print axioms SquareIce.TorusLimit.M7.measurable_disintegratedHeight_apply
+
+#check @SquareIce.TorusLimit.M7.measurable_environmentOfColoring
+#print axioms SquareIce.TorusLimit.M7.measurable_environmentOfColoring
+
+#check @SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv
+#print axioms SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv
+
+#check @SquareIce.TorusLimit.M7.uniformShiftMeasure
+#print axioms SquareIce.TorusLimit.M7.uniformShiftMeasure
+
+#check @SquareIce.TorusLimit.M7.uniformShiftMeasure_isProbability
+#print axioms SquareIce.TorusLimit.M7.uniformShiftMeasure_isProbability
+
+#check @SquareIce.TorusLimit.M7.uniformShiftProbability
+#print axioms SquareIce.TorusLimit.M7.uniformShiftProbability
+
+#check @SquareIce.TorusLimit.M7.uniformShiftProbability_toMeasure
+#print axioms SquareIce.TorusLimit.M7.uniformShiftProbability_toMeasure
+
+#check @SquareIce.TorusLimit.M7.uniformShiftMeasure_apply
+#print axioms SquareIce.TorusLimit.M7.uniformShiftMeasure_apply
+
+#check @SquareIce.TorusLimit.M7.fiberShift
+#print axioms SquareIce.TorusLimit.M7.fiberShift
+
+#check @SquareIce.TorusLimit.M7.measurable_fiberShift
+#print axioms SquareIce.TorusLimit.M7.measurable_fiberShift
+
+#check @SquareIce.TorusLimit.M7.eq_prod_uniformShift_of_fiberShift_invariant
+#print axioms SquareIce.TorusLimit.M7.eq_prod_uniformShift_of_fiberShift_invariant
+
+#check @SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv_apply
+#print axioms SquareIce.TorusLimit.M7.coloringIceMeasurableEquiv_apply
+
+#check @SquareIce.TorusLimit.M7.colorTranslation
+#print axioms SquareIce.TorusLimit.M7.colorTranslation
+
+#check @SquareIce.TorusLimit.M7.measurable_colorTranslation
+#print axioms SquareIce.TorusLimit.M7.measurable_colorTranslation
+
+#check @SquareIce.TorusLimit.M7.shiftedColoringLaw
+#print axioms SquareIce.TorusLimit.M7.shiftedColoringLaw
+
+#check @SquareIce.TorusLimit.M7.shiftedColoringLaw_toMeasure
+#print axioms SquareIce.TorusLimit.M7.shiftedColoringLaw_toMeasure
+
+#check @SquareIce.TorusLimit.M7.disintegratedColoringLaw
+#print axioms SquareIce.TorusLimit.M7.disintegratedColoringLaw
+
+#check @SquareIce.TorusLimit.M7.disintegratedColoringLaw_toMeasure
+#print axioms SquareIce.TorusLimit.M7.disintegratedColoringLaw_toMeasure
+
+#check @SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+#print axioms SquareIce.TorusLimit.M7.anchoredEnvironmentLaw
+
+#check @SquareIce.TorusLimit.M7.anchoredEnvironmentLaw_toMeasure
+#print axioms SquareIce.TorusLimit.M7.anchoredEnvironmentLaw_toMeasure
+
+#check @SquareIce.TorusLimit.M7.map_fst_disintegratedColoringLaw
+#print axioms SquareIce.TorusLimit.M7.map_fst_disintegratedColoringLaw
+
+#check @SquareIce.TorusLimit.M7.colorTranslation_shiftedIceColoring
+#print axioms SquareIce.TorusLimit.M7.colorTranslation_shiftedIceColoring
+
+#check @SquareIce.TorusLimit.M7.disintegrated_colorTranslation
+#print axioms SquareIce.TorusLimit.M7.disintegrated_colorTranslation
+
+#check @SquareIce.TorusLimit.M7.map_fiberShift_disintegratedColoringLaw
+#print axioms SquareIce.TorusLimit.M7.map_fiberShift_disintegratedColoringLaw
+
+#check @SquareIce.TorusLimit.M7.shiftedColoringLaw_anchoredEnvironmentLaw
+#print axioms SquareIce.TorusLimit.M7.shiftedColoringLaw_anchoredEnvironmentLaw
+
+#check @SquareIce.TorusLimit.M7.anchoredEnvironmentLaw_shiftedColoringLaw
+#print axioms SquareIce.TorusLimit.M7.anchoredEnvironmentLaw_shiftedColoringLaw
+
+#check @SquareIce.TorusLimit.M7.shiftedColoringLaw_injective
+#print axioms SquareIce.TorusLimit.M7.shiftedColoringLaw_injective
+
+#check @SquareIce.TorusLimit.M7.eq_of_anchoredEnvironmentLaw_eq
+#print axioms SquareIce.TorusLimit.M7.eq_of_anchoredEnvironmentLaw_eq
+
+#check @SquareIce.TorusLimit.M7.originColorLaw
+#print axioms SquareIce.TorusLimit.M7.originColorLaw
+
+#check @SquareIce.TorusLimit.M7.originColorLaw_shiftedColoringLaw
+#print axioms SquareIce.TorusLimit.M7.originColorLaw_shiftedColoringLaw
+
+#check @SquareIce.TorusLimit.M7.originColorLaw_eq_uniform
+#print axioms SquareIce.TorusLimit.M7.originColorLaw_eq_uniform
+
+#check @SquareIce.TorusLimit.M7.eq_shiftedColoringLaw_iff
+#print axioms SquareIce.TorusLimit.M7.eq_shiftedColoringLaw_iff
+
+#check @SquareIce.TorusLimit.M7.colorAddEquiv
+#print axioms SquareIce.TorusLimit.M7.colorAddEquiv
+
+#check @SquareIce.TorusLimit.M7.uniformShiftMeasure_map_add
+#print axioms SquareIce.TorusLimit.M7.uniformShiftMeasure_map_add
+
+#check @SquareIce.TorusLimit.M7.measurePreserving_fiberShift_product
+#print axioms SquareIce.TorusLimit.M7.measurePreserving_fiberShift_product
+
+#check @SquareIce.TorusLimit.M7.measurePreserving_colorTranslation_shiftedColoringLaw
+#print axioms SquareIce.TorusLimit.M7.measurePreserving_colorTranslation_shiftedColoringLaw
+
+#check @SquareIce.TorusLimit.M7.nativeColorTranslate
+#print axioms SquareIce.TorusLimit.M7.nativeColorTranslate
+
+#check @SquareIce.TorusLimit.M7.measurable_nativeColorTranslate
+#print axioms SquareIce.TorusLimit.M7.measurable_nativeColorTranslate
+
+#check @SquareIce.TorusLimit.M7.squareIceGaugeTranslate
+#print axioms SquareIce.TorusLimit.M7.squareIceGaugeTranslate
+
+#check @SquareIce.TorusLimit.M7.nativeColorTranslate_shiftedIceColoring
+#print axioms SquareIce.TorusLimit.M7.nativeColorTranslate_shiftedIceColoring
+
+#check @SquareIce.TorusLimit.M7.measurable_squareIceGaugeTranslate
+#print axioms SquareIce.TorusLimit.M7.measurable_squareIceGaugeTranslate
+
+#check @SquareIce.TorusLimit.M7.measurePreserving_squareIceGaugeTranslate
+#print axioms SquareIce.TorusLimit.M7.measurePreserving_squareIceGaugeTranslate
+
+#check @SquareIce.TorusLimit.M7.measurePreserving_nativeColorTranslate_shiftedColoringLaw
+#print axioms SquareIce.TorusLimit.M7.measurePreserving_nativeColorTranslate_shiftedColoringLaw
+
+#check @SquareIce.TorusLimit.M7.continuous_shiftProperColoring
+#print axioms SquareIce.TorusLimit.M7.continuous_shiftProperColoring
+
+#check @SquareIce.TorusLimit.M7.continuous_iceColoring
+#print axioms SquareIce.TorusLimit.M7.continuous_iceColoring
+
+#check @SquareIce.TorusLimit.M7.continuous_shiftedIceColoring
+#print axioms SquareIce.TorusLimit.M7.continuous_shiftedIceColoring
+
+#check @SquareIce.TorusLimit.M7.tendsto_shiftedColoringLaw
+#print axioms SquareIce.TorusLimit.M7.tendsto_shiftedColoringLaw
+
+#check @SquareIce.TorusLimit.M7.E1.balanced_coloring_identification
+#print axioms SquareIce.TorusLimit.M7.E1.balanced_coloring_identification
+
+#check @SquareIce.TorusLimit.M7.E1.balanced_shiftedColoring_tendsto
+#print axioms SquareIce.TorusLimit.M7.E1.balanced_shiftedColoring_tendsto
+
+#check @SquareIce.TorusLimit.M7.E1.balanced_coloring_identification_of_height_cylinders
+#print axioms SquareIce.TorusLimit.M7.E1.balanced_coloring_identification_of_height_cylinders
+
+#check @SquareIce.TorusLimit.M7.E1.balanced_shiftedColoringLaw_unique
+#print axioms SquareIce.TorusLimit.M7.E1.balanced_shiftedColoringLaw_unique
+
+#check @SquareIce.TorusLimit.M7.E1.measurePreserving_balanced_colorTranslation
+#print axioms SquareIce.TorusLimit.M7.E1.measurePreserving_balanced_colorTranslation
+
+#check @SquareIce.TorusLimit.M7.E1.measurePreserving_balanced_nativeColorTranslate
+#print axioms SquareIce.TorusLimit.M7.E1.measurePreserving_balanced_nativeColorTranslate
+
+
+/-! Independent audit: RaySpinkaVisibleRestrictionAudit.lean. -/
+#check SquareIce.RaySpinka.VisibleRestriction.pad_eq_extendField
+#check SquareIce.RaySpinka.VisibleRestriction.paddedLaw_eq_extendLaw
+#check SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw
+#check SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw_domain
+#check SquareIce.RaySpinka.VisibleRestriction.extendLaw_fullFieldLaw
+#check SquareIce.RaySpinka.VisibleRestriction.paddedLaw_fullFieldLaw
+#check SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw
+#check SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_fst
+#check SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_snd
+#check SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_independent
+#check SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_disagreementReal_of_mem
+#check SquareIce.RaySpinka.VisibleRestriction.exists_visibleCoupling_of_exteriorCoupling
+#check SquareIce.RaySpinka.VisibleRestriction.boxRate
+#check SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_not_mem
+#check SquareIce.RaySpinka.VisibleRestriction.boxRate_le_rate
+#check SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_no_cover
+#check SquareIce.RaySpinka.VisibleRestriction.exists_boxRate_eq_rate
+#check SquareIce.RaySpinka.VisibleRestriction.extendCouplingLaw_disagreementReal_le_one
+#check SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_visibleCoupling
+#check SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_locallyMixing_visibleCoupling
+#check SquareIce.RaySpinka.VisibleRestriction.exists_locallyMixingCoupling_of_exteriorCoupling
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_valid
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_invalid
+#check SquareIce.RaySpinka.VisibleRestriction.eventually_box_domain
+#check SquareIce.RaySpinka.VisibleRestriction.exists_valid_index
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt_domain
+#check SquareIce.RaySpinka.VisibleRestriction.eventually_normalizeAt_eq
+#check SquareIce.RaySpinka.VisibleRestriction.tendsto_paddedLaw_normalizeAt
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt_exhausts
+#check SquareIce.RaySpinka.VisibleRestriction.normalizeAt_mem_range
+#check SquareIce.RaySpinka.VisibleRestriction.normalizedSourceCoupling
+#check SquareIce.RaySpinka.VisibleRestriction.nonempty_orderedLimitCouplings_normalizeAt
+#check SquareIce.RaySpinka.VisibleRestriction.locallyMixing_range_union_fullFieldLaw
+#check SquareIce.RaySpinka.VisibleRestriction.exists_probabilityMeasure_tendsto_all_padding_and_locallyMixing
+#check SquareIce.RaySpinka.VisibleRestriction.raySpinka_proposition_2_2
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkColour
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkColour_nonconstant
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkField
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkVisible
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkField_law
+#check SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate
+#check SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate_rateFunction
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkField_locallyMixing
+#check SquareIce.RaySpinka.VisibleRestriction.Client.walkField_exhausts
+#check SquareIce.RaySpinka.VisibleRestriction.Client.deterministic_threeColour_client
+
+#print axioms SquareIce.RaySpinka.VisibleRestriction.pad_eq_extendField
+#print axioms SquareIce.RaySpinka.VisibleRestriction.paddedLaw_eq_extendLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.fullFieldLaw_domain
+#print axioms SquareIce.RaySpinka.VisibleRestriction.extendLaw_fullFieldLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.paddedLaw_fullFieldLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_fst
+#print axioms SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_map_snd
+#print axioms SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_independent
+#print axioms SquareIce.RaySpinka.VisibleRestriction.restrictCouplingLaw_disagreementReal_of_mem
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exists_visibleCoupling_of_exteriorCoupling
+#print axioms SquareIce.RaySpinka.VisibleRestriction.boxRate
+#print axioms SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_not_mem
+#print axioms SquareIce.RaySpinka.VisibleRestriction.boxRate_le_rate
+#print axioms SquareIce.RaySpinka.VisibleRestriction.boxRate_eq_one_of_no_cover
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exists_boxRate_eq_rate
+#print axioms SquareIce.RaySpinka.VisibleRestriction.extendCouplingLaw_disagreementReal_le_one
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_visibleCoupling
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exteriorCoupling_of_locallyMixing_visibleCoupling
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exists_locallyMixingCoupling_of_exteriorCoupling
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_valid
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt_of_invalid
+#print axioms SquareIce.RaySpinka.VisibleRestriction.eventually_box_domain
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exists_valid_index
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt_domain
+#print axioms SquareIce.RaySpinka.VisibleRestriction.eventually_normalizeAt_eq
+#print axioms SquareIce.RaySpinka.VisibleRestriction.tendsto_paddedLaw_normalizeAt
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt_exhausts
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizeAt_mem_range
+#print axioms SquareIce.RaySpinka.VisibleRestriction.normalizedSourceCoupling
+#print axioms SquareIce.RaySpinka.VisibleRestriction.nonempty_orderedLimitCouplings_normalizeAt
+#print axioms SquareIce.RaySpinka.VisibleRestriction.locallyMixing_range_union_fullFieldLaw
+#print axioms SquareIce.RaySpinka.VisibleRestriction.exists_probabilityMeasure_tendsto_all_padding_and_locallyMixing
+#print axioms SquareIce.RaySpinka.VisibleRestriction.raySpinka_proposition_2_2
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkColour
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkColour_nonconstant
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkField
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkVisible
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkField_law
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.zeroRate_rateFunction
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkField_locallyMixing
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.walkField_exhausts
+#print axioms SquareIce.RaySpinka.VisibleRestriction.Client.deterministic_threeColour_client
+
+
+/-! Independent audit: RaySpinkaPuncturedCounterexampleAudit.lean. -/
+#print axioms SquareIce.RaySpinkaGeneralHeight.latticeGraph
+#print axioms SquareIce.RaySpinkaGeneralHeight.IsProperColoringOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.walkIntegral
+#print axioms SquareIce.RaySpinkaGeneralHeight.walkIntegral_nil
+#print axioms SquareIce.RaySpinkaGeneralHeight.walkIntegral_cons
+#print axioms SquareIce.RaySpinkaGeneralHeight.ColorCurlFreeOn
+#print axioms SquareIce.RaySpinkaGeneralHeight.IsSimplyConnected
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.puncturedPlane
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.vortexAdjustment
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.vortexColoring
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.vortexColoring_isProper
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.detourHeight
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.puncturedPlane_preconnected
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.puncturedPlane_connected
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.puncturedPlane_complement_connected
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.puncturedPlane_isSimplyConnected
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.v10
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.v11
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.v01
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.vn11
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.vn10
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.vn1n1
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.v0n1
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.v1n1
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.radiusOneWalk
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.radiusOneWalk_circulation
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.vortexColoring_not_colorCurlFree
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.puncturedPlane_counterexample
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.requested_planar_bridge_is_false
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.Client.radiusOne_color_profile
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.Client.radiusOne_adjustment_profile
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.Client.radiusOne_circulation_ne_zero
+#print axioms SquareIce.RaySpinkaPlanarCounterexample.Client.client_exact_requested_statement_is_false
+
+
+/-! Independent audit: RaySpinkaEquation47StoppedM5Audit.lean. -/
+namespace SquareIce.RaySpinka.Equation47M5
+
+#check @integral_exp_mul_deriv
+#check @integral_exp_mul_Ioi_zero
+#check @lintegral_exp_sub_one_le_of_tail
+#check @integrable_exp_mul_and_mgf_le_of_tail
+#check @real_tail_of_nat_odd_threshold
+#check @integrable_exp_mul_and_mgf_le_of_nat_odd_threshold
+#check @BoundedKernelMGF
+#check @BoundedKernelMGF.mk
+#check @BoundedKernelMGF.measurable_X
+#check @BoundedKernelMGF.nonneg_B
+#check @BoundedKernelMGF.integrable_exp_mul
+#check @BoundedKernelMGF.mgf_le
+#check @BoundedKernelMGF.ae_integrable_exp_mul
+#check @BoundedKernelMGF.ae_integrable_exp_add_compProd
+#check @BoundedKernelMGF.integrable_exp_add_compProd
+#check @BoundedKernelMGF.add_compProd
+#check @BoundedKernelMGF.prodMkLeft_compProd
+#check @BoundedKernelMGF.add_comp
+#check @HasMGFBound
+#check @HasMGFBound.mk
+#check @HasMGFBound.measurable_X
+#check @HasMGFBound.nonneg_B
+#check @HasMGFBound.integrable_exp_mul
+#check @HasMGFBound.mgf_le
+#check @hasMGFBound_iff_kernel
+#check @HasMGFBound.of_map
+#check @HasMGFBound.trim
+#check @HasMGFBound.zero
+#check @HasCondMGFBound
+#check @HasMGFBound.add_of_hasCondMGFBound
+#check @HasMGFBound.sum_of_hasCondMGFBound
+#check @HasMGFBound.measureReal_sum_ge_le_of_hasCondMGFBound
+#check @vertexAnnulus
+#check @DyadicSixLoop
+#check @large_dyadic_loss_or_no_sixLoop
+#check @measureReal_large_dyadic_loss_le
+#check @measureReal_large_dyadic_loss_le_two_mul_exp
+#check @condExpKernel_large_dyadic_loss_le_two_mul_exp
+#check @hasCondMGFBound_of_nat_odd_threshold
+#check @hasCondMGFBound_dyadic_loss_of_annulus_estimates
+#check @shiftedLoss
+#check @shiftedCap
+#check @shiftedLoss_stronglyAdapted
+#check @sum_range_shiftedLoss
+#check @prod_range_shiftedCap
+#check @measureReal_sum_loss_le_exp_mul_pow
+#check @exp_neg_mul_pow_le_exp_of_nat_le
+#check @measureReal_sum_loss_le_exp_of_nat_le
+#check @measureReal_dyadic_loss_le_exp_of_annulus_estimates
+#check @StoppedStepSpec
+#check @StoppedStepSpec.noFirst
+#check @StoppedStepSpec.noSecond
+#check @StoppedStepSpec.next
+#check @StoppedStepSpec.stopped
+#check @stoppedDyadicLoss
+#check @stopped_exponent_sub_eq_cast_loss
+#check @stopped_exponent_sub_eq_stopped_loss
+#check @stopped_large_dyadic_loss_or_no_sixLoop
+#check @measureReal_stopped_large_loss_le_two_mul_exp
+#check @hasCondMGFBound_stopped_loss_of_annulus_estimates
+#check @stopped_sum_cast_loss_eq_exponent_sub
+#check @stopped_sum_cast_loss_eq_initial_add_one_of_failure
+#check @stopped_real_sum_eq_initial_add_one_of_failure
+#check @measureReal_stopped_failure_le_exp_of_annulus_estimates
+#check @measureReal_two_loss_le_exp_mul_sq
+#print axioms integral_exp_mul_deriv
+#print axioms integral_exp_mul_Ioi_zero
+#print axioms lintegral_exp_sub_one_le_of_tail
+#print axioms integrable_exp_mul_and_mgf_le_of_tail
+#print axioms real_tail_of_nat_odd_threshold
+#print axioms integrable_exp_mul_and_mgf_le_of_nat_odd_threshold
+#print axioms BoundedKernelMGF
+#print axioms BoundedKernelMGF.mk
+#print axioms BoundedKernelMGF.measurable_X
+#print axioms BoundedKernelMGF.nonneg_B
+#print axioms BoundedKernelMGF.integrable_exp_mul
+#print axioms BoundedKernelMGF.mgf_le
+#print axioms BoundedKernelMGF.ae_integrable_exp_mul
+#print axioms BoundedKernelMGF.ae_integrable_exp_add_compProd
+#print axioms BoundedKernelMGF.integrable_exp_add_compProd
+#print axioms BoundedKernelMGF.add_compProd
+#print axioms BoundedKernelMGF.prodMkLeft_compProd
+#print axioms BoundedKernelMGF.add_comp
+#print axioms HasMGFBound
+#print axioms HasMGFBound.mk
+#print axioms HasMGFBound.measurable_X
+#print axioms HasMGFBound.nonneg_B
+#print axioms HasMGFBound.integrable_exp_mul
+#print axioms HasMGFBound.mgf_le
+#print axioms hasMGFBound_iff_kernel
+#print axioms HasMGFBound.of_map
+#print axioms HasMGFBound.trim
+#print axioms HasMGFBound.zero
+#print axioms HasCondMGFBound
+#print axioms HasMGFBound.add_of_hasCondMGFBound
+#print axioms HasMGFBound.sum_of_hasCondMGFBound
+#print axioms HasMGFBound.measureReal_sum_ge_le_of_hasCondMGFBound
+#print axioms vertexAnnulus
+#print axioms DyadicSixLoop
+#print axioms large_dyadic_loss_or_no_sixLoop
+#print axioms measureReal_large_dyadic_loss_le
+#print axioms measureReal_large_dyadic_loss_le_two_mul_exp
+#print axioms condExpKernel_large_dyadic_loss_le_two_mul_exp
+#print axioms hasCondMGFBound_of_nat_odd_threshold
+#print axioms hasCondMGFBound_dyadic_loss_of_annulus_estimates
+#print axioms shiftedLoss
+#print axioms shiftedCap
+#print axioms shiftedLoss_stronglyAdapted
+#print axioms sum_range_shiftedLoss
+#print axioms prod_range_shiftedCap
+#print axioms measureReal_sum_loss_le_exp_mul_pow
+#print axioms exp_neg_mul_pow_le_exp_of_nat_le
+#print axioms measureReal_sum_loss_le_exp_of_nat_le
+#print axioms measureReal_dyadic_loss_le_exp_of_annulus_estimates
+#print axioms StoppedStepSpec
+#print axioms StoppedStepSpec.noFirst
+#print axioms StoppedStepSpec.noSecond
+#print axioms StoppedStepSpec.next
+#print axioms StoppedStepSpec.stopped
+#print axioms stoppedDyadicLoss
+#print axioms stopped_exponent_sub_eq_cast_loss
+#print axioms stopped_exponent_sub_eq_stopped_loss
+#print axioms stopped_large_dyadic_loss_or_no_sixLoop
+#print axioms measureReal_stopped_large_loss_le_two_mul_exp
+#print axioms hasCondMGFBound_stopped_loss_of_annulus_estimates
+#print axioms stopped_sum_cast_loss_eq_exponent_sub
+#print axioms stopped_sum_cast_loss_eq_initial_add_one_of_failure
+#print axioms stopped_real_sum_eq_initial_add_one_of_failure
+#print axioms measureReal_stopped_failure_le_exp_of_annulus_estimates
+#print axioms measureReal_two_loss_le_exp_mul_sq
+
+end SquareIce.RaySpinka.Equation47M5
+
+
+/-! Independent audit: AdaptedRawStationaryOrderedCouplingAudit.lean. -/
+#check @SquareIce.TorusLimit.RaySpinkaM2.absoluteAdaptedCondition_inf_of_nonnegativeOrder
+#check @SquareIce.TorusLimit.RaySpinkaM2.absoluteAdaptedCondition_sup_of_nonnegativeOrder
+#check @SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum
+#check @SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMaximum
+#check @SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum_le
+#check @SquareIce.TorusLimit.RaySpinkaM2.adaptedProfile_le_maximum
+#check @SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum_le_maximum_of_nonnegativeOrder
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.absoluteAdaptedCondition_inf_of_nonnegativeOrder
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.absoluteAdaptedCondition_sup_of_nonnegativeOrder
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMaximum
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum_le
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.adaptedProfile_le_maximum
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.adaptedProfileMinimum_le_maximum_of_nonnegativeOrder
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.weight
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.nonneg
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.sum_weight
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.fst_margin
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.snd_margin
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.ordered
+#check @SquareIce.TorusLimit.RaySpinkaM2.exists_normalizedOrderedCoupling_of_coupledRun
+#check @SquareIce.TorusLimit.RaySpinkaM2.tendsto_adaptedRaw_pointMass_vertexRoundRobin_apply
+#check @SquareIce.TorusLimit.RaySpinkaM2.adaptedRawNormalizedOrderedCoupling
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.normalized_sum_mul_le
+#check @SquareIce.TorusLimit.RaySpinkaM2.adaptedRaw_normalized_sum_mul_le_of_orderedCoupling
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.weight
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.nonneg
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.sum_weight
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.fst_margin
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.snd_margin
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.ordered
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.exists_normalizedOrderedCoupling_of_coupledRun
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.tendsto_adaptedRaw_pointMass_vertexRoundRobin_apply
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.adaptedRawNormalizedOrderedCoupling
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.normalized_sum_mul_le
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.adaptedRaw_normalized_sum_mul_le_of_orderedCoupling
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.toPMF
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.toPMF_apply
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.ordered_of_mem_support
+#check @SquareIce.TorusLimit.RaySpinkaM2.adaptedRawNormalizedOrderedPMF
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.toPMF
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.toPMF_apply
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.ordered_of_mem_support
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.adaptedRawNormalizedOrderedPMF
+#check @SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF
+#check @SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF_apply
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.map_fst
+#check @SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.map_snd
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.normalizedSupportedPMF_apply
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.map_fst
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling.map_snd
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeData
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeDataProfileNonempty
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeDataOrder
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_sum_weight
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_ordered
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_fst_margin
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_snd_margin
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeData_minimum_le_maximum
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeData_cbc
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeData
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeDataProfileNonempty
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeDataOrder
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_sum_weight
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_ordered
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_fst_margin
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_snd_margin
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeData_minimum_le_maximum
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeData_cbc
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_pmf_isProbability
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_pmf_ordered
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_pmf_isProbability
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_pmf_ordered
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_map_fst
+#check @SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_map_snd
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_map_fst
+#print axioms SquareIce.TorusLimit.RaySpinkaM2.Client.freeCoupling_map_snd
+

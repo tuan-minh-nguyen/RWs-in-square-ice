@@ -1,0 +1,32 @@
+SquareIce.RaySpinka.SourceAudit.eq_zero_of_modThree_mem_zeroHeightReturnWindow : ∀ (S : ℕ → ℤ),
+  (∀ (i : ℕ), |S (i + 1) - S i| = 1) →
+    ∀ (N' m : ℕ),
+      N' < m →
+        m ≤ SquareIce.RaySpinka.zeroHeightWalkLength N' →
+          S m % 3 = 0 → S (SquareIce.RaySpinka.zeroHeightWalkLength N') = 0 → S m = 0
+'SquareIce.RaySpinka.SourceAudit.eq_zero_of_modThree_mem_zeroHeightReturnWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SourceAudit.first_modThree_eq_zero_of_zeroHeightReturn : ∀ (S : ℕ → ℤ),
+  (∀ (i : ℕ), |S (i + 1) - S i| = 1) →
+    ∀ (N' m : ℕ),
+      N' < m →
+        m ≤ SquareIce.RaySpinka.zeroHeightWalkLength N' →
+          S m % 3 = 0 →
+            (∀ (j : ℕ), N' < j → j < m → S j % 3 ≠ 0) → S (SquareIce.RaySpinka.zeroHeightWalkLength N') = 0 → S m = 0
+'SquareIce.RaySpinka.SourceAudit.first_modThree_eq_zero_of_zeroHeightReturn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk : ℕ → ℤ
+'SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk' does not depend on any axioms
+SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_step : ∀ (i : ℕ),
+  |SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk (i + 1) -
+        SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk i| =
+    1
+'SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_return_example : SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk
+    4 =
+  0
+'SquareIce.RaySpinka.SourceAudit.Client.alternatingWalk_return_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
