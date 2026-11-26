@@ -1,0 +1,15 @@
+import SquareIce.Probability.RaySpinkaFinitePlanarBridgeClient
+
+open SquareIce.RaySpinkaGeneralHeight
+open SquareIce.RaySpinkaGeneralHeight.FiniteEdgeClient
+
+#check @SquareIce.RaySpinkaGeneralHeight.colorCurlFreeOn_of_isFiniteSimplyConnected
+#print axioms SquareIce.RaySpinkaGeneralHeight.colorCurlFreeOn_of_isFiniteSimplyConnected
+#check @SquareIce.RaySpinkaGeneralHeight.colorCurlFreeOn_isFiniteSimplyConnected
+#print axioms SquareIce.RaySpinkaGeneralHeight.colorCurlFreeOn_isFiniteSimplyConnected
+#check @SquareIce.RaySpinkaGeneralHeight.FiniteEdgeClient.edgeDomain
+#print axioms SquareIce.RaySpinkaGeneralHeight.FiniteEdgeClient.edgeDomain
+#check @SquareIce.RaySpinkaGeneralHeight.FiniteEdgeClient.edgeColor
+#print axioms SquareIce.RaySpinkaGeneralHeight.FiniteEdgeClient.edgeColor
+#check @SquareIce.RaySpinkaGeneralHeight.FiniteEdgeClient.anchored_height_two_values
+#print axioms SquareIce.RaySpinkaGeneralHeight.FiniteEdgeClient.anchored_height_two_values

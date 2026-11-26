@@ -1179,3 +1179,6 @@ import SquareIce.Probability.RaySpinkaEquation47StoppedM5
 import SquareIce.Probability.RaySpinkaEquation47StoppedM5Client
 import SquareIce.TorusLimit.AdaptedRawStationaryOrderedCoupling
 import SquareIce.TorusLimit.AdaptedRawStationaryOrderedCouplingClient
+
+import SquareIce.Probability.RaySpinkaFinitePlanarBridge
+import SquareIce.Probability.RaySpinkaFinitePlanarBridgeClient
