@@ -1,0 +1,233 @@
+@SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryAt : {ι : Type u_1} →
+  (SquareIce.InfiniteVolume.Lattice → ℤ) → (ι → SquareIce.InfiniteVolume.Lattice) → Prop
+'SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent : {ι : Type u_1} →
+  (ι → SquareIce.InfiniteVolume.Lattice) → Set SquareIce.Environment
+'SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.FlatStar.FlatFamilyRadiusTailEvent : {ι : Type u_1} →
+  (ι → SquareIce.InfiniteVolume.Lattice) → ℝ → Set SquareIce.Environment
+'SquareIce.TorusLimit.FlatStar.FlatFamilyRadiusTailEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.FlatStar.flatFamily_complementComponent_eq_singleton : ∀ {ι : Type u_1} [Fintype ι]
+  [DecidableEq ι] {h : SquareIce.InfiniteVolume.Lattice → ℤ} {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.FlatStar.FlatFamilyAt h seeds → ∀ (i : ι), SquareIce.complementComponent h (seeds i) = {seeds i}
+'SquareIce.TorusLimit.FlatStar.flatFamily_complementComponent_eq_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.finiteComponentAt_of_flatFamilyEvent : ∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  {seeds : ι → SquareIce.InfiniteVolume.Lattice} {ω : SquareIce.Environment},
+  ω ∈ SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds →
+    ∀ (i : ι), SquareIce.ComponentBandBridge.FiniteComponentAt (seeds i) ω
+'SquareIce.TorusLimit.FlatStar.finiteComponentAt_of_flatFamilyEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.flatFamily_componentRadiusTop_eq_one : ∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  {h : SquareIce.InfiniteVolume.Lattice → ℤ} {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    SquareIce.TorusLimit.FlatStar.FlatFamilyAt h seeds →
+      ∀ (i : ι), SquareIce.ComponentBandBridge.componentRadiusTop h (seeds i) = 1
+'SquareIce.TorusLimit.FlatStar.flatFamily_componentRadiusTop_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.flatFamily_geometryAt : ∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  {h : SquareIce.InfiniteVolume.Lattice → ℤ} {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    SquareIce.TorusLimit.FlatStar.FlatFamilyAt h seeds → SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryAt h seeds
+'SquareIce.TorusLimit.FlatStar.flatFamily_geometryAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.FlatStar.flatFamily_mem_geometryEvent : ∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    ∀ {ω : SquareIce.Environment},
+      ω ∈ SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds →
+        ω ∈ SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent seeds
+'SquareIce.TorusLimit.FlatStar.flatFamily_mem_geometryEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.FlatStar.flatFamilySigned_inter_geometryEvent : ∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    ∀ (s : ι → Bool),
+      SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s ∩
+          SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent seeds =
+        SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s
+'SquareIce.TorusLimit.FlatStar.flatFamilySigned_inter_geometryEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.finiteFlatFamilySigned_inter_geometryEvent : ∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (n : ℕ) {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    ∀ (s : ι → Bool),
+      SquareIce.TorusLimit.FlatStar.FiniteFlatFamilySignedEvent n seeds s ∩
+          SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent seeds =
+        SquareIce.TorusLimit.FlatStar.FiniteFlatFamilySignedEvent n seeds s
+'SquareIce.TorusLimit.FlatStar.finiteFlatFamilySigned_inter_geometryEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.not_mem_flatFamilyRadiusTailEvent_of_flatFamily : ∀ {ι : Type u_1} [Fintype ι]
+  [DecidableEq ι] {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    ∀ {L : ℝ},
+      1 ≤ L →
+        ∀ {ω : SquareIce.Environment},
+          ω ∈ SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds →
+            ω ∉ SquareIce.TorusLimit.FlatStar.FlatFamilyRadiusTailEvent seeds L
+'SquareIce.TorusLimit.FlatStar.not_mem_flatFamilyRadiusTailEvent_of_flatFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.flatFamilySigned_inter_radiusTailEvent_eq_empty : ∀ {ι : Type u_1} [Fintype ι]
+  [DecidableEq ι] {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    ∀ {L : ℝ},
+      1 ≤ L →
+        ∀ (s : ι → Bool),
+          SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s ∩
+              SquareIce.TorusLimit.FlatStar.FlatFamilyRadiusTailEvent seeds L =
+            ∅
+'SquareIce.TorusLimit.FlatStar.flatFamilySigned_inter_radiusTailEvent_eq_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.flatFamilySigned_inter_remote_inter_radiusTailEvent_eq_empty : ∀ {ι : Type u_1}
+  [Fintype ι] [DecidableEq ι] (C : Set SquareIce.Environment) {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    ∀ {L : ℝ},
+      1 ≤ L →
+        ∀ (s : ι → Bool),
+          SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s ∩ C ∩
+              SquareIce.TorusLimit.FlatStar.FlatFamilyRadiusTailEvent seeds L =
+            ∅
+'SquareIce.TorusLimit.FlatStar.flatFamilySigned_inter_remote_inter_radiusTailEvent_eq_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_inter_radiusTailEvent_eq_zero : ∀ {ι : Type u_1} [Fintype ι]
+  [DecidableEq ι] (μ : MeasureTheory.Measure SquareIce.Environment) {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    ∀ {L : ℝ},
+      1 ≤ L →
+        ∀ (s : ι → Bool),
+          μ.real
+              (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s ∩
+                SquareIce.TorusLimit.FlatStar.FlatFamilyRadiusTailEvent seeds L) =
+            0
+'SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_inter_radiusTailEvent_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySignedRemote_inter_radiusTailEvent_eq_zero : ∀ {ι : Type u_1}
+  [Fintype ι] [DecidableEq ι] (μ : MeasureTheory.Measure SquareIce.Environment) (C : Set SquareIce.Environment)
+  {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    ∀ {L : ℝ},
+      1 ≤ L →
+        ∀ (s : ι → Bool),
+          μ.real
+              (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s ∩ C ∩
+                SquareIce.TorusLimit.FlatStar.FlatFamilyRadiusTailEvent seeds L) =
+            0
+'SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySignedRemote_inter_radiusTailEvent_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_inter_geometry_of_zeroWinding_cluster : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [DecidableEq ι] {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  Filter.Tendsto φ Filter.atTop Filter.atTop →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      ∀ {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+        (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+          Function.Injective seeds →
+            ∀ (s : ι → Bool),
+              (↑π).real
+                  (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s ∩
+                    SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent seeds) =
+                (2 ^ Fintype.card ι)⁻¹ * (↑π).real (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)
+'SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySigned_inter_geometry_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySignedRemote_inter_geometry_of_zeroWinding_cluster : ∀
+  {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment}
+  {φ : ℕ → ℕ},
+  Filter.Tendsto φ Filter.atTop Filter.atTop →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      ∀ (J : Finset SquareIce.InfiniteVolume.Lattice) {C : Set SquareIce.Environment},
+        IsClopen C →
+          (∀ (ω η : SquareIce.Environment),
+              (∀ z ∈ J, SquareIce.normalizedHeight η z = SquareIce.normalizedHeight ω z) → (η ∈ C ↔ ω ∈ C)) →
+            ∀ {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+              (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+                Function.Injective seeds →
+                  (∀ (i : ι), seeds i ∉ J) →
+                    ∀ (s : ι → Bool),
+                      (↑π).real
+                          (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s ∩ C ∩
+                            SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent seeds) =
+                        (2 ^ Fintype.card ι)⁻¹ * (↑π).real (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds ∩ C)
+'SquareIce.TorusLimit.FlatStar.measureReal_flatFamilySignedRemote_inter_geometry_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_finiteFlatFamilySigned_inter_geometry : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [DecidableEq ι] (n : ℕ) [inst_2 : NeZero n]
+  [inst_3 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment n)] {seeds : ι → SquareIce.InfiniteVolume.Lattice},
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    ∀ (s : ι → Bool),
+      (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n).real
+          (SquareIce.TorusLimit.FlatStar.FiniteFlatFamilySignedEvent n seeds s ∩
+            SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent seeds) =
+        (2 ^ Fintype.card ι)⁻¹ *
+          (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n).real
+            (SquareIce.TorusLimit.FlatStar.FiniteFlatFamilyEvent n seeds)
+'SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_finiteFlatFamilySigned_inter_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_finiteFlatFamilySigned_inter_geometry_pos : ∀ {ι : Type u_1}
+  [Fintype ι] [DecidableEq ι] (m : ℕ) [inst : NeZero (2 * m)]
+  [inst_1 : Nonempty (SquareIce.TorusLimit.ZeroWindingEnvironment (2 * m))]
+  (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+  (∀ (i : ι), SquareIce.OddFace (seeds i)) →
+    (Pairwise fun i j =>
+        SquareIce.TorusLimit.vertexMod (2 * m) (seeds i) ≠ SquareIce.TorusLimit.vertexMod (2 * m) (seeds j)) →
+      ∀ (s : ι → Bool),
+        0 <
+          (SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure (2 * m)).real
+            (SquareIce.TorusLimit.FlatStar.FiniteFlatFamilySignedEvent (2 * m) seeds s ∩
+              SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent seeds)
+'SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_finiteFlatFamilySigned_inter_geometry_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_eight_threeFlatSignedGeometry : ∀ (s : Fin 3 → Bool),
+  (↑(SquareIce.TorusLimit.zeroWindingProbability 3)).real
+      (SquareIce.TorusLimit.FlatStar.FiniteFlatFamilySignedEvent 8 SquareIce.TorusLimit.FlatStar.threeFlatSeeds s ∩
+        SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent SquareIce.TorusLimit.FlatStar.threeFlatSeeds) =
+    1 / 8 *
+      (↑(SquareIce.TorusLimit.zeroWindingProbability 3)).real
+        (SquareIce.TorusLimit.FlatStar.FiniteFlatFamilyEvent 8 SquareIce.TorusLimit.FlatStar.threeFlatSeeds)
+'SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_eight_threeFlatSignedGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_eight_threeFlatSignedGeometry_pos : ∀ (s : Fin 3 → Bool),
+  0 <
+    (↑(SquareIce.TorusLimit.zeroWindingProbability 3)).real
+      (SquareIce.TorusLimit.FlatStar.FiniteFlatFamilySignedEvent 8 SquareIce.TorusLimit.FlatStar.threeFlatSeeds s ∩
+        SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent SquareIce.TorusLimit.FlatStar.threeFlatSeeds)
+'SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_eight_threeFlatSignedGeometry_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_eight_alternatingSignedGeometry_pos : 0 <
+  (↑(SquareIce.TorusLimit.zeroWindingProbability 3)).real
+    (SquareIce.TorusLimit.FlatStar.FiniteFlatFamilySignedEvent 8 SquareIce.TorusLimit.FlatStar.threeFlatSeeds
+        SquareIce.TorusLimit.FlatStar.alternatingThreeSigns ∩
+      SquareIce.TorusLimit.FlatStar.FlatFamilyGeometryEvent SquareIce.TorusLimit.FlatStar.threeFlatSeeds)
+'SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_eight_alternatingSignedGeometry_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_three_alternating_radiusTail_two : (↑(SquareIce.TorusLimit.zeroWindingProbability
+          3)).real
+    (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent SquareIce.TorusLimit.FlatStar.threeFlatSeeds
+        SquareIce.TorusLimit.FlatStar.alternatingThreeSigns ∩
+      SquareIce.TorusLimit.FlatStar.FlatFamilyRadiusTailEvent SquareIce.TorusLimit.FlatStar.threeFlatSeeds 2) =
+  0
+'SquareIce.TorusLimit.FlatStar.measureReal_zeroWinding_three_alternating_radiusTail_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.FlatStar.measureReal_balanced_three_alternating_radiusTail_two : (↑(SquareIce.TorusLimit.balancedProbability
+          3)).real
+    (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent SquareIce.TorusLimit.FlatStar.threeFlatSeeds
+        SquareIce.TorusLimit.FlatStar.alternatingThreeSigns ∩
+      SquareIce.TorusLimit.FlatStar.FlatFamilyRadiusTailEvent SquareIce.TorusLimit.FlatStar.threeFlatSeeds 2) =
+  0
+'SquareIce.TorusLimit.FlatStar.measureReal_balanced_three_alternating_radiusTail_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -73,27 +73,27 @@ have to be discharged.
 faithful target, not an asserted theorem. Compiling many supporting fragments
 does not change that status.
 
-### Verified integrated checkpoint: Wave 97
+### Verified integrated checkpoint: Wave 98
 
-The full integrated Wave 97 root has passed the complete build and axiom audit:
+The full integrated Wave 98 root has passed the complete build and axiom audit:
 
-- **1005 local modules / 707 registered audits / 934 aggregate imports**;
-- **1,197 artifacts** (1005 ordinary OLEans plus 192 retained Carleson sidecars);
-- **2,640 unique integrated probes / 13,845 permitted axiom groups**;
-- **49 axiom-free declarations reported by the full run** (two new);
+- **1018 local modules / 715 registered audits / 947 aggregate imports**;
+- **1,210 artifacts** (1018 ordinary OLEans plus 192 retained Carleson sidecars);
+- **2,928 unique integrated probes / 14,421 permitted axiom groups**;
+- **49 axiom-free declarations reported by the full run** (no new ones);
 - only `propext`, `Classical.choice`, and `Quot.sound`, with no scanned
   placeholders or `sorryAx`.
 
 The authoritative outputs are
-[`BUILD_1005.log`](results/formalization/BUILD_1005.log) and
-[`verification/run-1005.log`](results/formalization/verification/run-1005.log),
+[`BUILD_1018.log`](results/formalization/BUILD_1018.log) and
+[`verification/run-1018.log`](results/formalization/verification/run-1018.log),
 with a complete machine checkpoint in
-[`verification/wave97-targeted-pass.json`](results/formalization/verification/wave97-targeted-pass.json).
+[`verification/wave98-targeted-pass.json`](results/formalization/verification/wave98-targeted-pass.json).
 The gate is incremental against verified baseline caches, not from empty.
-Wave 97 integrates six accepted bounded directions and separately reviews two
-late artifact sets; the latter are not additional board acceptances. Full scope
-and exact limitations are in [`WAVE97.md`](results/formalization/WAVE97.md).
-The preceding verified gate is [`WAVE96.md`](results/formalization/WAVE96.md).
+Wave 98 integrates five accepted bounded directions and separately reviews
+three late artifact sets; the latter are not board acceptances. Full scope and
+exact limitations are in [`WAVE98.md`](results/formalization/WAVE98.md).
+The preceding verified gate is [`WAVE97.md`](results/formalization/WAVE97.md).
 
 Among the verified pieces are height/arrow and six-vertex dictionaries,
 finite torus laws and balanced weak clusters, finite cell operators,
@@ -104,7 +104,7 @@ results. Every remaining model hypothesis and statistical premise stays
 explicit. A finite client, a conditional theorem or an accepted wave fragment
 is not the full QIP.
 
-Wave 96 is the preceding fully integrated checkpoint. The rough native-effort
+Wave 97 is the preceding fully integrated checkpoint. The rough native-effort
 estimate remains approximately 40%, with a broad 30–50% range **excluding**
 cited external results: it is a subjective work-package estimate, not a measured
 fraction of the formal proof. Signed cancellation of the current and unfinished
@@ -152,7 +152,7 @@ original external theorem.
 Naming an external statement as a hypothesis is not a proof of that hypothesis
 or of its intended instantiation. Conversely, an externally published theorem
 is not thereby a formally proved theorem in this repository. All statuses
-below refer to the verified Wave 97 root. The detailed native ledger is
+below refer to the verified Wave 98 root. The detailed native ledger is
 [`QIP_EXTERNAL_REMAINING.md`](results/formalization/QIP_EXTERNAL_REMAINING.md).
 
 #### DKKLM: full-plane law, components, signs and arms
@@ -180,7 +180,9 @@ complementary-winding sector** and changes none of the statuses above.
 finite joint physical sign laws on the explicit flat-singleton sector of any
 supplied zero-winding weak cluster, including finite height-local remote
 conditioning. Complete selected-spin/component laws, sector positivity and the
-intended Gibbs identification are still missing, so no status is promoted.
+intended Gibbs identification are still missing. `FlatFamilyRadiusStatistics`
+further proves marked singleton/radius-one geometry and strict marked-tail
+exclusion, with nonuniform finite positivity only. No status is promoted.
 
 #### DCHLRR: logarithmic height variance
 
@@ -190,7 +192,7 @@ arXiv:1911.00092v2](https://arxiv.org/abs/1911.00092v2).
 
 | Cited statement | Local status | Proved evidence and exact remaining clause |
 |---|---|---|
-| **Theorem 1.1:** uniform two-sided logarithmic height-variance bounds, transferred through tori/full-plane height limits | **Partial proved** | `log_height_variance_of_cluster` and `log_height_variance_of_finiteArrowCylinder_tendsto` transfer supplied finite-volume bounds through weak limits. `zeroWinding_log_height_variance_of_dchlrr_of_cluster` packages this through the explicit `PositiveLogTorusDCHLRRInput`. `PaperTransverseScaleBridge` derives the squared-scale comparison only after supplying that input and the separate `qhcomp` estimate $|V-H|\le K_0$. `PhysicalCutoffZeroMode` sharpens the finite spectral comparison to $|V-4(M-Z)|\le G/2$ and shows why dropping zero-gradient mass is not free, but its corrected-mass and gradient premises are explicit. The full-plane spectral measure, torus-uniform input and geometric `qhcomp` are not proved, nor is the Gibbs/model identification. Exact zero/unit-distance calculations and distance-$\ge2$ normalization are handled separately; the false unshifted unit-distance upper bound is not silently assumed. |
+| **Theorem 1.1:** uniform two-sided logarithmic height-variance bounds, transferred through tori/full-plane height limits | **Partial proved** | `log_height_variance_of_cluster` and `log_height_variance_of_finiteArrowCylinder_tendsto` transfer supplied finite-volume bounds through weak limits. `zeroWinding_log_height_variance_of_dchlrr_of_cluster` packages this through the explicit `PositiveLogTorusDCHLRRInput`. `PaperTransverseScaleBridge` derives the squared-scale comparison only after supplying that input and the separate `qhcomp` estimate $|V-H|\le K_0$. `PhysicalCutoffZeroMode` sharpens the finite spectral comparison to $|V-4(M-Z)|\le G/2$ and shows why dropping zero-gradient mass is not free, but its corrected-mass and gradient premises are explicit. The full-plane spectral measure, torus-uniform input and geometric `qhcomp` are not proved, nor is the Gibbs/model identification. `AugmentedCutoffSpectral` now gives a genuine finite-period Fourier resolution on the literal augmented action and proves the corrected zero-atom multiplier sandwich, but not the cumulative nonperiodic cutoff spectrum, original-height comparison or small-mass response. Exact zero/unit-distance calculations and distance-$\ge2$ normalization are handled separately; the false unshifted unit-distance upper bound is not silently assumed. |
 
 #### Ray–Spinka: proper 3-colourings, height and mixing
 
@@ -208,12 +210,12 @@ Ergodic Theory Dynam. Systems **43**(6) (2023), 2002–2027.
 | Cited statement | Local status | Proved evidence and exact remaining clause |
 |---|---|---|
 | **Amri–Kerfaf, *On the translation invariant operators on $\ell^p(\mathbb Z^d)$*, Theorem 2.8:** discrete Mikhlin multiplier theorem | **Not proved at all** in the required generality | Square-ice-specific symbol, derivative and multiplier fragments are not the full discrete Mikhlin theorem. Gaussian or free-cell estimates are not substitutes. |
-| **Coifman–Weiss, *Transference Methods in Analysis* (1977):** augmented measure-preserving-action transference | **Partial proved** | [`PhaseNormClosureTransference.lean`](SquareIce/InfiniteVolume/PhaseNormClosureTransference.lean) proves exact summable-kernel raw-norm transfer and norm-closure extension. Non-summable/nonperiodic singular approximants and the complete CCW specialization are absent. `SingularSheetRawWienerObstruction` now proves that **no sequence of absolutely summable two-index kernels** converges to the genuine raw singular sheet in counting-measure raw $L^2$ operator norm, with exact norm $\pi$ and sharp zero-approximant distance. This closes that approximation route only; it does not resolve non-summable or phase-side transference. |
+| **Coifman–Weiss, *Transference Methods in Analysis* (1977):** augmented measure-preserving-action transference | **Partial proved** | [`PhaseNormClosureTransference.lean`](SquareIce/InfiniteVolume/PhaseNormClosureTransference.lean) proves exact summable-kernel raw-norm transfer and norm-closure extension. Non-summable/nonperiodic singular approximants and the complete CCW specialization are absent. `SingularSheetRawWienerObstruction` now proves that **no sequence of absolutely summable two-index kernels** converges to the genuine raw singular sheet in counting-measure raw $L^2$ operator norm, with exact norm $\pi$ and sharp zero-approximant distance. `SingularSheetNonSummableApproximation` now constructs a genuinely non-summable affine family that converges in operator norm with defects between $\sqrt2/(N+1)$ and $2/(N+1)$, on its zero/delta clients. But the earlier summable-Wiener norm-closure wrapper still does not accept its operators, so phase transference remains open. |
 | **Ransford, *Potential Theory in the Complex Plane*:** log-subharmonic maximum principle on the disk/slit | **Partial proved** | [`JoukowskiTwoConstants.lean`](SquareIce/Analysis/JoukowskiTwoConstants.lean) proves an ellipse/focal-slit variant; native coarse-matrix/real continuation and sampled-cell Fubini refinements also exist. This is neither a general Ransford proof nor the normalized scale-uniform statistical response; residual outer/slit and scale estimates stay explicit. |
 | **Moser (1960), *A new proof of De Giorgi's theorem…*:** finite-cell version with both adjoint equations | **Partial proved** | Finite-cell duality, source absorption, cutoffs and weighted moment/reflection results exist. `CellJoinedReflectedEnergy` proves the optional-seam nine-fibre weighted energy bound with factor 18, not merely the older vertex-moment bound. Complete adjoint Moser iteration and physical changing-cell bounds are not proved. |
-| **Wu (1999):** forward/backward additive-functional decomposition in the required jump-current form | **Partial proved** | Genuine forward natural-filtration and completed-arrival martingales exist. `CorrectedNaturalMixedPreStopping` now combines all count strata through unconditional integrability and real conditional quenched laws, proving all-count pre-stopping cancellation and a fixed-time joint-natural projection martingale. This is not a common continuous representative or reversible forward/backward pair. Two-time predictable covariation, optional/common versions and full residual-current control remain open. |
+| **Wu (1999):** forward/backward additive-functional decomposition in the required jump-current form | **Partial proved** | Genuine forward natural-filtration and completed-arrival martingales exist. `CorrectedNaturalMixedPreStopping` now combines all count strata through unconditional integrability and real conditional quenched laws, proving all-count pre-stopping cancellation and a fixed-time joint-natural projection martingale. This is not a common continuous representative or reversible forward/backward pair. Late completed-arrival UI and ordered first-arrival martingale mechanisms strengthen the stopped mixed covariation, but two-time predictable covariation on the full natural filtration, optional/common versions and full residual-current control remain open. |
 | **Freedman (1975), *On tail probabilities for martingales*:** bounded-jump inequality with truncation | **Partial proved** | [`BoundedFreedmanExponential.lean`](SquareIce/Probability/BoundedFreedmanExponential.lean) and [`BoundedFreedmanRunningMaximum.lean`](SquareIce/Probability/BoundedFreedmanRunningMaximum.lean) prove discrete fixed-terminal and finite-prefix versions. They do not provide continuous-time/two-direction truncated-current control or physical jump/bracket bounds. |
-| **Whitt (2007), *Proofs of the martingale FCLT*, Theorem 2.1(ii)** | **Partial proved** | Real-time jump and explicit conditional-application interfaces exist, including fourth-moment-based controls. A late artifact proves normalized finite-grid conditional-occupation formulas under explicit reconstruction and null-visibility premises. Normalized natural predictable brackets, common representatives, their convergence, tightness and the complete FCLT remain open. |
+| **Whitt (2007), *Proofs of the martingale FCLT*, Theorem 2.1(ii)** | **Partial proved** | Real-time jump and explicit conditional-application interfaces exist, including fourth-moment-based controls. A late artifact proves normalized finite-grid conditional-occupation formulas under explicit reconstruction and null-visibility premises. Completed-arrival stopped UI gives further first-arrival martingales, but does not supply common natural covariation. Normalized natural predictable brackets, common representatives, their convergence, tightness and the complete FCLT remain open. |
 
 #### Fully proved local mechanisms, not remaining external hypotheses
 

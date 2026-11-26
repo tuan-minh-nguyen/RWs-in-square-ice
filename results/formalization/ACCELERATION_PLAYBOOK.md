@@ -12,27 +12,35 @@ It maps the **remaining native proof obligations** to concrete proof
 mechanisms, exact source versions, clients, and integration checks. It is not a
 list of GitHub projects whose advertised theorem names can simply be imported.
 
-Current verified checkpoint: **Wave 97**, developed from commit
-`e0d4f459b7b3b514f9b3f06d26d9164d91f429f4`, with six independently accepted
-and two separately reviewed late artifact sets:
-**1005 modules / 707 audits / 934 aggregate imports / 1,197 artifacts**,
-**2,640 unique integrated probes**, **13,845 permitted axiom groups** and
-**49 axiom-free declarations in the full run** (two new). The complete gate is
-`BUILD_1005.log` plus `verification/run-1005.log`; machine-derived counts are
-in `verification/wave97-targeted-pass.json`. Wave 97 contributes 167 direct
-and 167 aggregate probes (165 permitted axiom groups and two axiom-free
-declarations in each). These are validation counts for fragments, not proof
-completion. Read [WAVE97.md](WAVE97.md) before choosing next work.
+Current verified checkpoint: **Wave 98**, developed from commit
+`58a2cd9d33a17e29ceafc8e70642c9c38f032f6a`, with five independently accepted
+and three separately reviewed late artifact sets:
+**1018 modules / 715 audits / 947 aggregate imports / 1,210 artifacts**,
+**2,928 unique integrated probes**, **14,421 permitted axiom groups** and
+**49 axiom-free declarations in the full run** (no new ones). The complete gate
+is `BUILD_1018.log` plus `verification/run-1018.log`; machine-derived counts
+are in `verification/wave98-targeted-pass.json`. Wave 98 contributes 288 direct
+and 288 aggregate probes and forests of stopped/field/spectral interfaces, not a
+proof completion estimate. Read [WAVE98.md](WAVE98.md) before choosing next work.
 
-The zero-arrival stratification, all-count mixed pre-stopping projection,
-scalar bounded-covariant/finite-range moment bridge, flat-family physical sign
-law, summable raw-Wiener obstruction and zero-mode spectral correction are now
-proved. Do not repeat them. Their missing applications remain open: physical
-terminal trace bounds, the changing-process jump envelope, general nonzero-
-corrector/null-visible reconstruction, global selected-sign/component laws and
-sector positivity, the actual cutoff spectral measure/small-mass response,
-non-summable or phase-side approximation, and common normalized covariation,
-terminal UI and tightness. Late normalized finite-grid and deterministic joint-prefix artifacts are not substitutes for those applications.
+Lag-sensitive second-moment corridor control, affine non-summable raw
+approximation, exact marked flat-singleton radius statistics, polarized
+covariance and periodic augmented spectral resolution are now proved. Do not
+repeat those mechanisms. Completed-arrival stopped UI/martingales,
+bounded-covariant full-field fourth jumps, and the explicit nonzero-corrector
+prefix collision are late coordinator-reviewed artifacts, not accepted board
+solutions. They do not give common natural covariation, unconditional small-ν
+statistics, cumulative nonperiodic cutoff spectra or general reconstruction.
+
+The next critical applications are the actual cumulative spectral measure and
+corrected-mass/small-mass response, original-height `qhcomp`, general observable
+reconstruction and null visibility, full selected-sign/component laws and sector
+positivity, proper normalized natural brackets, optional-time representatives,
+phase-compatible transference and actual maximal-path tightness. Preserve the
+wide effort estimate (about 40% native work, broad 30–50% excluding external
+inputs) only as a subjective planning range, not as a measured proof fraction.
+Wave 98 is the scheduled remote synchronization checkpoint; do not report it as
+synchronized before remote fetch verification.
 
 The following are explicitly unproved and must not be inferred from any source
 package or closed-board status:

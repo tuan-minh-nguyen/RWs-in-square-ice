@@ -1006,3 +1006,20 @@ import SquareIce.Components.PhysicalCutoffZeroModeClient
 -- Wave 97 coordinator-reviewed late artifacts G and A; neither is a board acceptance.
 import SquareIce.Probability.CorrectedNaturalNormalizedGridPredictableOccupation
 import SquareIce.Probability.CorrectedNaturalJointPrefixVisibility
+
+-- Wave 98 accepted directions H, F, D, A and E.
+import SquareIce.Probability.PhysicalContinuousIncrementModulus
+import SquareIce.Probability.PhysicalContinuousIncrementModulusClient
+import SquareIce.Analysis.SingularSheetNonSummableApproximation
+import SquareIce.Analysis.SingularSheetNonSummableApproximationClient
+import SquareIce.TorusLimit.FlatFamilyRadiusStatistics
+import SquareIce.TorusLimit.FlatFamilyRadiusStatisticsClient
+import SquareIce.Probability.QuenchedJ1TerminalL2Covariance
+import SquareIce.Probability.QuenchedJ1TerminalL2CovarianceClient
+import SquareIce.Analysis.AugmentedCutoffSpectral
+import SquareIce.Analysis.AugmentedCutoffSpectralClient
+
+-- Wave 98 coordinator-reviewed late artifacts G, B and C; not board acceptances.
+import SquareIce.Probability.CorrectedNaturalCommonHermitianCovariation
+import SquareIce.Probability.BoundedCovariantFullFieldQjump
+import SquareIce.Probability.CorrectedNaturalJointCorrectorCollision

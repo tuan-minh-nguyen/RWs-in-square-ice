@@ -1,0 +1,102 @@
+import SquareIce.Analysis.AugmentedCutoffSpectralClient
+
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.H
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.H
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.apply
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.apply
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator_apply
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator_apply
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.translateLp_modeOperator
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.translateLp_modeOperator
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.isSelfAdjoint_modeOperator
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.isSelfAdjoint_modeOperator
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator_modeOperator
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator_modeOperator
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight_nonneg
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight_nonneg
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom_nonneg
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom_nonneg
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.inner_modeOperator
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.inner_modeOperator
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_modeOperator
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_modeOperator
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_spectralWeight
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_spectralWeight
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_spectralWeight_sub_zeroAtom
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_spectralWeight_sub_zeroAtom
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.fieldObservable
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.fieldObservable
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.translateLp_fieldObservable
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.translateLp_fieldObservable
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.dyadicSpectralWeight
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.dyadicSpectralWeight
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.dyadic_sum_spectralWeight
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.dyadic_sum_spectralWeight
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.evenFace_of_vertexMod_eq_zero_of_even
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.evenFace_of_vertexMod_eq_zero_of_even
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.finiteVolumeTranslationPeriod_of_even
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.finiteVolumeTranslationPeriod_of_even
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_nonneg
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_nonneg
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.spectralLambda_eq_two_mul_sum
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.spectralLambda_eq_two_mul_sum
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.spectralLambda_eq_zero_iff
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.spectralLambda_eq_zero_iff
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.degenerateModes_eq_singleton
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.degenerateModes_eq_singleton
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.spectralGradientMass
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.spectralGradientMass
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.degenerateMass_eq_zeroAtom
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.degenerateMass_eq_zeroAtom
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.massSum_spectralWeight
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.massSum_spectralWeight
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy_bounds
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy_bounds
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.frequencyAngles
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.frequencyAngles
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.frequencyCharacter_step_zero
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.frequencyCharacter_step_zero
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.frequencyCharacter_step_one
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.frequencyCharacter_step_one
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_zero_eq_angle
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_zero_eq_angle
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_one_eq_angle
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_one_eq_angle
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.physicalMultiplierSum
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.physicalMultiplierSum
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy_eq_physicalMultiplierSum
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy_eq_physicalMultiplierSum
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign_zero
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign_zero
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign_one
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign_one
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.norm_phaseSign
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.norm_phaseSign
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.measurable_phaseSign
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.measurable_phaseSign
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.memLp_phaseSign
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.memLp_phaseSign
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.coeFn_phaseObservable
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.coeFn_phaseObservable
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.norm_phaseObservable
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.norm_phaseObservable
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable_ne_zero
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable_ne_zero
+#check @SquareIce.Analysis.AugmentedCutoffSpectral.twoTorus_phaseObservable_spectral_mass
+#print axioms SquareIce.Analysis.AugmentedCutoffSpectral.twoTorus_phaseObservable_spectral_mass

@@ -1,0 +1,48 @@
+import SquareIce.Probability.QuenchedJ1TerminalL2CovarianceClient
+
+/-! Full `@` schemas and axiom audits for the Wave 98 terminal `L²` package. -/
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalCoordinate
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalCoordinate
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalCross_eq_coordinate_mul
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalCross_eq_coordinate_mul
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.annealedCorrectedTerminalCoordinate
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.annealedCorrectedTerminalCoordinate
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalL2Residual
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalL2Residual
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.corrected_add_terminalL2Residual
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.corrected_add_terminalL2Residual
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.annealedCorrectorDriftResidual
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.annealedCorrectorDriftResidual
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalL2Residual_eq_correctorDrift
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.annealedTerminalL2Residual_eq_correctorDrift
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealedTerminalCross_eq_corrected_residual_expansion
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.integral_annealedTerminalCross_eq_corrected_residual_expansion
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.abs_integral_terminalCross_sub_corrected_le_L2_budget
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.abs_integral_terminalCross_sub_corrected_le_L2_budget
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_integral_annealedTerminalCross_of_corrected_L2
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.tendsto_integral_annealedTerminalCross_of_corrected_L2
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.normalizedIdentityCovariance_of_corrected_L2
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.normalizedIdentityCovariance_of_corrected_L2
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.normalizedIdentityCovariance_of_corrected_polarized_L2
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.normalizedIdentityCovariance_of_corrected_polarized_L2
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.diagonal_zeroCorrector_terminalL2Residual
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.diagonal_zeroCorrector_terminalL2Residual
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.diagonal_zeroCorrector_terminalL2Residual_zero_axis_ne
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.diagonal_zeroCorrector_terminalL2Residual_zero_axis_ne
+
+#check @SquareIce.FullPlaneWalk.QuenchedJ1.diagonal_zeroCorrector_terminalL2Residual_one_axis
+#print axioms SquareIce.FullPlaneWalk.QuenchedJ1.diagonal_zeroCorrector_terminalL2Residual_one_axis

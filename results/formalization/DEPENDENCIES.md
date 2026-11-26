@@ -1398,3 +1398,38 @@ Authoritative artifacts are [`WAVE97.md`](WAVE97.md),
 `thm:main`, physical response, common normalized covariation and tightness
 remain unproved. Wave 98 is the next five-wave GitHub checkpoint; it has no
 automatic remote-synchronization claim at this stage.
+
+
+**Status correction after Wave 98.** Swarm `smwx2o2qr` ended with five accepted
+bounded directions: H lag-sensitive continuous corridor control, F non-summable
+norm approximation outside the summable raw-operator image, D exact marked
+radius-one geometry, A polarized terminal covariance, and E periodic augmented
+spectral resolution. Abandoned G, B and C have no board submission; useful
+artifacts were separately reproduced and, where needed, repaired and audited by
+the coordinator. No abandoned result is relabelled accepted.
+
+The full gate is **1018 modules / 715 audits / 947 aggregate imports / 1,210
+artifacts**, with **2,928 unique integrated probes**, **14,421 permitted axiom
+groups** and **49 axiom-free declarations** (no new ones). Thirteen modules and
+eight direct audits contribute 134 accepted declarations and 154 late ones,
+288 in total. Every axiom group remains in `propext`, `Classical.choice` or
+`Quot.sound`; no new axiom-free declaration or placeholder is present.
+
+The polarized theorem does not supply its moment limits. The periodic spectral
+resolution is not the cumulative physical cutoff spectrum. Bounded-covariant
+full-field fourth jumps retain mass/source/scale/tail hypotheses. Stopped mixed
+covariation remains on completed-arrival/holding filtrations rather than a
+common natural covariation. Finite flat-marked positivity does not imply
+volume-uniform sector positivity. The explicit three-periodic first-prefix
+collision does not rule out every enlarged/null-completed physical observation.
+
+Authoritative artifacts are [`WAVE98.md`](WAVE98.md),
+[`BUILD_1018.log`](BUILD_1018.log) and
+[`verification/run-1018.log`](verification/run-1018.log), with
+`verification/wave98-targeted-pass.json`,
+`verification/run-1018-checkpoint.sha256` and
+`verification/wave98-sources-and-audits.sha256`. Compilation is incremental,
+not from empty. Literal `qip`, conditional QIP, `thm:main`, physical small-mass
+response, common normalized covariation and tightness remain unproved. Wave 98
+is the scheduled five-wave synchronization checkpoint, with remote fetch
+verification required before any synchronized-status claim.

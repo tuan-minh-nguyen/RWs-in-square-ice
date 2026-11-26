@@ -1,0 +1,339 @@
+SquareIce.Analysis.AugmentedCutoffSpectral.H : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  AddSubgroup (SquareIce.InfiniteVolume.PhaseAugmented.Ω →ₘ[SquareIce.InfiniteVolume.PhaseAugmented.law D] ℂ)
+'SquareIce.Analysis.AugmentedCutoffSpectral.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod : SquareIce.InfiniteVolume.StationaryModel →
+  (n : ℕ) → [NeZero n] → Prop
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.apply : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {n : ℕ} [inst : NeZero n],
+  SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D n →
+    ∀ (z : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.TorusLimit.vertexMod n z = 0 →
+        ∀ (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+          (SquareIce.InfiniteVolume.PhaseAugmented.translateLp D 2 z) V = V
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator : {n : ℕ} →
+  [NeZero n] →
+    (D : SquareIce.InfiniteVolume.StationaryModel) →
+      SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n →
+        ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D) →L[ℂ] ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator_apply : ∀ {n : ℕ} [inst : NeZero n]
+  (D : SquareIce.InfiniteVolume.StationaryModel) (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n)
+  (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+  (SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator D q) V =
+    (↑n * ↑n)⁻¹ •
+      ∑ a,
+        SquareIce.Analysis.PeriodicPhysicalSpectral.frequencyCharacter q (-a) •
+          (SquareIce.InfiniteVolume.PhaseAugmented.translateLp D 2
+              (SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.point a))
+            V
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.translateLp_modeOperator : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {n : ℕ} [inst : NeZero n],
+  SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D n →
+    ∀ (b : SquareIce.InfiniteVolume.Lattice) (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n)
+      (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+      (SquareIce.InfiniteVolume.PhaseAugmented.translateLp D 2 b)
+          ((SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator D q) V) =
+        SquareIce.Analysis.PeriodicPhysicalSpectral.frequencyCharacter q (SquareIce.TorusLimit.vertexMod n b) •
+          (SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator D q) V
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.translateLp_modeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.isSelfAdjoint_modeOperator : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {n : ℕ} [inst : NeZero n],
+  SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D n →
+    ∀ (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n),
+      IsSelfAdjoint (SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator D q)
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.isSelfAdjoint_modeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator_modeOperator : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {n : ℕ} [inst : NeZero n],
+  SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D n →
+    ∀ (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n) (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+      (SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator D q)
+          ((SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator D q) V) =
+        (SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator D q) V
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator_modeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight : {n : ℕ} →
+  [NeZero n] →
+    (D : SquareIce.InfiniteVolume.StationaryModel) →
+      SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n → ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D) → ℝ
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight_nonneg : ∀ {n : ℕ} [inst : NeZero n]
+  (D : SquareIce.InfiniteVolume.StationaryModel) (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n)
+  (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+  0 ≤ SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight D q V
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  (n : ℕ) → [NeZero n] → ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D) → ℝ
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (n : ℕ) [inst : NeZero n]
+  (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+  0 ≤ SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom D n V
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.inner_modeOperator : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {n : ℕ} [inst : NeZero n],
+  SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D n →
+    ∀ (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n) (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+      RCLike.re (inner ℂ V ((SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator D q) V)) =
+        SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight D q V
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.inner_modeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_modeOperator : ∀ {n : ℕ} [inst : NeZero n]
+  (D : SquareIce.InfiniteVolume.StationaryModel) (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+  ∑ q, (SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.modeOperator D q) V = V
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_modeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_spectralWeight : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {n : ℕ} [inst : NeZero n],
+  SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D n →
+    ∀ (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+      ∑ q, SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight D q V = ‖V‖ ^ 2
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_spectralWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_spectralWeight_sub_zeroAtom : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {n : ℕ} [inst : NeZero n],
+  SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D n →
+    ∀ (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+      ∑ q with q ≠ 0, SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight D q V =
+        ‖V‖ ^ 2 - SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom D n V
+'SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.sum_spectralWeight_sub_zeroAtom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.fieldObservable : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField →
+    ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)
+'SquareIce.Analysis.AugmentedCutoffSpectral.fieldObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.translateLp_fieldObservable : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (z : SquareIce.InfiniteVolume.Lattice),
+  ↑↑((SquareIce.InfiniteVolume.PhaseAugmented.translateLp D 2 z)
+          (SquareIce.Analysis.AugmentedCutoffSpectral.fieldObservable D
+            F)) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+    fun a => ↑(F.toFun a.2 a.1 z)
+'SquareIce.Analysis.AugmentedCutoffSpectral.translateLp_fieldObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.dyadicSpectralWeight : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    {n : ℕ} → {N : ℕ} → [NeZero N] → SquareIce.Analysis.PeriodicPhysicalSpectral.Freq N → ℝ
+'SquareIce.Analysis.AugmentedCutoffSpectral.dyadicSpectralWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.dyadic_sum_spectralWeight : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  {n N : ℕ} [inst : NeZero N],
+  SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D N →
+    ∑ q, SquareIce.Analysis.AugmentedCutoffSpectral.dyadicSpectralWeight D hfinite q =
+      ‖SquareIce.Analysis.AugmentedCutoffSpectral.fieldObservable D
+            (SquareIce.ComponentBandBridge.SaturatedActualPhase.Fields.dyadicPhaseField D hfinite n)‖ ^
+        2
+'SquareIce.Analysis.AugmentedCutoffSpectral.dyadic_sum_spectralWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.evenFace_of_vertexMod_eq_zero_of_even : ∀ {n : ℕ},
+  Even n → ∀ {z : SquareIce.InfiniteVolume.Lattice}, SquareIce.TorusLimit.vertexMod n z = 0 → SquareIce.EvenFace z
+'SquareIce.Analysis.AugmentedCutoffSpectral.evenFace_of_vertexMod_eq_zero_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.finiteVolumeTranslationPeriod_of_even : ∀ {n : ℕ} [inst : NeZero n],
+  Even n →
+    SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod (SquareIce.TorusLimit.finiteVolumeStationaryModel n) n
+'SquareIce.Analysis.AugmentedCutoffSpectral.finiteVolumeTranslationPeriod_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq : {n : ℕ} →
+  [NeZero n] → SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n → SquareIce.InfiniteVolume.Axis → ℝ
+'SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_nonneg : ∀ {n : ℕ} [inst : NeZero n]
+  (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n) (i : SquareIce.InfiniteVolume.Axis),
+  0 ≤ SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq q i
+'SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.spectralLambda_eq_two_mul_sum : ∀ {n : ℕ} [inst : NeZero n]
+  (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n),
+  SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.spectralLambda q =
+    2 *
+      (SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq q 0 +
+        SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq q 1)
+'SquareIce.Analysis.AugmentedCutoffSpectral.spectralLambda_eq_two_mul_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.spectralLambda_eq_zero_iff : ∀ {n : ℕ} [inst : NeZero n]
+  (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n),
+  SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.spectralLambda q = 0 ↔ q = 0
+'SquareIce.Analysis.AugmentedCutoffSpectral.spectralLambda_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.degenerateModes_eq_singleton : ∀ {n : ℕ} [inst : NeZero n],
+  (SquareIce.Transverse.degenerateModes Finset.univ
+      (fun x => SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq x 0) fun x =>
+      SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq x 1) =
+    {0}
+'SquareIce.Analysis.AugmentedCutoffSpectral.degenerateModes_eq_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy : {n : ℕ} →
+  [NeZero n] → (D : SquareIce.InfiniteVolume.StationaryModel) → ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D) → ℝ
+'SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.spectralGradientMass : {n : ℕ} →
+  [NeZero n] → (D : SquareIce.InfiniteVolume.StationaryModel) → ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D) → ℝ
+'SquareIce.Analysis.AugmentedCutoffSpectral.spectralGradientMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.degenerateMass_eq_zeroAtom : ∀ {n : ℕ} [inst : NeZero n]
+  (D : SquareIce.InfiniteVolume.StationaryModel) (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+  (SquareIce.Transverse.degenerateMass Finset.univ
+      (fun x => SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq x 0)
+      (fun x => SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq x 1) fun q =>
+      SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight D q V) =
+    SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom D n V
+'SquareIce.Analysis.AugmentedCutoffSpectral.degenerateMass_eq_zeroAtom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.massSum_spectralWeight : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {n : ℕ} [inst : NeZero n],
+  SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D n →
+    ∀ (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+      (SquareIce.Transverse.massSum Finset.univ fun q =>
+          SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight D q V) =
+        ‖V‖ ^ 2
+'SquareIce.Analysis.AugmentedCutoffSpectral.massSum_spectralWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy_bounds : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {n : ℕ} [inst : NeZero n],
+  SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod D n →
+    ∀ (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+      4 * (‖V‖ ^ 2 - SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom D n V) -
+            1 / 2 * SquareIce.Analysis.AugmentedCutoffSpectral.spectralGradientMass D V ≤
+          SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy D V ∧
+        SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy D V ≤
+          4 * (‖V‖ ^ 2 - SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.zeroAtom D n V)
+'SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.frequencyAngles : {n : ℕ} →
+  [NeZero n] → SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n → ℝ × ℝ
+'SquareIce.Analysis.AugmentedCutoffSpectral.frequencyAngles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.frequencyCharacter_step_zero : ∀ {n : ℕ} [inst : NeZero n]
+  (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n),
+  SquareIce.Analysis.PeriodicPhysicalSpectral.frequencyCharacter q
+      (SquareIce.TorusLimit.vertexMod n (SquareIce.InfiniteVolume.step 0)) =
+    SquareIce.Transverse.unitExp (SquareIce.Analysis.AugmentedCutoffSpectral.frequencyAngles q).1
+'SquareIce.Analysis.AugmentedCutoffSpectral.frequencyCharacter_step_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.frequencyCharacter_step_one : ∀ {n : ℕ} [inst : NeZero n]
+  (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n),
+  SquareIce.Analysis.PeriodicPhysicalSpectral.frequencyCharacter q
+      (SquareIce.TorusLimit.vertexMod n (SquareIce.InfiniteVolume.step 1)) =
+    SquareIce.Transverse.unitExp (SquareIce.Analysis.AugmentedCutoffSpectral.frequencyAngles q).2
+'SquareIce.Analysis.AugmentedCutoffSpectral.frequencyCharacter_step_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_zero_eq_angle : ∀ {n : ℕ} [inst : NeZero n]
+  (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n),
+  SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq q 0 =
+    Real.sin ((SquareIce.Analysis.AugmentedCutoffSpectral.frequencyAngles q).1 / 2) ^ 2
+'SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_zero_eq_angle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_one_eq_angle : ∀ {n : ℕ} [inst : NeZero n]
+  (q : SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n),
+  SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq q 1 =
+    Real.sin ((SquareIce.Analysis.AugmentedCutoffSpectral.frequencyAngles q).2 / 2) ^ 2
+'SquareIce.Analysis.AugmentedCutoffSpectral.spectralSinSq_one_eq_angle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.physicalMultiplierSum : {n : ℕ} →
+  [NeZero n] → (SquareIce.Analysis.PeriodicPhysicalSpectral.Freq n → ℝ) → ℝ
+'SquareIce.Analysis.AugmentedCutoffSpectral.physicalMultiplierSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy_eq_physicalMultiplierSum : ∀ {n : ℕ} [inst : NeZero n]
+  (D : SquareIce.InfiniteVolume.StationaryModel) (V : ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)),
+  SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy D V =
+    SquareIce.Analysis.AugmentedCutoffSpectral.physicalMultiplierSum fun q =>
+      SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight D q V
+'SquareIce.Analysis.AugmentedCutoffSpectral.spectralEnergy_eq_physicalMultiplierSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℂ
+'SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign_zero : ∀ (ω : SquareIce.Environment),
+  SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign (ω, 0) = 1
+'SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign_one : ∀ (ω : SquareIce.Environment),
+  SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign (ω, 1) = -1
+'SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.norm_phaseSign : ∀ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+  ‖SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign a‖ = 1
+'SquareIce.Analysis.AugmentedCutoffSpectral.norm_phaseSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.measurable_phaseSign : Measurable
+  SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign
+'SquareIce.Analysis.AugmentedCutoffSpectral.measurable_phaseSign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.memLp_phaseSign : ∀ (D : SquareIce.InfiniteVolume.StationaryModel),
+  MeasureTheory.MemLp SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign 2
+    (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.Analysis.AugmentedCutoffSpectral.memLp_phaseSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  ↥(SquareIce.Analysis.AugmentedCutoffSpectral.H D)
+'SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.coeFn_phaseObservable : ∀ (D : SquareIce.InfiniteVolume.StationaryModel),
+  ↑↑(SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable D) =ᵐ[SquareIce.InfiniteVolume.PhaseAugmented.law D]
+    SquareIce.Analysis.AugmentedCutoffSpectral.phaseSign
+'SquareIce.Analysis.AugmentedCutoffSpectral.coeFn_phaseObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.norm_phaseObservable : ∀ (D : SquareIce.InfiniteVolume.StationaryModel),
+  ‖SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable D‖ = 1
+'SquareIce.Analysis.AugmentedCutoffSpectral.norm_phaseObservable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable_ne_zero : ∀ (D : SquareIce.InfiniteVolume.StationaryModel),
+  SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable D ≠ 0
+'SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.AugmentedCutoffSpectral.twoTorus_phaseObservable_spectral_mass : ∑ q,
+    SquareIce.Analysis.AugmentedCutoffSpectral.TranslationPeriod.spectralWeight
+      (SquareIce.TorusLimit.finiteVolumeStationaryModel 2) q
+      (SquareIce.Analysis.AugmentedCutoffSpectral.phaseObservable
+        (SquareIce.TorusLimit.finiteVolumeStationaryModel 2)) =
+  1
+'SquareIce.Analysis.AugmentedCutoffSpectral.twoTorus_phaseObservable_spectral_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

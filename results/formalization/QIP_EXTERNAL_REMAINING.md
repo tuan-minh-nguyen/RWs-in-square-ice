@@ -21,7 +21,7 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current verified scope after Wave 97 has 1005 modules and 707 registered
+The current verified scope after Wave 98 has 1018 modules and 715 registered
 audits. Status below still refers to the exact external clause and its intended
 application, not to whether a useful bounded fragment has been integrated.
 
@@ -486,3 +486,30 @@ non-summable, phase-side, augmented CCW or general discrete Mikhlin statement.
 No DKKLM, DCHLRR, Ray–Spinka, Mikhlin/CCW, Ransford, Moser, Wu, Freedman or
 Whitt status changes to full proved. Literal `qip`, conditional QIP and
 `MainMomentStatement` remain unproved.
+
+## Wave 98 external-input boundary
+
+`QuenchedJ1TerminalL2Covariance` proves a direct second-moment/polarization
+reduction to literal normalized identity covariance, including every residual
+cross term and the exact normalized corrector/drift residual. It discharges no
+corrected moment limit, residual-smallness rate, terminal trace or quenched/J1
+limit. `AugmentedCutoffSpectral` proves finite Fourier projections and Parseval
+on the actual periodic augmented action, with a genuine zero atom and corrected
+spectral sandwich. This is not the cumulative nonperiodic cutoff spectrum,
+original-height comparison or small-mass response.
+
+The marked flat-singleton geometry has radius one and empty strict marked tail,
+including exact finite/cluster sign laws and finite positivity. It does not
+supply general-component/radius statistics or volume-uniform positivity. The
+late stopped mixed covariation gives real-indexed completed-arrival and holding
+martingales, not a common normalized natural covariation. The bounded-covariant
+full-field budget and normalized dyadic summability are exact, but all source,
+mass, scale and tail hypotheses remain explicit; they do not close small-ν
+statistics or tightness.
+
+A genuinely non-summable affine approximation sequence now converges in raw
+operator norm while staying outside the summable raw-convolution image. The
+previous summable-Wiener norm-closure wrapper still cannot use these operators,
+so no phase-side transference is supplied. No DKKLM, DCHLRR, Ray–Spinka,
+Mikhlin/CCW, Ransford, Moser, Wu, Freedman or Whitt status becomes full proved.
+Literal `qip`, conditional QIP and `MainMomentStatement` remain unproved.

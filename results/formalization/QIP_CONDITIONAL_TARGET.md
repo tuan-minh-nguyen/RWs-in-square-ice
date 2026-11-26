@@ -653,7 +653,7 @@ uses only the covariance conjunct of `qip`; no unbounded-product convergence is
 inferred from path weak convergence. It proves neither `qip`, that covariance,
 nor the physical cutoff variance/scale comparison. The manuscript's
 $a_T=\sqrt T \mathcal V(h_{\le\sqrt T})^{1/4}$ and the native
-$\sqrt{Tar s_{\sqrt T}}$ scaling remain distinct obligations, not arbitrary
+$\sqrt{T\bar s_{\sqrt T}}$ scaling remain distinct obligations, not arbitrary
 renamings of `sbar`. This is a valid conditional moment assembly, not a
 violation of the previous warning against treating QIP by name as a moment
 short-cut: the scale and covariance meanings are all retained explicitly.
@@ -750,3 +750,31 @@ changing-process envelope, general physical reconstruction/null completion,
 global component/sign laws and sector positivity, physical spectrum/response,
 alternative singular approximation, common normalized covariation and
 tightness, without turning these bounded reductions into new hidden premises.
+
+## Wave 98 boundary update
+
+The new covariance theorem needs corrected axis second moments, corrected
+`e₁+e₂` second moment and residual L² bounds, not terminal fourth trace. It
+does not construct those statistical limits or path convergences. Periodized
+augmented Fourier modes are proved on the literal action and give zero-aware
+spectral energy bounds. No cumulative cutoff spectrum or original-height
+corrected-mass comparison/small-mass response follows.
+
+The bounded-covariant full-field fourth-jump theorem and dyadic series are real
+changing-process advances, not merely scalar cell statistics, but retain all
+source/radius/tail premises. Stopped mixed covariation now includes first-
+arrival martingales, while the common natural covariation remains unproved.
+
+The exact flat-marked radius-one theorem is geometric, not a general DKKLM tail
+or positivity statement. The explicit three-periodic first-prefix collision
+shows that even a joint two-axis AE reconstruction can retain equal corrected
+pasts but different strict prefixes under a positive-mass cylinder. It rules
+out only that deterministic nonzero-corrector reconstruction model, not all
+general enlarged/null-completed interfaces or the proved zero-corrector theorem.
+
+Alternative non-summable norm approximation is established outside the summable
+Wiener image, but its operators do not fit the old closure wrapper. Literal
+`qip`, conditional QIP, `thm:main` and `MainMomentStatement` remain open. The
+next essential work is physical cumulative spectrum/response, general
+reconstruction/null completion, global component/sign laws, common normalized
+covariation, phase-compatible transfer and tightness.

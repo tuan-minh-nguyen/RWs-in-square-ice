@@ -424,3 +424,18 @@ conditional-variance/FCLT and tightness receipts remain leads only for the
 remaining common natural-covariation and UI obligations. The late coordinator
 repairs were proof-state/integral-coercion, integer-coordinate and typed-sample
 fixes, not a licence to restate a stronger physical model.
+
+## Wave 98 native adaptations and boundaries
+
+The periodic Fourier construction adapts the root's own finite-character
+pattern from `PeriodicPhysicalSpectral` to the literal augmented action rather
+than a surrogate. It imports no external Lean implementation. The non-
+summable approximation and bounded-covariant full-field work are likewise new
+native SquareIce mechanisms, not an imported CCW/Mikhlin theorem.
+
+The narrow pre-wave checks for terminal UI/covariance and non-summable singular
+operators yielded no compatible new Lean implementation. Generic probability
+texts were not used as proof evidence, and an empty singular-operator search
+was not treated as nonexistence. Existing LevyStochCalc/conditional-variance/
+FCLT sources remain inspected leads only for the common covariation/tightness
+gates. Any source with a required `sorry`/axiom dependency remains excluded.

@@ -851,3 +851,23 @@ tightness and corrector removal. None is discharged by the closed Wave 96 board.
 Literal `qip`, conditional QIP, `thm:main` and `MainMomentStatement` remain
 unproved. The next wave must not relabel these conditional reductions or model-
 specific late artifacts as solutions to the outstanding physical conclusions.
+
+
+### Wave 98 native mechanisms and next exact gaps
+
+| New bounded mechanism | What it does not yet establish |
+|---|---|
+| Lag-sensitive continuous corridor | No stopping-time/global modulus, Aldous criterion, corrector removal or $J_1$ tightness; unfinished residue remains. |
+| Affine non-summable norm approximation | Outside the summable image but incompatible with the previous raw-Wiener closure wrapper. No phase transference or augmented Mikhlin theorem. |
+| Marked radius-one flat geometry | Only marked flat families; no global radius law, DKKLM exponent or volume-uniform sector positivity. |
+| Polarized terminal L² covariance | Corrected moments/residual smallness not proved; no physical terminal trace, path convergence or moment corollary. |
+| Periodic augmented Fourier spectrum | No cumulative nonperiodic cutoff spectrum, original-height corrected-mass/qhcomp identification or small-mass response. |
+| Late stopped mixed covariation | Completed-arrival UI and first-arrival/holding martingales, not a common normalized natural covariation or Whitt/FCLT conclusion. |
+| Late bounded-covariant full-field budget and dyadic series | Real changing-process fourth-jump control, with mass/source/scale-tail premises still explicit; no small-ν or tightness implication. |
+| Late explicit nonzero-corrector prefix collision | One explicit three-periodic first-prefix obstruction, not universal non-identifiability or a verdict on all enlarged/null-completed observations. |
+
+The decisive remaining work is cumulative spectral measure and original-height
+comparison/small-mass response, exact physical statistics behind the L² limits,
+full selected-sign/component laws and sector positivity, common normalized
+natural covariation, phase-compatible closure, maximal-path tightness and
+corrector removal. No conditional QIP or principal moment statement is proved.

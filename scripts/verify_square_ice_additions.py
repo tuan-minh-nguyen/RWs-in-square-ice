@@ -771,6 +771,14 @@ AUDITS = [
     "PhysicalCutoffZeroModeAudit.lean",
     "CorrectedNaturalNormalizedGridPredictableOccupationAudit.lean",
     "CorrectedNaturalJointPrefixVisibilityAudit.lean",
+    "PhysicalContinuousIncrementModulusAudit.lean",
+    "SingularSheetNonSummableApproximationAudit.lean",
+    "FlatFamilyRadiusStatisticsAudit.lean",
+    "QuenchedJ1TerminalL2CovarianceAudit.lean",
+    "AugmentedCutoffSpectralAudit.lean",
+    "CorrectedNaturalCommonHermitianCovariationAudit.lean",
+    "BoundedCovariantFullFieldQjumpAudit.lean",
+    "CorrectedNaturalJointCorrectorCollisionAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
