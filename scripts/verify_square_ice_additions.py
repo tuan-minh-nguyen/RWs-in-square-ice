@@ -104,6 +104,8 @@ AUDITS = [
     "TorusMomentEstimatorAudit.lean",
     "TorusHeightHolleyAudit.lean",
     "HeatCharacteristicAudit.lean",
+    "HeightColoringVerification.lean",
+    "HeightColoringBridgeAudit.lean",
     "RaySpinkaFiniteAudit.lean",
     "RaySpinkaCovarianceAudit.lean",
     "CrossingCountAudit.lean",

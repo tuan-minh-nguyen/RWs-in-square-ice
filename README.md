@@ -237,12 +237,18 @@ arXiv:1911.00092v2](https://arxiv.org/abs/1911.00092v2).
 
 #### Ray–Spinka: proper 3-colourings, height and mixing
 
-Source: Ray and Spinka, *Proper 3-colorings of $\mathbb Z^2$ are Bernoulli*,
-Ergodic Theory Dynam. Systems **43**(6) (2023), 2002–2027.
+Source: Ray and Spinka, [*Proper 3-colorings of $\mathbb Z^2$ are Bernoulli*](https://arxiv.org/abs/2004.00028),
+Ergodic Theory Dynam. Systems **43**(6) (2023), 2002–2027, Section 3.1.
+
+The dedicated [`HeightColoringVerification.lean`](tests/square_ice/HeightColoringVerification.lean)
+and [`HeightColoringBridgeAudit.lean`](tests/square_ice/HeightColoringBridgeAudit.lean)
+are now registered in the verifier. Their registration postdates the recorded
+1,076-module/744-audit checkpoint; a fresh run of the enlarged registry has
+not yet been recorded. No mathematical declaration was changed.
 
 | Cited statement | Local status | Proved evidence and exact remaining clause |
 |---|---|---|
-| **Section 3.1:** deterministic proper-colouring/height correspondence | **Full proved for that deterministic assertion** | [`HeightColoring.lean`](SquareIce/HeightColoring.lean) proves `existsUnique_height_of_properColoring` and `existsUnique_zero_height_of_properColoring`: the anchored bijection at a fixed residue, including the zero-base case. This proves no random infinite-volume Ray–Spinka law. |
+| **Section 3.1:** deterministic proper-colouring/height correspondence on $\mathbb Z^2$ | **Full proved for the full-plane assertion** | [`HeightColoring.lean`](SquareIce/HeightColoring.lean) proves `existsUnique_height_of_properColoring` and `existsUnique_zero_height_of_properColoring` for a prescribed compatible integer at the origin, the exact signed increments, and `height_isProperColoring` for the converse. `isHeight_iff_oneLipschitz` and `environment_normalizedHeight_isProperColoring` connect this with the native ice height. The general simply connected finite-domain bijection and its uniform-law pushforward are separate assertions of Section 3.1; the full-plane theorem alone does not establish them. |
 | **Proposition 2.2, Theorem 3.1:** full-plane proper-3-colouring law | **Partial proved** | Finite height/proper-colouring equivalences and weak-limit mechanisms exist; the intended infinite-volume Bernoulli law is not identified. |
 | **Section 4.2, (4.7)–(4.8):** separated-region exploration/coupling, exponential decrement and two-step estimate | **Partial proved** | [`RaySpinkaAdaptiveExteriorIndependence.lean`](SquareIce/Probability/RaySpinkaAdaptiveExteriorIndependence.lean) proves adaptive exterior resampling/independence and exact product factorization. Nested exploration, the exponential estimate, two-step bound, common-interior successful coupling and global power law remain open. |
 

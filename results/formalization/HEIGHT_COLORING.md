@@ -86,6 +86,31 @@ This does **not** formalize the balanced-six-vertex/GFF theorem, the square-ice
 component spin representation, circuit or arm estimates, height variance,
 resolvent analysis, or `thm:main`. It does not supply the probabilistic inputs
 cited from Duminil-Copin–Kozlowski–Lammers–Manolescu or Ray–Spinka. It proves
-only the deterministic infinite-grid height/proper-coloring correspondence,
-with a route to the arrow/ice-rule model still to be written. The upstream
-repository supplies no Lean implementation that closes those gaps.
+only the deterministic infinite-grid height/proper-coloring correspondence.
+The subsequent native bridge is now present in `SquareIce/HeightColoring.lean`:
+`coloringAdjacent_iff_adjacent`, `isHeight_iff_oneLipschitz`, and
+`environment_normalizedHeight_isProperColoring`. The upstream
+repository supplies no Lean implementation that closes the probabilistic gaps.
+
+## Ray–Spinka Section 3.1 scope and audit registration
+
+Source: Gourab Ray and Yinon Spinka, [*Proper 3-colorings of Z² are Bernoulli*](https://arxiv.org/abs/2004.00028),
+Ergodic Theory and Dynamical Systems 43 (2023), 2002–2027, Section 3.1.
+
+The native full-plane assertion is complete: for each proper coloring on
+`ℤ × ℤ` and each integer at the origin compatible modulo three, the explicit
+lift is the unique unit-increment height with that origin value and coloring.
+The converse is `height_isProperColoring`. In particular the zero-base
+specialization has no probabilistic premise. The source also treats arbitrary
+simply connected domains, parity normalization and the pushforward of the
+uniform finite-volume height law with alternating boundary conditions. These
+are not claimed as consequences of the full-plane existence-uniqueness theorem
+alone. No full-plane random law or mixing estimate is proved by this result.
+
+The existing `tests/square_ice/HeightColoringVerification.lean` (nine axiom
+probes and a diagonal-height example) and `HeightColoringBridgeAudit.lean`
+(three bridge probes) have been added to the main verifier registry. The
+historical verification above is retained as historical evidence. The current
+1,076-module/744-audit checkpoint does not include these newly registered
+runs; the expanded registry must be replayed before reporting new counts.
+The mathematical Lean source is unchanged.
