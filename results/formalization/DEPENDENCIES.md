@@ -1252,3 +1252,69 @@ original texts preserved verbatim and a special Atlas-use notice kept; seven
 redundant original notice files were removed after verification. Principal
 QIP, conditional QIP, `thm:main` / `MainMomentStatement`, normalized planar
 covariation, full response and tightness remain unproved.
+
+
+**Status correction after Wave 95.** Six accepted `smwwt6ew5` bounded
+submissions are integrated, together with two independently reproduced late
+artifacts A and B; neither abandoned direction was counted as accepted. The
+complete gate is **974 modules / 691 audits / 903 aggregate imports / 1,166
+artifacts**. There are 14 new modules and eight direct audits, with 87 new
+unique public declarations checked directly and through the aggregate. The
+new direct + aggregate modes add 170 permitted axiom reports (85 distinct
+new axiomatic declarations on each side). The totals are **2,337 unique
+integrated probes / 13,263 permitted axiom groups / 47 unique axiom-free
+declarations**. The 13,193 groups at 969 modules and 13,243 at 972 modules
+were successful intermediate checks, not the final count. One preliminary
+coordinator arithmetic warning confused report occurrences with unique names
+and was corrected from the raw logs; proof status was unaffected.
+
+`QipMainMomentAssembly` proves a faithful conditional corollary: qip's
+covariance conjunct and explicit two-sided squared-`paperSpatialScale`
+logarithmic bounds yield the exact `MainMomentStatement` for the actual full-
+plane moment. It includes a new time-to-Laplace transfer derived from native
+underclock, integration and block estimates. It does not prove `qip`, the
+covariance, the physical `a_T`/`sbar` identification or any unbounded-product
+convergence from weak paths alone. The main moment theorem remains open.
+
+Mixed positive-count Hermitian compensation now identifies completed Doob
+density, unfinished self/cross and remaining-current occupation with their
+explicit sign cancellation. The actual off-diagonal nonzero-walk client is
+nontrivial, but the zero-arrival stratum, all-count projection, joint-natural
+martingale, common continuous-time representative and normalized convergence
+remain unproved. This adds 17 direct and 17 aggregate probes as a late
+independently reviewed artifact, not an accepted board solution.
+
+The native weighted vertex reflection has nine fibres per target, source weight
+at most twice the target coordinate weight and factor 36 for the literal
+ordered second moment. Its abandoned edge/gradient-energy file is excluded:
+seam orientation and weighted edge fibres are still open. It is an adaptation
+of `nitromannitol/Percolation-Cluster-Homogenization` at revision
+`14d0d209af3261da9a24da0e3f41426c69237885`, Apache-2.0, upstream Lean 4.32.0.
+No foreign OLean is used; attribution is in `SquareIce/THIRD_PARTY_NOTICES.md`.
+
+Positive-mass cell moments reach $50N^2s^8$ under the stated strong source and
+inverse-mass conditions, but the paper's radius, scale growth and small-$
+u$
+regime remain inputs. A fixed diagonal beyond-unit exit calculation has exact
+skeleton probability 1/2 and realized rate-two-clock lower bound $e^{-2t}t^2$,
+without a uniform growing-ball law. The constant half-stream finite-orbit
+omitted norm is $2+\sqrt2/2$, hence its finite residual cap is $88+32\sqrt2$;
+it supplies no changing-cell or mass-zero response. The positive-mass single-
+axis AE prefix reconstruction obstruction leaves joint observations and null
+completion open. The finite maximal-winding striped injection gives
+$N_{ZW}+2inom{2m}{m}\le N_{Balanced}$, so $p_k<1$ and explicit positive
+complement mass; its lower ratio may nevertheless decay, so no limiting density
+or full second-moment comparison follows.
+
+All accepted replays and separate late reviews were independently rerun, and the
+whole-root gate was rerun three times for the staged records. The new member
+aggregate/candidate compilation was incremental against the pinned cache, not
+from empty. Two unused-hypothesis lint warnings in the late fold remain.
+Authoritative artifacts are [`WAVE95.md`](WAVE95.md), [`BUILD_974.log`](BUILD_974.log)
+and [`verification/run-974.log`](verification/run-974.log), with the machine
+record `verification/wave95-targeted-pass.json` and hashes in
+`verification/run-974-checkpoint.sha256` and
+`verification/wave95-sources-and-audits.sha256`.
+Literal `qip`, conditional QIP, `thm:main`, `MainMomentStatement`, physical
+small-mass response, normalized covariation, changing-cell statistics and
+tightness remain unproved.

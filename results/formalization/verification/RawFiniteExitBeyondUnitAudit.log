@@ -1,0 +1,102 @@
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.eastChoice : SquareIce.FullPlaneWalk.Choice
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.eastChoice' depends on axioms: [propext]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.southChoice : SquareIce.FullPlaneWalk.Choice
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.southChoice' depends on axioms: [propext]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.firstTwoEqualEvent : Set (ℕ → SquareIce.FullPlaneWalk.Choice)
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.firstTwoEqualEvent' does not depend on any axioms
+@SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.rawFirstExit_two_of_eq : ∀ {a : ℝ},
+  1 < a →
+    a ≤ 2 →
+      ∀ (start : SquareIce.InfiniteVolume.Lattice) (C : ℕ → SquareIce.FullPlaneWalk.Choice),
+        C 0 = C 1 → SquareIce.FullPlaneWalk.rawFirstExit a start C = ↑2
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.rawFirstExit_two_of_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.rawExitWithin_threeHalves_two : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.FullPlaneWalk.rawExitWithin (3 / 2) start 2 =
+    SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.firstTwoEqualEvent
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.rawExitWithin_threeHalves_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.returnThenStraightChoices : ℕ → SquareIce.FullPlaneWalk.Choice
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.returnThenStraightChoices' depends on axioms: [propext]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.rawFirstExit_returnThenStraightChoices : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.FullPlaneWalk.rawFirstExit (3 / 2) start
+      SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.returnThenStraightChoices =
+    ↑4
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.rawFirstExit_returnThenStraightChoices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.diagonal_nextChoiceKernel_singleton : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) (h : ↥(Finset.Iic 0) → SquareIce.FullPlaneWalk.Choice)
+  (c : SquareIce.FullPlaneWalk.Choice),
+  ((SquareIce.FullPlaneWalk.nextChoiceKernel
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start 0)
+        h)
+      {c} =
+    if
+        c = SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.eastChoice ∨
+          c = SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.southChoice then
+      1 / 2
+    else 0
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.diagonal_nextChoiceKernel_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.measure_firstTwoEqualEvent_diagonal : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.FullPlaneWalk.skeletonLaw
+        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+      SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.firstTwoEqualEvent =
+    1 / 2
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.measure_firstTwoEqualEvent_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.measureReal_rawExitWithin_threeHalves_two_diagonal : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.FullPlaneWalk.skeletonLaw
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start).real
+      (SquareIce.FullPlaneWalk.rawExitWithin (3 / 2) start 2) =
+    1 / 2
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.measureReal_rawExitWithin_threeHalves_two_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.measureReal_realizedRawExitEvent_threeHalves_lower : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal),
+  Real.exp (-(2 * ↑t)) * ↑t ^ 2 ≤
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start).real
+      (SquareIce.FullPlaneWalk.realizedRawExitEvent (3 / 2) start t)
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.measureReal_realizedRawExitEvent_threeHalves_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.measureReal_realizedRawExitEvent_threeHalves_pos : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) {t : NNReal},
+  0 < t →
+    0 <
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+            start).real
+        (SquareIce.FullPlaneWalk.realizedRawExitEvent (3 / 2) start t)
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnit.measureReal_realizedRawExitEvent_threeHalves_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnitClient.halfTime_threeHalvesExit_lower : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  Real.exp (-1) / 4 ≤
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start).real
+      (SquareIce.FullPlaneWalk.realizedRawExitEvent (3 / 2) start (1 / 2))
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnitClient.halfTime_threeHalvesExit_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnitClient.halfTime_threeHalvesExit_pos : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  0 <
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start).real
+      (SquareIce.FullPlaneWalk.realizedRawExitEvent (3 / 2) start (1 / 2))
+'SquareIce.FullPlaneWalk.RawFiniteExitBeyondUnitClient.halfTime_threeHalvesExit_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

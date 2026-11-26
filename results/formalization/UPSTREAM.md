@@ -221,3 +221,19 @@ The complete licence is retained at `SquareIce/LICENSE-TA_CETI`, and the
 per-member manifests under `.ultramath/smwvtpmd6/` include source body,
 upstream provenance and copyright. No upstream compiled artifact, replacement
 toolchain, normalized covariation or class-DL conclusion is imported.
+
+## Wave 95 weighted reflection/fibre adaptation
+
+`Analysis/CellJoinedReflectedFold.lean` is a native weighted-rectangle
+adaptation of the complete reflection/fibre and nonnegative folded-sum
+arguments in `nitromannitol/Percolation-Cluster-Homogenization`, immutable
+revision `14d0d209af3261da9a24da0e3f41426c69237885`, source
+`PercolationClusterHomogenization/Proofs/Cluster/SobolevFold.lean`, Apache-2.0,
+upstream Lean 4.32.0. The coordinator re-read that exact source and its
+`LICENSE`. No foreign compiled artifact or upstream Sobolev/Moser statement is
+used. The actual endpoint half-weights give a coordinate weight ratio at most
+two and vertex weight ratio at most four, hence the bounded nine-fibre moment
+factor $36$, not an unweighted free-cube factor nine. The late abandoned
+`CellJoinedReflectedEnergy.lean` draft is explicitly excluded: its seam
+orientation, edge fibres and weighted energy bound remain open. Attribution is
+in the single `SquareIce/THIRD_PARTY_NOTICES.md` file and in the module header.

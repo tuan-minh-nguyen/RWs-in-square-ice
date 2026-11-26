@@ -10,14 +10,19 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified root: **960 local modules / 683 registered audits / 889
-aggregate imports / 1,152 artifacts**. The complete combined scan uses only
+Current verified root: **974 local modules / 691 registered audits / 903
+aggregate imports / 1,166 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. This does not prove either
 principal target. Accepted fragments and a solved wave board must never be
 counted as proof of the full paper.
 
 Read this file together with:
 
+- `WAVE95.md`, six accepted bounded directions and two independently reviewed
+  late artifacts, including conditional time-to-Laplace moment assembly,
+  positive-count mixed cancellation, weighted vertex reflection and the finite
+  maximal-winding obstruction. The zero-arrival case, energy seams, joint
+  visibility, physical scale/UI, nonlocal density and all main targets remain open;
 - `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
 - `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
 - `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
@@ -404,6 +409,14 @@ version which is AE-indistinguishable from the literal continuous occupation.
 The actual model-level reconstruction and unconditional natural strong
 predictability are still open, as are the product compensator, full normalized
 predictable covariation and bracket convergence.**
+
+Wave 95 adds a separately reviewed mixed positive-count cancellation: on the
+literal conditional quenched law, the complete current occupation plus
+unfinished mixed residue has conditional mean zero, with completed-holding
+and all self/cross terms retained. This is not an all-count or joint-natural
+martingale. The zero-arrival case, deconditioning, common continuous-time
+versions and normalized limits remain explicit gates. The one-axis AE
+reconstruction obstruction does not settle joint visibility or null completion.
 
 Exact required object: `B` in
 `CorrectedPredictableCovariationCondition` with, for every `n,i,j`:

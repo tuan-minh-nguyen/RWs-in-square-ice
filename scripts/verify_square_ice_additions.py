@@ -747,6 +747,14 @@ AUDITS = [
     "RawFiniteExitProbabilityAudit.lean",
     "CorrectedNaturalProjectedCurrentMartingaleAudit.lean",
     "CorrectedNaturalNormalizedGridHermitianAudit.lean",
+    "ConstantStreamOmittedForcingClientAudit.lean",
+    "TiledCorrectorQjumpPositiveMassStatisticsAudit.lean",
+    "RawFiniteExitBeyondUnitAudit.lean",
+    "QipMainMomentAssemblyAudit.lean",
+    "CorrectedNaturalNullVisibilityObstructionAudit.lean",
+    "CellJoinedReflectedFoldAudit.lean",
+    "CorrectedNaturalMixedCurrentCompensationAudit.lean",
+    "BalancedMaximalWindingAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

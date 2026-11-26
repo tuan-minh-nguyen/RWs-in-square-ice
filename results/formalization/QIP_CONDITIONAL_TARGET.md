@@ -640,3 +640,47 @@ actual changing-field statistic unequivocally open. The new unit-radius exit
 probability and exact raw relative-path kernel are accurate special cases, not
 larger-radius corrector localization or tightness. Literal `qip`, conditional
 QIP and the corollary `thm:main` / `MainMomentStatement` remain unproved.
+
+
+## Wave 95 boundary update
+
+`QipMainMomentAssembly` now derives the literal full-plane moment statement from
+`NormalizedIdentityCovariance` and explicit two-sided logarithmic bounds on
+`paperSpatialScale sbar` **squared**. It supplies the reverse deterministic
+Tauberian transfer from actual time-moment bounds to the Laplace bounds, using
+only native clock/integrability/block estimates. Its `mainMomentStatement_fullPlane_of_qip`
+uses only the covariance conjunct of `qip`; no unbounded-product convergence is
+inferred from path weak convergence. It proves neither `qip`, that covariance,
+nor the physical cutoff variance/scale comparison. The manuscript's
+$a_T=\sqrt T \mathcal V(h_{\le\sqrt T})^{1/4}$ and the native
+$\sqrt{Tar s_{\sqrt T}}$ scaling remain distinct obligations, not arbitrary
+renamings of `sbar`. This is a valid conditional moment assembly, not a
+violation of the previous warning against treating QIP by name as a moment
+short-cut: the scale and covariance meanings are all retained explicitly.
+
+Separately, positive-count mixed current/unfinished Hermitian cancellation is
+proved on the true conditional law with all self/cross and holding terms
+retained. It is a late independently reviewed artifact, not an accepted
+all-count or joint-natural martingale result. Its zero-arrival case and
+projection remain open. The single-axis AE reconstruction obstruction does not
+answer joint visibility or null completion.
+
+A native weighted reflected fold now has nine fibres and factor-four vertex
+weights, giving moment factor 36. Its weighted energy/seam theorem was not
+established. On every positive even balanced torus, two striped maximal-winding
+sectors make the complementary sector explicit and positive, with an exact
+cardinality inequality and $p_k<1$. At size two that ratio is exactly 2/5.
+Neither result proves nonzero limiting density or supplies the actual physical
+cutoff statistics. The volume-uniform/nonlocal comparison remains necessary.
+The strongly bounded positive-mass cell estimate is likewise conditional on
+its source bound and $\max(1,
+u^{-1})\le s$, and does not provide small-$
+u$
+statistics or a principal response.
+
+`qip`, conditional QIP and unconditional `thm:main` / `MainMomentStatement`
+remain open. Subsequent work must discharge actual changing-cell fields and
+scales, the zero-arrival and projection cases, genuine joint observation,
+reflection seams, normalized terminal UI/covariance, nonlocal density control,
+raw/phase norms and final tightness/Whitt assembly rather than weakening the
+conditional definition to fit these bounded fragments.

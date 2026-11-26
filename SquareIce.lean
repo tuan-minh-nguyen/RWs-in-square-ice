@@ -940,3 +940,28 @@ import SquareIce.Probability.RawFiniteExitProbabilityClient
 import SquareIce.Probability.CorrectedNaturalProjectedCurrentMartingale
 import SquareIce.Probability.CorrectedNaturalProjectedCurrentMartingaleClient
 import SquareIce.Probability.CorrectedNaturalNormalizedGridHermitian
+
+-- Wave 95 accepted directions F and H.
+import SquareIce.Analysis.ConstantStreamOmittedForcingClient
+import SquareIce.Probability.TiledCorrectorQjumpPositiveMassStatistics
+import SquareIce.Probability.TiledCorrectorQjumpPositiveMassStatisticsClient
+
+-- Wave 95 accepted directions E and D.
+import SquareIce.Probability.RawFiniteExitBeyondUnit
+import SquareIce.Probability.RawFiniteExitBeyondUnitClient
+import SquareIce.Probability.QipMainMomentAssembly
+import SquareIce.Probability.QipMainMomentAssemblyClient
+
+-- Wave 95 accepted bounded direction C; only its one-axis AE obstruction is accepted.
+import SquareIce.Probability.CorrectedNaturalNullVisibilityObstruction
+import SquareIce.Probability.CorrectedNaturalNullVisibilityObstructionClient
+
+-- Wave 95 independently reviewed late artifacts A and B; neither is a board acceptance.
+import SquareIce.Analysis.CellJoinedReflectedFold
+import SquareIce.Probability.CorrectedNaturalMixedCurrentCompensation
+import SquareIce.Probability.CorrectedNaturalMixedCurrentCompensationClient
+
+-- Wave 95 accepted bounded direction G: finite complementary-winding mass,
+-- not a uniform limiting-density conclusion.
+import SquareIce.TorusLimit.BalancedMaximalWindingComplement
+import SquareIce.TorusLimit.BalancedMaximalWindingComplementClient

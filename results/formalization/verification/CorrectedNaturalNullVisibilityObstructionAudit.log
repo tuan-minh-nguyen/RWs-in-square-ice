@@ -1,0 +1,100 @@
+SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.CorrectedNaturalAEPrefixReconstruction : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable → SquareIce.Environment → SquareIce.InfiniteVolume.Lattice → NNReal → Type
+'SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.CorrectedNaturalAEPrefixReconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.lostFirstGapCylinder : ℝ →
+  ℝ → Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+'SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.lostFirstGapCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.measurableSet_lostFirstGapCylinder : ∀ (l u : ℝ),
+  MeasurableSet (SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.lostFirstGapCylinder l u)
+'SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.measurableSet_lostFirstGapCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.mem_goodRealTimeStratum_one_of_mem_lostFirstGapCylinder : ∀
+  {l u : ℝ},
+  u ≤ 1 →
+    ∀ {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+      z ∈ SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.lostFirstGapCylinder l u →
+        SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+          z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum 1 1
+'SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.mem_goodRealTimeStratum_one_of_mem_lostFirstGapCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.measure_lostFirstGapCylinder_diagonal : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) {l u : ℝ},
+  0 ≤ l →
+    0 ≤ u →
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+          (SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.lostFirstGapCylinder l u) =
+        ENNReal.ofReal (Real.exp (-(2 * l)) - Real.exp (-(2 * u))) * ENNReal.ofReal (Real.exp (-2)) * (1 / 2)
+'SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.measure_lostFirstGapCylinder_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.measure_lostFirstGapCylinder_diagonal_ne_zero : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) {l u : ℝ},
+  0 ≤ l →
+    l < u →
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+          (SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.lostFirstGapCylinder l u) ≠
+        0
+'SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.measure_lostFirstGapCylinder_diagonal_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.correctedPastPath_of_mem_lostFirstGapCylinder : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) {l u : ℝ},
+  u ≤ 1 →
+    ∀ {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+      z ∈ SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.lostFirstGapCylinder l u →
+        SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+          SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedPastPath 0
+              SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start 1
+              z =
+            fun t => -↑↑↑t
+'SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.correctedPastPath_of_mem_lostFirstGapCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.no_aePrefixReconstruction_diagonalArrow_lostFirstGap : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (a :
+    SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.CorrectedNaturalAEPrefixReconstruction 0
+      SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start 1),
+  False
+'SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.no_aePrefixReconstruction_diagonalArrow_lostFirstGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.no_allTime_aePrefixReconstruction_diagonalArrow : ∀
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (a :
+    (s : NNReal) →
+      SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.CorrectedNaturalAEPrefixReconstruction 0
+        SquareIce.FullPlaneWalk.CorrectedNaturalPrefixLoss.diagonalArrowObservable
+        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start s),
+  False
+'SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.no_allTime_aePrefixReconstruction_diagonalArrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstructionClient.measure_lostFirstGapCylinder_twoThirds_threeQuarters : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  (SquareIce.FullPlaneWalk.independentQuenchedLaw
+        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+      (SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.lostFirstGapCylinder (2 / 3) (3 / 4)) =
+    ENNReal.ofReal (Real.exp (-(4 / 3)) - Real.exp (-(3 / 2))) * ENNReal.ofReal (Real.exp (-2)) * (1 / 2)
+'SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstructionClient.measure_lostFirstGapCylinder_twoThirds_threeQuarters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstructionClient.measure_lostFirstGapCylinder_twoThirds_threeQuarters_pos : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  0 <
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw
+        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+      (SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstruction.lostFirstGapCylinder (2 / 3) (3 / 4))
+'SquareIce.FullPlaneWalk.CorrectedNaturalNullVisibilityObstructionClient.measure_lostFirstGapCylinder_twoThirds_threeQuarters_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

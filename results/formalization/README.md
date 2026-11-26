@@ -156,9 +156,9 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **960 Lean files** and all
-**683 registered audits**, with **2,260 unique integrated probes**,
-**13,093 permitted axiom groups** and **45 unique axiom-free declarations**.
+The latest **completed global pipeline** checked **974 Lean files** and all
+**691 registered audits**, with **2,337 unique integrated probes**,
+**13,263 permitted axiom groups** and **47 unique axiom-free declarations**.
 Declarations use only `propext`, `Classical.choice`, and `Quot.sound`. See
 [WAVE93.md](WAVE93.md), `BUILD_945.log` and `verification/run-945.log` for
 the measured gate; this is not a proof of the full paper.
@@ -288,19 +288,19 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 960 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 974 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **683** registered audit files passed, with **13,093** permitted axiom groups,
-**45 unique axiom-free declarations**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_960.log` and
-`verification/run-960.log`; exact machine counts are in
-`verification/wave94-targeted-pass.json`. See [WAVE94.md](WAVE94.md) and
+All **691** registered audit files passed, with **13,263** permitted axiom groups,
+**47 unique axiom-free declarations**, and only `propext`, `Classical.choice`, and
+`Quot.sound`. The retained logs are `BUILD_974.log` and
+`verification/run-974.log`; exact machine counts are in
+`verification/wave95-targeted-pass.json`. See [WAVE95.md](WAVE95.md) and
 the preceding checkpoints for the integration history.
-The fifteen new Wave 94 sources and aggregate were freshly elaborated;
+The fourteen new Wave 95 sources and aggregate were freshly elaborated;
 unchanged baseline modules reused verified cache. No from-empty-cache rebuild
 is claimed. The verifier accepts `--jobs N`; its two-worker controlled
 benchmark remains in [PERFORMANCE_AUDIT_JOBS.md](PERFORMANCE_AUDIT_JOBS.md).
-The root has 889 aggregate imports, 1,152 artifacts and 2,260 unique
+The root has 903 aggregate imports, 1,166 artifacts and 2,337 unique
 integrated probes. Main probabilistic inputs remain undischarged.
 
 An actual full-plane quenched skeleton and annealed joint law now exist for any
@@ -310,7 +310,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_960.log` and `verification/run-960.log`.
+checks are `BUILD_974.log` and `verification/run-974.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

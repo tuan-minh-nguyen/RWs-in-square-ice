@@ -214,6 +214,21 @@ The optional results remain bounded; neither class DL nor a normalized bracket
 is inherited.
 
 
+# Wave 95 weighted-fold source-level adaptation
+
+`Analysis/CellJoinedReflectedFold.lean` adapts the two-dimensional reflection,
+fibre-cardinality and nonnegative folded-sum mechanisms from
+`PercolationClusterHomogenization/Proofs/Cluster/SobolevFold.lean` in
+<https://github.com/nitromannitol/Percolation-Cluster-Homogenization>, immutable
+revision `14d0d209af3261da9a24da0e3f41426c69237885`, Apache License 2.0,
+upstream toolchain Lean 4.32.0. The complete relevant source and licence were
+re-read at that revision. The weighted SquareIce rectangle, its endpoint
+half-weights, coordinate/vertex weight comparison and the resulting factor
+$36=9\cdot4$ are native re-elaborations under Lean 4.33.1 and the pinned
+Mathlib, not foreign compiled artifacts or an imported general Sobolev/Moser
+theorem. The abandoned weighted-energy extension is not included in this
+source family or advertised as proved.
+
 # Licence texts consolidated
 
 ## LICENSE-APACHE

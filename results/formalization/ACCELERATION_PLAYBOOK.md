@@ -12,16 +12,17 @@ It maps the **remaining native proof obligations** to concrete proof
 mechanisms, exact source versions, clients, and integration checks. It is not a
 list of GitHub projects whose advertised theorem names can simply be imported.
 
-Current verified checkpoint: **Wave 94**, developed from commit
-`2015c5f52e07f54fc569500fc677aaa25eee7c57` together with independently
-reviewed late artifacts:
-**960 modules / 683 audits / 889 aggregate imports / 1,152 artifacts**,
-**2,260 unique integrated probes**, **13,093 permitted axiom groups** and
-**45 unique axiom-free declarations**. The complete gate is
-`BUILD_960.log` plus `verification/run-960.log`; machine-derived counts and
-preserved repair receipts are in `verification/wave94-targeted-pass.json`.
-Wave 94 contributes 136 direct and 136 aggregate probes. These are inclusive
-validation counts for fragments, not a measure of proof completion.
+Current verified checkpoint: **Wave 95**, developed from commit
+`fe66702bc9333b36bd9dcf62c02d0c5017086c2f`, with six independently accepted
+and two separately reviewed late fragment directions:
+**974 modules / 691 audits / 903 aggregate imports / 1,166 artifacts**,
+**2,337 unique integrated probes**, **13,263 permitted axiom groups** and
+**47 unique axiom-free declarations**. The complete gate is
+`BUILD_974.log` plus `verification/run-974.log`; machine-derived counts are
+in `verification/wave95-targeted-pass.json`. Wave 95 contributes 87 direct
+and 87 aggregate probes. These are inclusive validation counts for fragments,
+not a measure of proof completion. Read [WAVE95.md](WAVE95.md) before choosing
+another positive-count covariation, folding, moment-assembly or winding task.
 
 The following are explicitly unproved and must not be inferred from any source
 package or closed-board status:

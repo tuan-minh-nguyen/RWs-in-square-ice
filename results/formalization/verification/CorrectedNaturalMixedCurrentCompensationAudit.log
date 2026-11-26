@@ -1,0 +1,255 @@
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.completedJumpNextHermitianMoment : SquareIce.InfiniteVolume.Axis →
+  SquareIce.InfiniteVolume.Axis →
+    SquareIce.FullPlaneWalk.BoundedObservable →
+      SquareIce.Environment →
+        SquareIce.InfiniteVolume.Lattice →
+          {a : ℕ} → (↥(Finset.Iic a) → ℝ) × (↥(Finset.Iic a) → SquareIce.FullPlaneWalk.Choice) → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.completedJumpNextHermitianMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.integral_completedJumpNextInnovation_mul_conj : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {a : ℕ}
+  (p : (↥(Finset.Iic a) → ℝ) × (↥(Finset.Iic a) → SquareIce.FullPlaneWalk.Choice)),
+  ∫ (y : ℝ × SquareIce.FullPlaneWalk.Choice),
+      SquareIce.FullPlaneWalk.completedJumpNextInnovation i F ω start (p, y) *
+        (starRingEnd ℂ)
+          (SquareIce.FullPlaneWalk.completedJumpNextInnovation j F ω start
+            (p, y)) ∂(SquareIce.FullPlaneWalk.completedJumpNextKernel ω start a) p =
+    SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.completedJumpNextHermitianMoment i j F ω start p
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.integral_completedJumpNextInnovation_mul_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.integrable_rawContinuousDynkinInnovation_mul_conj : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (k : ℕ),
+  MeasureTheory.Integrable
+    (fun z =>
+      SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 i F ω start z.2 k *
+        (starRingEnd ℂ) (SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 j F ω start z.2 k))
+    (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start)
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.integrable_rawContinuousDynkinInnovation_mul_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_rawContinuousDynkinInnovation_mul_conj_succ : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (a : ℕ),
+  (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start)[fun z =>
+      SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 i F ω start z.2 (a + 1) *
+        (starRingEnd ℂ) (SquareIce.FullPlaneWalk.rawContinuousDynkinInnovation z.1 j F ω start z.2 (a + 1)) |
+      (↑MeasureTheory.Filtration.piLE a).prod
+        (↑MeasureTheory.Filtration.piLE a)] =ᵐ[SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start]
+    fun z =>
+    SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.completedJumpNextHermitianMoment i j F ω start
+      (SquareIce.FullPlaneWalk.completedJumpPrefix a z)
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_rawContinuousDynkinInnovation_mul_conj_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.integrable_completedJumpRawProcess_mul_conj : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (n : ℕ),
+  MeasureTheory.Integrable
+    (fun z =>
+      SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start n z *
+        (starRingEnd ℂ) (SquareIce.FullPlaneWalk.completedJumpRawProcess j F ω start n z))
+    (SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start)
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.integrable_completedJumpRawProcess_mul_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.completedHermitianBracketDensity_succ_ae_eq : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (a : ℕ),
+  SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.completedHermitianBracketDensity i j F ω start
+      (a + 1) =ᵐ[SquareIce.FullPlaneWalk.dynkinQuenchedClockSkeletonLaw ω start]
+    fun z =>
+    SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.completedJumpNextHermitianMoment i j F ω start
+      (SquareIce.FullPlaneWalk.completedJumpPrefix a z)
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.completedHermitianBracketDensity_succ_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.integral_realTimeNextCorrection_mul_conj : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {a : ℕ}
+  (p : (↥(Finset.range (a + 1)) → ℝ) × (↥(Finset.Iic a) → SquareIce.FullPlaneWalk.Choice)),
+  ∫ (y : ℝ × SquareIce.FullPlaneWalk.Choice),
+      SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextCorrection i F ω start (p, y) *
+        (starRingEnd ℂ)
+          (SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextCorrection j F ω start
+            (p, y)) ∂(SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimeNextKernel ω start a) p =
+    SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.completedJumpNextHermitianMoment i j F ω start
+      (fun x => 0, p.2)
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.integral_realTimeNextCorrection_mul_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_unfinishedStraddleCorrection_mul_conj_succ : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (a : ℕ),
+      have Q :=
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+            start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (a + 1)];
+      Q[fun z =>
+          SquareIce.FullPlaneWalk.DeterministicTime.unfinishedStraddleCorrection i F ω start (↑s) (a + 1) z *
+            (starRingEnd ℂ)
+              (SquareIce.FullPlaneWalk.DeterministicTime.unfinishedStraddleCorrection j F ω start (↑s) (a + 1) z) |
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast (a + 1)] =ᵐ[Q]
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.completedHermitianBracketDensity i j F ω start
+          (a + 1)
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_unfinishedStraddleCorrection_mul_conj_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_unfinishedHermitianResidue_succ : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (a : ℕ),
+      have Q :=
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+            start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (a + 1)];
+      Q[fun z =>
+          SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.unfinishedHermitianResidue
+            (MeasureTheory.stoppedValue (SquareIce.FullPlaneWalk.completedJumpRawProcess i F ω start)
+              (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter ↑s) z)
+            (MeasureTheory.stoppedValue (SquareIce.FullPlaneWalk.completedJumpRawProcess j F ω start)
+              (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter ↑s) z)
+            (SquareIce.FullPlaneWalk.DeterministicTime.unfinishedStraddleCorrection i F ω start (↑s) (a + 1) z)
+            (SquareIce.FullPlaneWalk.DeterministicTime.unfinishedStraddleCorrection j F ω start (↑s) (a + 1) z) |
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast (a + 1)] =ᵐ[Q]
+        -SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.completedHermitianBracketDensity i j F ω start
+            (a + 1)
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_unfinishedHermitianResidue_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.norm_completedJumpNextHermitianMoment_le : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {a : ℕ}
+  (p : (↥(Finset.Iic a) → ℝ) × (↥(Finset.Iic a) → SquareIce.FullPlaneWalk.Choice)),
+  ‖SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.completedJumpNextHermitianMoment i j F ω start p‖ ≤
+    SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.norm_completedJumpNextHermitianMoment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.integral_hermitianOccupationDensity_remaining : ∀
+  (clock : SquareIce.FullPlaneWalk.JumpClock) (i j : SquareIce.InfiniteVolume.Axis)
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (z : (ℕ → ℝ) × (ℕ → SquareIce.FullPlaneWalk.Choice)) (s : ℝ),
+  ∫ (u : ℝ) in s..clock.jumpTime (clock.count s),
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianOccupationDensity i j F ω start
+        (clock.count u) z =
+    ↑(clock.jumpTime (clock.count s) - s) *
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianOccupationDensity i j F ω start
+        (clock.count s) z
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.integral_hermitianOccupationDensity_remaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.currentJumpHermitianOccupation_eq_overshoot_straddle : ∀
+  (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps z.1 →
+    ∀ (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+      (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal} {k : ℕ},
+      z ∈ SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) k →
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.currentJumpHermitianOccupation i j F ω start s
+            z =
+          ↑(SquareIce.FullPlaneWalk.DeterministicTime.quenchedOvershoot (↑s) k z) *
+            SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianOccupationDensity i j F ω start k z
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.currentJumpHermitianOccupation_eq_overshoot_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_currentJumpHermitianOccupation_succ : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (a : ℕ),
+      have Q :=
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+            start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (a + 1)];
+      Q[SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.currentJumpHermitianOccupation i j F ω start s |
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast (a + 1)] =ᵐ[Q]
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.completedHermitianBracketDensity i j F ω start
+          (a + 1)
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_currentJumpHermitianOccupation_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_hermitianCurrentResidueCorrection_succ : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (a : ℕ),
+      have Q :=
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+            start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (a + 1)];
+      Q[SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCurrentResidueCorrection i j F ω start
+            s |
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast (a + 1)] =ᵐ[Q]
+        0
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_hermitianCurrentResidueCorrection_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_realizedHermitianProduct_sub_fixedOccupation_sub_completedResidual_succ : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s : NNReal},
+  0 < s →
+    ∀ (a : ℕ),
+      have Q :=
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+            start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle (↑s) (a + 1)];
+      Q[fun z =>
+          (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s z).ofLp i *
+                (starRingEnd ((fun x => ℂ) j))
+                  ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s
+                        z).ofLp
+                    j) -
+              SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start
+                s z -
+            SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual i j F ω
+              start s z |
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast (a + 1)] =ᵐ[Q]
+        0
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensation.condExp_realizedHermitianProduct_sub_fixedOccupation_sub_completedResidual_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensationClient.diagonalEnvironment_offDiagonal_oneArrival_currentCorrection : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  have Q :=
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw
+        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+        start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle 1 1];
+  Q[SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCurrentResidueCorrection 0 1
+        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start 1 |
+      SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast 1] =ᵐ[Q]
+    0
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensationClient.diagonalEnvironment_offDiagonal_oneArrival_currentCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensationClient.diagonalEnvironment_offDiagonal_oneArrival_productResidual : ∀
+  (start : SquareIce.InfiniteVolume.Lattice),
+  have Q :=
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw
+        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+        start)[|SquareIce.FullPlaneWalk.DeterministicTime.quenchedStraddle 1 1];
+  Q[fun z =>
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                  SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                  start 1 z).ofLp
+              0 *
+            (starRingEnd ((fun x => ℂ) 1))
+              ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+                    SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                    SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                    start 1 z).ofLp
+                1) -
+          SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation 0 1
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start 1
+            z -
+        SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual 0 1
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start 1 z |
+      SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.realTimeStratumPast 1] =ᵐ[Q]
+    0
+'SquareIce.FullPlaneWalk.CorrectedNaturalMixedCurrentCompensationClient.diagonalEnvironment_offDiagonal_oneArrival_productResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

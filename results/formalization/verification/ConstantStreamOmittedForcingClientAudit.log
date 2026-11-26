@@ -1,0 +1,72 @@
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.omittedNegYFace_constantFaceField_norm : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (c : ℝ),
+  ‖(D.omittedNegYFace
+            (D.cutoffFace
+              (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.constantFaceField
+                c))).toLp
+        2‖ =
+    1
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.omittedNegYFace_constantFaceField_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.omittedNegXFace_constantFaceField_norm : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (c : ℝ),
+  ‖(D.omittedNegXFace
+            (D.cutoffFace
+              (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.constantFaceField
+                c))).toLp
+        2‖ =
+    1
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.omittedNegXFace_constantFaceField_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_omittedNegDiagonal_norm_sq : ‖(SquareIce.FiniteOrbitExample.model.omittedNegDiagonalFace
+            (SquareIce.FiniteOrbitExample.model.cutoffFace
+              (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.constantFaceField
+                (1 / 2)))).toLp
+        2‖ ^
+    2 =
+  1 / 2
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_omittedNegDiagonal_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_omittedNegDiagonal_norm : ‖(SquareIce.FiniteOrbitExample.model.omittedNegDiagonalFace
+          (SquareIce.FiniteOrbitExample.model.cutoffFace
+            (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.constantFaceField
+              (1 / 2)))).toLp
+      2‖ =
+  √2 / 2
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_omittedNegDiagonal_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_axisOmittedForcingNorm : SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisOmittedForcingNorm
+    SquareIce.FiniteOrbitExample.model
+    (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.constantFaceField
+      (1 / 2)) =
+  2 + √2 / 2
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_axisOmittedForcingNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_axisOmittedForcingNorm_gt_two : 2 <
+  SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.axisOmittedForcingNorm
+    SquareIce.FiniteOrbitExample.model
+    (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.constantFaceField
+      (1 / 2))
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_axisOmittedForcingNorm_gt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_axis0_residualBudget_explicit : SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.axisCommonScaleResidualBudget
+    SquareIce.FiniteOrbitExample.model
+    (SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.constantFaceField
+      (1 / 2))
+    SquareIce.CellGrid.Rect.rect22 0 1 (8 * (1 / 2) ^ 2) (1 / 4) =
+  88 + 32 * √2
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_axis0_residualBudget_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_axis0_massiveResponse_cap_explicit : |SquareIce.FiniteOrbitExample.model.massiveResponse
+      ⋯ (SquareIce.FiniteOrbitExample.model.phi 0)| ≤
+  88 + 32 * √2
+'SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream.Client.OmittedForcing.finiteOrbit_halfstream_axis0_massiveResponse_cap_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

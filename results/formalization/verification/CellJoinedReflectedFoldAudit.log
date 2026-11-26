@@ -1,0 +1,25 @@
+SquareIce.CellGrid.Rect.reflectedTriple : SquareIce.CellGrid.Rect → SquareIce.CellGrid.Rect
+'SquareIce.CellGrid.Rect.reflectedTriple' depends on axioms: [propext, Quot.sound]
+SquareIce.CellGrid.Rect.foldCoord : ℕ → ℕ → ℕ
+'SquareIce.CellGrid.Rect.foldCoord' does not depend on any axioms
+@SquareIce.CellGrid.Rect.foldCoord_lt : ∀ {N x : ℕ},
+  0 < N → x < 3 * N - 1 + 1 → SquareIce.CellGrid.Rect.foldCoord N x < N
+'SquareIce.CellGrid.Rect.foldCoord_lt' depends on axioms: [propext, Quot.sound]
+SquareIce.CellGrid.Rect.foldVertex : (U : SquareIce.CellGrid.Rect) → U.reflectedTriple.Vertex → U.Vertex
+'SquareIce.CellGrid.Rect.foldVertex' depends on axioms: [propext, Quot.sound]
+SquareIce.CellGrid.Rect.foldVertex_fst_val : ∀ (U : SquareIce.CellGrid.Rect) (x : U.reflectedTriple.Vertex),
+  ↑(U.foldVertex x).1 = SquareIce.CellGrid.Rect.foldCoord (U.m + 1) ↑x.1
+'SquareIce.CellGrid.Rect.foldVertex_fst_val' depends on axioms: [propext, Quot.sound]
+SquareIce.CellGrid.Rect.foldVertex_snd_val : ∀ (U : SquareIce.CellGrid.Rect) (x : U.reflectedTriple.Vertex),
+  ↑(U.foldVertex x).2 = SquareIce.CellGrid.Rect.foldCoord (U.n + 1) ↑x.2
+'SquareIce.CellGrid.Rect.foldVertex_snd_val' depends on axioms: [propext, Quot.sound]
+SquareIce.CellGrid.Rect.card_foldVertex_fiber_le : ∀ (U : SquareIce.CellGrid.Rect) (w : U.Vertex),
+  {x | U.foldVertex x = w}.card ≤ 9
+'SquareIce.CellGrid.Rect.card_foldVertex_fiber_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.coordWeight_le_two_coordWeight : ∀ (N M : ℕ) (i : Fin (N + 1)) (j : Fin (M + 1)),
+  SquareIce.CellGrid.Rect.coordWeight N i ≤ 2 * SquareIce.CellGrid.Rect.coordWeight M j
+'SquareIce.CellGrid.Rect.coordWeight_le_two_coordWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.orderedVertexMoment_fold_le_36 : ∀ (U : SquareIce.CellGrid.Rect) (f : U.Vertex → ℝ),
+  (SquareIce.CellGrid.Rect.orderedVertexMoment U.reflectedTriple.vertexWeight fun x => f (U.foldVertex x)) ≤
+    36 * SquareIce.CellGrid.Rect.orderedVertexMoment U.vertexWeight f
+'SquareIce.CellGrid.Rect.orderedVertexMoment_fold_le_36' depends on axioms: [propext, Classical.choice, Quot.sound]
