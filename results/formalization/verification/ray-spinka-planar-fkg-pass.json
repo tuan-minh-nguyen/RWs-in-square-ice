@@ -1,0 +1,62 @@
+{
+  "checkpoint": "finite planar signed/absolute CBC, FKG and ordered couplings",
+  "pre_checkpoint_head": "2d8341f2866b2548ae171ad31c5b5bac18bf9792",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "accepted": "smwxlvm4u/m1/d2",
+  "new_modules": 2,
+  "new_audits": 1,
+  "audited_public_declarations": 222,
+  "modules": 1148,
+  "audits": 776,
+  "aggregate_imports": 1077,
+  "artifacts": 1340,
+  "artifact_detail": {
+    ".olean": 1148,
+    ".sig": 48,
+    ".ir": 48,
+    ".olean.server": 48,
+    ".olean.private": 48
+  },
+  "total_integrated_probes": 4816,
+  "unique_integrated_probes": 4787,
+  "permitted_axiom_groups": 18087,
+  "axiom_free_declarations_in_this_run": 175,
+  "build_log": "results/formalization/BUILD_1148_dependency_aware.log",
+  "audit_log": "results/formalization/verification/run-1148.log",
+  "build_exit_status": 0,
+  "audit_exit_status": 0,
+  "combined_gate_elapsed_seconds": 923,
+  "frozen_gate_inputs": 1154,
+  "root_inputs_unchanged_during_gate": true,
+  "build_command": "TMPDIR=$PWD/.scratch/tmp python3 scripts/build_square_ice.py --incremental",
+  "audit_command": "python3 scripts/verify_square_ice_additions.py --jobs 2",
+  "dependency_aware_incremental_gate": true,
+  "from_empty_rebuild": false,
+  "actual_signed_CBC_FKG": {
+    "status": "proved",
+    "declarations": [
+      "signedHom_cbc",
+      "signedHom_fkg"
+    ],
+    "scope": "All finite admissible planar Hom with ordered actual extended-integer interval boundary data and arbitrary real increasing signed-height observables"
+  },
+  "actual_absolute_CBC_FKG": {
+    "status": "proved",
+    "declarations": [
+      "absoluteHom_cbc",
+      "absoluteHom_fkg"
+    ],
+    "scope": "Same complete finite domain model with Bpos nesting, adapted symmetric/nonnegative interval data and literal positive-support-component weights"
+  },
+  "proof_mechanisms": "Global cross-Holley on rooted positive-support graphs, exact signed-fibre transport, explicit overlap/quantile coupling of normalized one-site kernels, parity-safe supported connectivity and compact heat-bath coupling limit",
+  "ordered_coupling": {
+    "status": "proved",
+    "declaration": "planarAbsoluteOrderedPMF",
+    "properties": "PMF on CrossProfiles\u00d7CrossProfiles, exact raw left/right normalized marginals, ordered support; includes empty D and isolated odd vertices"
+  },
+  "scope_boundary": "Admissibility and ordered source boundary intervals remain explicit hypotheses, not unproved leftovers. This closes finite planar CBC/FKG and ordered coupling, not RSW/Prop4.1, independent stopped signs, Eq4.7\u20134.8, Corollaries4.2\u20134.3, full Theorem3.1/local mixing, intended square-ice identification, qip or thm:main.",
+  "lint_warnings": 79,
+  "proof_placeholders_or_nonstandard_axioms": 0
+}

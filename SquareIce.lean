@@ -1194,3 +1194,6 @@ import SquareIce.Probability.RaySpinkaPlanarAbsoluteLaw
 import SquareIce.Probability.RaySpinkaPlanarAbsoluteLawClient
 import SquareIce.Probability.RaySpinkaGenuineExplorationLawM2
 import SquareIce.Probability.RaySpinkaGenuineExplorationLawM2Client
+
+import SquareIce.Probability.RaySpinkaPlanarFKG
+import SquareIce.Probability.RaySpinkaPlanarFKGClient

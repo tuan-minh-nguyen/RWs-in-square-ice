@@ -157,13 +157,13 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,146 Lean files** and all
-**775 registered audits**, with **4,565 unique integrated probes**,
-**17,647 permitted axiom groups** and **171 axiom-free declarations in the run**.
+The latest **completed global pipeline** checked **1,148 Lean files** and all
+**776 registered audits**, with **4,787 unique integrated probes**,
+**18,087 permitted axiom groups** and **175 axiom-free declarations in the run**.
 Declarations use only `propext`, `Classical.choice`, and `Quot.sound`. See
-`BUILD_1146_dependency_aware.log`, `verification/run-1146.log` and the
-machine-derived `verification/ray-spinka-probability-fragments-pass.json` for
-the measured gate; this is not a proof of the full paper or of O1.
+`BUILD_1148_dependency_aware.log`, `verification/run-1148.log` and the
+machine-derived `verification/ray-spinka-planar-fkg-pass.json` for the
+measured gate; this is not a proof of the full paper or of RSW.
 
 Earlier ten accepted packages supplied the orthogonality and same-scale
 covariance needed for cumulative additivity, the quotient/multiplicity
@@ -189,16 +189,18 @@ The corrected finite-domain curl theorem and the full anchored finite
 height–colour equivalence are now integrated with explicit clients. Two
 independent planar proofs were accepted; only the first is duplicated as the
 canonical planar implementation. Rectangle clients cover every finite
-nonnegative coordinate rectangle. Theorem 3.1, its corollaries, general planar
-FKG/RSW, genuine exploration, the intended-law identification, `qip` and
+nonnegative coordinate rectangle. Theorem 3.1, its corollaries, genuine RSW
+and full stopped exploration, the intended-law identification, `qip` and
 `thm:main` remain open. Conditional reductions and bounded torus results are
 not promoted to those theorems. New planar fragments prove the general signed
 absolute-fibre law with exact component count $2^{k(\xi)}$, exact one-step
 reflection-invariant interior laws, conditional fair essential signs and
 fixed-child domain–Markov transport, and symmetric-quad $1/2$ crossing lower
-bounds. The fibre dictionary is complete; the last two are conditional on
-explicit geometry. They do not close general planar FKG, RSW, repeated
-exploration or Theorem 3.1.
+bounds. The newest general planar package proves signed/absolute CBC and FKG
+for all real increasing observables, together with genuine ordered product
+laws and exact margins on arbitrary finite admissible domains. The fibre
+dictionary and these monotonicity/coupling results are complete. RSW, repeated
+exploration, Corollaries 4.2–4.3 and Theorem 3.1 remain open.
 
 These remain bounded conditional results. Full $\mathcal V(\psi_{R,L})\le C(1+
 \log(L/R))$, general $2p$ band moments, genuine `qhcomp`, the large-period
@@ -314,14 +316,14 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 1146 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 1148 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **775** registered audit files passed, with **17,647** permitted axiom groups,
-**171 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_1146_dependency_aware.log` and
-`verification/run-1146.log`; exact machine counts are in
-`verification/ray-spinka-probability-fragments-pass.json`. The root has 1,075 aggregate imports,
-1,338 artifacts and 4,565 unique integrated probes. The verifier accepts
+All **776** registered audit files passed, with **18,087** permitted axiom groups,
+**175 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
+`Quot.sound`. The retained logs are `BUILD_1148_dependency_aware.log` and
+`verification/run-1148.log`; exact machine counts are in
+`verification/ray-spinka-planar-fkg-pass.json`. The root has 1,077 aggregate imports,
+1,340 artifacts and 4,787 unique integrated probes. The verifier accepts
 `--jobs N`. Main probabilistic inputs remain undischarged. No from-empty-cache
 rebuild is claimed.
 
@@ -332,7 +334,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_1146_dependency_aware.log` and `verification/run-1146.log`.
+checks are `BUILD_1148_dependency_aware.log` and `verification/run-1148.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

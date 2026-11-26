@@ -15953,3 +15953,1041 @@ RaySpinka.GenuineExplorationLawM2.Client.diamond_childLevel_eq_two : RaySpinka.G
 'SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_childLevel_eq_two' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+RaySpinkaPlanarFKG.IntegerInterval : EInt → EInt → Set ℤ
+'SquareIce.RaySpinkaPlanarFKG.IntegerInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.mem_IntegerInterval : ∀ {a b : EInt} {z : ℤ},
+  z ∈ RaySpinkaPlanarFKG.IntegerInterval a b ↔ a ≤ WithBotTop.coe z ∧ WithBotTop.coe z ≤ b
+'SquareIce.RaySpinkaPlanarFKG.mem_IntegerInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.IsPlanarHeight : (D : Set InfiniteVolume.Lattice) → (↑D → ℤ) → Prop
+'SquareIce.RaySpinkaPlanarFKG.IsPlanarHeight' depends on axioms: [propext]
+@RaySpinkaPlanarFKG.planarHeight_modEq_two_of_adj : ∀ {D : Set InfiniteVolume.Lattice} {h k : ↑D → ℤ},
+  RaySpinkaPlanarFKG.IsPlanarHeight D h →
+    RaySpinkaPlanarFKG.IsPlanarHeight D k →
+      ∀ {u v : ↑D}, (SimpleGraph.induce D latticeGraph).Adj u v → h u ≡ k u [ZMOD 2] ∧ h v ≡ k v [ZMOD 2]
+'SquareIce.RaySpinkaPlanarFKG.planarHeight_modEq_two_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.planarHeightSublattice : (D : Set InfiniteVolume.Lattice) → Sublattice (↑D → ℤ)
+'SquareIce.RaySpinkaPlanarFKG.planarHeightSublattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.PlanarHeight : Set InfiniteVolume.Lattice → Type
+'SquareIce.RaySpinkaPlanarFKG.PlanarHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.planarHeightDistribLattice : (D : Set InfiniteVolume.Lattice) →
+  DistribLattice (RaySpinkaPlanarFKG.PlanarHeight D)
+'SquareIce.RaySpinkaPlanarFKG.planarHeightDistribLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarHeight_sup_apply : ∀ {D : Set InfiniteVolume.Lattice}
+  (h k : RaySpinkaPlanarFKG.PlanarHeight D) (v : ↑D), ↑(h ⊔ k) v = max (↑h v) (↑k v)
+'SquareIce.RaySpinkaPlanarFKG.planarHeight_sup_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarHeight_inf_apply : ∀ {D : Set InfiniteVolume.Lattice}
+  (h k : RaySpinkaPlanarFKG.PlanarHeight D) (v : ↑D), ↑(h ⊓ k) v = min (↑h v) (↑k v)
+'SquareIce.RaySpinkaPlanarFKG.planarHeight_inf_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarAbs : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarHeight D → RaySpinkaPlanarFKG.PlanarHeight D
+'SquareIce.RaySpinkaPlanarFKG.planarAbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarAbs_apply : ∀ {D : Set InfiniteVolume.Lattice} (h : RaySpinkaPlanarFKG.PlanarHeight D)
+  (v : ↑D), ↑(RaySpinkaPlanarFKG.planarAbs h) v = |↑h v|
+'SquareIce.RaySpinkaPlanarFKG.planarAbs_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.planarProfileSublattice : (D : Set InfiniteVolume.Lattice) → Sublattice (↑D → ℤ)
+'SquareIce.RaySpinkaPlanarFKG.planarProfileSublattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.PlanarProfile : Set InfiniteVolume.Lattice → Type
+'SquareIce.RaySpinkaPlanarFKG.PlanarProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.planarProfileDistribLattice : (D : Set InfiniteVolume.Lattice) →
+  DistribLattice (RaySpinkaPlanarFKG.PlanarProfile D)
+'SquareIce.RaySpinkaPlanarFKG.planarProfileDistribLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarProfile_sup_apply : ∀ {D : Set InfiniteVolume.Lattice}
+  (x y : RaySpinkaPlanarFKG.PlanarProfile D) (v : ↑D), ↑(x ⊔ y) v = max (↑x v) (↑y v)
+'SquareIce.RaySpinkaPlanarFKG.planarProfile_sup_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarProfile_inf_apply : ∀ {D : Set InfiniteVolume.Lattice}
+  (x y : RaySpinkaPlanarFKG.PlanarProfile D) (v : ↑D), ↑(x ⊓ y) v = min (↑x v) (↑y v)
+'SquareIce.RaySpinkaPlanarFKG.planarProfile_inf_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarProfileOfHeight : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarHeight D → RaySpinkaPlanarFKG.PlanarProfile D
+'SquareIce.RaySpinkaPlanarFKG.planarProfileOfHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarProfileOfHeight_apply : ∀ {D : Set InfiniteVolume.Lattice}
+  (h : RaySpinkaPlanarFKG.PlanarHeight D) (v : ↑D), ↑(RaySpinkaPlanarFKG.planarProfileOfHeight h) v = |↑h v|
+'SquareIce.RaySpinkaPlanarFKG.planarProfileOfHeight_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.PlanarBoundaryData : Set InfiniteVolume.Lattice → Type
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.Bpos : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → Set ↑D
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.Bpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.Bsym : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → Set ↑D
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.Bsym' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.lower : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → ↑D → EInt
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.upper : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → ↑D → EInt
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.ordered : ∀ {D : Set InfiniteVolume.Lattice}
+  (self : RaySpinkaPlanarFKG.PlanarBoundaryData D) (v : ↑D), self.lower v ≤ self.upper v
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.disjoint : ∀ {D : Set InfiniteVolume.Lattice}
+  (self : RaySpinkaPlanarFKG.PlanarBoundaryData D), Disjoint self.Bpos self.Bsym
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.positive : ∀ {D : Set InfiniteVolume.Lattice}
+  (self : RaySpinkaPlanarFKG.PlanarBoundaryData D),
+  ∀ v ∈ self.Bpos, RaySpinkaPlanarFKG.IntegerInterval (self.lower v) (self.upper v) ⊆ Set.Ici 1
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.symmetric : ∀ {D : Set InfiniteVolume.Lattice}
+  (self : RaySpinkaPlanarFKG.PlanarBoundaryData D),
+  ∀ v ∈ self.Bsym,
+    RaySpinkaPlanarFKG.IntegerInterval (self.lower v) (self.upper v) =
+      -RaySpinkaPlanarFKG.IntegerInterval (self.lower v) (self.upper v)
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.boundary : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → Set ↑D
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.κ : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → ↑D → Set ℤ
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.κ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.value_pos : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) {v : ↑D}, v ∈ C.Bpos → ∀ {z : ℤ}, z ∈ C.κ v → 0 < z
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.value_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.neg_mem_κ : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) {v : ↑D}, v ∈ C.Bsym → ∀ {z : ℤ}, z ∈ C.κ v → -z ∈ C.κ v
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.neg_mem_κ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PlanarBoundaryData.abs_mem_κ_iff : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) {v : ↑D}, v ∈ C.Bsym → ∀ (z : ℤ), |z| ∈ C.κ v ↔ z ∈ C.κ v
+'SquareIce.RaySpinkaPlanarFKG.PlanarBoundaryData.abs_mem_κ_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.SignedCondition : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → RaySpinkaPlanarFKG.PlanarHeight D → Prop
+'SquareIce.RaySpinkaPlanarFKG.SignedCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.AbsoluteCondition : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → RaySpinkaPlanarFKG.PlanarProfile D → Prop
+'SquareIce.RaySpinkaPlanarFKG.AbsoluteCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedRawWeight : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → RaySpinkaPlanarFKG.PlanarHeight D → ℝ
+'SquareIce.RaySpinkaPlanarFKG.signedRawWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.SignedBoundaryOrder : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → RaySpinkaPlanarFKG.PlanarBoundaryData D → Prop
+'SquareIce.RaySpinkaPlanarFKG.SignedBoundaryOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.SignedBoundaryOrder.boundary_eq : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D},
+  RaySpinkaPlanarFKG.SignedBoundaryOrder C C' → C.boundary = C'.boundary
+'SquareIce.RaySpinkaPlanarFKG.SignedBoundaryOrder.boundary_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.SignedBoundaryOrder.lower_le : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D},
+  RaySpinkaPlanarFKG.SignedBoundaryOrder C C' → ∀ (v : ↑D), C.lower v ≤ C'.lower v
+'SquareIce.RaySpinkaPlanarFKG.SignedBoundaryOrder.lower_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.SignedBoundaryOrder.upper_le : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D},
+  RaySpinkaPlanarFKG.SignedBoundaryOrder C C' → ∀ (v : ↑D), C.upper v ≤ C'.upper v
+'SquareIce.RaySpinkaPlanarFKG.SignedBoundaryOrder.upper_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.BoundaryOrder : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → RaySpinkaPlanarFKG.PlanarBoundaryData D → Prop
+'SquareIce.RaySpinkaPlanarFKG.BoundaryOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.BoundaryOrder.boundary_eq : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D}, RaySpinkaPlanarFKG.BoundaryOrder C C' → C.boundary = C'.boundary
+'SquareIce.RaySpinkaPlanarFKG.BoundaryOrder.boundary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.BoundaryOrder.Bpos_subset : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D}, RaySpinkaPlanarFKG.BoundaryOrder C C' → C.Bpos ⊆ C'.Bpos
+'SquareIce.RaySpinkaPlanarFKG.BoundaryOrder.Bpos_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.BoundaryOrder.lower_le : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D},
+  RaySpinkaPlanarFKG.BoundaryOrder C C' → ∀ (v : ↑D), C.lower v ≤ C'.lower v
+'SquareIce.RaySpinkaPlanarFKG.BoundaryOrder.lower_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.BoundaryOrder.upper_le : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D},
+  RaySpinkaPlanarFKG.BoundaryOrder C C' → ∀ (v : ↑D), C.upper v ≤ C'.upper v
+'SquareIce.RaySpinkaPlanarFKG.BoundaryOrder.upper_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signed_condition_inf_sup : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D},
+  RaySpinkaPlanarFKG.SignedBoundaryOrder C C' →
+    ∀ {h : RaySpinkaPlanarFKG.PlanarHeight D},
+      RaySpinkaPlanarFKG.SignedCondition C h →
+        ∀ {k : RaySpinkaPlanarFKG.PlanarHeight D},
+          RaySpinkaPlanarFKG.SignedCondition C' k →
+            RaySpinkaPlanarFKG.SignedCondition C (h ⊓ k) ∧ RaySpinkaPlanarFKG.SignedCondition C' (h ⊔ k)
+'SquareIce.RaySpinkaPlanarFKG.signed_condition_inf_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.planarGraph : (D : Set InfiniteVolume.Lattice) → SimpleGraph ↑D
+'SquareIce.RaySpinkaPlanarFKG.planarGraph' depends on axioms: [propext, Quot.sound]
+@RaySpinkaPlanarFKG.positiveSupport : {D : Set InfiniteVolume.Lattice} → RaySpinkaPlanarFKG.PlanarProfile D → Set ↑D
+'SquareIce.RaySpinkaPlanarFKG.positiveSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.positiveSupportGraph : {D : Set InfiniteVolume.Lattice} →
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) → SimpleGraph ↑(RaySpinkaPlanarFKG.positiveSupport x)
+'SquareIce.RaySpinkaPlanarFKG.positiveSupportGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.PositiveComponent : {D : Set InfiniteVolume.Lattice} → RaySpinkaPlanarFKG.PlanarProfile D → Type
+'SquareIce.RaySpinkaPlanarFKG.PositiveComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.ComponentTouches : {D : Set InfiniteVolume.Lattice} →
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) → Set ↑D → RaySpinkaPlanarFKG.PositiveComponent x → Prop
+'SquareIce.RaySpinkaPlanarFKG.ComponentTouches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.FreeComponent : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarProfile D → Set ↑D → Type
+'SquareIce.RaySpinkaPlanarFKG.FreeComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteRawWeight : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] → RaySpinkaPlanarFKG.PlanarBoundaryData D → RaySpinkaPlanarFKG.PlanarProfile D → ℝ
+'SquareIce.RaySpinkaPlanarFKG.absoluteRawWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.SignedHom : {D : Set InfiniteVolume.Lattice} → RaySpinkaPlanarFKG.PlanarBoundaryData D → Type
+'SquareIce.RaySpinkaPlanarFKG.SignedHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.AbsoluteHom : {D : Set InfiniteVolume.Lattice} → RaySpinkaPlanarFKG.PlanarBoundaryData D → Type
+'SquareIce.RaySpinkaPlanarFKG.AbsoluteHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.Admissible : {D : Set InfiniteVolume.Lattice} → RaySpinkaPlanarFKG.PlanarBoundaryData D → Prop
+'SquareIce.RaySpinkaPlanarFKG.Admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.Admissible.finite : ∀ {D : Set InfiniteVolume.Lattice} {C : RaySpinkaPlanarFKG.PlanarBoundaryData D}
+  [self : RaySpinkaPlanarFKG.Admissible C], Finite (RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinkaPlanarFKG.Admissible.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.Admissible.nonempty : ∀ {D : Set InfiniteVolume.Lattice}
+  {C : RaySpinkaPlanarFKG.PlanarBoundaryData D} [self : RaySpinkaPlanarFKG.Admissible C],
+  Nonempty (RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinkaPlanarFKG.Admissible.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.rootedPositiveGraph : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarProfile D → Set ↑D → SimpleGraph (Option ↑D)
+'SquareIce.RaySpinkaPlanarFKG.rootedPositiveGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.rootedPositiveGraph_none_some : ∀ {D : Set InfiniteVolume.Lattice}
+  (ξ : RaySpinkaPlanarFKG.PlanarProfile D) (B : Set ↑D) (v : ↑D),
+  (RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).Adj none (some v) ↔ v ∈ B ∧ 0 < ↑ξ v
+'SquareIce.RaySpinkaPlanarFKG.rootedPositiveGraph_none_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.rootedPositiveGraph_some_none : ∀ {D : Set InfiniteVolume.Lattice}
+  (ξ : RaySpinkaPlanarFKG.PlanarProfile D) (B : Set ↑D) (u : ↑D),
+  (RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).Adj (some u) none ↔ u ∈ B ∧ 0 < ↑ξ u
+'SquareIce.RaySpinkaPlanarFKG.rootedPositiveGraph_some_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.rootedPositiveGraph_some_some : ∀ {D : Set InfiniteVolume.Lattice}
+  (ξ : RaySpinkaPlanarFKG.PlanarProfile D) (B : Set ↑D) (u v : ↑D),
+  (RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).Adj (some u) (some v) ↔
+    (RaySpinkaPlanarFKG.planarGraph D).Adj u v ∧ 0 < ↑ξ u ∧ 0 < ↑ξ v
+'SquareIce.RaySpinkaPlanarFKG.rootedPositiveGraph_some_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.positiveSupportToRootedHom : {D : Set InfiniteVolume.Lattice} →
+  (ξ : RaySpinkaPlanarFKG.PlanarProfile D) →
+    (B : Set ↑D) → RaySpinkaPlanarFKG.positiveSupportGraph ξ →g RaySpinkaPlanarFKG.rootedPositiveGraph ξ B
+'SquareIce.RaySpinkaPlanarFKG.positiveSupportToRootedHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.rootedPositiveGraph_isolated_of_eq_zero : ∀ {D : Set InfiniteVolume.Lattice}
+  {ξ : RaySpinkaPlanarFKG.PlanarProfile D} (B : Set ↑D) {u : ↑D},
+  ↑ξ u = 0 → ∀ {x : Option ↑D}, ¬(RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).Adj (some u) x
+'SquareIce.RaySpinkaPlanarFKG.rootedPositiveGraph_isolated_of_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.eq_of_rooted_reachable_of_eq_zero_left : ∀ {D : Set InfiniteVolume.Lattice}
+  {ξ : RaySpinkaPlanarFKG.PlanarProfile D} (B : Set ↑D) {u : ↑D},
+  ↑ξ u = 0 → ∀ {x : Option ↑D}, (RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).Reachable (some u) x → some u = x
+'SquareIce.RaySpinkaPlanarFKG.eq_of_rooted_reachable_of_eq_zero_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.RootedProgress : {D : Set InfiniteVolume.Lattice} →
+  {ξ : RaySpinkaPlanarFKG.PlanarProfile D} → Set ↑D → ↑(RaySpinkaPlanarFKG.positiveSupport ξ) → Option ↑D → Prop
+'SquareIce.RaySpinkaPlanarFKG.RootedProgress' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.rootedProgress_step : ∀ {D : Set InfiniteVolume.Lattice} {ξ : RaySpinkaPlanarFKG.PlanarProfile D}
+  (B : Set ↑D) (u : ↑(RaySpinkaPlanarFKG.positiveSupport ξ)) {x y : Option ↑D},
+  (RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).Adj x y →
+    RaySpinkaPlanarFKG.RootedProgress B u x → RaySpinkaPlanarFKG.RootedProgress B u y
+'SquareIce.RaySpinkaPlanarFKG.rootedProgress_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.rootedProgress_of_reachable : ∀ {D : Set InfiniteVolume.Lattice}
+  {ξ : RaySpinkaPlanarFKG.PlanarProfile D} (B : Set ↑D) (u : ↑(RaySpinkaPlanarFKG.positiveSupport ξ)) {x : Option ↑D},
+  (RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).Reachable (some ↑u) x → RaySpinkaPlanarFKG.RootedProgress B u x
+'SquareIce.RaySpinkaPlanarFKG.rootedProgress_of_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.touches_of_rooted_reachable_root : ∀ {D : Set InfiniteVolume.Lattice}
+  {ξ : RaySpinkaPlanarFKG.PlanarProfile D} (B : Set ↑D) (u : ↑(RaySpinkaPlanarFKG.positiveSupport ξ)),
+  (RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).Reachable (some ↑u) none →
+    RaySpinkaPlanarFKG.ComponentTouches ξ B ((RaySpinkaPlanarFKG.positiveSupportGraph ξ).connectedComponentMk u)
+'SquareIce.RaySpinkaPlanarFKG.touches_of_rooted_reachable_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.rooted_reachable_root_of_touches : ∀ {D : Set InfiniteVolume.Lattice}
+  {ξ : RaySpinkaPlanarFKG.PlanarProfile D} (B : Set ↑D) (u : ↑(RaySpinkaPlanarFKG.positiveSupport ξ)),
+  RaySpinkaPlanarFKG.ComponentTouches ξ B ((RaySpinkaPlanarFKG.positiveSupportGraph ξ).connectedComponentMk u) →
+    (RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).Reachable (some ↑u) none
+'SquareIce.RaySpinkaPlanarFKG.rooted_reachable_root_of_touches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.RootedNonroot : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarProfile D → Set ↑D → Type
+'SquareIce.RaySpinkaPlanarFKG.RootedNonroot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.ZeroSupport : {D : Set InfiniteVolume.Lattice} → RaySpinkaPlanarFKG.PlanarProfile D → Type
+'SquareIce.RaySpinkaPlanarFKG.ZeroSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.rootedComponent_eq_root_iff_touches : ∀ {D : Set InfiniteVolume.Lattice}
+  (ξ : RaySpinkaPlanarFKG.PlanarProfile D) (B : Set ↑D) (c : RaySpinkaPlanarFKG.PositiveComponent ξ),
+  SimpleGraph.ConnectedComponent.map (RaySpinkaPlanarFKG.positiveSupportToRootedHom ξ B) c =
+      (RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).connectedComponentMk none ↔
+    RaySpinkaPlanarFKG.ComponentTouches ξ B c
+'SquareIce.RaySpinkaPlanarFKG.rootedComponent_eq_root_iff_touches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.freeZeroToRootedNonroot : {D : Set InfiniteVolume.Lattice} →
+  (ξ : RaySpinkaPlanarFKG.PlanarProfile D) →
+    (B : Set ↑D) →
+      RaySpinkaPlanarFKG.FreeComponent ξ B ⊕ RaySpinkaPlanarFKG.ZeroSupport ξ → RaySpinkaPlanarFKG.RootedNonroot ξ B
+'SquareIce.RaySpinkaPlanarFKG.freeZeroToRootedNonroot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.freeZeroToRootedNonroot_injective : ∀ {D : Set InfiniteVolume.Lattice}
+  (ξ : RaySpinkaPlanarFKG.PlanarProfile D) (B : Set ↑D),
+  Function.Injective (RaySpinkaPlanarFKG.freeZeroToRootedNonroot ξ B)
+'SquareIce.RaySpinkaPlanarFKG.freeZeroToRootedNonroot_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.freeZeroToRootedNonroot_surjective : ∀ {D : Set InfiniteVolume.Lattice}
+  (ξ : RaySpinkaPlanarFKG.PlanarProfile D) (B : Set ↑D),
+  Function.Surjective (RaySpinkaPlanarFKG.freeZeroToRootedNonroot ξ B)
+'SquareIce.RaySpinkaPlanarFKG.freeZeroToRootedNonroot_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.freeZeroRootedNonrootEquiv : {D : Set InfiniteVolume.Lattice} →
+  (ξ : RaySpinkaPlanarFKG.PlanarProfile D) →
+    (B : Set ↑D) →
+      RaySpinkaPlanarFKG.FreeComponent ξ B ⊕ RaySpinkaPlanarFKG.ZeroSupport ξ ≃ RaySpinkaPlanarFKG.RootedNonroot ξ B
+'SquareIce.RaySpinkaPlanarFKG.freeZeroRootedNonrootEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.optionNonrootRootedEquiv : {D : Set InfiniteVolume.Lattice} →
+  (ξ : RaySpinkaPlanarFKG.PlanarProfile D) →
+    (B : Set ↑D) →
+      Option (RaySpinkaPlanarFKG.RootedNonroot ξ B) ≃ (RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).ConnectedComponent
+'SquareIce.RaySpinkaPlanarFKG.optionNonrootRootedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.card_free_add_card_zero_add_one_eq_card_rooted : ∀ {D : Set InfiniteVolume.Lattice} [Fintype ↑D]
+  (ξ : RaySpinkaPlanarFKG.PlanarProfile D) (B : Set ↑D),
+  Nat.card (RaySpinkaPlanarFKG.FreeComponent ξ B) + Nat.card (RaySpinkaPlanarFKG.ZeroSupport ξ) + 1 =
+    Nat.card (RaySpinkaPlanarFKG.rootedPositiveGraph ξ B).ConnectedComponent
+'SquareIce.RaySpinkaPlanarFKG.card_free_add_card_zero_add_one_eq_card_rooted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.planarProfile_modEq_two_of_adj : ∀ {D : Set InfiniteVolume.Lattice}
+  (x y : RaySpinkaPlanarFKG.PlanarProfile D) {u v : ↑D},
+  (RaySpinkaPlanarFKG.planarGraph D).Adj u v → ↑x u ≡ ↑y u [ZMOD 2] ∧ ↑x v ≡ ↑y v [ZMOD 2]
+'SquareIce.RaySpinkaPlanarFKG.planarProfile_modEq_two_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.positive_of_eq_zero_adj_planar : ∀ {D : Set InfiniteVolume.Lattice}
+  (x y : RaySpinkaPlanarFKG.PlanarProfile D) {u v : ↑D},
+  (RaySpinkaPlanarFKG.planarGraph D).Adj u v → ↑x u = 0 → 0 < ↑y v
+'SquareIce.RaySpinkaPlanarFKG.positive_of_eq_zero_adj_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.one_profile_pos_of_max_pos_adj_planar : ∀ {D : Set InfiniteVolume.Lattice}
+  (x y : RaySpinkaPlanarFKG.PlanarProfile D) {u v : ↑D},
+  (RaySpinkaPlanarFKG.planarGraph D).Adj u v →
+    0 < max (↑x u) (↑y u) → 0 < max (↑x v) (↑y v) → 0 < ↑x u ∧ 0 < ↑x v ∨ 0 < ↑y u ∧ 0 < ↑y v
+'SquareIce.RaySpinkaPlanarFKG.one_profile_pos_of_max_pos_adj_planar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.rootedPositiveGraph_inter : ∀ {D : Set InfiniteVolume.Lattice}
+  (x y : RaySpinkaPlanarFKG.PlanarProfile D) (B C : Set ↑D),
+  B ⊆ C →
+    RaySpinkaPlanarFKG.rootedPositiveGraph x B ⊓ RaySpinkaPlanarFKG.rootedPositiveGraph y C =
+      RaySpinkaPlanarFKG.rootedPositiveGraph (x ⊓ y) B
+'SquareIce.RaySpinkaPlanarFKG.rootedPositiveGraph_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.rootedPositiveGraph_union : ∀ {D : Set InfiniteVolume.Lattice}
+  (x y : RaySpinkaPlanarFKG.PlanarProfile D) (B C : Set ↑D),
+  B ⊆ C →
+    (∀ v ∈ C, 0 < ↑y v) →
+      RaySpinkaPlanarFKG.rootedPositiveGraph x B ⊔ RaySpinkaPlanarFKG.rootedPositiveGraph y C =
+        RaySpinkaPlanarFKG.rootedPositiveGraph (x ⊔ y) C
+'SquareIce.RaySpinkaPlanarFKG.rootedPositiveGraph_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.card_zeroSupport_planar : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (x : RaySpinkaPlanarFKG.PlanarProfile D), Nat.card (RaySpinkaPlanarFKG.ZeroSupport x) = ∑ v, if ↑x v = 0 then 1 else 0
+'SquareIce.RaySpinkaPlanarFKG.card_zeroSupport_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.card_zeroSupport_inf_sup_planar : ∀ {D : Set InfiniteVolume.Lattice} [Fintype ↑D]
+  (x y : RaySpinkaPlanarFKG.PlanarProfile D) (B C : Set ↑D),
+  Nat.card (RaySpinkaPlanarFKG.ZeroSupport x) + Nat.card (RaySpinkaPlanarFKG.ZeroSupport y) =
+    Nat.card (RaySpinkaPlanarFKG.ZeroSupport (x ⊓ y)) + Nat.card (RaySpinkaPlanarFKG.ZeroSupport (x ⊔ y))
+'SquareIce.RaySpinkaPlanarFKG.card_zeroSupport_inf_sup_planar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.card_freeComponent_add_le_cross_inf_sup : ∀ {D : Set InfiniteVolume.Lattice} [Fintype ↑D]
+  (x y : RaySpinkaPlanarFKG.PlanarProfile D) (B C : Set ↑D),
+  B ⊆ C →
+    (∀ v ∈ C, 0 < ↑y v) →
+      Nat.card (RaySpinkaPlanarFKG.FreeComponent x B) + Nat.card (RaySpinkaPlanarFKG.FreeComponent y C) ≤
+        Nat.card (RaySpinkaPlanarFKG.FreeComponent (x ⊓ y) B) + Nat.card (RaySpinkaPlanarFKG.FreeComponent (x ⊔ y) C)
+'SquareIce.RaySpinkaPlanarFKG.card_freeComponent_add_le_cross_inf_sup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.absoluteCondition_Bpos_pos : ∀ {D : Set InfiniteVolume.Lattice}
+  {C : RaySpinkaPlanarFKG.PlanarBoundaryData D} {x : RaySpinkaPlanarFKG.PlanarProfile D},
+  RaySpinkaPlanarFKG.AbsoluteCondition C x → ∀ {v : ↑D}, v ∈ C.Bpos → 0 < ↑x v
+'SquareIce.RaySpinkaPlanarFKG.absoluteCondition_Bpos_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absolute_condition_inf_sup : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D},
+  RaySpinkaPlanarFKG.BoundaryOrder C C' →
+    ∀ {x : RaySpinkaPlanarFKG.PlanarProfile D},
+      RaySpinkaPlanarFKG.AbsoluteCondition C x →
+        ∀ {y : RaySpinkaPlanarFKG.PlanarProfile D},
+          RaySpinkaPlanarFKG.AbsoluteCondition C' y →
+            RaySpinkaPlanarFKG.AbsoluteCondition C (x ⊓ y) ∧ RaySpinkaPlanarFKG.AbsoluteCondition C' (x ⊔ y)
+'SquareIce.RaySpinkaPlanarFKG.absolute_condition_inf_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteRawWeight_cross_holley : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D},
+  RaySpinkaPlanarFKG.BoundaryOrder C C' →
+    ∀ (x y : RaySpinkaPlanarFKG.PlanarProfile D),
+      RaySpinkaPlanarFKG.absoluteRawWeight C x * RaySpinkaPlanarFKG.absoluteRawWeight C' y ≤
+        RaySpinkaPlanarFKG.absoluteRawWeight C (x ⊓ y) * RaySpinkaPlanarFKG.absoluteRawWeight C' (x ⊔ y)
+'SquareIce.RaySpinkaPlanarFKG.absoluteRawWeight_cross_holley' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.SignedBoundaryOrder.refl : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D), RaySpinkaPlanarFKG.SignedBoundaryOrder C C
+'SquareIce.RaySpinkaPlanarFKG.SignedBoundaryOrder.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.BoundaryOrder.refl : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D), RaySpinkaPlanarFKG.BoundaryOrder C C
+'SquareIce.RaySpinkaPlanarFKG.BoundaryOrder.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedHomSublattice : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → Sublattice (RaySpinkaPlanarFKG.PlanarHeight D)
+'SquareIce.RaySpinkaPlanarFKG.signedHomSublattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedHomDistribLattice : {D : Set InfiniteVolume.Lattice} →
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) → DistribLattice (RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinkaPlanarFKG.signedHomDistribLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedHomFintype : {D : Set InfiniteVolume.Lattice} →
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+    [Finite (RaySpinkaPlanarFKG.SignedHom C)] → Fintype (RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinkaPlanarFKG.signedHomFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHomSublattice : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → Sublattice (RaySpinkaPlanarFKG.PlanarProfile D)
+'SquareIce.RaySpinkaPlanarFKG.absoluteHomSublattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHomDistribLattice : {D : Set InfiniteVolume.Lattice} →
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) → DistribLattice (RaySpinkaPlanarFKG.AbsoluteHom C)
+'SquareIce.RaySpinkaPlanarFKG.absoluteHomDistribLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHomFintype : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [Finite (RaySpinkaPlanarFKG.AbsoluteHom C)] → Fintype (RaySpinkaPlanarFKG.AbsoluteHom C)
+'SquareIce.RaySpinkaPlanarFKG.absoluteHomFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.profileWeight : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] → (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) → RaySpinkaPlanarFKG.AbsoluteHom C → ℝ
+'SquareIce.RaySpinkaPlanarFKG.profileWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.profileWeight_pos : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) (x : RaySpinkaPlanarFKG.AbsoluteHom C),
+  0 < RaySpinkaPlanarFKG.profileWeight C x
+'SquareIce.RaySpinkaPlanarFKG.profileWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteRawWeight_eq_profileWeight : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) (x : RaySpinkaPlanarFKG.AbsoluteHom C),
+  RaySpinkaPlanarFKG.absoluteRawWeight C ↑x = RaySpinkaPlanarFKG.profileWeight C x
+'SquareIce.RaySpinkaPlanarFKG.absoluteRawWeight_eq_profileWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.signedCondition_iff_absoluteCondition : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) (h : RaySpinkaPlanarFKG.PlanarHeight D),
+  RaySpinkaPlanarFKG.SignedCondition C h ↔
+    RaySpinkaPlanarFKG.AbsoluteCondition C (RaySpinkaPlanarFKG.planarProfileOfHeight h) ∧ ∀ v ∈ C.Bpos, 0 < ↑h v
+'SquareIce.RaySpinkaPlanarFKG.signedCondition_iff_absoluteCondition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.absoluteOfSignedHom : {D : Set InfiniteVolume.Lattice} →
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) → RaySpinkaPlanarFKG.SignedHom C → RaySpinkaPlanarFKG.AbsoluteHom C
+'SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteOfSignedHom_surjective : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D), Function.Surjective (RaySpinkaPlanarFKG.absoluteOfSignedHom C)
+'SquareIce.RaySpinkaPlanarFKG.absoluteOfSignedHom_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteFiniteOfAdmissible : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [RaySpinkaPlanarFKG.Admissible C],
+  Finite (RaySpinkaPlanarFKG.AbsoluteHom C)
+'SquareIce.RaySpinkaPlanarFKG.absoluteFiniteOfAdmissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteNonemptyOfAdmissible : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [RaySpinkaPlanarFKG.Admissible C],
+  Nonempty (RaySpinkaPlanarFKG.AbsoluteHom C)
+'SquareIce.RaySpinkaPlanarFKG.absoluteNonemptyOfAdmissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.profileWeight_sum_pos : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C)]
+  [Nonempty (RaySpinkaPlanarFKG.AbsoluteHom C)], 0 < ∑ x, RaySpinkaPlanarFKG.profileWeight C x
+'SquareIce.RaySpinkaPlanarFKG.profileWeight_sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedFiniteOfAdmissible : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [RaySpinkaPlanarFKG.Admissible C],
+  Finite (RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinkaPlanarFKG.signedFiniteOfAdmissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedNonemptyOfAdmissible : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [RaySpinkaPlanarFKG.Admissible C],
+  Nonempty (RaySpinkaPlanarFKG.SignedHom C)
+'SquareIce.RaySpinkaPlanarFKG.signedNonemptyOfAdmissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteRawWeight_nonneg : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) (x : RaySpinkaPlanarFKG.PlanarProfile D),
+  0 ≤ RaySpinkaPlanarFKG.absoluteRawWeight C x
+'SquareIce.RaySpinkaPlanarFKG.absoluteRawWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedUniform_sum_pos : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst : RaySpinkaPlanarFKG.Admissible C], 0 < ∑ _h, 1
+'SquareIce.RaySpinkaPlanarFKG.signedUniform_sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedHom_cbc : ∀ {D : Set InfiniteVolume.Lattice} [Fintype ↑D]
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst : RaySpinkaPlanarFKG.Admissible C]
+  [inst_1 : RaySpinkaPlanarFKG.Admissible C'],
+  RaySpinkaPlanarFKG.SignedBoundaryOrder C C' →
+    ∀ (F : RaySpinkaPlanarFKG.PlanarHeight D → ℝ),
+      Monotone F →
+        (∑ h, F ↑h) / ↑(Fintype.card (RaySpinkaPlanarFKG.SignedHom C)) ≤
+          (∑ h, F ↑h) / ↑(Fintype.card (RaySpinkaPlanarFKG.SignedHom C'))
+'SquareIce.RaySpinkaPlanarFKG.signedHom_cbc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHom_cbc : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : RaySpinkaPlanarFKG.Admissible C'],
+  RaySpinkaPlanarFKG.BoundaryOrder C C' →
+    ∀ (F : RaySpinkaPlanarFKG.PlanarProfile D → ℝ),
+      Monotone F →
+        (∑ x, RaySpinkaPlanarFKG.profileWeight C x * F ↑x) / ∑ x, RaySpinkaPlanarFKG.profileWeight C x ≤
+          (∑ x, RaySpinkaPlanarFKG.profileWeight C' x * F ↑x) / ∑ x, RaySpinkaPlanarFKG.profileWeight C' x
+'SquareIce.RaySpinkaPlanarFKG.absoluteHom_cbc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedHom_weighted_fkg : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst : RaySpinkaPlanarFKG.Admissible C]
+  (F G : RaySpinkaPlanarFKG.SignedHom C → ℝ),
+  Monotone F → Monotone G → (∑ h, F h) * ∑ h, G h ≤ ↑(Fintype.card (RaySpinkaPlanarFKG.SignedHom C)) * ∑ h, F h * G h
+'SquareIce.RaySpinkaPlanarFKG.signedHom_weighted_fkg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedHom_fkg : ∀ {D : Set InfiniteVolume.Lattice} (C : RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst : RaySpinkaPlanarFKG.Admissible C] (F G : RaySpinkaPlanarFKG.SignedHom C → ℝ),
+  Monotone F →
+    Monotone G →
+      (∑ h, F h) / ↑(Fintype.card (RaySpinkaPlanarFKG.SignedHom C)) *
+          ((∑ h, G h) / ↑(Fintype.card (RaySpinkaPlanarFKG.SignedHom C))) ≤
+        (∑ h, F h * G h) / ↑(Fintype.card (RaySpinkaPlanarFKG.SignedHom C))
+'SquareIce.RaySpinkaPlanarFKG.signedHom_fkg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHom_weighted_fkg : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  (F G : RaySpinkaPlanarFKG.AbsoluteHom C → ℝ),
+  Monotone F →
+    Monotone G →
+      (∑ x, RaySpinkaPlanarFKG.profileWeight C x * F x) * ∑ x, RaySpinkaPlanarFKG.profileWeight C x * G x ≤
+        (∑ x, RaySpinkaPlanarFKG.profileWeight C x) * ∑ x, RaySpinkaPlanarFKG.profileWeight C x * (F x * G x)
+'SquareIce.RaySpinkaPlanarFKG.absoluteHom_weighted_fkg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHom_fkg : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  (F G : RaySpinkaPlanarFKG.AbsoluteHom C → ℝ),
+  Monotone F →
+    Monotone G →
+      ((∑ x, RaySpinkaPlanarFKG.profileWeight C x * F x) / ∑ x, RaySpinkaPlanarFKG.profileWeight C x) *
+          ((∑ x, RaySpinkaPlanarFKG.profileWeight C x * G x) / ∑ x, RaySpinkaPlanarFKG.profileWeight C x) ≤
+        (∑ x, RaySpinkaPlanarFKG.profileWeight C x * (F x * G x)) / ∑ x, RaySpinkaPlanarFKG.profileWeight C x
+'SquareIce.RaySpinkaPlanarFKG.absoluteHom_fkg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.componentSign : {D : Set InfiniteVolume.Lattice} →
+  {x : RaySpinkaPlanarFKG.PlanarProfile D} →
+    (RaySpinkaPlanarFKG.PositiveComponent x → Bool) → RaySpinkaPlanarFKG.PositiveComponent x → ℤ
+'SquareIce.RaySpinkaPlanarFKG.componentSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.abs_componentSign : ∀ {D : Set InfiniteVolume.Lattice} {x : RaySpinkaPlanarFKG.PlanarProfile D}
+  (σ : RaySpinkaPlanarFKG.PositiveComponent x → Bool) (c : RaySpinkaPlanarFKG.PositiveComponent x),
+  |RaySpinkaPlanarFKG.componentSign σ c| = 1
+'SquareIce.RaySpinkaPlanarFKG.abs_componentSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.abs_signed_sub_of_abs_sub_eq_one : ∀ {a b sa sb : ℤ},
+  0 ≤ a →
+    0 ≤ b →
+      |sa| = 1 →
+        |sb| = 1 →
+          (0 < a → 0 < b → sa = sb) → |a - b| = 1 → |(if 0 < a then sa * a else 0) - if 0 < b then sb * b else 0| = 1
+'SquareIce.RaySpinkaPlanarFKG.abs_signed_sub_of_abs_sub_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.signedPlanarHeight : {D : Set InfiniteVolume.Lattice} →
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) →
+    (RaySpinkaPlanarFKG.PositiveComponent x → Bool) → RaySpinkaPlanarFKG.PlanarHeight D
+'SquareIce.RaySpinkaPlanarFKG.signedPlanarHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarProfileOfHeight_signedPlanarHeight : ∀ {D : Set InfiniteVolume.Lattice}
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) (σ : RaySpinkaPlanarFKG.PositiveComponent x → Bool),
+  RaySpinkaPlanarFKG.planarProfileOfHeight (RaySpinkaPlanarFKG.signedPlanarHeight x σ) = x
+'SquareIce.RaySpinkaPlanarFKG.planarProfileOfHeight_signedPlanarHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.AbsoluteHeightFiber : {D : Set InfiniteVolume.Lattice} → RaySpinkaPlanarFKG.PlanarProfile D → Type
+'SquareIce.RaySpinkaPlanarFKG.AbsoluteHeightFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.fiberOfSign : {D : Set InfiniteVolume.Lattice} →
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) →
+    (RaySpinkaPlanarFKG.PositiveComponent x → Bool) → RaySpinkaPlanarFKG.AbsoluteHeightFiber x
+'SquareIce.RaySpinkaPlanarFKG.fiberOfSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.fiber_abs_at : ∀ {D : Set InfiniteVolume.Lattice} {x : RaySpinkaPlanarFKG.PlanarProfile D}
+  (h : RaySpinkaPlanarFKG.AbsoluteHeightFiber x) (v : ↑D), |↑↑h v| = ↑x v
+'SquareIce.RaySpinkaPlanarFKG.fiber_abs_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.fiber_positive_iff_of_adj : ∀ {D : Set InfiniteVolume.Lattice}
+  {x : RaySpinkaPlanarFKG.PlanarProfile D} (h : RaySpinkaPlanarFKG.AbsoluteHeightFiber x)
+  {u v : ↑(RaySpinkaPlanarFKG.positiveSupport x)},
+  (RaySpinkaPlanarFKG.positiveSupportGraph x).Adj u v → (0 < ↑↑h ↑u ↔ 0 < ↑↑h ↑v)
+'SquareIce.RaySpinkaPlanarFKG.fiber_positive_iff_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.fiber_positive_iff_of_reachable : ∀ {D : Set InfiniteVolume.Lattice}
+  {x : RaySpinkaPlanarFKG.PlanarProfile D} (h : RaySpinkaPlanarFKG.AbsoluteHeightFiber x)
+  {u v : ↑(RaySpinkaPlanarFKG.positiveSupport x)},
+  (RaySpinkaPlanarFKG.positiveSupportGraph x).Reachable u v → (0 < ↑↑h ↑u ↔ 0 < ↑↑h ↑v)
+'SquareIce.RaySpinkaPlanarFKG.fiber_positive_iff_of_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.fiberSign : {D : Set InfiniteVolume.Lattice} →
+  {x : RaySpinkaPlanarFKG.PlanarProfile D} →
+    RaySpinkaPlanarFKG.AbsoluteHeightFiber x → RaySpinkaPlanarFKG.PositiveComponent x → Bool
+'SquareIce.RaySpinkaPlanarFKG.fiberSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.fiberSign_mk : ∀ {D : Set InfiniteVolume.Lattice} {x : RaySpinkaPlanarFKG.PlanarProfile D}
+  (h : RaySpinkaPlanarFKG.AbsoluteHeightFiber x) (u : ↑(RaySpinkaPlanarFKG.positiveSupport x)),
+  RaySpinkaPlanarFKG.fiberSign h ((RaySpinkaPlanarFKG.positiveSupportGraph x).connectedComponentMk u) =
+    decide (0 < ↑↑h ↑u)
+'SquareIce.RaySpinkaPlanarFKG.fiberSign_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedPlanarHeight_at_positive : ∀ {D : Set InfiniteVolume.Lattice}
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) (σ : RaySpinkaPlanarFKG.PositiveComponent x → Bool)
+  (u : ↑(RaySpinkaPlanarFKG.positiveSupport x)),
+  ↑(RaySpinkaPlanarFKG.signedPlanarHeight x σ) ↑u =
+    RaySpinkaPlanarFKG.componentSign σ ((RaySpinkaPlanarFKG.positiveSupportGraph x).connectedComponentMk u) * ↑x ↑u
+'SquareIce.RaySpinkaPlanarFKG.signedPlanarHeight_at_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.fiberSign_fiberOfSign : ∀ {D : Set InfiniteVolume.Lattice} (x : RaySpinkaPlanarFKG.PlanarProfile D)
+  (σ : RaySpinkaPlanarFKG.PositiveComponent x → Bool),
+  RaySpinkaPlanarFKG.fiberSign (RaySpinkaPlanarFKG.fiberOfSign x σ) = σ
+'SquareIce.RaySpinkaPlanarFKG.fiberSign_fiberOfSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedPlanarHeight_fiberSign : ∀ {D : Set InfiniteVolume.Lattice}
+  {x : RaySpinkaPlanarFKG.PlanarProfile D} (h : RaySpinkaPlanarFKG.AbsoluteHeightFiber x),
+  RaySpinkaPlanarFKG.signedPlanarHeight x (RaySpinkaPlanarFKG.fiberSign h) = ↑h
+'SquareIce.RaySpinkaPlanarFKG.signedPlanarHeight_fiberSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHeightFiberEquiv : {D : Set InfiniteVolume.Lattice} →
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) →
+    RaySpinkaPlanarFKG.AbsoluteHeightFiber x ≃ (RaySpinkaPlanarFKG.PositiveComponent x → Bool)
+'SquareIce.RaySpinkaPlanarFKG.absoluteHeightFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.positiveComponentFinite : ∀ {D : Set InfiniteVolume.Lattice} [Fintype ↑D]
+  (x : RaySpinkaPlanarFKG.PlanarProfile D), Finite (RaySpinkaPlanarFKG.PositiveComponent x)
+'SquareIce.RaySpinkaPlanarFKG.positiveComponentFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHeightFiberFintype : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] → (x : RaySpinkaPlanarFKG.PlanarProfile D) → Fintype (RaySpinkaPlanarFKG.AbsoluteHeightFiber x)
+'SquareIce.RaySpinkaPlanarFKG.absoluteHeightFiberFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.card_absoluteHeightFiber : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (x : RaySpinkaPlanarFKG.PlanarProfile D),
+  Fintype.card (RaySpinkaPlanarFKG.AbsoluteHeightFiber x) = 2 ^ Fintype.card (RaySpinkaPlanarFKG.PositiveComponent x)
+'SquareIce.RaySpinkaPlanarFKG.card_absoluteHeightFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.sum_absoluteHeightFiber : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) (F : RaySpinkaPlanarFKG.PlanarHeight D → ℝ),
+  ∑ h, F ↑h = ∑ σ, F (RaySpinkaPlanarFKG.signedPlanarHeight x σ)
+'SquareIce.RaySpinkaPlanarFKG.sum_absoluteHeightFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.extendBoundarySign : {D : Set InfiniteVolume.Lattice} →
+  {x : RaySpinkaPlanarFKG.PlanarProfile D} →
+    {B : Set ↑D} → (RaySpinkaPlanarFKG.FreeComponent x B → Bool) → RaySpinkaPlanarFKG.PositiveComponent x → Bool
+'SquareIce.RaySpinkaPlanarFKG.extendBoundarySign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.extendBoundarySign_of_touches : ∀ {D : Set InfiniteVolume.Lattice}
+  {x : RaySpinkaPlanarFKG.PlanarProfile D} {B : Set ↑D} (τ : RaySpinkaPlanarFKG.FreeComponent x B → Bool)
+  {c : RaySpinkaPlanarFKG.PositiveComponent x},
+  RaySpinkaPlanarFKG.ComponentTouches x B c → RaySpinkaPlanarFKG.extendBoundarySign τ c = true
+'SquareIce.RaySpinkaPlanarFKG.extendBoundarySign_of_touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.extendBoundarySign_of_free : ∀ {D : Set InfiniteVolume.Lattice}
+  {x : RaySpinkaPlanarFKG.PlanarProfile D} {B : Set ↑D} (τ : RaySpinkaPlanarFKG.FreeComponent x B → Bool)
+  (c : RaySpinkaPlanarFKG.FreeComponent x B), RaySpinkaPlanarFKG.extendBoundarySign τ ↑c = τ c
+'SquareIce.RaySpinkaPlanarFKG.extendBoundarySign_of_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.BoundaryHeightFiber : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarProfile D → Set ↑D → Type
+'SquareIce.RaySpinkaPlanarFKG.BoundaryHeightFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.boundarySign : {D : Set InfiniteVolume.Lattice} →
+  {x : RaySpinkaPlanarFKG.PlanarProfile D} →
+    {B : Set ↑D} → RaySpinkaPlanarFKG.BoundaryHeightFiber x B → RaySpinkaPlanarFKG.FreeComponent x B → Bool
+'SquareIce.RaySpinkaPlanarFKG.boundarySign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.fiberSign_eq_true_of_touches : ∀ {D : Set InfiniteVolume.Lattice}
+  {x : RaySpinkaPlanarFKG.PlanarProfile D} {B : Set ↑D} (h : RaySpinkaPlanarFKG.BoundaryHeightFiber x B)
+  {c : RaySpinkaPlanarFKG.PositiveComponent x},
+  RaySpinkaPlanarFKG.ComponentTouches x B c → RaySpinkaPlanarFKG.fiberSign (↑h) c = true
+'SquareIce.RaySpinkaPlanarFKG.fiberSign_eq_true_of_touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.boundaryFiberOfSign : {D : Set InfiniteVolume.Lattice} →
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) →
+    (B : Set ↑D) →
+      (∀ v ∈ B, 0 < ↑x v) → (RaySpinkaPlanarFKG.FreeComponent x B → Bool) → RaySpinkaPlanarFKG.BoundaryHeightFiber x B
+'SquareIce.RaySpinkaPlanarFKG.boundaryFiberOfSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.boundaryHeightFiberEquiv : {D : Set InfiniteVolume.Lattice} →
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) →
+    (B : Set ↑D) →
+      (∀ v ∈ B, 0 < ↑x v) → RaySpinkaPlanarFKG.BoundaryHeightFiber x B ≃ (RaySpinkaPlanarFKG.FreeComponent x B → Bool)
+'SquareIce.RaySpinkaPlanarFKG.boundaryHeightFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.boundaryHeightFiberFintype : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (x : RaySpinkaPlanarFKG.PlanarProfile D) → (B : Set ↑D) → Fintype (RaySpinkaPlanarFKG.BoundaryHeightFiber x B)
+'SquareIce.RaySpinkaPlanarFKG.boundaryHeightFiberFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.card_boundaryHeightFiber : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) (B : Set ↑D),
+  (∀ v ∈ B, 0 < ↑x v) →
+    Fintype.card (RaySpinkaPlanarFKG.BoundaryHeightFiber x B) = 2 ^ Fintype.card (RaySpinkaPlanarFKG.FreeComponent x B)
+'SquareIce.RaySpinkaPlanarFKG.card_boundaryHeightFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHom_Bpos_pos : ∀ {D : Set InfiniteVolume.Lattice}
+  {C : RaySpinkaPlanarFKG.PlanarBoundaryData D} (x : RaySpinkaPlanarFKG.AbsoluteHom C), ∀ v ∈ C.Bpos, 0 < ↑↑x v
+'SquareIce.RaySpinkaPlanarFKG.absoluteHom_Bpos_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.adaptedFiberEquiv : {D : Set InfiniteVolume.Lattice} →
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+    (x : RaySpinkaPlanarFKG.AbsoluteHom C) →
+      { h // RaySpinkaPlanarFKG.absoluteOfSignedHom C h = x } ≃ RaySpinkaPlanarFKG.BoundaryHeightFiber (↑x) C.Bpos
+'SquareIce.RaySpinkaPlanarFKG.adaptedFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.signedHomEquivSigma : {D : Set InfiniteVolume.Lattice} →
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+    RaySpinkaPlanarFKG.SignedHom C ≃
+      (x : RaySpinkaPlanarFKG.AbsoluteHom C) × RaySpinkaPlanarFKG.BoundaryHeightFiber (↑x) C.Bpos
+'SquareIce.RaySpinkaPlanarFKG.signedHomEquivSigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.card_adapted_signed_fiber : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  (x : RaySpinkaPlanarFKG.AbsoluteHom C),
+  Fintype.card { h // RaySpinkaPlanarFKG.absoluteOfSignedHom C h = x } =
+    2 ^ Fintype.card (RaySpinkaPlanarFKG.FreeComponent (↑x) C.Bpos)
+'SquareIce.RaySpinkaPlanarFKG.card_adapted_signed_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.card_signedHom : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C],
+  Fintype.card (RaySpinkaPlanarFKG.SignedHom C) = ∑ x, 2 ^ Fintype.card (RaySpinkaPlanarFKG.FreeComponent (↑x) C.Bpos)
+'SquareIce.RaySpinkaPlanarFKG.card_signedHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.sum_signedHom_absolute : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  (F : RaySpinkaPlanarFKG.PlanarProfile D → ℝ),
+  ∑ h, F ↑(RaySpinkaPlanarFKG.absoluteOfSignedHom C h) = ∑ x, RaySpinkaPlanarFKG.profileWeight C x * F ↑x
+'SquareIce.RaySpinkaPlanarFKG.sum_signedHom_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.card_signedHom_cast : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C],
+  ↑(Fintype.card (RaySpinkaPlanarFKG.SignedHom C)) = ∑ x, RaySpinkaPlanarFKG.profileWeight C x
+'SquareIce.RaySpinkaPlanarFKG.card_signedHom_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.CrossProfiles : {D : Set InfiniteVolume.Lattice} →
+  RaySpinkaPlanarFKG.PlanarBoundaryData D → RaySpinkaPlanarFKG.PlanarBoundaryData D → Type
+'SquareIce.RaySpinkaPlanarFKG.CrossProfiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.crossProfilesFinite : ∀ {D : Set InfiniteVolume.Lattice}
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [Finite (RaySpinkaPlanarFKG.AbsoluteHom C)]
+  [Finite (RaySpinkaPlanarFKG.AbsoluteHom C')], Finite (RaySpinkaPlanarFKG.CrossProfiles C C')
+'SquareIce.RaySpinkaPlanarFKG.crossProfilesFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.crossProfilesFintype : {D : Set InfiniteVolume.Lattice} →
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+    [Finite (RaySpinkaPlanarFKG.AbsoluteHom C)] →
+      [Finite (RaySpinkaPlanarFKG.AbsoluteHom C')] → Fintype (RaySpinkaPlanarFKG.CrossProfiles C C')
+'SquareIce.RaySpinkaPlanarFKG.crossProfilesFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.crossLeftLaw : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [inst : Finite (RaySpinkaPlanarFKG.AbsoluteHom C)] →
+        [inst_1 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C')] →
+          TorusLimit.SupportedFiniteLaw (RaySpinkaPlanarFKG.CrossProfiles C C')
+'SquareIce.RaySpinkaPlanarFKG.crossLeftLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.crossRightLaw : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [inst : Finite (RaySpinkaPlanarFKG.AbsoluteHom C)] →
+        [inst_1 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C')] →
+          TorusLimit.SupportedFiniteLaw (RaySpinkaPlanarFKG.CrossProfiles C C')
+'SquareIce.RaySpinkaPlanarFKG.crossRightLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.SameOutside : {D : Set InfiniteVolume.Lattice} →
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D} →
+    ↑D → RaySpinkaPlanarFKG.CrossProfiles C C' → RaySpinkaPlanarFKG.CrossProfiles C C' → Prop
+'SquareIce.RaySpinkaPlanarFKG.SameOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.SameOutside.refl : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D} (v : ↑D) (x : RaySpinkaPlanarFKG.CrossProfiles C C'),
+  RaySpinkaPlanarFKG.SameOutside v x x
+'SquareIce.RaySpinkaPlanarFKG.SameOutside.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.SameOutside.symm : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D} {v : ↑D} {x y : RaySpinkaPlanarFKG.CrossProfiles C C'},
+  RaySpinkaPlanarFKG.SameOutside v x y → RaySpinkaPlanarFKG.SameOutside v y x
+'SquareIce.RaySpinkaPlanarFKG.SameOutside.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.SameOutside.trans : ∀ {D : Set InfiniteVolume.Lattice}
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D} {v : ↑D} {x y z : RaySpinkaPlanarFKG.CrossProfiles C C'},
+  RaySpinkaPlanarFKG.SameOutside v x y → RaySpinkaPlanarFKG.SameOutside v y z → RaySpinkaPlanarFKG.SameOutside v x z
+'SquareIce.RaySpinkaPlanarFKG.SameOutside.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.crossCentre : {D : Set InfiniteVolume.Lattice} →
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D} → ↑D → RaySpinkaPlanarFKG.CrossProfiles C C' → ℤ
+'SquareIce.RaySpinkaPlanarFKG.crossCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarAbsoluteLocalOrderedCoupling : {D : Set InfiniteVolume.Lattice} →
+  [inst : Fintype ↑D] →
+    (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [inst_1 : RaySpinkaPlanarFKG.Admissible C] →
+        [inst_2 : RaySpinkaPlanarFKG.Admissible C'] →
+          RaySpinkaPlanarFKG.BoundaryOrder C C' →
+            (v : ↑D) →
+              (s t : RaySpinkaPlanarFKG.CrossProfiles C C') →
+                RaySpinkaPlanarFKG.AbsoluteCondition C ↑s →
+                  RaySpinkaPlanarFKG.AbsoluteCondition C' ↑t →
+                    s ≤ t →
+                      TorusLimit.LocalOrderedFiberCoupling (RaySpinkaPlanarFKG.crossLeftLaw C C').weight
+                        (RaySpinkaPlanarFKG.crossRightLaw C C').weight (RaySpinkaPlanarFKG.SameOutside v)
+                        (RaySpinkaPlanarFKG.SameOutside v) s t
+'SquareIce.RaySpinkaPlanarFKG.planarAbsoluteLocalOrderedCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.ProfileSameOutside : {D : Set InfiniteVolume.Lattice} →
+  ↑D → RaySpinkaPlanarFKG.PlanarProfile D → RaySpinkaPlanarFKG.PlanarProfile D → Prop
+'SquareIce.RaySpinkaPlanarFKG.ProfileSameOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.ProfileSameOutside.refl : ∀ {D : Set InfiniteVolume.Lattice} (v : ↑D)
+  (x : RaySpinkaPlanarFKG.PlanarProfile D), RaySpinkaPlanarFKG.ProfileSameOutside v x x
+'SquareIce.RaySpinkaPlanarFKG.ProfileSameOutside.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.ProfileSameOutside.symm : ∀ {D : Set InfiniteVolume.Lattice} {v : ↑D}
+  {x y : RaySpinkaPlanarFKG.PlanarProfile D},
+  RaySpinkaPlanarFKG.ProfileSameOutside v x y → RaySpinkaPlanarFKG.ProfileSameOutside v y x
+'SquareIce.RaySpinkaPlanarFKG.ProfileSameOutside.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.setPlanarCentre : {D : Set InfiniteVolume.Lattice} →
+  (x : RaySpinkaPlanarFKG.PlanarProfile D) →
+    (v : ↑D) →
+      (zval : ℤ) →
+        (∀ (w : ↑D), (RaySpinkaPlanarFKG.planarGraph D).Adj w v → |zval - ↑x w| = 1) →
+          0 ≤ zval → (RaySpinka.EvenVertex ↑v → Even zval) → RaySpinkaPlanarFKG.PlanarProfile D
+'SquareIce.RaySpinkaPlanarFKG.setPlanarCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.setPlanarCentre_self : ∀ {D : Set InfiniteVolume.Lattice} (x : RaySpinkaPlanarFKG.PlanarProfile D)
+  (v : ↑D) (zval : ℤ) (hz : ∀ (w : ↑D), (RaySpinkaPlanarFKG.planarGraph D).Adj w v → |zval - ↑x w| = 1)
+  (hznonneg : 0 ≤ zval) (hzeven : RaySpinka.EvenVertex ↑v → Even zval),
+  ↑(RaySpinkaPlanarFKG.setPlanarCentre x v zval hz hznonneg hzeven) v = zval
+'SquareIce.RaySpinkaPlanarFKG.setPlanarCentre_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.setPlanarCentre_off : ∀ {D : Set InfiniteVolume.Lattice} (x : RaySpinkaPlanarFKG.PlanarProfile D)
+  (v : ↑D) (zval : ℤ) (hz : ∀ (w : ↑D), (RaySpinkaPlanarFKG.planarGraph D).Adj w v → |zval - ↑x w| = 1)
+  (hznonneg : 0 ≤ zval) (hzeven : RaySpinka.EvenVertex ↑v → Even zval) {u : ↑D},
+  u ≠ v → ↑(RaySpinkaPlanarFKG.setPlanarCentre x v zval hz hznonneg hzeven) u = ↑x u
+'SquareIce.RaySpinkaPlanarFKG.setPlanarCentre_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteCondition_of_between : ∀ {D : Set InfiniteVolume.Lattice}
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) {lower upper mid : RaySpinkaPlanarFKG.PlanarProfile D},
+  RaySpinkaPlanarFKG.AbsoluteCondition C lower →
+    RaySpinkaPlanarFKG.AbsoluteCondition C upper →
+      (∀ (v : ↑D), ↑lower v ≤ ↑mid v) → (∀ (v : ↑D), ↑mid v ≤ ↑upper v) → RaySpinkaPlanarFKG.AbsoluteCondition C mid
+'SquareIce.RaySpinkaPlanarFKG.absoluteCondition_of_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarProfileGap : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] → RaySpinkaPlanarFKG.PlanarProfile D → RaySpinkaPlanarFKG.PlanarProfile D → ℕ
+'SquareIce.RaySpinkaPlanarFKG.planarProfileGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHom_ext_of_values : ∀ {D : Set InfiniteVolume.Lattice}
+  {C : RaySpinkaPlanarFKG.PlanarBoundaryData D} {x y : RaySpinkaPlanarFKG.AbsoluteHom C},
+  (∀ (v : ↑D), ↑↑x v = ↑↑y v) → x = y
+'SquareIce.RaySpinkaPlanarFKG.absoluteHom_ext_of_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absolute_updatePath_reverse : ∀ {D : Set InfiniteVolume.Lattice}
+  {C : RaySpinkaPlanarFKG.PlanarBoundaryData D} {x y : RaySpinkaPlanarFKG.AbsoluteHom C},
+  Relation.ReflTransGen
+      (TorusLimit.PositiveFiniteLaw.UpdateEdge fun v a b => RaySpinkaPlanarFKG.ProfileSameOutside v ↑a ↑b) x y →
+    Relation.ReflTransGen
+      (TorusLimit.PositiveFiniteLaw.UpdateEdge fun v a b => RaySpinkaPlanarFKG.ProfileSameOutside v ↑a ↑b) y x
+'SquareIce.RaySpinkaPlanarFKG.absolute_updatePath_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHom_updatePath_to_lower : ∀ {D : Set InfiniteVolume.Lattice} [Fintype ↑D]
+  {C : RaySpinkaPlanarFKG.PlanarBoundaryData D} (x y : RaySpinkaPlanarFKG.AbsoluteHom C),
+  (∀ (v : ↑D), ↑↑y v ≤ ↑↑x v) →
+    Relation.ReflTransGen
+      (TorusLimit.PositiveFiniteLaw.UpdateEdge fun v a b => RaySpinkaPlanarFKG.ProfileSameOutside v ↑a ↑b) x y
+'SquareIce.RaySpinkaPlanarFKG.absoluteHom_updatePath_to_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHom_updateConnected : ∀ {D : Set InfiniteVolume.Lattice} [Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D),
+  TorusLimit.PositiveFiniteLaw.UpdateConnected fun v a b => RaySpinkaPlanarFKG.ProfileSameOutside v ↑a ↑b
+'SquareIce.RaySpinkaPlanarFKG.absoluteHom_updateConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHomToCrossLeft : {D : Set InfiniteVolume.Lattice} →
+  [inst : Fintype ↑D] →
+    (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [inst_1 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C)] →
+        [inst_2 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C')] →
+          RaySpinkaPlanarFKG.AbsoluteHom C → (RaySpinkaPlanarFKG.crossLeftLaw C C').State
+'SquareIce.RaySpinkaPlanarFKG.absoluteHomToCrossLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHomToCrossRight : {D : Set InfiniteVolume.Lattice} →
+  [inst : Fintype ↑D] →
+    (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [inst_1 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C)] →
+        [inst_2 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C')] →
+          RaySpinkaPlanarFKG.AbsoluteHom C' → (RaySpinkaPlanarFKG.crossRightLaw C C').State
+'SquareIce.RaySpinkaPlanarFKG.absoluteHomToCrossRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHom_updatePath_map_left : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C)]
+  [inst_2 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C')] {x y : RaySpinkaPlanarFKG.AbsoluteHom C},
+  Relation.ReflTransGen
+      (TorusLimit.PositiveFiniteLaw.UpdateEdge fun v a b => RaySpinkaPlanarFKG.ProfileSameOutside v ↑a ↑b) x y →
+    Relation.ReflTransGen (TorusLimit.PositiveFiniteLaw.UpdateEdge fun v a b => RaySpinkaPlanarFKG.SameOutside v ↑a ↑b)
+      (RaySpinkaPlanarFKG.absoluteHomToCrossLeft C C' x) (RaySpinkaPlanarFKG.absoluteHomToCrossLeft C C' y)
+'SquareIce.RaySpinkaPlanarFKG.absoluteHom_updatePath_map_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHom_updatePath_map_right : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C)]
+  [inst_2 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C')] {x y : RaySpinkaPlanarFKG.AbsoluteHom C'},
+  Relation.ReflTransGen
+      (TorusLimit.PositiveFiniteLaw.UpdateEdge fun v a b => RaySpinkaPlanarFKG.ProfileSameOutside v ↑a ↑b) x y →
+    Relation.ReflTransGen (TorusLimit.PositiveFiniteLaw.UpdateEdge fun v a b => RaySpinkaPlanarFKG.SameOutside v ↑a ↑b)
+      (RaySpinkaPlanarFKG.absoluteHomToCrossRight C C' x) (RaySpinkaPlanarFKG.absoluteHomToCrossRight C C' y)
+'SquareIce.RaySpinkaPlanarFKG.absoluteHom_updatePath_map_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.crossLeft_updateConnected : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C)]
+  [inst_2 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C')],
+  TorusLimit.PositiveFiniteLaw.UpdateConnected fun v a b => RaySpinkaPlanarFKG.SameOutside v ↑a ↑b
+'SquareIce.RaySpinkaPlanarFKG.crossLeft_updateConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.crossRight_updateConnected : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C)]
+  [inst_2 : Finite (RaySpinkaPlanarFKG.AbsoluteHom C')],
+  TorusLimit.PositiveFiniteLaw.UpdateConnected fun v a b => RaySpinkaPlanarFKG.SameOutside v ↑a ↑b
+'SquareIce.RaySpinkaPlanarFKG.crossRight_updateConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHomMinimum : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) → [RaySpinkaPlanarFKG.Admissible C] → RaySpinkaPlanarFKG.AbsoluteHom C
+'SquareIce.RaySpinkaPlanarFKG.absoluteHomMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHomMaximum : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) → [RaySpinkaPlanarFKG.Admissible C] → RaySpinkaPlanarFKG.AbsoluteHom C
+'SquareIce.RaySpinkaPlanarFKG.absoluteHomMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHomMinimum_le : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  (x : RaySpinkaPlanarFKG.AbsoluteHom C), RaySpinkaPlanarFKG.absoluteHomMinimum C ≤ x
+'SquareIce.RaySpinkaPlanarFKG.absoluteHomMinimum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHom_le_maximum : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  (x : RaySpinkaPlanarFKG.AbsoluteHom C), x ≤ RaySpinkaPlanarFKG.absoluteHomMaximum C
+'SquareIce.RaySpinkaPlanarFKG.absoluteHom_le_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.absoluteHomMinimum_le_maximum : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  {C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D} [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : RaySpinkaPlanarFKG.Admissible C'],
+  RaySpinkaPlanarFKG.BoundaryOrder C C' →
+    ↑(RaySpinkaPlanarFKG.absoluteHomMinimum C) ≤ ↑(RaySpinkaPlanarFKG.absoluteHomMaximum C')
+'SquareIce.RaySpinkaPlanarFKG.absoluteHomMinimum_le_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.crossLeft_pointMass_tendsto : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  [inst_1 : Nonempty ↑D] (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_2 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_3 : RaySpinkaPlanarFKG.Admissible C'] (x : (RaySpinkaPlanarFKG.crossLeftLaw C C').State)
+  (z : RaySpinkaPlanarFKG.CrossProfiles C C'),
+  Filter.Tendsto
+    (fun n =>
+      TorusLimit.PositiveFiniteLaw.iterateUpdates (RaySpinkaPlanarFKG.crossLeftLaw C C').weight
+        (fun v => RaySpinkaPlanarFKG.SameOutside v) (TorusLimit.PositiveFiniteLaw.finiteRoundRobin ↑D)
+        (TorusLimit.PositiveFiniteLaw.pointMass ↑x) n z)
+    Filter.atTop
+    (nhds ((RaySpinkaPlanarFKG.crossLeftLaw C C').weight z / ∑ w, (RaySpinkaPlanarFKG.crossLeftLaw C C').weight w))
+'SquareIce.RaySpinkaPlanarFKG.crossLeft_pointMass_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.crossRight_pointMass_tendsto : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  [inst_1 : Nonempty ↑D] (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_2 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_3 : RaySpinkaPlanarFKG.Admissible C'] (x : (RaySpinkaPlanarFKG.crossRightLaw C C').State)
+  (z : RaySpinkaPlanarFKG.CrossProfiles C C'),
+  Filter.Tendsto
+    (fun n =>
+      TorusLimit.PositiveFiniteLaw.iterateUpdates (RaySpinkaPlanarFKG.crossRightLaw C C').weight
+        (fun v => RaySpinkaPlanarFKG.SameOutside v) (TorusLimit.PositiveFiniteLaw.finiteRoundRobin ↑D)
+        (TorusLimit.PositiveFiniteLaw.pointMass ↑x) n z)
+    Filter.atTop
+    (nhds ((RaySpinkaPlanarFKG.crossRightLaw C C').weight z / ∑ w, (RaySpinkaPlanarFKG.crossRightLaw C C').weight w))
+'SquareIce.RaySpinkaPlanarFKG.crossRight_pointMass_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.crossLeftNonempty : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : RaySpinkaPlanarFKG.Admissible C'], Nonempty (RaySpinkaPlanarFKG.crossLeftLaw C C').State
+'SquareIce.RaySpinkaPlanarFKG.crossLeftNonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.crossRightNonempty : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : RaySpinkaPlanarFKG.Admissible C'], Nonempty (RaySpinkaPlanarFKG.crossRightLaw C C').State
+'SquareIce.RaySpinkaPlanarFKG.crossRightNonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.nonempty_planarAbsoluteNormalizedOrderedCoupling : ∀ {D : Set InfiniteVolume.Lattice}
+  [inst : Fintype ↑D] [Nonempty ↑D] (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D)
+  [inst_2 : RaySpinkaPlanarFKG.Admissible C] [inst_3 : RaySpinkaPlanarFKG.Admissible C'],
+  RaySpinkaPlanarFKG.BoundaryOrder C C' →
+    Nonempty
+      (TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling (RaySpinkaPlanarFKG.crossLeftLaw C C')
+        (RaySpinkaPlanarFKG.crossRightLaw C C'))
+'SquareIce.RaySpinkaPlanarFKG.nonempty_planarAbsoluteNormalizedOrderedCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedCoupling : {D : Set InfiniteVolume.Lattice} →
+  [inst : Fintype ↑D] →
+    [Nonempty ↑D] →
+      (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+        [inst_2 : RaySpinkaPlanarFKG.Admissible C] →
+          [inst_3 : RaySpinkaPlanarFKG.Admissible C'] →
+            RaySpinkaPlanarFKG.BoundaryOrder C C' →
+              TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling (RaySpinkaPlanarFKG.crossLeftLaw C C')
+                (RaySpinkaPlanarFKG.crossRightLaw C C')
+'SquareIce.RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedPMF : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    [Nonempty ↑D] →
+      (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+        [RaySpinkaPlanarFKG.Admissible C] →
+          [RaySpinkaPlanarFKG.Admissible C'] →
+            RaySpinkaPlanarFKG.BoundaryOrder C C' →
+              PMF (RaySpinkaPlanarFKG.CrossProfiles C C' × RaySpinkaPlanarFKG.CrossProfiles C C')
+'SquareIce.RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedPMF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedPMF_map_fst : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  [inst_1 : Nonempty ↑D] (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_2 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_3 : RaySpinkaPlanarFKG.Admissible C'] (hCC' : RaySpinkaPlanarFKG.BoundaryOrder C C'),
+  PMF.map Prod.fst (RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedPMF C C' hCC') =
+    TorusLimit.RaySpinkaM2.normalizedSupportedPMF (RaySpinkaPlanarFKG.crossLeftLaw C C')
+'SquareIce.RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedPMF_map_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedPMF_map_snd : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  [inst_1 : Nonempty ↑D] (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_2 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_3 : RaySpinkaPlanarFKG.Admissible C'] (hCC' : RaySpinkaPlanarFKG.BoundaryOrder C C'),
+  PMF.map Prod.snd (RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedPMF C C' hCC') =
+    TorusLimit.RaySpinkaM2.normalizedSupportedPMF (RaySpinkaPlanarFKG.crossRightLaw C C')
+'SquareIce.RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedPMF_map_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedPMF_ordered : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  [inst_1 : Nonempty ↑D] (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_2 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_3 : RaySpinkaPlanarFKG.Admissible C'] (hCC' : RaySpinkaPlanarFKG.BoundaryOrder C C')
+  {p : RaySpinkaPlanarFKG.CrossProfiles C C' × RaySpinkaPlanarFKG.CrossProfiles C C'},
+  p ∈ (RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedPMF C C' hCC').support → p.1 ≤ p.2
+'SquareIce.RaySpinkaPlanarFKG.planarAbsoluteNormalizedOrderedPMF_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.empty_planarAbsoluteNormalizedOrderedCoupling : {D : Set InfiniteVolume.Lattice} →
+  [inst : Fintype ↑D] →
+    [IsEmpty ↑D] →
+      (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+        [inst_2 : RaySpinkaPlanarFKG.Admissible C] →
+          [inst_3 : RaySpinkaPlanarFKG.Admissible C'] →
+            TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling (RaySpinkaPlanarFKG.crossLeftLaw C C')
+              (RaySpinkaPlanarFKG.crossRightLaw C C')
+'SquareIce.RaySpinkaPlanarFKG.empty_planarAbsoluteNormalizedOrderedCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.planarAbsoluteOrderedCoupling : {D : Set InfiniteVolume.Lattice} →
+  [inst : Fintype ↑D] →
+    (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [inst_1 : RaySpinkaPlanarFKG.Admissible C] →
+        [inst_2 : RaySpinkaPlanarFKG.Admissible C'] →
+          RaySpinkaPlanarFKG.BoundaryOrder C C' →
+            TorusLimit.RaySpinkaM2.NormalizedOrderedCoupling (RaySpinkaPlanarFKG.crossLeftLaw C C')
+              (RaySpinkaPlanarFKG.crossRightLaw C C')
+'SquareIce.RaySpinkaPlanarFKG.planarAbsoluteOrderedCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF : {D : Set InfiniteVolume.Lattice} →
+  [Fintype ↑D] →
+    (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) →
+      [RaySpinkaPlanarFKG.Admissible C] →
+        [RaySpinkaPlanarFKG.Admissible C'] →
+          RaySpinkaPlanarFKG.BoundaryOrder C C' →
+            PMF (RaySpinkaPlanarFKG.CrossProfiles C C' × RaySpinkaPlanarFKG.CrossProfiles C C')
+'SquareIce.RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF_map_fst : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : RaySpinkaPlanarFKG.Admissible C'] (hCC' : RaySpinkaPlanarFKG.BoundaryOrder C C'),
+  PMF.map Prod.fst (RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF C C' hCC') =
+    TorusLimit.RaySpinkaM2.normalizedSupportedPMF (RaySpinkaPlanarFKG.crossLeftLaw C C')
+'SquareIce.RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF_map_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF_map_snd : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : RaySpinkaPlanarFKG.Admissible C'] (hCC' : RaySpinkaPlanarFKG.BoundaryOrder C C'),
+  PMF.map Prod.snd (RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF C C' hCC') =
+    TorusLimit.RaySpinkaM2.normalizedSupportedPMF (RaySpinkaPlanarFKG.crossRightLaw C C')
+'SquareIce.RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF_map_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF_ordered : ∀ {D : Set InfiniteVolume.Lattice} [inst : Fintype ↑D]
+  (C C' : RaySpinkaPlanarFKG.PlanarBoundaryData D) [inst_1 : RaySpinkaPlanarFKG.Admissible C]
+  [inst_2 : RaySpinkaPlanarFKG.Admissible C'] (hCC' : RaySpinkaPlanarFKG.BoundaryOrder C C')
+  {p : RaySpinkaPlanarFKG.CrossProfiles C C' × RaySpinkaPlanarFKG.CrossProfiles C C'},
+  p ∈ (RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF C C' hCC').support → p.1 ≤ p.2
+'SquareIce.RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinkaPlanarFKG.Client.oddPoint : Set InfiniteVolume.Lattice
+'SquareIce.RaySpinkaPlanarFKG.Client.oddPoint' does not depend on any axioms
+RaySpinkaPlanarFKG.Client.odd : ↑RaySpinkaPlanarFKG.Client.oddPoint
+'SquareIce.RaySpinkaPlanarFKG.Client.odd' does not depend on any axioms
+RaySpinkaPlanarFKG.Client.oddPointFintype : Fintype ↑RaySpinkaPlanarFKG.Client.oddPoint
+'SquareIce.RaySpinkaPlanarFKG.Client.oddPointFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.height : ℤ → RaySpinkaPlanarFKG.PlanarHeight RaySpinkaPlanarFKG.Client.oddPoint
+'SquareIce.RaySpinkaPlanarFKG.Client.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.source : RaySpinkaPlanarFKG.PlanarBoundaryData RaySpinkaPlanarFKG.Client.oddPoint
+'SquareIce.RaySpinkaPlanarFKG.Client.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.target : RaySpinkaPlanarFKG.PlanarBoundaryData RaySpinkaPlanarFKG.Client.oddPoint
+'SquareIce.RaySpinkaPlanarFKG.Client.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.source_le_target : RaySpinkaPlanarFKG.BoundaryOrder RaySpinkaPlanarFKG.Client.source
+  RaySpinkaPlanarFKG.Client.target
+'SquareIce.RaySpinkaPlanarFKG.Client.source_le_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.source_value_interval : ∀ (h : RaySpinkaPlanarFKG.SignedHom RaySpinkaPlanarFKG.Client.source),
+  ↑↑h RaySpinkaPlanarFKG.Client.odd ∈ RaySpinkaPlanarFKG.IntegerInterval (WithBotTop.coe (-2)) 2
+'SquareIce.RaySpinkaPlanarFKG.Client.source_value_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.target_value_eq_two : ∀ (h : RaySpinkaPlanarFKG.SignedHom RaySpinkaPlanarFKG.Client.target),
+  ↑↑h RaySpinkaPlanarFKG.Client.odd = 2
+'SquareIce.RaySpinkaPlanarFKG.Client.target_value_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.code : ℤ → Fin 5
+'SquareIce.RaySpinkaPlanarFKG.Client.code' depends on axioms: [propext]
+RaySpinkaPlanarFKG.Client.sourceAdmissible : RaySpinkaPlanarFKG.Admissible RaySpinkaPlanarFKG.Client.source
+'SquareIce.RaySpinkaPlanarFKG.Client.sourceAdmissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.targetAdmissible : RaySpinkaPlanarFKG.Admissible RaySpinkaPlanarFKG.Client.target
+'SquareIce.RaySpinkaPlanarFKG.Client.targetAdmissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.zeroProfile : RaySpinkaPlanarFKG.AbsoluteHom RaySpinkaPlanarFKG.Client.source
+'SquareIce.RaySpinkaPlanarFKG.Client.zeroProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.twoProfile : RaySpinkaPlanarFKG.AbsoluteHom RaySpinkaPlanarFKG.Client.source
+'SquareIce.RaySpinkaPlanarFKG.Client.twoProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.actual_absolute_cbc : (∑ x,
+      RaySpinkaPlanarFKG.profileWeight RaySpinkaPlanarFKG.Client.source x * ↑(↑↑x RaySpinkaPlanarFKG.Client.odd)) /
+    ∑ x, RaySpinkaPlanarFKG.profileWeight RaySpinkaPlanarFKG.Client.source x ≤
+  (∑ x, RaySpinkaPlanarFKG.profileWeight RaySpinkaPlanarFKG.Client.target x * ↑(↑↑x RaySpinkaPlanarFKG.Client.odd)) /
+    ∑ x, RaySpinkaPlanarFKG.profileWeight RaySpinkaPlanarFKG.Client.target x
+'SquareIce.RaySpinkaPlanarFKG.Client.actual_absolute_cbc' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.actual_signed_fkg : (∑ h, ↑(↑↑h RaySpinkaPlanarFKG.Client.odd)) /
+      ↑(Fintype.card (RaySpinkaPlanarFKG.SignedHom RaySpinkaPlanarFKG.Client.source)) *
+    ((∑ h, ↑(↑↑h RaySpinkaPlanarFKG.Client.odd)) /
+      ↑(Fintype.card (RaySpinkaPlanarFKG.SignedHom RaySpinkaPlanarFKG.Client.source))) ≤
+  (∑ h, ↑(↑↑h RaySpinkaPlanarFKG.Client.odd) * ↑(↑↑h RaySpinkaPlanarFKG.Client.odd)) /
+    ↑(Fintype.card (RaySpinkaPlanarFKG.SignedHom RaySpinkaPlanarFKG.Client.source))
+'SquareIce.RaySpinkaPlanarFKG.Client.actual_signed_fkg' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.actual_coupling_fst : PMF.map Prod.fst
+    (RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF RaySpinkaPlanarFKG.Client.source RaySpinkaPlanarFKG.Client.target
+      RaySpinkaPlanarFKG.Client.source_le_target) =
+  TorusLimit.RaySpinkaM2.normalizedSupportedPMF
+    (RaySpinkaPlanarFKG.crossLeftLaw RaySpinkaPlanarFKG.Client.source RaySpinkaPlanarFKG.Client.target)
+'SquareIce.RaySpinkaPlanarFKG.Client.actual_coupling_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarFKG.Client.actual_coupling_snd : PMF.map Prod.snd
+    (RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF RaySpinkaPlanarFKG.Client.source RaySpinkaPlanarFKG.Client.target
+      RaySpinkaPlanarFKG.Client.source_le_target) =
+  TorusLimit.RaySpinkaM2.normalizedSupportedPMF
+    (RaySpinkaPlanarFKG.crossRightLaw RaySpinkaPlanarFKG.Client.source RaySpinkaPlanarFKG.Client.target)
+'SquareIce.RaySpinkaPlanarFKG.Client.actual_coupling_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarFKG.Client.actual_coupling_ordered : ∀
+  {p :
+    RaySpinkaPlanarFKG.CrossProfiles RaySpinkaPlanarFKG.Client.source RaySpinkaPlanarFKG.Client.target ×
+      RaySpinkaPlanarFKG.CrossProfiles RaySpinkaPlanarFKG.Client.source RaySpinkaPlanarFKG.Client.target},
+  p ∈
+      (RaySpinkaPlanarFKG.planarAbsoluteOrderedPMF RaySpinkaPlanarFKG.Client.source RaySpinkaPlanarFKG.Client.target
+          RaySpinkaPlanarFKG.Client.source_le_target).support →
+    p.1 ≤ p.2
+'SquareIce.RaySpinkaPlanarFKG.Client.actual_coupling_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
