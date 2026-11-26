@@ -684,3 +684,37 @@ scales, the zero-arrival and projection cases, genuine joint observation,
 reflection seams, normalized terminal UI/covariance, nonlocal density control,
 raw/phase norms and final tightness/Whitt assembly rather than weakening the
 conditional definition to fit these bounded fragments.
+
+## Wave 96 boundary update
+
+`PaperTransverseScaleBridge` identifies the exact manuscript scale at
+`sbar = sqrt V`, so eventual logarithmic estimates on $V$ give the squared-scale
+hypotheses of the moment assembly. Its DCHLRR route still requires the explicit
+positive-log torus input, a zero-winding cluster, and the separate
+$|V-H|\le K_0$ (`qhcomp`) comparison. It does not identify the physical cutoff
+field, spectral measure, zero mode, Gibbs law or small-mass response, and does
+not make `QipMainMomentAssembly` unconditional.
+
+The zero-arrival mixed conditional identities are now proved on the literal
+initial stratum, complementing the positive-count stratified mechanism. They
+retain self/cross and completed-holding terms; all-count pre-stopping and
+joint-natural projection remain open. Joint visibility currently reconstructs
+only the first prefix and its restricted quenched law. The raw Poisson-count
+terminal majorant diverges at logarithmic scaling; a conditional covariance
+reduction instead requires uniform squared moments of the actual terminal
+products. That physical UI estimate remains missing.
+
+The bounded-covariant changing-cell moment is not yet the older finite-range
+statistic. The reflected seam estimate has factor 18 but is not full Moser
+iteration. Controlled four-step raw/phase compatibility coexists with an
+explicit six-periodic norm counterexample, so no untruncated CCW/Mikhlin claim
+follows. Finally, independent checkerboard-face flips give $2^{m^2}$
+both-zero-winding configurations, forcing the **old striped ratio** to zero.
+This removes a proposed density-floor argument; it says nothing about the full
+complementary-winding limit, its integral or any cluster parameter.
+
+Literal `qip`, conditional QIP, unconditional `MainMomentStatement` and
+`thm:main` remain open. Next work must target arbitrary-$k$ joint visibility,
+all-count mixed projection, a faithful changing-cell consumer, a same-model
+Gibbs/sign/radius package, physical `qhcomp`/spectral response, singular
+approximation, normalized brackets, tightness and terminal UI.

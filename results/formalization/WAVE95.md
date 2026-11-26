@@ -251,7 +251,7 @@ added. Its two new candidate modules were then freshly compiled with the exact
 combined 903-import aggregate, and its ten direct and aggregate reports
 matched. With that package registered, the complete gate passed at
 **974 modules / 691 audits / 903 aggregate imports / 1,166 artifacts**. The
-whole report has **2,337 unique integrated probes**, **13,263 permitted axiom
+whole report has **2,347 unique integrated probes**, **13,263 permitted axiom
 groups** and **47 unique axiom-free declarations**, with only `propext`,
 `Classical.choice` and `Quot.sound`. No custom axiom, `sorryAx`, `native_decide`,
 `unsafe`, `opaque` or unelaborated candidate is included.

@@ -1261,7 +1261,7 @@ complete gate is **974 modules / 691 audits / 903 aggregate imports / 1,166
 artifacts**. There are 14 new modules and eight direct audits, with 87 new
 unique public declarations checked directly and through the aggregate. The
 new direct + aggregate modes add 170 permitted axiom reports (85 distinct
-new axiomatic declarations on each side). The totals are **2,337 unique
+new axiomatic declarations on each side). The totals are **2,347 unique
 integrated probes / 13,263 permitted axiom groups / 47 unique axiom-free
 declarations**. The 13,193 groups at 969 modules and 13,243 at 972 modules
 were successful intermediate checks, not the final count. One preliminary
@@ -1302,7 +1302,7 @@ omitted norm is $2+\sqrt2/2$, hence its finite residual cap is $88+32\sqrt2$;
 it supplies no changing-cell or mass-zero response. The positive-mass single-
 axis AE prefix reconstruction obstruction leaves joint observations and null
 completion open. The finite maximal-winding striped injection gives
-$N_{ZW}+2inom{2m}{m}\le N_{Balanced}$, so $p_k<1$ and explicit positive
+$N_{ZW}+2\binom{2m}{m}\le N_{Balanced}$, so $p_k<1$ and explicit positive
 complement mass; its lower ratio may nevertheless decay, so no limiting density
 or full second-moment comparison follows.
 
@@ -1318,3 +1318,44 @@ record `verification/wave95-targeted-pass.json` and hashes in
 Literal `qip`, conditional QIP, `thm:main`, `MainMomentStatement`, physical
 small-mass response, normalized covariation, changing-cell statistics and
 tightness remain unproved.
+
+
+**Status correction after Wave 96.** Swarm `smwwvs5tz` ended with six accepted
+bounded directions: G/m8 actual positive-mass changing-cell statistics, A/m2
+zero-arrival mixed conditional compensation, F/m6 controlled raw/phase
+compatibility and a norm counterexample, D/m4 the manuscript transverse-scale
+bridge, C/m3 weighted reflected seam energy and E/m5 the vanishing striped
+ratio. Two abandoned directions supplied separately reviewed, independently
+replayed late artifacts H/m1 terminal covariance and B/m7 initial joint
+visibility; they are not board acceptances.
+
+The complete final gate is **990 modules / 699 audits / 919 aggregate imports /
+1,182 artifacts**, with **2,473 unique integrated probes / 13,515 permitted
+axiom groups / 47 unique axiom-free declarations**. Sixteen new modules and
+eight direct audits contribute 126 unique declarations checked directly and
+through the aggregate. All new axiom reports use only `propext`,
+`Classical.choice` and `Quot.sound`; no new axiom-free declaration was found.
+The intermediate complete gate at **988 modules / 698 audits / 917 imports /
+1,180 artifacts / 2,463 probes / 13,495 groups** also passed before the
+accepted E package was added.
+
+`PaperTransverseScaleBridge` still needs the positive-log DCHLRR input and the
+separate `qhcomp` comparison to obtain physical logarithmic scale bounds. The
+bounded-covariant cell moment is not the old finite-range statistic. The
+zero-arrival mixed proof is stratified, not an all-count martingale; first
+joint visibility is not arbitrary-$k$ reconstruction. Terminal covariance needs
+an actual terminal-product squared-moment bound, and the old raw-count
+majorant diverges at logarithmic normalization. Reflected seam energy has
+factor 18 but is not Moser iteration. Four-step raw/phase compatibility is not
+universal, as the six-periodic norm counterexample demonstrates. The striped
+ratio tends to zero; the full complementary-winding probability has no proved
+limit or positive floor.
+
+Authoritative artifacts are [`WAVE96.md`](WAVE96.md), [`BUILD_990.log`](BUILD_990.log)
+and [`verification/run-990.log`](verification/run-990.log), with the machine
+record `verification/wave96-targeted-pass.json` and hashes in
+`verification/run-990-checkpoint.sha256` and
+`verification/wave96-sources-and-audits.sha256`. The intermediate logs are
+`BUILD_988.log` and `verification/run-988.log`. Compilation was cache-assisted,
+not from empty. Literal `qip`, conditional QIP, `thm:main`, physical response,
+normalized covariation, changing-cell statistics and tightness remain unproved.

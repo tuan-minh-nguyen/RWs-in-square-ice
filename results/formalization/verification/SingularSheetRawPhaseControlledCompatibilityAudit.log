@@ -1,0 +1,288 @@
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffEvenHorizontalPart : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  ℕ → ↥D.H → ↥D.H
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffEvenHorizontalPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffOddHorizontalPart : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  ℕ → ↥D.H → ↥D.H
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffOddHorizontalPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.phaseSeries_truncatedSheetKernel_evenLift_parity : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ) (v : ↥D.H),
+  (SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+        (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+      ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) v) =
+    (SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2)
+      (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffEvenHorizontalPart D N v +
+        DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffOddHorizontalPart D N v)
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.phaseSeries_truncatedSheetKernel_evenLift_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.phaseSeries_truncatedSheetKernel_oddLift_parity : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ) (v : ↥D.H),
+  (SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+        (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+      ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) v) =
+    (SquareIce.InfiniteVolume.PhaseAugmented.oddLift D)
+      (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffEvenHorizontalPart D N v -
+        DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffOddHorizontalPart D N v)
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.phaseSeries_truncatedSheetKernel_oddLift_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffEvenHorizontalPart_eq_zero_of_translate_four : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ) (v : ↥D.H),
+  (D.translateL (4 • SquareIce.InfiniteVolume.step 0)) v = v →
+    DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffEvenHorizontalPart D N v = 0
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffEvenHorizontalPart_eq_zero_of_translate_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.phaseSeries_truncatedSheetKernel_evenLift_of_translate_four : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ) (v : ↥D.H),
+  (D.translateL (4 • SquareIce.InfiniteVolume.step 0)) v = v →
+    (SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+          (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+        ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) v) =
+      (SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2)
+        (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffOddHorizontalPart D N v)
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.phaseSeries_truncatedSheetKernel_evenLift_of_translate_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.phaseSeries_truncatedSheetKernel_oddLift_of_translate_four : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ) (v : ↥D.H),
+  (D.translateL (4 • SquareIce.InfiniteVolume.step 0)) v = v →
+    (SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+          (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+        ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) v) =
+      -(SquareIce.InfiniteVolume.PhaseAugmented.oddLift D)
+          (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffOddHorizontalPart D N v)
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.phaseSeries_truncatedSheetKernel_oddLift_of_translate_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.inner_phaseSeries_truncatedSheetKernel_compatibility_of_translate_four : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ) (u v : ↥D.H),
+  (D.translateL (4 • SquareIce.InfiniteVolume.step 0)) u = u →
+    (D.translateL (4 • SquareIce.InfiniteVolume.step 0)) v = v →
+      inner ℂ
+          ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+              (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+            ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) u))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+              (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+            ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) v)) =
+        inner ℂ
+          ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+              (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+            ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) u))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+              (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+            ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) v))
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.inner_phaseSeries_truncatedSheetKernel_compatibility_of_translate_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.norm_phaseSeries_truncatedSheetKernel_compatibility_of_translate_four : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ) (v : ↥D.H),
+  (D.translateL (4 • SquareIce.InfiniteVolume.step 0)) v = v →
+    ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) v)‖ =
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) v)‖
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.norm_phaseSeries_truncatedSheetKernel_compatibility_of_translate_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.inner_phaseSeries_truncatedSheetKernel_sub_parity : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ) (u v : ↥D.H),
+  inner ℂ
+        ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) u))
+        ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) v)) -
+      inner ℂ
+        ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) u))
+        ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) v)) =
+    2 *
+      (inner ℂ (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffEvenHorizontalPart D N u)
+          (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffOddHorizontalPart D N v) +
+        inner ℂ (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffOddHorizontalPart D N u)
+          (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffEvenHorizontalPart D N v))
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.inner_phaseSeries_truncatedSheetKernel_sub_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.norm_sq_phaseSeries_truncatedSheetKernel_sub_parity : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ) (v : ↥D.H),
+  ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+              (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+            ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) v)‖ ^
+        2 -
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+              (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+            ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) v)‖ ^
+        2 =
+    4 *
+      (inner ℂ (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffEvenHorizontalPart D N v)
+          (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffOddHorizontalPart D N v)).re
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.norm_sq_phaseSeries_truncatedSheetKernel_sub_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.norm_phaseSeries_truncatedSheetKernel_eq_iff_parity_inner_re : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (N : ℕ) (v : ↥D.H),
+  ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) v)‖ =
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel N))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) v)‖ ↔
+    (inner ℂ (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffEvenHorizontalPart D N v)
+          (DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffOddHorizontalPart D N v)).re =
+      0
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.norm_phaseSeries_truncatedSheetKernel_eq_iff_parity_inner_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.periodFour_controlled_subspace_nonempty : ∃ v,
+  (SquareIce.FiniteOrbitExample.model.translateL (4 • SquareIce.InfiniteVolume.step 0)) v = v ∧ v ≠ 0
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.periodFour_controlled_subspace_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.periodFour_cutoffThree_even_inner_re : (inner ℂ
+      ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+          (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+        ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift SquareIce.FiniteOrbitExample.model 2)
+          (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2
+            SquareIce.FiniteOrbitExample.model)))
+      ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+          (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+        ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift SquareIce.FiniteOrbitExample.model 2)
+          (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2
+            SquareIce.FiniteOrbitExample.model)))).re =
+  4 / 9
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.periodFour_cutoffThree_even_inner_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.periodFour_cutoffThree_controlled_inner_compatibility : inner
+    ℂ
+    ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+        (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+      ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift SquareIce.FiniteOrbitExample.model 2)
+        (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2
+          SquareIce.FiniteOrbitExample.model)))
+    ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+        (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+      ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift SquareIce.FiniteOrbitExample.model 2)
+        (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2
+          SquareIce.FiniteOrbitExample.model))) =
+  inner ℂ
+    ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+        (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+      ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift SquareIce.FiniteOrbitExample.model)
+        (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2
+          SquareIce.FiniteOrbitExample.model)))
+    ((SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries SquareIce.FiniteOrbitExample.model
+        (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+      ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift SquareIce.FiniteOrbitExample.model)
+        (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2
+          SquareIce.FiniteOrbitExample.model)))
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.periodFour_cutoffThree_controlled_inner_compatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.periodFour_cutoffThree_oddHorizontalPart_ne_zero : DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.cutoffOddHorizontalPart
+    SquareIce.FiniteOrbitExample.model 3
+    (DiscreteMikhlin.SingularSheetRawPhaseDictionary.Client.verticalOriginArrowL2 SquareIce.FiniteOrbitExample.model) ≠
+  0
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.periodFour_cutoffThree_oddHorizontalPart_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.translate_six_sixColumnOriginArrowL2 : (DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel.translateL
+      (6 • SquareIce.InfiniteVolume.step 0))
+    DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnOriginArrowL2 =
+  DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnOriginArrowL2
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.translate_six_sixColumnOriginArrowL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.phase_cutoffThree_even_sixColumn_eq_cutoffTwo : (SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries
+      DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel
+      (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+    ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift
+        DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel 2)
+      DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnOriginArrowL2) =
+  (SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries
+      DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel
+      (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+    ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift
+        DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel 2)
+      DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnOriginArrowL2)
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.phase_cutoffThree_even_sixColumn_eq_cutoffTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.phase_cutoffThree_odd_sixColumn_eq_cutoffTwo : (SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries
+      DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel
+      (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+    ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift
+        DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel)
+      DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnOriginArrowL2) =
+  (SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries
+      DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel
+      (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 2))
+    ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift
+        DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel)
+      DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnOriginArrowL2)
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.phase_cutoffThree_odd_sixColumn_eq_cutoffTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.phase_cutoffThree_even_sixColumn_norm_sq : ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries
+          DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel
+          (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+        ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift
+            DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel 2)
+          DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnOriginArrowL2)‖ ^
+    2 =
+  6
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.phase_cutoffThree_even_sixColumn_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.phase_cutoffThree_odd_sixColumn_norm_sq : ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries
+          DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel
+          (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+        ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift
+            DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel)
+          DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnOriginArrowL2)‖ ^
+    2 =
+  2 / 3
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.phase_cutoffThree_odd_sixColumn_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.phase_cutoffThree_sixColumn_norm_lt : ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries
+        DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel
+        (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+      ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift
+          DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel)
+        DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnOriginArrowL2)‖ <
+  ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries
+        DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel
+        (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+      ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift
+          DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnModel 2)
+        DiscreteMikhlin.SingularSheetRawPhaseCutoffTwo.Client.sixColumnOriginArrowL2)‖
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.phase_cutoffThree_sixColumn_norm_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.cutoffThree_sector_norm_compatibility_fails : ¬∀
+    (D : SquareIce.InfiniteVolume.StationaryModel) (v : ↥D.H),
+    ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.evenLift D 2) v)‖ =
+      ‖(SquareIce.InfiniteVolume.PhaseAugmented.RowTransferenceL2.phaseSeries D
+            (DiscreteMikhlin.SingularSheetApproximation.truncatedSheetKernel 3))
+          ((SquareIce.InfiniteVolume.PhaseAugmented.oddLift D) v)‖
+'DiscreteMikhlin.SingularSheetRawPhaseControlledCompatibility.Client.cutoffThree_sector_norm_compatibility_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -73,27 +73,29 @@ have to be discharged.
 faithful target, not an asserted theorem. Compiling many supporting fragments
 does not change that status.
 
-### Verified integrated checkpoint: Wave 94
+### Verified integrated checkpoint: Wave 96
 
-The full integrated Wave 94 root has passed the complete build and axiom audit:
+The full integrated Wave 96 root has passed the complete build and axiom audit:
 
-- **960 local modules / 683 registered audits / 889 aggregate imports**;
-- **1,152 artifacts** (960 ordinary OLEans plus 192 retained Carleson sidecars);
-- **2,260 unique integrated probes / 13,093 permitted axiom groups**;
-- **45 unique axiom-free declarations** (no new axiom-free declaration);
+- **990 local modules / 699 registered audits / 919 aggregate imports**;
+- **1,182 artifacts** (990 ordinary OLEans plus 192 retained Carleson sidecars);
+- **2,473 unique integrated probes / 13,515 permitted axiom groups**;
+- **47 unique axiom-free declarations** (unchanged from Wave 95);
 - only `propext`, `Classical.choice`, and `Quot.sound`, with no scanned
   placeholders or `sorryAx`.
 
 The authoritative outputs are
-[`BUILD_960.log`](results/formalization/BUILD_960.log) and
-[`verification/run-960.log`](results/formalization/verification/run-960.log),
+[`BUILD_990.log`](results/formalization/BUILD_990.log) and
+[`verification/run-990.log`](results/formalization/verification/run-990.log),
 with a complete machine checkpoint in
-[`verification/wave94-targeted-pass.json`](results/formalization/verification/wave94-targeted-pass.json).
+[`verification/wave96-targeted-pass.json`](results/formalization/verification/wave96-targeted-pass.json).
 The gate is incremental against verified baseline caches, not from empty.
-Wave 94 integrates six accepted bounded directions and two independently
-reviewed late artifacts, with the latter's coordinator mechanical source repair
-and a regenerated aggregate-format wrapper explicitly recorded. Full scope is
-in [`WAVE94.md`](results/formalization/WAVE94.md).
+Wave 96 integrates six accepted bounded directions and reproduces two useful
+late artifact sets separately; the late artifacts are not additional accepted
+board solutions. Full scope and their exact limitations are in
+[`WAVE96.md`](results/formalization/WAVE96.md). The preceding verified gate is
+[`WAVE95.md`](results/formalization/WAVE95.md), with **2,347** unique integrated
+probes.
 
 Among the verified pieces are height/arrow and six-vertex dictionaries,
 finite torus laws and balanced weak clusters, finite cell operators,
@@ -104,14 +106,13 @@ results. Every remaining model hypothesis and statistical premise stays
 explicit. A finite client, a conditional theorem or an accepted wave fragment
 is not the full QIP.
 
-Wave 94 is fully integrated at this checkpoint. The preceding rough native-
-effort estimate remains approximately 40%, with a broad 30–50% range
-**excluding** cited external results: it is a subjective work-package estimate,
-not a measured fraction of the formal proof. Signed cancellation of the current
-and unfinished correction advances diagonal covariation, but it does not put the
-actual residual path, changing-cell statistics, small-mass response or
-normalized QIP to zero. The later directional B/C artifacts are independently
-reviewed, not retroactive accepted board solutions.
+Wave 95 is the preceding fully integrated checkpoint. The rough native-effort
+estimate remains approximately 40%, with a broad 30–50% range **excluding**
+cited external results: it is a subjective work-package estimate, not a measured
+fraction of the formal proof. Signed cancellation of the current and unfinished
+correction advances covariation, but it does not put the actual residual path,
+changing-cell statistics, small-mass response or normalized QIP to zero. Late
+artifacts remain explicitly distinct from board acceptances.
 
 ### Main outstanding native work
 
@@ -132,6 +133,108 @@ work, not black-box citations. See
 [`QIP_CONDITIONAL_TARGET.md`](results/formalization/QIP_CONDITIONAL_TARGET.md),
 [`QIP_EXTERNAL_REMAINING.md`](results/formalization/QIP_EXTERNAL_REMAINING.md)
 and [`DEPENDENCIES.md`](results/formalization/DEPENDENCIES.md).
+
+### External results: exact local proof status
+
+The following inventory states what is actually conditioned on. Its status
+concerns **this project's native Lean assertion for the cited statement and its
+intended square-ice application**, not the truth or published proof of the
+original external theorem.
+
+- **Full proved:** the complete corresponding native assertion is proved with
+  its explicit hypotheses and only the standard logical axioms. This does not
+  claim formalisation of the whole external paper.
+- **Partial proved:** faithful local fragments, conditional reductions or
+  counterexamples are proved, but clauses needed for the intended result or
+  application remain missing.
+- **Not proved at all:** only background notation or inapplicable/special
+  estimates exist; no faithful core reduction of the required statement has
+  been proved.
+
+Naming an external statement as a hypothesis is not a proof of that hypothesis
+or of its intended instantiation. Conversely, an externally published theorem
+is not thereby a formally proved theorem in this repository. All statuses
+below refer to the verified Wave 96 root. The detailed native ledger is
+[`QIP_EXTERNAL_REMAINING.md`](results/formalization/QIP_EXTERNAL_REMAINING.md).
+
+#### DKKLM: full-plane law, components, signs and arms
+
+Source: Duminil-Copin, Kozlowski, Lammers and Manolescu,
+[*Gaussian free field convergence of the six-vertex model with
+$-1\leq\Delta\leq-\tfrac12$*, arXiv:2603.06268v1](https://arxiv.org/abs/2603.06268v1).
+
+| Cited statement | Local status | Proved evidence and exact remaining clause |
+|---|---|---|
+| **Theorem 2.2 and discussion after (6):** intended full-plane square-ice Gibbs law and symmetries | **Partial proved** | Balanced/zero-winding weak-cluster constructions and translation/reversal transport exist. They do not identify the intended full-plane DKKLM law or prove the full balanced-torus convergence statement. |
+| **Definitions 14.4–14.5, Theorem 17.1(i):** complementary components are bounded almost surely | **Partial proved** | `FiniteComponentAt`, simultaneous `AllFiniteAt`, and the implication radius-tail ⇒ almost-everywhere finiteness exist. The cited finiteness/radius law at the actual model is not discharged. |
+| **Theorem 17.1(ii), Lemma 14.7:** independent symmetric conditional component signs and selected/pinned field | **Partial proved** | Finite sign-marginal and fibre computations exist, but not the full DKKLM conditional sign law, including pinning and selected-field conditioning. |
+| **Lemma 18.7(iii):** identification of the arrow marginal | **Partial proved** | Local marginal descriptions exist; the requested pinned full-plane identification is missing. |
+| **Definition 20.1, Lemma 20.4(iv):** nested external boundaries and alternating selected signs | **Partial proved** | Nested-tent/circuit geometric machinery exists; complete full-plane nesting and selected-sign alternation are missing. |
+| **Lemma 19.1, Theorem 19.7:** rectangle-crossing and alternating-arm tails, with the derived per-seed radius tail | **Partial proved** | Local radius/moment machinery exists, including consequences conditional on the tail. The uniform crossing/arm exponents and literal DKKLM radius tail are not established. |
+| **Corollary 16.6, Theorem 17.1(vi):** selected-spin circuits with uniformly positive probability | **Partial proved** | Finite wired/rooted/circuit and arm results exist; the uniform full-plane positive-probability statement is missing. |
+
+No unrelated global DKKLM GFF theorem is assumed in place of these square-ice
+specializations. `BalancedStripedRatioVanishing` proves that the earlier
+striped lower-bound ratio tends to zero, by comparison with $2^{m^2}$ native
+both-zero-winding configurations. It gives **no limit or floor for the full
+complementary-winding sector** and changes none of the statuses above.
+
+#### DCHLRR: logarithmic height variance
+
+Source: Duminil-Copin, Harel, Laslier, Raoufi and Ray,
+[*Logarithmic variance for the height function of square-ice*,
+arXiv:1911.00092v2](https://arxiv.org/abs/1911.00092v2).
+
+| Cited statement | Local status | Proved evidence and exact remaining clause |
+|---|---|---|
+| **Theorem 1.1:** uniform two-sided logarithmic height-variance bounds, transferred through tori/full-plane height limits | **Partial proved** | `log_height_variance_of_cluster` and `log_height_variance_of_finiteArrowCylinder_tendsto` transfer supplied finite-volume bounds through weak limits. `zeroWinding_log_height_variance_of_dchlrr_of_cluster` packages this through the explicit `PositiveLogTorusDCHLRRInput`. `PaperTransverseScaleBridge` additionally derives the squared-scale comparison only after supplying that input and the separate `qhcomp` estimate $|V-H|\le K_0$. The torus-uniform input and `qhcomp` are not proved, nor is the Gibbs/model identification. Exact zero/unit-distance calculations and distance-$\ge2$ normalization are handled separately; the false unshifted unit-distance upper bound is not silently assumed. |
+
+#### Ray–Spinka: proper 3-colourings, height and mixing
+
+Source: Ray and Spinka, *Proper 3-colorings of $\mathbb Z^2$ are Bernoulli*,
+Ergodic Theory Dynam. Systems **43**(6) (2023), 2002–2027.
+
+| Cited statement | Local status | Proved evidence and exact remaining clause |
+|---|---|---|
+| **Section 3.1:** deterministic proper-colouring/height correspondence | **Full proved for that deterministic assertion** | [`HeightColoring.lean`](SquareIce/HeightColoring.lean) proves `existsUnique_height_of_properColoring` and `existsUnique_zero_height_of_properColoring`: the anchored bijection at a fixed residue, including the zero-base case. This proves no random infinite-volume Ray–Spinka law. |
+| **Proposition 2.2, Theorem 3.1:** full-plane proper-3-colouring law | **Partial proved** | Finite height/proper-colouring equivalences and weak-limit mechanisms exist; the intended infinite-volume Bernoulli law is not identified. |
+| **Section 4.2, (4.7)–(4.8):** separated-region exploration/coupling, exponential decrement and two-step estimate | **Partial proved** | [`RaySpinkaAdaptiveExteriorIndependence.lean`](SquareIce/Probability/RaySpinkaAdaptiveExteriorIndependence.lean) proves adaptive exterior resampling/independence and exact product factorization. Nested exploration, the exponential estimate, two-step bound, common-interior successful coupling and global power law remain open. |
+
+#### Analytic and pathwise inputs
+
+| Cited statement | Local status | Proved evidence and exact remaining clause |
+|---|---|---|
+| **Amri–Kerfaf, *On the translation invariant operators on $\ell^p(\mathbb Z^d)$*, Theorem 2.8:** discrete Mikhlin multiplier theorem | **Not proved at all** in the required generality | Square-ice-specific symbol, derivative and multiplier fragments are not the full discrete Mikhlin theorem. Gaussian or free-cell estimates are not substitutes. |
+| **Coifman–Weiss, *Transference Methods in Analysis* (1977):** augmented measure-preserving-action transference | **Partial proved** | [`PhaseNormClosureTransference.lean`](SquareIce/InfiniteVolume/PhaseNormClosureTransference.lean) proves exact summable-kernel raw-norm transfer and norm-closure extension. Non-summable/nonperiodic singular approximants and the complete CCW specialization are absent. |
+| **Ransford, *Potential Theory in the Complex Plane*:** log-subharmonic maximum principle on the disk/slit | **Partial proved** | [`JoukowskiTwoConstants.lean`](SquareIce/Analysis/JoukowskiTwoConstants.lean) proves an ellipse/focal-slit variant; native coarse-matrix/real continuation and sampled-cell Fubini refinements also exist. This is neither a general Ransford proof nor the normalized scale-uniform statistical response; residual outer/slit and scale estimates stay explicit. |
+| **Moser (1960), *A new proof of De Giorgi's theorem…*:** finite-cell version with both adjoint equations | **Partial proved** | Finite-cell duality, source absorption, cutoffs and weighted moment/reflection results exist. `CellJoinedReflectedEnergy` proves the optional-seam nine-fibre weighted energy bound with factor 18, not merely the older vertex-moment bound. Complete adjoint Moser iteration and physical changing-cell bounds are not proved. |
+| **Wu (1999):** forward/backward additive-functional decomposition in the required jump-current form | **Partial proved** | Genuine forward natural-filtration and completed-arrival martingales exist. `CorrectedNaturalMixedZeroArrival` now proves the initial zero-arrival conditional identities too, including mixed self/cross and completed-holding terms. This is still stratified rather than an all-count joint-natural projection. The reversible forward/backward pair, two-time brackets and full residual-current control remain open. |
+| **Freedman (1975), *On tail probabilities for martingales*:** bounded-jump inequality with truncation | **Partial proved** | [`BoundedFreedmanExponential.lean`](SquareIce/Probability/BoundedFreedmanExponential.lean) and [`BoundedFreedmanRunningMaximum.lean`](SquareIce/Probability/BoundedFreedmanRunningMaximum.lean) prove discrete fixed-terminal and finite-prefix versions. They do not provide continuous-time/two-direction truncated-current control or physical jump/bracket bounds. |
+| **Whitt (2007), *Proofs of the martingale FCLT*, Theorem 2.1(ii)** | **Partial proved** | Real-time jump and explicit conditional-application interfaces exist, including fourth-moment-based jump controls. Normalized natural predictable brackets, their convergence, tightness and the complete FCLT remain open. |
+
+#### Fully proved local mechanisms, not remaining external hypotheses
+
+- **Finite conditional Khintchine:** in
+  [`Rademacher.lean`](SquareIce/Probability/Rademacher.lean),
+  `ComponentSigns.expect_band_pow_two_mul_le` proves
+  $$\mathbb E\Bigl[\Bigl(\sum_{i\in s}a_i\varepsilon_i\Bigr)^{2p}\Bigr]
+   \le (2p-1)!!\,\Bigl(\sum_{i\in s}a_i^2\Bigr)^p$$
+  for every finite band and natural $p$.
+  `expect_disjoint_band_observable_mul` proves factorization for arbitrary
+  observables of disjoint finite bands. This is a finite Boolean-sign result,
+  not Gaussian/Wick structure or global field independence; the actual DKKLM
+  square-ice conditional sign law remains a separate missing input.
+- **The deterministic height/colouring dictionary:** the anchored unique lift
+  above is fully proved and is used directly rather than re-assumed.
+
+`NguyenQ` Sections 4.2, 4.4, 5.1 and 6.1 are **not external assumptions**:
+their cell, source, current, corrector and forward/backward arguments are
+native obligations to reprove. Likewise `qip`, `MainMomentStatement`,
+normalized predictable brackets, physical small-mass response, maximal-path
+tightness, corrector removal and terminal-product uniform integrability are
+principal targets or native work, not external theorems to import by name.
+Generic Gaussian, independent-shell, free-cube, free-field or i.i.d. models
+are not legitimate substitutes for the actual square-ice geometry.
 
 ## Source reuse and workflow
 

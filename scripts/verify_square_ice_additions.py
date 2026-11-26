@@ -755,6 +755,14 @@ AUDITS = [
     "CellJoinedReflectedFoldAudit.lean",
     "CorrectedNaturalMixedCurrentCompensationAudit.lean",
     "BalancedMaximalWindingAudit.lean",
+    "ActualCutoffPositiveMassCellStatisticsAudit.lean",
+    "CorrectedNaturalMixedZeroArrivalAudit.lean",
+    "SingularSheetRawPhaseControlledCompatibilityAudit.lean",
+    "PaperTransverseScaleBridgeAudit.lean",
+    "CellJoinedReflectedEnergyAudit.lean",
+    "QuenchedJ1TerminalCovarianceAudit.lean",
+    "CorrectedNaturalJointInitialVisibilityAudit.lean",
+    "BalancedStripedRatioVanishingAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

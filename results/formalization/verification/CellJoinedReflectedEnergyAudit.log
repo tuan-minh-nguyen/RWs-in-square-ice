@@ -1,0 +1,84 @@
+@SquareIce.CellGrid.Rect.foldEdgeCoord : {N i : ℕ} → 0 < N → i + 1 < 3 * N → Option (Fin (N - 1))
+'SquareIce.CellGrid.Rect.foldEdgeCoord' depends on axioms: [propext, Quot.sound]
+SquareIce.CellGrid.Rect.foldHEdge : (U : SquareIce.CellGrid.Rect) → U.reflectedTriple.HEdge → Option U.HEdge
+'SquareIce.CellGrid.Rect.foldHEdge' depends on axioms: [propext, Quot.sound]
+SquareIce.CellGrid.Rect.foldVEdge : (U : SquareIce.CellGrid.Rect) → U.reflectedTriple.VEdge → Option U.VEdge
+'SquareIce.CellGrid.Rect.foldVEdge' depends on axioms: [propext, Quot.sound]
+SquareIce.CellGrid.Rect.foldEdge : (U : SquareIce.CellGrid.Rect) → U.reflectedTriple.Edge → Option U.Edge
+'SquareIce.CellGrid.Rect.foldEdge' depends on axioms: [propext, Quot.sound]
+SquareIce.CellGrid.Rect.foldedGradient : (U : SquareIce.CellGrid.Rect) → (U.Vertex → ℝ) → U.reflectedTriple.Edge → ℝ
+'SquareIce.CellGrid.Rect.foldedGradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.foldedGradient_sq : ∀ (U : SquareIce.CellGrid.Rect) (f : U.Vertex → ℝ)
+  (e : U.reflectedTriple.Edge),
+  U.foldedGradient f e ^ 2 = U.reflectedTriple.gradient (fun x => f (U.foldVertex x)) e ^ 2
+'SquareIce.CellGrid.Rect.foldedGradient_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.card_foldHEdge_fiber_le_nine : ∀ (U : SquareIce.CellGrid.Rect) (w : U.HEdge),
+  {e | U.foldHEdge e = some w}.card ≤ 9
+'SquareIce.CellGrid.Rect.card_foldHEdge_fiber_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.card_foldVEdge_fiber_le_nine : ∀ (U : SquareIce.CellGrid.Rect) (w : U.VEdge),
+  {e | U.foldVEdge e = some w}.card ≤ 9
+'SquareIce.CellGrid.Rect.card_foldVEdge_fiber_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.horizontalEnergy_fold_le_18 : ∀ (U : SquareIce.CellGrid.Rect) (f : U.Vertex → ℝ),
+  U.reflectedTriple.horizontalEnergy (U.reflectedTriple.gradient fun x => f (U.foldVertex x)) ≤
+    18 * U.horizontalEnergy (U.gradient f)
+'SquareIce.CellGrid.Rect.horizontalEnergy_fold_le_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.verticalEnergy_fold_le_18 : ∀ (U : SquareIce.CellGrid.Rect) (f : U.Vertex → ℝ),
+  U.reflectedTriple.verticalEnergy (U.reflectedTriple.gradient fun x => f (U.foldVertex x)) ≤
+    18 * U.verticalEnergy (U.gradient f)
+'SquareIce.CellGrid.Rect.verticalEnergy_fold_le_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.unnormalizedEnergy_fold_le_18 : ∀ (U : SquareIce.CellGrid.Rect) (f : U.Vertex → ℝ),
+  U.reflectedTriple.unnormalizedEnergy (U.reflectedTriple.gradient fun x => f (U.foldVertex x)) ≤
+    18 * U.unnormalizedEnergy (U.gradient f)
+'SquareIce.CellGrid.Rect.unnormalizedEnergy_fold_le_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.reflectedEnergyUnitCell : SquareIce.CellGrid.Rect
+'SquareIce.CellGrid.Rect.reflectedEnergyUnitCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.reflectedEnergyTripleCell : SquareIce.CellGrid.Rect
+'SquareIce.CellGrid.Rect.reflectedEnergyTripleCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_reflectedTriple : SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.reflectedTriple =
+  SquareIce.CellGrid.Rect.reflectedEnergyTripleCell
+'SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_reflectedTriple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CellGrid.Rect.reflectedEnergyCorner : SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.Vertex → ℝ
+'SquareIce.CellGrid.Rect.reflectedEnergyCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_base_horizontalEnergy : SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.horizontalEnergy
+    (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.gradient SquareIce.CellGrid.Rect.reflectedEnergyCorner) =
+  1 / 2
+'SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_base_horizontalEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_reflected_horizontalEnergy : SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.reflectedTriple.horizontalEnergy
+    (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.reflectedTriple.gradient fun x =>
+      SquareIce.CellGrid.Rect.reflectedEnergyCorner (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.foldVertex x)) =
+  15 / 2
+'SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_reflected_horizontalEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_horizontal_factor_15 : SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.reflectedTriple.horizontalEnergy
+    (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.reflectedTriple.gradient fun x =>
+      SquareIce.CellGrid.Rect.reflectedEnergyCorner (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.foldVertex x)) =
+  15 *
+    SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.horizontalEnergy
+      (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.gradient SquareIce.CellGrid.Rect.reflectedEnergyCorner)
+'SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_horizontal_factor_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_horizontal_constant_least_15 : ∀ (C : ℝ),
+  (∀ (f : SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.Vertex → ℝ),
+      SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.reflectedTriple.horizontalEnergy
+          (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.reflectedTriple.gradient fun x =>
+            f (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.foldVertex x)) ≤
+        C *
+          SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.horizontalEnergy
+            (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.gradient f)) →
+    15 ≤ C
+'SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_horizontal_constant_least_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_full_bound : SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.reflectedTriple.unnormalizedEnergy
+    (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.reflectedTriple.gradient fun x =>
+      SquareIce.CellGrid.Rect.reflectedEnergyCorner (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.foldVertex x)) ≤
+  18 *
+    SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.unnormalizedEnergy
+      (SquareIce.CellGrid.Rect.reflectedEnergyUnitCell.gradient SquareIce.CellGrid.Rect.reflectedEnergyCorner)
+'SquareIce.CellGrid.Rect.reflectedEnergyUnitCell_full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

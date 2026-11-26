@@ -12,17 +12,22 @@ It maps the **remaining native proof obligations** to concrete proof
 mechanisms, exact source versions, clients, and integration checks. It is not a
 list of GitHub projects whose advertised theorem names can simply be imported.
 
-Current verified checkpoint: **Wave 95**, developed from commit
-`fe66702bc9333b36bd9dcf62c02d0c5017086c2f`, with six independently accepted
-and two separately reviewed late fragment directions:
-**974 modules / 691 audits / 903 aggregate imports / 1,166 artifacts**,
-**2,337 unique integrated probes**, **13,263 permitted axiom groups** and
+Current verified checkpoint: **Wave 96**, developed from commit
+`54f912b5fbf56facf1f8a5211ffe8054e6202902`, with six independently accepted
+and two separately reviewed late artifact sets:
+**990 modules / 699 audits / 919 aggregate imports / 1,182 artifacts**,
+**2,473 unique integrated probes**, **13,515 permitted axiom groups** and
 **47 unique axiom-free declarations**. The complete gate is
-`BUILD_974.log` plus `verification/run-974.log`; machine-derived counts are
-in `verification/wave95-targeted-pass.json`. Wave 95 contributes 87 direct
-and 87 aggregate probes. These are inclusive validation counts for fragments,
-not a measure of proof completion. Read [WAVE95.md](WAVE95.md) before choosing
-another positive-count covariation, folding, moment-assembly or winding task.
+`BUILD_990.log` plus `verification/run-990.log`; machine-derived counts are
+in `verification/wave96-targeted-pass.json`. Wave 96 contributes 126 direct
+and 126 aggregate probes. These are inclusive validation counts for fragments,
+not a measure of proof completion. Read [WAVE96.md](WAVE96.md) before choosing
+initial mixed compensation, reflected seam energy, terminal covariance,
+transverse-scale, controlled raw/phase, changing-cell or nonlocal winding work.
+The zero-arrival mixed stratum and seam energy bound are now proved; their
+all-count projection and changing-cell/Moser applications remain open. The
+old striped ratio itself tends to zero, so it cannot supply a positive density
+floor for the full complement.
 
 The following are explicitly unproved and must not be inferred from any source
 package or closed-board status:

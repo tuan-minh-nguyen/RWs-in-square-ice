@@ -813,3 +813,23 @@ the pinned Lean 4.33.1 environment and has a fresh axiom report.
 | `ConstantStreamCoarseResponse` and client | Full nonzero-stream response with all pp/pq/qp/qq blocks, native basis and source/flux/gap equations. No constant-cell isotropy, changing statistics or small-mass physical result; the old focal-slit mixed-block equation is false at nonzero stream. |
 | `RawSpatialEscapeTopology` and client (late independently reviewed artifact, no verdict) | Full-horizon raw exhaustion and continuous compact-path closed/strict radius topology. No hitting/escape probability, integer uniform family bound, arbitrary-càdlàg range theorem, corrector maximum or tightness. |
 | `BalancedCenteredDensityComparison` and client (late independently reviewed artifact, no verdict) | Exact charged plus complementary balanced moments and density-floor regularized-log lower comparison. Two-torus density is $3/5$. No upper bound from the charged part, actual cluster density convergence or DKKLM/Gibbs identification. |
+
+
+### Wave 96 finite/conditional mechanisms and next exact gaps
+
+| Mechanism now proved | Remaining obligation |
+|---|---|
+| `ActualCutoffPositiveMassCellStatistics` and client | Bounded-covariant fourth-cell moments under the canonical positive-mass amplitude, including the literal dyadic cutoff under component finiteness. Bridge the separate finite-range consumer, its radius/growth/scale requirements and the small-$\nu$ branch. |
+| `CorrectedNaturalMixedZeroArrival` and client | Initial mixed self/cross and completed-holding conditional identities. Assemble all count strata, pre-stopping and a joint-natural predictable covariation; no normalized limit yet. |
+| `PaperTransverseScaleBridge` and client | Exact manuscript scale conversion and logarithmic squared-scale bounds from $V$. Supply the physical cutoff spectral measure, `PositiveLogTorusDCHLRRInput`, `qhcomp`, zero-mode treatment and model identification. |
+| `CellJoinedReflectedEnergy` and client | Optional-seam nine-bond-fibre weighted energy bound 18. Derive genuine adjoint Moser iteration and changing-cell statistics rather than treating the fold constant as physical regularity. |
+| `SingularSheetRawPhaseControlledCompatibility` and clients | Exact defects and controlled four-step compatibility, plus a six-periodic mismatch. Obtain singular nonperiodic approximation or a precise obstruction; no universal norm compatibility. |
+| `QuenchedJ1TerminalCovariance` and client (late independently reviewed artifact) | Actual terminal-product squared-moment bounds suffice for literal covariance with quenched $J_1$. Prove that physical UI bound, maximal-path tightness and corrector removal; the raw-count majorant diverges. |
+| `CorrectedNaturalJointInitialVisibility` and client (late independently reviewed artifact) | First-gap/choice and restricted-law recovery on the good one-arrival stratum. Extend jointly to arbitrary-$k$ prefixes and exact null-set handling. |
+| `BalancedStripedRatioVanishing` and client | $2^{m^2}$ both-zero-winding configurations and vanishing old striped ratio. The full complementary sector, its integral, limiting density and cluster parameter are still open; no automatic DKKLM/Gibbs conclusion. |
+
+The next critical directions are arbitrary-$k$ joint reconstruction, all-count
+mixed projection, a faithful bounded-covariant/finite-range consumer, a
+same-model Gibbs/sign/radius package, physical `qhcomp` and small-mass response,
+singular approximation, normalized natural brackets, terminal UI, maximal-path
+tightness and corrector removal. None is discharged by the closed Wave 96 board.

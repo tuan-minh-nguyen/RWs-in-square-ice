@@ -1,0 +1,159 @@
+SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude : (ℝ → ℝ) → ℝ → ℝ
+'SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale : (ℝ → ℝ) → NNReal → ℝ
+'SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude_sq : ∀ {V : ℝ → ℝ} {r : ℝ},
+  0 ≤ V r → SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V r ^ 2 = V r
+'SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale_transverseEnergyAmplitude : ∀ (V : ℝ → ℝ) (T : NNReal),
+  SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V)
+      T =
+    SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptSpatialScale V T
+'SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale_transverseEnergyAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale_transverseEnergyAmplitude_sq : ∀ (V : ℝ → ℝ) (T : NNReal),
+  SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V)
+        T ^
+      2 =
+    ↑T * √(V √↑T)
+'SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale_transverseEnergyAmplitude_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.eventual_transverseSpatialScale_sq_bounds_of_log : ∀ (V : ℝ → ℝ) {c C R : ℝ},
+  0 < c →
+    0 < C →
+      (∀ (r : ℝ), R ≤ r → c * Real.log r ≤ V r ∧ V r ≤ C * Real.log r) →
+        ∃ c' C' T₀,
+          0 < c' ∧
+            0 < C' ∧
+              ∀ (t : ℝ),
+                T₀ ≤ t →
+                  c' * (t * √(Real.log t)) ≤
+                      SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale
+                          (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) t.toNNReal ^
+                        2 ∧
+                    SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale
+                          (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) t.toNNReal ^
+                        2 ≤
+                      C' * (t * √(Real.log t))
+'SquareIce.FullPlaneWalk.QuenchedJ1.eventual_transverseSpatialScale_sq_bounds_of_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.mainMomentStatement_fullPlane_of_qip_transverseEnergy : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (V : ℝ → ℝ) {c C R : ℝ},
+  0 < c →
+    0 < C →
+      (∀ (r : ℝ), R ≤ r → c * Real.log r ≤ V r ∧ V r ≤ C * Real.log r) →
+        SquareIce.FullPlaneWalk.QuenchedJ1.qip D (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) →
+          SquareIce.MainMomentStatement (SquareIce.FullPlaneWalk.fullPlaneAnnealedSecondMoment D 0)
+'SquareIce.FullPlaneWalk.QuenchedJ1.mainMomentStatement_fullPlane_of_qip_transverseEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy : MeasureTheory.Measure SquareIce.Environment → ℝ → ℝ
+'SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy_eventual_log_of_dchlrr_zeroWinding : ∀
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  StrictMono φ →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+        ∃ c C R,
+          0 < c ∧
+            0 < C ∧
+              ∀ (r : ℝ),
+                R ≤ r →
+                  c * Real.log r ≤ SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy (↑π) r ∧
+                    SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy (↑π) r ≤ C * Real.log r
+'SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy_eventual_log_of_dchlrr_zeroWinding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergy_eventual_log_of_dchlrr_zeroWinding_of_qhcomp : ∀ (V : ℝ → ℝ)
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  StrictMono φ →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+        ∀ {K₀ R : ℝ},
+          0 ≤ K₀ →
+            (∀ (r : ℝ), R ≤ r → |V r - SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy (↑π) r| ≤ K₀) →
+              ∃ c C R', 0 < c ∧ 0 < C ∧ ∀ (r : ℝ), R' ≤ r → c * Real.log r ≤ V r ∧ V r ≤ C * Real.log r
+'SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergy_eventual_log_of_dchlrr_zeroWinding_of_qhcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.eventual_transverseSpatialScale_sq_bounds_of_dchlrr_zeroWinding_of_qhcomp : ∀
+  (V : ℝ → ℝ) {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  StrictMono φ →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+        ∀ {K₀ R : ℝ},
+          0 ≤ K₀ →
+            (∀ (r : ℝ), R ≤ r → |V r - SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy (↑π) r| ≤ K₀) →
+              ∃ c' C' T₀,
+                0 < c' ∧
+                  0 < C' ∧
+                    ∀ (t : ℝ),
+                      T₀ ≤ t →
+                        c' * (t * √(Real.log t)) ≤
+                            SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale
+                                (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) t.toNNReal ^
+                              2 ∧
+                          SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale
+                                (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) t.toNNReal ^
+                              2 ≤
+                            C' * (t * √(Real.log t))
+'SquareIce.FullPlaneWalk.QuenchedJ1.eventual_transverseSpatialScale_sq_bounds_of_dchlrr_zeroWinding_of_qhcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.mainMomentStatement_fullPlane_of_qip_transverseEnergy_of_dchlrr_zeroWinding : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (V : ℝ → ℝ)
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  StrictMono φ →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+        ∀ {K₀ R : ℝ},
+          0 ≤ K₀ →
+            (∀ (r : ℝ), R ≤ r → |V r - SquareIce.FullPlaneWalk.QuenchedJ1.manuscriptHeightEnergy (↑π) r| ≤ K₀) →
+              SquareIce.FullPlaneWalk.QuenchedJ1.qip D
+                  (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude V) →
+                SquareIce.MainMomentStatement (SquareIce.FullPlaneWalk.fullPlaneAnnealedSecondMoment D 0)
+'SquareIce.FullPlaneWalk.QuenchedJ1.mainMomentStatement_fullPlane_of_qip_transverseEnergy_of_dchlrr_zeroWinding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.singleton_transverseMassSum : (SquareIce.Transverse.massSum {(Real.pi, 0)} fun x =>
+    1) =
+  1
+'SquareIce.FullPlaneWalk.QuenchedJ1.singleton_transverseMassSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.singleton_transverseEnergy : (SquareIce.Transverse.physicalEnergySum {(Real.pi, 0)}
+    fun x => 1) =
+  4
+'SquareIce.FullPlaneWalk.QuenchedJ1.singleton_transverseEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.singleton_transverseEnergy_ne_massSum : (SquareIce.Transverse.physicalEnergySum
+    {(Real.pi, 0)} fun x => 1) ≠
+  SquareIce.Transverse.massSum {(Real.pi, 0)} fun x => 1
+'SquareIce.FullPlaneWalk.QuenchedJ1.singleton_transverseEnergy_ne_massSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.singleton_transverseEnergyAmplitude_sq : ∀ (r : ℝ),
+  SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude
+        (fun x => SquareIce.Transverse.physicalEnergySum {(Real.pi, 0)} fun x => 1) r ^
+      2 =
+    4
+'SquareIce.FullPlaneWalk.QuenchedJ1.singleton_transverseEnergyAmplitude_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.QuenchedJ1.singleton_unitTime_transverseSpatialScale_sq : SquareIce.FullPlaneWalk.QuenchedJ1.paperSpatialScale
+      (SquareIce.FullPlaneWalk.QuenchedJ1.transverseEnergyAmplitude fun x =>
+        SquareIce.Transverse.physicalEnergySum {(Real.pi, 0)} fun x => 1)
+      1 ^
+    2 =
+  2
+'SquareIce.FullPlaneWalk.QuenchedJ1.singleton_unitTime_transverseSpatialScale_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

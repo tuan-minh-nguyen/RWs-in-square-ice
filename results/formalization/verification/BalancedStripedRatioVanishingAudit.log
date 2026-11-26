@@ -1,0 +1,35 @@
+SquareIce.TorusLimit.two_pow_sq_le_card_zeroWinding : ∀ (m : ℕ) [inst : NeZero (2 * m)],
+  2 ^ m ^ 2 ≤ Fintype.card (SquareIce.TorusLimit.ZeroWindingEnvironment (2 * m))
+SquareIce.TorusLimit.two_pow_sq_le_card_balanced : ∀ (m : ℕ) [inst : NeZero (2 * m)],
+  2 ^ m ^ 2 ≤ Fintype.card (SquareIce.TorusLimit.BalancedEnvironment (2 * m))
+SquareIce.TorusLimit.stripedWindingRatio : (m : ℕ) → [NeZero (2 * m)] → ℝ
+SquareIce.TorusLimit.stripedWindingRatio_le_two_mul_half_pow : ∀ (m : ℕ) [inst : NeZero (2 * m)],
+  3 ≤ m → SquareIce.TorusLimit.stripedWindingRatio m ≤ 2 * (1 / 2) ^ m
+SquareIce.TorusLimit.tendsto_stripedWindingRatio : Filter.Tendsto
+  (fun k => SquareIce.TorusLimit.stripedWindingRatio (k + 1)) Filter.atTop (nhds 0)
+SquareIce.TorusLimit.tendsto_wave95_maximalWindingRatio : Filter.Tendsto
+  (fun k =>
+    2 * ↑((2 * (k + 1)).choose (k + 1)) / ↑(Fintype.card (SquareIce.TorusLimit.BalancedEnvironment (2 * (k + 1)))))
+  Filter.atTop (nhds 0)
+SquareIce.TorusLimit.stripedWindingRatio_has_no_uniform_positive_floor : ¬∃ c,
+    0 < c ∧ ∀ (k : ℕ), c ≤ SquareIce.TorusLimit.stripedWindingRatio (k + 1)
+SquareIce.TorusLimit.twoTorus_stripedWindingRatio : SquareIce.TorusLimit.stripedWindingRatio 1 = 2 / 5
+SquareIce.TorusLimit.fourTorus_sixteen_le_card_zeroWinding : 16 ≤
+  Fintype.card (SquareIce.TorusLimit.ZeroWindingEnvironment 4)
+SquareIce.TorusLimit.sixTorus_stripedWindingRatio_le_quarter : SquareIce.TorusLimit.stripedWindingRatio 3 ≤ 1 / 4
+'SquareIce.TorusLimit.two_pow_sq_le_card_zeroWinding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.two_pow_sq_le_card_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.stripedWindingRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.stripedWindingRatio_le_two_mul_half_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.tendsto_stripedWindingRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.tendsto_wave95_maximalWindingRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.stripedWindingRatio_has_no_uniform_positive_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.twoTorus_stripedWindingRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.fourTorus_sixteen_le_card_zeroWinding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareIce.TorusLimit.sixTorus_stripedWindingRatio_le_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

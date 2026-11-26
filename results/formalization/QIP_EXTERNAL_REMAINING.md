@@ -5,11 +5,14 @@ ice argument, not bibliographic citations used only for background. The
 status refers to **the cited result or the needed substantial fragment**, not
 to whether vaguely related notation exists elsewhere in the project.
 
-**Partial proved** means that some checked useful specialization, reduction or
-actual-model fragment exists. It does not license omission of the missing
-clauses or the stronger external theorem. **Not yet proved anything** means
-that no consequential portion of the cited result has been established locally;
-surrounding APIs do not change that status.
+**Full proved** means that the complete corresponding native Lean assertion is
+proved with its explicit hypotheses and only the standard logical axioms; it
+does not claim formalisation of an entire external paper. **Partial proved**
+means that some checked useful specialization, reduction or actual-model
+fragment exists. It does not license omission of the missing clauses or the
+stronger external theorem. **Not proved at all** means that no consequential
+portion of the cited result has been established locally; surrounding APIs do
+not change that status.
 
 **NguyenQ is explicitly not an external input to the conditional QIP.**
 Its mechanisms relevant to this paper are internal adaptation obligations. The
@@ -18,9 +21,9 @@ or applicable intermediate propositions rather than prove them. Its unfinished
 native adaptation steps therefore remain work, but are excluded from this table
 of dependencies available as external hypotheses.
 
-The current scope after Wave 94 has 960 modules and 683 registered audits. Status
-below still refers to the exact external clause and its intended application,
-not to whether a useful bounded fragment has been integrated.
+The current verified scope after Wave 96 has 990 modules and 699 registered
+audits. Status below still refers to the exact external clause and its intended
+application, not to whether a useful bounded fragment has been integrated.
 
 ## DKKLM — full-plane law, geometry, signs and arms
 
@@ -60,7 +63,7 @@ or separated-region coupling, and does not change the coupling status above.
 
 | cited input | local status | what is actually established, and what is not |
 |---|---|---|
-| Amri–Kerfaf Theorem 2.8: discrete Mikhlin multiplier theorem | **Not yet proved anything** | The repository has square-ice-specific symbol/derivative and some exact multiplier estimates, but not the general discrete singular Mikhlin theorem in the correct generality. |
+| Amri–Kerfaf Theorem 2.8: discrete Mikhlin multiplier theorem | **Not proved at all** | The repository has square-ice-specific symbol/derivative and some exact multiplier estimates, but not the general discrete singular Mikhlin theorem in the correct generality. |
 | Calderón–Coifman–Weiss transference, for the required augmented measure-preserving action | **Partial proved** | `InfiniteVolume/PhaseNormClosureTransference.lean` proves exact individual raw-norm transfer and a genuine norm-closure extension using differences of summable kernels and completeness. The literal augmented-action dictionary is retained. It does not establish raw singular approximants or the complete general CCW theorem, and it supplies no non-summable pointwise kernel representation. |
 | Moser iteration on the finite cell graph, together with both adjoint cell equations | **Partial proved** | Cell-minimizer adjoint/duality and source-absorption identities exist. Waves 72/73 add the literal joined-conductance cutoff identity, a local degree-controlled cutoff bound and a concrete lower-exponent graph-energy/moment inequality. The full local iteration and corresponding uniform cutoff estimate have not been proved. |
 | Ransford two-constants estimate (log-subharmonic maximum principle on a disk/slit) | **Partial proved** | `Analysis/JoukowskiTwoConstants.lean` proves a vector-valued Hadamard--Joukowski estimate on an ellipse/focal slit and vanishing slit-error limits. Wave 68 identifies the real positive-rate coarse/minimizer matrix and proves normalized expected Morera/Fubini continuation. Wave 69 applies these at one explicit radius-three coefficient-one geometry and proves the normalized-entry return, including a native real coarse-matrix slit version. Wave 72 proves native sampled-cell rectangle Fubini and differentiability from joint continuity and compact-local envelopes. The cell/statistical scale and literal outer/slit errors remain premises. This is not a general Ransford theorem, scale-uniform normalized `C_r(z)`, statistical real-slit estimate or original-unit physical rate-one response. |
@@ -398,3 +401,57 @@ native mechanisms and do not justify any global DKKLM, DCHLRR, Whitt or
 Ray–Spinka input as proved. No extra hypothesis or generic Gaussian/Wick model
 is introduced by these modules. Literal `qip`, conditional QIP and the
 moment-corollary remain unproved.
+
+## Wave 95 external-input boundary
+
+The conditional covariance-to-main-moment assembly consumes only the covariance
+clause of `qip` plus explicit two-sided squared-scale logarithmic bounds. It
+proves neither the external DCHLRR estimate, its normalization/physical-scale
+identification, product uniform integrability nor `qip`. Actual positive-mass
+cell moments retain their amplitude/radius/growth and small-mass restrictions;
+finite-prefix exit calculations do not supply a growing-ball law or tightness.
+The one-axis AE reconstruction obstruction says nothing about arbitrary joint
+observations or null completion.
+
+Finite striped complementary-winding positivity does not establish a
+volume-uniform density floor or a limiting law. The late weighted reflection
+and positive-count mixed conditional compensation do not supply adjoint Moser
+iteration, a complete joint-natural martingale or the Whitt bracket inputs.
+Accordingly no DKKLM, DCHLRR, Ray–Spinka, Mikhlin/CCW, Ransford, Moser, Wu,
+Freedman or Whitt status changes to full proved. Both principal targets and the
+proposed cited-input conditional QIP remain unproved.
+
+## Wave 96 external-input boundary
+
+`PaperTransverseScaleBridge` now identifies the literal `paperSpatialScale` at
+`transverseEnergyAmplitude V = sqrt V` with the manuscript normalization and
+obtains the two-sided squared-scale bounds from eventual logarithmic estimates
+on $V$. Its DCHLRR application still consumes the explicit
+`PositiveLogTorusDCHLRRInput` and the separate $|V-H|\le K_0$ (`qhcomp`)
+comparison. Neither the torus-uniform DCHLRR input nor `qhcomp`, model
+identification or a small-mass physical response is proved.
+
+The positive-mass actual cutoff statistic is bounded-covariant, not the older
+finite-range consumer; it does not close that consumer's radius/growth/scale or
+small-$\nu$ requirements. Zero-arrival mixed Hermitian stratified identities
+are now proved, but all-count pre-stopping projection, joint-natural
+predictable covariation and its normalized limit remain open. Joint initial
+visibility covers only the first prefix and its restricted quenched law, not
+arbitrary-$k$ reconstruction or null completion.
+
+Raw/phase compatibility is proved only on a controlled translation-fixed
+four-step class, with a six-periodic norm counterexample at cutoff three. This
+does not supply general singular approximation, augmented Mikhlin/CCW or
+transference. The optional-seam reflected energy bound has nine bond fibres
+and factor 18; it does not complete adjoint Moser iteration or changing-cell
+statistics.
+
+The terminal covariance reduction requires uniform bounds on actual terminal
+product squared moments. The old raw Poisson-count majorant is proved to
+diverge at logarithmic normalization, so it does not discharge physical UI,
+tightness, corrector removal or the Whitt/FCLT inputs. Finally, the old striped
+winding ratio itself tends to zero by comparison with $2^{m^2}$ native
+both-zero-winding configurations. No limit or floor follows for the full
+complement or its integrals, and no DKKLM/DCHLRR/Ray–Spinka status changes to
+full proved. Literal `qip`, conditional QIP and `MainMomentStatement` remain
+unproved.

@@ -1,0 +1,145 @@
+SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude : ℝ → ℝ → ℝ
+'SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.one_le_positiveMassCellAmplitude : ∀ (C ν : ℝ),
+  1 ≤ SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude C ν
+'SquareIce.ComponentBandBridge.ComponentNormalized.one_le_positiveMassCellAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.inv_le_positiveMassCellAmplitude : ∀ (C ν : ℝ),
+  ν⁻¹ ≤ SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude C ν
+'SquareIce.ComponentBandBridge.ComponentNormalized.inv_le_positiveMassCellAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.two_mul_le_positiveMassCellAmplitude : ∀ (C ν : ℝ),
+  2 * C ≤ SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude C ν
+'SquareIce.ComponentBandBridge.ComponentNormalized.two_mul_le_positiveMassCellAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.max_one_inv_le_positiveMassCellAmplitude : ∀ (C ν : ℝ),
+  max 1 ν⁻¹ ≤ SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude C ν
+'SquareIce.ComponentBandBridge.ComponentNormalized.max_one_inv_le_positiveMassCellAmplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.ComponentBandBridge.BoundedCovariantFaceField →
+    SquareIce.CellGrid.Rect → (ν : ℝ) → 0 < ν → SquareIce.InfiniteVolume.Axis → EuclideanSpace ℝ (Fin 2) → ℝ
+'SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment_nonneg : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (i : SquareIce.InfiniteVolume.Axis) (q : EuclideanSpace ℝ (Fin 2)),
+  0 ≤ SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment D G U ν hν i q
+'SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.measurable_fourthEnergy_boundedCovariantCellData : ∀
+  (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField) (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν)
+  (P : SquareIce.FiniteCell.Datum2),
+  Measurable fun a =>
+    U.fourthEnergy
+      (SquareIce.InfiniteVolume.StationaryCellTrial.localGradient U ν hν
+        (SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData G U a 0) P)
+'SquareIce.ComponentBandBridge.ComponentNormalized.measurable_fourthEnergy_boundedCovariantCellData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.integrable_fourthEnergy_boundedCovariantCellData_of_inv_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (i : SquareIce.InfiniteVolume.Axis) (s : ℝ),
+  max 1 ν⁻¹ ≤ s →
+    2 * G.bound ≤ s →
+      MeasureTheory.Integrable
+        (fun a =>
+          U.fourthEnergy
+            (SquareIce.InfiniteVolume.StationaryCellTrial.localGradient U ν hν
+              (SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCellFaceData G U a 0)
+              (SquareIce.FullPlaneWalk.coordinateDatum i (s • EuclideanSpace.single i 1))))
+        (SquareIce.InfiniteVolume.StationaryCellTrial.jointLaw D U)
+'SquareIce.ComponentBandBridge.ComponentNormalized.integrable_fourthEnergy_boundedCovariantCellData_of_inv_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment_le_fifty_of_inv_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (i : SquareIce.InfiniteVolume.Axis) (s : ℝ),
+  max 1 ν⁻¹ ≤ s →
+    2 * G.bound ≤ s →
+      SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment D G U ν hν i
+          (s • EuclideanSpace.single i 1) ≤
+        50 * U.area * s ^ 8
+'SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment_le_fifty_of_inv_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment_canonicalAmplitude_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : 0 < ν) (i : SquareIce.InfiniteVolume.Axis),
+  SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment D G U ν hν i
+      (SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude G.bound ν •
+        EuclideanSpace.single i 1) ≤
+    50 * U.area * SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude G.bound ν ^ 8
+'SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment_canonicalAmplitude_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment_square_canonicalAmplitude_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (G : SquareIce.ComponentBandBridge.BoundedCovariantFaceField) (N : ℕ)
+  (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (i : SquareIce.InfiniteVolume.Axis),
+  SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment D G
+      (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) ν hν i
+      (SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude G.bound ν •
+        EuclideanSpace.single i 1) ≤
+    50 * ↑N ^ 2 * SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude G.bound ν ^ 8
+'SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment_square_canonicalAmplitude_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFourthCellMoment_canonicalAmplitude_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n N : ℕ) (hN : 0 < N) (ν : ℝ) (hν : 0 < ν) (i : SquareIce.InfiniteVolume.Axis),
+  SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment D
+      (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField D hfinite n)
+      (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) ν hν i
+      (SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude
+          (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField D hfinite n).bound ν •
+        EuclideanSpace.single i 1) ≤
+    50 * ↑N ^ 2 *
+      SquareIce.ComponentBandBridge.ComponentNormalized.positiveMassCellAmplitude
+          (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField D hfinite n).bound ν ^
+        8
+'SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFourthCellMoment_canonicalAmplitude_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.eastArrowStreamPerturbation : SquareIce.ComponentBandBridge.BoundedCovariantFaceField
+'SquareIce.ComponentBandBridge.eastArrowStreamPerturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.ComponentBandBridge.eastArrowStreamPerturbation_diagonal : SquareIce.ComponentBandBridge.eastArrowStreamPerturbation.toFun
+    SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment 0 =
+  1
+'SquareIce.ComponentBandBridge.eastArrowStreamPerturbation_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.eastArrowStreamPerturbation_reverse_diagonal : SquareIce.ComponentBandBridge.eastArrowStreamPerturbation.toFun
+    (SquareIce.reverse
+      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment)
+    0 =
+  -1
+'SquareIce.ComponentBandBridge.eastArrowStreamPerturbation_reverse_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.eastArrowStreamPerturbation_nonconstant : SquareIce.ComponentBandBridge.eastArrowStreamPerturbation.toFun
+    SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment 0 ≠
+  SquareIce.ComponentBandBridge.eastArrowStreamPerturbation.toFun
+    (SquareIce.reverse
+      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment)
+    0
+'SquareIce.ComponentBandBridge.eastArrowStreamPerturbation_nonconstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.eastArrowStreamPerturbation_finiteOrbit_quarterMass_cellMoment_le : SquareIce.ComponentBandBridge.ComponentNormalized.boundedCovariantCoordinateFourthCellMoment
+    SquareIce.FiniteOrbitExample.model SquareIce.ComponentBandBridge.eastArrowStreamPerturbation
+    SquareIce.CellGrid.Rect.rect22 (1 / 4) ⋯ 0 (4 • EuclideanSpace.single 0 1) ≤
+  50 * 2 ^ 2 * 4 ^ 8
+'SquareIce.ComponentBandBridge.eastArrowStreamPerturbation_finiteOrbit_quarterMass_cellMoment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -965,3 +965,25 @@ import SquareIce.Probability.CorrectedNaturalMixedCurrentCompensationClient
 -- not a uniform limiting-density conclusion.
 import SquareIce.TorusLimit.BalancedMaximalWindingComplement
 import SquareIce.TorusLimit.BalancedMaximalWindingComplementClient
+
+-- Wave 96 accepted bounded directions G, A, F, D and C.
+import SquareIce.Probability.ActualCutoffPositiveMassCellStatistics
+import SquareIce.Probability.ActualCutoffPositiveMassCellStatisticsClient
+import SquareIce.Probability.CorrectedNaturalMixedZeroArrival
+import SquareIce.Probability.CorrectedNaturalMixedZeroArrivalClient
+import SquareIce.Analysis.SingularSheetRawPhaseControlledCompatibility
+import SquareIce.Analysis.SingularSheetRawPhaseControlledCompatibilityClient
+import SquareIce.Probability.PaperTransverseScaleBridge
+import SquareIce.Probability.PaperTransverseScaleBridgeClient
+import SquareIce.Analysis.CellJoinedReflectedEnergy
+import SquareIce.Analysis.CellJoinedReflectedEnergyClient
+
+-- Wave 96 independently reviewed late artifacts H and B; neither is a board acceptance.
+import SquareIce.Probability.QuenchedJ1TerminalCovariance
+import SquareIce.Probability.QuenchedJ1TerminalCovarianceClient
+import SquareIce.Probability.CorrectedNaturalJointInitialVisibility
+import SquareIce.Probability.CorrectedNaturalJointInitialVisibilityClient
+
+-- Wave 96 accepted E: only the old striped ratio vanishes, not the full complement.
+import SquareIce.TorusLimit.BalancedStripedRatioVanishing
+import SquareIce.TorusLimit.BalancedStripedRatioVanishingClient

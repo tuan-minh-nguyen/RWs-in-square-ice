@@ -390,3 +390,21 @@ accepted swarm solution; the artifact was independently reviewed separately.
 Both notices remain retained, as is the complete Apache 2.0 file
 `SquareIce/LICENSE-TA_CETI`. The primary API records closed and unmerged.
 The unverified finite-graph issue candidates are not copied into the root.
+
+
+## Wave 96/97 preflight: covariation and tightness
+
+The existing LevyStochCalc, conditional-variance FCLT, Aldous/tightness,
+Freedman, Mikhlin/transference and cell-fold receipts were re-read before
+allocating the next directions. Two narrow Ceramic searches were also run:
+"Lean 4 martingale covariation square compensator conditional expectation
+Hermitian product proof" and "Lean 4 Skorokhod J1 martingale tightness
+conditional variance quenched invariance principle". Both returned no results.
+That is a search miss, not a nonexistence claim; no new external code was
+imported on its strength.
+
+The known `LevyStochCalc` square-compensator body and the already documented
+conditional-variance/Aldous sources remain mechanisms to inspect before any
+adaptation. Their statements do not construct SquareIce's projected natural
+covariation, physical terminal UI or changing-corrector tightness. Wave 96's
+native striped counting construction used no external Lean implementation.
