@@ -44,7 +44,8 @@ specialization is asserted as an extra external dependency.
 
 | cited input | local status | what is actually established, and what is not |
 |---|---|---|
-| Section 3.1 / Proposition 2.2 / Theorem 3.1: identify the infinite-volume proper-3-colouring law | **Partial proved** | The project has fully proved the deterministic height/proper-3-colouring correspondence with uniqueness at fixed residue. That does not identify the relevant random full-plane colouring law as the Ray–Spinka measure; that identification is still missing. |
+| Section 3.1: full-plane deterministic height/proper-3-colouring correspondence | **Full proved** | `HeightColoring.lean` establishes `existsUnique_height_of_properColoring`, its zero-base version, `height_isProperColoring`, and the native environment bridge. This uses no external probabilistic input. The general simply connected finite-domain assertion and finite uniform-law pushforward are separate and are not certified by this full-plane theorem alone. |
+| Proposition 2.2 / Theorem 3.1: identify the infinite-volume proper-3-colouring law | **Partial proved** | The full-plane deterministic correspondence does not identify the relevant random full-plane colouring law as the Ray–Spinka measure; that identification is still missing. |
 | Section 4.2, equations (4.7)–(4.8): separated-region coupling, with its enrichment/exploration argument | **Partial proved** | `Probability/RaySpinkaAdaptiveExteriorIndependence.lean` proves the initial finite adaptive reveal/resample product law and exact cross-expectation factorization, including literal square-lattice models and compatibility-based predecessors. Nested-loop compatibility instantiation, exponential decrement (4.7), two-step estimate (4.8), common-interior successful coupling and the actual infinite-volume power-law remain unproved. |
 
 The deterministic lattice colouring dictionary is therefore **not** to be
