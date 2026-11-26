@@ -1,0 +1,275 @@
+@SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleEligibleChild : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} → SquareIce.RaySpinka.EssentialLoopDatum h v → Type
+'SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleEligibleChild' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleOutermostChild : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} → SquareIce.RaySpinka.LoopGeometry v → SquareIce.RaySpinka.EssentialLoopDatum h v → Prop
+'SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleOutermostChild' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleOutermostChild.ofRaw : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  {parent : SquareIce.RaySpinka.EssentialLoopDatum h v} {δ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild δ parent →
+    SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop δ →
+      SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleOutermostChild δ parent
+'SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleOutermostChild.ofRaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleGeometryAtDomain : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} → SquareIce.RaySpinka.EssentialLoopDatum h v → Finset (ℤ × ℤ) → Prop
+'SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleGeometryAtDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleGeometryRepresentative? : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} →
+    (parent : SquareIce.RaySpinka.EssentialLoopDatum h v) →
+      Finset (ℤ × ℤ) → Option (SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleEligibleChild parent)
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleGeometryRepresentative?' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleGeometryRepresentative?_domain : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  {parent : SquareIce.RaySpinka.EssentialLoopDatum h v} {D : Finset (ℤ × ℤ)}
+  {γ : SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleEligibleChild parent},
+  SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleGeometryRepresentative? parent D = some γ → (↑γ).enclosed = D
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleGeometryRepresentative?_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleGeometryRepresentative?_eq_none : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  (parent : SquareIce.RaySpinka.EssentialLoopDatum h v) (D : Finset (ℤ × ℤ)),
+  SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleGeometryRepresentative? parent D = none ↔
+    ¬SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleGeometryAtDomain parent D
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleGeometryRepresentative?_eq_none' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleChildren : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} →
+    (parent : SquareIce.RaySpinka.EssentialLoopDatum h v) →
+      Finset (SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleEligibleChild parent)
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleChildren' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.mem_sourceSimpleChildren : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  {parent : SquareIce.RaySpinka.EssentialLoopDatum h v}
+  {γ : SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleEligibleChild parent},
+  γ ∈ SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleChildren parent ↔
+    ∃ D ⊆ parent.certificate.enclosed,
+      SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleGeometryRepresentative? parent D = some γ
+'SquareIce.RaySpinka.SourceSimpleCatalogue.mem_sourceSimpleChildren' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleChildren_domainExhaustive : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  (parent : SquareIce.RaySpinka.EssentialLoopDatum h v) {δ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry δ parent →
+    ∃ γ ∈ SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleChildren parent, δ.enclosed = (↑γ).enclosed
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleChildren_domainExhaustive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild? : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} →
+    (parent : SquareIce.RaySpinka.EssentialLoopDatum h v) →
+      Option (SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleEligibleChild parent)
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?_mem : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  {parent : SquareIce.RaySpinka.EssentialLoopDatum h v}
+  {γ : SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleEligibleChild parent},
+  SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild? parent = some γ →
+    γ ∈ SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleChildren parent
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?_none_iff : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  (parent : SquareIce.RaySpinka.EssentialLoopDatum h v),
+  SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild? parent = none ↔
+    ∀ (δ : SquareIce.RaySpinka.LoopGeometry v),
+      ¬SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry δ parent
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?_none_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?_none_of_raw_none : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  {parent : SquareIce.RaySpinka.EssentialLoopDatum h v},
+  SquareIce.RaySpinka.genuineOutermostEssentialGeometry? parent = none →
+    SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild? parent = none
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?_none_of_raw_none' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?_enclosed_eq_of_maximum : ∀ {v : ℤ × ℤ}
+  {h : ℤ × ℤ → ℤ} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v} {θ : SquareIce.RaySpinka.LoopGeometry v}
+  {γ : SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleEligibleChild parent},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry θ parent →
+    (∀ (δ : SquareIce.RaySpinka.LoopGeometry v),
+        SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry δ parent → δ.enclosed ⊆ θ.enclosed) →
+      SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild? parent = some γ → (↑γ).enclosed = θ.enclosed
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?_enclosed_eq_of_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild_of_selection_of_maximum : ∀ {v : ℤ × ℤ}
+  {h : ℤ × ℤ → ℤ} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v} {θ : SquareIce.RaySpinka.LoopGeometry v}
+  {γ : SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleEligibleChild parent},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry θ parent →
+    (∀ (δ : SquareIce.RaySpinka.LoopGeometry v),
+        SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry δ parent → δ.enclosed ⊆ θ.enclosed) →
+      SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild? parent = some γ →
+        SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleOutermostChild (↑γ) parent
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild_of_selection_of_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?_height_eq_of_maximum : ∀ {v : ℤ × ℤ}
+  {h : ℤ × ℤ → ℤ} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v} {θ : SquareIce.RaySpinka.LoopGeometry v}
+  {γ : SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleEligibleChild parent},
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry θ parent →
+    (∀ (δ : SquareIce.RaySpinka.LoopGeometry v),
+        SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry δ parent → δ.enclosed ⊆ θ.enclosed) →
+      SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild? parent = some γ →
+        (↑γ).circuitHeight h = θ.circuitHeight h
+'SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?_height_eq_of_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleSaturation.enclosed_subset_revealed_of_shellResampling_sourceSimple : ∀ {v : ℤ × ℤ}
+  {h h' : ℤ × ℤ → ℤ} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v}
+  {parent' : SquareIce.RaySpinka.EssentialLoopDatum h' v} {δ η : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild δ parent →
+    SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop δ →
+      SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry η parent' →
+        parent'.certificate.enclosed = parent.certificate.enclosed →
+          parent'.certificate.exterior = parent.certificate.exterior →
+            parent'.height = parent.height →
+              SquareIce.RaySpinka.AdaptiveShellSaturation.ShellResampling δ h h' → η.enclosed ⊆ δ.enclosed
+'SquareIce.RaySpinka.SourceSimpleSaturation.enclosed_subset_revealed_of_shellResampling_sourceSimple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleSaturation.sourceSimpleOutermostChild_shellResampling : ∀ {v : ℤ × ℤ}
+  {h h' : ℤ × ℤ → ℤ} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v}
+  {parent' : SquareIce.RaySpinka.EssentialLoopDatum h' v} {δ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild δ parent →
+    SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop δ →
+      parent'.certificate.enclosed = parent.certificate.enclosed →
+        parent'.certificate.exterior = parent.certificate.exterior →
+          parent'.height = parent.height →
+            SquareIce.RaySpinka.AdaptiveShellSaturation.ShellResampling δ h h' →
+              SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleOutermostChild δ parent'
+'SquareIce.RaySpinka.SourceSimpleSaturation.sourceSimpleOutermostChild_shellResampling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleSaturation.exists_sourceSimpleOutermost_shellResampling : ∀ {v : ℤ × ℤ}
+  {h h' : ℤ × ℤ → ℤ} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v}
+  {parent' : SquareIce.RaySpinka.EssentialLoopDatum h' v} {δ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild δ parent →
+    SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop δ →
+      parent'.certificate.enclosed = parent.certificate.enclosed →
+        parent'.certificate.exterior = parent.certificate.exterior →
+          parent'.height = parent.height →
+            SquareIce.RaySpinka.AdaptiveShellSaturation.ShellResampling δ h h' →
+              ∃ ε,
+                SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild? parent' = some ε ∧
+                  (↑ε).enclosed = δ.enclosed ∧ (↑ε).circuitHeight h' = δ.circuitHeight h
+'SquareIce.RaySpinka.SourceSimpleSaturation.exists_sourceSimpleOutermost_shellResampling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SourceSimpleSaturation.exists_sourceSimpleOutermost_shellFiber : ∀ {v : ℤ × ℤ}
+  {γ δ : SquareIce.RaySpinka.LoopGeometry v} (a : ↑↑γ.enclosed) (H : ℤ) (hH : H % 2 = 0)
+  (h₀ : SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)
+  (houter :
+    SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild δ
+      (SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀)),
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop δ →
+    ∀ (h : SquareIce.RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ ⋯),
+      ∃ ε,
+        SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?
+              (SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH ↑h) =
+            some ε ∧
+          (↑ε).enclosed = δ.enclosed ∧
+            (↑ε).circuitHeight (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight γ ↑h) =
+              δ.circuitHeight (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight γ h₀)
+'SquareIce.RaySpinka.SourceSimpleSaturation.exists_sourceSimpleOutermost_shellFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SourceSimpleCatalogue.Client.SixSourceParent : SquareIce.RaySpinka.EssentialLoopDatum
+  (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight))
+  0
+'SquareIce.RaySpinka.SourceSimpleCatalogue.Client.SixSourceParent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_initial_sourceSimpleGeometry : SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+  SquareIce.RaySpinka.SourceSimpleCatalogue.Client.SixSourceParent
+'SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_initial_sourceSimpleGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_initial_rawOutermost : SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+  SquareIce.RaySpinka.SourceSimpleCatalogue.Client.SixSourceParent
+'SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_initial_rawOutermost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_initial_sourceSimpleOutermost : SquareIce.RaySpinka.SourceSimpleCatalogue.SourceSimpleOutermostChild
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+  SquareIce.RaySpinka.SourceSimpleCatalogue.Client.SixSourceParent
+'SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_initial_sourceSimpleOutermost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_initial_sourceSimpleOutermost_ne_none : SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?
+    SquareIce.RaySpinka.SourceSimpleCatalogue.Client.SixSourceParent ≠
+  none
+'SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_initial_sourceSimpleOutermost_ne_none' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_initial_sourceSimple_selection : ∃ γ,
+  SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?
+        SquareIce.RaySpinka.SourceSimpleCatalogue.Client.SixSourceParent =
+      some γ ∧
+    (↑γ).enclosed = SquareIce.RaySpinka.diamond 4 ∧
+      (↑γ).circuitHeight
+          (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+            SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+            ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+                SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+                SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+                SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)) =
+        2
+'SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_initial_sourceSimple_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_sourceSimple_selection_of_shell : ∀
+  (h : SquareIce.RaySpinka.InitialLoopPosterior.Client.SixInitial),
+  SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    ∃ ε,
+      SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?
+            (SquareIce.RaySpinka.InitialLoopPosterior.initialParent
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+              SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) =
+          some ε ∧
+        (↑ε).enclosed = SquareIce.RaySpinka.diamond 4 ∧
+          (↑ε).circuitHeight
+              (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+                SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+                    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+                    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+                    SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+                  h)) =
+            2
+'SquareIce.RaySpinka.SourceSimpleCatalogue.Client.closedFour_sourceSimple_selection_of_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,79 @@
+import SquareIce
+import SquareIce.Probability.RaySpinkaFiniteNativeLawBridge
+import SquareIce.Probability.RaySpinkaFiniteNativeLawBridgeClient
+
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.alternatingHeightLaw
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.alternatingHeightLaw
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.alternatingHeightLaw_map_mod_three
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.alternatingHeightLaw_map_mod_three
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.extendedProperColoring
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.extendedProperColoring
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.extendedProperColoring_injective
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.extendedProperColoring_injective
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.nativeEnvironment
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.nativeEnvironment
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.normalizedHeight_nativeEnvironment
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.normalizedHeight_nativeEnvironment
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.nativeGauge
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.nativeGauge
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.shiftedIceColoring_nativeGauge
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.shiftedIceColoring_nativeGauge
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.environmentOfColoring_extendedProperColoring
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.environmentOfColoring_extendedProperColoring
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.nativeGaugeLaw
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.nativeGaugeLaw
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.extendedColoringLaw
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.extendedColoringLaw
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.nativeEnvironmentLaw
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.nativeEnvironmentLaw
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.nativeGaugeLaw_map_shiftedIceColoring
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.nativeGaugeLaw_map_shiftedIceColoring
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.extendedColoringLaw_map_environmentOfColoring
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.extendedColoringLaw_map_environmentOfColoring
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.extendedColoringLaw_apply_extendedProperColoring
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.extendedColoringLaw_apply_extendedProperColoring
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.nativeGaugeProbability
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.nativeGaugeProbability
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.extendedColoringProbability
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.extendedColoringProbability
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.nativeEnvironmentProbability
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.nativeEnvironmentProbability
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.nativeGaugeProbability_map_coloringIceMeasurableEquiv
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.nativeGaugeProbability_map_coloringIceMeasurableEquiv
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.anchoredEnvironmentLaw_extendedColoringProbability
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.anchoredEnvironmentLaw_extendedColoringProbability
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.finite_anchored_height_cylinders
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.finite_anchored_height_cylinders
+
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientDomain
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientDomain
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientDomain_exteriorConnected
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientDomain_exteriorConnected
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientAnchor
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientAnchor
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientAnchor_not_mem
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientAnchor_not_mem
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientZeroColoring
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientZeroColoring
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientTwoColoring
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientTwoColoring
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientZeroColoring_origin
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientZeroColoring_origin
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientTwoColoring_origin
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientTwoColoring_origin
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientColorings_ne
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientColorings_ne
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_extended_point_mass_pos
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_extended_point_mass_pos
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_two_positive_configurations
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_two_positive_configurations
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientOriginTwoEvent
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.clientOriginTwoEvent
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_extendedTwo_mem_originTwoEvent
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_extendedTwo_mem_originTwoEvent
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_originTwo_probability_pos
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_originTwo_probability_pos
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_nativeGaugeLaw_eq
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_nativeGaugeLaw_eq
+#check @SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_anchoredEnvironmentLaw_eq
+#print axioms SquareIce.RaySpinka.FiniteNativeLawBridge.Client.client_anchoredEnvironmentLaw_eq

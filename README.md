@@ -97,13 +97,13 @@ in `smwx9lfml` and `smwxamiep`.
 retain their historical scopes. The current ledger is
 [`DEPENDENCIES.md`](results/formalization/DEPENDENCIES.md).
 
-A subsequent Ray–Spinka integration has also passed **1,175 modules, 788
-registered audits and 1,104 aggregate imports**, with **5,356 unique integrated
-probes**, **19,151 permitted-axiom groups**, **249 axiom-free declarations** and
+A subsequent combined integration has also passed **1,180 modules, 790
+registered audits and 1,109 aggregate imports**, with **5,421 unique integrated
+probes**, **19,279 permitted-axiom groups**, **251 axiom-free declarations** and
 only the permitted logical axioms. Its complete logs are
-[`BUILD_1175_dependency_aware.log`](results/formalization/BUILD_1175_dependency_aware.log)
-and [`verification/run-1175.log`](results/formalization/verification/run-1175.log),
-with [`verification/ray-spinka-selection-source-obstruction-pass.json`](results/formalization/verification/ray-spinka-selection-source-obstruction-pass.json).
+[`BUILD_1180_dependency_aware.log`](results/formalization/BUILD_1180_dependency_aware.log)
+and [`verification/run-1180.log`](results/formalization/verification/run-1180.log),
+with [`verification/ray-spinka-source-simple-finite-native-pass.json`](results/formalization/verification/ray-spinka-source-simple-finite-native-pass.json).
 It does not discharge the O1 model/statistical inputs below or either principal
 target. The preceding 1,076-module O1 checkpoint is retained as historical
 background, not as the latest file count.
