@@ -157,12 +157,12 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,180 Lean files** and all
-**790 registered audits**, with **5,421 unique integrated probes**,
-**19,279 permitted axiom groups** and **251 axiom-free declarations in the run**.
+The latest **completed global pipeline** checked **1,185 Lean files** and all
+**792 registered audits**, with **5,545 unique integrated probes**,
+**19,511 permitted axiom groups** and **267 axiom-free declarations in the run**.
 Declarations use only `propext`, `Classical.choice`, and `Quot.sound`. See
-`BUILD_1180_dependency_aware.log`, `verification/run-1180.log` and the
-machine-derived `verification/ray-spinka-source-simple-finite-native-pass.json` for
+`BUILD_1185_dependency_aware.log`, `verification/run-1185.log` and the
+machine-derived `verification/ray-spinka-raw-simple-path-normalization-pass.json` for
 the measured gate; this is not a proof of global planar duality or RSW.
 
 Earlier ten accepted packages supplied the orthogonality and same-scale
@@ -320,14 +320,14 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 1180 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 1185 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **790** registered audit files passed, with **19,151** permitted axiom groups,
-**251 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_1180_dependency_aware.log` and
-`verification/run-1180.log`; exact machine counts are in
-`verification/ray-spinka-source-simple-finite-native-pass.json`. The root has 1,104 aggregate imports,
-1,367 artifacts and 5,421 unique integrated probes. The verifier accepts
+All **792** registered audit files passed, with **19,151** permitted axiom groups,
+**267 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
+`Quot.sound`. The retained logs are `BUILD_1185_dependency_aware.log` and
+`verification/run-1185.log`; exact machine counts are in
+`verification/ray-spinka-raw-simple-path-normalization-pass.json`. The root has 1,104 aggregate imports,
+1,367 artifacts and 5,545 unique integrated probes. The verifier accepts
 `--jobs N`. Main probabilistic inputs remain undischarged. No from-empty-cache
 rebuild is claimed.
 
@@ -338,7 +338,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_1180_dependency_aware.log` and `verification/run-1180.log`.
+checks are `BUILD_1185_dependency_aware.log` and `verification/run-1185.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

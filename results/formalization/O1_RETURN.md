@@ -10,7 +10,7 @@ verified integration checkpoints rather than discard validated work.  The
 repeated m1/m4 reports from `smwxvbw5q` and m1/m2 from `smwxvvotc` were already
 accepted; do not judge them again or claim they are pending new mathematics.
 
-## Integration to finish first
+## Integration completed before returning to O1
 
 - Current gated batch: eight modules, four audits, 111 direct declarations;
   proposed total 1,175 modules, 788 audits, 1,104 aggregate imports.  Build
@@ -74,3 +74,16 @@ about independence or full torus/Gibbs identification.  Genuine partial
 results must have non-vacuous clients and clearly named source hypotheses.
 
 Literal `qip`, `thm:main`, `MainMomentStatement` and full O1 remain open.
+
+## Current checkpoint
+
+The final five Ray–Spinka modules passed the cumulative 1,185-module/792-audit
+registry gate, including all 124 new direct declarations and the complete
+merged audit. This closes the integration of the current bounded Ray–Spinka
+wave; it is not completion of Ray–Spinka itself.
+
+The O1 return is underway in swarm `smwxy7ekb`: two members with the selected
+model, each limited to 400 steps, on the E1/selected-field sign law and native
+radius/crossing geometry. Additional reports are accepted only after exact
+statement and non-vacuity review plus independent reproduction. No further
+Ray–Spinka research wave has been opened after the requested return.

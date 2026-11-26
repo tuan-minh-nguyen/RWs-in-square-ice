@@ -1,0 +1,390 @@
+@SquareIce.RaySpinka.RawSimpleCover.RawSourceSimpleCover : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} → SquareIce.RaySpinka.EssentialLoopDatum h v → Prop
+'SquareIce.RaySpinka.RawSimpleCover.RawSourceSimpleCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCover.genuineOutermost_enclosed_eq_of_rawMaximum : ∀ {v : ℤ × ℤ} {h : ℤ × ℤ → ℤ}
+  {parent : SquareIce.RaySpinka.EssentialLoopDatum h v} {θ γ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.EssentialChildGeometry θ parent →
+    (∀ (δ : SquareIce.RaySpinka.LoopGeometry v),
+        SquareIce.RaySpinka.EssentialChildGeometry δ parent → δ.enclosed ⊆ θ.enclosed) →
+      SquareIce.RaySpinka.genuineOutermostEssentialGeometry? parent = some γ → γ.enclosed = θ.enclosed
+'SquareIce.RaySpinka.RawSimpleCover.genuineOutermost_enclosed_eq_of_rawMaximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCover.raw_and_sourceSimple_selection_of_simple_rawOutermost : ∀ {v : ℤ × ℤ}
+  {h : ℤ × ℤ → ℤ} {parent : SquareIce.RaySpinka.EssentialLoopDatum h v} {θ : SquareIce.RaySpinka.LoopGeometry v},
+  SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild θ parent →
+    SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop θ →
+      SquareIce.RaySpinka.RawSimpleCover.RawSourceSimpleCover parent ∧
+        ∃ γ,
+          SquareIce.RaySpinka.genuineOutermostEssentialGeometry? parent = some γ ∧
+            γ.enclosed = θ.enclosed ∧
+              ∃ ε,
+                SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild? parent = some ε ∧
+                  (↑ε).enclosed = θ.enclosed ∧ (↑ε).circuitHeight h = θ.circuitHeight h
+'SquareIce.RaySpinka.RawSimpleCover.raw_and_sourceSimple_selection_of_simple_rawOutermost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone : ℕ → ℤ × ℤ → ℤ × ℤ → ℤ
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone' does not depend on any axioms
+SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_isHeight : ∀ (R : ℕ) (c : ℤ × ℤ),
+  SquareIce.IsHeight (SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone R c)
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_isHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_modEq : ∀ {R : ℕ},
+  ↑R % 2 = 0 →
+    ∀ {c : ℤ × ℤ},
+      SquareIce.RaySpinka.EvenVertex c →
+        ∀ (z : ℤ × ℤ),
+          SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone R c z % 2 =
+            SquareIce.RaySpinka.FiniteHeight.height01 z % 2
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter : ℤ × ℤ
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter' does not depend on any axioms
+SquareIce.RaySpinka.RawSimpleCoverObstruction.evenVertex_remoteCenter : SquareIce.RaySpinka.EvenVertex
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.evenVertex_remoteCenter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase : ℤ × ℤ → ℤ
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight : ℤ × ℤ → ℤ
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_isHeight : SquareIce.IsHeight
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_isHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_modEq : ∀ (z : ℤ × ℤ),
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase z % 2 = SquareIce.RaySpinka.FiniteHeight.height01 z % 2
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_isHeight : SquareIce.IsHeight
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_isHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_le_one : ∀ (z : ℤ × ℤ),
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase z ≤ 1
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.zero_le_twoIslandHeight_of_mem_diamond : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.diamond 10 → 0 ≤ SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight z
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.zero_le_twoIslandHeight_of_mem_diamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_add_le : ∀ (a b : ℤ × ℤ),
+  SquareIce.RaySpinka.latticeRadius (a + b) ≤ SquareIce.RaySpinka.latticeRadius a + SquareIce.RaySpinka.latticeRadius b
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_add_le' depends on axioms: [propext, Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_neg : ∀ (a : ℤ × ℤ),
+  SquareIce.RaySpinka.latticeRadius (-a) = SquareIce.RaySpinka.latticeRadius a
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_neg' does not depend on any axioms
+SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_le_sub_add : ∀ (z c : ℤ × ℤ),
+  SquareIce.RaySpinka.latticeRadius z ≤ SquareIce.RaySpinka.latticeRadius (z - c) + SquareIce.RaySpinka.latticeRadius c
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_le_sub_add' depends on axioms: [propext, Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_center_le : ∀ (z c : ℤ × ℤ),
+  SquareIce.RaySpinka.latticeRadius c ≤ SquareIce.RaySpinka.latticeRadius (z - c) + SquareIce.RaySpinka.latticeRadius z
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_center_le' depends on axioms: [propext, Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_remoteCenter : SquareIce.RaySpinka.latticeRadius
+    SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter =
+  6
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_remoteCenter' depends on axioms: [propext]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_eq : ∀ (R : ℕ) (c z : ℤ × ℤ),
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone R c z = ↑R - ↑(SquareIce.RaySpinka.latticeRadius (z - c))
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_eq' depends on axioms: [propext]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_zero_of_radius_ten : ∀ {z : ℤ × ℤ},
+  SquareIce.RaySpinka.latticeRadius z = 10 → SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight z = 0
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_zero_of_radius_ten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.evenVertex_of_latticeRadius_ten : ∀ {z : ℤ × ℤ},
+  SquareIce.RaySpinka.latticeRadius z = 10 → SquareIce.RaySpinka.EvenVertex z
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.evenVertex_of_latticeRadius_ten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCircuit : List (ℤ × ℤ)
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCircuit' does not depend on any axioms
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteCircuit_iff : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCircuit ↔
+    SquareIce.RaySpinka.latticeRadius (z - SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter) = 2
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteCircuit_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_two_of_mem_diamondCircuit : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.diamondCircuit → SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight z = 2
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_two_of_mem_diamondCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_two_of_mem_remoteCircuit : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCircuit →
+    SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight z = 2
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_two_of_mem_remoteCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_islands_of_twoIslandHeight_eq_two : ∀ {z : ℤ × ℤ},
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight z = 2 →
+    z ∈ SquareIce.RaySpinka.diamondCircuit ∨ z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCircuit
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_islands_of_twoIslandHeight_eq_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.not_diagonalAdjacent_of_mem_diamondCircuit_remoteCircuit : ∀
+  {z w : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.diamondCircuit →
+    w ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCircuit → ¬SquareIce.DiagonalAdjacent z w
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.not_diagonalAdjacent_of_mem_diamondCircuit_remoteCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.not_diagonalAdjacent_of_mem_remoteCircuit_diamondCircuit : ∀
+  {z w : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCircuit →
+    w ∈ SquareIce.RaySpinka.diamondCircuit → ¬SquareIce.DiagonalAdjacent z w
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.not_diagonalAdjacent_of_mem_remoteCircuit_diamondCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteDiamond : Finset (ℤ × ℤ)
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteDiamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteDiamond_iff : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteDiamond ↔
+    z - SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter ∈ SquareIce.RaySpinka.diamond 2
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteDiamond_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteCircuit_sub_iff : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCircuit ↔
+    z - SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter ∈ SquareIce.RaySpinka.diamondCircuit
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteCircuit_sub_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.tenCircuit : List (ℤ × ℤ)
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.tenCircuit' does not depend on any axioms
+SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTenCircuit : List (ℤ × ℤ)
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTenCircuit' does not depend on any axioms
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_tenCircuit_iff : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.tenCircuit ↔ SquareIce.RaySpinka.latticeRadius z = 10
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_tenCircuit_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_closedTenCircuit_iff : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTenCircuit ↔ SquareIce.RaySpinka.latticeRadius z = 10
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_closedTenCircuit_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_closedTenCircuit : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTenCircuit ↔ z ∈ SquareIce.RaySpinka.repeatedCircuit 10
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_closedTenCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTenGeometry : SquareIce.RaySpinka.LoopGeometry 0
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTenGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTen_simpleDiagonalLoop : SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTenGeometry
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTen_simpleDiagonalLoop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandParent : SquareIce.RaySpinka.EssentialLoopDatum
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight 0
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandParent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.nearCircuit : List (ℤ × ℤ)
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.nearCircuit' does not depend on any axioms
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_nearCircuit : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.nearCircuit ↔ z ∈ SquareIce.RaySpinka.diamondCircuit
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_nearCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.nearGeometry : SquareIce.RaySpinka.LoopGeometry 0
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.nearGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.near_simpleDiagonalLoop : SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.nearGeometry
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.near_simpleDiagonalLoop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.near_circuitHeight : SquareIce.RaySpinka.RawSimpleCoverObstruction.nearGeometry.circuitHeight
+    SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight =
+  2
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.near_circuitHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.near_sourceSimpleChild : SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.nearGeometry
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandParent
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.near_sourceSimpleChild' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit : List (ℤ × ℤ)
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit_subset : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit → z ∈ SquareIce.RaySpinka.diamond 10
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.rawFill : Finset (ℤ × ℤ)
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.rawFill' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_rawFill_iff : ∀ {z : ℤ × ℤ},
+  z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.rawFill ↔
+    z ∈ SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit ∨
+      ¬Relation.ReflTransGen
+          (SquareIce.RaySpinka.AvoidingColoringStep SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit) z (11, 11)
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_rawFill_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.origin_notReach_rawCircuit : ¬Relation.ReflTransGen
+    (SquareIce.RaySpinka.AvoidingColoringStep SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit) 0 (11, 11)
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.origin_notReach_rawCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter_notReach_rawCircuit : ¬Relation.ReflTransGen
+    (SquareIce.RaySpinka.AvoidingColoringStep SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit)
+    SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter (11, 11)
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter_notReach_rawCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry : SquareIce.RaySpinka.LoopGeometry 0
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.raw_circuitHeight : SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry.circuitHeight
+    SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight =
+  2
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.raw_circuitHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry_eligible : SquareIce.RaySpinka.EssentialChildGeometry
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandParent
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry_eligible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter_mem_rawGeometry : SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter ∈
+  SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry.enclosed
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter_mem_rawGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.not_rawSourceSimpleCover_twoIslandParent : ¬SquareIce.RaySpinka.RawSimpleCover.RawSourceSimpleCover
+    SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandParent
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.not_rawSourceSimpleCover_twoIslandParent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCoverObstruction.no_simple_rawOutermost_twoIslandParent : ¬∃ θ,
+    SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild θ
+        SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandParent ∧
+      SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalLoop θ
+'SquareIce.RaySpinka.RawSimpleCoverObstruction.no_simple_rawOutermost_twoIslandParent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCover.Client.SixSourceParent : SquareIce.RaySpinka.EssentialLoopDatum
+  (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+    ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight))
+  0
+'SquareIce.RaySpinka.RawSimpleCover.Client.SixSourceParent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_rawOutermost : SquareIce.RaySpinka.InitialLoopPosterior.SourceOutermostChild
+  SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+  SquareIce.RaySpinka.RawSimpleCover.Client.SixSourceParent
+'SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_rawOutermost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_raw_and_sourceSimple_selection : SquareIce.RaySpinka.RawSimpleCover.RawSourceSimpleCover
+    SquareIce.RaySpinka.RawSimpleCover.Client.SixSourceParent ∧
+  ∃ γ,
+    SquareIce.RaySpinka.genuineOutermostEssentialGeometry? SquareIce.RaySpinka.RawSimpleCover.Client.SixSourceParent =
+        some γ ∧
+      γ.enclosed = SquareIce.RaySpinka.diamond 4 ∧
+        ∃ ε,
+          SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?
+                SquareIce.RaySpinka.RawSimpleCover.Client.SixSourceParent =
+              some ε ∧
+            (↑ε).enclosed = SquareIce.RaySpinka.diamond 4 ∧
+              (↑ε).circuitHeight
+                  (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+                    SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                    ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+                        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+                        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+                        SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+                      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight)) =
+                2
+'SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_raw_and_sourceSimple_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_raw_and_sourceSimple_selection_of_shell : ∀
+  (h : SquareIce.RaySpinka.InitialLoopPosterior.Client.SixInitial),
+  SquareIce.RaySpinka.InitialLoopPosterior.RemainingShell
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFourGeometry
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.sixConeInitialHeight
+      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedFour_child_initial h →
+    SquareIce.RaySpinka.RawSimpleCover.RawSourceSimpleCover
+        (SquareIce.RaySpinka.InitialLoopPosterior.initialParent
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+          SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) ∧
+      ∃ γ,
+        SquareIce.RaySpinka.genuineOutermostEssentialGeometry?
+              (SquareIce.RaySpinka.InitialLoopPosterior.initialParent
+                SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+                SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+                SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) =
+            some γ ∧
+          γ.enclosed = SquareIce.RaySpinka.diamond 4 ∧
+            ∃ ε,
+              SquareIce.RaySpinka.SourceSimpleCatalogue.sourceSimpleOutermostChild?
+                    (SquareIce.RaySpinka.InitialLoopPosterior.initialParent
+                      SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+                      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+                      SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit h) =
+                  some ε ∧
+                (↑ε).enclosed = SquareIce.RaySpinka.diamond 4 ∧
+                  (↑ε).circuitHeight
+                      (SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+                        SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                        ((SquareIce.RaySpinka.InitialLoopPosterior.initialInteriorEquiv
+                            SquareIce.RaySpinka.InitialLoopPosterior.Client.closedSixGeometry
+                            SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor
+                            SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSixAnchor_circuit
+                            SquareIce.RaySpinka.InitialLoopPosterior.Client.outerSix_initialBoundaryCircuit)
+                          h)) =
+                    2
+'SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_raw_and_sourceSimple_selection_of_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCover.Client.diamondTen_finiteSimplyConnected : SquareIce.RaySpinka.FiniteAlternating.FiniteSimplyConnected
+  (SquareIce.RaySpinka.diamond 10)
+'SquareIce.RaySpinka.RawSimpleCover.Client.diamondTen_finiteSimplyConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.RawSimpleCover.Client.twoIslandHeight01 : SquareIce.RaySpinka.FiniteAlternating.Height01
+  (SquareIce.RaySpinka.diamond 10)
+'SquareIce.RaySpinka.RawSimpleCover.Client.twoIslandHeight01' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.RawSimpleCover.Client.twoIsland_actual_client : SquareIce.RaySpinka.RawSimpleCover.Client.twoIslandHeight01 ∈
+    (SquareIce.RaySpinka.FiniteAlternating.uniformHeight01Law (SquareIce.RaySpinka.diamond 10)
+        SquareIce.RaySpinka.RawSimpleCover.Client.diamondTen_finiteSimplyConnected).support ∧
+  SquareIce.RaySpinka.SimpleDiagonalGeometry.SimpleDiagonalChildGeometry
+      SquareIce.RaySpinka.RawSimpleCoverObstruction.nearGeometry
+      SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandParent ∧
+    SquareIce.RaySpinka.EssentialChildGeometry SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry
+        SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandParent ∧
+      ¬SquareIce.RaySpinka.RawSimpleCover.RawSourceSimpleCover
+          SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandParent
+'SquareIce.RaySpinka.RawSimpleCover.Client.twoIsland_actual_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

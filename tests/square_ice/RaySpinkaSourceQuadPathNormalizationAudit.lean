@@ -1,0 +1,177 @@
+import SquareIce.Probability.RaySpinkaSourceQuadPathNormalizationClient
+
+/-! Full explicit signatures and axiom dependencies of all 58 new declarations. -/
+
+#check @SquareIce.RaySpinka.PlanarDuality.isInfix_pair_iff_consecutive
+#print axioms SquareIce.RaySpinka.PlanarDuality.isInfix_pair_iff_consecutive
+
+#check @SquareIce.RaySpinka.PlanarDuality.pathTrace_subset_of_consecutive_imp
+#print axioms SquareIce.RaySpinka.PlanarDuality.pathTrace_subset_of_consecutive_imp
+
+#check @SquareIce.RaySpinka.PlanarDuality.exists_loopErased_subpath
+#print axioms SquareIce.RaySpinka.PlanarDuality.exists_loopErased_subpath
+
+#check @SquareIce.RaySpinka.PlanarDuality.exists_lastContact_suffix
+#print axioms SquareIce.RaySpinka.PlanarDuality.exists_lastContact_suffix
+
+#check @SquareIce.RaySpinka.PlanarDuality.exists_firstContact_prefix
+#print axioms SquareIce.RaySpinka.PlanarDuality.exists_firstContact_prefix
+
+#check @SquareIce.RaySpinka.PlanarDuality.IsNormalizedCrossingPath
+#print axioms SquareIce.RaySpinka.PlanarDuality.IsNormalizedCrossingPath
+
+#check @SquareIce.RaySpinka.PlanarDuality.exists_normalizedCrossingPath_of_isCrossingPath
+#print axioms SquareIce.RaySpinka.PlanarDuality.exists_normalizedCrossingPath_of_isCrossingPath
+
+#check @SquareIce.RaySpinka.PlanarDuality.exists_normalizedCrossingPath_pathTrace_subset
+#print axioms SquareIce.RaySpinka.PlanarDuality.exists_normalizedCrossingPath_pathTrace_subset
+
+#check @SquareIce.RaySpinka.PlanarDuality.isNormalizedCrossingPath_reverse
+#print axioms SquareIce.RaySpinka.PlanarDuality.isNormalizedCrossingPath_reverse
+
+#check @SquareIce.RaySpinka.PlanarDuality.crossing_iff_exists_normalizedCrossingPath
+#print axioms SquareIce.RaySpinka.PlanarDuality.crossing_iff_exists_normalizedCrossingPath
+
+#check @SquareIce.RaySpinka.PlanarDuality.crossingIn_iff_exists_normalizedCrossingPath
+#print axioms SquareIce.RaySpinka.PlanarDuality.crossingIn_iff_exists_normalizedCrossingPath
+
+#check @SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacent_symm'
+#print axioms SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacent_symm'
+
+#check @SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacent_irrefl'
+#print axioms SquareIce.RaySpinka.PlanarDuality.ordinaryAdjacent_irrefl'
+
+#check @SquareIce.RaySpinka.PlanarDuality.crossAdjacent_symm'
+#print axioms SquareIce.RaySpinka.PlanarDuality.crossAdjacent_symm'
+
+#check @SquareIce.RaySpinka.PlanarDuality.crossAdjacent_irrefl'
+#print axioms SquareIce.RaySpinka.PlanarDuality.crossAdjacent_irrefl'
+
+#check @SquareIce.RaySpinka.PlanarDuality.starAdjacent_symm'
+#print axioms SquareIce.RaySpinka.PlanarDuality.starAdjacent_symm'
+
+#check @SquareIce.RaySpinka.PlanarDuality.starAdjacent_irrefl'
+#print axioms SquareIce.RaySpinka.PlanarDuality.starAdjacent_irrefl'
+
+#check @SquareIce.RaySpinka.PlanarDuality.horizontalGe_two_eq_normalized
+#print axioms SquareIce.RaySpinka.PlanarDuality.horizontalGe_two_eq_normalized
+
+#check @SquareIce.RaySpinka.PlanarDuality.verticalLe_one_eq_normalized
+#print axioms SquareIce.RaySpinka.PlanarDuality.verticalLe_one_eq_normalized
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.ClientDiamondVertex
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.ClientDiamondVertex
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.cdv
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.cdv
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.diamondCross_symm
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.diamondCross_symm
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.diamondCross_irrefl
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.diamondCross_irrefl
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_chain
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_chain
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_head
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_head
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_last
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_last
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_mem
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_mem
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_isCrossingPath
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_isCrossingPath
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_not_nodup
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_not_nodup
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_revisits_start
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_revisits_start
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_revisits_target
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_revisits_target
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_not_normalized
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_not_normalized
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_normalizes
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtrackingHighPath_normalizes
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtracking_diamondHom_horizontalGe_two
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtracking_diamondHom_horizontalGe_two
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtracking_diamondHom_normalized_horizontalGe_two
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.backtracking_diamondHom_normalized_horizontalGe_two
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.ClientDiamondStar
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.ClientDiamondStar
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.clientDiamondStarDecidable
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.clientDiamondStarDecidable
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.clientDiamondStar_symm
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.clientDiamondStar_symm
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.clientDiamondStar_irrefl
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.clientDiamondStar_irrefl
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.diamondStarQuad
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.diamondStarQuad
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowSourceHeight
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowSourceHeight
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowSourceHeight_isHeight
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowSourceHeight_isHeight
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondModel
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondModel
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondHom
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondHom
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondHomFinite
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondHomFinite
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondHomNonempty
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondHomNonempty
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.evenFace_of_mem_lowVerticalPath
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.evenFace_of_mem_lowVerticalPath
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath_chain
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath_chain
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath_isCrossingPath
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath_isCrossingPath
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath_revisits_start
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath_revisits_start
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath_not_normalized
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath_not_normalized
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath_normalizes
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVerticalPath_normalizes
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondHom_verticalLe_one
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondHom_verticalLe_one
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondHom_normalized_verticalLe_one
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowDiamondHom_normalized_verticalLe_one
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVertical_normalization_certificate
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.lowVertical_normalization_certificate
+
+#check @SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.sourceQuad_normalization_certificate
+#print axioms SquareIce.RaySpinka.PlanarDuality.SourceQuadPathNormalizationClient.sourceQuad_normalization_certificate

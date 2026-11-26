@@ -1243,3 +1243,13 @@ import SquareIce.Probability.RaySpinkaSourceSimpleCatalogueClient
 import SquareIce.Probability.RaySpinkaFiniteNativeLawBridge
 
 import SquareIce.Probability.RaySpinkaFiniteNativeLawBridgeClient
+
+import SquareIce.Probability.RaySpinkaRawSimpleCover
+
+import SquareIce.Probability.RaySpinkaRawSimpleCoverObstruction
+
+import SquareIce.Probability.RaySpinkaRawSimpleCoverClient
+
+import SquareIce.Probability.RaySpinkaSourceQuadPathNormalization
+
+import SquareIce.Probability.RaySpinkaSourceQuadPathNormalizationClient

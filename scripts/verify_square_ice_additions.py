@@ -854,6 +854,8 @@ AUDITS = [
     "RaySpinkaLevelTwoWindingAudit.lean",
     "RaySpinkaSourceSimpleCatalogueAudit.lean",
     "RaySpinkaFiniteNativeLawBridgeAudit.lean",
+    "RaySpinkaRawSimpleCoverAudit.lean",
+    "RaySpinkaSourceQuadPathNormalizationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

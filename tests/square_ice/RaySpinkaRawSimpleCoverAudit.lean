@@ -1,0 +1,224 @@
+import SquareIce.Probability.RaySpinkaRawSimpleCover
+import SquareIce.Probability.RaySpinkaRawSimpleCoverObstruction
+import SquareIce.Probability.RaySpinkaRawSimpleCoverClient
+
+open scoped BigOperators ENNReal
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#check @SquareIce.RaySpinka.RawSimpleCover.RawSourceSimpleCover
+#print axioms SquareIce.RaySpinka.RawSimpleCover.RawSourceSimpleCover
+
+#check @SquareIce.RaySpinka.RawSimpleCover.genuineOutermost_enclosed_eq_of_rawMaximum
+#print axioms SquareIce.RaySpinka.RawSimpleCover.genuineOutermost_enclosed_eq_of_rawMaximum
+
+#check @SquareIce.RaySpinka.RawSimpleCover.raw_and_sourceSimple_selection_of_simple_rawOutermost
+#print axioms SquareIce.RaySpinka.RawSimpleCover.raw_and_sourceSimple_selection_of_simple_rawOutermost
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_isHeight
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_isHeight
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_modEq
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_modEq
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.evenVertex_remoteCenter
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.evenVertex_remoteCenter
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_isHeight
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_isHeight
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_modEq
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_modEq
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_isHeight
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_isHeight
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_le_one
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.islandBase_le_one
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.zero_le_twoIslandHeight_of_mem_diamond
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.zero_le_twoIslandHeight_of_mem_diamond
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_add_le
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_add_le
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_neg
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_neg
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_le_sub_add
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_le_sub_add
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_center_le
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_center_le
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_remoteCenter
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.latticeRadius_remoteCenter
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_eq
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.shiftedCone_eq
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_zero_of_radius_ten
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_zero_of_radius_ten
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.evenVertex_of_latticeRadius_ten
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.evenVertex_of_latticeRadius_ten
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteCircuit_iff
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteCircuit_iff
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_two_of_mem_diamondCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_two_of_mem_diamondCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_two_of_mem_remoteCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandHeight_eq_two_of_mem_remoteCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_islands_of_twoIslandHeight_eq_two
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_islands_of_twoIslandHeight_eq_two
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.not_diagonalAdjacent_of_mem_diamondCircuit_remoteCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.not_diagonalAdjacent_of_mem_diamondCircuit_remoteCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.not_diagonalAdjacent_of_mem_remoteCircuit_diamondCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.not_diagonalAdjacent_of_mem_remoteCircuit_diamondCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteDiamond
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteDiamond
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteDiamond_iff
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteDiamond_iff
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteCircuit_sub_iff
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_remoteCircuit_sub_iff
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.tenCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.tenCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTenCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTenCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_tenCircuit_iff
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_tenCircuit_iff
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_closedTenCircuit_iff
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_closedTenCircuit_iff
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_closedTenCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_closedTenCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTenGeometry
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTenGeometry
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTen_simpleDiagonalLoop
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.closedTen_simpleDiagonalLoop
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandParent
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.twoIslandParent
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.nearCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.nearCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_nearCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_nearCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.nearGeometry
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.nearGeometry
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.near_simpleDiagonalLoop
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.near_simpleDiagonalLoop
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.near_circuitHeight
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.near_circuitHeight
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.near_sourceSimpleChild
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.near_sourceSimpleChild
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit_subset
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.rawCircuit_subset
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.rawFill
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.rawFill
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_rawFill_iff
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.mem_rawFill_iff
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.origin_notReach_rawCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.origin_notReach_rawCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter_notReach_rawCircuit
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter_notReach_rawCircuit
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.raw_circuitHeight
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.raw_circuitHeight
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry_eligible
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.rawGeometry_eligible
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter_mem_rawGeometry
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.remoteCenter_mem_rawGeometry
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.not_rawSourceSimpleCover_twoIslandParent
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.not_rawSourceSimpleCover_twoIslandParent
+
+#check @SquareIce.RaySpinka.RawSimpleCoverObstruction.no_simple_rawOutermost_twoIslandParent
+#print axioms SquareIce.RaySpinka.RawSimpleCoverObstruction.no_simple_rawOutermost_twoIslandParent
+
+#check @SquareIce.RaySpinka.RawSimpleCover.Client.SixSourceParent
+#print axioms SquareIce.RaySpinka.RawSimpleCover.Client.SixSourceParent
+
+#check @SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_rawOutermost
+#print axioms SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_rawOutermost
+
+#check @SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_raw_and_sourceSimple_selection
+#print axioms SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_raw_and_sourceSimple_selection
+
+#check @SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_raw_and_sourceSimple_selection_of_shell
+#print axioms SquareIce.RaySpinka.RawSimpleCover.Client.closedFour_raw_and_sourceSimple_selection_of_shell
+
+#check @SquareIce.RaySpinka.RawSimpleCover.Client.diamondTen_finiteSimplyConnected
+#print axioms SquareIce.RaySpinka.RawSimpleCover.Client.diamondTen_finiteSimplyConnected
+
+#check @SquareIce.RaySpinka.RawSimpleCover.Client.twoIslandHeight01
+#print axioms SquareIce.RaySpinka.RawSimpleCover.Client.twoIslandHeight01
+
+#check @SquareIce.RaySpinka.RawSimpleCover.Client.twoIsland_actual_client
+#print axioms SquareIce.RaySpinka.RawSimpleCover.Client.twoIsland_actual_client
