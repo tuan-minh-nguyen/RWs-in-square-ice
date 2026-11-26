@@ -5603,3 +5603,443 @@ open SquareIce.RaySpinkaGeneralHeight
 #print axioms SquareIce.RaySpinkaFiniteDictionary.squareOrigin
 #check @SquareIce.RaySpinkaFiniteDictionary.square_anchored_height_exists_unique
 #print axioms SquareIce.RaySpinkaFiniteDictionary.square_anchored_height_exists_unique
+
+/-! Independent audit: RaySpinkaSymmetricQuadAudit.lean. -/
+#check @SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel
+#print axioms SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel
+#check @SquareIce.RaySpinka.SymmetricQuad.Hom
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Hom
+#check @SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homFintype
+#print axioms SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homFintype
+#check @SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homDecidableEq
+#print axioms SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homDecidableEq
+#check @SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSpace
+#print axioms SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSpace
+#check @SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSingletonClass
+#print axioms SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSingletonClass
+#check @SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure
+#print axioms SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure
+#check @SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_isProbability
+#print axioms SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_isProbability
+#check @SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_apply_singleton
+#print axioms SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_apply_singleton
+#check @SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.toKappa
+#print axioms SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.toKappa
+#check @SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.toKappa_injective
+#print axioms SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.toKappa_injective
+#check @SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.finiteOfAllFrozen
+#print axioms SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.finiteOfAllFrozen
+#check @SquareIce.RaySpinka.SymmetricQuad.HomSymmetry
+#print axioms SquareIce.RaySpinka.SymmetricQuad.HomSymmetry
+#check @SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.forwardHeight
+#print axioms SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.forwardHeight
+#check @SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.backwardHeight
+#print axioms SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.backwardHeight
+#check @SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.forward
+#print axioms SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.forward
+#check @SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.backward
+#print axioms SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.backward
+#check @SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.equiv
+#print axioms SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.equiv
+#check @SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.map_uniformMeasure
+#print axioms SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.map_uniformMeasure
+#check @SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.targetRelation
+#print axioms SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.targetRelation
+#check @SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.isCrossingPath_map
+#print axioms SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.isCrossingPath_map
+#check @SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.crossing_map
+#print axioms SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.crossing_map
+#check @SquareIce.RaySpinka.SymmetricQuad.HeightCrossing
+#print axioms SquareIce.RaySpinka.SymmetricQuad.HeightCrossing
+#check @SquareIce.RaySpinka.SymmetricQuad.TransportCrossing
+#print axioms SquareIce.RaySpinka.SymmetricQuad.TransportCrossing
+#check @SquareIce.RaySpinka.SymmetricQuad.source_subset_preimage_transport
+#print axioms SquareIce.RaySpinka.SymmetricQuad.source_subset_preimage_transport
+#check @SquareIce.RaySpinka.SymmetricQuad.measureReal_le_transport
+#print axioms SquareIce.RaySpinka.SymmetricQuad.measureReal_le_transport
+#check @SquareIce.RaySpinka.SymmetricQuad.Quad
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Quad
+#check @SquareIce.RaySpinka.SymmetricQuad.horizontalGe
+#print axioms SquareIce.RaySpinka.SymmetricQuad.horizontalGe
+#check @SquareIce.RaySpinka.SymmetricQuad.verticalLe
+#print axioms SquareIce.RaySpinka.SymmetricQuad.verticalLe
+#check @SquareIce.RaySpinka.SymmetricQuad.verticalLe_zero_subset_one
+#print axioms SquareIce.RaySpinka.SymmetricQuad.verticalLe_zero_subset_one
+#check @SquareIce.RaySpinka.SymmetricQuad.one_half_le_horizontal_of_dual_of_compare
+#print axioms SquareIce.RaySpinka.SymmetricQuad.one_half_le_horizontal_of_dual_of_compare
+#check @SquareIce.RaySpinka.SymmetricQuad.one_half_le_horizontal_of_levelTwo_reflection
+#print axioms SquareIce.RaySpinka.SymmetricQuad.one_half_le_horizontal_of_levelTwo_reflection
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.threeModel
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.threeModel
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.threeModel_kappa_finite
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.threeModel_kappa_finite
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.baseHom
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.baseHom
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.swap02_middle
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.swap02_middle
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.threeSymmetry
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.threeSymmetry
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_D
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_D
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_bc
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_bc
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_da
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_da
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_targetRelation
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_targetRelation
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.mem_horizontal_point
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.mem_horizontal_point
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.mem_vertical_point
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.mem_vertical_point
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_dual
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_dual
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.threeVertex_half_le_horizontal
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.threeVertex_half_le_horizontal
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.threeVertex_uniform_real_univ
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.threeVertex_uniform_real_univ
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.baseHom_twoEdgeCrossing
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.baseHom_twoEdgeCrossing
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.reflectedBaseHom_twoEdgeCrossing
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.reflectedBaseHom_twoEdgeCrossing
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.height01HomModel
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.height01HomModel
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.height01HomEquiv
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.height01HomEquiv
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.uniformPmfMeasure_map_equiv_between
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.uniformPmfMeasure_map_equiv_between
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.height01HomFinite
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.height01HomFinite
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.height01HomNonempty
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.height01HomNonempty
+#check @SquareIce.RaySpinka.SymmetricQuad.Client.map_uniformHomMeasure_eq_zeroEvenUniformMeasure
+#print axioms SquareIce.RaySpinka.SymmetricQuad.Client.map_uniformHomMeasure_eq_zeroEvenUniformMeasure
+
+/-! Independent audit: RaySpinkaPlanarAbsoluteLawAudit.lean. -/
+#check @SquareIce.RaySpinkaPlanarAbsolute.StandardParityOn
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.StandardParityOn
+#check @SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight
+#check @SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.value
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.value
+#check @SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.unit
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.unit
+#check @SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.parity
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.parity
+#check @SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.ext
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.ext
+#check @SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile
+#check @SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight
+#check @SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight_apply
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight_apply
+#check @SquareIce.RaySpinkaPlanarAbsolute.positiveSupport
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.positiveSupport
+#check @SquareIce.RaySpinkaPlanarAbsolute.positiveSupportGraph
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.positiveSupportGraph
+#check @SquareIce.RaySpinkaPlanarAbsolute.SignComponent
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.SignComponent
+#check @SquareIce.RaySpinkaPlanarAbsolute.componentSign
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.componentSign
+#check @SquareIce.RaySpinkaPlanarAbsolute.abs_componentSign
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.abs_componentSign
+#check @SquareIce.RaySpinkaPlanarAbsolute.signedValue
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.signedValue
+#check @SquareIce.RaySpinkaPlanarAbsolute.signedHeight
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.signedHeight
+#check @SquareIce.RaySpinkaPlanarAbsolute.signedHeight_apply
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.signedHeight_apply
+#check @SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight_signedHeight
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight_signedHeight
+#check @SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber
+#check @SquareIce.RaySpinkaPlanarAbsolute.fiberOfSign
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.fiberOfSign
+#check @SquareIce.RaySpinkaPlanarAbsolute.fiber_abs_at
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.fiber_abs_at
+#check @SquareIce.RaySpinkaPlanarAbsolute.fiber_positive_iff_of_adj
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.fiber_positive_iff_of_adj
+#check @SquareIce.RaySpinkaPlanarAbsolute.fiber_positive_iff_of_reachable
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.fiber_positive_iff_of_reachable
+#check @SquareIce.RaySpinkaPlanarAbsolute.fiberSign
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.fiberSign
+#check @SquareIce.RaySpinkaPlanarAbsolute.fiberSign_mk
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.fiberSign_mk
+#check @SquareIce.RaySpinkaPlanarAbsolute.signedHeight_at_positive
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.signedHeight_at_positive
+#check @SquareIce.RaySpinkaPlanarAbsolute.fiberSign_fiberOfSign
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.fiberSign_fiberOfSign
+#check @SquareIce.RaySpinkaPlanarAbsolute.signedHeight_fiberSign
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.signedHeight_fiberSign
+#check @SquareIce.RaySpinkaPlanarAbsolute.absoluteFiberEquiv
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.absoluteFiberEquiv
+#check @SquareIce.RaySpinkaPlanarAbsolute.absoluteFiberFintype
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.absoluteFiberFintype
+#check @SquareIce.RaySpinkaPlanarAbsolute.card_absoluteFiber
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.card_absoluteFiber
+#check @SquareIce.RaySpinkaPlanarAbsolute.ComponentTouches
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.ComponentTouches
+#check @SquareIce.RaySpinkaPlanarAbsolute.FreeComponent
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.FreeComponent
+#check @SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign
+#check @SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign_of_touches
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign_of_touches
+#check @SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign_of_free
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign_of_free
+#check @SquareIce.RaySpinkaPlanarAbsolute.WiredFiber
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.WiredFiber
+#check @SquareIce.RaySpinkaPlanarAbsolute.wiredSign
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.wiredSign
+#check @SquareIce.RaySpinkaPlanarAbsolute.fiberSign_eq_true_of_touches
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.fiberSign_eq_true_of_touches
+#check @SquareIce.RaySpinkaPlanarAbsolute.wiredFiberOfSign
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.wiredFiberOfSign
+#check @SquareIce.RaySpinkaPlanarAbsolute.wiredFiberEquiv
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.wiredFiberEquiv
+#check @SquareIce.RaySpinkaPlanarAbsolute.wiredFiberFintype
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.wiredFiberFintype
+#check @SquareIce.RaySpinkaPlanarAbsolute.card_wiredFiber
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.card_wiredFiber
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.κ
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.κ
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.Bpos
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.Bpos
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.Bsym
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.Bsym
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.disjoint
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.disjoint
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.positive
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.positive
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.symmetric
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.symmetric
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.boundary
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.boundary
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.neg_mem_κ
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.neg_mem_κ
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.abs_mem_κ_iff
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.abs_mem_κ_iff
+#check @SquareIce.RaySpinkaPlanarAbsolute.SignedAdaptedCondition
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.SignedAdaptedCondition
+#check @SquareIce.RaySpinkaPlanarAbsolute.AbsoluteAdaptedCondition
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AbsoluteAdaptedCondition
+#check @SquareIce.RaySpinkaPlanarAbsolute.signedAdaptedCondition_iff
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.signedAdaptedCondition_iff
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom
+#check @SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile
+#check @SquareIce.RaySpinkaPlanarAbsolute.profileOfHom
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.profileOfHom
+#check @SquareIce.RaySpinkaPlanarAbsolute.adaptedHom_nonneg
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.adaptedHom_nonneg
+#check @SquareIce.RaySpinkaPlanarAbsolute.adaptedFiberWiredEquiv
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.adaptedFiberWiredEquiv
+#check @SquareIce.RaySpinkaPlanarAbsolute.adaptedHomEquiv
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.adaptedHomEquiv
+#check @SquareIce.RaySpinkaPlanarAbsolute.existsHom_profile
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.existsHom_profile
+#check @SquareIce.RaySpinkaPlanarAbsolute.adaptedHomFintype
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.adaptedHomFintype
+#check @SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight
+#check @SquareIce.RaySpinkaPlanarAbsolute.card_adaptedFiber
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.card_adaptedFiber
+#check @SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileFinite
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileFinite
+#check @SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileFintype
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileFintype
+#check @SquareIce.RaySpinkaPlanarAbsolute.card_adaptedHom
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.card_adaptedHom
+#check @SquareIce.RaySpinkaPlanarAbsolute.adaptedHomMeasurableSpace
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.adaptedHomMeasurableSpace
+#check @SquareIce.RaySpinkaPlanarAbsolute.adaptedHomMeasurableSingletonClass
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.adaptedHomMeasurableSingletonClass
+#check @SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSpace
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSpace
+#check @SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSingletonClass
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSingletonClass
+#check @SquareIce.RaySpinkaPlanarAbsolute.uniformHomLaw
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.uniformHomLaw
+#check @SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw
+#check @SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply
+#check @SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply_toReal
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply_toReal
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.vertices
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.vertices
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.profileValue
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.profileValue
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.baseProfile
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.baseProfile
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.profile
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.profile
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.zero
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.zero
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.boundary
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.boundary
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.adaptedProfile
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.adaptedProfile
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.mem_boundary
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.mem_boundary
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.κ_of_ne_zero
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.κ_of_ne_zero
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.κ_zero
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.κ_zero
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.abs_value_of_hom
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.abs_value_of_hom
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.signCode
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.signCode
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.signCode_injective
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.signCode_injective
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.homFinite
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.homFinite
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.someHom
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.someHom
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.homNonempty
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.homNonempty
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile_toReal
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile_toReal
+#check @SquareIce.RaySpinkaPlanarAbsolute.Client.partition_function
+#print axioms SquareIce.RaySpinkaPlanarAbsolute.Client.partition_function
+
+
+/-! Independent audit: RaySpinkaGenuineExplorationLawM2Audit.lean. -/
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.interiorExtensionFintype
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.interiorExtensionFintype
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.alternatingInteriorExtension
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.alternatingInteriorExtension
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.reflectInteriorHeight
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.reflectInteriorHeight
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.isHeightOn_reflectInteriorHeight
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.isHeightOn_reflectInteriorHeight
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.interiorReflection
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.interiorReflection
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.interiorReflection_involution
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.interiorReflection_involution
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.interiorReflectionEquiv
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.interiorReflectionEquiv
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw_map_reflection
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw_map_reflection
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior_of_mem
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior_of_mem
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior_of_not_mem
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior_of_not_mem
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior_reflection
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior_reflection
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot_height
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot_height
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot_enclosed
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot_enclosed
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialSign?
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialSign?
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialDomainTrace
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialDomainTrace
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.EssentialChildEnvelope
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.EssentialChildEnvelope
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.EssentialChildHeightUnique
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.EssentialChildHeightUnique
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.genuineOutermost_reflected_none_iff
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.genuineOutermost_reflected_none_iff
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.genuineOutermost_reflected_enclosed
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.genuineOutermost_reflected_enclosed
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.genuineEssentialTrace_one_reflect_covariance
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.genuineEssentialTrace_one_reflect_covariance
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialDomainTrace_reflected
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialDomainTrace_reflected
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialSign?_reflected
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialSign?_reflected
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.NonterminalExtension
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.NonterminalExtension
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalExtensionFintype
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalExtensionFintype
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalReflection
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalReflection
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalReflection_involution
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalReflection_involution
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalReflectionEquiv
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalReflectionEquiv
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalSign
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalSign
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalSign_reflected
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalSign_reflected
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_positive_sign_probability
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_positive_sign_probability
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_sign_average
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_sign_average
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.heightModThree_injective_of_preconnected
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.heightModThree_injective_of_preconnected
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.interiorExtensionFintypeOfPreconnected
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.interiorExtensionFintypeOfPreconnected
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_map_reflection
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_map_reflection
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_sign_average
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_sign_average
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalHistory
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalHistory
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalHistory_reflected
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalHistory_reflected
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_sum_history_mul_sign
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_sum_history_mul_sign
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_expect_history_mul_sign
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_expect_history_mul_sign
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_expect_history_mul_sign
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_expect_history_mul_sign
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.ShellFiber
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.ShellFiber
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.shellFiberSelf
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.shellFiberSelf
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.childOfShell
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.childOfShell
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.spliceChildFun
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.spliceChildFun
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.childRoot
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.childRoot
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.isHeightOn_spliceChildFun
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.isHeightOn_spliceChildFun
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.shellOfChild
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.shellOfChild
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.shellChildEquiv
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.shellChildEquiv
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.shellUniformLaw
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.shellUniformLaw
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.domainMarkovPosterior_eq_interiorUniformLaw
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.domainMarkovPosterior_eq_interiorUniformLaw
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_factorization
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_factorization
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.Client.plus_firstSign_true
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.Client.plus_firstSign_true
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.Client.minus_firstSign_false
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.Client.minus_firstSign_false
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_sign_average
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_sign_average
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_positive_probability
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_positive_probability
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_domainMarkovPosterior
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_domainMarkovPosterior
+#check @SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_childLevel_eq_two
+#print axioms SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_childLevel_eq_two
+

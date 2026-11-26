@@ -1,0 +1,304 @@
+SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel : (V : Type u_1) → [Fintype V] → Type u_1
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.Hom : {V : Type u_1} →
+  [inst : Fintype V] → SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V → Type u_1
+'SquareIce.RaySpinka.SymmetricQuad.Hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homFintype : {V : Type u_1} →
+  [inst : Fintype V] →
+    (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V) →
+      [Finite (SquareIce.RaySpinka.SymmetricQuad.Hom M)] → Fintype (SquareIce.RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homDecidableEq : {V : Type u_1} →
+  [inst : Fintype V] →
+    (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V) →
+      [Finite (SquareIce.RaySpinka.SymmetricQuad.Hom M)] → DecidableEq (SquareIce.RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homDecidableEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSpace : {V : Type u_1} →
+  [inst : Fintype V] →
+    (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V) → MeasurableSpace (SquareIce.RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSingletonClass : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V),
+  MeasurableSingletonClass (SquareIce.RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure : {V : Type u_1} →
+  [inst : Fintype V] →
+    (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V) →
+      [Finite (SquareIce.RaySpinka.SymmetricQuad.Hom M)] →
+        [Nonempty (SquareIce.RaySpinka.SymmetricQuad.Hom M)] →
+          MeasureTheory.Measure (SquareIce.RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_isProbability : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V) [inst_1 : Finite (SquareIce.RaySpinka.SymmetricQuad.Hom M)]
+  [inst_2 : Nonempty (SquareIce.RaySpinka.SymmetricQuad.Hom M)], MeasureTheory.IsProbabilityMeasure M.uniformMeasure
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_apply_singleton : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V) [inst_1 : Finite (SquareIce.RaySpinka.SymmetricQuad.Hom M)]
+  [inst_2 : Nonempty (SquareIce.RaySpinka.SymmetricQuad.Hom M)] (h : SquareIce.RaySpinka.SymmetricQuad.Hom M),
+  M.uniformMeasure {h} = (↑(Fintype.card (SquareIce.RaySpinka.SymmetricQuad.Hom M)))⁻¹
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_apply_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.toKappa : {V : Type u_1} →
+  [inst : Fintype V] →
+    (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V) →
+      (∀ (v : V), v ∈ M.frozen) → SquareIce.RaySpinka.SymmetricQuad.Hom M → (v : V) → ↑(M.κ v)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.toKappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.toKappa_injective : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V) (hfrozen : ∀ (v : V), v ∈ M.frozen),
+  Function.Injective (M.toKappa hfrozen)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.toKappa_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.finiteOfAllFrozen : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V) [∀ (v : V), Finite ↑(M.κ v)],
+  (∀ (v : V), v ∈ M.frozen) → Finite (SquareIce.RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.finiteOfAllFrozen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.HomSymmetry : {V : Type u_1} →
+  [inst : Fintype V] → SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V → Type u_1
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.forwardHeight : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      SquareIce.RaySpinka.SymmetricQuad.HomSymmetry M → SquareIce.RaySpinka.SymmetricQuad.Hom M → V → ℤ
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.forwardHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.backwardHeight : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      SquareIce.RaySpinka.SymmetricQuad.HomSymmetry M → SquareIce.RaySpinka.SymmetricQuad.Hom M → V → ℤ
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.backwardHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.forward : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      SquareIce.RaySpinka.SymmetricQuad.HomSymmetry M →
+        SquareIce.RaySpinka.SymmetricQuad.Hom M → SquareIce.RaySpinka.SymmetricQuad.Hom M
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.backward : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      SquareIce.RaySpinka.SymmetricQuad.HomSymmetry M →
+        SquareIce.RaySpinka.SymmetricQuad.Hom M → SquareIce.RaySpinka.SymmetricQuad.Hom M
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.equiv : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      SquareIce.RaySpinka.SymmetricQuad.HomSymmetry M →
+        SquareIce.RaySpinka.SymmetricQuad.Hom M ≃ SquareIce.RaySpinka.SymmetricQuad.Hom M
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.map_uniformMeasure : ∀ {V : Type u_1} [inst : Fintype V]
+  {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} (S : SquareIce.RaySpinka.SymmetricQuad.HomSymmetry M)
+  [inst_1 : Finite (SquareIce.RaySpinka.SymmetricQuad.Hom M)]
+  [inst_2 : Nonempty (SquareIce.RaySpinka.SymmetricQuad.Hom M)],
+  MeasureTheory.Measure.map (⇑S.equiv) M.uniformMeasure = M.uniformMeasure
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.map_uniformMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.targetRelation : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      SquareIce.RaySpinka.SymmetricQuad.HomSymmetry M → (V → V → Prop) → V → V → Prop
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.targetRelation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.isCrossingPath_map : ∀ {V : Type u_1} [Fintype V] (e : V ≃ V)
+  {D A B : Set V} {r : V → V → Prop} {P : V → Prop} {γ : List V},
+  SquareIce.RaySpinka.HeightRSW.IsCrossingPath D A B r P γ →
+    SquareIce.RaySpinka.HeightRSW.IsCrossingPath (⇑e '' D) (⇑e '' A) (⇑e '' B) (fun x y => r (e.symm x) (e.symm y))
+      (fun x => P (e.symm x)) (List.map (⇑e) γ)
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.isCrossingPath_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.crossing_map : ∀ {V : Type u_1} [Fintype V] (e : V ≃ V) {D A B : Set V}
+  {r : V → V → Prop} {P : V → Prop},
+  SquareIce.RaySpinka.HeightRSW.Crossing D A B r P →
+    SquareIce.RaySpinka.HeightRSW.Crossing (⇑e '' D) (⇑e '' A) (⇑e '' B) (fun x y => r (e.symm x) (e.symm y)) fun x =>
+      P (e.symm x)
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.crossing_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.HeightCrossing : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      Set V → Set V → Set V → (V → V → Prop) → (ℤ → Prop) → Set (SquareIce.RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.HeightCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.TransportCrossing : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      SquareIce.RaySpinka.SymmetricQuad.HomSymmetry M →
+        Set V → Set V → Set V → (V → V → Prop) → (ℤ → Prop) → Set (SquareIce.RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.TransportCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.source_subset_preimage_transport : ∀ {V : Type u_1} [inst : Fintype V]
+  {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} (S : SquareIce.RaySpinka.SymmetricQuad.HomSymmetry M)
+  (D A B : Set V) (r : V → V → Prop) (p : ℤ → Prop),
+  SquareIce.RaySpinka.SymmetricQuad.HeightCrossing D A B r p ⊆
+    ⇑S.equiv ⁻¹' SquareIce.RaySpinka.SymmetricQuad.TransportCrossing S D A B r p
+'SquareIce.RaySpinka.SymmetricQuad.source_subset_preimage_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.measureReal_le_transport : ∀ {V : Type u_1} [inst : Fintype V]
+  {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} [inst_1 : Finite (SquareIce.RaySpinka.SymmetricQuad.Hom M)]
+  [inst_2 : Nonempty (SquareIce.RaySpinka.SymmetricQuad.Hom M)] (S : SquareIce.RaySpinka.SymmetricQuad.HomSymmetry M)
+  (D A B : Set V) (r : V → V → Prop) (p : ℤ → Prop),
+  M.uniformMeasure.real (SquareIce.RaySpinka.SymmetricQuad.HeightCrossing D A B r p) ≤
+    M.uniformMeasure.real (SquareIce.RaySpinka.SymmetricQuad.TransportCrossing S D A B r p)
+'SquareIce.RaySpinka.SymmetricQuad.measureReal_le_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Quad : Type u_1 → Type u_1
+'SquareIce.RaySpinka.SymmetricQuad.Quad' does not depend on any axioms
+@SquareIce.RaySpinka.SymmetricQuad.horizontalGe : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      SquareIce.RaySpinka.SymmetricQuad.Quad V → ℤ → Set (SquareIce.RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.horizontalGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.verticalLe : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      SquareIce.RaySpinka.SymmetricQuad.Quad V → ℤ → Set (SquareIce.RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.verticalLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.verticalLe_zero_subset_one : ∀ {V : Type u_1} [inst : Fintype V]
+  {M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V} (Q : SquareIce.RaySpinka.SymmetricQuad.Quad V),
+  SquareIce.RaySpinka.SymmetricQuad.verticalLe Q 0 ⊆ SquareIce.RaySpinka.SymmetricQuad.verticalLe Q 1
+'SquareIce.RaySpinka.SymmetricQuad.verticalLe_zero_subset_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.one_half_le_horizontal_of_dual_of_compare : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V) [inst_1 : Finite (SquareIce.RaySpinka.SymmetricQuad.Hom M)]
+  [inst_2 : Nonempty (SquareIce.RaySpinka.SymmetricQuad.Hom M)] (Q : SquareIce.RaySpinka.SymmetricQuad.Quad V),
+  SquareIce.RaySpinka.SymmetricQuad.horizontalGe Q 1 = (SquareIce.RaySpinka.SymmetricQuad.verticalLe Q 0)ᶜ →
+    M.uniformMeasure.real (SquareIce.RaySpinka.SymmetricQuad.verticalLe Q 1) ≤
+        M.uniformMeasure.real (SquareIce.RaySpinka.SymmetricQuad.horizontalGe Q 1) →
+      1 / 2 ≤ M.uniformMeasure.real (SquareIce.RaySpinka.SymmetricQuad.horizontalGe Q 1)
+'SquareIce.RaySpinka.SymmetricQuad.one_half_le_horizontal_of_dual_of_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.one_half_le_horizontal_of_levelTwo_reflection : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel V) [inst_1 : Finite (SquareIce.RaySpinka.SymmetricQuad.Hom M)]
+  [inst_2 : Nonempty (SquareIce.RaySpinka.SymmetricQuad.Hom M)] (S : SquareIce.RaySpinka.SymmetricQuad.HomSymmetry M)
+  (Q : SquareIce.RaySpinka.SymmetricQuad.Quad V),
+  S.level = 2 →
+    ⇑S.e '' Q.D = Q.D →
+      ⇑S.e '' Q.bc = Q.ab →
+        ⇑S.e '' Q.da = Q.cd →
+          S.targetRelation Q.verticalRel = Q.horizontalRel →
+            SquareIce.RaySpinka.SymmetricQuad.horizontalGe Q 1 = (SquareIce.RaySpinka.SymmetricQuad.verticalLe Q 0)ᶜ →
+              1 / 2 ≤ M.uniformMeasure.real (SquareIce.RaySpinka.SymmetricQuad.horizontalGe Q 1)
+'SquareIce.RaySpinka.SymmetricQuad.one_half_le_horizontal_of_levelTwo_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.threeModel : SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel (Fin 3)
+'SquareIce.RaySpinka.SymmetricQuad.Client.threeModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.threeModel_kappa_finite : ∀ (v : Fin 3),
+  (SquareIce.RaySpinka.SymmetricQuad.Client.threeModel.κ v).Finite
+'SquareIce.RaySpinka.SymmetricQuad.Client.threeModel_kappa_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.baseHom : SquareIce.RaySpinka.SymmetricQuad.Hom
+  SquareIce.RaySpinka.SymmetricQuad.Client.threeModel
+'SquareIce.RaySpinka.SymmetricQuad.Client.baseHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.swap02_middle : (Equiv.swap 0 2) 1 = 1
+'SquareIce.RaySpinka.SymmetricQuad.Client.swap02_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.threeSymmetry : SquareIce.RaySpinka.SymmetricQuad.HomSymmetry
+  SquareIce.RaySpinka.SymmetricQuad.Client.threeModel
+'SquareIce.RaySpinka.SymmetricQuad.Client.threeSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad : SquareIce.RaySpinka.SymmetricQuad.Quad (Fin 3)
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_D : ⇑SquareIce.RaySpinka.SymmetricQuad.Client.threeSymmetry.e ''
+    SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad.D =
+  SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad.D
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_bc : ⇑SquareIce.RaySpinka.SymmetricQuad.Client.threeSymmetry.e ''
+    SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad.bc =
+  SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad.ab
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_da : ⇑SquareIce.RaySpinka.SymmetricQuad.Client.threeSymmetry.e ''
+    SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad.da =
+  SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad.cd
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_da' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_targetRelation : SquareIce.RaySpinka.SymmetricQuad.Client.threeSymmetry.targetRelation
+    SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad.verticalRel =
+  SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad.horizontalRel
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_targetRelation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.mem_horizontal_point : ∀
+  (h : SquareIce.RaySpinka.SymmetricQuad.Hom SquareIce.RaySpinka.SymmetricQuad.Client.threeModel),
+  h ∈ SquareIce.RaySpinka.SymmetricQuad.horizontalGe SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad 1 ↔ 1 ≤ ↑h 1
+'SquareIce.RaySpinka.SymmetricQuad.Client.mem_horizontal_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.mem_vertical_point : ∀
+  (h : SquareIce.RaySpinka.SymmetricQuad.Hom SquareIce.RaySpinka.SymmetricQuad.Client.threeModel) (m : ℤ),
+  h ∈ SquareIce.RaySpinka.SymmetricQuad.verticalLe SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad m ↔ ↑h 1 ≤ m
+'SquareIce.RaySpinka.SymmetricQuad.Client.mem_vertical_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_dual : SquareIce.RaySpinka.SymmetricQuad.horizontalGe
+    SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad 1 =
+  (SquareIce.RaySpinka.SymmetricQuad.verticalLe SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad 0)ᶜ
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.threeVertex_half_le_horizontal : 1 / 2 ≤
+  SquareIce.RaySpinka.SymmetricQuad.Client.threeModel.uniformMeasure.real
+    (SquareIce.RaySpinka.SymmetricQuad.horizontalGe SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad 1)
+'SquareIce.RaySpinka.SymmetricQuad.Client.threeVertex_half_le_horizontal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.threeVertex_uniform_real_univ : SquareIce.RaySpinka.SymmetricQuad.Client.threeModel.uniformMeasure.real
+    Set.univ =
+  1
+'SquareIce.RaySpinka.SymmetricQuad.Client.threeVertex_uniform_real_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.baseHom_twoEdgeCrossing : SquareIce.RaySpinka.SymmetricQuad.Client.baseHom ∈
+  SquareIce.RaySpinka.SymmetricQuad.HeightCrossing Set.univ {0} {2}
+    SquareIce.RaySpinka.SymmetricQuad.Client.threeModel.Adj fun t => t ≤ 2
+'SquareIce.RaySpinka.SymmetricQuad.Client.baseHom_twoEdgeCrossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.reflectedBaseHom_twoEdgeCrossing : SquareIce.RaySpinka.SymmetricQuad.Client.threeSymmetry.equiv
+    SquareIce.RaySpinka.SymmetricQuad.Client.baseHom ∈
+  SquareIce.RaySpinka.SymmetricQuad.TransportCrossing SquareIce.RaySpinka.SymmetricQuad.Client.threeSymmetry Set.univ
+    {0} {2} SquareIce.RaySpinka.SymmetricQuad.Client.threeModel.Adj fun t => t ≤ 2
+'SquareIce.RaySpinka.SymmetricQuad.Client.reflectedBaseHom_twoEdgeCrossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.height01HomModel : (D : Finset (ℤ × ℤ)) →
+  SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel ↥D
+'SquareIce.RaySpinka.SymmetricQuad.Client.height01HomModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.height01HomEquiv : (D : Finset (ℤ × ℤ)) →
+  SquareIce.RaySpinka.SymmetricQuad.Hom (SquareIce.RaySpinka.SymmetricQuad.Client.height01HomModel D) ≃
+    SquareIce.RaySpinka.FiniteHeight.Height01 D
+'SquareIce.RaySpinka.SymmetricQuad.Client.height01HomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinka.SymmetricQuad.Client.uniformPmfMeasure_map_equiv_between : ∀ {α : Type u_1} {β : Type u_2}
+  [inst : Fintype α] [inst_1 : Nonempty α] [inst_2 : MeasurableSpace α] [MeasurableSingletonClass α]
+  [inst_4 : Fintype β] [inst_5 : Nonempty β] [inst_6 : MeasurableSpace β] [MeasurableSingletonClass β] (e : α ≃ β),
+  MeasureTheory.Measure.map (⇑e) (PMF.uniformOfFintype α).toMeasure = (PMF.uniformOfFintype β).toMeasure
+'SquareIce.RaySpinka.SymmetricQuad.Client.uniformPmfMeasure_map_equiv_between' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.height01HomFinite : ∀ (D : Finset (ℤ × ℤ)),
+  ∀ a ∉ D, Finite (SquareIce.RaySpinka.SymmetricQuad.Hom (SquareIce.RaySpinka.SymmetricQuad.Client.height01HomModel D))
+'SquareIce.RaySpinka.SymmetricQuad.Client.height01HomFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.height01HomNonempty : ∀ (D : Finset (ℤ × ℤ)),
+  SquareIce.RaySpinka.FiniteHeight.ExteriorConnected D →
+    ∀ a ∉ D,
+      Nonempty (SquareIce.RaySpinka.SymmetricQuad.Hom (SquareIce.RaySpinka.SymmetricQuad.Client.height01HomModel D))
+'SquareIce.RaySpinka.SymmetricQuad.Client.height01HomNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinka.SymmetricQuad.Client.map_uniformHomMeasure_eq_zeroEvenUniformMeasure : ∀ (D : Finset (ℤ × ℤ))
+  (hExt : SquareIce.RaySpinka.FiniteHeight.ExteriorConnected D) (a : ℤ × ℤ) (ha : a ∉ D),
+  MeasureTheory.Measure.map (⇑(SquareIce.RaySpinka.SymmetricQuad.Client.height01HomEquiv D))
+      (SquareIce.RaySpinka.SymmetricQuad.Client.height01HomModel D).uniformMeasure =
+    SquareIce.RaySpinka.HeightRSW.zeroEvenUniformMeasure D hExt a ha
+'SquareIce.RaySpinka.SymmetricQuad.Client.map_uniformHomMeasure_eq_zeroEvenUniformMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

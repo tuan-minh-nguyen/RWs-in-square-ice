@@ -836,6 +836,9 @@ AUDITS = [
     "AdaptedRawStationaryOrderedCouplingAudit.lean",
     "RaySpinkaFinitePlanarBridgeAudit.lean",
     "RaySpinkaFinitePlanarDictionaryAudit.lean",
+    "RaySpinkaSymmetricQuadAudit.lean",
+    "RaySpinkaPlanarAbsoluteLawAudit.lean",
+    "RaySpinkaGenuineExplorationLawM2Audit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

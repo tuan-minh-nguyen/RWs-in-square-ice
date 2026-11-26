@@ -14648,3 +14648,1308 @@ RaySpinkaFiniteDictionary.square_anchored_height_exists_unique : ∃! h,
 'SquareIce.RaySpinkaFiniteDictionary.square_anchored_height_exists_unique' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+RaySpinka.SymmetricQuad.FiniteHomModel : (V : Type u_1) → [Fintype V] → Type u_1
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.Hom : {V : Type u_1} → [inst : Fintype V] → RaySpinka.SymmetricQuad.FiniteHomModel V → Type u_1
+'SquareIce.RaySpinka.SymmetricQuad.Hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.FiniteHomModel.homFintype : {V : Type u_1} →
+  [inst : Fintype V] →
+    (M : RaySpinka.SymmetricQuad.FiniteHomModel V) →
+      [Finite (RaySpinka.SymmetricQuad.Hom M)] → Fintype (RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.FiniteHomModel.homDecidableEq : {V : Type u_1} →
+  [inst : Fintype V] →
+    (M : RaySpinka.SymmetricQuad.FiniteHomModel V) →
+      [Finite (RaySpinka.SymmetricQuad.Hom M)] → DecidableEq (RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homDecidableEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSpace : {V : Type u_1} →
+  [inst : Fintype V] → (M : RaySpinka.SymmetricQuad.FiniteHomModel V) → MeasurableSpace (RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSingletonClass : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : RaySpinka.SymmetricQuad.FiniteHomModel V), MeasurableSingletonClass (RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.homMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure : {V : Type u_1} →
+  [inst : Fintype V] →
+    (M : RaySpinka.SymmetricQuad.FiniteHomModel V) →
+      [Finite (RaySpinka.SymmetricQuad.Hom M)] →
+        [Nonempty (RaySpinka.SymmetricQuad.Hom M)] → MeasureTheory.Measure (RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_isProbability : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : RaySpinka.SymmetricQuad.FiniteHomModel V) [inst_1 : Finite (RaySpinka.SymmetricQuad.Hom M)]
+  [inst_2 : Nonempty (RaySpinka.SymmetricQuad.Hom M)], MeasureTheory.IsProbabilityMeasure M.uniformMeasure
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_apply_singleton : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : RaySpinka.SymmetricQuad.FiniteHomModel V) [inst_1 : Finite (RaySpinka.SymmetricQuad.Hom M)]
+  [inst_2 : Nonempty (RaySpinka.SymmetricQuad.Hom M)] (h : RaySpinka.SymmetricQuad.Hom M),
+  M.uniformMeasure {h} = (↑(Fintype.card (RaySpinka.SymmetricQuad.Hom M)))⁻¹
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.uniformMeasure_apply_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.FiniteHomModel.toKappa : {V : Type u_1} →
+  [inst : Fintype V] →
+    (M : RaySpinka.SymmetricQuad.FiniteHomModel V) →
+      (∀ (v : V), v ∈ M.frozen) → RaySpinka.SymmetricQuad.Hom M → (v : V) → ↑(M.κ v)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.toKappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.FiniteHomModel.toKappa_injective : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : RaySpinka.SymmetricQuad.FiniteHomModel V) (hfrozen : ∀ (v : V), v ∈ M.frozen),
+  Function.Injective (M.toKappa hfrozen)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.toKappa_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.FiniteHomModel.finiteOfAllFrozen : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : RaySpinka.SymmetricQuad.FiniteHomModel V) [∀ (v : V), Finite ↑(M.κ v)],
+  (∀ (v : V), v ∈ M.frozen) → Finite (RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.FiniteHomModel.finiteOfAllFrozen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.HomSymmetry : {V : Type u_1} →
+  [inst : Fintype V] → RaySpinka.SymmetricQuad.FiniteHomModel V → Type u_1
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.HomSymmetry.forwardHeight : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      RaySpinka.SymmetricQuad.HomSymmetry M → RaySpinka.SymmetricQuad.Hom M → V → ℤ
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.forwardHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.HomSymmetry.backwardHeight : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      RaySpinka.SymmetricQuad.HomSymmetry M → RaySpinka.SymmetricQuad.Hom M → V → ℤ
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.backwardHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.HomSymmetry.forward : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      RaySpinka.SymmetricQuad.HomSymmetry M → RaySpinka.SymmetricQuad.Hom M → RaySpinka.SymmetricQuad.Hom M
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.HomSymmetry.backward : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      RaySpinka.SymmetricQuad.HomSymmetry M → RaySpinka.SymmetricQuad.Hom M → RaySpinka.SymmetricQuad.Hom M
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.HomSymmetry.equiv : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      RaySpinka.SymmetricQuad.HomSymmetry M → RaySpinka.SymmetricQuad.Hom M ≃ RaySpinka.SymmetricQuad.Hom M
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.HomSymmetry.map_uniformMeasure : ∀ {V : Type u_1} [inst : Fintype V]
+  {M : RaySpinka.SymmetricQuad.FiniteHomModel V} (S : RaySpinka.SymmetricQuad.HomSymmetry M)
+  [inst_1 : Finite (RaySpinka.SymmetricQuad.Hom M)] [inst_2 : Nonempty (RaySpinka.SymmetricQuad.Hom M)],
+  MeasureTheory.Measure.map (⇑S.equiv) M.uniformMeasure = M.uniformMeasure
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.map_uniformMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.HomSymmetry.targetRelation : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      RaySpinka.SymmetricQuad.HomSymmetry M → (V → V → Prop) → V → V → Prop
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.targetRelation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.HomSymmetry.isCrossingPath_map : ∀ {V : Type u_1} [Fintype V] (e : V ≃ V) {D A B : Set V}
+  {r : V → V → Prop} {P : V → Prop} {γ : List V},
+  RaySpinka.HeightRSW.IsCrossingPath D A B r P γ →
+    RaySpinka.HeightRSW.IsCrossingPath (⇑e '' D) (⇑e '' A) (⇑e '' B) (fun x y => r (e.symm x) (e.symm y))
+      (fun x => P (e.symm x)) (List.map (⇑e) γ)
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.isCrossingPath_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.HomSymmetry.crossing_map : ∀ {V : Type u_1} [Fintype V] (e : V ≃ V) {D A B : Set V}
+  {r : V → V → Prop} {P : V → Prop},
+  RaySpinka.HeightRSW.Crossing D A B r P →
+    RaySpinka.HeightRSW.Crossing (⇑e '' D) (⇑e '' A) (⇑e '' B) (fun x y => r (e.symm x) (e.symm y)) fun x =>
+      P (e.symm x)
+'SquareIce.RaySpinka.SymmetricQuad.HomSymmetry.crossing_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.HeightCrossing : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      Set V → Set V → Set V → (V → V → Prop) → (ℤ → Prop) → Set (RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.HeightCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.TransportCrossing : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      RaySpinka.SymmetricQuad.HomSymmetry M →
+        Set V → Set V → Set V → (V → V → Prop) → (ℤ → Prop) → Set (RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.TransportCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.source_subset_preimage_transport : ∀ {V : Type u_1} [inst : Fintype V]
+  {M : RaySpinka.SymmetricQuad.FiniteHomModel V} (S : RaySpinka.SymmetricQuad.HomSymmetry M) (D A B : Set V)
+  (r : V → V → Prop) (p : ℤ → Prop),
+  RaySpinka.SymmetricQuad.HeightCrossing D A B r p ⊆ ⇑S.equiv ⁻¹' RaySpinka.SymmetricQuad.TransportCrossing S D A B r p
+'SquareIce.RaySpinka.SymmetricQuad.source_subset_preimage_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.measureReal_le_transport : ∀ {V : Type u_1} [inst : Fintype V]
+  {M : RaySpinka.SymmetricQuad.FiniteHomModel V} [inst_1 : Finite (RaySpinka.SymmetricQuad.Hom M)]
+  [inst_2 : Nonempty (RaySpinka.SymmetricQuad.Hom M)] (S : RaySpinka.SymmetricQuad.HomSymmetry M) (D A B : Set V)
+  (r : V → V → Prop) (p : ℤ → Prop),
+  M.uniformMeasure.real (RaySpinka.SymmetricQuad.HeightCrossing D A B r p) ≤
+    M.uniformMeasure.real (RaySpinka.SymmetricQuad.TransportCrossing S D A B r p)
+'SquareIce.RaySpinka.SymmetricQuad.measureReal_le_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Quad : Type u_1 → Type u_1
+'SquareIce.RaySpinka.SymmetricQuad.Quad' does not depend on any axioms
+@RaySpinka.SymmetricQuad.horizontalGe : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      RaySpinka.SymmetricQuad.Quad V → ℤ → Set (RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.horizontalGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.verticalLe : {V : Type u_1} →
+  [inst : Fintype V] →
+    {M : RaySpinka.SymmetricQuad.FiniteHomModel V} →
+      RaySpinka.SymmetricQuad.Quad V → ℤ → Set (RaySpinka.SymmetricQuad.Hom M)
+'SquareIce.RaySpinka.SymmetricQuad.verticalLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.verticalLe_zero_subset_one : ∀ {V : Type u_1} [inst : Fintype V]
+  {M : RaySpinka.SymmetricQuad.FiniteHomModel V} (Q : RaySpinka.SymmetricQuad.Quad V),
+  RaySpinka.SymmetricQuad.verticalLe Q 0 ⊆ RaySpinka.SymmetricQuad.verticalLe Q 1
+'SquareIce.RaySpinka.SymmetricQuad.verticalLe_zero_subset_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.one_half_le_horizontal_of_dual_of_compare : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : RaySpinka.SymmetricQuad.FiniteHomModel V) [inst_1 : Finite (RaySpinka.SymmetricQuad.Hom M)]
+  [inst_2 : Nonempty (RaySpinka.SymmetricQuad.Hom M)] (Q : RaySpinka.SymmetricQuad.Quad V),
+  RaySpinka.SymmetricQuad.horizontalGe Q 1 = (RaySpinka.SymmetricQuad.verticalLe Q 0)ᶜ →
+    M.uniformMeasure.real (RaySpinka.SymmetricQuad.verticalLe Q 1) ≤
+        M.uniformMeasure.real (RaySpinka.SymmetricQuad.horizontalGe Q 1) →
+      1 / 2 ≤ M.uniformMeasure.real (RaySpinka.SymmetricQuad.horizontalGe Q 1)
+'SquareIce.RaySpinka.SymmetricQuad.one_half_le_horizontal_of_dual_of_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.SymmetricQuad.one_half_le_horizontal_of_levelTwo_reflection : ∀ {V : Type u_1} [inst : Fintype V]
+  (M : RaySpinka.SymmetricQuad.FiniteHomModel V) [inst_1 : Finite (RaySpinka.SymmetricQuad.Hom M)]
+  [inst_2 : Nonempty (RaySpinka.SymmetricQuad.Hom M)] (S : RaySpinka.SymmetricQuad.HomSymmetry M)
+  (Q : RaySpinka.SymmetricQuad.Quad V),
+  S.level = 2 →
+    ⇑S.e '' Q.D = Q.D →
+      ⇑S.e '' Q.bc = Q.ab →
+        ⇑S.e '' Q.da = Q.cd →
+          S.targetRelation Q.verticalRel = Q.horizontalRel →
+            RaySpinka.SymmetricQuad.horizontalGe Q 1 = (RaySpinka.SymmetricQuad.verticalLe Q 0)ᶜ →
+              1 / 2 ≤ M.uniformMeasure.real (RaySpinka.SymmetricQuad.horizontalGe Q 1)
+'SquareIce.RaySpinka.SymmetricQuad.one_half_le_horizontal_of_levelTwo_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.SymmetricQuad.Client.threeModel : RaySpinka.SymmetricQuad.FiniteHomModel (Fin 3)
+'SquareIce.RaySpinka.SymmetricQuad.Client.threeModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.threeModel_kappa_finite : ∀ (v : Fin 3),
+  (RaySpinka.SymmetricQuad.Client.threeModel.κ v).Finite
+'SquareIce.RaySpinka.SymmetricQuad.Client.threeModel_kappa_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.SymmetricQuad.Client.baseHom : RaySpinka.SymmetricQuad.Hom RaySpinka.SymmetricQuad.Client.threeModel
+'SquareIce.RaySpinka.SymmetricQuad.Client.baseHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.swap02_middle : (Equiv.swap 0 2) 1 = 1
+'SquareIce.RaySpinka.SymmetricQuad.Client.swap02_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.threeSymmetry : RaySpinka.SymmetricQuad.HomSymmetry
+  RaySpinka.SymmetricQuad.Client.threeModel
+'SquareIce.RaySpinka.SymmetricQuad.Client.threeSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.pointQuad : RaySpinka.SymmetricQuad.Quad (Fin 3)
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.pointQuad_image_D : ⇑RaySpinka.SymmetricQuad.Client.threeSymmetry.e ''
+    RaySpinka.SymmetricQuad.Client.pointQuad.D =
+  RaySpinka.SymmetricQuad.Client.pointQuad.D
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.pointQuad_image_bc : ⇑RaySpinka.SymmetricQuad.Client.threeSymmetry.e ''
+    RaySpinka.SymmetricQuad.Client.pointQuad.bc =
+  RaySpinka.SymmetricQuad.Client.pointQuad.ab
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.pointQuad_image_da : ⇑RaySpinka.SymmetricQuad.Client.threeSymmetry.e ''
+    RaySpinka.SymmetricQuad.Client.pointQuad.da =
+  RaySpinka.SymmetricQuad.Client.pointQuad.cd
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_image_da' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.pointQuad_targetRelation : RaySpinka.SymmetricQuad.Client.threeSymmetry.targetRelation
+    RaySpinka.SymmetricQuad.Client.pointQuad.verticalRel =
+  RaySpinka.SymmetricQuad.Client.pointQuad.horizontalRel
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_targetRelation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.SymmetricQuad.Client.mem_horizontal_point : ∀
+  (h : RaySpinka.SymmetricQuad.Hom RaySpinka.SymmetricQuad.Client.threeModel),
+  h ∈ RaySpinka.SymmetricQuad.horizontalGe RaySpinka.SymmetricQuad.Client.pointQuad 1 ↔ 1 ≤ ↑h 1
+'SquareIce.RaySpinka.SymmetricQuad.Client.mem_horizontal_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.SymmetricQuad.Client.mem_vertical_point : ∀
+  (h : RaySpinka.SymmetricQuad.Hom RaySpinka.SymmetricQuad.Client.threeModel) (m : ℤ),
+  h ∈ RaySpinka.SymmetricQuad.verticalLe RaySpinka.SymmetricQuad.Client.pointQuad m ↔ ↑h 1 ≤ m
+'SquareIce.RaySpinka.SymmetricQuad.Client.mem_vertical_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.pointQuad_dual : RaySpinka.SymmetricQuad.horizontalGe
+    RaySpinka.SymmetricQuad.Client.pointQuad 1 =
+  (RaySpinka.SymmetricQuad.verticalLe RaySpinka.SymmetricQuad.Client.pointQuad 0)ᶜ
+'SquareIce.RaySpinka.SymmetricQuad.Client.pointQuad_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.threeVertex_half_le_horizontal : 1 / 2 ≤
+  RaySpinka.SymmetricQuad.Client.threeModel.uniformMeasure.real
+    (RaySpinka.SymmetricQuad.horizontalGe RaySpinka.SymmetricQuad.Client.pointQuad 1)
+'SquareIce.RaySpinka.SymmetricQuad.Client.threeVertex_half_le_horizontal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.SymmetricQuad.Client.threeVertex_uniform_real_univ : RaySpinka.SymmetricQuad.Client.threeModel.uniformMeasure.real
+    Set.univ =
+  1
+'SquareIce.RaySpinka.SymmetricQuad.Client.threeVertex_uniform_real_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.SymmetricQuad.Client.baseHom_twoEdgeCrossing : RaySpinka.SymmetricQuad.Client.baseHom ∈
+  RaySpinka.SymmetricQuad.HeightCrossing Set.univ {0} {2} RaySpinka.SymmetricQuad.Client.threeModel.Adj fun t => t ≤ 2
+'SquareIce.RaySpinka.SymmetricQuad.Client.baseHom_twoEdgeCrossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.SymmetricQuad.Client.reflectedBaseHom_twoEdgeCrossing : RaySpinka.SymmetricQuad.Client.threeSymmetry.equiv
+    RaySpinka.SymmetricQuad.Client.baseHom ∈
+  RaySpinka.SymmetricQuad.TransportCrossing RaySpinka.SymmetricQuad.Client.threeSymmetry Set.univ {0} {2}
+    RaySpinka.SymmetricQuad.Client.threeModel.Adj fun t => t ≤ 2
+'SquareIce.RaySpinka.SymmetricQuad.Client.reflectedBaseHom_twoEdgeCrossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.SymmetricQuad.Client.height01HomModel : (D : Finset (ℤ × ℤ)) → RaySpinka.SymmetricQuad.FiniteHomModel ↥D
+'SquareIce.RaySpinka.SymmetricQuad.Client.height01HomModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.height01HomEquiv : (D : Finset (ℤ × ℤ)) →
+  RaySpinka.SymmetricQuad.Hom (RaySpinka.SymmetricQuad.Client.height01HomModel D) ≃ RaySpinka.FiniteHeight.Height01 D
+'SquareIce.RaySpinka.SymmetricQuad.Client.height01HomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.SymmetricQuad.Client.uniformPmfMeasure_map_equiv_between : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Nonempty α] [inst_2 : MeasurableSpace α] [MeasurableSingletonClass α] [inst_4 : Fintype β]
+  [inst_5 : Nonempty β] [inst_6 : MeasurableSpace β] [MeasurableSingletonClass β] (e : α ≃ β),
+  MeasureTheory.Measure.map (⇑e) (PMF.uniformOfFintype α).toMeasure = (PMF.uniformOfFintype β).toMeasure
+'SquareIce.RaySpinka.SymmetricQuad.Client.uniformPmfMeasure_map_equiv_between' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.SymmetricQuad.Client.height01HomFinite : ∀ (D : Finset (ℤ × ℤ)),
+  ∀ a ∉ D, Finite (RaySpinka.SymmetricQuad.Hom (RaySpinka.SymmetricQuad.Client.height01HomModel D))
+'SquareIce.RaySpinka.SymmetricQuad.Client.height01HomFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinka.SymmetricQuad.Client.height01HomNonempty : ∀ (D : Finset (ℤ × ℤ)),
+  RaySpinka.FiniteHeight.ExteriorConnected D →
+    ∀ a ∉ D, Nonempty (RaySpinka.SymmetricQuad.Hom (RaySpinka.SymmetricQuad.Client.height01HomModel D))
+'SquareIce.RaySpinka.SymmetricQuad.Client.height01HomNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.SymmetricQuad.Client.map_uniformHomMeasure_eq_zeroEvenUniformMeasure : ∀ (D : Finset (ℤ × ℤ))
+  (hExt : RaySpinka.FiniteHeight.ExteriorConnected D) (a : ℤ × ℤ) (ha : a ∉ D),
+  MeasureTheory.Measure.map (⇑(RaySpinka.SymmetricQuad.Client.height01HomEquiv D))
+      (RaySpinka.SymmetricQuad.Client.height01HomModel D).uniformMeasure =
+    RaySpinka.HeightRSW.zeroEvenUniformMeasure D hExt a ha
+'SquareIce.RaySpinka.SymmetricQuad.Client.map_uniformHomMeasure_eq_zeroEvenUniformMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinkaPlanarAbsolute.StandardParityOn : (D : Set (ℤ × ℤ)) → (↑D → ℤ) → Prop
+'SquareIce.RaySpinkaPlanarAbsolute.StandardParityOn' does not depend on any axioms
+RaySpinkaPlanarAbsolute.PlanarHeight : Set (ℤ × ℤ) → Type
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight' does not depend on any axioms
+@RaySpinkaPlanarAbsolute.PlanarHeight.value : {D : Set (ℤ × ℤ)} → RaySpinkaPlanarAbsolute.PlanarHeight D → ↑D → ℤ
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.value' does not depend on any axioms
+@RaySpinkaPlanarAbsolute.PlanarHeight.unit : ∀ {D : Set (ℤ × ℤ)} (self : RaySpinkaPlanarAbsolute.PlanarHeight D),
+  IsHeightOn D self.value
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.unit' depends on axioms: [propext]
+@RaySpinkaPlanarAbsolute.PlanarHeight.parity : ∀ {D : Set (ℤ × ℤ)} (self : RaySpinkaPlanarAbsolute.PlanarHeight D),
+  RaySpinkaPlanarAbsolute.StandardParityOn D self.value
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.parity' does not depend on any axioms
+@RaySpinkaPlanarAbsolute.PlanarHeight.ext : ∀ {D : Set (ℤ × ℤ)} {x y : RaySpinkaPlanarAbsolute.PlanarHeight D},
+  x.value = y.value → x = y
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.ext' depends on axioms: [propext]
+RaySpinkaPlanarAbsolute.PlanarProfile : Set (ℤ × ℤ) → Type
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile' does not depend on any axioms
+@RaySpinkaPlanarAbsolute.absoluteHeight : {D : Set (ℤ × ℤ)} →
+  RaySpinkaPlanarAbsolute.PlanarHeight D → RaySpinkaPlanarAbsolute.PlanarProfile D
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.absoluteHeight_apply : ∀ {D : Set (ℤ × ℤ)} (h : RaySpinkaPlanarAbsolute.PlanarHeight D)
+  (v : ↑D), (↑(RaySpinkaPlanarAbsolute.absoluteHeight h)).value v = |h.value v|
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.positiveSupport : {D : Set (ℤ × ℤ)} → RaySpinkaPlanarAbsolute.PlanarProfile D → Set ↑D
+'SquareIce.RaySpinkaPlanarAbsolute.positiveSupport' does not depend on any axioms
+@RaySpinkaPlanarAbsolute.positiveSupportGraph : {D : Set (ℤ × ℤ)} →
+  (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D) → SimpleGraph ↑(RaySpinkaPlanarAbsolute.positiveSupport ξ)
+'SquareIce.RaySpinkaPlanarAbsolute.positiveSupportGraph' depends on axioms: [propext, Quot.sound]
+@RaySpinkaPlanarAbsolute.SignComponent : {D : Set (ℤ × ℤ)} → RaySpinkaPlanarAbsolute.PlanarProfile D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.SignComponent' depends on axioms: [propext, Quot.sound]
+@RaySpinkaPlanarAbsolute.componentSign : {D : Set (ℤ × ℤ)} →
+  {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D} →
+    (RaySpinkaPlanarAbsolute.SignComponent ξ → Bool) → RaySpinkaPlanarAbsolute.SignComponent ξ → ℤ
+'SquareIce.RaySpinkaPlanarAbsolute.componentSign' depends on axioms: [propext, Quot.sound]
+@RaySpinkaPlanarAbsolute.abs_componentSign : ∀ {D : Set (ℤ × ℤ)} {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D}
+  (σ : RaySpinkaPlanarAbsolute.SignComponent ξ → Bool) (c : RaySpinkaPlanarAbsolute.SignComponent ξ),
+  |RaySpinkaPlanarAbsolute.componentSign σ c| = 1
+'SquareIce.RaySpinkaPlanarAbsolute.abs_componentSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.signedValue : {D : Set (ℤ × ℤ)} →
+  (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D) → (RaySpinkaPlanarAbsolute.SignComponent ξ → Bool) → ↑D → ℤ
+'SquareIce.RaySpinkaPlanarAbsolute.signedValue' depends on axioms: [propext, Quot.sound]
+@RaySpinkaPlanarAbsolute.signedHeight : {D : Set (ℤ × ℤ)} →
+  (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D) →
+    (RaySpinkaPlanarAbsolute.SignComponent ξ → Bool) → RaySpinkaPlanarAbsolute.PlanarHeight D
+'SquareIce.RaySpinkaPlanarAbsolute.signedHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.signedHeight_apply : ∀ {D : Set (ℤ × ℤ)} (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D)
+  (σ : RaySpinkaPlanarAbsolute.SignComponent ξ → Bool) (v : ↑D),
+  (RaySpinkaPlanarAbsolute.signedHeight ξ σ).value v = RaySpinkaPlanarAbsolute.signedValue ξ σ v
+'SquareIce.RaySpinkaPlanarAbsolute.signedHeight_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.absoluteHeight_signedHeight : ∀ {D : Set (ℤ × ℤ)} (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D)
+  (σ : RaySpinkaPlanarAbsolute.SignComponent ξ → Bool),
+  RaySpinkaPlanarAbsolute.absoluteHeight (RaySpinkaPlanarAbsolute.signedHeight ξ σ) = ξ
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight_signedHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarAbsolute.AbsoluteFiber : {D : Set (ℤ × ℤ)} → RaySpinkaPlanarAbsolute.PlanarProfile D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.fiberOfSign : {D : Set (ℤ × ℤ)} →
+  (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D) →
+    (RaySpinkaPlanarAbsolute.SignComponent ξ → Bool) → RaySpinkaPlanarAbsolute.AbsoluteFiber ξ
+'SquareIce.RaySpinkaPlanarAbsolute.fiberOfSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.fiber_abs_at : ∀ {D : Set (ℤ × ℤ)} {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D}
+  (h : RaySpinkaPlanarAbsolute.AbsoluteFiber ξ) (v : ↑D), |(↑h).value v| = (↑ξ).value v
+'SquareIce.RaySpinkaPlanarAbsolute.fiber_abs_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.fiber_positive_iff_of_adj : ∀ {D : Set (ℤ × ℤ)} {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D}
+  (h : RaySpinkaPlanarAbsolute.AbsoluteFiber ξ) {u v : ↑(RaySpinkaPlanarAbsolute.positiveSupport ξ)},
+  (RaySpinkaPlanarAbsolute.positiveSupportGraph ξ).Adj u v → (0 < (↑h).value ↑u ↔ 0 < (↑h).value ↑v)
+'SquareIce.RaySpinkaPlanarAbsolute.fiber_positive_iff_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.fiber_positive_iff_of_reachable : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D} (h : RaySpinkaPlanarAbsolute.AbsoluteFiber ξ)
+  {u v : ↑(RaySpinkaPlanarAbsolute.positiveSupport ξ)},
+  (RaySpinkaPlanarAbsolute.positiveSupportGraph ξ).Reachable u v → (0 < (↑h).value ↑u ↔ 0 < (↑h).value ↑v)
+'SquareIce.RaySpinkaPlanarAbsolute.fiber_positive_iff_of_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarAbsolute.fiberSign : {D : Set (ℤ × ℤ)} →
+  {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D} →
+    RaySpinkaPlanarAbsolute.AbsoluteFiber ξ → RaySpinkaPlanarAbsolute.SignComponent ξ → Bool
+'SquareIce.RaySpinkaPlanarAbsolute.fiberSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.fiberSign_mk : ∀ {D : Set (ℤ × ℤ)} {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D}
+  (h : RaySpinkaPlanarAbsolute.AbsoluteFiber ξ) (u : ↑(RaySpinkaPlanarAbsolute.positiveSupport ξ)),
+  RaySpinkaPlanarAbsolute.fiberSign h ((RaySpinkaPlanarAbsolute.positiveSupportGraph ξ).connectedComponentMk u) =
+    decide (0 < (↑h).value ↑u)
+'SquareIce.RaySpinkaPlanarAbsolute.fiberSign_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.signedHeight_at_positive : ∀ {D : Set (ℤ × ℤ)} (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D)
+  (σ : RaySpinkaPlanarAbsolute.SignComponent ξ → Bool) (u : ↑(RaySpinkaPlanarAbsolute.positiveSupport ξ)),
+  (RaySpinkaPlanarAbsolute.signedHeight ξ σ).value ↑u =
+    RaySpinkaPlanarAbsolute.componentSign σ ((RaySpinkaPlanarAbsolute.positiveSupportGraph ξ).connectedComponentMk u) *
+      (↑ξ).value ↑u
+'SquareIce.RaySpinkaPlanarAbsolute.signedHeight_at_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.fiberSign_fiberOfSign : ∀ {D : Set (ℤ × ℤ)} (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D)
+  (σ : RaySpinkaPlanarAbsolute.SignComponent ξ → Bool),
+  RaySpinkaPlanarAbsolute.fiberSign (RaySpinkaPlanarAbsolute.fiberOfSign ξ σ) = σ
+'SquareIce.RaySpinkaPlanarAbsolute.fiberSign_fiberOfSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.signedHeight_fiberSign : ∀ {D : Set (ℤ × ℤ)} {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D}
+  (h : RaySpinkaPlanarAbsolute.AbsoluteFiber ξ),
+  RaySpinkaPlanarAbsolute.signedHeight ξ (RaySpinkaPlanarAbsolute.fiberSign h) = ↑h
+'SquareIce.RaySpinkaPlanarAbsolute.signedHeight_fiberSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.absoluteFiberEquiv : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D) →
+      RaySpinkaPlanarAbsolute.AbsoluteFiber ξ ≃ (RaySpinkaPlanarAbsolute.SignComponent ξ → Bool)
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.absoluteFiberFintype : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] → (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D) → Fintype (RaySpinkaPlanarAbsolute.AbsoluteFiber ξ)
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteFiberFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.card_absoluteFiber : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D),
+  Fintype.card (RaySpinkaPlanarAbsolute.AbsoluteFiber ξ) = 2 ^ Fintype.card (RaySpinkaPlanarAbsolute.SignComponent ξ)
+'SquareIce.RaySpinkaPlanarAbsolute.card_absoluteFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.ComponentTouches : {D : Set (ℤ × ℤ)} →
+  (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D) → Set ↑D → RaySpinkaPlanarAbsolute.SignComponent ξ → Prop
+'SquareIce.RaySpinkaPlanarAbsolute.ComponentTouches' depends on axioms: [propext, Quot.sound]
+@RaySpinkaPlanarAbsolute.FreeComponent : {D : Set (ℤ × ℤ)} → RaySpinkaPlanarAbsolute.PlanarProfile D → Set ↑D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.FreeComponent' depends on axioms: [propext, Quot.sound]
+@RaySpinkaPlanarAbsolute.extendBoundarySign : {D : Set (ℤ × ℤ)} →
+  {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D} →
+    {Bpos : Set ↑D} →
+      (RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool) → RaySpinkaPlanarAbsolute.SignComponent ξ → Bool
+'SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.extendBoundarySign_of_touches : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D} {Bpos : Set ↑D}
+  (τ : RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool) {c : RaySpinkaPlanarAbsolute.SignComponent ξ},
+  RaySpinkaPlanarAbsolute.ComponentTouches ξ Bpos c → RaySpinkaPlanarAbsolute.extendBoundarySign τ c = true
+'SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign_of_touches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarAbsolute.extendBoundarySign_of_free : ∀ {D : Set (ℤ × ℤ)} {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D}
+  {Bpos : Set ↑D} (τ : RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool)
+  (c : RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos), RaySpinkaPlanarAbsolute.extendBoundarySign τ ↑c = τ c
+'SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign_of_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarAbsolute.WiredFiber : {D : Set (ℤ × ℤ)} → RaySpinkaPlanarAbsolute.PlanarProfile D → Set ↑D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.WiredFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.wiredSign : {D : Set (ℤ × ℤ)} →
+  {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D} →
+    {Bpos : Set ↑D} → RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos → RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool
+'SquareIce.RaySpinkaPlanarAbsolute.wiredSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.fiberSign_eq_true_of_touches : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : RaySpinkaPlanarAbsolute.PlanarProfile D} {Bpos : Set ↑D} (h : RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos)
+  {c : RaySpinkaPlanarAbsolute.SignComponent ξ},
+  RaySpinkaPlanarAbsolute.ComponentTouches ξ Bpos c → RaySpinkaPlanarAbsolute.fiberSign (↑h) c = true
+'SquareIce.RaySpinkaPlanarAbsolute.fiberSign_eq_true_of_touches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarAbsolute.wiredFiberOfSign : {D : Set (ℤ × ℤ)} →
+  (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D) →
+    (Bpos : Set ↑D) → (RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool) → RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos
+'SquareIce.RaySpinkaPlanarAbsolute.wiredFiberOfSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.wiredFiberEquiv : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D) →
+      (Bpos : Set ↑D) →
+        RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos ≃ (RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool)
+'SquareIce.RaySpinkaPlanarAbsolute.wiredFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.wiredFiberFintype : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D) →
+      (Bpos : Set ↑D) → Fintype (RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos)
+'SquareIce.RaySpinkaPlanarAbsolute.wiredFiberFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.card_wiredFiber : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (ξ : RaySpinkaPlanarAbsolute.PlanarProfile D) (Bpos : Set ↑D),
+  Fintype.card (RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos) =
+    2 ^ Fintype.card (RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos)
+'SquareIce.RaySpinkaPlanarAbsolute.card_wiredFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.AdaptedBoundary : Set (ℤ × ℤ) → Type
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.AdaptedBoundary.κ : {D : Set (ℤ × ℤ)} → RaySpinkaPlanarAbsolute.AdaptedBoundary D → ↑D → Set ℤ
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.κ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.AdaptedBoundary.Bpos : {D : Set (ℤ × ℤ)} → RaySpinkaPlanarAbsolute.AdaptedBoundary D → Set ↑D
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.Bpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.AdaptedBoundary.Bsym : {D : Set (ℤ × ℤ)} → RaySpinkaPlanarAbsolute.AdaptedBoundary D → Set ↑D
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.Bsym' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.AdaptedBoundary.disjoint : ∀ {D : Set (ℤ × ℤ)}
+  (self : RaySpinkaPlanarAbsolute.AdaptedBoundary D), Disjoint self.Bpos self.Bsym
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.AdaptedBoundary.positive : ∀ {D : Set (ℤ × ℤ)}
+  (self : RaySpinkaPlanarAbsolute.AdaptedBoundary D), ∀ v ∈ self.Bpos, self.κ v ⊆ Set.Ici 0
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.AdaptedBoundary.symmetric : ∀ {D : Set (ℤ × ℤ)}
+  (self : RaySpinkaPlanarAbsolute.AdaptedBoundary D), ∀ v ∈ self.Bsym, self.κ v = -self.κ v
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.AdaptedBoundary.boundary : {D : Set (ℤ × ℤ)} →
+  RaySpinkaPlanarAbsolute.AdaptedBoundary D → Set ↑D
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.AdaptedBoundary.neg_mem_κ : ∀ {D : Set (ℤ × ℤ)} (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D)
+  {v : ↑D}, v ∈ K.Bsym → ∀ {z : ℤ}, z ∈ K.κ v → -z ∈ K.κ v
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.neg_mem_κ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.AdaptedBoundary.abs_mem_κ_iff : ∀ {D : Set (ℤ × ℤ)}
+  (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) {v : ↑D}, v ∈ K.Bsym → ∀ (z : ℤ), |z| ∈ K.κ v ↔ z ∈ K.κ v
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.abs_mem_κ_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarAbsolute.SignedAdaptedCondition : {D : Set (ℤ × ℤ)} →
+  RaySpinkaPlanarAbsolute.AdaptedBoundary D → RaySpinkaPlanarAbsolute.PlanarHeight D → Prop
+'SquareIce.RaySpinkaPlanarAbsolute.SignedAdaptedCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.AbsoluteAdaptedCondition : {D : Set (ℤ × ℤ)} →
+  RaySpinkaPlanarAbsolute.AdaptedBoundary D → RaySpinkaPlanarAbsolute.PlanarProfile D → Prop
+'SquareIce.RaySpinkaPlanarAbsolute.AbsoluteAdaptedCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.signedAdaptedCondition_iff : ∀ {D : Set (ℤ × ℤ)}
+  (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) (h : RaySpinkaPlanarAbsolute.PlanarHeight D),
+  RaySpinkaPlanarAbsolute.SignedAdaptedCondition K h ↔
+    RaySpinkaPlanarAbsolute.AbsoluteAdaptedCondition K (RaySpinkaPlanarAbsolute.absoluteHeight h) ∧
+      ∀ v ∈ K.Bpos, 0 ≤ h.value v
+'SquareIce.RaySpinkaPlanarAbsolute.signedAdaptedCondition_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarAbsolute.AdaptedHom : {D : Set (ℤ × ℤ)} → RaySpinkaPlanarAbsolute.AdaptedBoundary D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.AdaptedProfile : {D : Set (ℤ × ℤ)} → RaySpinkaPlanarAbsolute.AdaptedBoundary D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.profileOfHom : {D : Set (ℤ × ℤ)} →
+  {K : RaySpinkaPlanarAbsolute.AdaptedBoundary D} →
+    RaySpinkaPlanarAbsolute.AdaptedHom K → RaySpinkaPlanarAbsolute.AdaptedProfile K
+'SquareIce.RaySpinkaPlanarAbsolute.profileOfHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.adaptedHom_nonneg : ∀ {D : Set (ℤ × ℤ)} {K : RaySpinkaPlanarAbsolute.AdaptedBoundary D}
+  (h : RaySpinkaPlanarAbsolute.AdaptedHom K), ∀ v ∈ K.Bpos, 0 ≤ (↑h).value v
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedHom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.adaptedFiberWiredEquiv : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      (ξ : RaySpinkaPlanarAbsolute.AdaptedProfile K) →
+        { h // RaySpinkaPlanarAbsolute.profileOfHom h = ξ } ≃ RaySpinkaPlanarAbsolute.WiredFiber (↑ξ) K.Bpos
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedFiberWiredEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.adaptedHomEquiv : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      RaySpinkaPlanarAbsolute.AdaptedHom K ≃
+        (ξ : RaySpinkaPlanarAbsolute.AdaptedProfile K) × RaySpinkaPlanarAbsolute.WiredFiber (↑ξ) K.Bpos
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.existsHom_profile : ∀ {D : Set (ℤ × ℤ)} [Fintype ↑D]
+  (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) (ξ : RaySpinkaPlanarAbsolute.AdaptedProfile K),
+  ∃ h, RaySpinkaPlanarAbsolute.profileOfHom h = ξ
+'SquareIce.RaySpinkaPlanarAbsolute.existsHom_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.adaptedHomFintype : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      [Finite (RaySpinkaPlanarAbsolute.AdaptedHom K)] → Fintype (RaySpinkaPlanarAbsolute.AdaptedHom K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedHomFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.adaptedProfileWeight : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] → {K : RaySpinkaPlanarAbsolute.AdaptedBoundary D} → RaySpinkaPlanarAbsolute.AdaptedProfile K → ℕ
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.card_adaptedFiber : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) [inst_1 : Finite (RaySpinkaPlanarAbsolute.AdaptedHom K)]
+  (ξ : RaySpinkaPlanarAbsolute.AdaptedProfile K),
+  Fintype.card { h // RaySpinkaPlanarAbsolute.profileOfHom h = ξ } = RaySpinkaPlanarAbsolute.adaptedProfileWeight ξ
+'SquareIce.RaySpinkaPlanarAbsolute.card_adaptedFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.adaptedProfileFinite : ∀ {D : Set (ℤ × ℤ)} [Fintype ↑D]
+  (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) [Finite (RaySpinkaPlanarAbsolute.AdaptedHom K)],
+  Finite (RaySpinkaPlanarAbsolute.AdaptedProfile K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.adaptedProfileFintype : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      [Finite (RaySpinkaPlanarAbsolute.AdaptedHom K)] → Fintype (RaySpinkaPlanarAbsolute.AdaptedProfile K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.card_adaptedHom : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) [inst_1 : Finite (RaySpinkaPlanarAbsolute.AdaptedHom K)],
+  Fintype.card (RaySpinkaPlanarAbsolute.AdaptedHom K) = ∑ ξ, RaySpinkaPlanarAbsolute.adaptedProfileWeight ξ
+'SquareIce.RaySpinkaPlanarAbsolute.card_adaptedHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.adaptedHomMeasurableSpace : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) → MeasurableSpace (RaySpinkaPlanarAbsolute.AdaptedHom K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedHomMeasurableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.adaptedHomMeasurableSingletonClass : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D), MeasurableSingletonClass (RaySpinkaPlanarAbsolute.AdaptedHom K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedHomMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSpace : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) → MeasurableSpace (RaySpinkaPlanarAbsolute.AdaptedProfile K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSingletonClass : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D), MeasurableSingletonClass (RaySpinkaPlanarAbsolute.AdaptedProfile K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinkaPlanarAbsolute.uniformHomLaw : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      [Finite (RaySpinkaPlanarAbsolute.AdaptedHom K)] →
+        [Nonempty (RaySpinkaPlanarAbsolute.AdaptedHom K)] → PMF (RaySpinkaPlanarAbsolute.AdaptedHom K)
+'SquareIce.RaySpinkaPlanarAbsolute.uniformHomLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.absoluteProfileLaw : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      [Finite (RaySpinkaPlanarAbsolute.AdaptedHom K)] →
+        [Nonempty (RaySpinkaPlanarAbsolute.AdaptedHom K)] → PMF (RaySpinkaPlanarAbsolute.AdaptedProfile K)
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) [inst_1 : Finite (RaySpinkaPlanarAbsolute.AdaptedHom K)]
+  [inst_2 : Nonempty (RaySpinkaPlanarAbsolute.AdaptedHom K)] (ξ : RaySpinkaPlanarAbsolute.AdaptedProfile K),
+  (RaySpinkaPlanarAbsolute.absoluteProfileLaw K) ξ =
+    ↑(RaySpinkaPlanarAbsolute.adaptedProfileWeight ξ) / ↑(Fintype.card (RaySpinkaPlanarAbsolute.AdaptedHom K))
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply_toReal : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : RaySpinkaPlanarAbsolute.AdaptedBoundary D) [inst_1 : Finite (RaySpinkaPlanarAbsolute.AdaptedHom K)]
+  [inst_2 : Nonempty (RaySpinkaPlanarAbsolute.AdaptedHom K)] (ξ : RaySpinkaPlanarAbsolute.AdaptedProfile K),
+  ((RaySpinkaPlanarAbsolute.absoluteProfileLaw K) ξ).toReal =
+    ↑(RaySpinkaPlanarAbsolute.adaptedProfileWeight ξ) / ↑(Fintype.card (RaySpinkaPlanarAbsolute.AdaptedHom K))
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply_toReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinkaPlanarAbsolute.Client.vertices : Finset (ℤ × ℤ)
+'SquareIce.RaySpinkaPlanarAbsolute.Client.vertices' depends on axioms: [propext, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.profileValue : ↥RaySpinkaPlanarAbsolute.Client.vertices → ℤ
+'SquareIce.RaySpinkaPlanarAbsolute.Client.profileValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.baseProfile : RaySpinkaPlanarAbsolute.PlanarHeight
+  ↑RaySpinkaPlanarAbsolute.Client.vertices
+'SquareIce.RaySpinkaPlanarAbsolute.Client.baseProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.profile : RaySpinkaPlanarAbsolute.PlanarProfile ↑RaySpinkaPlanarAbsolute.Client.vertices
+'SquareIce.RaySpinkaPlanarAbsolute.Client.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.zero : ↥RaySpinkaPlanarAbsolute.Client.vertices
+'SquareIce.RaySpinkaPlanarAbsolute.Client.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.boundary : RaySpinkaPlanarAbsolute.AdaptedBoundary
+  ↑RaySpinkaPlanarAbsolute.Client.vertices
+'SquareIce.RaySpinkaPlanarAbsolute.Client.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.adaptedProfile : RaySpinkaPlanarAbsolute.AdaptedProfile
+  RaySpinkaPlanarAbsolute.Client.boundary
+'SquareIce.RaySpinkaPlanarAbsolute.Client.adaptedProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.mem_boundary : ∀ (v : ↥RaySpinkaPlanarAbsolute.Client.vertices),
+  v ∈ RaySpinkaPlanarAbsolute.Client.boundary.boundary
+'SquareIce.RaySpinkaPlanarAbsolute.Client.mem_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinkaPlanarAbsolute.Client.κ_of_ne_zero : ∀ {v : ↥RaySpinkaPlanarAbsolute.Client.vertices},
+  v ≠ RaySpinkaPlanarAbsolute.Client.zero →
+    RaySpinkaPlanarAbsolute.Client.boundary.κ v = {z | |z| = RaySpinkaPlanarAbsolute.Client.profileValue v}
+'SquareIce.RaySpinkaPlanarAbsolute.Client.κ_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.κ_zero : RaySpinkaPlanarAbsolute.Client.boundary.κ RaySpinkaPlanarAbsolute.Client.zero =
+  {2}
+'SquareIce.RaySpinkaPlanarAbsolute.Client.κ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.abs_value_of_hom : ∀
+  (h : RaySpinkaPlanarAbsolute.AdaptedHom RaySpinkaPlanarAbsolute.Client.boundary)
+  (v : ↥RaySpinkaPlanarAbsolute.Client.vertices), |(↑h).value v| = RaySpinkaPlanarAbsolute.Client.profileValue v
+'SquareIce.RaySpinkaPlanarAbsolute.Client.abs_value_of_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.signCode : RaySpinkaPlanarAbsolute.AdaptedHom RaySpinkaPlanarAbsolute.Client.boundary →
+  ↥RaySpinkaPlanarAbsolute.Client.vertices → Bool
+'SquareIce.RaySpinkaPlanarAbsolute.Client.signCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.signCode_injective : Function.Injective RaySpinkaPlanarAbsolute.Client.signCode
+'SquareIce.RaySpinkaPlanarAbsolute.Client.signCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.homFinite : Finite
+  (RaySpinkaPlanarAbsolute.AdaptedHom RaySpinkaPlanarAbsolute.Client.boundary)
+'SquareIce.RaySpinkaPlanarAbsolute.Client.homFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.someHom : RaySpinkaPlanarAbsolute.AdaptedHom RaySpinkaPlanarAbsolute.Client.boundary
+'SquareIce.RaySpinkaPlanarAbsolute.Client.someHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.homNonempty : Nonempty
+  (RaySpinkaPlanarAbsolute.AdaptedHom RaySpinkaPlanarAbsolute.Client.boundary)
+'SquareIce.RaySpinkaPlanarAbsolute.Client.homNonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile : (RaySpinkaPlanarAbsolute.absoluteProfileLaw
+      RaySpinkaPlanarAbsolute.Client.boundary)
+    RaySpinkaPlanarAbsolute.Client.adaptedProfile =
+  ↑(RaySpinkaPlanarAbsolute.adaptedProfileWeight RaySpinkaPlanarAbsolute.Client.adaptedProfile) /
+    ↑(Fintype.card (RaySpinkaPlanarAbsolute.AdaptedHom RaySpinkaPlanarAbsolute.Client.boundary))
+'SquareIce.RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile_toReal : ((RaySpinkaPlanarAbsolute.absoluteProfileLaw
+        RaySpinkaPlanarAbsolute.Client.boundary)
+      RaySpinkaPlanarAbsolute.Client.adaptedProfile).toReal =
+  ↑(RaySpinkaPlanarAbsolute.adaptedProfileWeight RaySpinkaPlanarAbsolute.Client.adaptedProfile) /
+    ↑(Fintype.card (RaySpinkaPlanarAbsolute.AdaptedHom RaySpinkaPlanarAbsolute.Client.boundary))
+'SquareIce.RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile_toReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinkaPlanarAbsolute.Client.partition_function : Fintype.card
+    (RaySpinkaPlanarAbsolute.AdaptedHom RaySpinkaPlanarAbsolute.Client.boundary) =
+  ∑ ξ, RaySpinkaPlanarAbsolute.adaptedProfileWeight ξ
+'SquareIce.RaySpinkaPlanarAbsolute.Client.partition_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.InteriorExtension : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) → ↑↑γ.enclosed → ℤ → Type
+'SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.interiorExtensionFintype : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    IsFiniteSimplyConnected ↑γ.enclosed →
+      (a : ↑↑γ.enclosed) → (H : ℤ) → Fintype (RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.interiorExtensionFintype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.alternatingInteriorExtension : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        RaySpinka.EvenVertex ↑a →
+          (∀ z ∈ γ.circuit, RaySpinka.EvenVertex z) → RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H
+'SquareIce.RaySpinka.GenuineExplorationLawM2.alternatingInteriorExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.interiorUniformLaw : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        [Fintype (RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)] →
+          [Nonempty (RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)] →
+            PMF (RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.GenuineExplorationLawM2.reflectInteriorHeight : ℤ → {D : Set (ℤ × ℤ)} → (↑D → ℤ) → ↑D → ℤ
+'SquareIce.RaySpinka.GenuineExplorationLawM2.reflectInteriorHeight' does not depend on any axioms
+@RaySpinka.GenuineExplorationLawM2.isHeightOn_reflectInteriorHeight : ∀ {D : Set (ℤ × ℤ)} (H : ℤ) {h : ↑D → ℤ},
+  IsHeightOn D h → IsHeightOn D (RaySpinka.GenuineExplorationLawM2.reflectInteriorHeight H h)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.isHeightOn_reflectInteriorHeight' depends on axioms: [propext]
+@RaySpinka.GenuineExplorationLawM2.interiorReflection : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H →
+          RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H
+'SquareIce.RaySpinka.GenuineExplorationLawM2.interiorReflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.interiorReflection_involution : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (H : ℤ) (h : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H),
+  RaySpinka.GenuineExplorationLawM2.interiorReflection γ a H
+      (RaySpinka.GenuineExplorationLawM2.interiorReflection γ a H h) =
+    h
+'SquareIce.RaySpinka.GenuineExplorationLawM2.interiorReflection_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.interiorReflectionEquiv : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H ≃
+          RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H
+'SquareIce.RaySpinka.GenuineExplorationLawM2.interiorReflectionEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.interiorUniformLaw_map_reflection : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed),
+  ↑a ∈ γ.circuit →
+    ∀ (H : ℤ) [inst : Fintype (RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)]
+      [inst_1 : Nonempty (RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)],
+      PMF.map (⇑(RaySpinka.GenuineExplorationLawM2.interiorReflectionEquiv γ a H))
+          (RaySpinka.GenuineExplorationLawM2.interiorUniformLaw γ a H) =
+        RaySpinka.GenuineExplorationLawM2.interiorUniformLaw γ a H
+'SquareIce.RaySpinka.GenuineExplorationLawM2.interiorUniformLaw_map_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.extendInterior : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) → (↑↑γ.enclosed → ℤ) → ℤ × ℤ → ℤ
+'SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.extendedHeight : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    {a : ↑↑γ.enclosed} → {H : ℤ} → RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H → ℤ × ℤ → ℤ
+'SquareIce.RaySpinka.GenuineExplorationLawM2.extendedHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.extendInterior_of_mem : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (h : ↑↑γ.enclosed → ℤ) {z : ℤ × ℤ} (hz : z ∈ γ.enclosed),
+  RaySpinka.GenuineExplorationLawM2.extendInterior γ h z = h ⟨z, hz⟩
+'SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.extendInterior_of_not_mem : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (h : ↑↑γ.enclosed → ℤ) {z : ℤ × ℤ}, z ∉ γ.enclosed → RaySpinka.GenuineExplorationLawM2.extendInterior γ h z = 0
+'SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.extendInterior_reflection : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (H : ℤ) (h : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H),
+  RaySpinka.GenuineExplorationLawM2.extendedHeight γ (RaySpinka.GenuineExplorationLawM2.interiorReflection γ a H h) =
+    RaySpinka.reflectHeightWithin γ.enclosed H (RaySpinka.GenuineExplorationLawM2.extendedHeight γ h)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.extendInterior_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.interiorRoot : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        H % 2 = 0 →
+          (h : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H) →
+            RaySpinka.EssentialLoopDatum (RaySpinka.GenuineExplorationLawM2.extendedHeight γ h) v
+'SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.interiorRoot_height : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed)
+  (H : ℤ) (hH : H % 2 = 0) (h : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H),
+  (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h).height = H
+'SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.interiorRoot_enclosed : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (H : ℤ) (hH : H % 2 = 0) (h : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H),
+  (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h).certificate.enclosed = γ.enclosed
+'SquareIce.RaySpinka.GenuineExplorationLawM2.interiorRoot_enclosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.firstEssentialSign? : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) → (H : ℤ) → H % 2 = 0 → RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H → Option Bool
+'SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialSign?' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.firstEssentialDomainTrace : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) → H % 2 = 0 → RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H → List (Finset (ℤ × ℤ))
+'SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialDomainTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.EssentialChildEnvelope : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} → RaySpinka.EssentialLoopDatum h v → Prop
+'SquareIce.RaySpinka.GenuineExplorationLawM2.EssentialChildEnvelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.EssentialChildHeightUnique : {v : ℤ × ℤ} →
+  {h : ℤ × ℤ → ℤ} → RaySpinka.EssentialLoopDatum h v → Prop
+'SquareIce.RaySpinka.GenuineExplorationLawM2.EssentialChildHeightUnique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) → ↑↑γ.enclosed → (H : ℤ) → H % 2 = 0 → Prop
+'SquareIce.RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.genuineOutermost_reflected_none_iff : ∀ {v : ℤ × ℤ} {h h' : ℤ × ℤ → ℤ}
+  {parent : RaySpinka.EssentialLoopDatum h v} {parent' : RaySpinka.EssentialLoopDatum h' v} {R : Finset (ℤ × ℤ)}
+  {a : ℤ},
+  (∀ z ∈ R, h' z = 2 * a - h z) →
+    parent.certificate.enclosed ⊆ R →
+      parent'.certificate.enclosed = parent.certificate.enclosed →
+        parent'.height = 2 * a - parent.height →
+          (RaySpinka.genuineOutermostEssentialGeometry? parent' = none ↔
+            RaySpinka.genuineOutermostEssentialGeometry? parent = none)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.genuineOutermost_reflected_none_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.genuineOutermost_reflected_enclosed : ∀ {v : ℤ × ℤ} {h h' : ℤ × ℤ → ℤ}
+  {parent : RaySpinka.EssentialLoopDatum h v} {parent' : RaySpinka.EssentialLoopDatum h' v} {R : Finset (ℤ × ℤ)} {a : ℤ}
+  {γ δ : RaySpinka.LoopGeometry v},
+  (∀ z ∈ R, h' z = 2 * a - h z) →
+    parent.certificate.enclosed ⊆ R →
+      parent'.certificate.enclosed = parent.certificate.enclosed →
+        parent'.height = 2 * a - parent.height →
+          RaySpinka.GenuineExplorationLawM2.EssentialChildEnvelope parent →
+            RaySpinka.genuineOutermostEssentialGeometry? parent = some γ →
+              RaySpinka.genuineOutermostEssentialGeometry? parent' = some δ → δ.enclosed = γ.enclosed
+'SquareIce.RaySpinka.GenuineExplorationLawM2.genuineOutermost_reflected_enclosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.genuineEssentialTrace_one_reflect_covariance : ∀ {v : ℤ × ℤ} {h h' : ℤ × ℤ → ℤ}
+  {R : Finset (ℤ × ℤ)} {a : ℤ},
+  (∀ z ∈ R, h' z = 2 * a - h z) →
+    ∀ {parent : RaySpinka.EssentialLoopDatum h v} {parent' : RaySpinka.EssentialLoopDatum h' v},
+      parent.certificate.enclosed ⊆ R →
+        parent'.certificate.enclosed = parent.certificate.enclosed →
+          parent'.height = 2 * a - parent.height →
+            RaySpinka.GenuineExplorationLawM2.EssentialChildEnvelope parent →
+              RaySpinka.GenuineExplorationLawM2.EssentialChildHeightUnique parent →
+                List.map (fun δ => (δ.certificate.enclosed, δ.height)) (RaySpinka.genuineEssentialTrace 1 parent') =
+                  List.map (fun δ => (δ.certificate.enclosed, 2 * a - δ.height))
+                    (RaySpinka.genuineEssentialTrace 1 parent)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.genuineEssentialTrace_one_reflect_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.firstEssentialDomainTrace_reflected : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (H : ℤ) (hH : H % 2 = 0),
+  RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH →
+    ∀ (h : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H),
+      RaySpinka.GenuineExplorationLawM2.firstEssentialDomainTrace γ a H hH
+          (RaySpinka.GenuineExplorationLawM2.interiorReflection γ a H h) =
+        RaySpinka.GenuineExplorationLawM2.firstEssentialDomainTrace γ a H hH h
+'SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialDomainTrace_reflected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.firstEssentialSign?_reflected : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (H : ℤ) (hH : H % 2 = 0),
+  RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH →
+    ∀ (h : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H),
+      RaySpinka.GenuineExplorationLawM2.firstEssentialSign? γ a H hH
+          (RaySpinka.GenuineExplorationLawM2.interiorReflection γ a H h) =
+        Option.map not (RaySpinka.GenuineExplorationLawM2.firstEssentialSign? γ a H hH h)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.firstEssentialSign?_reflected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.NonterminalExtension : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) → ↑↑γ.enclosed → (H : ℤ) → H % 2 = 0 → Type
+'SquareIce.RaySpinka.GenuineExplorationLawM2.NonterminalExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalExtensionFintype : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        (hH : H % 2 = 0) →
+          [Fintype (RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)] →
+            Fintype (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalExtensionFintype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        (hH : H % 2 = 0) →
+          [Fintype (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)] →
+            [Nonempty (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)] →
+              PMF (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalReflection : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        (hH : H % 2 = 0) →
+          RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH →
+            RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH →
+              RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalReflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalReflection_involution : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (H : ℤ) (hH : H % 2 = 0) (hgeom : RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH)
+  (h : RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH),
+  RaySpinka.GenuineExplorationLawM2.nonterminalReflection γ a H hH hgeom
+      (RaySpinka.GenuineExplorationLawM2.nonterminalReflection γ a H hH hgeom h) =
+    h
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalReflection_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalReflectionEquiv : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        (hH : H % 2 = 0) →
+          RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH →
+            RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH ≃
+              RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalReflectionEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalSign : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) → (hH : H % 2 = 0) → RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH → Bool
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalSign_reflected : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (H : ℤ) (hH : H % 2 = 0) (hgeom : RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH)
+  (h : RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH),
+  RaySpinka.GenuineExplorationLawM2.nonterminalSign γ a H hH
+      (RaySpinka.GenuineExplorationLawM2.nonterminalReflection γ a H hH hgeom h) =
+    !RaySpinka.GenuineExplorationLawM2.nonterminalSign γ a H hH h
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalSign_reflected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminal_positive_sign_probability : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed),
+  ↑a ∈ γ.circuit →
+    ∀ (H : ℤ) (hH : H % 2 = 0),
+      RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH →
+        ∀ [inst : Fintype (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)]
+          [Nonempty (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)],
+          (Finset.univ.expect fun h =>
+              if RaySpinka.GenuineExplorationLawM2.nonterminalSign γ a H hH h = true then 1 else 0) =
+            1 / 2
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_positive_sign_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminal_sign_average : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed),
+  ↑a ∈ γ.circuit →
+    ∀ (H : ℤ) (hH : H % 2 = 0),
+      RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH →
+        ∀ [inst : Fintype (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)]
+          [Nonempty (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)] (F : Bool → ℝ),
+          (Finset.univ.expect fun h => F (RaySpinka.GenuineExplorationLawM2.nonterminalSign γ a H hH h)) =
+            (F false + F true) / 2
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_sign_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.heightModThree_injective_of_preconnected : ∀ {D : Set (ℤ × ℤ)},
+  (SimpleGraph.induce D latticeGraph).Preconnected → ∀ (a : ↑D) (H : ℤ), Function.Injective (heightModThree D a H)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.heightModThree_injective_of_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.interiorExtensionFintypeOfPreconnected : {v : ℤ × ℤ} →
+  (γ : RaySpinka.LoopGeometry v) →
+    (↑γ.enclosed).Finite →
+      (SimpleGraph.induce (↑γ.enclosed) latticeGraph).Preconnected →
+        (a : ↑↑γ.enclosed) → (H : ℤ) → Fintype (RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.interiorExtensionFintypeOfPreconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_map_reflection : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed),
+  ↑a ∈ γ.circuit →
+    ∀ (H : ℤ) (hH : H % 2 = 0) (hgeom : RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH)
+      [inst : Fintype (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)]
+      [inst_1 : Nonempty (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)],
+      PMF.map (⇑(RaySpinka.GenuineExplorationLawM2.nonterminalReflectionEquiv γ a H hH hgeom))
+          (RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw γ a H hH) =
+        RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw γ a H hH
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_map_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_sign_average : ∀ {v : ℤ × ℤ} (γ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed),
+  ↑a ∈ γ.circuit →
+    ∀ (H : ℤ) (hH : H % 2 = 0),
+      RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH →
+        ∀ [inst : Fintype (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)]
+          [inst_1 : Nonempty (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)] (F : Bool → ℝ),
+          (RaySpinka.Coupling.expect (RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw γ a H hH) fun h =>
+              F (RaySpinka.GenuineExplorationLawM2.nonterminalSign γ a H hH h)) =
+            (F false + F true) / 2
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_sign_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalHistory : {v : ℤ × ℤ} →
+  (B : Finset (ℤ × ℤ)) →
+    (γ : RaySpinka.LoopGeometry v) →
+      (a : ↑↑γ.enclosed) →
+        (H : ℤ) →
+          (hH : H % 2 = 0) →
+            RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH → RaySpinka.EssentialHistory B
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalHistory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalHistory_reflected : ∀ {v : ℤ × ℤ} (B : Finset (ℤ × ℤ))
+  (γ : RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed) (H : ℤ) (hH : H % 2 = 0)
+  (hgeom : RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH)
+  (h : RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH),
+  RaySpinka.GenuineExplorationLawM2.nonterminalHistory B γ a H hH
+      (RaySpinka.GenuineExplorationLawM2.nonterminalReflection γ a H hH hgeom h) =
+    RaySpinka.GenuineExplorationLawM2.nonterminalHistory B γ a H hH h
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalHistory_reflected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminal_sum_history_mul_sign : ∀ {v : ℤ × ℤ} (B : Finset (ℤ × ℤ))
+  (γ : RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed),
+  ↑a ∈ γ.circuit →
+    ∀ (H : ℤ) (hH : H % 2 = 0),
+      RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH →
+        ∀ [inst : Fintype (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)]
+          [Nonempty (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)]
+          (G : RaySpinka.EssentialHistory B → ℝ) (F : Bool → ℝ),
+          ∑ h,
+              G (RaySpinka.GenuineExplorationLawM2.nonterminalHistory B γ a H hH h) *
+                F (RaySpinka.GenuineExplorationLawM2.nonterminalSign γ a H hH h) =
+            (F false + F true) / 2 * ∑ h, G (RaySpinka.GenuineExplorationLawM2.nonterminalHistory B γ a H hH h)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_sum_history_mul_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminal_expect_history_mul_sign : ∀ {v : ℤ × ℤ} (B : Finset (ℤ × ℤ))
+  (γ : RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed),
+  ↑a ∈ γ.circuit →
+    ∀ (H : ℤ) (hH : H % 2 = 0),
+      RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH →
+        ∀ [inst : Fintype (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)]
+          [Nonempty (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)]
+          (G : RaySpinka.EssentialHistory B → ℝ) (F : Bool → ℝ),
+          (Finset.univ.expect fun h =>
+              G (RaySpinka.GenuineExplorationLawM2.nonterminalHistory B γ a H hH h) *
+                F (RaySpinka.GenuineExplorationLawM2.nonterminalSign γ a H hH h)) =
+            (Finset.univ.expect fun h => G (RaySpinka.GenuineExplorationLawM2.nonterminalHistory B γ a H hH h)) *
+              ((F false + F true) / 2)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminal_expect_history_mul_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_expect_history_mul_sign : ∀ {v : ℤ × ℤ} (B : Finset (ℤ × ℤ))
+  (γ : RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed),
+  ↑a ∈ γ.circuit →
+    ∀ (H : ℤ) (hH : H % 2 = 0),
+      RaySpinka.GenuineExplorationLawM2.InteriorTraceGeometry γ a H hH →
+        ∀ [inst : Fintype (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)]
+          [inst_1 : Nonempty (RaySpinka.GenuineExplorationLawM2.NonterminalExtension γ a H hH)]
+          (G : RaySpinka.EssentialHistory B → ℝ) (F : Bool → ℝ),
+          (RaySpinka.Coupling.expect (RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw γ a H hH) fun h =>
+              G (RaySpinka.GenuineExplorationLawM2.nonterminalHistory B γ a H hH h) *
+                F (RaySpinka.GenuineExplorationLawM2.nonterminalSign γ a H hH h)) =
+            (RaySpinka.Coupling.expect (RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw γ a H hH) fun h =>
+                G (RaySpinka.GenuineExplorationLawM2.nonterminalHistory B γ a H hH h)) *
+              ((F false + F true) / 2)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw_expect_history_mul_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.childLevel : {v : ℤ × ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    {a : ↑↑γ.enclosed} →
+      {H : ℤ} →
+        (hH : H % 2 = 0) →
+          (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H) →
+            RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀) → ℤ
+'SquareIce.RaySpinka.GenuineExplorationLawM2.childLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.ShellFiber : {v : ℤ × ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        (hH : H % 2 = 0) →
+          (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H) →
+            RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀) → Type
+'SquareIce.RaySpinka.GenuineExplorationLawM2.ShellFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.shellFiberSelf : {v : ℤ × ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        (hH : H % 2 = 0) →
+          (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H) →
+            (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀)) →
+              RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ hδ
+'SquareIce.RaySpinka.GenuineExplorationLawM2.shellFiberSelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.childOfShell : {v : ℤ × ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        (hH : H % 2 = 0) →
+          (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H) →
+            (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀)) →
+              (b : ↑↑δ.enclosed) →
+                ↑b ∈ δ.circuit →
+                  RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ hδ →
+                    RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                      (RaySpinka.GenuineExplorationLawM2.childLevel γ δ hH h₀ hδ)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.childOfShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.spliceChildFun : {v : ℤ × ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    {a : ↑↑γ.enclosed} →
+      {H : ℤ} →
+        (hH : H % 2 = 0) →
+          (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H) →
+            (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀)) →
+              (b : ↑↑δ.enclosed) →
+                RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                    (RaySpinka.GenuineExplorationLawM2.childLevel γ δ hH h₀ hδ) →
+                  ↑↑γ.enclosed → ℤ
+'SquareIce.RaySpinka.GenuineExplorationLawM2.spliceChildFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.childRoot : {v : ℤ × ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        (hH : H % 2 = 0) →
+          (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H) →
+            RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀) →
+              RaySpinka.EssentialLoopDatum (RaySpinka.GenuineExplorationLawM2.extendedHeight γ h₀) v
+'SquareIce.RaySpinka.GenuineExplorationLawM2.childRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.isHeightOn_spliceChildFun : ∀ {v : ℤ × ℤ} (γ δ : RaySpinka.LoopGeometry v)
+  (a : ↑↑γ.enclosed) (H : ℤ) (hH : H % 2 = 0) (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)
+  (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀))
+  (b : ↑↑δ.enclosed)
+  (c :
+    RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+      (RaySpinka.GenuineExplorationLawM2.childLevel γ δ hH h₀ hδ)),
+  IsHeightOn (↑γ.enclosed) (RaySpinka.GenuineExplorationLawM2.spliceChildFun γ δ hH h₀ hδ b c)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.isHeightOn_spliceChildFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.shellOfChild : {v : ℤ × ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        (hH : H % 2 = 0) →
+          (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H) →
+            (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀)) →
+              (b : ↑↑δ.enclosed) →
+                ↑a ∉ δ.enclosed →
+                  (∀ z ∈ γ.circuit, z ∉ δ.enclosed) →
+                    RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                        (RaySpinka.GenuineExplorationLawM2.childLevel γ δ hH h₀ hδ) →
+                      RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ hδ
+'SquareIce.RaySpinka.GenuineExplorationLawM2.shellOfChild' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.shellChildEquiv : {v : ℤ × ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        (hH : H % 2 = 0) →
+          (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H) →
+            (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀)) →
+              (b : ↑↑δ.enclosed) →
+                ↑b ∈ δ.circuit →
+                  ↑a ∉ δ.enclosed →
+                    (∀ z ∈ γ.circuit, z ∉ δ.enclosed) →
+                      RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ hδ ≃
+                        RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+                          (RaySpinka.GenuineExplorationLawM2.childLevel γ δ hH h₀ hδ)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.shellChildEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.shellUniformLaw : {v : ℤ × ℤ} →
+  (γ δ : RaySpinka.LoopGeometry v) →
+    (a : ↑↑γ.enclosed) →
+      (H : ℤ) →
+        (hH : H % 2 = 0) →
+          (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H) →
+            (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀)) →
+              [Fintype (RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ hδ)] →
+                [Nonempty (RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ hδ)] →
+                  PMF (RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ hδ)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.shellUniformLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RaySpinka.GenuineExplorationLawM2.domainMarkovPosterior_eq_interiorUniformLaw : ∀ {v : ℤ × ℤ}
+  (γ δ : RaySpinka.LoopGeometry v) (a : ↑↑γ.enclosed),
+  ↑a ∈ γ.circuit →
+    ∀ (H : ℤ) (hH : H % 2 = 0) (h₀ : RaySpinka.GenuineExplorationLawM2.InteriorExtension γ a H)
+      (hδ : RaySpinka.EssentialChildGeometry δ (RaySpinka.GenuineExplorationLawM2.interiorRoot γ a H hH h₀))
+      (b : ↑↑δ.enclosed) (hb : ↑b ∈ δ.circuit) (ha : ↑a ∉ δ.enclosed) (hstrict : ∀ z ∈ γ.circuit, z ∉ δ.enclosed)
+      [inst : Fintype (RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ hδ)]
+      [inst_1 : Nonempty (RaySpinka.GenuineExplorationLawM2.ShellFiber γ δ a H hH h₀ hδ)]
+      [inst_2 :
+        Fintype
+          (RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+            (RaySpinka.GenuineExplorationLawM2.childLevel γ δ hH h₀ hδ))]
+      [inst_3 :
+        Nonempty
+          (RaySpinka.GenuineExplorationLawM2.InteriorExtension δ b
+            (RaySpinka.GenuineExplorationLawM2.childLevel γ δ hH h₀ hδ))],
+      PMF.map (⇑(RaySpinka.GenuineExplorationLawM2.shellChildEquiv γ δ a H hH h₀ hδ b hb ha hstrict))
+          (RaySpinka.GenuineExplorationLawM2.shellUniformLaw γ δ a H hH h₀ hδ) =
+        RaySpinka.GenuineExplorationLawM2.interiorUniformLaw δ b
+          (RaySpinka.GenuineExplorationLawM2.childLevel γ δ hH h₀ hδ)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.domainMarkovPosterior_eq_interiorUniformLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_factorization : ∀ (G : RaySpinka.EssentialHistory ∅ → ℝ)
+  (F : Bool → ℝ),
+  (RaySpinka.Coupling.expect
+      (RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw RaySpinka.diamondParentGeometry
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝)
+      fun h =>
+      G
+          (RaySpinka.GenuineExplorationLawM2.nonterminalHistory ∅ RaySpinka.diamondParentGeometry
+            SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+            SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝ h) *
+        F
+          (RaySpinka.GenuineExplorationLawM2.nonterminalSign RaySpinka.diamondParentGeometry
+            SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+            SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝ h)) =
+    (RaySpinka.Coupling.expect
+        (RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw RaySpinka.diamondParentGeometry
+          SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+          SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝)
+        fun h =>
+        G
+          (RaySpinka.GenuineExplorationLawM2.nonterminalHistory ∅ RaySpinka.diamondParentGeometry
+            SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+            SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝ h)) *
+      ((F false + F true) / 2)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.GenuineExplorationLawM2.Client.plus_firstSign_true : RaySpinka.GenuineExplorationLawM2.firstEssentialSign?
+    RaySpinka.diamondParentGeometry SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+    SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝
+    SquareIce.RaySpinka.GenuineExplorationLawM2.Client.plusInterior✝ =
+  some true
+'SquareIce.RaySpinka.GenuineExplorationLawM2.Client.plus_firstSign_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.GenuineExplorationLawM2.Client.minus_firstSign_false : RaySpinka.GenuineExplorationLawM2.firstEssentialSign?
+    RaySpinka.diamondParentGeometry SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+    SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝
+    SquareIce.RaySpinka.GenuineExplorationLawM2.Client.minusInterior✝ =
+  some false
+'SquareIce.RaySpinka.GenuineExplorationLawM2.Client.minus_firstSign_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_sign_average : ∀ (F : Bool → ℝ),
+  (RaySpinka.Coupling.expect
+      (RaySpinka.GenuineExplorationLawM2.nonterminalUniformLaw RaySpinka.diamondParentGeometry
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝)
+      fun h =>
+      F
+        (RaySpinka.GenuineExplorationLawM2.nonterminalSign RaySpinka.diamondParentGeometry
+          SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+          SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝ h)) =
+    (F false + F true) / 2
+'SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_sign_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_positive_probability : (Finset.univ.expect fun h =>
+    if
+        RaySpinka.GenuineExplorationLawM2.nonterminalSign RaySpinka.diamondParentGeometry
+            SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+            SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝ h =
+          true then
+      1
+    else 0) =
+  1 / 2
+'SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_nonterminal_positive_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.GenuineExplorationLawM2.Client.diamond_domainMarkovPosterior : PMF.map
+    (⇑(RaySpinka.GenuineExplorationLawM2.shellChildEquiv RaySpinka.diamondParentGeometry RaySpinka.diamondCentreGeometry
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.plusInterior✝
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.centre_plus✝
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.centreAnchor✝
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.centreAnchor_circuit✝
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor_not_centre✝
+        SquareIce.RaySpinka.GenuineExplorationLawM2.Client.centre_strict✝))
+    (RaySpinka.GenuineExplorationLawM2.shellUniformLaw RaySpinka.diamondParentGeometry RaySpinka.diamondCentreGeometry
+      SquareIce.RaySpinka.GenuineExplorationLawM2.Client.boundaryAnchor✝ 0
+      SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝
+      SquareIce.RaySpinka.GenuineExplorationLawM2.Client.plusInterior✝
+      SquareIce.RaySpinka.GenuineExplorationLawM2.Client.centre_plus✝) =
+  RaySpinka.GenuineExplorationLawM2.interiorUniformLaw RaySpinka.diamondCentreGeometry
+    SquareIce.RaySpinka.GenuineExplorationLawM2.Client.centreAnchor✝
+    (RaySpinka.GenuineExplorationLawM2.childLevel RaySpinka.diamondParentGeometry RaySpinka.diamondCentreGeometry
+      SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝
+      SquareIce.RaySpinka.GenuineExplorationLawM2.Client.plusInterior✝
+      SquareIce.RaySpinka.GenuineExplorationLawM2.Client.centre_plus✝)
+'SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_domainMarkovPosterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RaySpinka.GenuineExplorationLawM2.Client.diamond_childLevel_eq_two : RaySpinka.GenuineExplorationLawM2.childLevel
+    RaySpinka.diamondParentGeometry RaySpinka.diamondCentreGeometry
+    SquareIce.RaySpinka.GenuineExplorationLawM2.Client.zeroEven✝
+    SquareIce.RaySpinka.GenuineExplorationLawM2.Client.plusInterior✝
+    SquareIce.RaySpinka.GenuineExplorationLawM2.Client.centre_plus✝ =
+  2
+'SquareIce.RaySpinka.GenuineExplorationLawM2.Client.diamond_childLevel_eq_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

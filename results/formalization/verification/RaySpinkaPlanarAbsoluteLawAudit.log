@@ -1,0 +1,439 @@
+SquareIce.RaySpinkaPlanarAbsolute.StandardParityOn : (D : Set (ℤ × ℤ)) → (↑D → ℤ) → Prop
+'SquareIce.RaySpinkaPlanarAbsolute.StandardParityOn' does not depend on any axioms
+SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight : Set (ℤ × ℤ) → Type
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight' does not depend on any axioms
+@SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.value : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight D → ↑D → ℤ
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.value' does not depend on any axioms
+@SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.unit : ∀ {D : Set (ℤ × ℤ)}
+  (self : SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight D), SquareIce.RaySpinkaGeneralHeight.IsHeightOn D self.value
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.unit' depends on axioms: [propext]
+@SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.parity : ∀ {D : Set (ℤ × ℤ)}
+  (self : SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight D),
+  SquareIce.RaySpinkaPlanarAbsolute.StandardParityOn D self.value
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.parity' does not depend on any axioms
+@SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.ext : ∀ {D : Set (ℤ × ℤ)}
+  {x y : SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight D}, x.value = y.value → x = y
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight.ext' depends on axioms: [propext]
+SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile : Set (ℤ × ℤ) → Type
+'SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile' does not depend on any axioms
+@SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight D → SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight_apply : ∀ {D : Set (ℤ × ℤ)}
+  (h : SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight D) (v : ↑D),
+  (↑(SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight h)).value v = |h.value v|
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.positiveSupport : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D → Set ↑D
+'SquareIce.RaySpinkaPlanarAbsolute.positiveSupport' does not depend on any axioms
+@SquareIce.RaySpinkaPlanarAbsolute.positiveSupportGraph : {D : Set (ℤ × ℤ)} →
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) →
+    SimpleGraph ↑(SquareIce.RaySpinkaPlanarAbsolute.positiveSupport ξ)
+'SquareIce.RaySpinkaPlanarAbsolute.positiveSupportGraph' depends on axioms: [propext, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.SignComponent : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.SignComponent' depends on axioms: [propext, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.componentSign : {D : Set (ℤ × ℤ)} →
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} →
+    (SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool) → SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → ℤ
+'SquareIce.RaySpinkaPlanarAbsolute.componentSign' depends on axioms: [propext, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.abs_componentSign : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} (σ : SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool)
+  (c : SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ), |SquareIce.RaySpinkaPlanarAbsolute.componentSign σ c| = 1
+'SquareIce.RaySpinkaPlanarAbsolute.abs_componentSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.signedValue : {D : Set (ℤ × ℤ)} →
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) →
+    (SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool) → ↑D → ℤ
+'SquareIce.RaySpinkaPlanarAbsolute.signedValue' depends on axioms: [propext, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.signedHeight : {D : Set (ℤ × ℤ)} →
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) →
+    (SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool) → SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight D
+'SquareIce.RaySpinkaPlanarAbsolute.signedHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.signedHeight_apply : ∀ {D : Set (ℤ × ℤ)}
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) (σ : SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool)
+  (v : ↑D),
+  (SquareIce.RaySpinkaPlanarAbsolute.signedHeight ξ σ).value v = SquareIce.RaySpinkaPlanarAbsolute.signedValue ξ σ v
+'SquareIce.RaySpinkaPlanarAbsolute.signedHeight_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight_signedHeight : ∀ {D : Set (ℤ × ℤ)}
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D)
+  (σ : SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool),
+  SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight (SquareIce.RaySpinkaPlanarAbsolute.signedHeight ξ σ) = ξ
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight_signedHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.fiberOfSign : {D : Set (ℤ × ℤ)} →
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) →
+    (SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool) → SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber ξ
+'SquareIce.RaySpinkaPlanarAbsolute.fiberOfSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.fiber_abs_at : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} (h : SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber ξ)
+  (v : ↑D), |(↑h).value v| = (↑ξ).value v
+'SquareIce.RaySpinkaPlanarAbsolute.fiber_abs_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.fiber_positive_iff_of_adj : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} (h : SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber ξ)
+  {u v : ↑(SquareIce.RaySpinkaPlanarAbsolute.positiveSupport ξ)},
+  (SquareIce.RaySpinkaPlanarAbsolute.positiveSupportGraph ξ).Adj u v → (0 < (↑h).value ↑u ↔ 0 < (↑h).value ↑v)
+'SquareIce.RaySpinkaPlanarAbsolute.fiber_positive_iff_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.fiber_positive_iff_of_reachable : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} (h : SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber ξ)
+  {u v : ↑(SquareIce.RaySpinkaPlanarAbsolute.positiveSupport ξ)},
+  (SquareIce.RaySpinkaPlanarAbsolute.positiveSupportGraph ξ).Reachable u v → (0 < (↑h).value ↑u ↔ 0 < (↑h).value ↑v)
+'SquareIce.RaySpinkaPlanarAbsolute.fiber_positive_iff_of_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.fiberSign : {D : Set (ℤ × ℤ)} →
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} →
+    SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber ξ → SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool
+'SquareIce.RaySpinkaPlanarAbsolute.fiberSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.fiberSign_mk : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} (h : SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber ξ)
+  (u : ↑(SquareIce.RaySpinkaPlanarAbsolute.positiveSupport ξ)),
+  SquareIce.RaySpinkaPlanarAbsolute.fiberSign h
+      ((SquareIce.RaySpinkaPlanarAbsolute.positiveSupportGraph ξ).connectedComponentMk u) =
+    decide (0 < (↑h).value ↑u)
+'SquareIce.RaySpinkaPlanarAbsolute.fiberSign_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.signedHeight_at_positive : ∀ {D : Set (ℤ × ℤ)}
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) (σ : SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool)
+  (u : ↑(SquareIce.RaySpinkaPlanarAbsolute.positiveSupport ξ)),
+  (SquareIce.RaySpinkaPlanarAbsolute.signedHeight ξ σ).value ↑u =
+    SquareIce.RaySpinkaPlanarAbsolute.componentSign σ
+        ((SquareIce.RaySpinkaPlanarAbsolute.positiveSupportGraph ξ).connectedComponentMk u) *
+      (↑ξ).value ↑u
+'SquareIce.RaySpinkaPlanarAbsolute.signedHeight_at_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.fiberSign_fiberOfSign : ∀ {D : Set (ℤ × ℤ)}
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D)
+  (σ : SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool),
+  SquareIce.RaySpinkaPlanarAbsolute.fiberSign (SquareIce.RaySpinkaPlanarAbsolute.fiberOfSign ξ σ) = σ
+'SquareIce.RaySpinkaPlanarAbsolute.fiberSign_fiberOfSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.signedHeight_fiberSign : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} (h : SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber ξ),
+  SquareIce.RaySpinkaPlanarAbsolute.signedHeight ξ (SquareIce.RaySpinkaPlanarAbsolute.fiberSign h) = ↑h
+'SquareIce.RaySpinkaPlanarAbsolute.signedHeight_fiberSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.absoluteFiberEquiv : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) →
+      SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber ξ ≃ (SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool)
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.absoluteFiberFintype : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) →
+      Fintype (SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber ξ)
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteFiberFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.card_absoluteFiber : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D),
+  Fintype.card (SquareIce.RaySpinkaPlanarAbsolute.AbsoluteFiber ξ) =
+    2 ^ Fintype.card (SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ)
+'SquareIce.RaySpinkaPlanarAbsolute.card_absoluteFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.ComponentTouches : {D : Set (ℤ × ℤ)} →
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) →
+    Set ↑D → SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Prop
+'SquareIce.RaySpinkaPlanarAbsolute.ComponentTouches' depends on axioms: [propext, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.FreeComponent : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D → Set ↑D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.FreeComponent' depends on axioms: [propext, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign : {D : Set (ℤ × ℤ)} →
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} →
+    {Bpos : Set ↑D} →
+      (SquareIce.RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool) →
+        SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ → Bool
+'SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign_of_touches : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} {Bpos : Set ↑D}
+  (τ : SquareIce.RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool)
+  {c : SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ},
+  SquareIce.RaySpinkaPlanarAbsolute.ComponentTouches ξ Bpos c →
+    SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign τ c = true
+'SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign_of_touches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign_of_free : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} {Bpos : Set ↑D}
+  (τ : SquareIce.RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool)
+  (c : SquareIce.RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos),
+  SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign τ ↑c = τ c
+'SquareIce.RaySpinkaPlanarAbsolute.extendBoundarySign_of_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.WiredFiber : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D → Set ↑D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.WiredFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.wiredSign : {D : Set (ℤ × ℤ)} →
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} →
+    {Bpos : Set ↑D} →
+      SquareIce.RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos →
+        SquareIce.RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool
+'SquareIce.RaySpinkaPlanarAbsolute.wiredSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.fiberSign_eq_true_of_touches : ∀ {D : Set (ℤ × ℤ)}
+  {ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D} {Bpos : Set ↑D}
+  (h : SquareIce.RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos) {c : SquareIce.RaySpinkaPlanarAbsolute.SignComponent ξ},
+  SquareIce.RaySpinkaPlanarAbsolute.ComponentTouches ξ Bpos c →
+    SquareIce.RaySpinkaPlanarAbsolute.fiberSign (↑h) c = true
+'SquareIce.RaySpinkaPlanarAbsolute.fiberSign_eq_true_of_touches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.wiredFiberOfSign : {D : Set (ℤ × ℤ)} →
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) →
+    (Bpos : Set ↑D) →
+      (SquareIce.RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool) →
+        SquareIce.RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos
+'SquareIce.RaySpinkaPlanarAbsolute.wiredFiberOfSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.wiredFiberEquiv : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) →
+      (Bpos : Set ↑D) →
+        SquareIce.RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos ≃
+          (SquareIce.RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos → Bool)
+'SquareIce.RaySpinkaPlanarAbsolute.wiredFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.wiredFiberFintype : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) →
+      (Bpos : Set ↑D) → Fintype (SquareIce.RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos)
+'SquareIce.RaySpinkaPlanarAbsolute.wiredFiberFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.card_wiredFiber : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D) (Bpos : Set ↑D),
+  Fintype.card (SquareIce.RaySpinkaPlanarAbsolute.WiredFiber ξ Bpos) =
+    2 ^ Fintype.card (SquareIce.RaySpinkaPlanarAbsolute.FreeComponent ξ Bpos)
+'SquareIce.RaySpinkaPlanarAbsolute.card_wiredFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary : Set (ℤ × ℤ) → Type
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.κ : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D → ↑D → Set ℤ
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.κ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.Bpos : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D → Set ↑D
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.Bpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.Bsym : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D → Set ↑D
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.Bsym' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.disjoint : ∀ {D : Set (ℤ × ℤ)}
+  (self : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D), Disjoint self.Bpos self.Bsym
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.positive : ∀ {D : Set (ℤ × ℤ)}
+  (self : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D), ∀ v ∈ self.Bpos, self.κ v ⊆ Set.Ici 0
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.symmetric : ∀ {D : Set (ℤ × ℤ)}
+  (self : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D), ∀ v ∈ self.Bsym, self.κ v = -self.κ v
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.boundary : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D → Set ↑D
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.neg_mem_κ : ∀ {D : Set (ℤ × ℤ)}
+  (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) {v : ↑D}, v ∈ K.Bsym → ∀ {z : ℤ}, z ∈ K.κ v → -z ∈ K.κ v
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.neg_mem_κ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.abs_mem_κ_iff : ∀ {D : Set (ℤ × ℤ)}
+  (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) {v : ↑D}, v ∈ K.Bsym → ∀ (z : ℤ), |z| ∈ K.κ v ↔ z ∈ K.κ v
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary.abs_mem_κ_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.SignedAdaptedCondition : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D → SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight D → Prop
+'SquareIce.RaySpinkaPlanarAbsolute.SignedAdaptedCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AbsoluteAdaptedCondition : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D → SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile D → Prop
+'SquareIce.RaySpinkaPlanarAbsolute.AbsoluteAdaptedCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.signedAdaptedCondition_iff : ∀ {D : Set (ℤ × ℤ)}
+  (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) (h : SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight D),
+  SquareIce.RaySpinkaPlanarAbsolute.SignedAdaptedCondition K h ↔
+    SquareIce.RaySpinkaPlanarAbsolute.AbsoluteAdaptedCondition K (SquareIce.RaySpinkaPlanarAbsolute.absoluteHeight h) ∧
+      ∀ v ∈ K.Bpos, 0 ≤ h.value v
+'SquareIce.RaySpinkaPlanarAbsolute.signedAdaptedCondition_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile : {D : Set (ℤ × ℤ)} →
+  SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D → Type
+'SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.profileOfHom : {D : Set (ℤ × ℤ)} →
+  {K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D} →
+    SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K → SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K
+'SquareIce.RaySpinkaPlanarAbsolute.profileOfHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.adaptedHom_nonneg : ∀ {D : Set (ℤ × ℤ)}
+  {K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D} (h : SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K),
+  ∀ v ∈ K.Bpos, 0 ≤ (↑h).value v
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedHom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.adaptedFiberWiredEquiv : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      (ξ : SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K) →
+        { h // SquareIce.RaySpinkaPlanarAbsolute.profileOfHom h = ξ } ≃
+          SquareIce.RaySpinkaPlanarAbsolute.WiredFiber (↑ξ) K.Bpos
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedFiberWiredEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.adaptedHomEquiv : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K ≃
+        (ξ : SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K) ×
+          SquareIce.RaySpinkaPlanarAbsolute.WiredFiber (↑ξ) K.Bpos
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.existsHom_profile : ∀ {D : Set (ℤ × ℤ)} [Fintype ↑D]
+  (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) (ξ : SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K),
+  ∃ h, SquareIce.RaySpinkaPlanarAbsolute.profileOfHom h = ξ
+'SquareIce.RaySpinkaPlanarAbsolute.existsHom_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.adaptedHomFintype : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      [Finite (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)] →
+        Fintype (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedHomFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    {K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D} → SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K → ℕ
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.card_adaptedFiber : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D)
+  [inst_1 : Finite (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)]
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K),
+  Fintype.card { h // SquareIce.RaySpinkaPlanarAbsolute.profileOfHom h = ξ } =
+    SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight ξ
+'SquareIce.RaySpinkaPlanarAbsolute.card_adaptedFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileFinite : ∀ {D : Set (ℤ × ℤ)} [Fintype ↑D]
+  (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) [Finite (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)],
+  Finite (SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileFintype : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      [Finite (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)] →
+        Fintype (SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.card_adaptedHom : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D)
+  [inst_1 : Finite (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)],
+  Fintype.card (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K) =
+    ∑ ξ, SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight ξ
+'SquareIce.RaySpinkaPlanarAbsolute.card_adaptedHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.adaptedHomMeasurableSpace : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      MeasurableSpace (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedHomMeasurableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.adaptedHomMeasurableSingletonClass : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D),
+  MeasurableSingletonClass (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedHomMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSpace : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      MeasurableSpace (SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSingletonClass : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D),
+  MeasurableSingletonClass (SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K)
+'SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileMeasurableSingletonClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.uniformHomLaw : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      [Finite (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)] →
+        [Nonempty (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)] →
+          PMF (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)
+'SquareIce.RaySpinkaPlanarAbsolute.uniformHomLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw : {D : Set (ℤ × ℤ)} →
+  [Fintype ↑D] →
+    (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D) →
+      [Finite (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)] →
+        [Nonempty (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)] →
+          PMF (SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K)
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D)
+  [inst_1 : Finite (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)]
+  [inst_2 : Nonempty (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)]
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K),
+  (SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw K) ξ =
+    ↑(SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight ξ) /
+      ↑(Fintype.card (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K))
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply_toReal : ∀ {D : Set (ℤ × ℤ)} [inst : Fintype ↑D]
+  (K : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary D)
+  [inst_1 : Finite (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)]
+  [inst_2 : Nonempty (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K)]
+  (ξ : SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile K),
+  ((SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw K) ξ).toReal =
+    ↑(SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight ξ) /
+      ↑(Fintype.card (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom K))
+'SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw_apply_toReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.vertices : Finset (ℤ × ℤ)
+'SquareIce.RaySpinkaPlanarAbsolute.Client.vertices' depends on axioms: [propext, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.profileValue : ↥SquareIce.RaySpinkaPlanarAbsolute.Client.vertices → ℤ
+'SquareIce.RaySpinkaPlanarAbsolute.Client.profileValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.baseProfile : SquareIce.RaySpinkaPlanarAbsolute.PlanarHeight
+  ↑SquareIce.RaySpinkaPlanarAbsolute.Client.vertices
+'SquareIce.RaySpinkaPlanarAbsolute.Client.baseProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.profile : SquareIce.RaySpinkaPlanarAbsolute.PlanarProfile
+  ↑SquareIce.RaySpinkaPlanarAbsolute.Client.vertices
+'SquareIce.RaySpinkaPlanarAbsolute.Client.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.zero : ↥SquareIce.RaySpinkaPlanarAbsolute.Client.vertices
+'SquareIce.RaySpinkaPlanarAbsolute.Client.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.boundary : SquareIce.RaySpinkaPlanarAbsolute.AdaptedBoundary
+  ↑SquareIce.RaySpinkaPlanarAbsolute.Client.vertices
+'SquareIce.RaySpinkaPlanarAbsolute.Client.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.adaptedProfile : SquareIce.RaySpinkaPlanarAbsolute.AdaptedProfile
+  SquareIce.RaySpinkaPlanarAbsolute.Client.boundary
+'SquareIce.RaySpinkaPlanarAbsolute.Client.adaptedProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.mem_boundary : ∀ (v : ↥SquareIce.RaySpinkaPlanarAbsolute.Client.vertices),
+  v ∈ SquareIce.RaySpinkaPlanarAbsolute.Client.boundary.boundary
+'SquareIce.RaySpinkaPlanarAbsolute.Client.mem_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.RaySpinkaPlanarAbsolute.Client.κ_of_ne_zero : ∀ {v : ↥SquareIce.RaySpinkaPlanarAbsolute.Client.vertices},
+  v ≠ SquareIce.RaySpinkaPlanarAbsolute.Client.zero →
+    SquareIce.RaySpinkaPlanarAbsolute.Client.boundary.κ v =
+      {z | |z| = SquareIce.RaySpinkaPlanarAbsolute.Client.profileValue v}
+'SquareIce.RaySpinkaPlanarAbsolute.Client.κ_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.κ_zero : SquareIce.RaySpinkaPlanarAbsolute.Client.boundary.κ
+    SquareIce.RaySpinkaPlanarAbsolute.Client.zero =
+  {2}
+'SquareIce.RaySpinkaPlanarAbsolute.Client.κ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.abs_value_of_hom : ∀
+  (h : SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom SquareIce.RaySpinkaPlanarAbsolute.Client.boundary)
+  (v : ↥SquareIce.RaySpinkaPlanarAbsolute.Client.vertices),
+  |(↑h).value v| = SquareIce.RaySpinkaPlanarAbsolute.Client.profileValue v
+'SquareIce.RaySpinkaPlanarAbsolute.Client.abs_value_of_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.signCode : SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom
+    SquareIce.RaySpinkaPlanarAbsolute.Client.boundary →
+  ↥SquareIce.RaySpinkaPlanarAbsolute.Client.vertices → Bool
+'SquareIce.RaySpinkaPlanarAbsolute.Client.signCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.signCode_injective : Function.Injective
+  SquareIce.RaySpinkaPlanarAbsolute.Client.signCode
+'SquareIce.RaySpinkaPlanarAbsolute.Client.signCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.homFinite : Finite
+  (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom SquareIce.RaySpinkaPlanarAbsolute.Client.boundary)
+'SquareIce.RaySpinkaPlanarAbsolute.Client.homFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.someHom : SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom
+  SquareIce.RaySpinkaPlanarAbsolute.Client.boundary
+'SquareIce.RaySpinkaPlanarAbsolute.Client.someHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.homNonempty : Nonempty
+  (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom SquareIce.RaySpinkaPlanarAbsolute.Client.boundary)
+'SquareIce.RaySpinkaPlanarAbsolute.Client.homNonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile : (SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw
+      SquareIce.RaySpinkaPlanarAbsolute.Client.boundary)
+    SquareIce.RaySpinkaPlanarAbsolute.Client.adaptedProfile =
+  ↑(SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight SquareIce.RaySpinkaPlanarAbsolute.Client.adaptedProfile) /
+    ↑(Fintype.card (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom SquareIce.RaySpinkaPlanarAbsolute.Client.boundary))
+'SquareIce.RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile_toReal : ((SquareIce.RaySpinkaPlanarAbsolute.absoluteProfileLaw
+        SquareIce.RaySpinkaPlanarAbsolute.Client.boundary)
+      SquareIce.RaySpinkaPlanarAbsolute.Client.adaptedProfile).toReal =
+  ↑(SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight SquareIce.RaySpinkaPlanarAbsolute.Client.adaptedProfile) /
+    ↑(Fintype.card (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom SquareIce.RaySpinkaPlanarAbsolute.Client.boundary))
+'SquareIce.RaySpinkaPlanarAbsolute.Client.absoluteLaw_at_profile_toReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.RaySpinkaPlanarAbsolute.Client.partition_function : Fintype.card
+    (SquareIce.RaySpinkaPlanarAbsolute.AdaptedHom SquareIce.RaySpinkaPlanarAbsolute.Client.boundary) =
+  ∑ ξ, SquareIce.RaySpinkaPlanarAbsolute.adaptedProfileWeight ξ
+'SquareIce.RaySpinkaPlanarAbsolute.Client.partition_function' depends on axioms: [propext, Classical.choice, Quot.sound]

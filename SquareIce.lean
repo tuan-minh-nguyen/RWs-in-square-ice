@@ -1186,3 +1186,11 @@ import SquareIce.Probability.RaySpinkaFinitePlanarBridgeClient
 import SquareIce.Probability.RaySpinkaFinitePlanarDictionary
 import SquareIce.Probability.RaySpinkaFiniteRectangles
 import SquareIce.Probability.RaySpinkaFinitePlanarDictionaryClient
+
+import SquareIce.Probability.RaySpinkaSymmetricQuadRSW
+import SquareIce.Probability.RaySpinkaSymmetricQuadRSWClient
+
+import SquareIce.Probability.RaySpinkaPlanarAbsoluteLaw
+import SquareIce.Probability.RaySpinkaPlanarAbsoluteLawClient
+import SquareIce.Probability.RaySpinkaGenuineExplorationLawM2
+import SquareIce.Probability.RaySpinkaGenuineExplorationLawM2Client
