@@ -868,6 +868,10 @@ AUDITS = [
     "PlanarBrownianModelAudit.lean",
     "ChangingFieldWhittFourthJumpAudit.lean",
     "StreamGradientEqMul3FinitePAudit.lean",
+    "FiniteDLRDoubleDefectAudit.lean",
+    "CorrectedNaturalPhysicalHermitianBridgeAudit.lean",
+    "QuenchedJ1StrongCorrectorRemovalAudit.lean",
+    "Celmass2LocalStatisticsAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

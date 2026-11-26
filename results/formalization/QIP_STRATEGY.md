@@ -4,12 +4,14 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has 1,208 modules, 804 audits and
-1,137 aggregate imports; the preceding integration commit is `1995100`. The
-four further QIP-support packages also passed their full gate, while the
-redundant annealing alias was rejected. The arbitrary-limit and balanced
-high-probability premises are still unproved. Every accepted fragment below
-is bounded by its actual hypotheses.
+remain open. The latest completed gate has 1,216 modules, 808 audits and
+1,145 aggregate imports, with 2,050 frozen inputs unchanged. The four
+finite-DLR/Hermitian/corrector-removal/local-celmass2 packages account for 128
+new audited declarations. Two dedicated audits lost imports during
+coordinator packaging; these were restored exactly and the complete registry
+rerun passed. The arbitrary-limit and balanced high-probability premises are
+still unproved. Every accepted fragment below is bounded by its actual
+hypotheses.
 
 The literal paper target is in `attachments/autoformalise-the-lean-code-rnuv/main.tex`,
 `qip` (lines 335–344). The corresponding definition, not a proof, is
@@ -137,28 +139,36 @@ requires discharging genuine source inputs E1–E7 as applicable, with no custom
 axioms or placeholders. E8 can remain ordinary published theorem applications
 only after all their native hypotheses are established.
 
-## Live division of work
+## Recently closed and live directions
 
-Two approved but finite-scoped `smwxzl6km` fragments supply the E1 reflection /
-high-probability reduction and coherent finite sign kernel. The rectangular
-`smwy0ftvr` member is accepted with the same bounded distinction.
+The `smwy13iux` and `smwy191jj` runs have ended with bounded acceptances only.
+Their latest four independently replayed packages are:
 
-Swarm `smwy13iux` addresses an actual finite-DLR sign fibre and the corrected
-coherent-E3 consumer interface. Swarm `smwy191jj` assigns eight separate
-critical directions:
+- a constructive four-state zero-winding four-torus fibre, with exactly two
+  disjoint four-point physical components, a positive conditioning denominator,
+  exact conditional sign probabilities `1/4`, and a nonconstant coherent
+  observable with integral five; it is not an exterior-DLR or full-plane theorem;
+- an all-count physical Hermitian bridge with arbitrary axes, zero conditional
+  mean of the signed current correction and the completed/holding residual
+  retained; it is not a common predictable version or a normalized bracket;
+- strong-measurable bounded-Lipschitz/J1 corrector removal without global second
+  countability; corrected-path measurability and the actual vanishing spatial
+  correction are still explicit premises;
+- local `celmass2` potential/gradient/primal/residual-current statistics derived
+  from `celiso`, including a nonzero finite-orbit client; the nonlocal `hU4`,
+  `hN4`, `hN2` estimates and `celiso` for changing fields remain open.
 
-- m1: physical full-field small-mass/cell/response step;
-- m2: continuous corrected-natural covariation and bracket;
-- m3: actual whole-future natural clock/increment structure;
-- m4: model and physical-scale identification;
-- m5: final annealed/covariance transport;
-- m6: critical final-path audit and bounded transport lemma;
-- m7: tightness, largest jump and Whitt/FCLT;
-- m8: analytical support chain without the failed raw-Wiener approximation.
-
-These assignments are not results. Each output needs a source-fidelity and
-non-vacuity review, independent source build, full axiom report and the full
-root registry before it is a trusted verified fragment.
+The `smwy59aqs` run has ended with four bounded, independently replayed
+acceptances. They supply a joint-natural residual-projection martingale and
+conditional physical compensation/grid formulas; an absolute Hilbert-$L^2$
+omitted-tail estimate; an ordered fixed-$L$ balanced convergence theorem from
+raw convergence and explicit conditional slice floors; and strong measurability
+of the actual normalized accelerated corrected path. The adaptation and
+right-continuity premises, crossing-arm/radius interface, raw torus convergence
+and geometric slice floors, and all bracket/tightness/corrector estimates remain
+explicit. No square-diagonal balancedness estimate or QIP conclusion follows.
+These nine new source modules are an integration candidate until their combined
+root gate passes.
 
 ## What not to repeat
 

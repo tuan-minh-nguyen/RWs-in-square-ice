@@ -159,23 +159,25 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,208 Lean files** and all
-**804 registered audits**, with **2,055 integrated probes / 1,997 distinct
-probe names**, **20,255 permitted axiom groups** and **313 axiom-free
+The latest **completed global pipeline** checked **1,216 Lean files** and all
+**808 registered audits**, with **2,184 integrated probes / 2,126 distinct
+probe names**, **20,493 permitted axiom groups** and **331 axiom-free
 declarations in the run**. Declarations use only `propext`, `Classical.choice`,
-and `Quot.sound`. See `BUILD_1208_dependency_aware.log`,
-`verification/run-1208.log` and the machine-derived
-`verification/qip-four-support-1208-pass.json` for the measured gate. It ran for
-1,041.507 seconds and all 2,038 frozen root inputs stayed unchanged.
+and `Quot.sound`. See `BUILD_1216_dependency_aware.log`,
+`verification/run-1216.log` and the machine-derived
+`verification/qip-four-support-1216-pass.json` for the measured gate. The
+successful full-registry rerun took 947.768 seconds and all 2,050 frozen root
+inputs stayed unchanged. An initial registry rejection found two missing audit
+imports in coordinator staging; the exact replayed audit files were restored,
+with no proof statement changed, before that successful run.
 
-Four further reviewed packages supply a genuine residual-gap/suffix-choice
-whole-future coordinate system, an independently constructed standard planar
-Brownian model, the fourth-moment-to-Whitt-process-jump interface, and finite-p
-mass-uniform `eq:mul3` bounds for both augmented stream correctors. The
-annealing alias that merely instantiated an existing theorem was rejected and
-is not integrated. None of these packages proves independent spatial
-increments, physical changing-field budgets, tightness, a physical small-mass
-response, `qip`, or `thm:main`.
+Four further reviewed packages supply the exact four-state zero-winding
+four-torus sign fibre, the all-count physical Hermitian bridge, actual
+strong-measurable J1 corrector removal, and local `celmass2` statistics.
+Their full gate includes all 128 audited declarations. Finite exterior DLR,
+changing-field statistics, joint-natural predictability, the bracket limit,
+actual corrected-path convergence, corrector smallness, tightness, full QIP
+and `thm:main` remain open.
 
 Earlier ten accepted packages supplied the orthogonality and same-scale
 covariance needed for cumulative additivity, the quotient/multiplicity

@@ -10,13 +10,14 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified scope: **1,076 local modules / 744 registered audits / 1,005
-aggregate imports / 1,268 artifacts**. The complete combined scan uses only
-`propext`, `Classical.choice` and `Quot.sound`. The completed cache-assisted
-gate is `BUILD_1076.log` plus `verification/run-1076.log`, with exact metrics
-in `verification/o1-followup-pass.json`. This does not prove either principal
-target or complete O1. Accepted fragments and a solved wave board must never
-be counted as proof of the full paper.
+Current verified scope: **1,216 local modules / 808 registered audits / 1,145
+aggregate imports / 2,050 frozen root inputs**. The complete combined scan uses
+only `propext`, `Classical.choice` and `Quot.sound`. The completed
+cache-assisted registry is `BUILD_1216_dependency_aware.log` plus
+`verification/run-1216.log`, with exact metrics in
+`verification/qip-four-support-1216-pass.json`. This does not prove either
+principal target or complete O1. Accepted fragments and a solved wave board
+must never be counted as proof of the full paper.
 
 After the earlier 1,056-module checkpoint, six initial O1 directions and four
 follow-up directions were independently replayed, accepted and integrated:
@@ -410,7 +411,12 @@ Already available:
   hypotheses;
 - `SmallMassScaledMassiveResponseLogBounds` and its two-way unit-rate transfer
   lemmas: both upper and lower inequalities are required, with log-square-root
-  corrections and explicit constants tracked.
+  corrections and explicit constants tracked;
+- `Celmass2LocalStatistics`: on the literal finite-range tiled trial, the four
+  local potential/gradient/primal/residual-current statistics are derived from
+  `celiso`, including a nonzero constant-stream finite-orbit client. The
+  nonlocal `hU4`, `hN4`, `hN2` and changing-field `celiso` inputs remain open;
+  this is not a physical logarithmic response.
 
 Native obligations:
 
@@ -459,8 +465,14 @@ observation gives only an explicit enlarged first-prefix decoder; availability
 of those marks and old `R,hnull` visibility remain unproved. The one-axis and
 explicit two-axis collisions still rule out generic unenriched nonzero-
 corrector reconstruction, not all enriched or null-completed interfaces.
+`CorrectedNaturalPhysicalHermitianBridge` now gives the all-count arbitrary-axis
+conditional identity on the joint-natural past at every deterministic time and
+on the pre-stopping past at positive time. Its normalized same-block formulae
+retain both completed/holding residuals. This is still not adaptedness or strong
+predictability of the candidate, and no residual is proved negligible.
 Normalized predictable covariation and bracket convergence remain open. The
-exact current interface is in `CorrectedNaturalCommonOptionalRepresentative`.
+exact current interfaces are in `CorrectedNaturalCommonOptionalRepresentative`
+and `CorrectedNaturalPhysicalHermitianBridge`.
 
 Exact required object: `B` in
 `CorrectedPredictableCovariationCondition` with, for every `n,i,j`:

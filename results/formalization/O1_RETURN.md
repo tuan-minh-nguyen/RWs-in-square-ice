@@ -206,3 +206,23 @@ annealing convenience alias is not integrated. These do not prove natural
 independence, physical changing-field budgets, tightness, small-mass response,
 `qip` or `thm:main`. The remaining model-response, covariation, stronger
 corrector-removal and finite-DLR reports are the next referee targets.
+
+
+## Bounded model/covariance additions at the 1,216 checkpoint
+
+The finite-DLR and QIP runs `smwy13iux`, `smwy191jj` are closed with bounded
+acceptances only. Their final four packages passed the complete 1,216-module,
+808-audit registry, including exact finite four-torus conditional signs,
+all-count Hermitian identities, actual strong corrector removal and local
+`celmass2` statistics. The two missing imports introduced during coordinator
+audit packaging were restored from the replayed files and the complete registry
+rerun passed. Full O1, physical changing-cell statistics and QIP remain open.
+
+The subsequent `smwy59aqs` run is also closed with four independently replayed
+bounded results: ordered fixed-$L$ rectangular conditional-slice convergence,
+a joint-natural residual-projection martingale and conditional physical grid
+compensation, absolute Hilbert-$L^2$ omitted-band tails, and actual corrected
+normalized path strong measurability. Raw rectangular convergence and geometric
+slice floors remain required. No uniform-in-$L$ balancedness estimate, full E1,
+normalized predictable bracket, changing-cell statistics or QIP is claimed.
+These nine candidate modules still require their combined integration gate.
