@@ -159,25 +159,23 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,200 Lean files** and all
-**800 registered audits**, with **2,001 integrated probes / 1,943 distinct
-probe names**, **20,151 permitted axiom groups** and **309 axiom-free
+The latest **completed global pipeline** checked **1,208 Lean files** and all
+**804 registered audits**, with **2,055 integrated probes / 1,997 distinct
+probe names**, **20,255 permitted axiom groups** and **313 axiom-free
 declarations in the run**. Declarations use only `propext`, `Classical.choice`,
-and `Quot.sound`. See `BUILD_1200_dependency_aware.log`,
-`verification/run-1200.log` and the machine-derived
-`verification/qip-foundation-six-1200-pass.json` for the measured gate. The
-gate ran for 1,058.005 seconds and all 2,026 frozen root inputs stayed
-unchanged.
+and `Quot.sound`. See `BUILD_1208_dependency_aware.log`,
+`verification/run-1208.log` and the machine-derived
+`verification/qip-four-support-1208-pass.json` for the measured gate. It ran for
+1,041.507 seconds and all 2,038 frozen root inputs stayed unchanged.
 
-The five new O1 modules prove a selected-field flat-pair quarter law, refute
-the literal unrestricted `E3PhysicalComponentSignInput` on an actual finite
-stationary zero-winding torus model, and provide a non-vacuous deterministic
-zero cut-arm/radius client. This is not a full-plane arbitrary-component sign
-law or a probability tail theorem. Of the 116 new probes, 79 are distinct: one
-37-declaration package audit was deliberately retained twice during splitting,
-rather than misreported as 116 mathematical declarations. Their exact scope
-and subsequent work are in [O1_RETURN.md](O1_RETURN.md). This is not a proof
-of global planar duality or RSW.
+Four further reviewed packages supply a genuine residual-gap/suffix-choice
+whole-future coordinate system, an independently constructed standard planar
+Brownian model, the fourth-moment-to-Whitt-process-jump interface, and finite-p
+mass-uniform `eq:mul3` bounds for both augmented stream correctors. The
+annealing alias that merely instantiated an existing theorem was rejected and
+is not integrated. None of these packages proves independent spatial
+increments, physical changing-field budgets, tightness, a physical small-mass
+response, `qip`, or `thm:main`.
 
 Earlier ten accepted packages supplied the orthogonality and same-scale
 covariance needed for cumulative additivity, the quotient/multiplicity
@@ -334,14 +332,14 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 1200 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 1208 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **800** registered audit files passed, with **20,151** permitted axiom groups,
-**309 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_1200_dependency_aware.log` and
-`verification/run-1200.log`; exact machine counts are in
-`verification/qip-foundation-six-1200-pass.json`. The root has 1,129 aggregate
-imports and 2,001 integrated probes, of which 1,943 names are distinct. The
+All **804** registered audit files passed, with **20,255** permitted axiom groups,
+**313 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
+`Quot.sound`. The retained logs are `BUILD_1208_dependency_aware.log` and
+`verification/run-1208.log`; exact machine counts are in
+`verification/qip-four-support-1208-pass.json`. The root has 1,137 aggregate
+imports and 2,055 integrated probes, of which 1,997 names are distinct. The
 verifier accepts `--jobs N`; this gate used two jobs. Main probabilistic inputs
 remain undischarged. No from-empty-cache rebuild is claimed.
 

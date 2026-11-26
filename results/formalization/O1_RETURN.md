@@ -192,3 +192,17 @@ the standard planar Brownian model, annealed-path transport, Whitt jumps and
 analytical support awaiting review or integration; the physical response and
 natural bracket directions are still working. `smwy13iux/m2` continues actual
 finite-DLR sign fibres. No result here is interpreted as the main theorem.
+
+## QIP support at 1,208 modules
+
+Four independently replayed QIP packages are now fully integrated: a
+residual-gap/suffix whole-future interface (29 declarations), the standard
+planar Brownian model construction (13), the fourth-moment-to-process-jump
+bridge (2), and full finite-p mass-uniform `eq:mul3` for both augmented stream
+correctors (10). Their complete 1,208-module/804-audit registry passed with all
+2,038 frozen inputs unchanged, 2,055 integrated probes / 1,997 distinct names,
+20,255 permitted axiom groups and 313 axiom-free declarations. The rejected
+annealing convenience alias is not integrated. These do not prove natural
+independence, physical changing-field budgets, tightness, small-mass response,
+`qip` or `thm:main`. The remaining model-response, covariation, stronger
+corrector-removal and finite-DLR reports are the next referee targets.

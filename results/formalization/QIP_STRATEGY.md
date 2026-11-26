@@ -4,12 +4,12 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has 1,200 modules, 800 audits and
-1,129 aggregate imports; the preceding integration commit is `bf53bf0`. A
-native rectangular-torus package with 96 declarations was accepted, and its
-combined six-module package has now passed its full gate. The arbitrary-limit
-and balanced high-probability premises are still unproved. Every accepted
-fragment below is bounded by its actual hypotheses.
+remain open. The latest completed gate has 1,208 modules, 804 audits and
+1,137 aggregate imports; the preceding integration commit is `1995100`. The
+four further QIP-support packages also passed their full gate, while the
+redundant annealing alias was rejected. The arbitrary-limit and balanced
+high-probability premises are still unproved. Every accepted fragment below
+is bounded by its actual hypotheses.
 
 The literal paper target is in `attachments/autoformalise-the-lean-code-rnuv/main.tex`,
 `qip` (lines 335–344). The corresponding definition, not a proof, is
