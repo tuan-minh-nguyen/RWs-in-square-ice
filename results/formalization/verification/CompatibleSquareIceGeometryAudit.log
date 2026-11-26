@@ -1,0 +1,279 @@
+SquareIce.ComponentBandBridge.CompatibleO1.singleTailFiniteComponents : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 < β →
+        (∀ (L : ℝ),
+            64 ≤ L →
+              E.model.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+          ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+            ∀ᵐ (ω : SquareIce.Environment) ∂E.model.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω
+'SquareIce.ComponentBandBridge.CompatibleO1.singleTailFiniteComponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.ae_balancedPlane_simultaneous_oneCopy : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (seed : SquareIce.InfiniteVolume.Lattice)
+  (hseed : SquareIce.OddFace seed) (C β : ℝ) (hβ : 0 < β)
+  (htail :
+    ∀ (L : ℝ),
+      64 ≤ L → E.model.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))),
+  have hfinite := ⋯;
+  ∀ᵐ (ω : SquareIce.Environment) ∂E.model.π,
+    (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) ∧
+      (∀ {u v : SquareIce.InfiniteVolume.Lattice}
+          (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v),
+          ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u) =
+            SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedPathSum ω p) ∧
+        ∀ (n : ℕ) {u v : SquareIce.InfiniteVolume.Lattice} (huv : SquareIce.Adjacent u v) (hu : SquareIce.EvenFace u),
+          SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedBandGradient
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n) u v ω =
+            if (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n).IsActiveAt ⟨v, ⋯⟩ v ω then
+              ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u)
+            else 0
+'SquareIce.ComponentBandBridge.CompatibleO1.ae_balancedPlane_simultaneous_oneCopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.balancedPlane_cutoff_height_reconstruction : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (seed₀ : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed₀ →
+    ∀ (C β : ℝ),
+      0 < β →
+        (∀ (L : ℝ),
+            64 ≤ L →
+              E.model.π (SquareIce.ComponentBandBridge.componentRadiusTail seed₀ L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+          ∀ {ω : SquareIce.Environment} {seed u v : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed)
+            (hC : (SquareIce.complementComponent (SquareIce.normalizedHeight ω) seed).Finite),
+            SquareIce.Adjacent u v →
+              SquareIce.EvenFace u →
+                v ∈ SquareIce.complementComponent (SquareIce.normalizedHeight ω) seed →
+                  ∀ (N : ℕ),
+                    SquareIce.dualRadius (SquareIce.normalizedHeight ω) seed hC ≤ 2 ^ N →
+                      ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u) =
+                        SquareIce.Analysis.CumulativeNonperiodicSpectral.normalizedCutoffCylinder E.model N
+                            (SquareIce.ComponentBandBridge.SaturatedActualPhase.componentSeeds hseed hC) v ω -
+                          SquareIce.Analysis.CumulativeNonperiodicSpectral.normalizedCutoffCylinder E.model N
+                            (SquareIce.ComponentBandBridge.SaturatedActualPhase.componentSeeds hseed hC) u ω
+'SquareIce.ComponentBandBridge.CompatibleO1.balancedPlane_cutoff_height_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.balancedPlane_radiusMoment_le : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        ∀ (p : ℕ),
+          0 < p →
+            ↑p < β →
+              (∀ (L : ℝ),
+                  64 ≤ L →
+                    E.model.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤
+                      ENNReal.ofReal (C * L ^ (-β))) →
+                ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+                  ∫⁻ (ω : SquareIce.Environment),
+                      SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) ↑i ^
+                        p ∂E.model.π ≤
+                    ENNReal.ofReal (SquareIce.ComponentBandBridge.componentRadiusMomentBound C β p)
+'SquareIce.ComponentBandBridge.CompatibleO1.balancedPlane_radiusMoment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.balancedPlane_normalizedOmittedRadius_L2 : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (seed : SquareIce.InfiniteVolume.Lattice)
+  (hseed : SquareIce.OddFace seed) (C β : ℝ),
+  0 ≤ C →
+    ∀ (hβ : 2 < β)
+      (htail :
+        ∀ (L : ℝ),
+          64 ≤ L → E.model.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β)))
+      (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) (x : SquareIce.InfiniteVolume.Lattice),
+      have hfinite := ⋯;
+      Filter.Tendsto
+        (fun N =>
+          MeasureTheory.eLpNorm
+            (fun ω =>
+              SquareIce.ComponentBandBridge.ComponentNormalized.normalizedCompleteCylinder s x ω -
+                SquareIce.ComponentBandBridge.ComponentNormalized.normalizedDyadicPartialCylinder E.model hfinite N s x
+                  ω)
+            2 E.model.π)
+        Filter.atTop (nhds 0)
+'SquareIce.ComponentBandBridge.CompatibleO1.balancedPlane_normalizedOmittedRadius_L2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.balancedPlane_dyadic_smallMass_fixedScale : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (seed : SquareIce.InfiniteVolume.Lattice)
+  (hseed : SquareIce.OddFace seed) (C β : ℝ) (hβ : 0 < β)
+  (htail :
+    ∀ (L : ℝ),
+      64 ≤ L → E.model.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β)))
+  (n N : ℕ) (hN : 0 < N) (ν : ℝ) (hν : 0 < ν),
+  ν ≤ 1 →
+    ∀ (start : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+      have hfinite := ⋯;
+      SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment E.model
+          (SquareIce.FullPlaneWalk.boundedCovariantTiledTrialVector E.model
+            (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField E.model hfinite n)
+            (SquareIce.CelisoReflection.GridTranspose.squareRect N hN) ν hν
+            (SquareIce.FullPlaneWalk.coordinateDatum 0
+              (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude E.model hfinite n •
+                EuclideanSpace.single 0 1))
+            (SquareIce.FullPlaneWalk.coordinateDatum 1
+              (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude E.model hfinite n •
+                EuclideanSpace.single 1 1)))
+          start t ≤
+        800 * SquareIce.TorusWalk.timeCut t * ↑N ^ 2 * ν⁻¹ ^ 4 *
+          SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude E.model hfinite n ^ 4
+'SquareIce.ComponentBandBridge.CompatibleO1.balancedPlane_dyadic_smallMass_fixedScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.ae_phase_balancedPlane_simultaneous_oneCopy : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (seed : SquareIce.InfiniteVolume.Lattice)
+  (hseed : SquareIce.OddFace seed) (C β : ℝ) (hβ : 0 < β)
+  (htail :
+    ∀ (L : ℝ),
+      64 ≤ L → E.model.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))),
+  have hfinite := ⋯;
+  ∀ᵐ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω) ∂E.phaseLaw,
+    (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) a.1) ∧
+      (∀ {u v : SquareIce.InfiniteVolume.Lattice}
+          (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v),
+          ↑(SquareIce.normalizedHeight a.1 v - SquareIce.normalizedHeight a.1 u) =
+            SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedPathSum a.1 p) ∧
+        ∀ (n : ℕ) {u v : SquareIce.InfiniteVolume.Lattice} (huv : SquareIce.Adjacent u v) (hu : SquareIce.EvenFace u),
+          SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedBandGradient
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n) u v a.1 =
+            if
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n).IsActiveAt ⟨v, ⋯⟩ v
+                  a.1 then
+              ↑(SquareIce.normalizedHeight a.1 v - SquareIce.normalizedHeight a.1 u)
+            else 0
+'SquareIce.ComponentBandBridge.CompatibleO1.ae_phase_balancedPlane_simultaneous_oneCopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFaceIndex : Type
+'SquareIce.ComponentBandBridge.CompatibleO1.SelectedFaceIndex' does not depend on any axioms
+SquareIce.ComponentBandBridge.CompatibleO1.selectedField : SquareIce.Environment →
+  SquareIce.ComponentBandBridge.CompatibleO1.SelectedFaceIndex → ℤ
+'SquareIce.ComponentBandBridge.CompatibleO1.selectedField' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma : MeasurableSpace SquareIce.Environment
+'SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.measurable_selectedField : Measurable
+  SquareIce.ComponentBandBridge.CompatibleO1.selectedField
+'SquareIce.ComponentBandBridge.CompatibleO1.measurable_selectedField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma_le : SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma ≤
+  inferInstance
+'SquareIce.ComponentBandBridge.CompatibleO1.selectedGeometrySigma_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput : SquareIce.InfiniteVolume.StationaryModel →
+  Prop
+'SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput.abs_conditionalNormalizedBand_le : ∀ (t : ℝ)
+  (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (x : SquareIce.InfiniteVolume.Lattice)
+  (ε : ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood) → Bool),
+  |SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t s hgood x ε| ≤
+    ↑s.card * (2 * |t|)
+'SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput.abs_conditionalNormalizedBand_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput.integral_originalCrossMoment_of_ne : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {m n : ℕ},
+      m ≠ n →
+        ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+          ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) x ω *
+                SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) y ω ∂D.π =
+            0
+'SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput.integral_originalCrossMoment_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput.integral_originalPhaseCrossMoment_of_ne : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      {m n : ℕ},
+      m ≠ n →
+        ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice),
+          ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) σ x ω *
+                SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+                  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) σ y ω ∂D.π =
+            0
+'SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput.integral_originalPhaseCrossMoment_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.Client.ae_twoStep_height_reconstruction : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 < β →
+        (∀ (L : ℝ),
+            64 ≤ L →
+              E.model.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+          ∀ᵐ (ω : SquareIce.Environment) ∂E.model.π,
+            ∀ {u v w : SquareIce.InfiniteVolume.Lattice},
+              SquareIce.Adjacent u v →
+                SquareIce.Adjacent v w →
+                  ↑(SquareIce.normalizedHeight ω w - SquareIce.normalizedHeight ω u) =
+                    SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedGradient u v ω +
+                      SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedGradient v w ω
+'SquareIce.ComponentBandBridge.CompatibleO1.Client.ae_twoStep_height_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.Client.balancedPlane_secondRadiusMoment_le : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.OddFace seed →
+    ∀ (C β : ℝ),
+      0 ≤ C →
+        2 < β →
+          (∀ (L : ℝ),
+              64 ≤ L →
+                E.model.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))) →
+            ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+              ∫⁻ (ω : SquareIce.Environment),
+                  SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) ↑i ^ 2 ∂E.model.π ≤
+                ENNReal.ofReal (SquareIce.ComponentBandBridge.componentRadiusMomentBound C β 2)
+'SquareIce.ComponentBandBridge.CompatibleO1.Client.balancedPlane_secondRadiusMoment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.CompatibleO1.Client.balancedPlane_fixedScale_numeric_client : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (seed : SquareIce.InfiniteVolume.Lattice)
+  (hseed : SquareIce.OddFace seed) (C β : ℝ) (hβ : 0 < β)
+  (htail :
+    ∀ (L : ℝ),
+      64 ≤ L → E.model.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))),
+  have hfinite := ⋯;
+  SquareIce.FullPlaneWalk.fullPlaneAnnealedCorrectedFourthJumpMoment E.model
+      (SquareIce.FullPlaneWalk.boundedCovariantTiledTrialVector E.model
+        (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicNormalizedFaceField E.model hfinite 0)
+        (SquareIce.CelisoReflection.GridTranspose.squareRect 1 ⋯) (1 / 2) ⋯
+        (SquareIce.FullPlaneWalk.coordinateDatum 0
+          (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude E.model hfinite 0 •
+            EuclideanSpace.single 0 1))
+        (SquareIce.FullPlaneWalk.coordinateDatum 1
+          (SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude E.model hfinite 0 •
+            EuclideanSpace.single 1 1)))
+      0 1 ≤
+    12800 * SquareIce.TorusWalk.timeCut 1 *
+      SquareIce.ComponentBandBridge.ComponentNormalized.dyadicCellAmplitude E.model hfinite 0 ^ 4
+'SquareIce.ComponentBandBridge.CompatibleO1.Client.balancedPlane_fixedScale_numeric_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

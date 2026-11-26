@@ -10,13 +10,20 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified scope: **1034 local modules / 723 registered audits / 963
-aggregate imports / 1,226 artifacts**. The complete combined scan uses only
+Current verified scope: **1,056 local modules / 734 registered audits / 985
+aggregate imports / 1,248 artifacts**. The complete combined scan uses only
 `propext`, `Classical.choice` and `Quot.sound`. The completed cache-assisted
-gate is `BUILD_1034.log` plus `verification/run-1034.log`, with exact metrics
-in `verification/wave99-targeted-pass.json`. This does not prove either
-principal target. Accepted fragments and a solved wave board must never be
-counted as proof of the full paper.
+gate is `BUILD_1056.log` plus `verification/run-1056.log`, with exact metrics
+in `verification/o1-targeted-pass.json`. This does not prove either principal
+target or complete O1. Accepted fragments and a solved wave board must never
+be counted as proof of the full paper.
+
+The current conditional O1-plus-Wave-100 integration has 22 new modules, 11
+direct audits and 317 public declarations. Four Wave 100 packages and three
+O1 packages were accepted; four O1 packages D/F/G/H were independently
+coordinator-reviewed late artifacts, not board acceptances. Their exact
+scopes and exclusions are in `verification/o1-targeted-pass.json` and the
+current integration record in `DEPENDENCIES.md`.
 
 Read this file together with:
 
@@ -192,6 +199,23 @@ Available: weak balanced/zero-winding cluster constructions,
 height/proper-colouring dictionaries, component representations, many local
 finite sign/fibre/crossing results, radius/count tail conversions, finite
 adaptive exterior independence and the original-diamond full first-height law.
+
+The current integration adds `BalancedPlaneE1`, which transports one supplied
+balanced diagonal torus limit and its isometry/reversal inputs into the common
+`StationaryModel`; it does not prove the cited torus-limit/Gibbs theorem.
+`CumulativeNormalizedGeneration` reconstructs original normalized height
+increments and finite paths on one common component-finite AE event.
+`ExternalBoundaryNesting` supplies actual signed circuits, nesting-dependent
+same-scale alternation and conditional planar support.
+`ActualFullPlaneComponentStatistics` supplies measurable actual count/energy
+and finite-band constructions under separately named radius/crossing inputs.
+`ComponentConditionalOrthogonality` computes fair independent signs on varying
+physical-component partitions, correcting the false independent-seed model.
+`CompatibleSquareIceSignCovariance` obtains original/phase cross-band
+covariance zero from the explicit `E3PhysicalComponentSignInput`.
+`ComponentNormalizedProtectiveTail` and the compatible-model package assemble
+bounded protective-tail and cumulative consequences without discharging their
+statistical input hypotheses. These conditional transports do not complete O1.
 
 Missing objectives:
 

@@ -1,0 +1,118 @@
+SquareIce.FullPlaneWalk.CorrectedNaturalCommonOrderedResidual.condExp_hermitianHoldingDefectProcess_firstArrivalAfter : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s t : NNReal},
+  s ≤ t →
+    have hσ := ⋯;
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+          start)[MeasureTheory.stoppedValue
+          (SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianHoldingDefectProcess i j F ω start)
+          (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter ↑t) |
+        hσ.measurableSpace] =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+      MeasureTheory.stoppedValue
+        (SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianHoldingDefectProcess i j F ω start)
+        (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter ↑s)
+'SquareIce.FullPlaneWalk.CorrectedNaturalCommonOrderedResidual.condExp_hermitianHoldingDefectProcess_firstArrivalAfter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalCommonOrderedResidual.martingale_stoppedHermitianHoldingDefectProcess_firstArrivalAfter : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Martingale
+    (fun s =>
+      MeasureTheory.stoppedValue
+        (SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianHoldingDefectProcess i j F ω start)
+        (SquareIce.FullPlaneWalk.CompletedArrival.firstArrivalAfter ↑s))
+    SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalRealTimeFiltration
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.CorrectedNaturalCommonOrderedResidual.martingale_stoppedHermitianHoldingDefectProcess_firstArrivalAfter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalCommonOrderedResidual.martingale_hermitianCompletedHoldingResidual : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.Martingale
+    (SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual i j F ω start)
+    SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalRealTimeFiltration
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.CorrectedNaturalCommonOrderedResidual.martingale_hermitianCompletedHoldingResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalCommonOrderedResidual.condExp_hermitianCompletedHoldingResidual : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {s t : NNReal},
+  s ≤ t →
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω
+          start)[SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual i j F
+          ω start t |
+        ↑SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalRealTimeFiltration
+          s] =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw ω start]
+      SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual i j F ω start s
+'SquareIce.FullPlaneWalk.CorrectedNaturalCommonOrderedResidual.condExp_hermitianCompletedHoldingResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalCommonOrderedResidualClient.diagonal_mixed_ordered_residual_client : ∀
+  (start : SquareIce.InfiniteVolume.Lattice) (C : ℕ → SquareIce.FullPlaneWalk.Choice) (n : ℕ),
+  (SquareIce.FullPlaneWalk.continuousCorrectedDrift 0
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start C n =
+        1 ∧
+      SquareIce.FullPlaneWalk.continuousCorrectedDrift 1
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start C n =
+        -1) ∧
+    MeasureTheory.Martingale
+        (SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual 0 1
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start)
+        SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalRealTimeFiltration
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start) ∧
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+              start)[SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual 0
+              1 SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start
+              (5 / 7) |
+            ↑SquareIce.FullPlaneWalk.CompletedArrival.completedArrivalRealTimeFiltration
+              (1 /
+                3)] =ᵐ[SquareIce.FullPlaneWalk.independentQuenchedLaw
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start]
+          SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual 0 1
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start
+            (1 / 3) ∧
+        ∀ᵐ (z :
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) ∂SquareIce.FullPlaneWalk.independentQuenchedLaw
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start,
+          (SquareIce.FullPlaneWalk.JumpClock.IsCadlagPath fun s =>
+              SquareIce.FullPlaneWalk.CorrectedNaturalCommonOptionalRepresentative.hermitianCompletedHoldingResidualReal
+                0 1 SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start
+                s z) ∧
+            ∀ (s : NNReal),
+              (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+                        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                        SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                        start s z).ofLp
+                    0 *
+                  (starRingEnd ((fun x => ℂ) 1))
+                    ((SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess
+                          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                          start s z).ofLp
+                      1) =
+                SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation 0 1
+                      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                      start s z +
+                    SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCurrentResidueCorrection 0
+                      1 SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                      SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                      start s z +
+                  SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.hermitianCompletedHoldingResidual 0 1
+                    SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+                    SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment
+                    start s z
+'SquareIce.FullPlaneWalk.CorrectedNaturalCommonOrderedResidualClient.diagonal_mixed_ordered_residual_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

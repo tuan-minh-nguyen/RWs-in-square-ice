@@ -157,21 +157,30 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1034 Lean files** and all
-**723 registered audits**, with **3,073 unique integrated probes**,
-**14,711 permitted axiom groups** and **49 axiom-free declarations in the run**.
+The latest **completed global pipeline** checked **1,056 Lean files** and all
+**734 registered audits**, with **3,390 unique integrated probes**,
+**15,329 permitted axiom groups** and **57 axiom-free declarations in the run**.
 Declarations use only `propext`, `Classical.choice`, and `Quot.sound`. See
-[WAVE99.md](WAVE99.md), `BUILD_1034.log` and `verification/run-1034.log` for
-the measured gate; this is not a proof of the full paper.
+`BUILD_1056.log`, `verification/run-1056.log` and the machine-derived
+`verification/o1-targeted-pass.json` for the measured gate; this is not a
+proof of the full paper.
 
-Wave 99 has seven accepted bounded directions and one separately reviewed late
-cumulative-field artifact. Its new mechanisms and remaining hypotheses are
-summarized in that file. The principal open work is unchanged in kind: actual
-changing-cell scale statistics, physical small-mass response, normalized
-natural covariation, the intended conditional geometry, and tightness/final
-assembly. Native work orders are in
-[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md). Older wave ledgers retain
-their original historical scope.
+The current O1-plus-Wave-100 integration adds 22 modules, 11 direct audits
+and 317 declarations. Four accepted Wave 100 packages supply bounded-source
+small-mass summability, finite-grid stopped increments, an ordered residual
+martingale and corrector-marked two-prefix visibility. Three accepted O1
+packages supply conditional E1 transport, cumulative height generation and
+corrected external-boundary nesting. Four separately coordinator-reviewed
+late artifacts supply actual full-plane component statistics, protective
+tails, physical-component conditional orthogonality and compatible conditional
+geometry/covariance; they are not board acceptances.
+
+The actual E3/E4/E5 inputs remain explicit, and O1 itself, `qadd`, `qhtail`,
+`qhcomp`, `qip` and the main moment statement are unproved. Finite-grid
+stopped estimates are not Aldous tightness, and an enriched observation is not
+its old natural filtration. [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md)
+holds the native work orders. [WAVE99.md](WAVE99.md) and older wave ledgers
+retain their original historical scope.
 
 For the exact native work orders and cited-input boundaries, see
 [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md). For mechanism-level
@@ -277,14 +286,14 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 1034 local SquareIce/Carleson/JordanPick
+Latest completed full pipeline: `Built 1056 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
-All **723** registered audit files passed, with **14,711** permitted axiom groups,
-**49 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
-`Quot.sound`. The retained logs are `BUILD_1034.log` and
-`verification/run-1034.log`; exact machine counts are in
-`verification/wave99-targeted-pass.json`. The root has 963 aggregate imports,
-1,226 artifacts and 3,073 unique integrated probes. The verifier accepts
+All **734** registered audit files passed, with **15,329** permitted axiom groups,
+**57 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
+`Quot.sound`. The retained logs are `BUILD_1056.log` and
+`verification/run-1056.log`; exact machine counts are in
+`verification/o1-targeted-pass.json`. The root has 985 aggregate imports,
+1,248 artifacts and 3,390 unique integrated probes. The verifier accepts
 `--jobs N`. Main probabilistic inputs remain undischarged. No from-empty-cache
 rebuild is claimed.
 
@@ -295,7 +304,7 @@ weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
 `BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_1034.log` and `verification/run-1034.log`.
+checks are `BUILD_1056.log` and `verification/run-1056.log`.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

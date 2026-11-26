@@ -1,0 +1,203 @@
+@SquareIce.Components.Geometry.FiniteActiveAt : {ι : Type u_1} →
+  {A : Type u_2} →
+    {V : Type u_3} → [inst : PseudoMetricSpace A] → SquareIce.Components.Geometry ι A V → Finset ι → V → Prop
+'SquareIce.Components.Geometry.FiniteActiveAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Components.Geometry.IntervalClosedAt : {ι : Type u_1} →
+  {A : Type u_2} →
+    {V : Type u_3} → [inst : PseudoMetricSpace A] → SquareIce.Components.Geometry ι A V → Finset ι → V → Prop
+'SquareIce.Components.Geometry.IntervalClosedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Components.Geometry.intervalLinearOrder : {ι : Type u_1} →
+  {A : Type u_2} →
+    {V : Type u_3} →
+      [inst : PseudoMetricSpace A] →
+        (G : SquareIce.Components.Geometry ι A V) →
+          SquareIce.Components.DKKLMInput G → (x : V) → (s : Finset ι) → G.FiniteActiveAt s x → LinearOrder ↥s
+'SquareIce.Components.Geometry.intervalLinearOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Components.Geometry.intervalEnumeration : {ι : Type u_1} →
+  {A : Type u_2} →
+    {V : Type u_3} →
+      [inst : PseudoMetricSpace A] →
+        (G : SquareIce.Components.Geometry ι A V) →
+          (N : SquareIce.Components.DKKLMInput G) →
+            (x : V) → (s : Finset ι) → (hs : G.FiniteActiveAt s x) → Fin (Fintype.card ↥s) ≃o ↥s
+'SquareIce.Components.Geometry.intervalEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Components.Geometry.intervalEnumeration_prec : ∀ {ι : Type u_1} {A : Type u_2} {V : Type u_3}
+  [inst : PseudoMetricSpace A] (G : SquareIce.Components.Geometry ι A V) (N : SquareIce.Components.DKKLMInput G) (x : V)
+  (s : Finset ι) (hs : G.FiniteActiveAt s x) {i j : Fin (Fintype.card ↥s)},
+  i < j → G.Prec ↑((G.intervalEnumeration N x s hs) i) ↑((G.intervalEnumeration N x s hs) j)
+'SquareIce.Components.Geometry.intervalEnumeration_prec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.Components.Geometry.intervalEnumeration_boundarySign_succ : ∀ {ι : Type u_1} {A : Type u_2} {V : Type u_3}
+  [inst : PseudoMetricSpace A] (G : SquareIce.Components.Geometry ι A V) (N : SquareIce.Components.DKKLMInput G) (x : V)
+  (s : Finset ι) (hs : G.FiniteActiveAt s x),
+  G.IntervalClosedAt s x →
+    ∀ (i : ℕ) (hi : i + 1 < Fintype.card ↥s),
+      G.boundarySign ↑((G.intervalEnumeration N x s hs) ⟨i + 1, hi⟩) =
+        -G.boundarySign ↑((G.intervalEnumeration N x s hs) ⟨i, ⋯⟩)
+'SquareIce.Components.Geometry.intervalEnumeration_boundarySign_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.SeedComplete : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} → SquareIce.ComponentBandBridge.AEActualBandData D ι → Prop
+'SquareIce.ComponentBandBridge.AEActualBandData.SeedComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.seedComplete_of_isSeedSaturated : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex),
+  B.IsSeedSaturated → B.SeedComplete
+'SquareIce.ComponentBandBridge.AEActualBandData.seedComplete_of_isSeedSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} → {B : SquareIce.ComponentBandBridge.AEActualBandData D ι} → Type u_1
+'SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.geometry : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    {B : SquareIce.ComponentBandBridge.AEActualBandData D ι} →
+      SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries →
+        {ω : SquareIce.Environment} →
+          B.AllFiniteAt ω → SquareIce.Components.Geometry ι (ℝ × ℝ) SquareIce.InfiniteVolume.Lattice
+'SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.geometry_radius : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} {B : SquareIce.ComponentBandBridge.AEActualBandData D ι}
+  (E : SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries) {ω : SquareIce.Environment}
+  (hfinite : B.AllFiniteAt ω) (i : ι),
+  (E.geometry hfinite).radius i = SquareIce.dualRadius (SquareIce.normalizedHeight ω) (B.seed i) ⋯
+'SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.geometry_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.geometry_signedField : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} {B : SquareIce.ComponentBandBridge.AEActualBandData D ι}
+  (E : SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries) [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {ω : SquareIce.Environment} (hfinite : B.AllFiniteAt ω) (I : Set ℝ)
+  (x : SquareIce.InfiniteVolume.Lattice) (ε : ι → Bool),
+  (E.geometry hfinite).signedField I x ε = (B.fullGeometry hfinite).signedField I x ε
+'SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.geometry_signedField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.geometry_planarSupport : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} {B : SquareIce.ComponentBandBridge.AEActualBandData D ι}
+  (E : SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries) {ω : SquareIce.Environment}
+  (hfinite : B.AllFiniteAt ω), SquareIce.Components.PlanarSupportInput (E.geometry hfinite)
+'SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.geometry_planarSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.finiteActiveAt_components : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} {B : SquareIce.ComponentBandBridge.AEActualBandData D ι}
+  (E : SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries) {ω : SquareIce.Environment}
+  (hfinite : B.AllFiniteAt ω) (x : SquareIce.InfiniteVolume.Lattice),
+  (E.geometry hfinite).FiniteActiveAt (B.components x ω) x
+'SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.finiteActiveAt_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.intervalClosedAt_components : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} {B : SquareIce.ComponentBandBridge.AEActualBandData D ι}
+  (E : SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries) {ω : SquareIce.Environment}
+  (hfinite : B.AllFiniteAt ω),
+  SquareIce.Components.DKKLMInput (E.geometry hfinite) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice), (E.geometry hfinite).IntervalClosedAt (B.components x ω) x
+'SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.intervalClosedAt_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.SameScaleAlternationAt : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    {B : SquareIce.ComponentBandBridge.AEActualBandData D ι} →
+      (E : SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries) →
+        {ω : SquareIce.Environment} →
+          (hfinite : B.AllFiniteAt ω) →
+            SquareIce.Components.DKKLMInput (E.geometry hfinite) → SquareIce.InfiniteVolume.Lattice → Prop
+'SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.SameScaleAlternationAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.sameScale_boundarySign_succ : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} {B : SquareIce.ComponentBandBridge.AEActualBandData D ι}
+  (E : SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries) {ω : SquareIce.Environment}
+  (hfinite : B.AllFiniteAt ω) (N : SquareIce.Components.DKKLMInput (E.geometry hfinite))
+  (x : SquareIce.InfiniteVolume.Lattice), E.SameScaleAlternationAt hfinite N x
+'SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries.sameScale_boundarySign_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.DKKLMFullPlaneInterface : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    {B : SquareIce.ComponentBandBridge.AEActualBandData D ι} →
+      SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries → Prop
+'SquareIce.ComponentBandBridge.AEActualBandData.DKKLMFullPlaneInterface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ae_allFiniteAt_and_dkklmInterface : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} {B : SquareIce.ComponentBandBridge.AEActualBandData D ι}
+  (E : SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries),
+  SquareIce.ComponentBandBridge.AEActualBandData.DKKLMFullPlaneInterface E →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      ∃ (hfinite : B.AllFiniteAt ω),
+        SquareIce.Components.PlanarSupportInput (E.geometry hfinite) ∧
+          SquareIce.Components.DKKLMInput (E.geometry hfinite)
+'SquareIce.ComponentBandBridge.AEActualBandData.ae_allFiniteAt_and_dkklmInterface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.AEActualBandData.ae_sameScale_boundarySign_succ : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} {B : SquareIce.ComponentBandBridge.AEActualBandData D ι}
+  (E : SquareIce.ComponentBandBridge.AEActualBandData.ActualExternalBoundaries),
+  SquareIce.ComponentBandBridge.AEActualBandData.DKKLMFullPlaneInterface E →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      ∃ (hfinite : B.AllFiniteAt ω) (N : SquareIce.Components.DKKLMInput (E.geometry hfinite)),
+        ∀ (x : SquareIce.InfiniteVolume.Lattice), E.SameScaleAlternationAt hfinite N x
+'SquareIce.ComponentBandBridge.AEActualBandData.ae_sameScale_boundarySign_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.NestedTent.innerExternalCircuit : List SquareIce.InfiniteVolume.Lattice
+'SquareIce.NestedTent.innerExternalCircuit' does not depend on any axioms
+SquareIce.NestedTent.childExternalCircuit : List SquareIce.InfiniteVolume.Lattice
+'SquareIce.NestedTent.childExternalCircuit' does not depend on any axioms
+SquareIce.NestedTent.signedCircuit_innerExternalCircuit : SquareIce.SignedAgreementCircuit SquareIce.NestedTent.height 1
+  SquareIce.NestedTent.innerExternalCircuit
+'SquareIce.NestedTent.signedCircuit_innerExternalCircuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.NestedTent.signedCircuit_childExternalCircuit : SquareIce.SignedAgreementCircuit SquareIce.NestedTent.height
+  (-1) SquareIce.NestedTent.childExternalCircuit
+'SquareIce.NestedTent.signedCircuit_childExternalCircuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.NestedTent.innerExternalCircuit_disjoint_childExternalCircuit : SquareIce.NestedTent.innerExternalCircuit.Disjoint
+  SquareIce.NestedTent.childExternalCircuit
+'SquareIce.NestedTent.innerExternalCircuit_disjoint_childExternalCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.NestedTent.inner_active_at_seedInner : SquareIce.componentPotential SquareIce.NestedTent.height
+    SquareIce.NestedTent.seedInner SquareIce.NestedTent.finite_inner SquareIce.NestedTent.seedInner ≠
+  0
+'SquareIce.NestedTent.inner_active_at_seedInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.NestedTent.child_active_at_seedInner : SquareIce.componentPotential SquareIce.NestedTent.height
+    SquareIce.NestedTent.seedChild SquareIce.NestedTent.finite_child SquareIce.NestedTent.seedInner ≠
+  0
+'SquareIce.NestedTent.child_active_at_seedInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.NestedTent.pairSeed : Fin 2 → SquareIce.InfiniteVolume.Lattice
+'SquareIce.NestedTent.pairSeed' depends on axioms: [propext]
+SquareIce.NestedTent.pairFinite : ∀ (i : Fin 2),
+  (SquareIce.complementComponent SquareIce.NestedTent.height (SquareIce.NestedTent.pairSeed i)).Finite
+'SquareIce.NestedTent.pairFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.NestedTent.constantSignPairGeometry : SquareIce.Components.Geometry (Fin 2) (ℝ × ℝ)
+  SquareIce.InfiniteVolume.Lattice
+'SquareIce.NestedTent.constantSignPairGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.NestedTent.constantSignPairGeometry_inner_active : SquareIce.NestedTent.constantSignPairGeometry.Active 0
+  SquareIce.NestedTent.seedInner
+'SquareIce.NestedTent.constantSignPairGeometry_inner_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.NestedTent.constantSignPairGeometry_child_active : SquareIce.NestedTent.constantSignPairGeometry.Active 1
+  SquareIce.NestedTent.seedInner
+'SquareIce.NestedTent.constantSignPairGeometry_child_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.NestedTent.constantSignPairGeometry_prec : SquareIce.NestedTent.constantSignPairGeometry.Prec 0 1
+'SquareIce.NestedTent.constantSignPairGeometry_prec' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.NestedTent.constantSignPairGeometry_consecutive : SquareIce.NestedTent.constantSignPairGeometry.ConsecutiveAt
+  SquareIce.NestedTent.seedInner 0 1
+'SquareIce.NestedTent.constantSignPairGeometry_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.NestedTent.not_dkklmInput_constantSignPairGeometry : ¬SquareIce.Components.DKKLMInput
+    SquareIce.NestedTent.constantSignPairGeometry
+'SquareIce.NestedTent.not_dkklmInput_constantSignPairGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.NestedTent.externalCircuit_signs : SquareIce.evenSpin SquareIce.NestedTent.height (4, 0) = 1 ∧
+  SquareIce.evenSpin SquareIce.NestedTent.height (6, 0) = -1
+'SquareIce.NestedTent.externalCircuit_signs' depends on axioms: [propext, Classical.choice, Quot.sound]

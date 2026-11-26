@@ -14,15 +14,17 @@ stronger external theorem. **Not proved at all** means that no consequential
 portion of the cited result has been established locally; surrounding APIs do
 not change that status.
 
-The current verified scope after Wave 99 has 1034 modules and 723 registered
-audits. Status below still refers to the exact external clause and its intended
-application, not to whether a useful bounded fragment has been integrated.
+The current verified O1-plus-Wave-100 scope has 1,056 modules and 734
+registered audits. Status below still refers to the exact external clause
+and its intended application, not to whether a useful conditional transport
+or bounded fragment has been integrated. The complete current gate is
+`BUILD_1056.log` plus `verification/run-1056.log`.
 
 ## DKKLM — full-plane law, geometry, signs and arms
 
 | cited input | local status | what is actually established, and what is not |
 |---|---|---|
-| Theorem 2.2 and discussion after (6): full-plane square-ice Gibbs law, including symmetries | **Partial proved** | `exists_balanced_cluster`/`exists_torus_cluster` give actual finite-torus weak-cluster measures; translation and reversal pass to them. Complete one-/two-arrow test laws are also available. This does not identify the intended full-plane DKKLM Gibbs law or the entire balanced-torus convergence statement. |
+| Theorem 2.2 and discussion after (6): full-plane square-ice Gibbs law, including symmetries | **Partial proved** | `exists_balanced_cluster`/`exists_torus_cluster` give actual finite-torus weak-cluster measures; translation and reversal pass to them. `BalancedPlaneE1` transports a supplied balanced diagonal limit and its isometry/reversal hypotheses into one stationary model with one-/two-arrow covariance laws and a height lift. Neither the cited diagonal convergence nor the intended Gibbs/DLR identification is thereby proved. |
 | Definitions 14.4–14.5 and Theorem 17.1(i): bounded complementary components almost surely | **Partial proved** | Literal `FiniteComponentAt`, zero-on-infinite potentials, and the simultaneous marked countable intersection `AllFiniteAt` exist. There is a proved implication `radius-tail ⇒ a.e. finiteness` and moment gates from that tail. The actual component-finiteness/tail statement at the cited model is not discharged by these definitions and implications. |
 | Theorem 17.1(ii), Lemma 14.7 and Lemma 18.7(iii): conditional independent symmetric signs and identification of the pinned arrow marginal | **Partial proved** | Exact real sign marginals and finite wired/profile fibres with free-component fair-sign calculations exist; there is also a generic projective fair-sign law. None is yet the actual full-plane DKKLM conditional sign law, including the pinning and selected-field conditioning. |
 | Definition 20.1 and Lemma 20.4(iv): nested external boundaries and alternating selected signs | **Partial proved** | `NestedTent`/`CircuitGeometry` and finite component/reconstruction geometry are available. The required full-plane nesting/selected-sign alternation statement has not been proved. |

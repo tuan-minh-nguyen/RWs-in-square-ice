@@ -1,0 +1,514 @@
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData D ι → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.measurable_normalizedIncrement : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  Measurable (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement B x)
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.measurable_normalizedIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData D ι → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → Prop
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.measurableSet_shellConstantAt : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [Countable ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (x : SquareIce.InfiniteVolume.Lattice),
+  MeasurableSet {ω | SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt B x ω}
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.measurableSet_shellConstantAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.isActiveAt_iff_of_shellConstantAt : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {x : SquareIce.InfiniteVolume.Lattice} {ω : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt B x ω →
+    ∀ (i : ι), B.IsActiveAt i x ω ↔ B.IsActiveAt i 0 ω
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.isActiveAt_iff_of_shellConstantAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement_eq_zero_of_shellConstantAt : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {x : SquareIce.InfiniteVolume.Lattice} {ω : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt B x ω →
+    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement B x ω = 0
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement_eq_zero_of_shellConstantAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.memLp_normalizedValue : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice) (p : ENNReal),
+  MeasureTheory.MemLp
+    (fun ω => SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue B x ω) p D.π
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.memLp_normalizedValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.memLp_normalizedIncrement_four : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.MemLp (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement B x) 4 D.π
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.memLp_normalizedIncrement_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_sq_le_sqrt_integral_four_mul_sqrt_measureReal_compl : ∀
+  {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {Δ : Ω → ℝ},
+  MeasureTheory.MemLp Δ 4 μ →
+    ∀ {G : Set Ω},
+      MeasurableSet G → (∀ ω ∈ G, Δ ω = 0) → ∫ (ω : Ω), Δ ω ^ 2 ∂μ ≤ √(∫ (ω : Ω), Δ ω ^ 4 ∂μ) * √(μ.real Gᶜ)
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_sq_le_sqrt_integral_four_mul_sqrt_measureReal_compl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_normalizedIncrement_sq_le : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice) {G : Set SquareIce.Environment},
+  MeasurableSet G →
+    G ⊆ {ω | SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt B x ω} →
+      ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement B x ω ^ 2 ∂D.π ≤
+        √(∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement B x ω ^ 4 ∂D.π) *
+          √(D.π.real Gᶜ)
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_normalizedIncrement_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_normalizedIncrement_sq_le_of_bounds : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice) {G : Set SquareIce.Environment},
+  MeasurableSet G →
+    G ⊆ {ω | SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt B x ω} →
+      ∀ {M q : ℝ},
+        ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement B x ω ^ 4 ∂D.π ≤
+            M →
+          D.π.real Gᶜ ≤ q →
+            ∫ (ω : SquareIce.Environment),
+                SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement B x ω ^ 2 ∂D.π ≤
+              √M * √q
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_normalizedIncrement_sq_le_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.abs_normalizedValue_le_sourceSameScaleValueBound : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  |SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue B x ω| ≤
+    B.sourceSameScaleValueBound x ω
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.abs_normalizedValue_le_sourceSameScaleValueBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integrable_abs_normalizedValue_pow : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : ℕ),
+  MeasureTheory.Integrable
+    (fun ω => |SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue B x ω| ^ (n + 1)) D.π
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integrable_abs_normalizedValue_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_abs_normalizedValue_pow_le_card_mul_sum : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : ℕ),
+  0 ≤ B.scale →
+    ∫ (ω : SquareIce.Environment),
+        |SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue B x ω| ^ (n + 1) ∂D.π ≤
+      ↑(B.seedBoxCandidates x).card ^ n *
+        ∑ i ∈ B.seedBoxCandidates x,
+          ∫ (ω : SquareIce.Environment),
+            SquareIce.ComponentBandBridge.cappedComponentRadius (B.seed i) (2 * B.scale) ω ^ (n + 1) ∂D.π
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_abs_normalizedValue_pow_le_card_mul_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_abs_normalizedValue_pow_le_box_pow_mul : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : ℕ),
+  0 ≤ B.scale →
+    ∀ {M : ℝ},
+      0 ≤ M →
+        (∀ i ∈ B.seedBoxCandidates x,
+            ∫ (ω : SquareIce.Environment),
+                SquareIce.ComponentBandBridge.cappedComponentRadius (B.seed i) (2 * B.scale) ω ^ (n + 1) ∂D.π ≤
+              M) →
+          ∫ (ω : SquareIce.Environment),
+              |SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue B x ω| ^
+                (n + 1) ∂D.π ≤
+            ↑((2 * ⌈2 * B.scale - 1⌉₊ + 1) ^ 2) ^ (n + 1) * M
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_abs_normalizedValue_pow_le_box_pow_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_abs_normalizedIncrement_pow_le_box_pow_mul : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  (x : SquareIce.InfiniteVolume.Lattice) (n : ℕ),
+  0 ≤ B.scale →
+    ∀ {M : ℝ},
+      0 ≤ M →
+        (∀ (y : SquareIce.InfiniteVolume.Lattice),
+            ∀ i ∈ B.seedBoxCandidates y,
+              ∫ (ω : SquareIce.Environment),
+                  SquareIce.ComponentBandBridge.cappedComponentRadius (B.seed i) (2 * B.scale) ω ^ (n + 1) ∂D.π ≤
+                M) →
+          ∫ (ω : SquareIce.Environment),
+              |SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement B x ω| ^
+                (n + 1) ∂D.π ≤
+            2 ^ (n + 1) * ↑((2 * ⌈2 * B.scale - 1⌉₊ + 1) ^ 2) ^ (n + 1) * M
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_abs_normalizedIncrement_pow_le_box_pow_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_dyadicIncrement_four_le_box_pow_mul : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (x : SquareIce.InfiniteVolume.Lattice) (j : ℕ) {M : ℝ},
+  0 ≤ M →
+    (∀ (y : SquareIce.InfiniteVolume.Lattice),
+        ∀ i ∈ (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j).seedBoxCandidates y,
+          ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.cappedComponentRadius (↑i)
+                  (2 * (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j).scale) ω ^
+                4 ∂D.π ≤
+            M) →
+      ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j x ω ^ 4 ∂D.π ≤
+        2 ^ 4 *
+            ↑((2 * ⌈2 * (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j).scale - 1⌉₊ + 1) ^ 2) ^
+              4 *
+          M
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_dyadicIncrement_four_le_box_pow_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.summable_integral_dyadicIncrement_sq : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (x : SquareIce.InfiniteVolume.Lattice) (G : ℕ → Set SquareIce.Environment),
+  (∀ (j : ℕ), MeasurableSet (G j)) →
+    (∀ (j : ℕ),
+        G j ⊆
+          {ω |
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) x ω}) →
+      ∀ {M C r : ℝ},
+        0 ≤ C →
+          0 ≤ r →
+            r < 1 →
+              (∀ (j : ℕ),
+                  ∫ (ω : SquareIce.Environment),
+                      SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j x ω ^
+                        4 ∂D.π ≤
+                    M) →
+                (∀ (j : ℕ), D.π.real (G j)ᶜ ≤ C * r ^ j) →
+                  Summable fun j =>
+                    ∫ (ω : SquareIce.Environment),
+                      SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j x ω ^
+                        2 ∂D.π
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.summable_integral_dyadicIncrement_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.summable_integral_dyadicIncrement_sq_of_power_failure : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (x : SquareIce.InfiniteVolume.Lattice) (G : ℕ → Set SquareIce.Environment),
+  (∀ (j : ℕ), MeasurableSet (G j)) →
+    (∀ (j : ℕ),
+        G j ⊆
+          {ω |
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) x ω}) →
+      ∀ {M C β : ℝ},
+        0 ≤ C →
+          0 < β →
+            (∀ (j : ℕ),
+                ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j x ω ^
+                      4 ∂D.π ≤
+                  M) →
+              (∀ (j : ℕ), D.π.real (G j)ᶜ ≤ C * (2⁻¹ ^ β) ^ j) →
+                Summable fun j =>
+                  ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.dyadicIncrement D hfinite j x ω ^
+                      2 ∂D.π
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.summable_integral_dyadicIncrement_sq_of_power_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData D ι →
+      SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantBetween : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData D ι →
+      SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → Prop
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.measurableSet_shellConstantBetween : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} [Countable ι]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D ι) (x y : SquareIce.InfiniteVolume.Lattice),
+  MeasurableSet {ω | SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantBetween B x y ω}
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.measurableSet_shellConstantBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.isActiveAt_iff_of_shellConstantBetween : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {x y : SquareIce.InfiniteVolume.Lattice} {ω : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantBetween B x y ω →
+    ∀ (i : ι), B.IsActiveAt i x ω ↔ B.IsActiveAt i y ω
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.isActiveAt_iff_of_shellConstantBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween_eq_zero_of_shellConstantBetween : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData D ι)
+  {x y : SquareIce.InfiniteVolume.Lattice} {ω : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantBetween B x y ω →
+    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween B x y ω = 0
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrementBetween_eq_zero_of_shellConstantBetween' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    SquareIce.InfiniteVolume.PhaseAugmented.Phase → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.PhaseShellConstantAt : {D :
+    SquareIce.InfiniteVolume.StationaryModel} →
+  SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex →
+    SquareIce.InfiniteVolume.PhaseAugmented.Phase → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → Prop
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.PhaseShellConstantAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.measurable_normalizedPhaseIncrement : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice),
+  Measurable (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement B σ x)
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.measurable_normalizedPhaseIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement_eq_zero_of_phaseShellConstantAt : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  {σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase} {x : SquareIce.InfiniteVolume.Lattice}
+  {ω : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.PhaseShellConstantAt B σ x ω →
+    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement B σ x ω = 0
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement_eq_zero_of_phaseShellConstantAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.memLp_normalizedPhaseValue : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice) (p : ENNReal),
+  MeasureTheory.MemLp (fun ω => SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue B σ x ω) p D.π
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.memLp_normalizedPhaseValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.memLp_normalizedPhaseIncrement_four : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.MemLp (SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement B σ x)
+    4 D.π
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.memLp_normalizedPhaseIncrement_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_normalizedPhaseIncrement_sq_le_of_bounds : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  {G : Set SquareIce.Environment},
+  MeasurableSet G →
+    G ⊆ {ω | SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.PhaseShellConstantAt B σ x ω} →
+      ∀ {M q : ℝ},
+        ∫ (ω : SquareIce.Environment),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement B σ x ω ^
+                4 ∂D.π ≤
+            M →
+          D.π.real Gᶜ ≤ q →
+            ∫ (ω : SquareIce.Environment),
+                SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement B σ x ω ^
+                  2 ∂D.π ≤
+              √M * √q
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_normalizedPhaseIncrement_sq_le_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.summable_integral_dyadicPhaseIncrement_sq_of_power_failure : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice)
+  (G : ℕ → Set SquareIce.Environment),
+  (∀ (j : ℕ), MeasurableSet (G j)) →
+    (∀ (j : ℕ),
+        G j ⊆
+          {ω |
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.PhaseShellConstantAt
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) σ x ω}) →
+      ∀ {M C β : ℝ},
+        0 ≤ C →
+          0 < β →
+            (∀ (j : ℕ),
+                ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement
+                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) σ x ω ^
+                      4 ∂D.π ≤
+                  M) →
+              (∀ (j : ℕ), D.π.real (G j)ᶜ ≤ C * (2⁻¹ ^ β) ^ j) →
+                Summable fun j =>
+                  ∫ (ω : SquareIce.Environment),
+                    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement
+                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) σ x ω ^
+                      2 ∂D.π
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.summable_integral_dyadicPhaseIncrement_sq_of_power_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.measurable_normalizedPhaseIncrement_augmented : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  Measurable fun a =>
+    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement B a.2 x a.1
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.measurable_normalizedPhaseIncrement_augmented' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.memLp_normalizedPhaseIncrement_augmented_four : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  MeasureTheory.MemLp
+    (fun a => SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement B a.2 x a.1) 4
+    (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.memLp_normalizedPhaseIncrement_augmented_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_augmentedPhaseIncrement_sq_le_of_bounds : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex)
+  (x : SquareIce.InfiniteVolume.Lattice) {G : Set SquareIce.InfiniteVolume.PhaseAugmented.Ω},
+  MeasurableSet G →
+    G ⊆ {a | SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.PhaseShellConstantAt B a.2 x a.1} →
+      ∀ {M q : ℝ},
+        ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement B a.2 x a.1 ^
+                4 ∂SquareIce.InfiniteVolume.PhaseAugmented.law D ≤
+            M →
+          (SquareIce.InfiniteVolume.PhaseAugmented.law D).real Gᶜ ≤ q →
+            ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+                SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement B a.2 x a.1 ^
+                  2 ∂SquareIce.InfiniteVolume.PhaseAugmented.law D ≤
+              √M * √q
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.integral_augmentedPhaseIncrement_sq_le_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.summable_integral_augmentedDyadicPhaseIncrement_sq_of_power_failure : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (x : SquareIce.InfiniteVolume.Lattice) (G : ℕ → Set SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+  (∀ (j : ℕ), MeasurableSet (G j)) →
+    (∀ (j : ℕ),
+        G j ⊆
+          {a |
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.PhaseShellConstantAt
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) a.2 x a.1}) →
+      ∀ {M C β : ℝ},
+        0 ≤ C →
+          0 < β →
+            (∀ (j : ℕ),
+                ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+                    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement
+                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) a.2 x a.1 ^
+                      4 ∂SquareIce.InfiniteVolume.PhaseAugmented.law D ≤
+                  M) →
+              (∀ (j : ℕ), (SquareIce.InfiniteVolume.PhaseAugmented.law D).real (G j)ᶜ ≤ C * (2⁻¹ ^ β) ^ j) →
+                Summable fun j =>
+                  ∫ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω),
+                    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedPhaseIncrement
+                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite j) a.2 x a.1 ^
+                      2 ∂SquareIce.InfiniteVolume.PhaseAugmented.law D
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.summable_integral_augmentedDyadicPhaseIncrement_sq_of_power_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.normalizedValue_sample_singleton : ∀
+  {z : SquareIce.Environment.Torus.Vertex 4},
+  ¬SquareIce.FiniteOrbitExample.nonSingleton z →
+    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+        SquareIce.FiniteOrbitExample.actualBand SquareIce.FiniteOrbitExample.seed
+        (SquareIce.FiniteOrbitExample.sampleEnv z) =
+      SquareIce.FiniteOrbitExample.actualBand.value SquareIce.FiniteOrbitExample.seed
+        (SquareIce.FiniteOrbitExample.sampleEnv z)
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.normalizedValue_sample_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.normalizedValue_sample_origin : ∀
+  {z : SquareIce.Environment.Torus.Vertex 4},
+  ¬SquareIce.FiniteOrbitExample.nonSingleton z →
+    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+        SquareIce.FiniteOrbitExample.actualBand 0 (SquareIce.FiniteOrbitExample.sampleEnv z) =
+      0
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.normalizedValue_sample_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.normalizedIncrement_sample_sq : ∀
+  {z : SquareIce.Environment.Torus.Vertex 4},
+  ¬SquareIce.FiniteOrbitExample.nonSingleton z →
+    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement
+          SquareIce.FiniteOrbitExample.actualBand SquareIce.FiniteOrbitExample.seed
+          (SquareIce.FiniteOrbitExample.sampleEnv z) ^
+        2 =
+      1
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.normalizedIncrement_sample_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.normalizedIncrement_explicitSample_ne_zero : SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement
+    SquareIce.FiniteOrbitExample.actualBand SquareIce.FiniteOrbitExample.seed
+    (SquareIce.FiniteOrbitExample.sampleEnv (0, 1)) ≠
+  0
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.normalizedIncrement_explicitSample_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.marked_seed_ne_zero : SquareIce.FiniteOrbitExample.seed ≠
+  0
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.marked_seed_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.integral_orbit_normalizedIncrement_sq_le : ∫ (ω :
+    SquareIce.Environment),
+    SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement
+        SquareIce.FiniteOrbitExample.actualBand SquareIce.FiniteOrbitExample.seed ω ^
+      2 ∂SquareIce.FiniteOrbitExample.model.π ≤
+  √(∫ (ω : SquareIce.Environment),
+        SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.normalizedIncrement
+            SquareIce.FiniteOrbitExample.actualBand SquareIce.FiniteOrbitExample.seed ω ^
+          4 ∂SquareIce.FiniteOrbitExample.model.π) *
+    √(SquareIce.FiniteOrbitExample.model.π.real
+        {ω |
+            SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ShellConstantAt
+              SquareIce.FiniteOrbitExample.actualBand SquareIce.FiniteOrbitExample.seed ω}ᶜ)
+'SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTailClient.integral_orbit_normalizedIncrement_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

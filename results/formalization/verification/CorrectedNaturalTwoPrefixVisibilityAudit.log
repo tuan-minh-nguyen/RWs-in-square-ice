@@ -1,0 +1,369 @@
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorData : Type
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorMarkedPath : NNReal → Type
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorMarkedPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData : SquareIce.FullPlaneWalk.BoundedObservable →
+  SquareIce.Environment →
+    SquareIce.InfiniteVolume.Lattice →
+      SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace →
+        SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorData
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorMarkedPath : SquareIce.FullPlaneWalk.BoundedObservable →
+  SquareIce.Environment →
+    SquareIce.InfiniteVolume.Lattice →
+      (s : NNReal) →
+        SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace →
+          SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorMarkedPath s
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorMarkedPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixCorrectorData : ∀
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  Measurable (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData F ω start)
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixCorrectorData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixCorrectorMarkedPath : ∀
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (s : NNReal),
+  Measurable (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorMarkedPath F ω start s)
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixCorrectorMarkedPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorPastSigma : SquareIce.FullPlaneWalk.BoundedObservable →
+  SquareIce.Environment →
+    SquareIce.InfiniteVolume.Lattice →
+      NNReal → MeasurableSpace SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorPastSigma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixCorrectorMarkedPath_own : ∀
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (s : NNReal),
+  Measurable (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorMarkedPath F ω start s)
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixCorrectorMarkedPath_own' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixJumpData : SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorData →
+  ℕ → SquareIce.FullPlaneWalk.CorrectedNaturalCorrectorMarkedVisibility.HorizonCorrectorData
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixJumpData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixJumpData : ∀ (n : ℕ),
+  Measurable fun d => SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixJumpData d n
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixJumpData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.rawTwoPrefixJumpObservation : SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorData →
+  ℕ → SquareIce.InfiniteVolume.Axis → ℂ
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.rawTwoPrefixJumpObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_rawTwoPrefixJumpObservation : ∀ (n : ℕ),
+  Measurable fun d => SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.rawTwoPrefixJumpObservation d n
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_rawTwoPrefixJumpObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixGapObservation : SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorData →
+  ℕ → ℝ
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixGapObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixGapObservation : ∀ (n : ℕ),
+  Measurable fun d => SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixGapObservation d n
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixGapObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixChoiceObservation : SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorData →
+  ℕ → SquareIce.FullPlaneWalk.Choice
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixChoiceObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixChoiceObservation : ∀ (n : ℕ),
+  Measurable fun d => SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixChoiceObservation d n
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixChoiceObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixPastObservation : SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorData →
+  SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.RealTimePastData 1
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixPastObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixPastObservation : Measurable
+  SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixPastObservation
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_twoPrefixPastObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.terminalMarkProjection : SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.TwoPrefixCorrectorData →
+  SquareIce.FullPlaneWalk.CorrectedNaturalCorrectorMarkedVisibility.HorizonCorrectorData
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.terminalMarkProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_terminalMarkProjection : Measurable
+  SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.terminalMarkProjection
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.measurable_terminalMarkProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.terminalMarkProjection_eq_horizonCorrectorData : ∀
+  {s : NNReal} (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s 2 →
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.terminalMarkProjection
+        (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData F ω start z) =
+      SquareIce.FullPlaneWalk.CorrectedNaturalCorrectorMarkedVisibility.horizonCorrectorData F ω start s z
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.terminalMarkProjection_eq_horizonCorrectorData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.terminalMarkProjection_eq_of_displacement_two : ∀
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (g : SquareIce.FullPlaneWalk.RateTwoClockSpace) (C D : ℕ → SquareIce.FullPlaneWalk.Choice),
+  SquareIce.FullPlaneWalk.displacement start C 2 = SquareIce.FullPlaneWalk.displacement start D 2 →
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.terminalMarkProjection
+        (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData F ω start (g, C)) =
+      SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.terminalMarkProjection
+        (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData F ω start (g, D))
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.terminalMarkProjection_eq_of_displacement_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.rawTwoPrefixJumpObservation_eq_spatialJump : ∀
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace} {n : ℕ},
+  n < 2 →
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.rawTwoPrefixJumpObservation
+        (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData F ω start z) n =
+      fun i => SquareIce.FullPlaneWalk.latticeCoordinate i (SquareIce.FullPlaneWalk.spatialJump (z.2 n))
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.rawTwoPrefixJumpObservation_eq_spatialJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixChoiceObservation_eq_choice : ∀
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace} {n : ℕ},
+  n < 2 →
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixChoiceObservation
+        (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData F ω start z) n =
+      z.2 n
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixChoiceObservation_eq_choice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixGapObservation_eq_gap : ∀
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) {n : ℕ},
+  n < 2 →
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixGapObservation
+        (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData F ω start z) n =
+      SquareIce.FullPlaneWalk.DeterministicTime.quenchedGap n z
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixGapObservation_eq_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixPastObservation_eq_realTimePast : ∀ {s : NNReal}
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice)
+  {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s 2 →
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixPastObservation
+        (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData F ω start z) =
+      SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast 1 z
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixPastObservation_eq_realTimePast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorMarkedPath_pastObservation_eq_realTimePast : ∀
+  {s : NNReal} (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) {z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace},
+  z ∈ SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum s 2 →
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixPastObservation
+        (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorMarkedPath F ω start s z).2 =
+      SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast 1 z
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorMarkedPath_pastObservation_eq_realTimePast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart : SquareIce.InfiniteVolume.Lattice
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart' does not depend on any axioms
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoPath : ℕ → SquareIce.FullPlaneWalk.Choice
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoPath' depends on axioms: [propext]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoPath : ℕ → SquareIce.FullPlaneWalk.Choice
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoPath' depends on axioms: [propext]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.halfTwoPrefixClock : SquareIce.FullPlaneWalk.RateTwoClockSpace
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.halfTwoPrefixClock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.good_halfTwoPrefixClock : SquareIce.FullPlaneWalk.GoodRateTwoGaps
+  SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.halfTwoPrefixClock
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.good_halfTwoPrefixClock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.halfTwoPrefixClock_mem_good_two : ∀
+  (C : ℕ → SquareIce.FullPlaneWalk.Choice),
+  (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.halfTwoPrefixClock, C) ∈
+    SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum 1 2
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.halfTwoPrefixClock_mem_good_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample_mem_good_two : SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample ∈
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum 1 2
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample_mem_good_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample_mem_good_two : SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample ∈
+  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.goodRealTimeStratum 1 2
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample_mem_good_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_branches_have_rate_one : SquareIce.FullPlaneWalk.currentRate
+      SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+      SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart
+      SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEast =
+    1 ∧
+  SquareIce.FullPlaneWalk.currentRate
+        SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+        SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart
+        SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionSouth =
+      1 ∧
+    SquareIce.FullPlaneWalk.currentRate
+          SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment (3, 1)
+          SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionSouth =
+        1 ∧
+      SquareIce.FullPlaneWalk.currentRate
+          SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment (2, 0)
+          SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEast =
+        1
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_branches_have_rate_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_displacement : SquareIce.FullPlaneWalk.displacement
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoPath 2 =
+  SquareIce.FullPlaneWalk.displacement
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoPath 2
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_displacement' depends on axioms: [propext,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.environmentSeen_eastSouth_one : SquareIce.FullPlaneWalk.environmentSeen
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoPath 1 =
+  SquareIce.translate (3, 1) SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.environmentSeen_eastSouth_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.environmentSeen_southEast_one : SquareIce.FullPlaneWalk.environmentSeen
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoPath 1 =
+  SquareIce.translate (2, 0) SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.environmentSeen_southEast_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collision_observable_three_one : SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable.toFun
+    (SquareIce.translate (3, 1) SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment) =
+  0
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collision_observable_three_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collision_observable_two_zero : SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable.toFun
+    (SquareIce.translate (2, 0) SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment) =
+  -2
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collision_observable_two_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_middle_corrector_marks : (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData
+              SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable
+              SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+              SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart
+              SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample).2.2.1.2 =
+    0 ∧
+  (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorData
+              SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable
+              SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+              SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart
+              SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample).2.2.1.2 =
+    -2
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_middle_corrector_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_horizonCorrectorData_eq : SquareIce.FullPlaneWalk.CorrectedNaturalCorrectorMarkedVisibility.horizonCorrectorData
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart 1
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample =
+  SquareIce.FullPlaneWalk.CorrectedNaturalCorrectorMarkedVisibility.horizonCorrectorData
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable
+    SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart 1
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_horizonCorrectorData_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_realTimePast_ne : SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast
+    1 SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample ≠
+  SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast 1
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_realTimePast_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.no_orderSwap_terminalData_twoPrefixDecoder : ∀
+  (reconstruct :
+    SquareIce.FullPlaneWalk.CorrectedNaturalCorrectorMarkedVisibility.HorizonCorrectorData →
+      SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.RealTimePastData 1),
+  reconstruct
+        (SquareIce.FullPlaneWalk.CorrectedNaturalCorrectorMarkedVisibility.horizonCorrectorData
+          SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable
+          SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+          SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart 1
+          SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample) =
+      SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast 1
+        SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample →
+    reconstruct
+          (SquareIce.FullPlaneWalk.CorrectedNaturalCorrectorMarkedVisibility.horizonCorrectorData
+            SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable
+            SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+            SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart 1
+            SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample) =
+        SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast 1
+          SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample →
+      False
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.no_orderSwap_terminalData_twoPrefixDecoder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_enriched_observations_ne_and_reconstruct : SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorMarkedPath
+      SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable
+      SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+      SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart 1
+      SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample ≠
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorMarkedPath
+      SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable
+      SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+      SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart 1
+      SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample ∧
+  SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixPastObservation
+        (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorMarkedPath
+            SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable
+            SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+            SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart 1
+            SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample).2 =
+      SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast 1
+        SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.eastSouthTwoSample ∧
+    SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixPastObservation
+        (SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibility.twoPrefixCorrectorMarkedPath
+            SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionObservable
+            SquareIce.FullPlaneWalk.CorrectedNaturalJointCorrectorCollision.collisionEnvironment
+            SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.collisionTwoStart 1
+            SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample).2 =
+      SquareIce.FullPlaneWalk.RealTimeStrongMarkov.realTimePast 1
+        SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.southEastTwoSample
+'SquareIce.FullPlaneWalk.CorrectedNaturalTwoPrefixVisibilityClient.orderSwap_enriched_observations_ne_and_reconstruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

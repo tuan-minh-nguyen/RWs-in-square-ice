@@ -73,28 +73,40 @@ have to be discharged.
 faithful target, not an asserted theorem. Compiling many supporting fragments
 does not change that status.
 
-### Verified integrated checkpoint: Wave 99
+### Verified integrated checkpoint: conditional O1 package and Wave 100
 
-The full integrated Wave 99 root has passed the complete build and axiom audit:
+The current root has passed the complete build and axiom audit:
 
-- **1034 local modules / 723 registered audits / 963 aggregate imports**;
-- **1,226 artifacts** (1034 ordinary OLEans plus 192 retained Carleson sidecars);
-- **3,073 unique integrated probes / 14,711 permitted axiom groups**;
-- **49 axiom-free declarations reported by the full run** (no new ones);
+- **1,056 local modules / 734 registered audits / 985 aggregate imports**;
+- **1,248 artifacts** (1,056 ordinary OLEans plus 192 retained Carleson sidecars);
+- **3,390 unique integrated probes / 15,329 permitted axiom groups**;
+- **57 axiom-free declarations reported by the full run**, eight new;
 - only `propext`, `Classical.choice`, and `Quot.sound`, with no scanned
   placeholders or `sorryAx`.
 
 The authoritative outputs are
-[`BUILD_1034.log`](results/formalization/BUILD_1034.log) and
-[`verification/run-1034.log`](results/formalization/verification/run-1034.log),
+[`BUILD_1056.log`](results/formalization/BUILD_1056.log) and
+[`verification/run-1056.log`](results/formalization/verification/run-1056.log),
 with a complete machine checkpoint in
-[`verification/wave99-targeted-pass.json`](results/formalization/verification/wave99-targeted-pass.json).
+[`verification/o1-targeted-pass.json`](results/formalization/verification/o1-targeted-pass.json).
 The gate is incremental against verified baseline caches, not from empty;
-build plus all audits took 894 seconds. Wave 99 integrates seven accepted
-bounded directions and one independently reviewed late spectral artifact,
-which is not a board acceptance. Full scope and exact limitations are in
-[`WAVE99.md`](results/formalization/WAVE99.md).
-The preceding verified gate is [`WAVE98.md`](results/formalization/WAVE98.md).
+build plus all audits took 985 seconds. It adds 22 modules, 11 direct audits
+and 317 public declarations: four accepted Wave 100 packages, three accepted
+O1 packages, and four separately coordinator-reviewed late O1 artifacts.
+The late artifacts are not board acceptances.
+[`WAVE99.md`](results/formalization/WAVE99.md) retains the preceding
+historical gate; the exact new composition and exclusions are in the machine
+checkpoint.
+
+The new O1 fragments conditionally transport one balanced full-plane law,
+construct cumulative one-copy height generation, physical-component
+conditional orthogonality, corrected external-boundary nesting, and
+radius/count/protective-tail consequences on one compatible model. The actual
+E3 independent conditional sign law, full E4 nesting/positive-circuit
+probability inputs, E5 crossing/radius laws, `qadd`, `qhtail`, `qhcomp`, and
+their simultaneous discharge on the intended model remain unproved. The new
+Wave 100 moment and visibility packages do not establish Aldous tightness or
+old-filtration visibility.
 
 Among the verified pieces are height/arrow and six-vertex dictionaries,
 finite torus laws and balanced weak clusters, finite cell operators,
@@ -156,7 +168,7 @@ original external theorem.
 Naming an external statement as a hypothesis is not a proof of that hypothesis
 or of its intended instantiation. Conversely, an externally published theorem
 is not thereby a formally proved theorem in this repository. All statuses
-below refer to the verified Wave 99 root. The detailed native ledger is
+below refer to the verified O1-plus-Wave-100 root. The detailed native ledger is
 [`QIP_EXTERNAL_REMAINING.md`](results/formalization/QIP_EXTERNAL_REMAINING.md).
 
 #### DKKLM: full-plane law, components, signs and arms

@@ -1,0 +1,465 @@
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds : Finset
+    SquareIce.ComponentBandBridge.OddFaceIndex →
+  SquareIce.Environment → Prop
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt : ℝ →
+  SquareIce.ComponentBandBridge.OddFaceIndex → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → Prop
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.radiusActiveAt_iff_dyadicBand : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ) (i : SquareIce.ComponentBandBridge.OddFaceIndex) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt
+      (SquareIce.ComponentBandBridge.dyadicScale n) i x ω ↔
+    (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).IsActiveAt i x ω
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.radiusActiveAt_iff_dyadicBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.ae_goodSeeds : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.ae_goodSeeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  {ω : SquareIce.Environment} →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω →
+      ↥s → Finset SquareIce.ComponentBandBridge.OddFaceIndex
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents : (s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex) →
+  {ω : SquareIce.Environment} →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω →
+      Finset (Finset SquareIce.ComponentBandBridge.OddFaceIndex)
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  {ω : SquareIce.Environment} →
+    (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+      ↥s → ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood)
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand : SquareIce.ComponentBandBridge.OddFaceIndex →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand : ℝ →
+  (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) →
+    {ω : SquareIce.Environment} →
+      (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+        SquareIce.InfiniteVolume.Lattice →
+          (↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood) → Bool) → ℝ
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder : ℝ →
+  Finset SquareIce.ComponentBandBridge.OddFaceIndex → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentRepresentative : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  {ω : SquareIce.Environment} →
+    (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+      ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood) → ↥s
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent_componentRepresentative : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (c : ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood)),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent hgood
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentRepresentative hgood c) =
+    ↑c
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent_componentRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns : {s :
+    Finset SquareIce.ComponentBandBridge.OddFaceIndex} →
+  {ω : SquareIce.Environment} →
+    (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) →
+      ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood) → Bool
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.representative_mem_component : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) (i : ↥s),
+  ↑↑(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentRepresentative hgood
+          (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex hgood i)) ∈
+    SquareIce.complementComponent (SquareIce.normalizedHeight ω) ↑↑i
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.representative_mem_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.spin_actualComponentSigns_componentIndex : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) (i : ↥s),
+  SquareIce.ComponentSigns.spin
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns hgood
+        (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex hgood i)) =
+    ↑(SquareIce.oddSpin (SquareIce.normalizedHeight ω) ↑↑i)
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.spin_actualComponentSigns_componentIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_actualComponentSigns : ∀
+  (t : ℝ) (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t s hgood x
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns hgood) =
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder t s x ω
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_actualComponentSigns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder_eq_normalizedValue : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (n : ℕ) (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).seedBoxCandidates x ⊆ s →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder
+        (SquareIce.ComponentBandBridge.dyadicScale n) s x ω =
+      SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) x ω
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.normalizedRadiusCylinder_eq_normalizedValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent_ne_of_dyadic_active : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω) {m n : ℕ},
+  m ≠ n →
+    ∀ (i j : ↥s) (x y : SquareIce.InfiniteVolume.Lattice),
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt
+          (SquareIce.ComponentBandBridge.dyadicScale m) (↑i) x ω →
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt
+            (SquareIce.ComponentBandBridge.dyadicScale n) (↑j) y ω →
+          SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent hgood i ≠
+            SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent hgood j
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponent_ne_of_dyadic_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.expect_conditionalNormalizedBand : ∀ (t : ℝ)
+  (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (Finset.univ.expect fun ε =>
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t s hgood x ε) =
+    0
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.expect_conditionalNormalizedBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.expect_conditionalNormalizedBand_mul_of_ne : ∀
+  {m n : ℕ},
+  m ≠ n →
+    ∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+      (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+      (x y : SquareIce.InfiniteVolume.Lattice),
+      (Finset.univ.expect fun ε =>
+          SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+              (SquareIce.ComponentBandBridge.dyadicScale m) s hgood x ε *
+            SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+              (SquareIce.ComponentBandBridge.dyadicScale n) s hgood y ε) =
+        0
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.expect_conditionalNormalizedBand_mul_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.expect_conditionalNormalizedBand_add_sq_of_ne : ∀
+  {m n : ℕ},
+  m ≠ n →
+    ∀ (s : Finset SquareIce.ComponentBandBridge.OddFaceIndex) {ω : SquareIce.Environment}
+      (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+      (x y : SquareIce.InfiniteVolume.Lattice),
+      (Finset.univ.expect fun ε =>
+          (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+                (SquareIce.ComponentBandBridge.dyadicScale m) s hgood x ε +
+              SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+                (SquareIce.ComponentBandBridge.dyadicScale n) s hgood y ε) ^
+            2) =
+        (Finset.univ.expect fun ε =>
+            SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+                (SquareIce.ComponentBandBridge.dyadicScale m) s hgood x ε ^
+              2) +
+          Finset.univ.expect fun ε =>
+            SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+                (SquareIce.ComponentBandBridge.dyadicScale n) s hgood y ε ^
+              2
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.expect_conditionalNormalizedBand_add_sq_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicCylinder : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ →
+      ℕ →
+        SquareIce.InfiniteVolume.Lattice →
+          SquareIce.InfiniteVolume.Lattice → Finset SquareIce.ComponentBandBridge.OddFaceIndex
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalDyadicCrossMoment : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ → ℕ → SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalDyadicCrossMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalDyadicCrossMoment_of_good : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  {m n : ℕ},
+  m ≠ n →
+    ∀ (x y : SquareIce.InfiniteVolume.Lattice) {ω : SquareIce.Environment},
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+          (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicCylinder D hfinite m n x y) ω →
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalDyadicCrossMoment D hfinite m n x y
+            ω =
+          0
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalDyadicCrossMoment_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.ae_conditionalDyadicCrossMoment_of_ne : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  {m n : ℕ},
+  m ≠ n →
+    ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalDyadicCrossMoment D hfinite m n x y
+            ω =
+          0
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.ae_conditionalDyadicCrossMoment_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.integral_conditionalDyadicCrossMoment_of_ne : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  {m n : ℕ},
+  m ≠ n →
+    ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+      ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalDyadicCrossMoment D hfinite m n x y
+            ω ∂D.π =
+        0
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.integral_conditionalDyadicCrossMoment_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_actual_eq_normalizedValue_left : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (m n : ℕ) (x y : SquareIce.InfiniteVolume.Lattice) {ω : SquareIce.Environment}
+  (hgood :
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicCylinder D hfinite m n x y) ω),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+      (SquareIce.ComponentBandBridge.dyadicScale m)
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicCylinder D hfinite m n x y) hgood x
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns hgood) =
+    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) x ω
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_actual_eq_normalizedValue_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_actual_eq_normalizedValue_right : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (m n : ℕ) (x y : SquareIce.InfiniteVolume.Lattice) {ω : SquareIce.Environment}
+  (hgood :
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicCylinder D hfinite m n x y) ω),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+      (SquareIce.ComponentBandBridge.dyadicScale n)
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicCylinder D hfinite m n x y) hgood y
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns hgood) =
+    SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) y ω
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_actual_eq_normalizedValue_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicPhaseCylinder : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ →
+      ℕ →
+        SquareIce.InfiniteVolume.PhaseAugmented.Phase →
+          SquareIce.InfiniteVolume.Lattice →
+            SquareIce.InfiniteVolume.Lattice → Finset SquareIce.ComponentBandBridge.OddFaceIndex
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicPhaseCylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalPhaseCrossMoment : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ℕ →
+      ℕ →
+        SquareIce.InfiniteVolume.PhaseAugmented.Phase →
+          SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalPhaseCrossMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_actual_eq_normalizedPhaseValue_left : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (m n : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice)
+  {ω : SquareIce.Environment}
+  (hgood :
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicPhaseCylinder D hfinite m n σ x y)
+      (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor σ) ω)),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+      (SquareIce.ComponentBandBridge.dyadicScale m)
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicPhaseCylinder D hfinite m n σ x y)
+      hgood (x - SquareIce.ComponentBandBridge.phaseAnchor σ)
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns hgood) =
+    SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) σ x ω
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_actual_eq_normalizedPhaseValue_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_actual_eq_normalizedPhaseValue_right : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (m n : ℕ) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice)
+  {ω : SquareIce.Environment}
+  (hgood :
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicPhaseCylinder D hfinite m n σ x y)
+      (SquareIce.translate (SquareIce.ComponentBandBridge.phaseAnchor σ) ω)),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand
+      (SquareIce.ComponentBandBridge.dyadicScale n)
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.commonDyadicPhaseCylinder D hfinite m n σ x y)
+      hgood (y - SquareIce.ComponentBandBridge.phaseAnchor σ)
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.actualComponentSigns hgood) =
+    SquareIce.ComponentBandBridge.ComponentNormalized.normalizedPhaseValue
+      (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) σ y ω
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_actual_eq_normalizedPhaseValue_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.ae_conditionalPhaseCrossMoment_of_ne : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  {m n : ℕ},
+  m ≠ n →
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalPhaseCrossMoment D hfinite m n σ x y
+            ω =
+          0
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.ae_conditionalPhaseCrossMoment_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.integral_conditionalPhaseCrossMoment_of_ne : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  {m n : ℕ},
+  m ≠ n →
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x y : SquareIce.InfiniteVolume.Lattice),
+      ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalPhaseCrossMoment D hfinite m n σ x
+            y ω ∂D.π =
+        0
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.integral_conditionalPhaseCrossMoment_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.dyadicLevel_unique_of_active : ∀
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω →
+    ∀ (i : ↥s) (x y : SquareIce.InfiniteVolume.Lattice) {m n : ℕ},
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt
+          (SquareIce.ComponentBandBridge.dyadicScale m) (↑i) x ω →
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt
+            (SquareIce.ComponentBandBridge.dyadicScale n) (↑i) y ω →
+          m = n
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.dyadicLevel_unique_of_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_eq_single : ∀ (t : ℝ)
+  {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (x : SquareIce.InfiniteVolume.Lattice)
+  (ε : ↥(SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.physicalComponents s hgood) → Bool)
+  {i : SquareIce.ComponentBandBridge.OddFaceIndex} (hi : i ∈ s),
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt t i x ω →
+    (∀ j ∈ s, j ≠ i → ¬SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt t j x ω) →
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t s hgood x ε =
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand i x ω *
+          SquareIce.ComponentSigns.spin
+            (ε (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.componentIndex hgood ⟨i, hi⟩))
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand_eq_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand_ne_zero_of_active : ∀ {t : ℝ}
+  {i : SquareIce.ComponentBandBridge.OddFaceIndex} {x : SquareIce.InfiniteVolume.Lattice} {ω : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt t i x ω →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand i x ω ≠ 0
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand_ne_zero_of_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.expect_conditionalNormalizedBand_sq_eq_single : ∀
+  (t : ℝ) {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (x : SquareIce.InfiniteVolume.Lattice) {i : SquareIce.ComponentBandBridge.OddFaceIndex},
+  i ∈ s →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt t i x ω →
+      (∀ j ∈ s, j ≠ i → ¬SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt t j x ω) →
+        (Finset.univ.expect fun ε =>
+            SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t s hgood x ε ^
+              2) =
+          SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.unsignedNormalizedSummand i x ω ^ 2
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.expect_conditionalNormalizedBand_sq_eq_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.expect_conditionalNormalizedBand_sq_pos_of_single : ∀
+  (t : ℝ) {s : Finset SquareIce.ComponentBandBridge.OddFaceIndex} {ω : SquareIce.Environment}
+  (hgood : SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+  (x : SquareIce.InfiniteVolume.Lattice) {i : SquareIce.ComponentBandBridge.OddFaceIndex},
+  i ∈ s →
+    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt t i x ω →
+      (∀ j ∈ s, j ≠ i → ¬SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.RadiusActiveAt t j x ω) →
+        0 <
+          Finset.univ.expect fun ε =>
+            SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.conditionalNormalizedBand t s hgood x ε ^ 2
+'SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.expect_conditionalNormalizedBand_sq_pos_of_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

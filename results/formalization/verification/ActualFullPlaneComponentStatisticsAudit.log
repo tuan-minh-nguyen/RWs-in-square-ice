@@ -1,0 +1,253 @@
+SquareIce.TorusLimit.RootedCountSignature : Type u_1 → Type u_1
+'SquareIce.TorusLimit.RootedCountSignature' does not depend on any axioms
+@SquareIce.TorusLimit.rootedCountFromSignature : {α : Type u_1} →
+  [Fintype α] → SquareIce.TorusLimit.RootedCountSignature α → ℕ
+'SquareIce.TorusLimit.rootedCountFromSignature' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.actualRootedCountSignature : (SquareIce.InfiniteVolume.Lattice → ℤ) →
+  (s : Finset SquareIce.InfiniteVolume.Lattice) →
+    SquareIce.InfiniteVolume.Lattice → ℝ → ℝ → SquareIce.TorusLimit.RootedCountSignature ↥s
+'SquareIce.TorusLimit.actualRootedCountSignature' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rootedCountFromSignature_actual : ∀ (h : SquareIce.InfiniteVolume.Lattice → ℤ)
+  (s : Finset SquareIce.InfiniteVolume.Lattice) (x : SquareIce.InfiniteVolume.Lattice) (R L : ℝ),
+  SquareIce.TorusLimit.rootedCountFromSignature (SquareIce.TorusLimit.actualRootedCountSignature h s x R L) =
+    SquareIce.TorusLimit.rootedShellCount h s x R L
+'SquareIce.TorusLimit.rootedCountFromSignature_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.measurable_rootedActive : ∀ {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (R L : ℝ),
+      MeasurableSet {ω | SquareIce.TorusLimit.RootedActive (SquareIce.normalizedHeight ω) seed x R L}
+'SquareIce.TorusLimit.measurable_rootedActive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.measurableSet_mem_complementComponent : ∀ (seed z : SquareIce.InfiniteVolume.Lattice),
+  MeasurableSet {ω | z ∈ SquareIce.complementComponent (SquareIce.normalizedHeight ω) seed}
+'SquareIce.TorusLimit.measurableSet_mem_complementComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.measurableSet_complementComponent_eq : ∀ (seed seed' : SquareIce.InfiniteVolume.Lattice),
+  MeasurableSet
+    {ω |
+      SquareIce.complementComponent (SquareIce.normalizedHeight ω) seed =
+        SquareIce.complementComponent (SquareIce.normalizedHeight ω) seed'}
+'SquareIce.TorusLimit.measurableSet_complementComponent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.measurable_actualRootedCountSignature : ∀ (s : Finset SquareIce.InfiniteVolume.Lattice),
+  (∀ a ∈ s, SquareIce.OddFace a) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (R L : ℝ),
+      Measurable fun ω => SquareIce.TorusLimit.actualRootedCountSignature (SquareIce.normalizedHeight ω) s x R L
+'SquareIce.TorusLimit.measurable_actualRootedCountSignature' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.measurable_rootedShellCount : ∀ (s : Finset SquareIce.InfiniteVolume.Lattice),
+  (∀ a ∈ s, SquareIce.OddFace a) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (R L : ℝ),
+      Measurable fun ω => SquareIce.TorusLimit.rootedShellCount (SquareIce.normalizedHeight ω) s x R L
+'SquareIce.TorusLimit.measurable_rootedShellCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.measurable_sourceSameScaleCount : ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+  Measurable fun ω => SquareIce.TorusLimit.sourceSameScaleCount (SquareIce.normalizedHeight ω) x t
+'SquareIce.TorusLimit.measurable_sourceSameScaleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.ActualRadiusCircuitInterface : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π →
+    Prop
+'SquareIce.TorusLimit.ActualRadiusCircuitInterface' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.ActualSameScaleCrossingInterface : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π →
+    Prop
+'SquareIce.TorusLimit.ActualSameScaleCrossingInterface' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.RootedEnergySignature : Type u_1 → Type u_1
+'SquareIce.TorusLimit.RootedEnergySignature' does not depend on any axioms
+@SquareIce.TorusLimit.rootedEnergyFromSignature : {α : Type u_1} →
+  [Fintype α] → SquareIce.TorusLimit.RootedEnergySignature α → ℝ
+'SquareIce.TorusLimit.rootedEnergyFromSignature' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.actualRootedEnergySignature : (SquareIce.InfiniteVolume.Lattice → ℤ) →
+  (s : Finset SquareIce.InfiniteVolume.Lattice) →
+    SquareIce.InfiniteVolume.Lattice → ℝ → ℝ → SquareIce.TorusLimit.RootedEnergySignature ↥s
+'SquareIce.TorusLimit.actualRootedEnergySignature' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.rootedEnergyFromSignature_actual : ∀ (h : SquareIce.InfiniteVolume.Lattice → ℤ)
+  (s : Finset SquareIce.InfiniteVolume.Lattice) (x : SquareIce.InfiniteVolume.Lattice) (R L : ℝ),
+  SquareIce.TorusLimit.rootedEnergyFromSignature (SquareIce.TorusLimit.actualRootedEnergySignature h s x R L) =
+    SquareIce.TorusLimit.rootedShellEnergy h s x R L
+'SquareIce.TorusLimit.rootedEnergyFromSignature_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.measurable_actualRootedEnergySignature : ∀ (s : Finset SquareIce.InfiniteVolume.Lattice),
+  (∀ a ∈ s, SquareIce.OddFace a) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (R L : ℝ),
+      Measurable fun ω => SquareIce.TorusLimit.actualRootedEnergySignature (SquareIce.normalizedHeight ω) s x R L
+'SquareIce.TorusLimit.measurable_actualRootedEnergySignature' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.measurable_rootedShellEnergy : ∀ (s : Finset SquareIce.InfiniteVolume.Lattice),
+  (∀ a ∈ s, SquareIce.OddFace a) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (R L : ℝ),
+      Measurable fun ω => SquareIce.TorusLimit.rootedShellEnergy (SquareIce.normalizedHeight ω) s x R L
+'SquareIce.TorusLimit.measurable_rootedShellEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.measurable_sourceDyadicEnergy : ∀ (x : SquareIce.InfiniteVolume.Lattice) (j : ℕ),
+  Measurable fun ω => SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) x j
+'SquareIce.TorusLimit.measurable_sourceDyadicEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.sourceDyadicEnergy_nonneg : ∀ (h : SquareIce.InfiniteVolume.Lattice → ℤ)
+  (x : SquareIce.InfiniteVolume.Lattice) (j : ℕ), 0 ≤ SquareIce.TorusLimit.sourceDyadicEnergy h x j
+'SquareIce.TorusLimit.sourceDyadicEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.componentRadiusTop_tail_of_crossingArmTails : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    ∀ (seed : SquareIce.InfiniteVolume.Lattice) (L : ℝ),
+      64 ≤ L →
+        D.π
+            {ω |
+              ENNReal.ofReal L < SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) seed} ≤
+          ENNReal.ofReal (2 * 32 ^ E.beta * L ^ (-E.beta))
+'SquareIce.TorusLimit.componentRadiusTop_tail_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ae_allOddFacesFinite_of_crossingArmTails : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω
+'SquareIce.TorusLimit.ae_allOddFacesFinite_of_crossingArmTails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.actualComponentCountData : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  (E :
+      SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        D.π) →
+    SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+      SquareIce.ComponentCountData SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice D.π
+'SquareIce.TorusLimit.actualComponentCountData' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.measure_sourceSameScaleCount_ge_le_exp : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hcross : SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E) (x : SquareIce.InfiniteVolume.Lattice) {t : ℝ},
+  1 ≤ t →
+    ∀ (m : ℕ),
+      D.π {ω | m ≤ SquareIce.TorusLimit.sourceSameScaleCount (SquareIce.normalizedHeight ω) x t} ≤
+        ENNReal.ofReal
+          ((SquareIce.TorusLimit.actualComponentCountData D E hcross).uniformTailPrefactor *
+            Real.exp (-(SquareIce.TorusLimit.actualComponentCountData D E hcross).countRate * ↑m))
+'SquareIce.TorusLimit.measure_sourceSameScaleCount_ge_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.exists_uniform_sourceSameScaleCount_momentBound : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    ∀ (p : ℕ),
+      ∃ Cp,
+        0 < Cp ∧
+          ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+            1 ≤ t →
+              ∫ (ω : SquareIce.Environment),
+                  ↑(SquareIce.TorusLimit.sourceSameScaleCount (SquareIce.normalizedHeight ω) x t) ^ p ∂D.π ≤
+                Cp
+'SquareIce.TorusLimit.exists_uniform_sourceSameScaleCount_momentBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.exists_uniform_sourceDyadicEnergy_momentBound : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    ∀ (p : ℕ),
+      ∃ Cp,
+        0 < Cp ∧
+          ∀ (x : SquareIce.InfiniteVolume.Lattice) (j : ℕ),
+            ∫ (ω : SquareIce.Environment),
+                SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) x j ^ p ∂D.π ≤
+              Cp
+'SquareIce.TorusLimit.exists_uniform_sourceDyadicEnergy_momentBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.actualOddFiniteField : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω
+'SquareIce.TorusLimit.actualOddFiniteField' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.actualSaturatedBandData : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  (E :
+      SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        D.π) →
+    SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+      ℝ → SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex
+'SquareIce.TorusLimit.actualSaturatedBandData' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.actualSaturatedBandData_seed : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (scale : ℝ)
+  (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+  (SquareIce.TorusLimit.actualSaturatedBandData D E hradius scale).seed i = ↑i
+'SquareIce.TorusLimit.actualSaturatedBandData_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.ae_allFiniteAt_actualSaturatedBandData : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (scale : ℝ),
+  ∀ᵐ (ω : SquareIce.Environment) ∂D.π, (SquareIce.TorusLimit.actualSaturatedBandData D E hradius scale).AllFiniteAt ω
+'SquareIce.TorusLimit.ae_allFiniteAt_actualSaturatedBandData' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.actualDyadicBandData : (D : SquareIce.InfiniteVolume.StationaryModel) →
+  (E :
+      SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        D.π) →
+    SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+      ℕ → SquareIce.ComponentBandBridge.AEActualBandData D SquareIce.ComponentBandBridge.OddFaceIndex
+'SquareIce.TorusLimit.actualDyadicBandData' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.actual_fullPlane_component_statistics : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+      ∀ (p : ℕ),
+        (∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+            ∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+              SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) ∧
+          (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex) (q : ℝ),
+              0 < q →
+                q < E.beta →
+                  ∫⁻ (ω : SquareIce.Environment),
+                      SquareIce.ComponentBandBridge.componentRadiusTop (SquareIce.normalizedHeight ω) ↑i ^ q ∂D.π ≤
+                    ENNReal.ofReal
+                      (SquareIce.ComponentBandBridge.componentRadiusRealMomentBound (2 * 32 ^ E.beta) E.beta q)) ∧
+            (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex) (x : SquareIce.InfiniteVolume.Lattice) (p : ℕ),
+                0 < p →
+                  ↑p < E.beta →
+                    MeasureTheory.MemLp
+                      (fun ω =>
+                        ↑(SquareIce.ComponentBandBridge.componentPotentialOrZero (SquareIce.normalizedHeight ω) (↑i) x))
+                      (↑p) D.π) ∧
+              (∃ Cp,
+                  0 < Cp ∧
+                    ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : ℝ),
+                      1 ≤ t →
+                        ∫ (ω : SquareIce.Environment),
+                            ↑(SquareIce.TorusLimit.sourceSameScaleCount (SquareIce.normalizedHeight ω) x t) ^ p ∂D.π ≤
+                          Cp) ∧
+                ∃ Cp,
+                  0 < Cp ∧
+                    ∀ (x : SquareIce.InfiniteVolume.Lattice) (j : ℕ),
+                      ∫ (ω : SquareIce.Environment),
+                          SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) x j ^ p ∂D.π ≤
+                        Cp
+'SquareIce.TorusLimit.actual_fullPlane_component_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.zeroEven_rootedShellCount_eq_one : ∀ {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed →
+    SquareIce.TorusLimit.rootedShellCount (SquareIce.zeroEvenHeight seed false)
+        (SquareIce.TorusLimit.rootedSeedCandidates seed 1) seed (1 / 2) 1 =
+      1
+'SquareIce.TorusLimit.zeroEven_rootedShellCount_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.zeroEven_sourceSameScaleCount_eq_one : ∀ {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed →
+    SquareIce.TorusLimit.sourceSameScaleCount (SquareIce.zeroEvenHeight seed false) seed (1 / 2) = 1
+'SquareIce.TorusLimit.zeroEven_sourceSameScaleCount_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquareIce.TorusLimit.zeroEven_rootedShellEnergy_eq_one : ∀ {seed : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.OddFace seed →
+    SquareIce.TorusLimit.rootedShellEnergy (SquareIce.zeroEvenHeight seed false)
+        (SquareIce.TorusLimit.rootedSeedCandidates seed 1) seed (1 / 2) 1 =
+      1
+'SquareIce.TorusLimit.zeroEven_rootedShellEnergy_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareIce.TorusLimit.defect_sample_componentMultiplicity_eq_four : SquareIce.ComponentBandBridge.ComponentNormalized.componentMultiplicity
+    (SquareIce.normalizedHeight (SquareIce.FiniteOrbitExample.sampleEnv 0)) SquareIce.FiniteOrbitExample.seed =
+  4
+'SquareIce.TorusLimit.defect_sample_componentMultiplicity_eq_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

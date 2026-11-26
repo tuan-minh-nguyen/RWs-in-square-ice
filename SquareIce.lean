@@ -1043,3 +1043,31 @@ import SquareIce.Probability.PhysicalCorrectedTerminalRealMomentClient
 -- Wave 99 coordinator-reviewed late artifact A; not a board acceptance.
 import SquareIce.Analysis.CumulativeNonperiodicSpectral
 import SquareIce.Analysis.CumulativeNonperiodicSpectralClient
+
+-- Wave 100 accepted bounded directions D, H, F and E.
+import SquareIce.Probability.SmallMassPhysicalSummability
+import SquareIce.Probability.SmallMassPhysicalSummabilityClient
+import SquareIce.Probability.FiniteGridMeshUniformStoppedIncrementFourth
+import SquareIce.Probability.FiniteGridMeshUniformStoppedIncrementFourthClient
+import SquareIce.Probability.CorrectedNaturalCommonOrderedResidual
+import SquareIce.Probability.CorrectedNaturalCommonOrderedResidualClient
+import SquareIce.Probability.CorrectedNaturalTwoPrefixVisibility
+import SquareIce.Probability.CorrectedNaturalTwoPrefixVisibilityClient
+
+-- O1 accepted conditional transport E1, E and C.
+import SquareIce.TorusLimit.BalancedPlaneE1
+import SquareIce.TorusLimit.BalancedPlaneE1Client
+import SquareIce.Analysis.CumulativeNormalizedGeneration
+import SquareIce.Analysis.CumulativeNormalizedGenerationClient
+import SquareIce.Components.ExternalBoundaryNesting
+import SquareIce.Components.ExternalBoundaryNestingClient
+
+-- O1 coordinator-reviewed late artifacts D, F, G and H; not board acceptances.
+import SquareIce.Components.ActualFullPlaneComponentStatistics
+import SquareIce.Components.ActualFullPlaneComponentStatisticsClient
+import SquareIce.Components.ComponentNormalizedProtectiveTail
+import SquareIce.Components.ComponentNormalizedProtectiveTailClient
+import SquareIce.Components.ComponentConditionalOrthogonality
+import SquareIce.Components.CompatibleSquareIceGeometry
+import SquareIce.Components.CompatibleSquareIceSignCovariance
+import SquareIce.Components.CompatibleSquareIceGeometryClient

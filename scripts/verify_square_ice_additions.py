@@ -787,6 +787,17 @@ AUDITS = [
     "CorrectedNaturalCommonOptionalRepresentativeAudit.lean",
     "PhysicalCorrectedTerminalRealMomentAudit.lean",
     "CumulativeNonperiodicSpectralAudit.lean",
+    "SmallMassPhysicalSummabilityAudit.lean",
+    "FiniteGridMeshUniformStoppedIncrementFourthAudit.lean",
+    "CorrectedNaturalCommonOrderedResidualAudit.lean",
+    "CorrectedNaturalTwoPrefixVisibilityAudit.lean",
+    "BalancedPlaneE1Audit.lean",
+    "CumulativeNormalizedGenerationAudit.lean",
+    "ExternalBoundaryNestingAudit.lean",
+    "ActualFullPlaneComponentStatisticsAudit.lean",
+    "ComponentNormalizedProtectiveTailAudit.lean",
+    "ComponentConditionalOrthogonalityAudit.lean",
+    "CompatibleSquareIceGeometryAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

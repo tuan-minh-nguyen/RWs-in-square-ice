@@ -12,23 +12,31 @@ It maps the **remaining native proof obligations** to concrete proof
 mechanisms, exact source versions, clients, and integration checks. It is not a
 list of GitHub projects whose advertised theorem names can simply be imported.
 
-Current verified checkpoint: **Wave 99**, developed from mathematical commit
-`bbd517608f736706c73dd3ecd6b3dba69c2aac1a`, with seven independently accepted
-directions and one separately reviewed late artifact:
-**1034 modules / 723 audits / 963 aggregate imports / 1,226 artifacts**,
-**3,073 unique integrated probes**, **14,711 permitted axiom groups** and
-**49 axiom-free declarations in the full run** (no new ones). The complete gate
-is `BUILD_1034.log` plus `verification/run-1034.log`, completed in 894 seconds
-against verified caches, not from empty. Machine counts are in
-`verification/wave99-targeted-pass.json`; exact scopes are in [WAVE99.md](WAVE99.md).
+Current verified checkpoint: **conditional O1 package and Wave 100**,
+developed from mathematical commit
+`6cc86159b7ad2e77339499b3b77bbcbfe3cd121e`:
+**1,056 modules / 734 audits / 985 aggregate imports / 1,248 artifacts**,
+**3,390 unique integrated probes**, **15,329 permitted axiom groups** and
+**57 axiom-free declarations in the full run** (eight new). The complete gate
+is `BUILD_1056.log` plus `verification/run-1056.log`, completed in 985 seconds
+against verified caches, not from empty. Machine counts, all 317 new
+declarations and the four separately reviewed late O1 artifacts are recorded
+in `verification/o1-targeted-pass.json`. [WAVE99.md](WAVE99.md) is the
+historical preceding checkpoint, not the current one.
 
-New work must consume, not repeat, the cumulative nonperiodic one-copy field,
-corrector-marked first-prefix decoder, exact four-point sign sector,
-countable arbitrary-real stopping-window fourth bound, explicit $\nu^{-4}$
-full-process jump estimate, real annealed corrected-moment mixture, completed-
-arrival mixed càdlàg residual, and exact $\pi$ distance of the singular-Wiener
-coset from the summable raw image. None derives its physical statistical
-inputs or the literal paper targets merely by compiling.
+New work must consume the existing balanced-E1 conditional transport,
+one-copy cumulative generation and orthogonality, actual exterior nesting,
+component count/radius/protective-tail interfaces, and one-model geometry.
+The newly visible `E3PhysicalComponentSignInput`, `DKKLMFullPlaneInterface`,
+`ActualRadiusCircuitInterface` and `ActualSameScaleCrossingInterface` remain
+external hypotheses, not instances. In particular physical components, not
+independent marked odd seeds, carry conditional signs. Other retained native
+pieces include the corrector-marked prefix decoders, countable arbitrary-real
+stopping-window fourth bound, explicit $\nu^{-4}$ full-process jump estimate
+and its bounded-source instantiation, completed-arrival mixed càdlàg residual,
+and exact $\pi$ distance of the singular-Wiener coset from the summable raw
+image. None derives its physical statistical inputs or the literal paper
+targets merely by compiling.
 
 Counterexamples remain statement-specific safeguards: the old unenriched
 prefix reconstruction still fails; finite range is not generally bounded
@@ -45,8 +53,9 @@ component/radius/scale tails, normalized natural covariation, visibility of
 the additional state marks (or another valid observation), full singular phase
 representation, and maximal-path/Aldous/$J_1$ tightness. Preserve the rough
 40% native-effort estimate, broad 30–50% excluding cited external inputs, only
-as subjective planning—not a measured proof fraction. Wave 98 and its receipt
-are already remotely synchronized; the next such checkpoint is Wave 103.
+as subjective planning—not a measured proof fraction. The GitHub state of
+each checkpoint must be confirmed by a fresh fetch and its recorded exact
+commit, never inferred from a local branch display or a cadence nickname.
 
 The following are explicitly unproved and must not be inferred from any source
 package or closed-board status:

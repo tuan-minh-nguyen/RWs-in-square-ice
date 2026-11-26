@@ -1,0 +1,243 @@
+SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient : ℕ →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedGeneration.summable_cumulativeNormalizedGradient : ∀ {N : ℕ}
+  {ω : SquareIce.Environment} {u v : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.Adjacent u v →
+    SquareIce.EvenFace u →
+      (SquareIce.complementComponent (SquareIce.normalizedHeight ω) v).Finite →
+        Summable fun i =>
+          if SquareIce.Analysis.CumulativeNonperiodicSpectral.CutoffActiveAt N i v ω then
+            SquareIce.ComponentBandBridge.ComponentNormalized.normalizedSummand i v ω -
+              SquareIce.ComponentBandBridge.ComponentNormalized.normalizedSummand i u ω
+          else 0
+'SquareIce.Analysis.CumulativeNormalizedGeneration.summable_cumulativeNormalizedGradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient_eq_dichotomy : ∀ {N : ℕ}
+  {ω : SquareIce.Environment} {u v : SquareIce.InfiniteVolume.Lattice} (huv : SquareIce.Adjacent u v)
+  (hu : SquareIce.EvenFace u),
+  (SquareIce.complementComponent (SquareIce.normalizedHeight ω) v).Finite →
+    SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient N u v ω =
+      if SquareIce.Analysis.CumulativeNonperiodicSpectral.CutoffActiveAt N ⟨v, ⋯⟩ v ω then
+        SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedGradient u v ω
+      else 0
+'SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient_eq_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient_eq_masked_height : ∀ {N : ℕ}
+  {ω : SquareIce.Environment} {u v : SquareIce.InfiniteVolume.Lattice} (huv : SquareIce.Adjacent u v)
+  (hu : SquareIce.EvenFace u),
+  (SquareIce.complementComponent (SquareIce.normalizedHeight ω) v).Finite →
+    SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient N u v ω =
+      if SquareIce.Analysis.CumulativeNonperiodicSpectral.CutoffActiveAt N ⟨v, ⋯⟩ v ω then
+        ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u)
+      else 0
+'SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient_eq_masked_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedGeneration.cutoffActiveAt_at_component_of_radius_le : ∀ {N : ℕ}
+  {ω : SquareIce.Environment} {v : SquareIce.InfiniteVolume.Lattice} (hv : SquareIce.OddFace v)
+  (hC : (SquareIce.complementComponent (SquareIce.normalizedHeight ω) v).Finite),
+  SquareIce.dualRadius (SquareIce.normalizedHeight ω) v hC ≤ 2 ^ N →
+    SquareIce.Analysis.CumulativeNonperiodicSpectral.CutoffActiveAt N ⟨v, hv⟩ v ω
+'SquareIce.Analysis.CumulativeNormalizedGeneration.cutoffActiveAt_at_component_of_radius_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedGeneration.eventually_cutoffActiveAt_at_component : ∀
+  {ω : SquareIce.Environment} {v : SquareIce.InfiniteVolume.Lattice} (hv : SquareIce.OddFace v),
+  (SquareIce.complementComponent (SquareIce.normalizedHeight ω) v).Finite →
+    ∀ᶠ (N : ℕ) in Filter.atTop, SquareIce.Analysis.CumulativeNonperiodicSpectral.CutoffActiveAt N ⟨v, hv⟩ v ω
+'SquareIce.Analysis.CumulativeNormalizedGeneration.eventually_cutoffActiveAt_at_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedGeneration.tendsto_cumulativeNormalizedGradient : ∀ {ω : SquareIce.Environment}
+  {u v : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.Adjacent u v →
+    SquareIce.EvenFace u →
+      (SquareIce.complementComponent (SquareIce.normalizedHeight ω) v).Finite →
+        Filter.Tendsto (fun N => SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient N u v ω)
+          Filter.atTop (nhds (SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedGradient u v ω))
+'SquareIce.Analysis.CumulativeNormalizedGeneration.tendsto_cumulativeNormalizedGradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedGeneration.tendsto_cumulativeNormalizedGradient_height : ∀
+  {ω : SquareIce.Environment} {u v : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.Adjacent u v →
+    SquareIce.EvenFace u →
+      (SquareIce.complementComponent (SquareIce.normalizedHeight ω) v).Finite →
+        Filter.Tendsto (fun N => SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient N u v ω)
+          Filter.atTop (nhds ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u))
+'SquareIce.Analysis.CumulativeNormalizedGeneration.tendsto_cumulativeNormalizedGradient_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.sum_range_dyadic_ite : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) (i : SquareIce.ComponentBandBridge.OddFaceIndex) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment) (a : ℝ),
+  (∑ n ∈ Finset.range (N + 1),
+      if (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n).IsActiveAt i x ω then a else 0) =
+    if SquareIce.Analysis.CumulativeNonperiodicSpectral.CutoffActiveAt N i x ω then a else 0
+'SquareIce.Analysis.CumulativeNormalizedGeneration.sum_range_dyadic_ite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient_eq_sum_dyadic : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+  (N : ℕ) {ω : SquareIce.Environment} {u v : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.Adjacent u v →
+    SquareIce.EvenFace u →
+      (SquareIce.complementComponent (SquareIce.normalizedHeight ω) v).Finite →
+        SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient N u v ω =
+          ∑ n ∈ Finset.range (N + 1),
+            SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedBandGradient
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) u v ω
+'SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient_eq_sum_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.ae_tendsto_cumulativeNormalizedGradient_height : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      ∀ {u v : SquareIce.InfiniteVolume.Lattice},
+        SquareIce.Adjacent u v →
+          SquareIce.EvenFace u →
+            Filter.Tendsto
+              (fun N => SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient N u v ω)
+              Filter.atTop (nhds ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u))
+'SquareIce.Analysis.CumulativeNormalizedGeneration.ae_tendsto_cumulativeNormalizedGradient_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeFaceGradient : ℕ →
+  SquareIce.InfiniteVolume.Lattice → SquareIce.InfiniteVolume.Lattice → SquareIce.Environment → ℝ
+'SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeFaceGradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedGeneration.tendsto_cumulativeFaceGradient_of_adjacent : ∀
+  {ω : SquareIce.Environment},
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) →
+    ∀ {u v : SquareIce.InfiniteVolume.Lattice},
+      SquareIce.Adjacent u v →
+        Filter.Tendsto (fun N => SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeFaceGradient N u v ω)
+          Filter.atTop (nhds ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u))
+'SquareIce.Analysis.CumulativeNormalizedGeneration.tendsto_cumulativeFaceGradient_of_adjacent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum : ℕ →
+  SquareIce.Environment →
+    {u v : SquareIce.InfiniteVolume.Lattice} →
+      SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v → ℝ
+'SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum_refl : ∀ (N : ℕ)
+  (ω : SquareIce.Environment) (u : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum N ω
+      (SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath.refl u) =
+    0
+'SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum_refl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedGeneration.tendsto_cumulativeNormalizedPathSum : ∀ {ω : SquareIce.Environment},
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) →
+    ∀ {u v : SquareIce.InfiniteVolume.Lattice}
+      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v),
+      Filter.Tendsto (fun N => SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum N ω p)
+        Filter.atTop (nhds (SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedPathSum ω p))
+'SquareIce.Analysis.CumulativeNormalizedGeneration.tendsto_cumulativeNormalizedPathSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.Analysis.CumulativeNormalizedGeneration.tendsto_cumulativeNormalizedPathSum_height : ∀
+  {ω : SquareIce.Environment},
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) ω) →
+    ∀ {u v : SquareIce.InfiniteVolume.Lattice}
+      (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v),
+      Filter.Tendsto (fun N => SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum N ω p)
+        Filter.atTop (nhds ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u))
+'SquareIce.Analysis.CumulativeNormalizedGeneration.tendsto_cumulativeNormalizedPathSum_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.ae_tendsto_cumulativeNormalizedPathSum_height : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω) →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      ∀ {u v : SquareIce.InfiniteVolume.Lattice}
+        (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v),
+        Filter.Tendsto (fun N => SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum N ω p)
+          Filter.atTop (nhds ↑(SquareIce.normalizedHeight ω v - SquareIce.normalizedHeight ω u))
+'SquareIce.Analysis.CumulativeNormalizedGeneration.ae_tendsto_cumulativeNormalizedPathSum_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSample_cumulativeNormalizedGradient_zero : SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient
+    0 (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed) SquareIce.FiniteOrbitExample.seed
+    (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) =
+  ↑(SquareIce.normalizedHeight
+        (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+        SquareIce.FiniteOrbitExample.seed -
+      SquareIce.normalizedHeight
+        (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+        (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed))
+'SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSample_cumulativeNormalizedGradient_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSample_cumulativeNormalizedGradient_any : ∀ (N : ℕ),
+  SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient N
+      (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed) SquareIce.FiniteOrbitExample.seed
+      (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) =
+    ↑(SquareIce.normalizedHeight
+          (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+          SquareIce.FiniteOrbitExample.seed -
+        SquareIce.normalizedHeight
+          (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+          (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed))
+'SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSample_cumulativeNormalizedGradient_any' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSample_cumulativeNormalizedGradient_ne_zero : SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient
+    0 (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed) SquareIce.FiniteOrbitExample.seed
+    (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample) ≠
+  0
+'SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSample_cumulativeNormalizedGradient_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSample_tendsto_cumulativeNormalizedGradient : Filter.Tendsto
+  (fun N =>
+    SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedGradient N
+      (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed) SquareIce.FiniteOrbitExample.seed
+      (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample))
+  Filter.atTop
+  (nhds
+    ↑(SquareIce.normalizedHeight
+          (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+          SquareIce.FiniteOrbitExample.seed -
+        SquareIce.normalizedHeight
+          (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+          (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed)))
+'SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSample_tendsto_cumulativeNormalizedGradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSampleEastPath : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath
+  (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed) SquareIce.FiniteOrbitExample.seed
+'SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSampleEastPath' does not depend on any axioms
+SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSample_cumulativePathSum_any : ∀ (N : ℕ),
+  SquareIce.Analysis.CumulativeNormalizedGeneration.cumulativeNormalizedPathSum N
+      (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+      SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSampleEastPath =
+    ↑(SquareIce.normalizedHeight
+          (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+          SquareIce.FiniteOrbitExample.seed -
+        SquareIce.normalizedHeight
+          (SquareIce.FiniteOrbitExample.sampleEnv SquareIce.Analysis.CumulativeNonperiodicSpectral.goodOrbitSample)
+          (SquareIce.ComponentBandBridge.eastFace SquareIce.FiniteOrbitExample.seed))
+'SquareIce.Analysis.CumulativeNormalizedGeneration.goodOrbitSample_cumulativePathSum_any' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

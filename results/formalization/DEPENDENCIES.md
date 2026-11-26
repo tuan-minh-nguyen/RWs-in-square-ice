@@ -1451,3 +1451,48 @@ distance excludes the old raw-summable closure route only; neither it nor the
 controlled phase defect supplies a singular phase representation. These
 remaining interfaces, rather than declaration counts, determine the next
 native work.
+
+
+**Current verified conditional O1-plus-Wave-100 integration.** The complete
+coordinator gate passed `BUILD_1056.log` and `verification/run-1056.log`:
+**1,056 modules / 734 audits / 985 aggregate imports / 1,248 artifacts**,
+**3,390 unique probes / 15,329 permitted axiom groups / 57 axiom-free
+declarations**. There are 22 new modules, 11 direct audits and 317 public
+declarations: 78 in four accepted Wave 100 packages, 102 in three accepted
+O1 packages, and 137 in four separately coordinator-reviewed late artifacts.
+The late artifacts are not board acceptances. The machine-derived full
+breakdown and hashes are in `verification/o1-targeted-pass.json`,
+`verification/o1-sources-and-audits.sha256` and
+`verification/run-1056-checkpoint.sha256`.
+
+Accepted O1: `BalancedPlaneE1` transports one supplied diagonal balanced limit
+with its isometries into a stationary law and covariance/height dictionary;
+`CumulativeNormalizedGeneration` proves finite-support cumulative generation
+and common-AE original-height reconstruction; `ExternalBoundaryNesting`
+constructs actual signed agreement circuits and proves nesting-dependent
+same-scale sign alternation. Accepted Wave 100: reciprocal-mass summability
+for a bounded source, finite-grid stopped fourth-increment control, an ordered
+completed-arrival residual martingale, and corrector/state-marked two-prefix
+reconstruction. These do not prove small-mass asymptotics, Aldous tightness,
+the joint-natural covariation or old-filtration visibility.
+
+Late reviewed: `ActualFullPlaneComponentStatistics` supplies actual
+count/energy measurability and moments conditional on named crossing/radius
+interfaces; `ComponentNormalizedProtectiveTail` supplies protective-failure
+and dyadic remainder consequences; `ComponentConditionalOrthogonality` proves
+the varying physical-component Rademacher calculation;
+`CompatibleSquareIceGeometry`, `CompatibleSquareIceSignCovariance` and their
+client assemble one-model geometry and conditional covariance. The abandoned
+`PinnedSelectedSignLaw*` independent marked-seed model is excluded: it
+misassigns duplicate marks of one physical component. The unfinished
+`ComponentConditionalOrthogonalityClient` from `.ultramath/smwx77oxv/m6/` is
+also excluded after native elaboration found parity/translate/subtype errors.
+
+O1 remains open. Literal `E3PhysicalComponentSignInput`,
+`DKKLMFullPlaneInterface`, `ActualRadiusCircuitInterface` and
+`ActualSameScaleCrossingInterface` are not instantiated from the cited full
+plane proofs. Those clauses, actual radius/crossing statistics, `qadd`,
+`qhtail`, corrected mass/`qhcomp`, and one simultaneous actual-model assembly
+remain required. The literal `qip`, conditional QIP and
+`thm:main`/`MainMomentStatement` remain unproved. The proposed ChatGPT/O2
+handout was cancelled by the user and is not a pending synchronization item.

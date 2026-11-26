@@ -1,0 +1,128 @@
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rateTwoLagFourthMoment : NNReal → ℝ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rateTwoLagFourthMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_realizedClockLag_fourth : ∀ (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s δ : NNReal),
+  ∫ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+      ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedClockLag s δ z) ^
+        4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+    SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rateTwoLagFourthMoment δ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_realizedClockLag_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.setIntegral_realizedClockLag_fourth_of_correctedPast : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (s δ : NNReal)
+  (E : Set SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+  MeasurableSet E →
+    ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in E,
+        ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedClockLag s δ z) ^
+          4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start).real E *
+        SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rateTwoLagFourthMoment δ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.setIntegral_realizedClockLag_fourth_of_correctedPast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.setIntegral_realizedClockLag_fourth_correctedFiniteGridHittingFibre : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (A : Set ℂ),
+  MeasurableSet A →
+    ∀ (S : NNReal) (grid : Finset NNReal) (s δ : NNReal),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)) in
+          {z |
+            SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A S grid z =
+              ↑s},
+          ↑(SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedClockLag s δ z) ^
+            4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start).real
+            {z |
+              SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A S grid
+                  z =
+                ↑s} *
+          SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rateTwoLagFourthMoment δ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.setIntegral_realizedClockLag_fourth_correctedFiniteGridHittingFibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedFourthBudget : SquareIce.FullPlaneWalk.BoundedObservable →
+  NNReal → ℝ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedFourthBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_norm_correctedFiniteGridStoppedIncrement_fourth_le_meshUniform : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (A : Set ℂ),
+  MeasurableSet A →
+    ∀ (S : NNReal) (grid : Finset NNReal) (δ : NNReal),
+      ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+          ‖SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedIncrement i F ω start A S grid
+                δ z‖ ^
+            4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+        SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedFourthBudget F δ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_norm_correctedFiniteGridStoppedIncrement_fourth_le_meshUniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rateTwoLagFourthMoment_le_ninety_four_mul_of_le_one : ∀
+  {δ : NNReal}, δ ≤ 1 → SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rateTwoLagFourthMoment δ ≤ 94 * ↑δ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rateTwoLagFourthMoment_le_ninety_four_mul_of_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedFourthBudget_le_linear_of_le_one : ∀
+  (F : SquareIce.FullPlaneWalk.BoundedObservable) {δ : NNReal},
+  δ ≤ 1 →
+    SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedFourthBudget F δ ≤
+      27 * ((1 + (2 * F.bound) ^ 4) * 94 + (1 + 8 * F.bound) ^ 4) * ↑δ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedFourthBudget_le_linear_of_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_correctedFiniteGridStoppedFourthBudget : ∀
+  (F : SquareIce.FullPlaneWalk.BoundedObservable),
+  Filter.Tendsto (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedFourthBudget F) (nhds 0)
+    (nhds 0)
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.tendsto_correctedFiniteGridStoppedFourthBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.eventually_integral_norm_correctedFiniteGridStoppedIncrement_fourth_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (A : Set ℂ),
+  MeasurableSet A →
+    ∀ (S : NNReal) (grid : Finset NNReal) {ε : ℝ},
+      0 < ε →
+        ∀ᶠ (δ : NNReal) in nhdsWithin 0 (Set.Ioi 0),
+          ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+              ‖SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedIncrement i F ω start A S
+                    grid δ z‖ ^
+                4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+            ε
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.eventually_integral_norm_correctedFiniteGridStoppedIncrement_fourth_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_realizedCount_correctedFiniteGridStoppedLag_fourth_eq : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (A : Set ℂ),
+  MeasurableSet A →
+    ∀ (S : NNReal) (grid : Finset NNReal) (δ : NNReal),
+      have τ := fun z =>
+        SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridHittingTime i F ω start A S grid z;
+      ∫ (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+          ↑(SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 ((τ z).untopA + δ) -
+                SquareIce.FullPlaneWalk.ClockBridge.realizedCount z.1 (τ z).untopA) ^
+            4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start =
+        SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.rateTwoLagFourthMoment δ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.integral_realizedCount_correctedFiniteGridStoppedLag_fourth_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.verticalPeriodClass_fourth_client : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice),
+  ∫ (z : SquareIce.FullPlaneWalk.RateTwoClockSpace × (ℕ → SquareIce.FullPlaneWalk.Choice)),
+        ‖SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.correctedFiniteGridStoppedIncrement i
+              (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable (0, 1)) ω start
+              (Metric.closedBall 0 1) 1 {1 / 2, 1} (1 / 4) z‖ ^
+          4 ∂SquareIce.FullPlaneWalk.independentQuenchedLaw ω start ≤
+      537003 / 256 ∧
+    ∃ η ξ,
+      (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable (0, 1)).toFun η ≠
+        (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.periodClassObservable (0, 1)).toFun ξ
+'SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.verticalPeriodClass_fourth_client' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
