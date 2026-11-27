@@ -1,0 +1,75 @@
+/-
+Copyright (c) 2026 Square Ice formalisation contributors.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import SquareIce
+import SquareIce.InfiniteVolume.NativeAugmentedBoundedDirectPrimalClient
+
+/- External audit of every non-private declaration. The five private proof
+helpers are printed in the library module itself. -/
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectDualBudget
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectDualBudget.Client
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.Client
+
+#check @directDualOffsetProbability
+#check @directDualJointProbability
+#check @augmentedDirect_dualStream_le_commonScale
+#check @augmentedDirect_mass_add_dualStream_le_commonScale
+#check @balancedPlane_direct_mass_add_dualStream_le_commonScale
+#check @directPrimalNeZeroM
+#check @directPrimalNeZeroN
+#check @directPrimalOffsetProbability
+#check @directPrimalJointProbability
+#check @integral_augmentedTiledPotential_sq
+#check @directPrimalNeZeroM₂
+#check @directPrimalNeZeroN₂
+#check @directPrimalEdgeMeasurableSpace
+#check @directPrimalEdgeBorelSpace
+#check @directPrimalPairMeasurableSpace
+#check @directPrimalPairBorelSpace
+#check @directPrimalOffsetProbability₂
+#check @directPrimalJointProbability₂
+#check @augmentedDirichletGradient_sq_le
+#check @integrable_augmentedDirichletGradient_sq
+#check @integral_augmentedTiledPotential_sq_le_gradient
+#check @two_augmentedDirectPrimalEnergy_le_poincare_gradient
+#check @two_augmentedDirectPrimalEnergy_le_commonScale_of_cellGradient
+#check @augmentedDirect_mass_add_dualStream_le_commonScale_of_cellGradient
+#check @clientPrimalNeZeroM
+#check @clientPrimalNeZeroN
+#check @clientPrimalOffsetProbability
+#check @clientPrimalJointProbability
+#check @balancedPlane_direct_mass_add_dualStream_le_commonScale_of_cellGradient
+#check @balancedPlane_alternating_nonzero_directPoincare
+
+#print axioms directDualOffsetProbability
+#print axioms directDualJointProbability
+#print axioms augmentedDirect_dualStream_le_commonScale
+#print axioms augmentedDirect_mass_add_dualStream_le_commonScale
+#print axioms balancedPlane_direct_mass_add_dualStream_le_commonScale
+#print axioms directPrimalNeZeroM
+#print axioms directPrimalNeZeroN
+#print axioms directPrimalOffsetProbability
+#print axioms directPrimalJointProbability
+#print axioms integral_augmentedTiledPotential_sq
+#print axioms directPrimalNeZeroM₂
+#print axioms directPrimalNeZeroN₂
+#print axioms directPrimalEdgeMeasurableSpace
+#print axioms directPrimalEdgeBorelSpace
+#print axioms directPrimalPairMeasurableSpace
+#print axioms directPrimalPairBorelSpace
+#print axioms directPrimalOffsetProbability₂
+#print axioms directPrimalJointProbability₂
+#print axioms augmentedDirichletGradient_sq_le
+#print axioms integrable_augmentedDirichletGradient_sq
+#print axioms integral_augmentedTiledPotential_sq_le_gradient
+#print axioms two_augmentedDirectPrimalEnergy_le_poincare_gradient
+#print axioms two_augmentedDirectPrimalEnergy_le_commonScale_of_cellGradient
+#print axioms augmentedDirect_mass_add_dualStream_le_commonScale_of_cellGradient
+#print axioms clientPrimalNeZeroM
+#print axioms clientPrimalNeZeroN
+#print axioms clientPrimalOffsetProbability
+#print axioms clientPrimalJointProbability
+#print axioms balancedPlane_direct_mass_add_dualStream_le_commonScale_of_cellGradient
+#print axioms balancedPlane_alternating_nonzero_directPoincare

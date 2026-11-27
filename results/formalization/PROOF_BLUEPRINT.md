@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,388 modules and 890 registered audits**, with only
+The current root passes **1,396 modules and 894 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -1030,6 +1030,29 @@ Then U4-to-second-moment and exact common-scale omitted-stream identities give
 The scalar obstruction shows this is not yet a small mass/current bound or a
 spectral response limit: the complete band forcing and cell/hEnergy response
 must still be estimated on one carrier.
+
+**Direct second moments, ordered blocks and exact forcing obstruction.** On
+the actual augmented bounded product carrier, the tiled zero-boundary potential
+has u2≤U.m²*g by the exact vertex-weight covariance conversion and horizontal
+Poincare estimate. Thus 2λu2+νg≤(2λU.m²+ν)g. This can replace the constant
+U4-only mass term in the direct dual budget only when the genuine cell-gradient
+bound g≤CG*s is supplied; the native N4/N2 budgets remain explicit. It is not
+an infinite-volume hEnergy or a changing-scale response.
+
+Changing old normalization to a′=ab₀ and b′=b/b₀ gives the exact identity
+d=2b′(a′+b′−2)−2(b′−1)². A probabilistic/contraction step therefore needs an
+upper bound on the new equator and a current-residual normalization. The
+nonconstant unequal-cutoff client verifies the statement's applicability, but
+does not supply those bounds; the equal-pressure arithmetic obstruction is not
+a physical weak-equator model.
+
+For deterministic r≤s, the canonical exponential clock now has a whole-path
+triple product law: coupled past, the entire truncated middle increment path,
+and fresh future. AE monotonicity handles natural subtraction; this is not an
+optional-stopping or actual choice-prefix theorem. Finally, for a constant
+covariant field every native band increment vanishes while the complete old-
+minimizer source can be 4c²(p₀²+p₁²). Any usable band bound must include the
+omitted full-height-minus-cutoff/datums, not merely the three native increments.
 
 Split omitted increments into stream intervals and error $t_n$:
 $$d(h-g)=d\bar h_{>R}+dt_n.$$

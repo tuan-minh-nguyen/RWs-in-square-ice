@@ -1,0 +1,53 @@
+import SquareIce
+import SquareIce.InfiniteVolume.BandForcingIncrementObstructionClient
+
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity
+open SquareIce.InfiniteVolume.StationaryModel
+open SquareIce.InfiniteVolume.StationaryCellTrial.ActualAxisResidual.CommonScale.ConstantStream
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.IncrementObstruction
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.IncrementObstruction.Client
+
+#check @incrementObstructionFactOneLeTwo
+#check @incrementObstructionFactOneLeFour
+#check @constantFaceField_increment_toLp_zero
+#check @constantFaceField_bandFaceL4_zero
+#check @constantFaceField_bandAxisL2_zero
+#check @constantStream_bandForcing_potentialDatum
+#check @constantStream_dirichletDifference_zero
+#check @constantStream_bandForcing_not_le_commonScale_increment_budget
+#check @constantFaceField_successor_not_le_commonScale_increment_budget
+#check @constantFaceField_unitPotential_bandForcing_eq_four
+#check @constantFaceField_successor_dirichletDifference_zero
+#check @constantStream_unitPotential_bandForcing_eq_four
+
+#print axioms incrementObstructionFactOneLeTwo
+#print axioms incrementObstructionFactOneLeFour
+#print axioms constantFaceField_increment_toLp_zero
+#print axioms constantFaceField_bandFaceL4_zero
+#print axioms constantFaceField_bandAxisL2_zero
+#print axioms constantStream_bandForcing_potentialDatum
+#print axioms constantStream_dirichletDifference_zero
+#print axioms constantStream_bandForcing_not_le_commonScale_increment_budget
+#print axioms constantFaceField_successor_not_le_commonScale_increment_budget
+#print axioms constantFaceField_unitPotential_bandForcing_eq_four
+#print axioms constantFaceField_successor_dirichletDifference_zero
+#print axioms constantStream_unitPotential_bandForcing_eq_four
+
+#check @finiteOrbit_constant_unit_obstruction
+#check @finiteOrbit_literalField_obstruction
+#print axioms finiteOrbit_constant_unit_obstruction
+#print axioms finiteOrbit_literalField_obstruction
+
+-- Reused root beneficiaries.
+#check @minimizer_sub_normalizedEnergy_le_band_forcing
+#print axioms minimizer_sub_normalizedEnergy_le_band_forcing
+#check @local_dirichletGradient_sub_sq_le_band_forcing
+#print axioms local_dirichletGradient_sub_sq_le_band_forcing
+#check @cumulativeAugmentedSuccessor_dirichletGradient_sub_sq_le_band_forcing
+#print axioms cumulativeAugmentedSuccessor_dirichletGradient_sub_sq_le_band_forcing
+#check @bandFaceL4
+#print axioms bandFaceL4
+#check @bandAxisL2
+#print axioms bandAxisL2
+#check @constantFaceField_cellData
+#print axioms constantFaceField_cellData

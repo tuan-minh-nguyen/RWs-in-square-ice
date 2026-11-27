@@ -9,17 +9,22 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,388 local modules** and **890
-registered audits**, reporting **22,828 permitted axiom groups** and **348
+The latest completed global gate checked **1,396 local modules** and **894
+registered audits**, reporting **22,935 permitted axiom groups** and **348
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1388_dependency_aware.log` and `verification/run-1388.log`. Build plus
-audit took 1158 seconds. The build was incremental
+`BUILD_1396_dependency_aware.log` and `verification/run-1396.log`. Build plus
+audit took 1262 seconds. The build was incremental
 and dependency-aware, not a from-empty rebuild. Proof checks do not establish
 source fidelity of retained statistical hypotheses.
 
 Latest proof/scope records:
 
+- `SMWZDO27Z_INTEGRATION.md`: bounded-carrier Poincare/direct dual
+  estimates, exact changing-normalization defect/current identities, ordered
+  three-block whole-path clock law and a constant-field complete-band-forcing
+  obstruction. None supplies hEnergy, changing-cutoff equator control, actual
+  band smallness, an arbitrary n-block/optional-stopping law or QIP.
 - `SMWZBYIP3_INTEGRATION.md`: countable disjoint-union independence,
   summable-limit void probability, raw/normalized fourfold mean-cell blocks,
   exact skew-band coercivity and a direct mass/omitted-stream dual budget.
@@ -172,6 +177,7 @@ principal target by itself.
 | `NativeAugmentedBoundedCellTrial/Response`, `RawCumulativePhysicalComparison`, `NativePhaseAugmentedN2DyadicBudget`, `WholeResidualStrongMarkov` | Literal bounded-cell covariance/measurability and integrated fourth-gradient bound; cumulative cross-band covariance and nonnegative diagonal excess; joint N2 plus phase N4 budgets at one cutoff; full post-straddle exponential future and strict-gap-prefix independence. No tiled hU4, response assumption, multi-interval independent increments or QIP conclusion. |
 | `NativeAugmentedBoundedTiledTrialU4`, `NativeAugmentedSuccessorResponse`, `RawCumulativeMeanCellCorrection`, `CanonicalFiniteUnionJointLaw` | Literal bounded tiled L4/hU4; arbitrary-tilt mixed-gradient integrability and successor Euler systems; bounded raw/normalized exact pressure/flux correction; independence and exact product laws on arbitrary finite disjoint clock unions. No infinite-cutoff link, matrix ordering, physical response or all-Borel PPP conclusion. |
 | `CanonicalCountableUnionJointLaw`, `RawCumulativeMeanCellDihedral`, `NativeSuccessorBandCoercivity`, `NativeAugmentedBoundedDirectDualBudget` | Independence of countable disjoint interval unions with exact void law; cumulative fourfold blocks; coercive gradient/residual estimates; direct mass and omitted-stream dual bound. No full HasIndepIncrements, small band forcing, matrix order or physical-response conclusion. |
+| `NativeAugmentedBoundedDirectPrimal`, `ChangingScaleDefect`, `CanonicalOrderedFutureBlockLaw`, `BandForcingIncrementObstruction` | Bounded Poincare and direct mass/dual bounds; old-normalization defect and current correction; whole-path past/middle/future law; exact nonzero source with zero increment budgets. Statistical hG/N4/N2, hfinite and unit-rate conditions remain explicit; no full hEnergy, changing-scale contraction, actual band forcing or QIP. |
 | `AESaturatedFairLocalStatistics`, `AESaturatedFairLocalMass`, `NativePhaseJointMultiplicityDictionary` | Normalized zero-boundary potential and massive-primal estimates, legacy-law-only exact dictionaries, full residual-current assembly and native cutoff-zero raw/normalized equivalence. `d≤1` remains an input; no positive-cutoff promotion or physical response is proved. |
 | `AESaturatedFairResidual`, `AESaturatedFairCelener` and `AESaturatedFairResidualSemantics` | Evaluated actual fair residual `ν∫z_i² ≤ sd/2`; matched finite-cell `celener` conditional on `d≤1`; exact seam/transverse identities `ν(R_i+S_i+T_i)=sd/2`. No positive-residual example, changing-scale asymptotic or QIP. |
 | `NativeMeanCellDuality` | Cell energy expansion and celdual give mean Young, `ab≥1`, nonnegative defect, positive inverse-flux coefficient and `sbar≥ν` under explicit four-orbit coarse integrability. Reflection/transposition scalarity proves the pp/qq normalization. Its empty-band client only tests the constant normalization. |
@@ -648,15 +654,20 @@ scope record is not a Lean proof of the input.
 
 The active next directions, which are not being claimed as completed, are:
 
-1. use the direct mass/dual estimates and literal minimizer equations to assemble
-   the actual bounded primal hEnergy/current comparison, preserving physical 2λ
-   and N4/N2 rather than treating a constant mixed budget as physical response;
-2. bound the complete band forcing through literal native current/operator data,
-   so coercive error and inversion do not retain an unexamined Sband≤ν²ε input;
-3. connect the increased clock-product/vocabulary to actual walk-prefix and
-   resolvent data, separately from optional choice histories, and derive
-   changing-cutoff defect response with explicit native current estimates. No
-   fourfold scalarity or constant U4 ratio by itself yields logarithmic response;
+1. assemble the actual massive primal hEnergy/residual-current dictionary on the
+   augmented carrier and identify or bound hG, preserving physical 2λ, ν, skew
+   currents and cell weights;
+2. control the complete band forcing through omitted full-height-minus-cutoff
+   and old-minimizer datum terms; the new constant-field obstruction rules out
+   using only the three native increments;
+3. estimate the actual changing-scale equator/current residuals used by the new
+   defect identity, or produce a literal-field weak-equator obstruction rather
+   than a scalar positivity-only counterexample;
+4. extend the ordered clock law to higher finite blocks and find the proper
+   actual clock-plus-choice/skeleton projection without mistaking strict gap
+   independence for spatial-walk history independence;
+5. resolve a remaining augmented-action/Mikhlin channel and the actual
+   plane/Gibbs/DCHLRR transport needed by E1, qip and thm:main.
 
 
 Subsequent high-value targets, in dependency order:

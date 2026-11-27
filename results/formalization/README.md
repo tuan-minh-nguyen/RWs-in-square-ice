@@ -159,25 +159,23 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,388 Lean files** and all
-**890 registered audits**, with **22,828 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,396 Lean files** and all
+**894 registered audits**, with **22,935 permitted axiom groups** and **348
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1388_dependency_aware.log` and
-`verification/run-1388.log`; build plus audit took 1158
+`Classical.choice` and `Quot.sound`. See `BUILD_1396_dependency_aware.log` and
+`verification/run-1396.log`; build plus audit took 1262
 seconds with identical frozen before/after input snapshots. This registry is
 incremental and dependency-aware, not a from-empty rebuild. Current proof
-scopes are in [SMWZBYIP3_INTEGRATION.md](SMWZBYIP3_INTEGRATION.md).
+scopes are in [SMWZDO27Z_INTEGRATION.md](SMWZDO27Z_INTEGRATION.md).
 
-Countable disjoint interval unions now have mutual independence and exact
-finite joint laws of literal union marginals, with a summable-length void
-probability and a genuine dyadic/shifted client. Bounded raw and normalized
-cumulative mean-cell matrices have reversal cancellation and genuine fourfold
-scalar blocks under reflection/transposition invariance, not inferred equal or
-small coefficients. Successor skew-band coercivity gives the actual minimizer
-gradient and residual estimates, and the direct dual budget couples the direct
-hU4 field to the native common-mass and omitted-stream bounds. These are
-finite-cutoff/bounded results. The full massive hEnergy/current comparison,
-changing-cutoff defect decay, physical response and QIP are still open.
+The direct bounded-carrier second moment now satisfies U.m² times the genuine
+zero-boundary cell-gradient Poincare estimate, with explicit cell-gradient and
+native N4/N2 premises retained. A changing-normalization identity keeps both
+the balanced residual and current-square correction, without asserting actual
+contraction. The canonical clock has an ordered whole-path three-block law,
+and a constant-field example precisely rules out controlling complete band
+forcing by increment-only amplitudes. Full hEnergy/current response,
+changing-cutoff equator control, actual band smallness and QIP remain open.
 
 
 Four further reviewed packages supply the exact four-state zero-winding
