@@ -159,27 +159,26 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,354 Lean files** and all
-**874 registered audits**, with **22,411 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,363 Lean files** and all
+**878 registered audits**, with **22,555 permitted axiom groups** and **348
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1354_dependency_aware.log` and
-`verification/run-1354.log`; build plus audit completed in 1195
+`Classical.choice` and `Quot.sound`. See `BUILD_1363_dependency_aware.log` and
+`verification/run-1363.log`; build plus audit completed in 1157
 seconds with identical frozen before/after input snapshots. This registry is
 incremental and dependency-aware, not a from-empty rebuild. Current proof
-scopes are in [SMWZ4O153_INTEGRATION.md](SMWZ4O153_INTEGRATION.md).
+scopes are in [SMWZ6BCUU_INTEGRATION.md](SMWZ6BCUU_INTEGRATION.md).
 
-The integrated phase-joint packages prove the exact zero-boundary Poincare
-bound, potential/massive-primal common-scale control and the massive-primal
-error `|M-(s-ν)| ≤ 2*lambda*N²*G+s*sqrt d`. Exact identities with the older
-`tiledPotentialValue`, `twoJointMassiveEnergy` and `celmass2Primal` are retained
-only on the legacy `jointLaw`. A separate native dictionary identifies raw
-marked summands with multiplicity times their normalized summands, proves that
-cutoff-zero dyadic components are singletons, and thereby gives an exact
-phase-joint/native cumulative-zero field, potential and energy dictionary. A
-nonzero actual-orbit client and a four-mark raw/normalized obstruction are
-included. The numerical `d≤1` condition, positive-cutoff multiplicity problem,
-successor-corrector comparison, correct bounded-covariant response carrier,
-full-plane law and all changing-scale/QIP conclusions remain open.
+Raw physical component amplitudes are now exactly identified as marked
+multiplicity times one-copy amplitudes, giving explicit moment excesses and a
+non-singleton positive-level client. A genuine bounded cumulative field on the
+independent checkerboard-phase product carrier supports all three native path
+dictionaries and literal omitted-increment `L²` tails. A finite-range response
+assembly and its exact universal-replacement obstruction are available. The
+successor-cutoff package subtracts the two actual minimizer equations and
+retains all operator/mass and mixed-energy terms. E3, plane-limit/radius/
+crossing data, canonical cumulative `celiso`, direct bounded phase-cell
+response, and scale-dependent defect bounds remain open or explicitly
+conditional. These are not proofs of E1, QIP, MainMomentStatement or thm:main.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

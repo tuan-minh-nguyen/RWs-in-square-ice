@@ -1,0 +1,76 @@
+/-
+Copyright (c) 2026 Square Ice formalisation contributors.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
+Copyright (c) 2026 Square Ice formalisation contributors.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import SquareIce
+import SquareIce.InfiniteVolume.NativePhaseAugmentedBoundedBridgeClient
+
+/- Full-root compatibility and axiom audit for every explicit new declaration. -/
+
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.Client
+
+#check @ae_prod_of_forall_right
+#check @AugmentedBoundedCovariantFaceField
+#check @toAugmentedBoundedCovariantFaceField
+#check @toAugmentedBoundedCovariantFaceField_apply
+#check @AugmentedCumulativeCutoffDictionary
+#check @PhaseCumulativeCutoffDictionary.toAugmented
+#check @cumulativeAugmentedFaceField
+#check @cumulativeAugmentedFaceField_apply
+#check @cumulativeAugmentedFaceField_covariant
+#check @nativeAugmentedCumulativeCutoffDictionary
+#check @nativeAugmentedCumulativeCutoffDictionary_all_three
+#check @augmentedOmittedIncrement
+#check @augmentedOmittedIncrement_toAugmented
+#check @nativePhaseResidual_eq_augmentedOmittedIncrement
+#check @augmentedOmittedIncrementLp
+#check @coeFn_augmentedOmittedIncrementLp
+#check @augmentedOmittedIncrementLp_eq_nativePhaseComplexTail
+#check @augmentedOmittedNegYLp
+#check @augmentedOmittedNegXLp
+#check @augmentedOmittedNegDiagonalLp
+#check @augmentedOmittedNegYLp_eq_native
+#check @augmentedOmittedNegXLp_eq_native
+#check @augmentedOmittedNegDiagonalLp_eq_native
+#check @balancedPlaneNativeAugmentedField
+#check @balancedPlaneNativeAugmentedDictionary
+#check @balancedPlaneNativeAugmentedField_covariant
+#check @balancedPlaneNativeAugmentedDictionary_all_three
+#check @balancedPlane_augmentedOmittedNegX_identity
+#check @balancedPlane_augmentedOmitted_eq_native
+
+#print axioms ae_prod_of_forall_right
+#print axioms AugmentedBoundedCovariantFaceField
+#print axioms toAugmentedBoundedCovariantFaceField
+#print axioms toAugmentedBoundedCovariantFaceField_apply
+#print axioms AugmentedCumulativeCutoffDictionary
+#print axioms PhaseCumulativeCutoffDictionary.toAugmented
+#print axioms cumulativeAugmentedFaceField
+#print axioms cumulativeAugmentedFaceField_apply
+#print axioms cumulativeAugmentedFaceField_covariant
+#print axioms nativeAugmentedCumulativeCutoffDictionary
+#print axioms nativeAugmentedCumulativeCutoffDictionary_all_three
+#print axioms augmentedOmittedIncrement
+#print axioms augmentedOmittedIncrement_toAugmented
+#print axioms nativePhaseResidual_eq_augmentedOmittedIncrement
+#print axioms augmentedOmittedIncrementLp
+#print axioms coeFn_augmentedOmittedIncrementLp
+#print axioms augmentedOmittedIncrementLp_eq_nativePhaseComplexTail
+#print axioms augmentedOmittedNegYLp
+#print axioms augmentedOmittedNegXLp
+#print axioms augmentedOmittedNegDiagonalLp
+#print axioms augmentedOmittedNegYLp_eq_native
+#print axioms augmentedOmittedNegXLp_eq_native
+#print axioms augmentedOmittedNegDiagonalLp_eq_native
+#print axioms balancedPlaneNativeAugmentedField
+#print axioms balancedPlaneNativeAugmentedDictionary
+#print axioms balancedPlaneNativeAugmentedField_covariant
+#print axioms balancedPlaneNativeAugmentedDictionary_all_three
+#print axioms balancedPlane_augmentedOmittedNegX_identity
+#print axioms balancedPlane_augmentedOmitted_eq_native

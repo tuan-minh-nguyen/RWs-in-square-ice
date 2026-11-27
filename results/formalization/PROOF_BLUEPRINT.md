@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,354 modules and 874 registered audits**, with only
+The current root passes **1,363 modules and 878 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -948,6 +948,25 @@ raw/4 and raw != normalized, retaining the exact obstruction outside level zero.
 The next missing analytic steps are the positive-cutoff normalization/response
 dictionary, successor-corrector interface, correct bounded-covariant phase
 carrier and scale-dependent defect estimates, not another fixed-cell alias.
+
+**Raw multiplicity, joint carrier and successor correctors.** The current
+raw physical-component comparison gives the exact $\sum_C(m_C^2-1)A_C(x)A_C(y)$
+excess and transports it through the explicitly assumed E3 sign law to the
+original and phase fields; four coherent marks give a positive-level strict
+counterexample. The next proof must retain these multiplicities while treating
+all cross-band terms, not substitute one-copy normalization gratuitously.
+The joint carrier constructs the canonical bounded cumulative field on
+`Environment × Phase`, with all three native path identities one-product-law
+a.e. and literal `L²` omitted increments. Its native-budget response assembly
+remains restricted to genuine finite-range dictionaries and keeps the tail
+budgets, `celiso`, `d <= 1` and radius conditions explicit. A formal
+counterexample rules out only a universal value-preserving finite-range
+substitution, not a direct augmented operator.
+The successor corrector is built by subtracting the actual Euler equations,
+and its massive-primal difference preserves all mixed moments. This is the
+equipment needed for the bounded phase-cell/response and cutoff-comparison
+steps, not a verification of those steps. No logarithmic response or QIP is
+inferred.
 
 Split omitted increments into stream intervals and error $t_n$:
 $$d(h-g)=d\bar h_{>R}+dt_n.$$
