@@ -1,956 +1,588 @@
-# Detailed remaining formalisation obligations
+# Remaining formalisation obligations
 
-## Purpose and trust boundary
+## Status and trust boundary
 
-This is a work-order list for the *native* proof effort. It is deliberately
-more detailed than the historical dependency ledger, but it is **not a proof**
-and does not assign a completion percentage. The coordinated conditional goal
-is the literal `qip`, with the cited external statements used only through
-checked hypotheses; the ordinary `MainMomentStatement` is a separately required
-moment target. `NguyenQ` arguments used by the paper are native obligations,
-not external black-box assumptions.
+This file lists the mathematics still needed for the attached square-ice
+paper. It is a work order, not a proof or an estimate of completion. The exact
+targets are the literal `qip`, full O1, `MainMomentStatement` and `thm:main`;
+all remain unproved. A closed Ultramath board, a compiling conditional module
+or a registered axiom audit is evidence only for the declarations and explicit
+hypotheses in that module, never for the main paper.
 
-Current verified scope: **1,241 local modules / 820 registered audits / 1,170
-aggregate imports / 2,087 frozen root inputs**. The complete combined scan uses
-only `propext`, `Classical.choice` and `Quot.sound`. The completed
-cache-assisted registry is `BUILD_1241_dependency_aware.log` plus
-`verification/run-1241.log`, with exact metrics in
-`verification/qip-bounded-covariant-1241-pass.json`. This does not prove either
-principal target or complete O1. Accepted fragments and a solved wave board
-must never be counted as proof of the full paper.
+The latest completed global gate checked **1,266 local modules** and **832
+registered audits**, reporting **21,508 permitted axiom groups** and **341
+axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
+occur in the audited declarations. Logs are
+`BUILD_1266_dependency_aware.log` and `verification/run-1266.log`. The build
+was incremental and dependency-aware, not a from-empty rebuild. These checks
+do not prove source fidelity of any hypothesis retained in a theorem.
 
-After the earlier 1,056-module checkpoint, six initial O1 directions and four
-follow-up directions were independently replayed, accepted and integrated:
-20 new modules, 10 independent root audits and 156 public declarations. All
-ten are board acceptances at their bounded mathematical scopes, not promotions
-of abandoned/incomplete clients. Exact composition and exclusions from earlier
-stages are in `verification/o1-followup-pass.json` and `DEPENDENCIES.md`.
+Latest proof/scope records:
 
-Read this file together with:
+- `SMWYAACAG_INTEGRATION.md`: joint coherent-sign transport, phase cutoff
+  dictionary, scalar hN4, square-cell hU4 and the scalar-promotion obstruction;
+- `SMWYBBVKF_INTEGRATION.md`: finite flips, phase N2, mean-cell duality and
+  conditional diagonal convergence;
+- `SMWYCO4JC_PHASE_INTEGRATION.md`: projected joint-natural compensation,
+  restricted flat-sector limiting flips, nested parent geometry and phase L4;
+- `QIP_STRATEGY.md`: current critical path and distinctions between stages;
+- `DEPENDENCIES.md`: chronological provenance record;
+- `QIP_CONDITIONAL_TARGET.md` and `QIP_EXTERNAL_REMAINING.md`: retained
+  conditional programme and the status of cited mathematical inputs.
 
-- `WAVE99.md`, the latest seven accepted bounded directions and one separate
-  coordinator-reviewed late cumulative-field artifact; its exact counterexample,
-  statistical and model-specific boundaries do not promote any principal target;
-- `WAVE95.md`, six accepted bounded directions and two independently reviewed
-  late artifacts, including conditional time-to-Laplace moment assembly,
-  positive-count mixed cancellation, weighted vertex reflection and the finite
-  maximal-winding obstruction. The zero-arrival case, energy seams, joint
-  visibility, physical scale/UI, nonlocal density and all main targets remain open;
-- `DEPENDENCIES.md`, the chronological proof/fidelity ledger;
-- `QIP_CONDITIONAL_TARGET.md`, the exact conditional campaign scope;
-- `QIP_EXTERNAL_REMAINING.md`, the status of the cited inputs;
-- `WAVE94.md`, six accepted bounded native mechanisms and two independently
-  reviewed late artifacts, including complete projected-current cancellation
-  and the mixed Hermitian occupation dictionary; abandoned B/C are not
-  retroactively counted as board acceptances;
-- `WAVE93.md`, six accepted native physical/interface mechanisms and two
-  independently reviewed late artifacts; D and E are not retroactively counted
-  as accepted directions;
-- `WAVE92.md`, seven accepted native mechanisms and one independently reviewed
-  and packaging-repaired late projected-residue artifact; the abandoned A
-  direction is not counted as an eighth acceptance;
-- `WAVE91.md`, six accepted native mechanisms and two independently reviewed
-  late artifacts on positive-endpoint limits and summed planar suprema; the two
-  abandoned directions are not retroactively counted as accepted;
-- `WAVE90.md`, seven accepted native mechanisms and one separately reviewed
-  optional-sampling late artifact, with precise bounded scopes and the source
-  normalization warning retained;
-- `WAVE89.md`, six accepted native mechanisms and two coordinator-reviewed
-  late artifacts; the joint-natural compensated square is still defect-filled,
-  and the two late finite coupling/fold mechanisms do not complete the full model;
-- `WAVE88.md`, six accepted native mechanisms and two separately reviewed late
-  artifacts, with exact conditional, finite and obstruction scopes; the two
-  abandoned directions are not counted as accepted;
-- `WAVE87.md`, seven accepted native mechanisms and one separately reviewed
-  continuous-occupation artifact, with exact conditional and bounded scopes,
-  following `WAVE86.md` and its seven accepted mechanisms and abandoned
-  direction;
-- `PUBLIC_REUSE_PLAYBOOK.md`, source-level mechanism surveys. That document is
-  a *review map*, not a list of missing assumptions to add.
+Use the declarations in the current source, not historical descriptions of
+work in progress, when selecting a target.
 
-### Status labels used below
+### Labels
 
-* **Done here:** already Lean-proved in the current root, but only with its
-  exact hypotheses and object. It need not mean a paper theorem is proved.
-* **Partial:** there are meaningful checked results, with explicit remaining
-  assumptions or model translations unproved.
-* **Open native:** required square-ice/paper-specific mathematics, including
-  all physical normalization and probability arguments.
-* **Cited input:** a named external theorem which may be used as a hypothesis
-  after its original source statement and application conditions are checked.
-  A desired conclusion, physical response gate or normalized bracket must
-  never be relabelled as a cited input.
-* **Planned interface:** a proposed useful Lean declaration. Its surrounding
-  names may change; its mathematical meaning must not be weakened to make it
-  compile.
+- **Available:** a Lean declaration exists, with exactly the object and
+  hypotheses described. It is not automatically a proof of the corresponding
+  manuscript result.
+- **Partial:** a meaningful checked mechanism exists, but its intended
+  physical instantiation or later argument remains open.
+- **Open native:** paper-specific mathematics still required; it must not be
+  inserted as an informal axiom merely to finish the formalisation.
+- **Cited input:** a named published theorem whose literal hypotheses and
+  application to this model must be checked. Being named in the manuscript
+  does not itself provide a construction of that theorem in Lean.
+- **Planned interface:** a proposed declaration name, not yet an existing
+  theorem. Its mathematical content may not be weakened for convenience.
 
-## 1. What is already available and must not be redone
+## 1. Current reuse map: what not to prove again
 
-The following are closed local obligations, **not** the missing targets.
-Reusing them avoids the recurring error of re-proving them under a new name.
+The following distinctions are especially important for selecting new work.
+Every item remains bounded by its stated premises and does not solve the
+principal target by itself.
 
-| Native mechanism now available | Exact boundary to retain |
+### E1, physical components, signs and parent/external geometry
+
+| Available now | Scope that must not be overstated |
 |---|---|
-| Actual ice/height/translation dictionaries, torus walks, full-plane quenched skeleton, stationary models and annealed mixtures | A weak torus-cluster measure or a supplied `StationaryModel` is not automatically the intended Gibbs law. Keep zero-winding versus balanced conditioning distinct. |
-| Canonical finite prefix and independent clock increments, exponential restart and independent-count product laws | These support the rate-two clock. They do **not** prove independence of spatial/corrector increments, restart at a spatial stopping time, or changing-field independence. |
-| Actual continuous corrected process and joint natural-filtration martingales, completed/unfinished decompositions, two-time tower and stopped moments | This is not yet a normalized predictable-bracket construction or a bracket convergence result. |
-| Continuous natural-time grid Doob covariation and normalized grid objects | Finite grids only. Conditional `condExp` representatives fix one time/grid at a time and do not provide a continuous-time modification. |
-| `ContinuousNaturalGridHermitianPositivity` | Every complex test vector gives an AE accumulated conditional squared norm, real/nonnegative. This supplies random PSD/polarization input, not a mesh limit or a canonical common representative. |
-| `ScaledSquareIceArrivalMeasurability` | The literal `scaledSquareIcePath` is strongly measurable in the native bounded-horizon `J₁` space, for all horizons, accelerations, spatial scales and starts, including terminal arrivals and fallback clocks. This closes the old `hpath` premise; it proves no tightness or `hquenched`. |
-| Finite-knot `J₁` approximants and finite-arrival dictionaries with exact endpoint control | These are input constructions for measurability/topology, not automatically convergence of the older uniform-grid step approximants or compactness of laws. |
-| `WhittContinuousBracketJump`, `WhittCorrectedBrownianApplication` and coordinate jump bounds | Whitt 2.1(ii) has a literal application interface. A supplied continuous `B` discharges the bracket-jump premise, but `B` itself, its predictability, covariation compensation and convergence are still needed. |
-| Finite-cell primal/free duality, Caccioppoli/Poincare/cutoff/source absorption, positive-mass and polarized derivatives | These prove valid finite-dimensional variational facts. They do not supply changing-cell asymptotics, minimizer differentiability, isotropy, focal-slit smallness or physical response. |
-| `CellJoinedShiftedMomentVertexRecursion` | Exact endpoint-to-vertex reindexing yields `L_n ≤ 8 M_{2(n-1)}` and a defect-preserving successor field estimate. `JoinedZeroBoundary`, the signed source identity and bounded bond field remain hypotheses. |
-| `FiniteCellNormalizedFluxRateDerivative` | For a nonzero datum and fixed cell/stream, coarse-energy positivity and the exact reciprocal-rate derivative are proved. Zero-stream normalization is not a nonzero-stream logarithmic result. |
-| `FiniteGridMeshUniformStoppedIncrement` | A specified finite-grid spatial hitting time has exact clock energy `(2δ)^2 + 2δ`; a full stopped increment has a second-moment bound uniformly for bounded observables, with no grid-cardinality factor. This is not a supremum over all stopping times or an Aldous theorem. |
-| `RaySpinkaAdaptiveOriginalFullOutput` | The finite original-diamond full first-height law has an exact independent uniform product formulation, including all fallback duplicates. It is not global nested Ray--Spinka mixing or coordinate independence. |
-| `SingularSheetRawConvolution` and norm-closure/raw action bridge | Every raw `L²` vector has an absolutely convergent untruncated pointwise two-index reciprocal-sheet convolution formula. This closes the pointwise raw representation gap, not raw-to-phase norm approximation, general Mikhlin or CCW. |
-| `FiniteGridLenglartStoppedIncrement` | A true discrete stopped-window Lenglart inequality for ordered bounded ℕ stopping times, with process and normalized-grid corollaries. This is not continuous-time Aldous/tightness or a bracket limit. |
-| `ContinuousCorrectedStoppedFourth` | A common integrable terminal Poisson/corrector/drift majorant, explicit stopped fourth-moment bound and fourth/square UI indexed exactly by bounded countable-range natural stopping times. No arbitrary real stopping times, all-time UI or class-DL conclusion is claimed. |
-| `RawWalkFirstExit` | Exact finite/top exit fibres, strict prior insideness and unit overshoot into an enlarged ball, with measurable realized-count bounded events. No finite-hitting probability or Brownian comparison is proved. |
-| `RaySpinkaOriginalSampledHeightMarginal` | The literal full stitched height is the second sampled height everywhere; the output and adaptive-splice first-height PMF are the unchanged sampled pushforward. No joint-product or nested/infinite-volume law follows. |
-| `SingularReciprocalAllWeak11` | On integer/counting L¹, the raw reciprocal series is exactly the radius-1/2 CZ value and has the same literal weak-(1,1) bound on the whole MemLp domain. This does not supply strong L¹→L¹, phase transference or a singular-sawtooth norm limit. |
-| `SixVertexWindingDictionary` | On every even nonzero torus, literal unit-weight vertical half-filling counts horizontal zero winding, via the real ice/row/Fin dictionary; balanced cardinality follows separately by transposition. This is not both-winding or a limiting Gibbs law. |
-| `RegularFejerRawApproximation` and `FejerCircle` | Smooth one-period kernels have explicit finite Fejér means, exact zero mode, true second-derivative error and a complete nonzero-frequency ℓ¹ error limit. It remains one-dimensional and does not apply to the discontinuous sawtooth or TwoIndex phase closure. |
-| `FiniteGridStoppedWindowUnion` | Finite ordered stopping families have a simultaneous bound with explicit grid-value double sum and family-cardinality factor. It is not mesh-uniform Aldous or a common-bracket theorem. |
-| `CorrectedNaturalDyadicCeiling` | Bounded corrected-natural optional times have actual ceiling approximants in the countable-stopping family at common horizon T+1. No stopped-path/moment limit or class DL follows. |
-| `ContinuousCorrectedFiniteFamilyFourth` | A finite deterministic family's maximum has fourth moment at most the exact common terminal budget, without a set-cardinality factor. No continuum-refinement or path-tightness theorem is asserted. |
-| `ContinuousNaturalGridHermitianOffDiagonal` | Actual covariances satisfy conjugate swap, AE diagonal reality/nonnegativity and normSq at most twice the diagonal product, even at zero inverse-square scale. This is not a bracket/covariance limit. |
-| `RawWalkFirstExitArrival` | At a good canonical clock and supplied finite exit, the exit index is n+1 and actual path at arrival n reaches a with unit overshoot; its event is the first realized exit. No optional-time or escape probability is proved. |
-| `RegularFejerOperatorApproximation` | Smooth axis-embedding preserves l¹ exactly and gives explicit raw and phase operator-norm limits for the same summable model. The singular/nonsummable or full two-dimensional target is not treated. |
-| `SingularReciprocalStrongL1Obstruction` | A unit mass at 0 has reciprocal output outside counting L¹. Weak-(1,1) still holds separately; this gives no phase/interpolation theorem. |
-| `SixVertexHorizontalZeroWindingLaw` | Normalized horizontal conditioning has exact inclusion and Z6Vn-normalized event probabilities, with balanced/both-zero conditioning explicit. No Gibbs/torus limit or sign law follows. |
-| `CorrectedNaturalArbitraryStoppedFourth` | Every pointwise bounded corrected-natural optional time has AE measurable stopped values, the exact T-budget fourth moment and fixed-horizon fourth/square UI indexed by all such times. T+1 dominates only ceiling-moment limits. No optional-sigma identity, class DL or tightness is asserted. |
-| `ContinuousCorrectedNaturalArbitraryOptionalSampling` and `ArbitraryOptionalSamplingClient` (late coordinator artifact) | Strong progressivity of the genuine corrected process yields bounded one-time and ordered-pair conditional-expectation identities on the raw natural filtration, without range countability. This is separate from moment budgets and does not itself supply a covariation bracket. |
-| `ContinuousCorrectedNaturalStoppedMartingale` and client | Every arbitrary corrected-natural stopping time, including unbounded/top values, gives a stopped-process martingale on the original corrected natural filtration at deterministic observation times, with fixed-horizon zero expectation. Not value-at-infinity sampling, a hitting-time construction, class DL, a product compensator or tightness. |
-| `PhysicalOccupationConditionalDefect` and client (late Wave 85 artifact) | Completed-arrival square minus holding defects is a real-time martingale, AE equal to square minus occupation minus remaining-current occupation/unfinished self-cross residue. Occupied square has the exact conditional compensation defect on first-arrival pasts. It does not construct a corrected-natural predictable bracket or prove the defect negligible. |
-| `PhysicalNaturalPrefixOccupation` and client | The literal physical occupation has an exact strict clock/choice-prefix representative on good strata and global pre-stopping measurability. This does not descend to the corrected natural path past and therefore does not prove natural strong predictability. |
-| `RawWalkFirstExitRealTime` and client | The realized-clock raw exit has exact zero/successor/top/fallback fibres and is optional for the explicit joint clock/choice pre-stopping filtration. It is not a corrected-natural stopping time or a finite-hitting/escape theorem. |
-| `CellJoinedBoundaryResidualNormalization` | Left-row normalization and shifted moments are exact; a nonconstant boundary-compatible source example shows deleting the residual would assert 8196≤4600. This is not residual control or completed Moser iteration. |
-| `ChangingFieldMaximalJumpBudget` and client | Actual annealed expected maximal normalized squared jumps are integrable and Cauchy--Schwarz controlled, with conditional p-series/Basel tails preserving changing fields and physical normalization. Sharp statistics remain hypotheses and no quenched/tightness result follows. |
-| `SixVertexBothWindingNormalizedBridge` and client | Horizontal-to-both-zero-winding conditioning has an exact literal Z6Vn density and nonconstant two-torus expectation 4/3. It remains a finite uniform-sector result, not a Gibbs limit. |
-| `DyadicMassiveResponseScaledWindow` | Shifted mass-squared response/trace tails and arbitrary windows have explicit bounds. No monotonicity, response asymptotic or small-mass logarithmic gate follows. |
-| `ContinuousCorrectedNaturalStoppedClassDL` and client | For arbitrary outer corrected-natural τ, values at every random optional σ≤T form a genuine complex UI family at exponent 1 and have the exact T fourth budget. Bounded-horizon class DL only; no all-time UI, sampling at an unbounded value or tightness. |
-| `CorrectedNaturalRawExitVisibility` and client | Under an explicit zero-corrector/constant-drift path reconstruction, raw displacement and bounded exit events are visible in the literal joint corrected natural filtration, making the real-time exit and caps stopping times. Nonzero-corrector visibility and joint stopped-martingale dynamics are not supplied. |
-| `CorrectedNaturalOccupationAdaptation` and client | Exact prefix reconstruction gives a natural-adapted occupation version and AE equality. Exact adaptation of the literal occupation additionally requires every quenched-null set to belong to the natural sigma algebra. Reconstruction and null completion are still dischargeable work, not proved square-ice facts. |
-| `ChangingFieldQuenchedMaximalJump` and client | Two-stage Tonelli turns annealed maximal-jump summability into one common AE environment/path event for all shifted quenched tails and unshifted vanishing. Cell-moment inputs remain hypotheses; no tightness or all-time control follows. |
-| `CellJoinedBoundaryResidualShiftControl` | Exact S(2q)−b^(2q)−D(q)=2b^q(S(q)−b^q) controls but never deletes the residual. Coefficient 128 and every baseline/energy term survive. The nonconstant example has gap 62, not residual smallness or iteration. |
-| `SixVertexBothWindingTwoPointCovariance` and client | The six-state cylinder expectation yields explicitly centred covariances 1/3 and 2/3, transported through the actual Z6Vn/horizontal weight. These are finite nonconstant two-torus results, not asymptotic Gibbs covariances. |
-| `MassiveResponseEndpointWindow` | The nonmonotone Schur sandwich gives an endpoint-max response increment bound and arbitrary-mass coercive source/trace windows. This is a sharper finite-mass remainder, not a logarithmic response limit. |
-| `MassiveResponseLowerContinuity` | Arbitrary-mass coercivity gives lower-mass Iic/Iio continuity at each fixed positive endpoint for source and anisotropic trace. No zero-mass limit or small-mass log asymptotic follows. |
-| `ChangingFieldRealPathMaxJump` and client | The literal Whitt strict-left maximum jump of the accelerated corrected coordinate is exactly the square root of the finite arrival maximum. Quenched annealed summability gives common-event shifted jump tails and vanishing on the common event, without tightness. |
-| `PhysicalCurrentResidueIntegratedControl` and client | Positive-time integral absolute control of the full remaining-current occupation plus unfinished self/cross residue, with exact half outgoing density, L² self and Cauchy–Schwarz terms. Not conditional negligibility or an O-alone compensator. |
-| `CellJoinedBoundaryResidualTranslationObstruction` and client | Source-invariant common translation leaves the gradient and bound fixed but increases the residual-majorant gap by 8*area*b*c, so no source-dependent uniform cap exists. This comparison gap is not the physical residual itself. |
-| `SingularSheetRawPhaseDictionary` and client | Sharp finite cutoffs are exact augmented-translation sums. At cutoff one the sector norms match and the raw singleton gives a fixed lower bound sqrt2. No untruncated norm approximation or higher-cutoff compatibility follows. |
-| `CorrectedNaturalJointRawExitStopped` and client | The actual vector is progressive and has arbitrary bounded sampling/stopped martingale/joint optional class DL on the raw joint natural filtration. Its fourth-moment constant is exactly four from the Euclidean sum. Raw exits retain zero-corrector/constant drift reconstruction. |
-| `SixVertexBothWindingConditionalReversal` and client | Fixed-east conditional cylinders have mass 1/2, exact full reversal and conditional covariance 4/9 about conditional means. Horizontal Z6Vn weights and finite vertices are retained; no torus limit follows. |
-| `CorrectedNaturalContinuousOccupation` and client, `TauCetiUniformLimit` (late independently reviewed artifact) | Given explicit prefix reconstruction, supergeometric dilation gives exact summable UniformLimit errors. The selection is strongly adapted and AE continuous, AE identifies the literal occupation at all times, and is a uniform limit of genuine approximants. Not unconditional reconstruction, strong predictability or covariation. |
-| `CorrectedNaturalPredictableOccupation` and client | Given explicit prefix reconstruction, strict-left sampling selects a strongly predictable occupation version on the literal raw filtration with one all-time AE identification and every fixed-time version. No model reconstruction, literal unreconstructed predictability or covariation conclusion. TauCeti PR31917 is used by native re-elaboration, not a foreign OLean. |
-| `CorrectedNaturalContinuousOccupationVariation` and client | The conditional continuous occupation version has common-event initial vanishing, monotonicity, local finite variation, exact interval variation and energy-cap increments, preserving fixed-time and uniform-approximation clauses. No unconditional literal regularity or product compensation follows. |
-| `SixVertexBothWindingIteratedConditioning` and client | Arbitrary three-height observables decompose into actual east ±1 fibre integrals and mass-weighted conditional expectations, including globally centred and literal horizontal-Z6Vn forms. A nonlinear client has value 2. No product law, asymptotic covariance or torus-limit result. |
-| `CellJoinedBoundaryResidualRowVariance` and client | The actual exponent-one left defect is squared mean excess plus nonnegative row variance. Positive translation gives exact quadratic residual growth with unchanged source/bound; both actual normalized and full residual are unbounded over that family. Not smallness of the separate physical changing-cell residual or Moser iteration. |
-| `MassiveResponsePartitionVariation` and audit client | Arbitrary positive nonincreasing mass partitions yield finite/infinite lower-mass-square weighted source and trace variation bounds, without a dyadic ratio restriction. No monotonicity, small-mass limit or logarithmic asymptotic follows. |
-| `ChangingFieldWhittJumpCondition` and client | Integer-horizon annealed summability gives the literal Whitt process-jump condition and one common AE all-positive-real-horizon path-tail event. The strict-left squared real-path formulation is exactly equivalent. This is no tightness/FCLT/bracket conclusion and retains genuine jumps. |
-| `PhysicalOccupationFittedIncrement` and client (late coordinator-reviewed artifact) | A stratified test-set restriction yields the exact joint-natural fitted conditional increment of any strongly adapted fixed-time occupation version. The full current/unfinished defect still occurs at both endpoints, including initial U_0-|M_1|^2. Not an O-alone compensator or negligible-defect theorem; the abandoned direction is not counted as accepted. |
-| `SingularSheetRawPhaseCutoffTwo` and client (late coordinator-reviewed artifact) | Exact cutoff-two translations and even/odd L±S dictionaries give norm-square difference 4 Re<L,S>. The period-six physical client has norm squares 6 and 2/3, refuting universal cutoff-one compatibility at cutoff two. This finite counterexample is not untruncated approximation or general transference. |
-| `ContinuousCorrectedCountablePathMaxFourth` | The refined real iSup equals the actual corrected-path maximum over every t≤T and has the same terminal fourth budget with no cardinal factor, including T=0. No all-time maximum or tightness follows. |
-| `NaturalPhysicalOccupationCandidate` | The actual diagonal physical occupation has exact continuous monotone local variation and energy-cap increment bounds; realPathMaxJump=0 on every fibre. It does not prove strong predictability or the product-minus-occupation martingale property. |
-| `CellJoinedBoundaryResidualRecursion` | Common nonzero boundary defects have left-anchor and successor recurrences retaining the 128 coefficient and 2A boundary residual. Residual smallness, physical minimizing pairs and full Moser/statistical iteration remain open. |
-| `DyadicMassiveResponseTotalVariation` | Bounded-ratio absolute Schur remainder yields m²-weighted summable response increments with tsum≤4‖V‖² and exact trace increment budget 8. It does not give unweighted summability, monotonicity, response limit or the log response gate. |
-| `TiledCorrectorQjumpQuantitativeBudget` | With the explicit radius/cell-moment hypotheses, typical annealed fourth-jump errors have per-index majorants and shifted Basel-tail budgets, preserving the actual changing-field 2^n normalization. Those statistics and the quenched/physical step remain input work. |
-| `RawWalkFirstExitStopping` | The raw exit is a genuine stopping time for the lattice-position filtration and for completed-choice finite-prefix filtration. This is not yet a real-time corrected-natural optional-time statement. |
-| Exact torus/full-plane Green--Kubo identities and deterministic Tauberian assembly | Their scopes must be checked at the chosen model. They do not supply the small-mass physical response or cell statistics. |
+| `NativeJointComponentDLR` | Finite flip-word transport proves the coherent E3 observable law from all per-seed native `MeasurePreserving` flip hypotheses on one model, including duplicate marked components. It does not construct that flip family or independence of geometry. |
+| `FiniteComponentFlipDLR` | Whole-period flat-family flips preserve their conditional finite law. A single native `boundedComponentFlip` is **not** measure-preserving on any nonzero even zero-winding torus lift. The proof uses heights -1 and 1 at period translates; this is not a counterexample to a limiting full-plane law. |
+| `NativeFlatFamilyLimitFlip` | On a real zero-winding weak cluster, native flip preserves the restriction of the law to a full flat-family sector. The proof uses local continuity and residue-unique finite windows. Normalization additionally needs positive sector mass. Arbitrary non-flat families, all-seed hflip and intended E1 remain open. |
+| `BalancedDiagonalUniformity` | One rectangular-size-independent conditional slice floor gives `1-(1-ε)^(2*(k+1)) ≤ evenTorusVerticalPeriodProbability k`, hence the full even-square limit with a separately supplied raw rectangular limit. Columnwise floors give only an accelerated diagonal. No uniform slice family or raw rectangular limit is constructed. |
+| `NestedParentExternalBoundary` | The NestedTent radius-4/6 source-simple circuits have strictly nested genuine Jordan interiors, total order, actual signs +1/-1 and correctly oriented finite potentials. This is one deterministic family, not general parent/external-boundary generation or a full-plane E4 certificate. |
+| `orientedComponentPotential` and the source/normalized flip identities | Signed potential has the exact `componentForm s` gradient, finite support and exterior normalization. Source uncentred difference is `2χ`; native origin-normalized difference is `2(χ(z)-χ(0))`. Do not drop the nonzero origin gauge. |
+| Radius/crossing, nesting and finite conditional-support modules | Actual statistical probability estimates and simultaneous AE full-plane laws remain inputs. Local circuit existence, raw Jordan inclusion or conditional shapes do not supply the required radius tail, arm exponent, protective shell or entire family of parents. |
 
-## 2. Dependency outline for the actual proof
+### Cell estimates, covariance and physical response inputs
 
-The useful order is not simply “finish every helper, then start the final proof.”
-A possible dependency-respecting plan is:
+| Available now | Scope that must not be overstated |
+|---|---|
+| `CellDirichletSobolevL4` and `NativeTiledTrialU4` | Two-coordinate telescoping, zero-boundary Poincare, offset averaging and constant-datum comparison prove actual square-cell `hU4`. The explicit nonnegative constant is `4*correctorGradientConstant` in the response client. `hN2`, `hN4` and `celiso` remain separate client inputs. |
+| `NativeN2DyadicBudget` and `NativeN4DyadicBudget` | These discharge scalar hN2/hN4 shapes at common dyadic scales under the real crossing-arm/radius interface and cumulative cutoff dictionary. Geometric inputs and changing-field dictionary are not created by the algebra. |
+| `NativePhaseCumulativePathDictionary` | Arbitrary-path endpoint identities hold at both checkerboard phases, including the negative-x, negative-y and diagonal paths. The phase field is covariant under the checkerboard action. It does not identify a scalar four-face promoter by itself. |
+| `NativeUnphasedPromotionObstruction` | Even covariance plus agreement at the origin and one odd face forces agreement of a promoter with the original unphased field everywhere. This precisely exposes why the previous scalar four-face promotion route cannot avoid odd covariance. |
+| `NativePhaseCumulativeN2Bridge` | Actual Environment×Phase L2 omitted increments use both phase anchors and all three paths. The shared unit-datum bound is `160*dyadicIncrementSecondFactor*(s*d+s⁻¹)` for β≥14. The factor 2 comes from two translated origin tails. |
+| `NativePhaseCumulativeN4Bridge` | Actual phase L4 residual has the same path/anchor data and exact `‖T‖⁴ = (‖v₀‖⁴+‖v₁‖⁴)/2` averaging. The bound is `2*nativeShiftedTailBound4` for β>18. Literal three-face omitted increments are constructed; the weighted phase N4 budget is still open. |
+| `NativeMeanCellDuality` | Cell energy expansion and celdual give mean Young, `ab≥1`, nonnegative defect, positive inverse-flux coefficient and `sbar≥ν` under explicit four-orbit coarse integrability. Reflection/transposition scalarity proves the pp/qq normalization. Its empty-band client only tests the constant normalization. |
+| `Celmass2LocalStatistics` and finite-cell duality/Poincare tools | Local potential, gradient, primal and residual-current consequences of a fixed-datum `celiso` are available. These are not `celshort`, `celwide`, `celall`, full changing-field `celiso`, or a small-mass response theorem. |
 
-1. Fix the one compatible actual stationary model and the actual geometric
-   cutoff/sign data, including all AE and simultaneous-countable intersections
-   needed later.
-2. Finish the native cell/field dictionaries and the finite-cell source
-   equations. Attach genuine probabilistic moment laws and error-normalization
-   identities to those cells.
-3. Use the cell/cutoff/multiplier results to prove the small-mass physical
-   response and the normalized changing-field fourth/jump moments. These are
-   two different consumers of shared inputs, not the same estimate.
-4. Construct the whole-natural-time predictable covariation for the corrected
-   process; identify occupation/current/residue terms and prove normalized
-   convergence.
-5. Prove the full stopped-modulus/Aldous condition, spatial-corrector maximum
-   bounds and path tightness. Then instantiate the supplied Whitt theorem with
-   the same `N`, `B`, filtration, process and normalization data.
-6. Remove the corrector in `J₁`, use the new strong measurability to anneal,
-   and show the normalized covariance identity from the axis/diagonal sum.
-7. Independently use the Green--Kubo/small-mass-response bridge and the
-   deterministic Tauberian time transfer to prove the moment target.
+### Continuous-time process, bracket and tightness tools
 
-At every stage the external-input clauses must be simultaneous on one model,
-not three unrelated stationary measures chosen for convenience in different
-lemmas.
+| Available now | Scope that must not be overstated |
+|---|---|
+| Actual clock/count increments, continuous corrected paths, completed/unfinished arrival decompositions and joint-natural conditional identities | These supply probabilistic representations at prescribed times and ordered pairs, not arbitrary spatial stopping independence or normalized covariation. |
+| `CorrectedNaturalProjectedHermitianCompensator` | `B_ij(t)=E[O_ij(t)|N_t]` is strongly adapted at fixed times, pointwise-integrable and zero initially. `V_i conj(V_j)-B_ij` is a genuine joint-natural martingale. The completed/holding residues remain in the all-count proof. |
+| Projected Hermitian increment and normalized grid identities | Ordered conditional increments are conditional literal physical-occupation increments, without requiring mixed-occupation adaptedness. A separate version is chosen for each deterministic time: this is not common predictability, càdlàg local BV, a mesh limit or normalized convergence. |
+| Corrected-natural optional sampling, stopped-process UI, class-DL and countable stopping-window moment bounds | Exact bounded-horizon controls, with explicit hypotheses. The common terminal fourth budget is not lag-small, does not cover every uncountable stopping rule and is not an Aldous modulus. |
+| `CorrectedNaturalContinuousOccupation` and conditional continuous/local-variation occupation versions | These versions need genuine prefix reconstruction and null-visibility hypotheses. The first-prefix collision after a nonzero corrector and enlarged/null-completed filtrations are separate unresolved issues. Do not assume a strong predictable literal product compensator. |
+| `CorrectedNaturalRawExitVisibility` | Raw exits are visible for a prescribed zero-corrector/constant-drift path reconstruction. This is not generic nonzero-corrector visibility, an escape probability or a growing-ball corrector maximum. |
+| `ScaledSquareIceArrivalMeasurability`, càdlàg accelerated paths and J1 corrector-removal interfaces | Strong path measurability and fixed-time/J1 reductions are checked. They are not tightness, a weak limit or covariance convergence. |
+| `WhittContinuousBracketJump` and the corrected Brownian application schema | A supplied continuous covariation discharges only the Whitt bracket-jump premise. The actual covariation, its regularity and deterministic convergence still remain. |
 
-## 3. Native work orders
+### Multiplier, multiplier-dependent moment and analytic tools
 
-### O1 — Actual model, geometric cutoff and sign/statistical dictionary
+| Available now | Scope that must not be overstated |
+|---|---|
+| Fejér circle/axis approximation and finite-support transference | Smooth summable examples have explicit operator approximation. They do not instantiate the singular nonperiodic symbol, discrete Mikhlin or augmented action transference. |
+| `SingularSheetRawConvolution` and reciprocal weak-(1,1) toolkit | There is a formula on the native raw `L²` domain and an exact weak-(1,1) endpoint on integer/counting L¹. It is not an L¹ strong bound or a phase-compatible norm theorem. |
+| Raw/phase cutoff dictionaries and exact mismatch witnesses | Those computations identify where compatibility contributes and exactly where finite cutoffs differ. Derive any required norm approximation from them; existence of a dictionary alone is not transference. |
+| `WienerSummableObstruction` and distance-π refinements | Summable approximants cannot converge in the intended raw operator norm. Do not spend another direction repeating a raw summable/norm-closure proof. This does not refute all non-summable or alternative phase-side routes. |
+| Finite torus/full-plane Green–Kubo formulas, Schur variation budgets and Tauberian assembly | Genuine bridges reduce moment targets to the physical small-mass response with specified constants. They do not establish a logarithmic response, nonperiodic spectral identification or small-mass concentration. |
 
-**Status: partial; cited inputs and native work are deliberately separated.**
+## 2. Mathematical constraints and rejected shortcuts
 
-Available: weak balanced/zero-winding cluster constructions,
-height/proper-colouring dictionaries, component representations, many local
-finite sign/fibre/crossing results, radius/count tail conversions, finite
-adaptive exterior independence and the original-diamond full first-height law.
+These rules prevent repeating actual false or inadequate claims.
 
-The current integration adds `BalancedPlaneE1`, which transports one supplied
-balanced diagonal torus limit and its isometry/reversal inputs into the common
-`StationaryModel`; it does not prove the cited torus-limit/Gibbs theorem.
-`CumulativeNormalizedGeneration` reconstructs original normalized height
-increments and finite paths on one common component-finite AE event.
-`ExternalBoundaryNesting` supplies actual signed circuits, nesting-dependent
-same-scale alternation and conditional planar support.
-`ActualFullPlaneComponentStatistics` supplies measurable actual count/energy
-and finite-band constructions under separately named radius/crossing inputs.
-`ComponentConditionalOrthogonality` computes fair independent signs on varying
-physical-component partitions, correcting the false independent-seed model.
-`CompatibleSquareIceSignCovariance` obtains original/phase cross-band
-covariance zero from the explicit `E3PhysicalComponentSignInput`.
-`ComponentNormalizedProtectiveTail` and the compatible-model package assemble
-bounded protective-tail and cumulative consequences without discharging their
-statistical input hypotheses. These conditional transports do not complete O1.
+1. **One actual model.** E1, sign/geometry, radius laws, cell statistics and the
+   QIP process must be simultaneous on the intended plane model, not transported
+   between arbitrary stationary measures chosen separately.
+2. **No universal strong all-environment band data.** With unbounded genuine
+   components that marked carrier is uninhabitable; use the genuine AE phase/
+   band interface. Do not prove an AE statement by committing to an empty band.
+3. **No independence from conditional signs.** Independent symmetric component
+   signs conditional on geometry do not imply independent component geometries,
+   Gaussian/Wick identities or free-fermion contraction. Square ice is not on
+   the appropriate free-fermion slice.
+4. **Do not rename finite or conditional constructions.** An arbitrary torus
+   cluster is not the prescribed balanced full-sequence limit; a single nested
+   example is not global E4; a fixed-grid law is not a predictable continuous
+   covariation; explicit hceliso is not entire four-block celiso.
+5. **Respect the fixed-torus counterexample.** A period-residue flip is not a
+   native single-seed flip globally. Use a limiting restricted-law argument
+   with positive/clopen conditioning denominators, or establish another true
+   mechanism.
+6. **Scalars and phases are different objects.** The scalar omitted-face
+   consumer does not automatically become valid after replacing it by the new
+   phase coefficient. Prove the physical dictionary and norm/covariance
+   compatibility before claiming a physical response using the phase bounds.
+7. **Preserve boundary/gauge conventions.** The uncentred source potential and
+   origin-normalized flip differ by `χ(0)`. Zero-mean or gauge-uniform cell
+   bounds are not valid without specifying a gauge section or the same cell
+   boundary construction as the paper. Schur correctors are nonlinear in cell
+   height.
+8. **Do not discard residuals.** The joined-cell coefficient-128 recurrence
+   retains baseline/source/boundary terms; dropping them can reverse an
+   inequality (the existing counterexample produces `8196 ≤ 4600`). The
+   translated residual-majorant gap shows why a source-independent cap is not
+   available.
+9. **Rejected weighted-norm transport is withdrawn.** Multiplying by signs is
+   not generally an isometry for the `R_λ`-weighted resolvent norm. Any idea
+   relying on such a comparison must be re-proved at its actual source rather
+   than resurrecting the withdrawn estimate.
+10. **The original finite orbit is not transpose-invariant.** Do not infer full
+    transpose/fourfold scalarity from a constant-stream or one-orbit example.
+    The intended `celiso` square symmetry and normalization must come from the
+    actual phase and DKKLM orbit law.
+11. **Do not confuse sufficient with necessary conditions.** A windowed
+    spectrum estimate, positive finite-mass bound or deterministic scale
+    window can be useful without proving the whole logarithmic response.
+12. **Examine zero/default cases manually.** Positive conditioning masses,
+    source integrability, true sums, convergence of random series and normal
+    distribution of Brownian limit moments are separate obligations; Lean's
+    notation does not establish them automatically.
 
-The accepted follow-up adds `CumulativePhysicalOrthogonality` for translated
-and modal orthogonality/finite spectral additivity and
-`CumulativeNormalizedQhtail` for actual shell-generation in $L^2$. Its
-Parseval successor `CumulativeQhtailCorrectedMass` derives
-$\int(h(x)-h(0))^2=\sum_j\mathbb E\Delta_j^2$ and retains the error
-$K+2T+4Z$. `ActualCrossingArmIncrementTail` supplies summable actual shell
-second moments when its supplied crossing-arm exponent exceeds ten.
-`PhysicalComponentConditionalMoments` and
-`CompatibleSquareIceUnsignedCovariance` preserve coherent physical-component
-signs, including duplicate marks. `ActualNormalizedSourceEnergy` identifies
-that grouped moment with rooted shell energy, so native band $j+2$ maps to
-source $S_{j+1}$ and gives a logarithmic original normalized second-moment
-bound. `CumulativePhysicalCovarianceRange` gives the finite covariance range
-and proves that a nonzero level-$0$ observable has nonzero finite-period zero
-atom. `ActualPositiveCircuitRadius` and
-`ActualProtectiveCircuitOrientation` supply measurable opposite-orientation
-circuits and bounded-radius probabilities, but not the conditional protective
-power tail or `ShellConstantAt` inclusion. These are real native steps, not
-full `qadd`, `qhcomp`, pinned E3 or principal-target completion.
+## 3. Dependency-respecting route
 
-Missing objectives:
+1. Construct the intended E1 model and full-sequence limit; identify all
+   native height/arrow marginals and isometry/reversal relations.
+2. Establish simultaneously the E3/E4/E5 conditional signs, nested parents,
+   radius/circuit conditions and changing-cell dictionary on that model.
+3. Finish the actual mean-cell statistics, multiplier/field bridges and
+   changing-cell scale sequence `celiso/celshort/celwide/celall`.
+4. Convert the native cell/cutoff and spectral bounds into the physical
+   small-mass response. In parallel obtain correct changing-cell qerr/qjump/
+   bracket statistics with a common normalization.
+5. Build a common predictable local-BV covariation on the actual joint natural
+   filtration; prove its deterministic normalized limit, with all unfinished
+   current/holding terms handled.
+6. Prove normalized Aldous/maximal-path/corrector estimates and instantiate
+   the supplied Whitt theorem on the same process and filtration.
+7. Use the quenched J1 limit, actual path measurability and terminal UI to
+   obtain annealed convergence and identity covariance, hence qip.
+8. Independently, feed the Green–Kubo identity and two-sided physical response
+   into the proved Tauberian transfer to establish MainMomentStatement and
+   then the main theorem. Neither target is a corollary of the other merely by
+   restating their definitions.
 
-1. instantiate the intended full-plane Gibbs/arrow law via E1, with its lattice
-   isometries and reversal compatibility, rather than merely choosing an
-   arbitrary supplied `StationaryModel`;
-2. turn E3/E4/E5 into the exact *simultaneous* full-plane conditional sign law:
-   bounded relevant components, independent symmetric signs given the selected
-   field, nested external boundaries, alternating selected signs and all
-   appropriate pinned/marginal identifications;
-3. construct a simultaneous odd-seed saturated dyadic family on one common
-   probability-one event, with radius/count/moment laws used in the cell
-   reconstruction;
-4. identify all three relevant geometric objects actually used later:
-   normalized height, component sign and primal/dual local source. The strong
-   all-environment `ActualBandData` carrier is uninhabitable; the AE interface
-   is the genuine alternative. Do not reintroduce the former false universal
-   claim;
-5. translate finite-local colour/height/coupling identities into the actual
-   changing-cell and cutoff families. The original full-diamond output result
-   handles only its prescribed sampled model, not a random nested stopped
-   split or general separated regions.
+## 4. Native work orders
 
-Proof/implementation steps:
+### O1 — Intended model, DLR flips, signs, parents and radius laws
 
-- Start with the existing `SaturatedActualDyadicBand`/marked-AE constructs,
-  not a new finite-range surrogate assumption. Check that the supplied radius
-  tail actually implies simultaneous AE finiteness at every seed used.
-- List every proposition that needs conditioning on geometry and sign, and
-  choose one common conditioning sigma-field for all of them. Translation must
-  use the phase-augmented action wherever ordinary parity-fixed translation
-  changes component indices.
-- Prove local laws first, then countable AE intersections for those laws;
-  check that joint conditioning and all type-class instances are identical to
-  those in the consumers.
-- Only after this dictionary is fixed should one compare original,
-  insertion-tilted and old/conditional outer laws.
+**Status:** partial; there are useful finite and sector-restricted limiting
+laws, but no same-model full-plane E1/E3/E4/E5 package.
 
-Acceptance boundary: a non-vacuous model-level instantiation of the required
-component/sign/count/radius contracts which does not vacuously invoke an empty
-band carrier, replace full Whitney coupling by a finite diamond, or hide
-stationary law, conditional signs or radius tails in unnamed assumptions.
+Retain the compactness, torus/rectangular convergence, component geometry and
+fair-sign transports already available. In particular, the new flat-family
+limiting theorem is a genuine restricted native-flip result, not a global
+invariance claim, and the nested parent example uses actual Jordan interiors,
+not sup-norm substitutes.
 
-### O2 — Multiplier/symbol machinery and augmented-action transference
+Open work:
 
-**Status: partial; exact raw pointwise/restricted weak-endpoint and smooth
-Fejér mechanisms are now done, but augmented phase transference is open.**
+1. prove the raw rectangular torus limit and prescribed even-square balanced
+   probability limit at the same law, with lattice isometries and normalized
+   height/arrow marginal;
+2. construct a genuine size-uniform slice/floor estimate or another control
+   of the required diagonal. `E1.BalancedPlaneLimit` is currently a structure
+   requiring these data, not a construction of them;
+3. extend restricted flat sector flipping and conditional positivity to nonempty
+   changing sectors and general bounded/nested physical components, retaining
+   per-seed/all-seed distinctions and finite-measurable denominators;
+4. define actual parent/external entries, prove nesting/sign-reversal and
+   reconstruct their potentials with finite-record measurability, then take
+   the necessary countable AE intersections;
+5. instantiate actual crossing-arm/radius/circuit interfaces with power tails
+   and protective rates. Show every conditional probability required in the
+   changing-cell family, not merely the algebraic tail conversion;
+6. connect the geometric sign law, finite bands and all three relevant faces to
+   the actual changing-field source and covariance data.
 
-Required: use the actual nonperiodic square-ice symbols, band decompositions,
-mass regularity and augmented translation action with the right raw/phase
-`L^p` normalization. Amri–Kerfaf and Calderón–Coifman–Weiss are cited inputs
-under the conditional scheme, but their symbol hypotheses and group action are
-not automatically instantiated by our model.
+**Completion test:** one model-level realization of E1 and a single simultaneous
+AE package of the necessary signs, boundaries, radius/count tails, sector
+positivity and injective finite-family choices. No cluster relabelling,
+empty-band witness or desired conclusion replaced by an input structure.
 
-Still open:
+### O2 — Multiplier and augmented-action transference
 
-- square-ice symbol bounds in the necessary mass-dependent and direction-
-  dependent regions, including the original-cell/diagonal and vector/matrix
-  parts that are not already proved;
-- raw, genuinely singular approximants matching the literal action and finite
-  cutoff carriers, with convergence in the operator *norm* or the exact strong
-  topology required by the consuming transference wrapper. A finite-support
-  result alone is insufficient;
-- passage from `SingularSheetRawConvolution` to the actual phase operator
-  without confusing the raw `L²` norm and the transformed augmented-action
-  norm;
-- control of mass zero/high-frequency/off-diagonal limits and current exact
-  difference quotient symbols. Avoid the proved sharp-cutoff non-Cauchy
-  obstruction, rather than claiming that approximate unit blocks are Cauchy
-  just because they exist in `L²`.
+**Status:** open at the actual singular nonperiodic and physical norms. There
+are exact raw representations, mismatch calculations and useful approximation
+obstructions, but no complete general transfer.
 
-Suggested sequence:
+Needed:
 
-1. turn the exact all-input raw convolution into a both-direction dictionary
-   between the untruncated singular-sheet operator and the selected phase
-   operator, explicitly checking kernel translation and phase sign/factor
-   conventions;
-2. prove the precise norm compatibility needed at that one operator. A small
-   counterexample or inequality where these norms differ should be retained
-   rather than bypassed;
-3. identify and build the correct cutoff sequence: exact norm behaviour and
-   support must be derived, not posited; prove that strong/norm approximation
-   to the singular sheet, and only then use norm-closure transference;
-4. for genuine mass-uniform symbol bounds, apply the cited discrete Mikhlin
-   theorem only after checking smooth derivative norms and lattice periodization
-   in the exact directions and frequency bands required.
+1. prove the remaining square-ice symbol estimates and direction/mass/cutoff
+   bounds, including genuine original-cell and vector/matrix cases;
+2. construct approximants consistent with the checkerboard action and its
+   translation direction. Check phase sign, projection, sector and normalizer
+   conventions in the operator and in the consuming matrix;
+3. establish operator-norm or the precise strong topology convergence required
+   by the consumer, with no silently changed raw/phase norm;
+4. handle mass-zero/high-frequency and off-diagonal effects without converting
+   a singular item into a summable model whose limit fails in norm;
+5. verify literal dependence hypotheses of discrete Mikhlin and CCW before
+   applying them. A smooth period Fejér model is insufficient.
 
-Acceptance boundary: a model-level `mul1`/`mul2`/`mul3` consumer with the true
-augmented action and physical norm. A generic Gaussian multiplier or concrete
-absolutely summable Young operator, or the new universal raw `L²` kernel
-formula, is not this result by itself.
+**Completion test:** actual `eq:mul1`/`mul2`/`mul3` consumers with the native
+source/matrix kernel, exact augmented action and physical `Lᵖ` norms. A norm
+comparison or exact counterexample is an acceptable intermediate result, not a
+replacement for the transfer.
 
-### O3 — Finite cells, both adjoint equations, source/moment laws and Moser-type control
+### O3 — Finite cells, source equations and changing-cell Moser control
 
-**Status: substantial algebra, incomplete statistical and asymptotic core.**
+**Status:** strong finite-cell algebra; incomplete physical source and Moser/
+statistical iteration. Square-cell hU4 is already checked, but this is one
+side of the cell programme, not cell scalarity or changing-field statistics.
 
-Already checked: actual Rect weighted graph, primal/free minimizers,
-coarse-matrix source derivative, finite duality, Caccioppoli and Poincare,
-joined graph cutoff/mass bounds, source absorption, successor defect recursion,
-and a single-path endpoint-to-vertex moment reduction. The left boundary is
-now exactly row-normalized, including its shifted expansion and coefficient
-128; a nonconstant positive joined-gradient source proves `8196 ≤ 4600` would
-follow from deleting the residual. That counterexample is not physical
-residual smallness or an adjoint-minimizer instantiation.
+Needed:
 
-The displayed recurrence is deliberately *not* closed yet. At each successor,
-in the convenient notation from `CellJoinedShiftedMomentVertexRecursion`, it
-retains predecessor energy, a mixed lower-order term
-`2*b^(n+1)*M_(n+1)`, a baseline term `-2*area(U)*b^(2(n+1))`, and the new
-vertex-moment upper term `64*m^2*(n+1)^2*β^2*M_(2n)`.
+1. instantiate the real primal and dual source/boundary pairs with correct sign,
+   centred offset/gauge data and bounded local coefficients. The weaker
+   boundary-compatible pair setting must not be strengthened silently;
+2. derive and normalize the true recursion. Keep coefficient 128, predecessor
+   energy, mixed lower-order terms and baseline/boundary residual. Prove
+   admissible graph/cutoff bounds and admissible time/power choices;
+3. establish genuine Moser/Sobolev exponent improvement for both adjoints, then
+   integrate in changing fields. Semi-algebraic solitary bounds are not a full
+   `L∞` or changing-cell iteration;
+4. complete four-block mean `celiso`: actual mixed-block cancellation under
+   height/sign reversal and pp/qq scalarity at the same measure/band, with
+   `ab≥1`, `d=2(ab-1)≥0`, `b>0`, `sbar=b⁻¹≥ν`; prove all necessary `P,Q`
+   coarse integrability on nonempty actual data;
+5. derive `celshort`, `celwide` and `celall`, including exact scale ladders,
+   any remaining focal-slit effects and real error rates.
 
-Remaining work:
+**Completion test:** one changing-cell field with actual source equations,
+proved iteration form and the expected cell-matrix/error normalization.
+A finite zero-border source example or constant-stream mean is not enough.
 
-1. instantiate a genuine `JoinedZeroBoundary` or a proved centred-offset test
-   for the actual primal and dual nonzero-stream cells. The paper's weaker
-   boundary-compatible-pair setting must not be silently strengthened;
-2. verify the literal Euler/source equation and `|B(e)| ≤ β` for both adjoint
-   cells. Positivity of source/source periodic field data is not given and
-   cannot be assumed simply by considering a separate toy source;
-3. normalize the recurrence: shrink the nonnegative time shift or use a
-   controlled power series so that the mixed lower order and baseline do not
-   defeat iteration. Establish exponents/constants by actual weighted ratios,
-   not by appealing to a named theorem without instantiating its graph and
-   boundary class;
-4. develop the actual Sobolev exponent interaction: known semi-algebraic
-   form/exponent doubling does not prove all-real-`q`, an `L∞` bound or a
-   changing-cell scale sequence;
-5. integrate these fixed-cell inequalities against the actual changing fields:
-   obtain the height/proxy statistics and `r^2`/`sbar` powers consumed by
-   qmoment and cell-response comparisons;
-6. target the paper-strength `celshort`, `celwide`, `celall`, `celiso`, and
-   `celmass2` in their actual random regimes. Existing finite-model
-   scalar/constant-stream results do not suffice.
+### O4 — Physical response and logarithmic moment gate
 
-Near-term useful declarations should isolate one faithful restriction at a
-time: a centred boundary correction, two-adjoint source instantiation, source
-mean/energy bound with all hypotheses native, or normalized iteration at one
-actual dyadic block. Each should have a direct numeric/nonzero cell client
-where possible.
+**Status:** decisive physical input, still open. Finite-mass comparisons,
+Green–Kubo identities and closed-form scalar dyadic budgets are available, but
+not the small-mass two-sided physical logarithm.
 
-Acceptance boundary: a theorem whose physical cell/stream/gauge data are the
-same as those consumed later, with a proved source bound and iteration format.
-A correctness proof under `JoinedZeroBoundary` and abstract signed source
-alone cannot be advertised as completing the changing-cell statistical
-estimate.
+The exact response gate `SmallMassMassiveResponseLogBounds D C lam0` requires,
+for every sufficiently small positive `lambda`, both-sided bounds on
 
-### O4 — Physical small-mass response and the logarithmic main-moment gate
+```text
+2 + Σ i : Axis, D.massiveResponse hλ (D.phi i)
+```
 
-**Status: one of the decisive native proof gaps.**
+of order `sqrt(log(1/lambda))`. A fixed finite-mass estimate or positive
+periodic witness is not this gate.
 
-Exact Laplace target:
+Near-term tasks:
 
-`SmallMassMassiveResponseLogBounds D C lam0` asks for both inequalities, for
-all sufficiently small positive `lambda`, on
+1. finish the actual weighted phase N4: three omitted-face L4 amplitudes,
+   exact weights, conservative geometric tail bound and shared dyadic choice.
+   The native L4 tail is bounded by twice the native scalar bound, so any
+   additional constant must be derived (the expected squared fourfold loss
+   follows if it is used in the same way) rather than copied;
+2. connect that coefficient to the real changing-cell omitted-current/covariance
+   consumer, avoiding `phaseCelmass2N2xi`/N4 as a renamed scalar no-op;
+3. establish nonperiodic spectral mass/distribution identification and the
+   actual cumulative spectral/original-cell comparisons;
+4. complete `celiso/celshort/celwide/celall` and their normalized physical
+   return. Check decaying defects, radius/source growth and both one-/two-sided
+   bounds at the desired log scale;
+5. obtain a convergent scale sum of genuine physical remainder bounds through
+   the mass ladder, keeping nonlinear Schur/minimizer defects. For comparison,
+   the existing bounded-ratio Schur variation budgets control certain weighted
+   sums (`4‖V‖²` and trace budget 8) but are not unweighted regularity,
+   monotonicity or a logarithmic limit;
+6. feed the response into the existing full-plane scaled or ordinary transfer.
+   Do not put `SmallMassMassiveResponseLogBounds` into the external bundle as
+   if the cited papers supplied it.
 
-`2 + Σ i : Axis, D.massiveResponse hλ (D.phi i)`.
+**Completion test:** proved response and a genuine convergent small-mass series
+with the actual physical source and all cell statistics visible, at every
+lambda in an interval, not only along an uncontrolled subsequence.
 
-This is genuinely a two-sided order-$sqrt(log(1/λ))$ estimate, not a finite-mass
-differentiability statement or a lower bound at one finite lambda or a positive
-periodic witness.
+### O5 — Common continuous-natural covariation and convergence
 
-Already available:
+**Status:** fixed-time projected compensation and grid identities are proved;
+predictability/regularity/local BV and normalized convergence are still open.
 
-- finite-torus/full-plane Green--Kubo and massive-response dictionaries verified
-  within their exact hypotheses;
-- finite-cell finite-mass coarse-minimizer derivatives and positivity;
-- the absolute bounded-ratio Schur remainder, with geometric/mass-squared
-  summability `tsum m_n² |R_(n+1)−R_n| ≤ 4‖V‖²` and exact two-axes trace
-  budget 8; this is total variation, not a monotonicity or log asymptotic;
-- reversible/source comparison, mass perturbation/curvature and
-  defect/floor/window lemmas, all with finite-mass or explicitly bounded
-  hypotheses;
-- `SmallMassScaledMassiveResponseLogBounds` and its two-way unit-rate transfer
-  lemmas: both upper and lower inequalities are required, with log-square-root
-  corrections and explicit constants tracked;
-- `Celmass2LocalStatistics`: on the literal finite-range tiled trial, the four
-  local potential/gradient/primal/residual-current statistics are derived from
-  `celiso`, including a nonzero constant-stream finite-orbit client. The
-  nonlocal `hU4`, `hN4`, `hN2` and changing-field `celiso` inputs remain open;
-  this is not a physical logarithmic response.
-
-Native obligations:
-
-1. identify the true physical sign-insensitive source on the same model used by
-   the Green--Kubo trace. Do not replace an actual nonreversible full-field
-   minimizer by a reversible or periodic model and call it equivalent;
-2. obtain uniform, nonperiodic responses as mass approaches zero: a lower
-   bound from the spectral mass distribution and an upper bound from genuine
-   coercivity/spectral-energy control, or equivalent two-sided arguments. The cell matrices need concentration,
-   norm/non-degeneracy bounds and genuine changing-field comparison across the
-   mass ladder;
-3. retain every residual, mixed-block and minimizer defect through successive
-   comparisons. Dropping a nonnegative term can flip the desired inequality;
-4. close the true `celiso/celall` statistical comparison and normalized
-   coefficient-one return, then use the actual scaled response transfer or an
-   equivalent direct two-sided route. The chain has to hold at every `λ > 0` in
-   some interval `(0,λ₀]`, not just along an uncontrolled subsequence.
-
-The deterministic tail then consumes exactly these bounds via
-`mainMomentStatement_fullPlane_of_scaledSmallMassResponse_actual`, or via
-`SmallMassMassiveResponseLogBounds` and the ordinary massive-response
-assembly. Conversely, **these response bounds are not external hypotheses**
-and must not be inserted into the external input bundle merely to make the
-proof conditional. Do not confuse
-one-sided sufficient criteria, one-period model results or `ν=1` finite-cell
-derivatives with the actual small-mass logarithm.
-
-Next provable checkpoints: a genuine difference/remainder between adjacent
-positive masses with a convergent scale sum, a concentration estimate with its
-actual random field normalization, or a one-sided physical response half with
-all other sides honestly retained. Each is part of O4, not its completion.
-
-### O5 — Actual continuous-natural predictable covariation and normalized convergence
-
-**Status: arbitrary corrected-natural stopping times have fixed-horizon
-stopped martingales, class-DL families and a countable arbitrary-real stopping-
-window fourth bound. Mixed stopped holding defects are integrable with zero
-mean under explicit stopping, finiteness and summable-tail inputs. The actual
-first-arrival completed/holding residual is strongly adapted and integrable on
-`completedArrivalRealTimeFiltration`, and on one good-clock AE event its real
-extension is càdlàg with an every-time two-axis product decomposition.**
-
-This is not a common conditional right version on the joint corrected-natural
-past or arbitrary real ordered optional sampling. The corrector/state-marked
-observation gives only an explicit enlarged first-prefix decoder; availability
-of those marks and old `R,hnull` visibility remain unproved. The one-axis and
-explicit two-axis collisions still rule out generic unenriched nonzero-
-corrector reconstruction, not all enriched or null-completed interfaces.
-`CorrectedNaturalPhysicalHermitianBridge` now gives the all-count arbitrary-axis
-conditional identity on the joint-natural past at every deterministic time and
-on the pre-stopping past at positive time. Its normalized same-block formulae
-retain both completed/holding residuals. This is still not adaptedness or strong
-predictability of the candidate, and no residual is proved negligible.
-Normalized predictable covariation and bracket convergence remain open. The
-exact current interfaces are in `CorrectedNaturalCommonOptionalRepresentative`
-and `CorrectedNaturalPhysicalHermitianBridge`.
-
-Exact required object: `B` in
-`CorrectedPredictableCovariationCondition` with, for every `n,i,j`:
+For each coordinate pair, a true `CorrectedPredictableCovariationCondition`
+needs
 
 - pointwise-in-time integrability;
-- `IsStronglyPredictable (N n) (B n i j)`;
-- local bounded variation on the entire time domain;
-- a càdlàg representative on `ℝ≥0`;
+- strong predictability for the actual joint corrected-natural filtration;
+- local bounded variation and a common càdlàg representative;
 - initial value zero;
-- a *martingale* for the coordinate product minus `B`, not a conditional
-  expectation identity or a deterministic covariance telescope.
-
-The same `B` must satisfy `CorrectedBracketConvergence`: for each coordinate
-pair and positive fixed horizon `t`, convergence in distribution to the
-deterministic value `if i=j then t else 0`.
-
-The acceleration rule of the accelerated corrected compensated process must
-follow the continuous compensator evaluated at accelerated time. Do not swap
-in a fresh B with otherwise valid algebraic covariance which ignores unchanged
-raw-time current corrections.
-
-Implementation plan:
-
-1. Choose the candidate from the physical occupation/outgoing corrected-jump
-   dynamics. Retain the unfinished current and self/cross residue rather than
-   silently dropping the unfinished terms.
-2. Prove occupation/unfinished-amended third- and fourth-moment bridge
-   identities before trying the limit. Separate the three existing bridges:
-   actual continuous corrected increment, completed arrivals holding centre,
-   and unfinished current occupation.
-3. Show natural-past adaptedness and strong predictability at all times, not
-   only at `s + kδ`. Prove right-continuity or the continuous modification
-   compatible with the time integral (with a *common representative*) rather
-   than a separately selected `condExp` version at each deterministic time.
-4. Prove local integrability and bounded variation of the candidate; identify
-   it with the accumulated Doob covariation on every finite grid as a check on
-   its defining semantics.
-5. Establish normalized bracket error convergence by the paper's
-   `p=e1,e2,e1+e2` polarization route (or complex-vector polarization where
-   stronger): all `qbrack/qerr/qbrsum`-responsible currents must be summed
-   with their actual physical normalization and quenched/averaged expectations.
-   The new AE Hermitian positivity is available to detect ill-signed
-   intermediate forms but is not itself a limit proof.
-6. The diagonal terms must lead to identity `t`; off-diagonal must lead to
-   zero. Ordinary expected covariance bounds are weaker than required random
-   bracket convergence. Establish all required common probability-one
-   quantifiers for integer time and positive rational perturbations before
-   passing to arbitrary bounded horizons.
-
-Next finite objectives: a physical-integral candidate with a true common
-càdlàg integral-shell and a grid identity, or a fully native off-diagonal
-conditional increment decomposition that removes residue, not merely PSD. A
-continuous representative then lets `correctedBracketJumpCondition_of_continuous`
-close only the separate Whitt bracket-jump premise.
-
-### O6 — qerr, qcur, qjump and normalized changing-cell statistics
-
-**Status: quantitative conditional annealed tails exist. The new full-process
-bound removes `ν⁻¹≤s` with an explicit $\nu^{-4}$ cost and literal dyadic-band
-normalization; it still retains component finiteness, scale comparison and a
-summable mass/radius/scale tail. These are not uniform small-$\nu$ asymptotics
-or the actual source-scale laws.**
-
-Needed are probabilistic estimates at the changing time-scale `T_n`, actual
-corrector policy and slowly varying scale, not just fixed observation limits.
-In particular, the fixed-time fourth-moment bound in Wave 80 includes
-rate-two-clock terms growing nontrivially in `T`; it does not prove terminal
-uniform integrability or vanishing jump sums.
-
-Work orders:
-
-1. For qerr: prove summability of probabilities for current/drift errors after
-   truncation, using the forward/backward decomposition where truly available,
-   Freedman’s inequality and a *proved* bounded-jump/bracket upper bound. Do
-   not apply discrete Freedman to a time-continuous unbounded current without
-   truncation and correction;
-2. For qjump: bound the full corrected fourth-jump energy as a random series
-   with actual `r_n^2/T_n * sbar_n^6` (or precisely corresponding native
-   normalization). Conclude AE quenched convergence via Tonelli and square
-   root/Cauchy–Schwarz where used. The native fourth-moment time polynomial
-   in a bounded observable is not this summable family;
-3. For qh tail and changing-cell scale: prove the actual radius/dominant
-   potential/cutoff reconstruction moments required for these convergence
-   statements; do not silently substitute an all-environment infinite-marked
-   band counterexample for the AE law;
-4. For qh wide: establish the signed residual/charge shift comparison and the
-   two phases’ opposite sign positive-circuit certificate at the actual scale.
-   Current finite/conditional witnesses only supply components of this gate.
-
-Acceptance: actual per-`n` quantitative upper bounds, summed over full dyadic
-sequences if that is the paper's reduction, and a normalization-stable
-statement that shows their sum or limit vanishes at the current scale. Check
-that no per-sample uniform `N` or grid-cardinality factor is hidden by the
-new common-fibre or kernel assumption.
-
-### O7 — Aldous modulus, maximal-path tightness and corrector/J1 conversion
-
-**Status: path measurability is done. Every nonempty countable family of
-ordered bounded corrected-natural real stopping windows now has a simultaneous
-fourth-moment bound with constant sixteen and no cardinality factor. Its right
-side remains a terminal budget, so there is still neither a normalized Aldous
-modulus nor tightness; growing-cell/maximal-path estimates at the actual
-scaling remain the central probability/topology gap.**
-
-The bound is not a supremum over the uncountable class of all optional rules
-and does not vanish as the lag tends to zero. Uniformly bounded `F.bound` is
-not the unbounded physical corrector `u_n`; these are fundamentally different
-objects.
-
-Needed separate ingredients:
-
-- a normalized Aldous modulus for all required stopping times, including
-  unfinished arrival, raw walker, bounded reference corrector and growing cell
-  pieces; prove the completed versus unfinished stopping-window identities,
-  then use actual future independence where (and only where) it exists;
-- a maximal `L²`/fourth-moment estimate on the actual continuous path or on
-  directed grid terminal conditions that implies the needed stopping-sup
-  control. Finite-grid max bounds do not automatically pass to all time;
-- a valid `J₁` tightness criterion instantiated by this modulus. Do not assume
-  a Polish-space/Borel-projection or separability theorem that the existing
-  project has not proved. The arrival construction used to close `hpath` is not
-  a separability proof;
-- a growing spatial ball bound for the actual corrector, based on cell moments
-  and a union inequality of the right spatial cardinality. The paper’s
-  `qspmax` localization is not a maximum of the bounded observable family;
-- first-exit probability from each ball: use the new exact raw displacement/
-  walk-state containment at first exit and the realized-count bounded event to
-  compare against a Brownian escape probability or an established upper bound,
-  with consistent scaling. The containment alone proves no escape probability;
-- finally substitute this exit/corrector estimate in the native J1 corrector
-  removal theorem and give the corrected versus raw `J₁` path connections with
-  endpoint/collision continuity.
-
-Acceptance: a bound uniform in every member of the stated family that tends
-to zero in probability or expectation, a tightness class for the true path
-space, or a genuine growing-ball corrector rate. Fixed-grid stopped
-moments, right-L2 continuity, and arrival-knot continuity alone are
-insufficient.
-
-### O8 — Whitt application, quenched/annealed QIP and exact covariance conclusion
-
-**Status: application schema and hpath exist; inputs remain to be supplied.**
-
-Use `tendstoInDistribution_normalizedAcceleratedCorrectedBoundedPath_of_whitt`.
-Retain its literal parameters: standard planar Brownian model, `U,H,T,a`, the
-filtration `N`, `B`, `ω`, `start`, with `hT`, `hH`, `hH0`. The external
-Whitt Theorem 2.1(ii) must be the accurately specialized supplied implication.
-It is not an assumption that `qip` already holds.
-
-Inputs that must be constructed and discharged:
-
-1. zero initial path and càdlàg accelerated paths — already available;
-2. coordinate martingales and local `memLp 2` for the actual accelerated and
-   normalized path, retaining appropriate local horizon-moment estimates;
-3. `CorrectedPredictableCovariationCondition` from O5;
-4. bracket-jump conditions — use the new continuous-`B` theorem once O5 proves
-   continuity;
-5. `CorrectedProcessJumpCondition` through O6’s actual changing fourth-jump
-   energy and integrability;
-6. `CorrectedBracketConvergence` from O5, with `B` unchanged in every clause.
-
-After proving the quenched J1 limit, use the literal scaled-path strong
-measurability to invoke `annealedLocalJ1Convergence_of_ae_quenched` without an
-additional `hpath` premise. `hquenched` remains the separate probabilistic
-limit.
-
-Then prove `NormalizedIdentityCovariance` through the existing axis and
-diagonal-sum route. Do not derive arbitrary unbounded product convergence
-merely from path weak convergence; use the actual terminal product-UI,
-clipped-expectation upgrade, or a direct normalized second-moment proof.
-There is no automatic `qip ⇒ MainMomentStatement` shortcut.
-
-Acceptance: a theorem with the exact target
-
-`∃ M, (∀ᵐ ω, QuenchedLocalJ1Convergence D sbar M ω 0) ∧
-  AnnealedLocalJ1Convergence D sbar M 0 ∧
-  NormalizedIdentityCovariance D sbar 0`
-
-for the intended actual `D` and physical `sbar`, without `qip` appearing as a
-premise, an axiom declaration or a quantifier shifted after a conditional
-external-input hypothesis carrying the whole final target.
-
-### O9 — Exact `MainMomentStatement` assembly and separate moment verification
-
-**Status: deterministic reductions are checked, physical inputs remain open.**
-
-The target definition requires a single `C>1`, single `lam0∈(0,1/2]`, both
-Laplace bounds for `0<lambda≤lam0`, and one eventual-time threshold with bounds
-for `C⁻¹*t*sqrt(log t)` and `C*t*sqrt(log t)`. The model second-moment function
-is the actual `fullPlaneAnnealedSecondMoment D start`, not a raw deterministic
-clock sum.
-
-Checklist:
-
-1. ensure `FullPlaneLaplaceGreenKuboIdentity` is applied at the same real
-   model. Use the current proved full-plane nonzero-tilt resolvent bridge
-   rather than creating a second identity whenever it is available. Audit all
-   mass/complex/real factors;
-2. supply `SmallMassMassiveResponseLogBounds`, or equivalently the scaled gate
-   in O4. No constant-threshold asymptotic or local periodic response suffices;
-3. verify integrability and time-integrability of the actual second moments
-   instead of accepting Lean's integral notation as existence;
-4. use the deterministic Tauberian transfer for both time halves, retaining
-   positivity, increment/rough a-priori bounds and constants. The exact
-   definitions of `LaplaceLogBounds` and `TimeLogBoundsFrom` are in
-   `SquareIce/MainMomentStatement.lean`;
-5. combine with `mainMomentStatement_of_separate_constants` and apply
-   `mainMomentStatement_fullPlane_of_massiveResponse` or its scaled counterpart
-   only *after* the physical gate is proved, so no proof depends on its own
-   desired target;
-6. include a numerical low-level client for scalar Tauberian algebra and a
-   client for choosing thresholds, but distinguish this computation from the
-   actual probabilistic log gate.
-
-Acceptance: exact unconditional-in-`lambda` and eventual-in-`t` statement
-listed above with native D/response input, integral-existence checks and only
-permitted axioms.
-
-## 4. External-input package: separate, finite, auditable bundle
-
-A future `CitedExternalInputs D sbar` must be a *structure of meaningfully
-named propositions*, not an opaque proposition equivalent to its consequent
-QIP and not a universal bag of convenient square-ice assumptions. The actual
-shape has to be checked against the original cited papers before freezing the
-interfaces.
-
-- E1, DKKLM Theorem 2.2 and the discussion after (6): compatible balanced-torus
-  square-ice limit, translation/lattice-isometry/reversal and arrow marginal.
-  It feeds the actual stationary model; not an arbitrary `StationaryModel` merely chosen for convenience.
-- E2, DCHLRR Theorem 1.1: uniform two-sided logarithmic height variance for
-  square ice, transferred through E1 to local full-plane moments with literal
-  signs/normalization. This supplies the actual `sbar`; it does not replace
-  native cell statistics or the physical response.
-- E3/E4/E5, DKKLM conditional signs, nested boundaries, crossing/arm/circuit
-  and radius results in their exact stated senses: bounded components,
-  conditional independent symmetric signs with pinning, nested external
-  geometry and alternating selected signs. These feed explicit AE and tail
-  definitions, not a free arbitrary-sign model.
-- E6, Ray–Spinka proper-colouring law and separated-region coupling (the
-  deterministic correspondence and full finite-diamond output
-  already proved are not a substitute): exploration/enrichment, repeated
-  splices, successful common-interior coupling, exponential two-step rate and
-  limiting power law.
-- E7, Amri–Kerfaf discrete Mikhlin plus CCW with the exact augmented action:
-  preserve measure-preserving action and raw/phase interpolation. Continuous
-  Euclidean Mikhlin and a toy unit group action are not the exact input.
-- E8, standard inequalities actually cited: conditional Khintchine (now proved
-  natively), appropriate discrete Moser iteration when the cell hypotheses
-  match, Wu's forward/backward decomposition, bounded-jump Freedman and Whitt
-  2.1(ii). Each external theorem used must keep the original meaning and other
-  conditions; Whitt supplies a conditional FCLT, not its square-ice bracket,
-  jump and tightness premises.
-
-For every field document:
-
-`source theorem where | exact assumptions | corresponding native definition |
-native lemmas actually using it | what remains native`.
-
-The external structure should not include qjump, qh tail, qbrsum, final small
-mass response, tightness, local path measurability (which is already proved),
-or `MainMomentStatement`. Those can be gates of the conditional proof but are
-*not* citations imported as model facts.
-
-## 5. Recommended near-term implementation splits
-
-These are useful and bounded targets, not disguised completions:
-
-1. `PhysicalNaturalPredictableCandidate`: construct the real-time occupation
-   integral of outgoing source densities and prove its adaptation,
-   measurability and càdlàg-finite-variation properties at all times.
-2. `NaturalGridPredictableCandidateIdentification`: identify this candidate
-   a.e. with `continuousWindowGridCovariation`, including the same-block
-   Hermitian terms, on a proving grid. This is non-trivial correctness alone.
-3. `NormalizedDiagonalBracketError`: state and prove a bound for normalized
-   diagonal error once the actual projected physical source is known, keeping
-   both unfinished-current self/cross terms.
-4. `TrueSpatialHittingAldous`: extend the common clock budget under bounded
-   observable semantics to a proved class of spatial stopping times and
-   normalized stopping tuple parameters, with no `grid.card` residue.
-5. `ChangingCellSource` and `JoinedCellAdjointSource`: instantiate the actual
-   primal/dual source and boundary shift, then consume the vertex recursion;
-   show the source equation instead of assuming it.
-6. `ProperPhiNormApproximation`: find a valid continuous cutoff-space/shape
-   whose singular norm approximants are Cauchy and which consumes the exact
-   phase augmented action; disprove candidate spaces if incompatible.
-7. `FullPlanePhysicalResponseBridge`: focus first on the exact nonperiodic
-   source and well-normalized one-sided response comparison, then the
-   other-sided logarithm.
-
-## 6. Acceptance and release checklist for each work order
-
-1. **Statement fidelity:** write the exact target using the existing native
-   model and carrier. Adjacent-but-weaker forms (`AE` vs all, fixed grid vs
-   all times, mean vs random process, finite cell vs changing field,
-   positive-mass vs mass-zero) are not interchangeable.
-2. **Source semantics:** expand any structure/typeclass with meaning-carrying
-   fields. Recheck shared witnesses, preconditions, sign/factor conventions,
-   carrier, horizon, epsilon quantifiers, inverse-zero definitions, and
-   whether `condExp` versions are common enough for extension arguments.
-3. **Mathematical validity:** do not insert `Classical.choose` of an
-   *unproved* wanted statement, treat the paper as full justification of a gap,
-   infer independence from conditional sign independence, or ignore a defect
-   that has the wrong sign and would disappear the needed conclusion.
-4. **Native checks:** no `sorry`, `admit`, `axiom`, `proof_wanted`,
-   `native_decide`, `unsafe` or `opaque`; no added kernel axiom or imported
-   compiled artifact. Existing Lean standard classical reasoning may use
-   `Classical.choice`; `private` helper lemmas are preferred.
-5. **Reproducer:** in the private candidate workspace, rebuild the new module,
-   direct client, *exact current root aggregate plus new module*, and full-`@`
-   axiom audits. Link the complete baseline cache safely. Do not declare a
-   candidate accepted without independently rerunning this script.
-6. **Integration discipline:** no accidental using bare member test aggregator
-   names (`CandidateAggregate`), no global helper-instance collisions (use
-   `private` for candidate-only helpers), and no overwrite of existing modules.
-   Register independent audits and all integrated probes; keep failed logs
-   before any repair. Reload and independently hash the integrated source.
-7. **Whole-root gates:**
-   `TMPDIR="$PWD/.scratch/tmp" python3 scripts/build_square_ice.py --incremental`
-   followed by
-   `TMPDIR="$PWD/.scratch/tmp" python3 scripts/verify_square_ice_additions.py`.
-   Complete full build and every direct audit before reporting accepted
-   integration. Snapshot checks are cache-assisted, not from-empty.
-8. **Documentation:** record exact theorem, exact mathematical inputs and
-   dependencies, remaining hypotheses, all source provenance/licences/toolchain,
-   and explain every non-claim. A closed wave or successful compilation is not
-   a proof of `qip` or `MainMomentStatement`.
-
-## 7. Prioritized reading for the next worker
-
-Start locally, not with another repository sweep: `WAVE81.md`, the native
-interfaces named above, then the corresponding sections in the attached paper.
-For public reuse read *proof bodies*, not advertised repository completion.
-`PUBLIC_REUSE_PLAYBOOK.md` separates mechanisms that can fit native
-assumptions from those whose hypotheses are incompatible. Every "reuse"
-statement is inspection-only unless a native proof has actually compiled under
-the pinned Lean 4.33.1 environment and has a fresh axiom report.
-
-### Wave 89 closed finite mechanisms and their boundaries
-
-| New native fragment | Exact scope; still no principal target |
-|---|---|
-| `CorrectedNaturalFittedCompensatedSquare` and client | Square-minus-occupation-minus-projected-current/unfinished-correction is a genuine joint-natural martingale. No O-alone compensator, projected-defect predictability, optional-K class DL or normalized covariation follows. Prefix reconstruction is still input. |
-| `MassiveResponsePartitionCauchyTails` and client | Mixed lower–upper response weight gives arbitrary partition budgets and summable signed variation. Cauchy tails decay because the weighted series is summable, with no m→0 premise. Not an unweighted, mass-zero or logarithmic response theorem. |
-| `SingularSheetRawPhaseCutoffTwoEnergy` and client | Exact complementary control vectors give the cutoff-two energy identity and uniform joint pair budget, with nonzero control on period six. No higher-cutoff compatibility, approximation or transference claim. |
-| `SixVertexBothWindingConditionalCovariance` and client | Arbitrary pairs have exact within/between east-fibre conditional covariance, exact factor one quarter and nonempty conditional centring. No independence, torus-limit, asymptotic covariance or spatial sign law results. |
-| `ChangingFieldWhittBoundedHorizon` and client | Every bounded positive horizon sequence has its shifted jump tails; jump maxima and squares converge uniformly on each Ioc 0 q. The raw corrector and nonzero arrow client remain finite bounded assertions, not changing-cell control/tightness/FCLT. |
-| `CellJoinedBoundaryResidualOscillation` and client | Ordered pairs give residual lower bounds and exact zero/strict-positivity criteria. Coefficient 128, predecessor energy and literal sources stay in the recurrence. No residual smallness or Moser claim follows. |
-| `CellJoinedBooleanFold` and client (late independently reviewed artifact) | Boolean folding makes only the half-difference zero at common boundary; the mean retains arbitrary boundary data and all duplicated bonds. Finite normalized weighted Poincare bounds do not complete the external cube Sobolev transport or Moser iteration. |
-| `RaySpinkaAdaptiveExteriorConditional` and client (late independently reviewed/repaired artifact) | The realized adaptive summary disintegrates as the exact extension fibre of mass E/N, preserving the second law and arbitrary test products. This does not prove spatial independence within one colouring, global nested coupling or separated-region mixing. |
-
-### Wave 90 finite/conditional mechanisms and what they do not discharge
-
-| Mechanism now proved | Boundary and remaining obligations |
-|---|---|
-| `SixVertexBothWindingDiagonalConditional` and client | Actual diagonal masses 1/6,2/3,1/6 and a four-state arbitrary product law on diagonal zero, with full horizontal Z6Vn formulas. Finite conditional law only, no global spatial independence/Gibbs/conditional sign summary. |
-| `DCHLRRLogConversion` and client | Positive-log sourced input plus exact unit/zero-distance averages yields all-distance regularized-log bounds with explicit K and zero-winding transport. The literal unit unshifted upper formula is obstructed. Analytic DCHLRR and faithful bounded-distance compatibility remain open. |
-| `MassiveResponsePartitionLimitTails` and client | Exact partial-sum identity and positive-floor-mass-subtracted tail and signed-error bounds. The lower–upper weight remains. Not unweighted convergence, mass-zero asymptotics or a physical small-mass logarithm. |
-| `ChangingFieldWhittIntervalSup` and client | Exact pathwise bounded-interval supremum identity, with quenched/annealed measurability and integrated expected-supremum/geometric estimates. Not all-time UI, Aldous/tightness or changing-corrector removal. |
-| `SingularSheetRawPhaseCutoffTwoSaturation` and client | Control-kernel characterization and exact phase-pair saturation, with a nonzero period-four antisymmetric-arrow witness. No higher-cutoff or untruncated approximation/transference. |
-| `CellJoinedBooleanFoldDualResponse` and client | Normalized weighted source/response Cauchy and Young bounds keeping arbitrary symmetric fold boundary. Not literal coefficient-128 recurrence, source minimization, Moser or changing-cell statistics. |
-| `RaySpinkaAdaptiveTwoStageConditional` and client | A genuine second-stage PMF with conditional normalized triple points N⁻¹E₂⁻¹ν and exact off-fibre zero. Not global spatial independence, nested-loop power law or a common-interior splice theorem. |
-| `CorrectedNaturalFittedOptionalCountable` and client (late independently reviewed artifact) | Entire-residue compensated square is integrable at every bounded countable optional value, with optional sampling, terminal mean preservation and full fixed-horizon L1 UI for the countable family. Not arbitrary-real stopping, all-time UI, O-alone bracket or projection regularity. |
-
-### Wave 91 finite/conditional mechanisms and what they do not discharge
-
-| Mechanism now proved | Boundary and remaining obligations |
-|---|---|
-| `SingularSheetRawPhaseCutoffTwoSectorSaturation` and client | Under literal T₂v=-v, long=0 and short=2T₁v; each actual even/odd output independently has squared norm 4‖v‖², with a nonzero period-four client. No cutoff-one/higher-cutoff, untruncated approximation or transference claim. |
-| `DCHLRRCenteredComparison` and client | Reversal gives zero genuine finite-uniform mean and equality of explicitly centred/raw second moments, with positive-log DCHLRR/weak-cluster premises separate. Antipodal values 4/3,16/3 and conditional 8/9 prevent arbitrary-fibre promotion. Analytic DCHLRR and balanced/Gibbs identification remain open. |
-| `CellJoinedBooleanFoldOptimalResponse` and client | Retains vertical energy: r²≤4m²(E−V)S, with unique positive scalar minimizer m√S/√H and all degeneracies covered. Nonzero closed-cell client has 2√2<3<4. This is not a physical minimizer, changing-cell, Moser or small-mass result. |
-| `CorrectedNaturalFittedOptionalRightContinuous` and client | Full fitted square is right-continuous iff its complete projected current/unfinished residue is, under occupation right-continuity. Pointwise hAcont and hPcont yield arbitrary-range bounded optional sampling and fixed-horizon L1 UI; AE continuity is not promoted to an every-path modification. No càdlàg construction, normalized bracket or all-time UI. |
-| `RaySpinkaAdaptiveTwoStageMarginal` and client | Retained-pair PMF/expectations and untouched third marginal are exactly preserved; charged retained points give the selected conditional fibre for arbitrary real tests. Nonuniform 1/3,2/3 client has explicit off-support zeros. No equal first/middle law, spatial independence or separated-region mixing follows. |
-| `CellJoinedBooleanFoldFullSource` and client | Summation by parts gives response=2(H+B) with complete row-mass/right-boundary B; correcting the source gives response=2H. Nonzero client proves dropping B is false (1≠−1). No coefficient-128 closure, Moser iteration or changing-cell statistic. |
-| `ChangingFieldWhittPlanarIntervalSup` and client (late independently reviewed artifact, no verdict) | Separate axis maxima give sharp M²≤2E and exact positive-endpoint/quenched/annealed bounds. Orthogonal unit jumps attain equality. Dyadic majorant √(2Cq)(1/√2)^n yields summability. No joint-jump supremum identification, Aldous/tightness or corrector removal. |
-| `MassiveResponsePartitionPositiveLimit` and client (late independently reviewed artifact, no verdict) | Positive endpoint ell>0 gives ell²-unweighted variation, absolute summability, Cauchy limits and exact endpoint remainders for source and two-axis trace. Mass 12/7 client has 10/7 coefficient and 20/7 trace bound. No mass-zero asymptotic, monotonicity or physical logarithm. |
-
-### Wave 92 finite/conditional mechanisms and what they do not discharge
-
-| Mechanism now proved | Boundary and remaining obligations |
-|---|---|
-| `ActualTiledAxisResidual` and client | Genuine environment-marginal D.H trial, exact scaled stream-residual/mass/local+omitted dictionary and dual 4λU+8Z+R+N forcing budget. Sharp critical residual cap 5−2√6; energy-two response within one. Its hcell/hbudget/hgate remain explicit: no actual changing-cell statistics, nonzero model-level witness or logarithmic series. |
-| `SingularSheetRawPhaseCutoffThree` and client | Exact seven-term dictionary and E+(2/9)‖C‖²+(8/9)‖R‖²=(82/9)‖v‖². Equality iff T₄v=−v, period-six third term zero, actual nonzero period-four defect 74/9. No untruncated approximation or transference. |
-| `CellJoinedBooleanFoldJointResponse` and client | Absorbable horizontally constant field retains B_a exactly; joint ε/source/boundary objective optimized with all positive-regime/degeneracy conditions. Unique rect22 field a*=(1,1+1/√15,1) yields V*=1+√15<4√3, nonzero defect. No physical minimizing pair or cell statistics. |
-| `CellJoinedBooleanFoldBothAxisResponse`, `…FullSourceVertical` and client | New vertical n²-path Poincare plus independent top-boundary full-source dictionary; min(2m√H√S,2n√V√S) includes all degeneracies and a zero-response test. Weighted top-corrected comparison is 4≤192. No physical minimizer, Moser or small-mass conclusion. |
-| `FocalSlitCoarseMatrixArithmetic` and client | Zero-stream general ON-basis pp/qq table at focal slit, disjoint unit/focal ranges and sharp weighted error 3/8 (weights 3/8,55/24). No nonzero-stream matrix, normalized standard-basis/statistical identity or physical response follows. |
-| `RaySpinkaAdaptiveTwoStageMiddleMarginal` and client | Middle+third recovers the old one-stage law without a stopping premise; with compatibilities middle and third are independent. First and middle marginals equal but dependence is explicit on centre repetition; no nested spatial Ray–Spinka mixing or QIP. |
-| `NormalizedPlanarCurrentResidueBridge` and client | Exact annealed/sup-quenched/common-residue formula and a⁻²-envelope controls; common-event convergence from summable annealed fourth moments plus residue/envelope summability. hRint/hEint/hRsum/hEsum remain statistical hypotheses, not proved normalization/bracket/tightness/negligibility inputs. |
-| `CorrectedNaturalProjectedResidueVersion` and client (late independently reviewed and packaging-repaired artifact, no verdict) | Strongly adapted common all-time indistinguishable right versions preserve optional sampling at arbitrary bounded times; indicator construction needs common AE regularity plus null visibility at every N_t. Exactly demonstrates why fixed-time condExp representatives do not form a common event. Does not construct the actual square-ice version or bracket. |
-
-### Wave 93 finite/conditional mechanisms and what they do not discharge
-
-| Mechanism now proved | Boundary and remaining obligations |
-|---|---|
-| `ActualTiledAxisCommonScale` | Complete common-scale full dual $4G/s^2+8sd+8R+8(2\lambda)^{-1}N^2$ and primal $(2/s^2+1)G$ estimates, optimized response and necessary $G,N$ decay conditions. Actual scale-changing statistics satisfying the budget and physical logarithmic response remain open. |
-| `ActualSingletonBandSign` and client | Actual singleton AE-band value is the observed height edge; exact finite-orbit active moments and a non-reversal-invariant warning. Not intended full-plane conditional geometric or sign law; do not reinstate universal `ActualBandData`. |
-| `CanonicalWholeFutureIndependence` | Whole canonical count past/future at a deterministic time are independent with positive-time fresh residual law. Not spatial independence, simultaneous split times, a stopping restart, normalized covariation or QIP. |
-| `CorrectedNaturalNormalizedGridOccupation` and client | Every-path left-continuity gives predictability; literal occupation is predictable under `R,hnull`; normalized diagonal grid retains the whole correction endpoints. Product compensation is equivalent to projected correction being a martingale, which is still unproved. No actual `R,hnull`, continuous bracket or limit. |
-| `WienerSummableObstruction` | All summable approximants are at least $\pi$ from the singular reciprocal operator in $\ell^2$ operator norm; exact reciprocal norm $\pi$. This one-dimensional obstruction gives no augmented Mikhlin/CCW or raw/phase transference theorem. |
-| `ConstantStreamCoarseResponse` and client | Full nonzero-stream response with all pp/pq/qp/qq blocks, native basis and source/flux/gap equations. No constant-cell isotropy, changing statistics or small-mass physical result; the old focal-slit mixed-block equation is false at nonzero stream. |
-| `RawSpatialEscapeTopology` and client (late independently reviewed artifact, no verdict) | Full-horizon raw exhaustion and continuous compact-path closed/strict radius topology. No hitting/escape probability, integer uniform family bound, arbitrary-càdlàg range theorem, corrector maximum or tightness. |
-| `BalancedCenteredDensityComparison` and client (late independently reviewed artifact, no verdict) | Exact charged plus complementary balanced moments and density-floor regularized-log lower comparison. Two-torus density is $3/5$. No upper bound from the charged part, actual cluster density convergence or DKKLM/Gibbs identification. |
-
-
-### Wave 96 finite/conditional mechanisms and next exact gaps
-
-| Mechanism now proved | Remaining obligation |
-|---|---|
-| `ActualCutoffPositiveMassCellStatistics` and client | Bounded-covariant fourth-cell moments under the canonical positive-mass amplitude, including the literal dyadic cutoff under component finiteness. Bridge the separate finite-range consumer, its radius/growth/scale requirements and the small-$\nu$ branch. |
-| `CorrectedNaturalMixedZeroArrival` and client | Initial mixed self/cross and completed-holding conditional identities. Assemble all count strata, pre-stopping and a joint-natural predictable covariation; no normalized limit yet. |
-| `PaperTransverseScaleBridge` and client | Exact manuscript scale conversion and logarithmic squared-scale bounds from $V$. Supply the physical cutoff spectral measure, `PositiveLogTorusDCHLRRInput`, `qhcomp`, zero-mode treatment and model identification. |
-| `CellJoinedReflectedEnergy` and client | Optional-seam nine-bond-fibre weighted energy bound 18. Derive genuine adjoint Moser iteration and changing-cell statistics rather than treating the fold constant as physical regularity. |
-| `SingularSheetRawPhaseControlledCompatibility` and clients | Exact defects and controlled four-step compatibility, plus a six-periodic mismatch. Obtain singular nonperiodic approximation or a precise obstruction; no universal norm compatibility. |
-| `QuenchedJ1TerminalCovariance` and client (late independently reviewed artifact) | Actual terminal-product squared-moment bounds suffice for literal covariance with quenched $J_1$. Prove that physical UI bound, maximal-path tightness and corrector removal; the raw-count majorant diverges. |
-| `CorrectedNaturalJointInitialVisibility` and client (late independently reviewed artifact) | First-gap/choice and restricted-law recovery on the good one-arrival stratum. Extend jointly to arbitrary-$k$ prefixes and exact null-set handling. |
-| `BalancedStripedRatioVanishing` and client | $2^{m^2}$ both-zero-winding configurations and vanishing old striped ratio. The full complementary sector, its integral, limiting density and cluster parameter are still open; no automatic DKKLM/Gibbs conclusion. |
-
-The next critical directions are arbitrary-$k$ joint reconstruction, all-count
-mixed projection, a faithful bounded-covariant/finite-range consumer, a
-same-model Gibbs/sign/radius package, physical `qhcomp` and small-mass response,
-singular approximation, normalized natural brackets, terminal UI, maximal-path
-tightness and corrector removal. None is discharged by the closed Wave 96 board.
-
-
-### Wave 97 mechanisms and the next exact gaps
-
-| New bounded mechanism | Exact remaining obligation |
-|---|---|
-| Diagonal terminal trace reduction | Prove the actual normalized terminal trace estimate and quenched $J_1$. Entrywise UI with a supplied trace budget is not that estimate. |
-| Finite-range/bounded-covariant scalar cell bridge | Construct the actual changing-process jump envelope or prove a new faithful alternative outside finite range. Scalar ratios do not supply it. |
-| Actual arbitrary finite flat-singleton sign law | Establish the selected-sign law on general bounded/nested components, all required remote specifications, sector positivity and DKKLM/Gibbs identification. |
-| All-count mixed pre-stopping projection | Construct common predictable joint-natural covariation and normalized convergence, optional/common versions and Whitt/tightness hypotheses; no pathwise residue disappearance. |
-| Summable raw-Wiener obstruction | Use a non-summable or alternative phase-side approximation/transference route; summable operator-norm approximation is now refuted with sharp constant $\pi$. |
-| Zero-mode finite spectral sandwich | Construct the physical cutoff spectrum and prove corrected-mass identification, gradient tail and geometric `qhcomp`, then small-mass response. |
-| Late normalized conditional-occupation grid | Discharge reconstruction/null visibility on the actual model and prove a common normalized bracket/mesh limit; fixed-grid formulas alone are not Whitt input. |
-| Late deterministic arbitrary strict-prefix visibility | Generalize beyond the diagonal zero-corrector environment or prove a precise obstruction for the physical nonzero-corrector/null-visible interface. |
-
-Literal `qip`, conditional QIP, `thm:main` and `MainMomentStatement` remain
-unproved. The next wave must not relabel these conditional reductions or model-
-specific late artifacts as solutions to the outstanding physical conclusions.
-
-
-### Wave 98 native mechanisms and next exact gaps
-
-| New bounded mechanism | What it does not yet establish |
-|---|---|
-| Lag-sensitive continuous corridor | No stopping-time/global modulus, Aldous criterion, corrector removal or $J_1$ tightness; unfinished residue remains. |
-| Affine non-summable norm approximation | Outside the summable image but incompatible with the previous raw-Wiener closure wrapper. No phase transference or augmented Mikhlin theorem. |
-| Marked radius-one flat geometry | Only marked flat families; no global radius law, DKKLM exponent or volume-uniform sector positivity. |
-| Polarized terminal L² covariance | Corrected moments/residual smallness not proved; no physical terminal trace, path convergence or moment corollary. |
-| Periodic augmented Fourier spectrum | No cumulative nonperiodic cutoff spectrum, original-height corrected-mass/qhcomp identification or small-mass response. |
-| Late stopped mixed covariation | Completed-arrival UI and first-arrival/holding martingales, not a common normalized natural covariation or Whitt/FCLT conclusion. |
-| Late bounded-covariant full-field budget and dyadic series | Real changing-process fourth-jump control, with mass/source/scale-tail premises still explicit; no small-ν or tightness implication. |
-| Late explicit nonzero-corrector prefix collision | One explicit three-periodic first-prefix obstruction, not universal non-identifiability or a verdict on all enlarged/null-completed observations. |
-
-The decisive remaining work is cumulative spectral measure and original-height
-comparison/small-mass response, exact physical statistics behind the L² limits,
-full selected-sign/component laws and sector positivity, common normalized
-natural covariation, phase-compatible closure, maximal-path tightness and
-corrector removal. No conditional QIP or principal moment statement is proved.
-
-
-### Wave 99 mechanisms and next exact gaps
-
-| New bounded mechanism | What it does not yet establish |
-|---|---|
-| Arbitrary real optional endpoints in a countable stopping-window family | The common fourth budget is terminal and not lag-small. Supply uncountable stopping/Aldous control, normalized small-lag rates, growing-corrector localization and $J_1$ tightness. |
-| Exact four-point non-singleton component on a clopen height cylinder | One deterministic sign sector with positive actual orbit mass, not a fair/independent selected-spin law, general radius tail, Gibbs identification or limiting positive lower bound. |
-| Corrector/state-marked first-prefix reconstruction | Derive the extra marks from a physical natural observation or provide a valid alternative; the old filtration's `R,hnull`, arbitrary prefixes and covariation remain unproved. |
-| Exact distance $\pi$ from every `S+T_K` to the summable raw image and vanishing scaled phase defect | No phase operator for the singular sheet or full `A_N`, no exclusion of all non-summable routes and no CCW/Mikhlin/physical response conclusion. |
-| Explicit small-mass $\nu^{-4}$ full-process fourth-jump envelopes | Discharge actual component/scale/radius/tail laws and eliminate the inverse-mass cost where the paper needs it. No uniform small-$\nu$ asymptotic or tightness follows. |
-| Common càdlàg completed-arrival mixed residual and stopped holding-defect mean | Not a joint corrected-natural conditional right version or arbitrary real optional sampling. Construct normalized predictable covariation and its convergence with terminal residues intact. |
-| Real corrected terminal moments from occupation plus an environment-preserving annealed mixture | Prove actual AE occupation limits, an integrable dominant, terminal `MemLp`, the plus-axis limit to two and the separate residual $L^2$ rate. No covariance or moment theorem is supplied merely by this bridge. |
-| Late cumulative one-copy nonperiodic cutoff and spectral weights | Not an accepted board direction. Exact level-one weights contain a cross-mode pairing; no all-translate orthogonality, spectral additivity, cumulative corrected mass, `qhcomp`, spectral measure or small-$\lambda$ response is proved. |
-
-The next work should use the new cumulative field to attack an actual
-corrected-mass comparison or identify its missing geometric orthogonality,
-while treating the real-moment and completed-arrival bridges as interfaces,
-not as proofs of their physical statistical hypotheses. The small-mass process
-bound is useful only with its explicit $\nu^{-4}$ and dyadic tail visible.
-Literal `qip`, conditional QIP, `thm:main` and `MainMomentStatement` remain
-open.
+- a martingale for the actual product minus that same B.
+
+Near-term tasks:
+
+1. test actual diagonal `O_ii` increment signs and projected-B monotonicity,
+   including current/holding contributions. Derive any local variation only
+   from the real increasing representation, not by declaring one exists;
+2. construct one common predictable/càdlàg representation or counterpart, and
+   explain precisely how enlarged prefix and null-visibility information is
+   obtained on the intended observation filtration. A separately selected
+   `condExp` version at every fixed t does not meet this obligation;
+3. prove the product-B martingale under its common representative without
+   erasing current/unfinished residuals, and verify that its finite-grid
+   identification coincides with the accumulated actual conditional occupation;
+4. prove local moment/integrability conditions and normalized bracket error
+   convergence, for all coordinate pairs, by the actual polarization/current
+   algebra. Sums must be summable when required by `qbrsum`, not just converge
+   under an arbitrarily supplied name;
+5. use continuous B, if established, for `WhittContinuousBracketJump`, keeping
+   the filtration, acceleration and ordinary-versus-augmented path data
+   unchanged. Another mathematically valid covariance formula is not this
+   covariation object.
+
+**Completion test:** one B satisfying every covariation clause and its actual
+normalized deterministic limit `t` on diagonals and `0` off-diagonals.
+
+### O6 — qerr, qcur, qjump and changing-cell scale statistics
+
+**Status:** several conditional annealed and Tonelli jump/error mechanisms are
+available. The actual changing-cell scale, summable statistics, quenched
+selection and terminal moment control remain open.
+
+Tasks:
+
+1. derive truncated current/drift error probabilities using the real
+   forward/backward decomposition, with genuinely applicable bounded-jump or
+   bracket assumptions, Freedman where permitted and explicit summability;
+2. establish full corrected fourth-jump series estimates with the native
+   `r_n²/T_n * sbar_n⁶` or exact corresponding physical normalization. Preserve
+   all sparse/dry change times and the eventual-dyadic subsequence;
+3. prove actual qsph/qh tail and changing-cell dominant potential moments rather
+   than substituting a bounded-observable polynomial or finite-band
+   counterexample;
+4. derive size/control of remaining finite-time bracket/current residue from
+   the same `celiso` and normalized coefficient recurrence. Different consumers
+   of these cell statistics are not interchangeable;
+5. pass annealed summability to a single AE quenched family covering all required
+   dyadic shifts and times. A bounded-observable majorant cannot supply the
+   physical terminal UI without a separate proof.
+
+**Completion test:** explicit per-index bounds with quantitative summability or
+vanishing normalized limits at the physical scale, including all quenched/null
+selection and source/exponent requirements.
+
+### O7 — Aldous modulus, tightness and J1 corrector conversion
+
+**Status:** actual path measurability, knot representation and bounded-horizon
+stopped/optional bounds exist. Normalized Aldous, growing corrector maxima and
+tightness are not established.
+
+Needed:
+
+1. normalized small-lag control for all required spatial/continuous stopping
+   families at the actual scale. Complete versus unfinished clocks and future
+   dependence must be treated explicitly;
+2. a maximal continuous-path or directed-grid second/fourth-moment estimate
+   that supports the whole time interval, not only finite stopping families or
+   a terminal count upper bound;
+3. a valid tightness criterion in the native J1 target space with a proved
+   modulus and any necessary separability/compactness input;
+4. a growing spatial-ball corrector maximum with correct cell/spatial-count
+   normalization, and a real first-exit probability comparison. Existing exact
+   raw-exit dictionary is not that probability;
+5. endpoint/collision continuity and actual corrected-minus-raw J1 removal,
+   under the physical growth rate and throughout every bounded horizon, rather
+   than only at a fixed finite observation time.
+
+**Completion test:** normalized stop time estimate tending to zero uniformly,
+or a rigorous corrector-localization/tightness statement for the actual path
+family. Finite-grid moments and weak envelope rates alone are not enough.
+
+### O8 — Whitt, quenched/annealed QIP and exact covariance
+
+**Status:** the conditional Whitt application schema and strong-measurability
+transport exist. Its square-ice hypotheses are not yet established.
+
+Use the existing `tendstoInDistribution_normalizedAcceleratedCorrectedBoundedPath_of_whitt`
+with the same standard planar Brownian model, acceleration, U/H/T/a, N, B and
+start as intended by the paper. It needs:
+
+1. zero-initial and càdlàg normalized accelerated paths;
+2. actual coordinate-martingale conditional local moments;
+3. O5's complete predictable covariation and bracket limit, with a single B;
+4. bracket-jump and process-jump bounds from O5/O6;
+5. maximal-path tightness and corrector-localization from O7;
+6. completion in distribution on every bounded horizon to the specified planar
+   Brownian law, with actual J1 weak topological machinery, not an aliased
+   expectation/covariance relation.
+
+After quenched convergence, use `annealedLocalJ1Convergence_of_ae_quenched`
+and actual path strong measurability. The removed old `hpath` obstruction
+must not be reintroduced without necessity.
+
+For covariance, use corrected terminal products and genuine second-moment or
+UI domination, together with axis and diagonal/isotropy reduction. Raw Poisson
+count majorants can diverge at the physical scale and are not a substitute for
+terminal UI. `NormalizedIdentityCovariance` is an independent condition of QIP,
+not a substitute for it.
+
+**Completion test:** the exact three-part quenched-J1/annealed-J1/identity
+covariance theorem for the actual D and its physical slowly varying `sbar`,
+without having qip as a premise or relabelling it in a structure.
+
+### O9 — Exact main moment statement
+
+**Status:** deterministic reductions are available; the physical small-mass
+gate and source identification remain open. QIP and moment assembly are not
+implicitly interchangeable.
+
+Required:
+
+1. use the actual `fullPlaneAnnealedSecondMoment D start`, matching normalized
+   height and actual scale, not a raw clock-count upper bound;
+2. identify the same plane model for `FullPlaneLaplaceGreenKuboIdentity`, all
+   mass/complex/real factors and the source spectral measure;
+3. supply both-sided `SmallMassMassiveResponseLogBounds` (or the proven scaled
+   equivalent) with a single `C > 1` and `lam0 ∈ (0,1/2]` under the exact
+   local definition;
+4. prove needed moment finite-boundedness and time-integrability, then apply
+   the deterministic Tauberian half-sums exactly, tracking positivity and rough
+   a-priori bounds;
+5. combine separate constants through `mainMomentStatement_of_separate_constants`
+   and the current native response bridge. Keep eventual-time positivity,
+   `C⁻¹*t*sqrt(log t)` below and `C*t*sqrt(log t)` above, not a type mismatch
+   hidden in handmade scalar scaling.
+
+Scalar Tauberian clients are useful only for constants. They do not prove the
+probabilistic logarithm that services the actual moment statement.
+
+## 5. External input package: what still must be checked explicitly
+
+If a future `CitedExternalInputs D sbar` is used as a conditional milestone,
+its fields must be meaningful named propositions corresponding to source
+statements. `qip`, MainMomentStatement, tightness, normalized qbrsum/qjump,
+and final physical response must never be inserted as opaque external facts.
+
+- **E1, DKKLM Theorem 2.2 and associated limit/marginal bridge:** the actual
+  zero-slope square-ice plane law, full-sequence/ordered-cylinder distinction,
+  lattice symmetries and native arrow marginal. A generic stationary model or
+  only compactness is not this construction.
+- **E2, DCHLRR Theorem 1.1:** uniform two-sided logarithmic square-ice height
+  variance, together with local/marginal translation and distance definitions.
+  The log-algebra conversion tools do not discharge its analytic input.
+- **E3/E4/E5, DKKLM conditional signs, parent geometry, crossing/arm/circuit
+  radius results:** exact bounded component and conditioning fields, pinned
+  marginals, parent nesting, buffer/remote-conditioning hypotheses, exponent
+  format and positive denominators. Not an arbitrary unconditional sign model.
+- **E6, Ray–Spinka proper-colouring law and separated-region coupling:**
+  genuine exploration, successive separated splices, common-interior coupling,
+  two-step rates and limiting local-mixing power. Finite diamond computations
+  are not the infinite nested coupling.
+- **E7, discrete Mikhlin plus CCW:** exact measure-preserving augmented action,
+  symbol order and strengthened conditions, with raw/phase LP norm transport.
+  A one-dimensional toy example or Gaussian kernel is not a model-level transfer.
+- **E8, standard arguments used by the paper:** conditional Khintchine (the
+  verified native result is already available), appropriate Moser iteration,
+  Wu forward/backward decomposition, bounded-jump Freedman and Whitt 2.1(ii).
+  Whitt does not provide its actual bracket/jump/tightness inputs.
+
+For every retained field, document the original theorem, hypotheses, native
+counterpart, actual consumers and unfinished construction. A citation or a
+scope record is not a Lean proof of the input.
+
+## 6. Immediate implementation targets
+
+The active next directions, which are not being claimed as completed, are:
+
+1. weighted phase-augmented N4 and its shared least-dyadic budget;
+2. full four-block mean-cell `celiso` and its non-vacuous band/nonempty input;
+3. a general finite parent/external-boundary mechanism, not just NestedTent;
+4. monotonicity/local regularity of `B_ii`, followed by a common predictable/
+   measurable local-variation construction if genuinely available.
+
+Subsequent high-value targets, in dependency order:
+
+5. intended E1/raw torus and exact diagonal convergence, with positive sector
+   mass and DLR/limit transport at the same law;
+6. generalized radius/parent and changing-cell statistical dictionaries,
+   leading to `celshort/celwide/celall` and physical-scale decay of the defect;
+7. nonperiodic source/spectral/cumulative comparisons and the actual physical
+   small-mass response;
+8. normalized qerr/qbrsum/qjump with a common physical normalization, and its
+   interaction with the projected compensator;
+9. actual normalized Aldous/corrector maximum/J1 conversion, followed by
+   terminal UI and exact covariance;
+10. faithful singular phase approximants and multiplier transference, choosing
+    specifically a route not refuted by the raw summable-norm obstruction.
+
+Whenever a target proves too strong as encoded, retain a checked obstruction
+and identify the precise extra geometric/statistical input. Do not weaken the
+paper's normalization, replace a finite field with an auxiliary i.i.d. model,
+or merely move the desired conclusion into a new hypothesis.
+
+## 7. Acceptance, integration and reading rules
+
+### Review of a member/result
+
+- Read the complete argument and theorem statements, then its actual clients.
+  Check carriers, quantifier order, witness sharing, signs, zero/default and
+  AE contexts, cell conventions, physical normalization and which hypotheses
+  remain external.
+- Rerun `reproduce.sh` from the original package: clean source/client build,
+  canonical full-`@` declarations, direct and current-root compatibility,
+  all relevant `#print axioms` and genuine nonempty numerical or real-object
+  clients. A tool's returning running state or a board registration is not proof.
+- Accept only standard logical axioms: `propext`, `Classical.choice`,
+  `Quot.sound`. No `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`,
+  `opaque`, `constant` or `proof_wanted`. An axiom report does not repair an
+  unelaborating module or establish source fidelity.
+- Preserve negative results and unverified input boundaries. No acceptance
+  should silently extend the scope from restricted sector to entire model,
+  finite to asymptotic, scalar to phase, fixed time to common process, or
+  mathematical input to computed conclusion.
+
+### Root integration
+
+1. Rewrite bare imports to canonical `SquareIce.*` names. Remove any root
+  umbrella import from a source/client before adding that client to the root
+  umbrella: otherwise root self-import obscures the dependency graph. Keep
+  such imports only in private aggregate replay files.
+2. Avoid overwriting a module or duplicating named instances. Use private
+  helpers where practical. Add one independent audit in `tests/square_ice/`,
+  register it once in `scripts/verify_square_ice_additions.py`, and retain
+  original `SOLUTION.md`, reproduction source and manifest hashes.
+3. Run the complete build and registry:
+
+   ```bash
+   export TMPDIR="$PWD/.scratch/tmp"
+   python3 scripts/build_square_ice.py --incremental
+   python3 scripts/verify_square_ice_additions.py --jobs 2
+   ```
+
+   Read actual exit codes and diagnostics; empty output alone is not success.
+   Keep failed logs and identify fixes. An intermediate passing count must not
+   be reported after a later integration failed.
+4. Use only Lean 4.33.1 and pinned Mathlib
+   `0df444a360eaa60ab8c11dca51a86af692955474`. Do not upgrade or use foreign
+   OLEans. Every cached build is labelled cache-assisted, never from-empty.
+5. For ported public source, record repository, immutable 40-character commit,
+  exact source path, license and source/toolchain compatibility. Read the proof body and
+  retain its hypotheses. For mathematical sources, inspect the original
+  statement in the manuscript rather than introducing its label as an axiom.
+
+### Start here
+
+Read the three current integration records listed above, then the declarations
+named in this file and their actual clients in `SquareIce/` and
+`SquareIce/Probability/`. Consult the attached
+`attachments/autoformalise-the-lean-code-rnuv/main.tex` for the precise
+manuscript argument before claiming a native theorem covers it. Use
+`PUBLIC_REUSE_PLAYBOOK.md` only for previously reviewed source mechanisms; a
+search result or repository completion label is never proof that its native
+premises are available here.
