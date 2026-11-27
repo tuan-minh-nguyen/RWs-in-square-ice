@@ -159,26 +159,27 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,363 Lean files** and all
-**878 registered audits**, with **22,555 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,372 Lean files** and all
+**882 registered audits**, with **22,612 permitted axiom groups** and **348
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1363_dependency_aware.log` and
-`verification/run-1363.log`; build plus audit completed in 1157
+`Classical.choice` and `Quot.sound`. See `BUILD_1372_dependency_aware.log` and
+`verification/run-1372.log`; build plus audit completed in 1102
 seconds with identical frozen before/after input snapshots. This registry is
 incremental and dependency-aware, not a from-empty rebuild. Current proof
-scopes are in [SMWZ6BCUU_INTEGRATION.md](SMWZ6BCUU_INTEGRATION.md).
+scopes are in [SMWZ7AI10_INTEGRATION.md](SMWZ7AI10_INTEGRATION.md).
 
-Raw physical component amplitudes are now exactly identified as marked
-multiplicity times one-copy amplitudes, giving explicit moment excesses and a
-non-singleton positive-level client. A genuine bounded cumulative field on the
-independent checkerboard-phase product carrier supports all three native path
-dictionaries and literal omitted-increment `L²` tails. A finite-range response
-assembly and its exact universal-replacement obstruction are available. The
-successor-cutoff package subtracts the two actual minimizer equations and
-retains all operator/mass and mixed-energy terms. E3, plane-limit/radius/
-crossing data, canonical cumulative `celiso`, direct bounded phase-cell
-response, and scale-dependent defect bounds remain open or explicitly
-conditional. These are not proofs of E1, QIP, MainMomentStatement or thm:main.
+The new bounded augmented-cell modules prove exact phase/offset covariance,
+measurable native minimizers/flux/gradients, flux means and an integrated
+fourth-gradient estimate without fabricating finite-range data. A complete
+cumulative raw/normalized covariance comparison retains every cross-band
+term and gives diagonal multiplicity excess under the explicit E3 input.
+A joint-phase native `N2` forcing amplitude and same-cutoff phase `N4` budget
+are available. For independent exponential clocks, the entire post-straddle
+future now has the proper exponential product law and strict-prefix
+independence; the literal rate-two one-increment Poisson law discharges the
+former whole-residual reduction. Actual tiled `hU4`, bounded/phase primal-dual
+response, multi-interval clock independence and actual real-path prefix
+independence remain open. There is no proof of E1, QIP or `thm:main`.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

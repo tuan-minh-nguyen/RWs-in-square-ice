@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,363 modules and 878 registered audits**, with only
+The current root passes **1,372 modules and 882 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -967,6 +967,26 @@ and its massive-primal difference preserves all mixed moments. This is the
 equipment needed for the bounded phase-cell/response and cutoff-comparison
 steps, not a verification of those steps. No logarithmic response or QIP is
 inferred.
+
+**Bounded augmenteron trials, full diminishment and whole residuals.** The
+literal bounded augmented-cell data are covariant and integrable with the
+independent phase and offset, while their actual local minimizers, fluxes and
+fourth gradient moments can be measured directly. The stationary tiled
+potential and its true `hU4` conversion remain to be built from these objects.
+`RawCumulativePhysicalComparison` expands every cross-band pair on the same
+cylinder. Distinct dyadic components force coherent cross averages to zero, so
+the finite-cutoff error is exactly the diagonal multiplicity-excess sum;
+`integral_cumulativeNormalizedSecondMoment_le_raw` is not a matrix inequality.
+Likewise the joint-phase $L^2$ `N2` forcing and existing phase `N4` budget
+must be combined with this genuine carrier, not mistaken for the missing
+bounded primal/dual response.
+
+`WholeResidualStrongMarkov` closes the two whole-residual inputs to
+`ConditionalResidualIncrement` for i.i.d. exponential clocks. It uses
+finite-block renewal-cylinder products and infinite-product/process extension,
+proving exact rate-two $N_t-N_s∼Po(2(t-s))$ for $0<s≤t$. Its
+strict gap-prefix independence does not yet yield arbitrary multi-interval
+independence or independence from the actual square-ice choice path.
 
 Split omitted increments into stream intervals and error $t_n$:
 $$d(h-g)=d\bar h_{>R}+dt_n.$$
