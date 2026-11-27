@@ -159,14 +159,14 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,225 Lean files** and all
-**812 registered audits**, with **2,300 integrated probes / 2,242 distinct
-probe names**, **20,721 permitted axiom groups** and **335 axiom-free
+The latest **completed global pipeline** checked **1,233 Lean files** and all
+**816 registered audits**, with **2,421 integrated probes / 2,363 distinct
+probe names**, **20,963 permitted axiom groups** and **335 axiom-free
 declarations in the run**. Declarations use only `propext`, `Classical.choice`,
-and `Quot.sound`. See `BUILD_1225_dependency_aware.log`,
-`verification/run-1225.log` and the machine-derived
-`verification/qip-four-support-1225-pass.json` for the measured gate. The
-full registry completed in 978.5 seconds and all 2,063 frozen root
+and `Quot.sound`. See `BUILD_1233_dependency_aware.log`,
+`verification/run-1233.log` and the machine-derived
+`verification/qip-geometry-tail-1233-pass.json` for the measured gate. The
+full registry completed in 969.747 seconds and all 2,075 frozen root
 inputs stayed unchanged. At the preceding 1,216 checkpoint, the first registry
 attempt rejected two missing audit imports in coordinator staging; the exact
 replayed audit files were restored, with no proof statement changed, before
@@ -188,6 +188,15 @@ measurability of the actual accelerated corrected path. Adaptation and
 right-continuity hypotheses, radius/crossing inputs, raw torus convergence,
 bracket convergence, changing-cell statistics and the actual path/corrector
 limits remain outside their scope.
+
+A further four accepted packages add eight modules and 121 declarations:
+the full-plane marked-sign consumer with duplicate-component compatibility,
+absolute real-$L^4$ omitted-band tails and three-face amplitudes, the exact
+`celmass2N2xi` dictionary under explicit path-gradient identifications, and
+literal mixed-occupation continuity/predictability with common-event local BV.
+The coherent flip law, radius geometry, scale-specific native budget, changing
+cutoff dictionary, off-diagonal adaptation, bracket convergence and QIP remain
+open.
 
 Earlier ten accepted packages supplied the orthogonality and same-scale
 covariance needed for cumulative additivity, the quotient/multiplicity

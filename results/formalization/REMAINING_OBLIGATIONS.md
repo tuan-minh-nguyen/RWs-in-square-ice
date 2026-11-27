@@ -10,12 +10,12 @@ checked hypotheses; the ordinary `MainMomentStatement` is a separately required
 moment target. `NguyenQ` arguments used by the paper are native obligations,
 not external black-box assumptions.
 
-Current verified scope: **1,225 local modules / 812 registered audits / 1,154
-aggregate imports / 2,063 frozen root inputs**. The complete combined scan uses
+Current verified scope: **1,233 local modules / 816 registered audits / 1,162
+aggregate imports / 2,075 frozen root inputs**. The complete combined scan uses
 only `propext`, `Classical.choice` and `Quot.sound`. The completed
-cache-assisted registry is `BUILD_1225_dependency_aware.log` plus
-`verification/run-1225.log`, with exact metrics in
-`verification/qip-four-support-1225-pass.json`. This does not prove either
+cache-assisted registry is `BUILD_1233_dependency_aware.log` plus
+`verification/run-1233.log`, with exact metrics in
+`verification/qip-geometry-tail-1233-pass.json`. This does not prove either
 principal target or complete O1. Accepted fragments and a solved wave board
 must never be counted as proof of the full paper.
 

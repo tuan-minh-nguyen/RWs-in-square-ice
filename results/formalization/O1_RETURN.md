@@ -230,3 +230,24 @@ Their nine modules and 116 declarations passed the complete 1,225-module,
 2,300 integrated probes / 2,242 distinct names and 20,721 permitted axiom
 groups were recorded. Full E1, the changing-cell statistical core, normalized
 bracket convergence, tightness and QIP remain open.
+
+
+## Full-plane consumer, tail and N2 progress at 1,233 modules
+
+`smwy7nze9` has ended with four accepted bounded results. The full-plane
+marked-sign law handles freely varying physical-component partitions and
+inconsistent duplicate prescriptions, with measurable fair weights and true
+integrability. Its coherent E3 flip input remains unproved. Native $L^4$ omitted
+tails use the eighth capped-radius moment and actual arm failure tail; their
+three-face amplitude is not yet `celmass2N4`. The N2 bridge identifies all three
+omitted faces with native complex tails only under an explicit three-path
+`CumulativeCutoffDictionary`; the changing-field dictionary and final native
+scale budget are still missing. Literal mixed occupation is continuous on
+every path, with joint adaptedness giving strong predictability and a further
+common event yielding local bounded variation. Arbitrary off-diagonal
+adaptation and deterministic normalized bracket convergence stay open.
+
+The complete 1,233-module/816-audit registry passed in 969.747 seconds with
+2,075 frozen root inputs unchanged: 2,421 integrated probes/2,363 distinct
+names, 20,963 permitted axiom groups and 335 axiom-free declarations. Full O1,
+`MainMomentStatement` and QIP remain open.

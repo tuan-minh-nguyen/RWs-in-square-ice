@@ -4,8 +4,8 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has 1,225 modules, 812 audits and
-1,154 aggregate imports, with 2,063 frozen inputs unchanged. The four
+remain open. The latest completed gate has 1,233 modules, 816 audits and
+1,162 aggregate imports, with 2,075 frozen inputs unchanged. The four
 finite-DLR/Hermitian/corrector-removal/local-celmass2 packages were verified at
 the preceding 1,216-module checkpoint; another nine modules from `smwy59aqs`
 add 116 audited declarations. The arbitrary-limit, balanced high-probability,
@@ -170,6 +170,19 @@ explicit. No square-diagonal balancedness estimate or QIP conclusion follows.
 Their nine new source modules and 116 declarations have now passed the combined
 1,225-module/812-audit gate. These verified integrations do not change the scope
 above or prove QIP.
+
+
+The subsequent `smwy7nze9` run is closed with four bounded, independently
+replayed acceptances: a coherent full-plane marked-sign law on varying physical
+partitions; absolute real-$L^4$ omitted-band tails and three-face amplitudes;
+the native `celmass2N2xi` dictionary under three explicit path-gradient
+identities; and literal mixed-occupation path regularity, strong predictability
+from adaptation, and common-event local bounded variation. The coherent E3
+flip input and raw torus/radius inputs are not discharged. The native budget
+needed for `hN2`, the finite-range dictionary for changing cutoffs, `hU4/hN4`,
+arbitrary off-diagonal adaptedness, normalized bracket convergence, tightness
+and QIP remain open. These eight modules and 121 declarations passed the
+1,233-module/816-audit gate with all 2,075 frozen inputs unchanged.
 
 ## What not to repeat
 

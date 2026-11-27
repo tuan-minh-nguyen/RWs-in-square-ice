@@ -876,6 +876,10 @@ AUDITS = [
     "NativeNormalizedOmittedL2TailAudit.lean",
     "OrderedBalancedSliceEstimateAudit.lean",
     "CorrectedPathStrongMeasurabilityAudit.lean",
+    "NativeNormalizedOmittedL4TailAudit.lean",
+    "FullPlaneCoherentSignLawAudit.lean",
+    "NativeCelmass2N2xiBridgeAudit.lean",
+    "CorrectedNaturalHermitianOccupationRegularityAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
