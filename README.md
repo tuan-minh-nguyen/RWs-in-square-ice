@@ -57,18 +57,18 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,299 local Lean modules and 848 registered audits**;
+- **1,308 local Lean modules and 852 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **21,890 permitted axiom groups** and **348
+  declarations, including **22,030 permitted axiom groups** and **348
   axiom-free declarations**.
 
-The root build is `BUILD_1299_dependency_aware.log`, and the complete audit log
-is `verification/run-1299.log`, both under `results/formalization/`. These are
+The root build is `BUILD_1308_dependency_aware.log`, and the complete audit log
+is `verification/run-1308.log`, both under `results/formalization/`. These are
 cache-assisted full checks, not from-empty rebuilds. Passing them does not
 prove the intended plane model or any theorem retained as a hypothesis.
 
 The detailed scope record is
-[`SMWYISXFI_INTEGRATION.md`](results/formalization/SMWYISXFI_INTEGRATION.md).
+[`SMWYKYR97_INTEGRATION.md`](results/formalization/SMWYKYR97_INTEGRATION.md).
 Selected verified developments are:
 
 - finite/coherent physical-sign transport and restricted flat-family flip laws
@@ -123,9 +123,9 @@ No approximate completion percentage is assigned.
 - `tests/square_ice/`: registered signature and axiom audits.
 - `results/formalization/`: current proof-scope records and verification logs.
 - `results/formalization/QIP_STRATEGY.md`: native critical path.
-- `results/formalization/SMWYISXFI_INTEGRATION.md`: native cumulative-phase
-  obstruction, four-torus sign sectors, changing-cell covariance transport and
-  conditional common predictable covariation; exact limits and open inputs.
+- `results/formalization/SMWYKYR97_INTEGRATION.md`: phase-channel and winding
+  conditioning controls, local residual moments and a deterministic bracket
+  segment; the remaining intended-model gaps are stated explicitly.
 
 Temporary member workspaces are not part of the root build. Higher-level Lean
 clauses labelled E1/E3/E4/E5 or cited result names remain hypotheses until

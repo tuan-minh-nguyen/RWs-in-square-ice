@@ -912,6 +912,10 @@ AUDITS = [
     "AEFourfoldChangingCellTransportAudit.lean",
     "NativeFourTorusFlatSectorFloorAudit.lean",
     "CorrectedNaturalHermitianOccupationAdaptationAudit.lean",
+    "NativeCumulativePhaseFourierAudit.lean",
+    "NativeWindingConditioningDefectAudit.lean",
+    "AEChangingCellResidualDictionaryAudit.lean",
+    "DiagonalArrowDeterministicCovariationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

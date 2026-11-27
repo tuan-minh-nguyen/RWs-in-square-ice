@@ -4,12 +4,13 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has **1,299 modules and 848 audits**,
-with 21,890 permitted axiom groups and 348 axiom-free declarations. The eight
-source/client modules and four audits from `smwyisxfi` are integrated; their
-mathematical scope is recorded in `SMWYISXFI_INTEGRATION.md`. The
+remain open. The latest completed gate has **1,308 modules and 852 audits**,
+with 22,030 permitted axiom groups and 348 axiom-free declarations. The nine
+source/client modules and four audits from `smwykyr97` are integrated; their
+mathematical scope is recorded in `SMWYKYR97_INTEGRATION.md`. The
 arbitrary-limit, balanced high-probability, reconstruction/null-visibility,
 changing-cell nonlocal and remaining Whitt/FCLT inputs are still unproved.
+The new 160F and (9216/ν)K² bounds are specifically for the phase mean.
 Every accepted fragment below is bounded by its actual hypotheses; none is an
 integration certificate for the main theorem.
 

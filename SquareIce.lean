@@ -1481,3 +1481,21 @@ import SquareIce.TorusLimit.NativeFourTorusFlatSectorFloorClient
 import SquareIce.Probability.CorrectedNaturalHermitianOccupationAdaptation
 
 import SquareIce.Probability.CorrectedNaturalHermitianOccupationAdaptationClient
+
+import SquareIce.InfiniteVolume.NativeCumulativePhaseFourier
+
+import SquareIce.InfiniteVolume.NativeCumulativePhaseFourierClient
+
+import SquareIce.InfiniteVolume.NativeCumulativePhaseFourierBalancedClient
+
+import SquareIce.TorusLimit.NativeWindingConditioningDefect
+
+import SquareIce.TorusLimit.NativeWindingConditioningDefectClient
+
+import SquareIce.Components.AEChangingCellResidualDictionary
+
+import SquareIce.Components.AEChangingCellResidualDictionaryClient
+
+import SquareIce.Probability.DiagonalArrowDeterministicCovariation
+
+import SquareIce.Probability.DiagonalArrowDeterministicCovariationClient
