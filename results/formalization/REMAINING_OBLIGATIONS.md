@@ -9,17 +9,22 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,412 local modules** and **902
-registered audits**, reporting **23,097 permitted axiom groups** and **348
+The latest completed global gate checked **1,418 local modules** and **905
+registered audits**, reporting **23,182 permitted axiom groups** and **348
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1412_dependency_aware.log` and `verification/run-1412.log`. Build plus
-audit took 1189 seconds. The build was
-cache-assisted incremental, not a from-empty rebuild. Proof checks do not
-establish source fidelity of retained statistical premises.
+`BUILD_1418_dependency_aware.log` and `verification/run-1418.log`. Build plus
+audit took 1227 seconds. The build was incremental
+and dependency-aware, not a from-empty rebuild. Proof checks do not prove
+source fidelity of retained statistical premises.
 
 Latest proof/scope records:
 
+- `SMWZFLIB6_ASSEMBLY_INTEGRATION.md`: actual normalized four-torus strict
+  flux/weak-equator obstruction; full massive-primal/polarization and matched
+  residual identities with a nonempty client; conditional residual-gap moments
+  on the original observed history-conditioned spatial kernel. No scale-decay,
+  physical response, spatial independence or QIP closure is claimed.
 - `SMWZFLIB6_INTEGRATION.md`: the two literal augmented B1A1 gradient
   rows with both wnorm and HasWeakType mass-uniform bounds, and a nonzero
   two-torus unit-L1 client. The full weak vector, B1A2/B2A1 and singular-
@@ -191,6 +196,7 @@ principal target by itself.
 | `NativeAugmentedBoundedDirectPrimal`, `ChangingScaleDefect`, `CanonicalOrderedFutureBlockLaw`, `BandForcingIncrementObstruction` | Bounded Poincare and direct mass/dual bounds; old-normalization defect and current correction; whole-path past/middle/future law; exact nonzero source with zero increment budgets. Statistical hG/N4/N2, hfinite and unit-rate conditions remain explicit; no full hEnergy, changing-scale contraction, actual band forcing or QIP. |
 | `NativeAugmentedDirectResidualObstruction`, `BandForcingAbsoluteDatum`, `ChangingScaleEquatorTwoScale`, `CanonicalOrderedWholePathRecursion`, `ObservedFiniteSegmentLaw`, `AugmentedResolventDefect`, `E1BothWindingHeightVariance` | Exact residual-current counterexample and sharp finite-cell forcing estimate; exact equator/current dictionary; arbitrary ordered clock blocks; prefix-conditioned finite observed kernel; two-sided Green resolvent and defect; conditional same-law centred height-variance bounds. Every statistical/equator/DCHLRR/winding premise remains explicit; none of the main theorem or QIP is discharged. |
 | `NewB1A1WeakOneTransference` | Weak-(1,1) row bounds at every positive mass for east/diagonal B1A1 first-corrector kernels on the actual augmented carrier, with finite constants and nonconstant client. No full weak vector, other kernel family, physical response or QIP. |
+| `ChangingScaleActualStrictFlux`, `AESaturatedFairEnergyAssembly`, `ObservedFiniteSegmentMoments` | Exact numerical normalized-cell flux/current mismatch and positive equator; signed polarization, doubled residual and Cauchy energy estimate; finite observable-gap compensated first/second moments. Finite scopes, hfinite/symmetry/bounded-input and positive-stratum premises all retained; no changing-scale asymptotic, full physical response, tightness, E1 or QIP. |
 | `AESaturatedFairLocalStatistics`, `AESaturatedFairLocalMass`, `NativePhaseJointMultiplicityDictionary` | Normalized zero-boundary potential and massive-primal estimates, legacy-law-only exact dictionaries, full residual-current assembly and native cutoff-zero raw/normalized equivalence. `d≤1` remains an input; no positive-cutoff promotion or physical response is proved. |
 | `AESaturatedFairResidual`, `AESaturatedFairCelener` and `AESaturatedFairResidualSemantics` | Evaluated actual fair residual `ν∫z_i² ≤ sd/2`; matched finite-cell `celener` conditional on `d≤1`; exact seam/transverse identities `ν(R_i+S_i+T_i)=sd/2`. No positive-residual example, changing-scale asymptotic or QIP. |
 | `NativeMeanCellDuality` | Cell energy expansion and celdual give mean Young, `ab≥1`, nonnegative defect, positive inverse-flux coefficient and `sbar≥ν` under explicit four-orbit coarse integrability. Reflection/transposition scalarity proves the pp/qq normalization. Its empty-band client only tests the constant normalization. |
@@ -667,15 +673,16 @@ scope record is not a Lean proof of the input.
 
 The active next directions, which are not being claimed as completed, are:
 
-1. compute the actual changing-scale coefficients/equator statistics or a
-   literal-field obstruction, not another merely algebraic condition on them;
-2. assemble the full massive primal/residual-current energy identity with all
-   signs and mixed terms, and identify or bound its remaining statistics;
-3. extend the new concrete B1A1 endpoints to the remaining genuine vector/
-   singular/augmented-action channels required downstream, without conflating
-   row estimates, non-summable kernels or a full physical response;
-4. derive substantive process estimates on the actual clock-plus-choice history
-   and then normalized bracket/FCLT/tightness;
+1. convert the strict finite-cell response into genuine changing-cutoff mixed
+   statistics or a precisely scoped full-cell obstruction instead of presuming
+   that nonzero source implies d≤1 or contraction;
+2. use the exact polarization/current/seam identities to estimate the remaining
+   changing-cell/current statistics, retaining 2λ, ν and their signs;
+3. extend finite residual-gap moment identities to an actual continuous-time
+   compensated increment, normalized bracket/unfinished-lag estimate and their
+   FCLT/tightness prerequisites, not a false state-only or spatial Markov law;
+4. derive the genuine remaining vector/singular endpoints and actual absolute-
+   datum/tail bounds on one phase-augmented physical carrier;
 5. construct the intended E1/winding/statistical package and establish QIP,
    normalized covariance and the exact MainMomentStatement / thm:main.
 

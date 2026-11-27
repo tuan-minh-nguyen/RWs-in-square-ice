@@ -159,22 +159,25 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,412 Lean files** and all
-**902 registered audits**, with **23,097 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,418 Lean files** and all
+**905 registered audits**, with **23,182 permitted axiom groups** and **348
 axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
 `Quot.sound` occur in audited declarations. See
-`BUILD_1412_dependency_aware.log` and `verification/run-1412.log`; build plus
-audit took 1189 seconds with identical frozen
-before/after inputs. This is an incremental cache-assisted registry, not a
-from-empty rebuild. The focused proof scope is in
-[SMWZFLIB6_INTEGRATION.md](SMWZFLIB6_INTEGRATION.md).
+`BUILD_1418_dependency_aware.log` and `verification/run-1418.log`; build plus
+audit took 1227 seconds with identical frozen input
+snapshots. This is incremental and cache-assisted, not a from-empty rebuild.
+The proof boundaries are in
+[SMWZFLIB6_ASSEMBLY_INTEGRATION.md](SMWZFLIB6_ASSEMBLY_INTEGRATION.md).
 
-Two literal B1A1 first-corrector rows now have mass-uniform weak-(1,1) endpoints
-on the actual augmented phase carrier, with exact signs, offsets and finite
-constants, plus a nonconstant unit-L1 client. These are row instances, not a
-whole PiLp weak-vector result, a strong-L1 bound or a physical-response
-theorem. The remaining changing-scale, primal/current, process and main
-moment gates remain open.
+The strict-flux package proves an actual normalized four-torus response
+q₀≤3965/3968, qnew=1, nonzero current mismatch and positive equator on
+unequal cutoffs/cell sizes. The massive-primal package gives the exact signed
+polarization and complete current/seam/transverse identities with a precise
+Cauchy bound. Observed finite histories now have exact compensated first and
+conditional second moments on the actual correlated spatial law. These are
+finite-model/structural advances, not changing-scale contraction, full physical
+response, tightness, E1, QIP or thm:main. Ten reviewed proposition-valued
+letI warnings are explicitly recorded in the gate metadata.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

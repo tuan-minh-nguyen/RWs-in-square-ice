@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,412 modules and 902 registered audits**, with only
+The current root passes **1,418 modules and 905 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -1030,6 +1030,26 @@ Then U4-to-second-moment and exact common-scale omitted-stream identities give
 The scalar obstruction shows this is not yet a small mass/current bound or a
 spectral response limit: the complete band forcing and cell/hEnergy response
 must still be estimated on one carrier.
+
+**Actual strict flux, polarization and observed moments.** A signed corner
+inside the original normalized four-torus gives exact local flux 59/62. Its
+mean bound q₀≤3965/3968, qnew=1, current c≥3/3965 and positive equator are a
+strict finite-model obstruction, not changing-scale contraction or E1.
+
+The huge residual-current gap becomes algebraically explicit:
+Π=ν(E‖F‖²−E‖R‖²), Mλ=2λV+C/2−ν‖p‖²+Π/2, and Z+H+T=2D. At matched fair data
+ν(Z+H+T)=sd, with the negative −νH−νT terms retained in the current-only
+identity. The exact Cauchy bound uses √(sd/2) and √(4s+sd/2) separately; no
+small defect/current or physical response is inferred. A nonzero saturated
+two-by-two band is checked at λ=(4s²)⁻¹.
+
+For actual observed residual-gap weighted bounded spatial observables,
+conditional mean zero and second moment (1/4)∫ΣF_i² are now proved on the
+genuine prefix-conditioned partial-trajectory kernel, with genuine condExp
+and compProd integrability on positive strata. The spatial law is not IID.
+A native diagonal client gives raw mean 3/4 and exact conditional second
+moment 3/8. This is not spatial independence, optional stopping, a finite-time
+Brownian bracket, tightness or QIP.
 
 **Concrete B1A1 weak endpoint.** The first massive corrector's east and
 diagonal B1A1 phase-gradient rows now have mass-uniform weak-(1,1) bounds on

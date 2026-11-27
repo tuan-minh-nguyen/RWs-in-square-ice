@@ -1602,3 +1602,7 @@ import SquareIce.InfiniteVolume.AugmentedResolventDefectClient
 import SquareIce.TorusLimit.E1BothWindingHeightVarianceClient
 
 import SquareIce.InfiniteVolume.NewB1A1WeakOneTransferenceClient
+
+import SquareIce.Components.AESaturatedFairEnergyAssemblyClient
+import SquareIce.Components.ChangingScaleActualStrictFluxClient
+import SquareIce.Probability.ObservedFiniteSegmentMomentsClient

@@ -1,0 +1,179 @@
+/-
+Full-root external audit for the observed residual-gap moment package.
+
+The defining modules audit their private helpers and module-local instances.
+Every public declaration introduced by this package is checked below after
+importing the complete SquareIce aggregate and the nonzero actual client.
+-/
+import SquareIce
+import SquareIce.Probability.ObservedFiniteSegmentMomentsClient
+
+set_option pp.universes true
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_rateTwoCenteredResidual
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_rateTwoCenteredResidual
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_rateTwoCenteredResidual
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_rateTwoCenteredResidual
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_rateTwoCenteredResidual
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_rateTwoCenteredResidual
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_rateTwoCenteredResidual_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_rateTwoCenteredResidual_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_rateTwoCenteredResidual
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_rateTwoCenteredResidual
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_rateTwoCenteredResidual_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_rateTwoCenteredResidual_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.variance_rateTwoCenteredResidual
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.variance_rateTwoCenteredResidual
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.compensatedGapSum
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.compensatedGapSum
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_compensatedGapSum
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_compensatedGapSum
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_compensatedGapSum
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_compensatedGapSum
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_compensatedGapSum_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_compensatedGapSum_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedCompensatedSum
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSpatialCompensator
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSpatialCompensator
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum_eq_compensated_add
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedGapWeightedSum_eq_compensated_add
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedGapWeightedSum
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedGapWeightedSum
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedCompensatedSum
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedCompensatedSum
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedSpatialCompensator
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.measurable_observedSpatialCompensator
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.norm_observedSpatialCompensator_le
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.norm_observedSpatialCompensator_le
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_observedCompensatedSum_prod
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_observedCompensatedSum_prod
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedSpatialCompensator_prod
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedSpatialCompensator_prod
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_prod
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_prod
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq_prod
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq_prod
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedGapWeightedSum_prod
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedGapWeightedSum_prod
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_observedCompensatedSum
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.memLp_observedCompensatedSum
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedGapWeightedSum
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedGapWeightedSum
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSecondMomentCap
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.observedSecondMomentCap
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_spatialSqSum
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_spatialSqSum
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_spatialSqSum_le
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_spatialSqSum_le
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq_le
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_sq_le
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_norm_le
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integral_observedCompensatedSum_norm_le
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_sq_compProd
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_sq_compProd
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_compProd
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_compProd
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_realTimeFuture
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_realTimeFuture
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_sq_realTimeFuture
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.integrable_observedCompensatedSum_sq_realTimeFuture
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.condExp_observedCompensatedSum_succ
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.condExp_observedCompensatedSum_succ
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.condExp_observedCompensatedSum_sq_succ
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.condExp_observedCompensatedSum_sq_succ
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_apply
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_apply
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights_bound
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonalTwoStageWeights_bound
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.sum_diagonalTwoStageWeights
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.sum_diagonalTwoStageWeights
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.sum_diagonalTwoStageWeights_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.sum_diagonalTwoStageWeights_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_observedWalkMeasure_nextEast
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_observedWalkMeasure_nextEast
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.integral_eastRealObservable
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.integral_eastRealObservable
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.integral_one_add_eastRealObservable
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.integral_one_add_eastRealObservable
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_firstMoment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_firstMoment
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_firstMoment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_firstMoment
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_secondMoment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_secondMoment
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_secondMoment_pos
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_compensated_secondMoment_pos
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_condExp_secondMoment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.diagonal_twoStage_condExp_secondMoment
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_nonconstant
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.Client.eastRealObservable_nonconstant
