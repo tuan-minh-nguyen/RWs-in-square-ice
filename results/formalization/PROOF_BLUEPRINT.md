@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,325 modules and 859 registered audits**, with only
+The current root passes **1,327 modules and 860 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -843,9 +843,14 @@ The separately conditional `s*d/2` specialization is in
 cell evaluation is not constructed. Constant-height shear now supplies exact
 native celgaug conversions with nondegenerate clients. Adjacent cutoffs supply
 a literal residual Young bound but discard its mixed term. A separate augmented
-transposition construction proves seed saturation and fixed-phase comparison,
-while leaving the fixed-band fair-phase compatibility `hfair` explicitly open.
-The remaining next steps are that fair compatibility and the actual mean-cell
+The transposition construction proves seed saturation and fixed-phase comparison.
+Now `AEChangingCellResidualTranslatedFairPhase` also discharges the fixed-band
+`hfair` equality from seed saturation and transpose invariance: the common
+oriented value is independent of the anchoring phase, so it identifies the
+fixed and diagonal representatives at every auxiliary phase before fair
+integration. This does not substitute a diagonal integral or assert invariance
+of an unrestricted band and it does not provide scalar mean-cell evaluation.
+The remaining next steps are the actual mean-cell
 statistics, still using the same $hfinite$, local maps and phase covariance
 used by the two-cell package, not a scale-uniform figure or unrelated iteration.
 See `SMWYV7HTP_INTEGRATION.md` and `SMWYWDXRF_INTEGRATION.md` for their

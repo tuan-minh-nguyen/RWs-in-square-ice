@@ -9,16 +9,20 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,325 local modules** and **859
-registered audits**, reporting **22,165 permitted axiom groups** and **348
+The latest completed global gate checked **1,327 local modules** and **860
+registered audits**, reporting **22,172 permitted axiom groups** and **348
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1325_dependency_aware.log` and `verification/run-1325.log`. The build
+`BUILD_1327_dependency_aware.log` and `verification/run-1327.log`. The build
 was incremental and dependency-aware, not a from-empty rebuild. These checks
 do not prove source fidelity of any hypothesis retained in a theorem.
 
 Latest proof/scope records:
 
+- `SMWYYLH49_INTEGRATION.md`: constructive proof of the previously retained
+  `hfair` compatibility, with an off-diagonal fixed/reindexed phase identity
+  and a nonzero augmented-law client. Three proof packages were replayed,
+  with one canonical package integrated;
 - `SMWYWDXRF_INTEGRATION.md`: exact native shear with nonzero finite clients,
   adjacent-dyadic Young comparison, and an explicitly augmented transposition
   construction with `hfair` still retained;
@@ -107,7 +111,7 @@ principal target by itself.
 | `AEChangingCellResidualDirectDefect` and `AEChangingCellResidualDirectDefectScalar` | Direct two-axis centre response minus exact datum pairing, with a strict positive local-energy client and a conditional `s*d/2` corollary. No η, 64-fold orbit cap, constructed scalar evaluation, full `celiso` or physical response is supplied. |
 | `AEChangingCellResidualConstantShear` | Exact native celgaug conversion for coarse and centre responses, preserving the direct datum pairing at nonzero sheared data. Its actual finite-orbit client is not transpose-invariant and gives no scalar-cell evaluation. |
 | `AEChangingCellResidualDirectDefectCutoffComparison` | Finite-range residual difference for two saturated actual bands on one law, with the exact Young constants. Adjacent bands are componentwise disjoint and use one hfinite. Mixed cancellation, a cumulative full-cutoff identity and summable control remain open. |
-| `AEChangingCellResidualDihedralModel`, `...Comparison` and `...Client` | Explicit dihedral/reversal average with transported AE finiteness and affine seed reindexing. Fixed-phase transposition is proved, not mistaken for one fixed-band fair-phase response. The `hfair` equality and original-law celiso remain open. |
+| `AEChangingCellResidualDihedralModel`, `...Comparison` and `...Client` | Explicit dihedral/reversal average with transported AE finiteness and affine seed reindexing. Fixed-phase transposition is proved, not mistaken for equal bands. The subsequent translated-fair-phase reconstruction discharges `hfair` for this family. Original-law full celiso and scalar evaluations remain open. |
 | `NativeMeanCellDuality` | Cell energy expansion and celdual give mean Young, `ab≥1`, nonnegative defect, positive inverse-flux coefficient and `sbar≥ν` under explicit four-orbit coarse integrability. Reflection/transposition scalarity proves the pp/qq normalization. Its empty-band client only tests the constant normalization. |
 | `Celmass2LocalStatistics` and finite-cell duality/Poincare tools | Local potential, gradient, primal and residual-current consequences of a fixed-datum `celiso` are available. These are not `celshort`, `celwide`, `celall`, full changing-field `celiso`, or a small-mass response theorem. |
 
@@ -582,10 +586,13 @@ scope record is not a Lean proof of the input.
 
 The active next directions, which are not being claimed as completed, are:
 
-1. prove the fixed-band fair-phase compatibility `hfair` between the reindexed
-   transposed family and the original band, rather than substituting fixed
-   phase equality; then obtain the actual mean-cell evaluation and continue
-   coherent short-comparison steps with summable bounds;
+1. use the now proved fixed-band fair-phase compatibility from
+   `AEChangingCellResidualTranslatedFairPhase` to obtain the actual mean-cell
+   evaluation and coherent short-comparison steps with summable bounds. This
+   is supported by an off-diagonal phase argument using saturated translated
+   reconstruction, not a phase-diagonal conversion alone, and has an explicit
+   positive augmented-law client;
+2. nonempty changing-field symmetry/integrability and full four-block `celiso`;
 2. nonempty changing-field symmetry/integrability and full four-block `celiso`;
 3. intended E1/raw torus convergence and positive sector mass, with transport of finite parent and flip mechanisms;
 4. intended-model reconstruction/null visibility, an off-diagonal covariation,

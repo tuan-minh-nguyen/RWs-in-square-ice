@@ -1533,3 +1533,7 @@ import SquareIce.Components.AEChangingCellResidualDihedralModel
 import SquareIce.Components.AEChangingCellResidualDihedralComparison
 
 import SquareIce.Components.AEChangingCellResidualDihedralClient
+
+import SquareIce.Components.AEChangingCellResidualTranslatedFairPhase
+
+import SquareIce.Components.AEChangingCellResidualTranslatedFairPhaseClient

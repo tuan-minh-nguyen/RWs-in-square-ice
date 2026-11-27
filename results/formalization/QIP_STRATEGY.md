@@ -4,10 +4,16 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has **1,325 modules and 859 audits**,
-with 22,165 permitted axiom groups and 348 axiom-free declarations. The seven
+remain open. The latest completed gate has **1,327 modules and 860 audits**,
+with 22,172 permitted axiom groups and 348 axiom-free declarations. The seven
 source/client modules and three audits from `smwyna2vv` are integrated; their
-mathematical scope is recorded in `SMWYNA2VV_INTEGRATION.md`. Three further
+mathematical scope is recorded in `SMWYNA2VV_INTEGRATION.md`.
+Two further modules and one audit from `smwyylh49` prove exact fixed-band fair
+compatibility from seed saturation and transpose preservation. Three
+independent off-diagonal constructions were replayed; only one is integrated,
+without duplicating equivalent public theorems, as recorded in
+`SMWYYLH49_INTEGRATION.md`. This closes `hfair` for the actual construction
+but is not its numerical evaluation and is not full celiso. Three further
 modules and one audit from `smwyv7htp` prove the direct residual defect and
 conditional scalar specialization recorded in `SMWYV7HTP_INTEGRATION.md`.
 Seven additional modules and three audits from `smwywdxrf` give constant-height
@@ -108,10 +114,14 @@ norm and all other hypotheses explicitly retained. That input—and hence the
 actual changing-cell `celiso` required for the physical response—remains open.
 Now also available are exact native shear, an adjacent-band Young bound and a
 transposed seed-saturated comparison on a separate augmented stationary law.
-These mechanisms have real nonzero clients. Their reindexed transposed family
-needs the separate displayed `hfair` equality before its residual estimate can
-be placed on the original band's fair-phase right side. No whole-band symmetry
-or cutoff-Cauchy chain is inferred from those fixed-phase comparisons.
+These mechanisms have real nonzero clients.
+The reindexed transposed family's formerly separate `hfair` equality has now
+been proved by three independent constructions from saturated values and
+transpose preservation. It identifies the fixed representative and its diagonal
+representative at *every* auxiliary phase before fair integration. This proves
+the currently required fair-phase compatibility, but not whole-band isotropy,
+an arbitrary marked-band equality, a scalar centre-response evaluation, or a
+cutoff-Cauchy chain.
 
 ### 3. Pass from finite-time controls to a common augmented continuous bracket
 

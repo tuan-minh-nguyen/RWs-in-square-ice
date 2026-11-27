@@ -1,0 +1,30 @@
+/-
+Copyright (c) 2026 Square Ice formalisation contributors.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import SquareIce
+import SquareIce.Components.AEChangingCellResidualTranslatedFairPhaseClient
+
+/-!
+# Complete-root aggregate and public signature/foundation audit
+
+`SquareIce` is imported in full, followed by the translated fair-phase source
+and its nonzero client.  Every new public theorem is checked with full `@`
+explicitness and has its transitive axioms printed.
+-/
+
+#check @SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.value_transposedSaturatedData_of_isSeedSaturated
+#check @SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.phaseValue_transposedSaturatedData_offDiagonal
+#check @SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.phaseObservable_transposedSaturatedData_offDiagonal
+#check @SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.integral_phaseCentreResponse_transposedSaturatedData_fixedPhase
+#check @SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.augmentedResidualZ_sq_le_originalPhaseCentreResponse
+#check @SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.Client.symmetricBand_zero_fixedPhase_fairPhase
+#check @SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.Client.symmetricBand_zero_pos_fairPhase_and_originalDefect
+
+#print axioms SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.value_transposedSaturatedData_of_isSeedSaturated
+#print axioms SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.phaseValue_transposedSaturatedData_offDiagonal
+#print axioms SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.phaseObservable_transposedSaturatedData_offDiagonal
+#print axioms SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.integral_phaseCentreResponse_transposedSaturatedData_fixedPhase
+#print axioms SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.augmentedResidualZ_sq_le_originalPhaseCentreResponse
+#print axioms SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.Client.symmetricBand_zero_fixedPhase_fairPhase
+#print axioms SquareIce.CelisoDuality.AEChangingCellResidual.TranslatedFairPhase.Client.symmetricBand_zero_pos_fairPhase_and_originalDefect

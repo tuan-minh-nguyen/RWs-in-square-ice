@@ -57,20 +57,23 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,325 local Lean modules and 859 registered audits**;
+- **1,327 local Lean modules and 860 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **22,165 permitted axiom groups** and **348
+  declarations, including **22,172 permitted axiom groups** and **348
   axiom-free declarations**.
 
-The root build is `BUILD_1325_dependency_aware.log`, and the complete audit log
-is `verification/run-1325.log`, both under `results/formalization/`. These are
+The root build is `BUILD_1327_dependency_aware.log`, and the complete audit log
+is `verification/run-1327.log`, both under `results/formalization/`. These are
 cache-assisted full checks, not from-empty rebuilds. Passing them does not
 prove the intended plane model or any theorem retained as a hypothesis.
 
 The latest scope record is
+[`SMWYYLH49_INTEGRATION.md`](results/formalization/SMWYYLH49_INTEGRATION.md).
+It proves the formerly conditional fixed-band `hfair` compatibility from exact
+seed saturation and transposition preservation, using an off-diagonal phase
+argument and a genuine augmented-law client. Further cell comparisons are in
 [`SMWYWDXRF_INTEGRATION.md`](results/formalization/SMWYWDXRF_INTEGRATION.md).
-It covers exact constant-height shear, adjacent-band residual comparison and
-transposition on an explicitly augmented law. The intermediate direct defect
+The intermediate direct defect
 and scalar corollary are recorded in
 [`SMWYV7HTP_INTEGRATION.md`](results/formalization/SMWYV7HTP_INTEGRATION.md).
 The previous accepted package is in
@@ -85,8 +88,9 @@ Selected verified developments are:
 - exact constant-height shear with nonzero anisotropic finite-orbit and dyadic
   clients, adjacent-band Young comparison with strict scale and activity
   disjointness, and a transposed seed-saturated family on an explicitly
-  augmented stationary law; its remaining fair-phase compatibility `hfair`
-  remains an input;
+  augmented stationary law. Fixed-band fair-phase compatibility is proved from
+  saturated reconstructed values, with no hypothesis that arbitrary marked
+  bands are isotropic;
 - the direct fair-phase centre-response-minus-datum bound, with no orbit
   factor 64, a strictly positive local-energy client, and a conditional $s*d/2$
   corollary whose exact mean-cell evaluation remains an input, not a supplied
