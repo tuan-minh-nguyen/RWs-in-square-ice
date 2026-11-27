@@ -59,7 +59,7 @@ The current source checkpoint has:
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
   declarations.
 
-The root build is `BUILD_1275_dependency_aware.log`, and the complete audit log
+The root build is `BUILD_1283_dependency_aware.log`, and the complete audit log
 is `verification/run-1275.log`, both under `results/formalization/`. These are
 cache-assisted full checks, not from-empty rebuilds. Passing them does not
 prove the intended plane model or any theorem retained as a hypothesis.
