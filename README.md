@@ -57,17 +57,20 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,315 local Lean modules and 855 registered audits**;
+- **1,318 local Lean modules and 856 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **22,116 permitted axiom groups** and **348
+  declarations, including **22,120 permitted axiom groups** and **348
   axiom-free declarations**.
 
-The root build is `BUILD_1315_dependency_aware.log`, and the complete audit log
-is `verification/run-1315.log`, both under `results/formalization/`. These are
+The root build is `BUILD_1318_dependency_aware.log`, and the complete audit log
+is `verification/run-1318.log`, both under `results/formalization/`. These are
 cache-assisted full checks, not from-empty rebuilds. Passing them does not
 prove the intended plane model or any theorem retained as a hypothesis.
 
-The detailed scope record is
+The latest scope record is
+[`SMWYV7HTP_INTEGRATION.md`](results/formalization/SMWYV7HTP_INTEGRATION.md).
+It records the direct fair-phase residual-defect theorem and the separately
+conditional scalar corollary. The previous accepted package is in
 [`SMWYNA2VV_INTEGRATION.md`](results/formalization/SMWYNA2VV_INTEGRATION.md).
 Four bounded independent reviews and their primary-source corrections are in
 [`SMWYSYL0N_REVIEW.md`](results/formalization/SMWYSYL0N_REVIEW.md); they prove
@@ -76,6 +79,10 @@ no new QIP fragment. The mathematical proof blueprint is
 cited quantities, native proof arguments and unproved inputs in detail.
 Selected verified developments are:
 
+- the direct fair-phase centre-response-minus-datum bound, with no orbit
+  factor 64, a strictly positive local-energy client, and a conditional $s*d/2$
+  corollary whose exact mean-cell evaluation remains an input, not a supplied
+  `celiso` theorem;
 - finite/coherent physical-sign transport and restricted flat-family flip laws
   through real zero-winding weak clusters;
 - strict finite parent ordering and a nonempty three-layer source-simple

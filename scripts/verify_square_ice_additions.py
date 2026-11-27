@@ -919,6 +919,7 @@ AUDITS = [
     "NativeCumulativePhaseOddRecoveryAudit.lean",
     "DiagonalArrowNormalizedGridAudit.lean",
     "AEChangingCellResidualAreaGluingAudit.lean",
+    "AEChangingCellResidualDirectDefectAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

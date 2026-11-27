@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,315 modules and 855 registered audits**, with only
+The current root passes **1,318 modules and 856 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -815,7 +815,7 @@ kept. Crucially, it does not assume one fixed phase is anchor-stationary.
 Remaining target inputs are changing-field `celiso` and a genuine small
 defect, not just a nonzero finite-one-field bound.
 
-**The immediate sharper interface.** The 64-fold cap from
+**Checked direct residual-defect layer.** The 64-fold cap from
 `augmentedResidualZ_sq_le_phaseOrbitMean` is a coarse cap, not the desired
 small residual. After the area-uniform bound, apply
 `integral_augmentedLocalDifference_eq_phase_integral`,
@@ -835,11 +835,16 @@ $O=2\bar{\mathbf s}(1+d/2)$, reads $126\bar{\mathbf s}+32\bar{\mathbf s}d$,
 and is not an argument for the small target $\bar{\mathbf s}d$. The latter
 cannot be earned by simply inserting `celiso` into the 64-fold theorem.
 
-Under the normalized scalar cell data whose input is currently separately
-supported, this direct lemma is the right next step before broader residual
-and response statistics. It requires the same $hfinite$, local maps and phase
-covariance used by the two-cell package, not an assumed scale-uniform figure
-or unrelated iteration.
+The checked declaration is
+`AreaGluing.augmentedResidualZ_sq_le_phaseCentreResponse`, with its public
+normalized identity alongside it in `AEChangingCellResidualDirectDefect`.
+The separately conditional `s*d/2` specialization is in
+`AEChangingCellResidualDirectDefectScalar`; its exact supplied phase-averaged
+cell evaluation is not constructed. The remaining next steps are an actual
+changing-cell field instantiation and those mean-cell statistics, still using
+the same $hfinite$, local maps and phase covariance used by the two-cell
+package, not a scale-uniform figure or unrelated iteration. See
+`SMWYV7HTP_INTEGRATION.md` for its verification record and scope.
 
 
 Split omitted increments into stream intervals and error $t_n$:

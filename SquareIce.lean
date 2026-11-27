@@ -1513,3 +1513,9 @@ import SquareIce.Probability.DiagonalArrowNormalizedGridClient
 import SquareIce.Components.AEChangingCellResidualAreaGluing
 
 import SquareIce.Components.AEChangingCellResidualAreaGluingClient
+
+import SquareIce.Components.AEChangingCellResidualDirectDefect
+
+import SquareIce.Components.AEChangingCellResidualDirectDefectScalar
+
+import SquareIce.Components.AEChangingCellResidualDirectDefectClient

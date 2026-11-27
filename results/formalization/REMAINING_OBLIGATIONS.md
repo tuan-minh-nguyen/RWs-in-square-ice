@@ -9,16 +9,19 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,315 local modules** and **855
-registered audits**, reporting **22,116 permitted axiom groups** and **348
+The latest completed global gate checked **1,318 local modules** and **856
+registered audits**, reporting **22,120 permitted axiom groups** and **348
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1315_dependency_aware.log` and `verification/run-1315.log`. The build
+`BUILD_1318_dependency_aware.log` and `verification/run-1318.log`. The build
 was incremental and dependency-aware, not a from-empty rebuild. These checks
 do not prove source fidelity of any hypothesis retained in a theorem.
 
 Latest proof/scope records:
 
+- `SMWYV7HTP_INTEGRATION.md`: direct residual defect, actual positive-energy
+  dyadic client, and conditional scalar residual corollary, registered through
+  `AEChangingCellResidualDirectDefectAudit` with its own gate/hash records;
 - `SMWYSYL0N_REVIEW.md`: four bounded independently checked review bundles,
   the raw/ordered/zero-winding distinction and Whitt/verification corrections;
   these reviews establish no new main mathematical fragment;
@@ -98,6 +101,7 @@ principal target by itself.
 | `NativePhaseCumulativeN2Bridge` | Actual Environment×Phase L2 omitted increments use both phase anchors and all three paths. The shared unit-datum bound is `160*dyadicIncrementSecondFactor*(s*d+s⁻¹)` for β≥14. The factor 2 comes from two translated origin tails. |
 | `NativePhaseCumulativeN4Bridge` | Actual phase L4 residual has the same path/anchor data and exact `‖T‖⁴ = (‖v₀‖⁴+‖v₁‖⁴)/2` averaging. The bound is `2*nativeShiftedTailBound4` for β>18. Literal three-face omitted increments are constructed; the weighted budget is in the following NativePhaseN4DyadicBudget result. |
 | `NativePhaseN4DyadicBudget` | Three literal L4 omitted norms give `3*(2*nativeShiftedTailBound4)`, with the derived budget `(9216/ν)*K²`; the shared unit-datum N2 has constant `160F`. All β>18/geometric/dictionary inputs remain. The new phase coefficient is not identified with scalar `celmass2N4` or its physical response: the augmented covariance/dual-residual dictionary remains open. |
+| `AEChangingCellResidualDirectDefect` and `AEChangingCellResidualDirectDefectScalar` | Direct two-axis centre response minus exact datum pairing, with a strict positive local-energy client and a conditional `s*d/2` corollary. No η, 64-fold orbit cap, constructed scalar evaluation, full `celiso` or physical response is supplied. |
 | `NativeMeanCellDuality` | Cell energy expansion and celdual give mean Young, `ab≥1`, nonnegative defect, positive inverse-flux coefficient and `sbar≥ν` under explicit four-orbit coarse integrability. Reflection/transposition scalarity proves the pp/qq normalization. Its empty-band client only tests the constant normalization. |
 | `Celmass2LocalStatistics` and finite-cell duality/Poincare tools | Local potential, gradient, primal and residual-current consequences of a fixed-datum `celiso` are available. These are not `celshort`, `celwide`, `celall`, full changing-field `celiso`, or a small-mass response theorem. |
 
@@ -572,7 +576,10 @@ scope record is not a Lean proof of the input.
 
 The active next directions, which are not being claimed as completed, are:
 
-1. a genuine AE/local mean-cell carrier and the augmented N2/N4-to-physical covariance dictionary;
+1. instantiate an actual changing-cell field with a common hfinite and prove
+   phase-averaged mean-cell evaluations toward `celiso`, feeding the now checked
+   direct residual theorem and conditionally specialized defect; then take a
+   finite sequence of coherent short-comparison steps;
 2. nonempty changing-field symmetry/integrability and full four-block `celiso`;
 3. intended E1/raw torus convergence and positive sector mass, with transport of finite parent and flip mechanisms;
 4. intended-model reconstruction/null visibility, an off-diagonal covariation,
