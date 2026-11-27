@@ -1554,3 +1554,8 @@ import SquareIce.Components.AESaturatedFairNormalization
 import SquareIce.Components.AESaturatedFairNormalizationClient
 import SquareIce.Components.AESaturatedFairPhysical
 import SquareIce.Components.AESaturatedFairPhysicalClient
+import SquareIce.Components.AESaturatedFairResidual
+import SquareIce.Components.AESaturatedFairResidualClient
+import SquareIce.Components.AESaturatedFairCelener
+import SquareIce.Components.AESaturatedFairCelenerClient
+import SquareIce.Components.AESaturatedFairResidualSemantics

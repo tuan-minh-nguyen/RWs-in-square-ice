@@ -159,22 +159,25 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,343 Lean files** and all
-**868 registered audits**, with **22,301 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,348 Lean files** and all
+**871 registered audits**, with **22,338 permitted axiom groups** and **348
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1343_dependency_aware.log` and
-`verification/run-1343.log`; build plus audit completed in 1147
+`Classical.choice` and `Quot.sound`. See `BUILD_1348_dependency_aware.log` and
+`verification/run-1348.log`; build plus audit completed in 1107
 seconds with identical frozen before/after input snapshots. This registry is
 incremental and dependency-aware, not a from-empty rebuild. Current proof
-scopes are in [SMWZ230ND_INTEGRATION.md](SMWZ230ND_INTEGRATION.md).
+scopes are in [SMWZ36K25_INTEGRATION.md](SMWZ36K25_INTEGRATION.md).
 
 For a complete all-odd seed-saturated actual band with the required square
-symmetries, the current packages prove actual fair Young/positivity/zero-trial
-bounds, the fair normalized `celiso` diagonal matrix, and the local matched
-identities `fairLocalEnergy = 2*s + s*d/2` and `fairLocalDifference = s*d/2`
-at `(e_i,s*e_i)`. The exact `-2<p,q>` correction is retained. These are finite
-normalized-cell results, not scale-uniform smallness, E1 construction,
-spectral-scale identification, changing-cell contraction or QIP.
+symmetries, `AESaturatedFairResidual` proves the actual two-axis phase-joint
+residual bound `ν∫z_i² ≤ s*d/2`; `AESaturatedFairCelener` proves the matched
+zero-boundary gradient estimate `|ν*cellGradientMoment-(s-ν)| ≤ s*sqrt d`,
+with `d≤1` still an input. Exact seam/transverse identities
+`ν*(R_i+S_i+T_i)=s*d/2` preserve all local terms and boundary weights. The
+full `-2<p,q>` correction and original phase-law/offset product are retained.
+These remain finite normalized-cell results, not strict residual positivity,
+scale-uniform smallness, E1 construction, spectral-scale identification,
+changing-cell contraction or QIP.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

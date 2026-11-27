@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,343 modules and 868 registered audits**, with only
+The current root passes **1,348 modules and 871 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -864,7 +864,7 @@ zero mixed blocks. This is not a numerical $2\bar{\mathbf s}+\bar{\mathbf s}d/2$
 evaluation and does not remove the orbit average. Fair local energy/difference
 transport preserves $-2\langle p,q\rangle$.
 
-The remaining next steps are genuine same-marked canonical-field covariance,
+At this earlier stage, the remaining next steps were genuine same-marked canonical-field covariance,
 an autonomous actual mean-cell evaluation and changing-scale defect control,
 still using the same $hfinite$, local maps and phase covariance as the
 two-cell package. They are not supplied by arbitrary marked-family transpose
@@ -890,7 +890,9 @@ identities, not yet the autonomous fair-phase energy/residual evaluation or a
 scale-uniform small estimate. The immediate next obligation is to carry this
 normalization through the actual fair-phase `phaseJointCellDataMap`, retain
 $-2\langle p,q\rangle$, and only then address the changing-scale response.
-Its independently checked `m2`/`m3` covariance proofs are not duplicated.
+The later fair-phase packages below carry this normalization through the
+actual `phaseJointCellDataMap`. Its independently checked `m2`/`m3` covariance
+proofs are not duplicated.
 
 **Actual fair-phase normalization and matched moments.** `AEFairMeanCellDuality`
 averages Young before scaling and proves the two-axis product bound and
@@ -908,9 +910,22 @@ subtraction is retained. The matched energy is positive from $s>0$ and
 $d\ge0$, not from assuming $d>0$. Its canonical coefficient aliases are
 checked by `rfl`. This is not an autonomous spectral-scale statement, a
 scale-uniform defect bound, a changing-cell contraction or a physical
-response asymptotic. It supplies the exact finite-cell evaluation needed by
-the direct residual corollary, whose consumer must now be instantiated.
+response asymptotic. The next `AESaturatedFairResidual` and `AESaturatedFairCelener` packages
+consume exactly that evaluation on the literal phase-joint law.
 
+**Evaluated fair residual and `celener`.** `AESaturatedFairResidual` discharges
+the direct residual theorem's former exact quadratic-response premise using
+the matched fair evaluation, and proves both-axis bounds
+$\nu\mathbb E z_i^2\le sd/2$ for the actual phase-joint residual.
+`AESaturatedFairCelener` applies Fubini on the original phase-law product with
+uniform offsets and obtains
+$|\nu\,\texttt{cellGradientMoment}-(s-\nu)|\le s\sqrt d$ for the literal
+zero-boundary Dirichlet minimizer. The condition $d\le1$ is retained.
+`AESaturatedFairResidualSemantics` proves the exact two-axis decomposition
+$\nu(R_i+S_i+T_i)=sd/2$, retaining all boundary-half weights and transverse
+terms. A positive residual implies $d>0$, but no positive-residual example is
+constructed. These fixed-cell results do not establish changing-scale defect
+smallness, spectral response, E1, MainMomentStatement or QIP.
 
 Split omitted increments into stream intervals and error $t_n$:
 $$d(h-g)=d\bar h_{>R}+dt_n.$$
