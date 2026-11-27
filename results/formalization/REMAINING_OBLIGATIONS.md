@@ -9,17 +9,24 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,334 local modules** and **864
-registered audits**, reporting **22,215 permitted axiom groups** and **348
+The latest completed global gate checked **1,337 local modules** and **865
+registered audits**, reporting **22,247 permitted axiom groups** and **348
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1334_dependency_aware.log` and `verification/run-1334.log`. Build plus
-audit elapsed 1319 seconds. The build was incremental
+`BUILD_1337_dependency_aware.log` and `verification/run-1337.log`. Build plus
+audit elapsed 1123 seconds. The build was incremental
 and dependency-aware, not a from-empty rebuild. These checks do not prove
 source fidelity of any hypothesis retained in a theorem.
 
+
 Latest proof/scope records:
 
+- `SMWZ10KWN_INTEGRATION.md`: complete-index saturated-field covariance,
+  native fixed-band scalar pp/qq blocks and the full `sbar`/`d` diagonal
+  normalization, with duality signs and a positive normalized-energy client.
+  This is not numerical asymptotics, changing-scale `celiso` or plane-law
+  realization; two overlapping covariance proofs were retained as independent
+  checks only;
 - `SMWYZZR70_INTEGRATION.md`: fixed-band mixed cancellation and one-phase
   positivity/product bounds, same-marked scalarity criteria, and evaluated
   four-observable fair response with exact local residual transport. No full
@@ -121,6 +128,7 @@ principal target by itself.
 | `AEChangingCellResidualDihedralFourBlock` | Fixed-band four-by-four response with zero mixed blocks by reversal and arbitrary-data fair conversion for a reindexed transposed marked representative. Same-marked covariance remains a separate criterion, not a consequence of the conversion. |
 | `AENormalizedMeanCellFixedBand` and `...Scalarity` | Actual fixed-band matrix is symmetric and nonzero, with both mixed blocks zero, `qq00>0` and `pp00*qq00≥1`; pp/qq scalarity is exactly equivalent to explicit same-marked reflection/transpose covariance on native axes. Neither scalarity nor that covariance is asserted. |
 | `AESaturatedFairMeanCell` | Four-observable fair four-block with explicit half-two-axis-trace pp/qq coefficients, reversal-cancellation, positive qq and exact local energy/`F-R` transport retaining `-2⟨p,q⟩`. No same-mark scalarity, numerical response, changing-scale defect or QIP conclusion. |
+| `AESaturatedSameField` and `AESaturatedFixedBandNormalization` | Complete all-odd seed saturation at a fixed scale determines the band by proof irrelevance; the actual oriented primitives, zero gauges, finite-component fibres and radius interval are stable under reflection/transposition. The native fixed-band matrix has the literal `sbar`/`d` diagonal shape, with `d≥0`, positive flux coefficient and `ν≤sbar`. It is not the changing-cutoff theorem, a numerical response or a construction of the intended plane law. |
 | `NativeMeanCellDuality` | Cell energy expansion and celdual give mean Young, `ab≥1`, nonnegative defect, positive inverse-flux coefficient and `sbar≥ν` under explicit four-orbit coarse integrability. Reflection/transposition scalarity proves the pp/qq normalization. Its empty-band client only tests the constant normalization. |
 | `Celmass2LocalStatistics` and finite-cell duality/Poincare tools | Local potential, gradient, primal and residual-current consequences of a fixed-datum `celiso` are available. These are not `celshort`, `celwide`, `celall`, full changing-field `celiso`, or a small-mass response theorem. |
 
@@ -595,19 +603,16 @@ scope record is not a Lean proof of the input.
 
 The active next directions, which are not being claimed as completed, are:
 
-1. use the checked normalized response and scalarity criterion to isolate and
-   prove genuine canonical same-marked-field reflection/transposition
-   covariance, including the component primitive, gauge and radius cutoff.
-   Current fair transport between transposed marked representatives and
-   four-observable scalarity do not prove this fixed physical-field input;
-2. obtain an autonomous source fair-response evaluation of the form `2*s+s*d/2`
-   and nonempty changing-field/full four-block `celiso`, then derive coherent
-   short-comparison steps with summable bounds. Fixed-band `qq00>0` and
-   `pp00*qq00≥1`, and exact `F-R` transport, are available but are not the
-   source evaluation or a scale estimate;
-3. intended E1/raw torus convergence and positive sector mass, with transport of finite parent and flip mechanisms;
-4. intended-model reconstruction/null visibility, an off-diagonal covariation,
-   and normalized bracket convergence beyond the conditional diagonal regular version.
+1. promote the proved fixed-field covariance and native normalization to the
+   actual fair-phase response through `phaseJointCellDataMap`, proving fair
+   positivity, variational duality and zero-trial normalization rather than
+   multiplying per-phase conclusions naively;
+2. evaluate the matched fair local energy and `F-R` residual as `2*s+s*d/2`
+   and `s*d/2`, preserving the exact `-2<p,q>` term; then obtain changing-scale
+   defect bounds and `celshort`/`celwide`/`celall`. The fixed-cell diagonal
+   equality and finite positive-energy client do not imply scale-uniform
+   smallness or an intended model;
+
 
 Subsequent high-value targets, in dependency order:
 

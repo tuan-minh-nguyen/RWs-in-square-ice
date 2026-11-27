@@ -159,21 +159,25 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,334 Lean files** and all
-**864 registered audits**, with **22,215 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,337 Lean files** and all
+**865 registered audits**, with **22,247 permitted axiom groups** and **348
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1334_dependency_aware.log` and
-`verification/run-1334.log`; build plus audit completed in 1319
-seconds with identical frozen before/after input snapshots. The registry is
+`Classical.choice` and `Quot.sound`. See `BUILD_1337_dependency_aware.log` and
+`verification/run-1337.log`; build plus audit completed in 1123
+seconds with identical frozen before/after input snapshots. This registry is
 incremental and dependency-aware, not a from-empty rebuild. Current proof
-scopes are in [SMWYZZR70_INTEGRATION.md](SMWYZZR70_INTEGRATION.md).
+scopes are in [SMWZ10KWN_INTEGRATION.md](SMWZ10KWN_INTEGRATION.md).
 
-The `smwyzzr70` package proves fixed-band mixed-block cancellation, positive
-pure-flux response and the aligned pp/qq product bound, an exact same-marked
-scalarity-covariance criterion, and a four-observable fair four-block with
-explicit half-trace pp/qq coefficients. Fair local residual transport retains
-`-2<p,q>`. These results do not prove same-marked physical-field covariance,
-an autonomous `2*s+s*d/2` source evaluation, changing-scale `celiso` or QIP.
+The `smwz10kwn` package proves complete all-odd seed-saturated actual-field
+covariance and the native fixed-band `celiso` diagonal shape: with
+`sbar=qq00⁻¹` and `d=2*(pp00*qq00-1)`, the pp block is
+`sbar*(1+d/2) • I` and the qq block is `sbar⁻¹ • I`, with zero mixed blocks,
+`d≥0` and `ν≤sbar`. Its augmented-law client has positive genuine normalized
+local energy. This does not compute numerical coefficients, construct the
+intended plane law, prove changing-scale contraction, physical response or QIP.
+The overlapping `m2`/`m3` covariance proofs were independently checked but not
+duplicated in the root.
+
 
 Four further reviewed packages supply the exact four-state zero-winding
 four-torus sign fibre, the all-count physical Hermitian bridge, actual

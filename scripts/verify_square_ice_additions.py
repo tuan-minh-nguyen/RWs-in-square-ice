@@ -928,6 +928,7 @@ AUDITS = [
     "AENormalizedMeanCellFixedBandAudit.lean",
     "AESaturatedFairMeanCellAudit.lean",
     "AESaturatedFairMeanCellClientAudit.lean",
+    "AESaturatedFixedBandAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

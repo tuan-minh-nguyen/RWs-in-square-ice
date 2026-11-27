@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,334 modules and 864 registered audits**, with only
+The current root passes **1,337 modules and 865 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -871,6 +871,26 @@ two-cell package. They are not supplied by arbitrary marked-family transpose
 conversion, a finite augmented client or the four-observable evaluation alone.
 See `SMWYZZR70_INTEGRATION.md` for the three reviewed scopes and the exact
 same-band gap.
+
+**Complete-index saturated-field covariance.** `AESaturatedSameField` proves
+that seed saturation at a fixed scale determines the complete all-odd AE band,
+so its affine reindexed transposed and reflected marked representatives are
+literally the original band. The actual zero-on-infinite primitives, finite
+support gauges, sign orientation and radius interval are preserved. Hence the
+same fixed band/phase/cell has reflection and transpose covariance and scalar
+pp/qq diagonal blocks. This does not assert covariance of an arbitrary marked
+subfamily, construct the intended plane law or replace the common AE witness.
+
+`AESaturatedFixedBandNormalization` then defines the fixed-band $b^{-1}$ and
+$d=2(ab-1)$ on the actual normalized native matrix. One-phase duality gives
+$d\ge0$, zero trial gives $\nu\le b^{-1}$, the pure-flux coefficient is strictly
+positive, and height reversal kills the mixed blocks. The literal matrix has
+pp block $b^{-1}(1+d/2)I_2$ and qq block $bI_2$. These are fixed-cell algebraic
+identities, not yet the autonomous fair-phase energy/residual evaluation or a
+scale-uniform small estimate. The immediate next obligation is to carry this
+normalization through the actual fair-phase `phaseJointCellDataMap`, retain
+$-2\langle p,q\rangle$, and only then address the changing-scale response.
+Its independently checked `m2`/`m3` covariance proofs are not duplicated.
 
 
 Split omitted increments into stream intervals and error $t_n$:
