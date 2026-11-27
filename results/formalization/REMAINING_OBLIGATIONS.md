@@ -9,17 +9,22 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,372 local modules** and **882
-registered audits**, reporting **22,612 permitted axiom groups** and **348
+The latest completed global gate checked **1,380 local modules** and **886
+registered audits**, reporting **22,732 permitted axiom groups** and **348
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1372_dependency_aware.log` and `verification/run-1372.log`. Build plus
-audit elapsed 1102 seconds. The build was incremental
-and dependency-aware, not a from-empty rebuild. These checks do not prove
-source fidelity of any hypothesis retained in a theorem.
+`BUILD_1380_dependency_aware.log` and `verification/run-1380.log`. Build plus
+audit took 1110 seconds. The build was incremental
+and dependency-aware, not a from-empty rebuild. Compilation does not establish
+source fidelity of any theorem's retained hypotheses.
 
 Latest proof/scope records:
 
+- `SMWZ9QLA3_INTEGRATION.md`: literal bounded tiled potential and
+  finite-cutoff hU4, integrable successor-gradient response, exact cumulative
+  mean-cell pressure/inverse-flux correction, and finite-block clock
+  independence/product Poisson laws. No infinite-cutoff identification, matrix
+  ordering, response asymptotic, arbitrary-Borel PPP or QIP is claimed;
 - `SMWZ7AI10_INTEGRATION.md`: bounded augmented-cell covariance,
   observable measurability and fourth-gradient statistics; full cumulative
   raw/normalized excess; joint-carrier N2 and phase N4 at a common cutoff; the
@@ -160,6 +165,7 @@ principal target by itself.
 | `AEFairMeanCellDuality`, `AESaturatedFairNormalization` and `AESaturatedFairPhysical` | Actual fair Young/duality/positivity and zero-trial normalization; fair native matrix `diag(sbar(1+d/2)I, sbar⁻¹I)` on a complete saturated AE band; exact matched-axis `2*s+s*d/2` and `s*d/2`, including the `-2<p,q>` term. These are finite-cell identities, not scale-smallness, E1 or physical response. |
 | `RawComponentConditionalMoments`, `NativePhaseAugmentedBoundedBridge`, `NativeCelmass2ResponseAssembly`, `NativeSuccessorCellCorrector` | Exact positive-cutoff multiplicity excess, literal joint phase-carrier/native path $L^2$ tails, conditional native-budget response plus finite-range replacement obstruction, and successor minimizer Euler equations/integrated massive polarization. E3, canonical cumulative `celiso`, direct bounded operator and changing-scale/physical response remain open. |
 | `NativeAugmentedBoundedCellTrial/Response`, `RawCumulativePhysicalComparison`, `NativePhaseAugmentedN2DyadicBudget`, `WholeResidualStrongMarkov` | Literal bounded-cell covariance/measurability and integrated fourth-gradient bound; cumulative cross-band covariance and nonnegative diagonal excess; joint N2 plus phase N4 budgets at one cutoff; full post-straddle exponential future and strict-gap-prefix independence. No tiled hU4, response assumption, multi-interval independent increments or QIP conclusion. |
+| `NativeAugmentedBoundedTiledTrialU4`, `NativeAugmentedSuccessorResponse`, `RawCumulativeMeanCellCorrection`, `CanonicalFiniteUnionJointLaw` | Literal bounded tiled L4/hU4; arbitrary-tilt mixed-gradient integrability and successor Euler systems; bounded raw/normalized exact pressure/flux correction; independence and exact product laws on arbitrary finite disjoint clock unions. No infinite-cutoff link, matrix ordering, physical response or all-Borel PPP conclusion. |
 | `AESaturatedFairLocalStatistics`, `AESaturatedFairLocalMass`, `NativePhaseJointMultiplicityDictionary` | Normalized zero-boundary potential and massive-primal estimates, legacy-law-only exact dictionaries, full residual-current assembly and native cutoff-zero raw/normalized equivalence. `d≤1` remains an input; no positive-cutoff promotion or physical response is proved. |
 | `AESaturatedFairResidual`, `AESaturatedFairCelener` and `AESaturatedFairResidualSemantics` | Evaluated actual fair residual `ν∫z_i² ≤ sd/2`; matched finite-cell `celener` conditional on `d≤1`; exact seam/transverse identities `ν(R_i+S_i+T_i)=sd/2`. No positive-residual example, changing-scale asymptotic or QIP. |
 | `NativeMeanCellDuality` | Cell energy expansion and celdual give mean Young, `ab≥1`, nonnegative defect, positive inverse-flux coefficient and `sbar≥ν` under explicit four-orbit coarse integrability. Reflection/transposition scalarity proves the pp/qq normalization. Its empty-band client only tests the constant normalization. |
@@ -636,16 +642,18 @@ scope record is not a Lean proof of the input.
 
 The active next directions, which are not being claimed as completed, are:
 
-1. construct the stationary tiled potential/corrector on the actual augmented
-   carrier and convert the direct fourth-gradient bound to literal `hU4` at
-   square cells, retaining the exact covariance and root normalization;
-2. assemble the bounded/phase primal-dual response using these cell objects,
-   joint N2/phase N4 budgets and successor correctors, while using the full
-   cumulative multiplicity-covariance formula to analyze mean-cell parameters;
-3. use the proved whole-residual package to attack ordered multi-interval clock
-   increment independence and the exact `HasIndepIncrements` interface, keeping
-   clock-gap prefixes and actual clock/choice path prefixes distinct. None of
-   these local inputs by itself proves changing-scale defect control, E1 or QIP;
+
+1. assemble the bounded phase massive primal-dual response using the new tiled
+   hU4, native omitted-tail budgets and actual residual currents. Keep mass
+   coefficients, width and true phase measure explicit rather than suppressing
+   the finite-range carrier distinction;
+2. derive the band-source/coercive-gradient dictionary needed to connect the
+   successor weak Euler system to omitted-increment currents and control the
+   eventual defect rather than just a constant-intensity second-moment bound;
+3. extend canonical clock results beyond finite disjoint unions toward actual
+   multi-interval independent increments, and instantiate the genuine
+   changing-cutoff celiso block shape. No inverse-flux identity, pressure
+   correction or finite clock union law by itself supplies those conclusions;
 
 
 Subsequent high-value targets, in dependency order:

@@ -1576,3 +1576,9 @@ import SquareIce.InfiniteVolume.NativePhaseAugmentedN2DyadicBudgetClient
 import SquareIce.Components.RawCumulativePhysicalComparisonClient
 
 import SquareIce.Probability.WholeResidualStrongMarkovClient
+
+import SquareIce.InfiniteVolume.NativeAugmentedSuccessorResponseClient
+import SquareIce.InfiniteVolume.NativeAugmentedBoundedTiledTrialU4Client
+import SquareIce.Probability.CanonicalFiniteUnionJointLawClient
+
+import SquareIce.Components.RawCumulativeMeanCellCorrectionClient

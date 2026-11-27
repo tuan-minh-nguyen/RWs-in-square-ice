@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,372 modules and 882 registered audits**, with only
+The current root passes **1,380 modules and 886 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -987,6 +987,24 @@ finite-block renewal-cylinder products and infinite-product/process extension,
 proving exact rate-two $N_t-N_s∼Po(2(t-s))$ for $0<s≤t$. Its
 strict gap-prefix independence does not yet yield arbitrary multi-interval
 independence or independence from the actual square-ice choice path.
+
+**Tiled U4, mean-cell correction and finite clock unions.** The literal
+bounded tiled potential now has a bounded L4 representative and exact
+phase/offset conversion of its fourth moment. The direct Sobolev-gradient chain
+gives its square-cell quotient ‖u‖²/(r²s²) ≤ 4*correctorGradientConstant(ν,G.bound),
+without inventing finite-range data or stationarizing the infinite cutoff. To
+get the primal-dual response one must still carry the band-source and residual
+current dictionaries on that carrier.
+`NativeAugmentedSuccessorResponse` keeps the mixed old/new Dirichlet moments,
+and the zero difference of mean-current responses is explicitly not annihilation
+of random increments. `RawCumulativeMeanCellCorrection` compares the actual raw
+and normalized finite-cutoff matrices through bounded Young duality and exact
+inverse-flux/pressure/potential formulas; its scalar covariance surplus must
+not be promoted to matrix ordering. `CanonicalFiniteUnionJointLaw` extends
+product interval-ring independence to arbitrary finite blocks of disjoint
+unions with exact extended-Poisson rates, including reversed/empty intervals.
+This is still short of arbitrary Borel Poisson-process characterization,
+actual selection from optional prefixes and independence increments globally.
 
 Split omitted increments into stream intervals and error $t_n$:
 $$d(h-g)=d\bar h_{>R}+dt_n.$$

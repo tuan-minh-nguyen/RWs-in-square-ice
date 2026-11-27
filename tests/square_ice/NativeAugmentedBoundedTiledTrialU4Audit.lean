@@ -1,0 +1,73 @@
+import SquareIce
+import SquareIce.InfiniteVolume.NativeAugmentedBoundedTiledTrialU4Client
+
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.Client
+
+#check @augTiledNeZeroM
+#check @augTiledNeZeroN
+#check @augTiledEdgeMeasurableSpace
+#check @augTiledEdgeBorelSpace
+#check @augTiledPairMeasurableSpace
+#check @augTiledPairBorelSpace
+#check @augTiledOffsetProbability
+#check @augTiledJointProbability
+#check @measurable_augmentedLocalPotential_zero
+#check @augmentedTiledPotentialValue
+#check @augmentedTiledPotentialValue_translate
+#check @measurable_augmentedTiledPotentialValue_zero
+#check @measurable_augmentedTiledPotentialValue
+#check @augmentedTiledPotentialValue_eq_zero_of_boundary
+#check @augmentedTiledPotentialValue_cellVertexPoint
+#check @augmentedLocalPotentialBound
+#check @norm_augmentedTiledPotentialValue_le
+#check @integrable_augmentedTiledPotentialValue_four
+#check @augmentedTiledPotentialL4
+#check @coeFn_augmentedTiledPotentialL4
+#check @compMeasurePreserving_augmentedTiledPotentialL4
+#check @integral_augmentedTiledPotential_four
+#check @integral_augmentedTiledPotential_four_le
+#check @augmentedTiledPotentialL4_norm_sq
+#check @augmentedTiledPotentialL4_norm_sq_le
+#check @augmentedTiledPotentialL4_hU4_of_square
+#check @clientTiledNeZeroM
+#check @clientTiledNeZeroN
+#check @clientTiledOffsetProbability
+#check @clientTiledJointProbability
+#check @balancedPlane_nativeTiledPotential_hU4
+#check @balancedPlane_cutoffOne_nativeTiledPotential_hU4
+#check @balancedPlane_alternating_nonzero_and_tiledPotential_hU4
+
+#print axioms augTiledNeZeroM
+#print axioms augTiledNeZeroN
+#print axioms augTiledEdgeMeasurableSpace
+#print axioms augTiledEdgeBorelSpace
+#print axioms augTiledPairMeasurableSpace
+#print axioms augTiledPairBorelSpace
+#print axioms augTiledOffsetProbability
+#print axioms augTiledJointProbability
+#print axioms measurable_augmentedLocalPotential_zero
+#print axioms augmentedTiledPotentialValue
+#print axioms augmentedTiledPotentialValue_translate
+#print axioms measurable_augmentedTiledPotentialValue_zero
+#print axioms measurable_augmentedTiledPotentialValue
+#print axioms augmentedTiledPotentialValue_eq_zero_of_boundary
+#print axioms augmentedTiledPotentialValue_cellVertexPoint
+#print axioms augmentedLocalPotentialBound
+#print axioms norm_augmentedTiledPotentialValue_le
+#print axioms integrable_augmentedTiledPotentialValue_four
+#print axioms augmentedTiledPotentialL4
+#print axioms coeFn_augmentedTiledPotentialL4
+#print axioms compMeasurePreserving_augmentedTiledPotentialL4
+#print axioms integral_augmentedTiledPotential_four
+#print axioms integral_augmentedTiledPotential_four_le
+#print axioms augmentedTiledPotentialL4_norm_sq
+#print axioms augmentedTiledPotentialL4_norm_sq_le
+#print axioms augmentedTiledPotentialL4_hU4_of_square
+#print axioms clientTiledNeZeroM
+#print axioms clientTiledNeZeroN
+#print axioms clientTiledOffsetProbability
+#print axioms clientTiledJointProbability
+#print axioms balancedPlane_nativeTiledPotential_hU4
+#print axioms balancedPlane_cutoffOne_nativeTiledPotential_hU4
+#print axioms balancedPlane_alternating_nonzero_and_tiledPotential_hU4

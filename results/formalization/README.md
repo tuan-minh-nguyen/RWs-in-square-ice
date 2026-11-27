@@ -159,27 +159,27 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,372 Lean files** and all
-**882 registered audits**, with **22,612 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,380 Lean files** and all
+**886 registered audits**, with **22,732 permitted axiom groups** and **348
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1372_dependency_aware.log` and
-`verification/run-1372.log`; build plus audit completed in 1102
+`Classical.choice` and `Quot.sound`. See `BUILD_1380_dependency_aware.log` and
+`verification/run-1380.log`; build plus audit took 1110
 seconds with identical frozen before/after input snapshots. This registry is
 incremental and dependency-aware, not a from-empty rebuild. Current proof
-scopes are in [SMWZ7AI10_INTEGRATION.md](SMWZ7AI10_INTEGRATION.md).
+scopes are in [SMWZ9QLA3_INTEGRATION.md](SMWZ9QLA3_INTEGRATION.md).
 
-The new bounded augmented-cell modules prove exact phase/offset covariance,
-measurable native minimizers/flux/gradients, flux means and an integrated
-fourth-gradient estimate without fabricating finite-range data. A complete
-cumulative raw/normalized covariance comparison retains every cross-band
-term and gives diagonal multiplicity excess under the explicit E3 input.
-A joint-phase native `N2` forcing amplitude and same-cutoff phase `N4` budget
-are available. For independent exponential clocks, the entire post-straddle
-future now has the proper exponential product law and strict-prefix
-independence; the literal rate-two one-increment Poisson law discharges the
-former whole-residual reduction. Actual tiled `hU4`, bounded/phase primal-dual
-response, multi-interval clock independence and actual real-path prefix
-independence remain open. There is no proof of E1, QIP or `thm:main`.
+There is now a literal tiled zero-boundary potential on every bounded
+phase-augmented field and its finite-cutoff L4/hU4 estimate on the genuine
+product carrier, using the original solver and phase/offset
+stationarity. The new bounded-response package discharges mixed-gradient
+integrability and proves exact successor polarization, while the raw/normalized
+mean-cell package establishes positive pure-flux responses and exact
+inverse-flux, pressure and potential corrections under finite-cutoff
+Young-duality. Canonical finite blocks of disjoint clock unions have mutual
+independence and exact extended-Poisson product laws, not merely singleton
+marginals. Infinite-cutoff stationarization, physical response, matrix
+contraction, all-Borel PPP and arbitrary multi-interval increments remain
+outside these results; `qip` and `thm:main` remain unproved.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

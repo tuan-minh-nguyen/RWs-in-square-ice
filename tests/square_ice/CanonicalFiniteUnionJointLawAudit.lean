@@ -1,0 +1,21 @@
+import SquareIce
+import SquareIce.Probability.CanonicalFiniteUnionJointLawClient
+
+#check @SquareIce.FullPlaneWalk.ArrivalPointProcess.iIndepFun_blockSum
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.iIndepFun_blockSum
+#check @SquareIce.FullPlaneWalk.ArrivalPointProcess.pairwise_disjoint_Ioc_of_flat_left
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.pairwise_disjoint_Ioc_of_flat_left
+#check @SquareIce.FullPlaneWalk.ArrivalPointProcess.iIndepFun_pointMeasure_iUnion_Ioc
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.iIndepFun_pointMeasure_iUnion_Ioc
+#check @SquareIce.FullPlaneWalk.ArrivalPointProcess.map_pointMeasure_iUnion_Ioc
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.map_pointMeasure_iUnion_Ioc
+#check @SquareIce.FullPlaneWalk.ArrivalPointProcess.hasLaw_pointMeasure_iUnion_Ioc_joint
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.hasLaw_pointMeasure_iUnion_Ioc_joint
+#check @SquareIce.FullPlaneWalk.ArrivalPointProcess.twoUnionClientA
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.twoUnionClientA
+#check @SquareIce.FullPlaneWalk.ArrivalPointProcess.twoUnionClientB
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.twoUnionClientB
+#check @SquareIce.FullPlaneWalk.ArrivalPointProcess.twoUnionClient_disjoint
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.twoUnionClient_disjoint
+#check @SquareIce.FullPlaneWalk.ArrivalPointProcess.hasLaw_pointMeasure_twoUnionClient
+#print axioms SquareIce.FullPlaneWalk.ArrivalPointProcess.hasLaw_pointMeasure_twoUnionClient
