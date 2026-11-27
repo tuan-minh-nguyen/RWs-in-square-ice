@@ -4,10 +4,10 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has **1,258 modules and 828 audits**,
-with 21,425 permitted axiom groups and 341 axiom-free declarations. Seventeen
-new source/client modules and eight audits from `smwyaacag` and `smwybbvkf`
-were integrated at this checkpoint. The arbitrary-limit, balanced
+remain open. The latest completed gate has **1,266 modules and 832 audits**,
+with 21,508 permitted axiom groups and 341 axiom-free declarations. The next
+eight source/client modules and four audits from
+`smwyco4jc`/`smwyd8rta` are integrated. The arbitrary-limit, balanced
 high-probability, actual occupation-adaptation, changing-cell nonlocal and
 remaining Whitt/FCLT inputs are still unproved. Every accepted fragment below
 is bounded by its actual hypotheses; none is an integration certificate for
@@ -224,6 +224,31 @@ raw rectangular torus convergence and size-uniform slice floors remain open.
 The fixed-torus negative flip result does not refute the intended limiting law;
 it prohibits proving it by asserting invariance of each periodic lift.
 These distinctions are essential when using the new sources downstream.
+
+## Process, nested geometry and phase-L4 increments
+
+The follow-up [SMWYCO4JC_PHASE_INTEGRATION.md](SMWYCO4JC_PHASE_INTEGRATION.md)
+records the independently replayed 1,266-module/832-audit checkpoint. The
+actual B_ij(t)=E[O_ij(t)|N_t] product compensator is now a joint-natural
+martingale, with every normalized finite natural-time grid expressed through
+conditional physical occupation. This removes literal mixed-occupation
+adaptedness from the grid law but leaves common path-space predictability,
+local BV, normalized convergence and qbrsum open.
+
+Native flip transport passes to a restricted flat-family sector of a real
+zero-winding weak cluster, using residue-unique windows rather than
+invariance of fixed torus lifts. Positive normalized conditioning mass, full
+arbitrary-component hflip and intended-law realization remain inputs.
+NestedTent now has a nonempty source-simple, strictly nested pair of true
+Jordan interiors with oriented potentials and the correct nonzero origin
+gauge; general E4 remains open.
+
+The phase-augmented L4 bridge has both phase anchors and an exact fair fourth-
+moment average. Two translated native origin tails give its factor-two
+geometric bound and all three literal phase omitted increments for β>18.
+Weighted N4 and shared deterministic N4 budgets are the immediate analytic
+follow-up, not a solved existing consequence. Full four-block celiso,
+non-vacuous band mean-cell inputs and the physical response chain remain open.
 
 ## What not to repeat
 
