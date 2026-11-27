@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,327 modules and 860 registered audits**, with only
+The current root passes **1,334 modules and 864 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -850,11 +850,27 @@ oriented value is independent of the anchoring phase, so it identifies the
 fixed and diagonal representatives at every auxiliary phase before fair
 integration. This does not substitute a diagonal integral or assert invariance
 of an unrestricted band and it does not provide scalar mean-cell evaluation.
-The remaining next steps are the actual mean-cell
-statistics, still using the same $hfinite$, local maps and phase covariance
-used by the two-cell package, not a scale-uniform figure or unrelated iteration.
-See `SMWYV7HTP_INTEGRATION.md` and `SMWYWDXRF_INTEGRATION.md` for their
-verification records and scopes.
+The next normalized-response layer is now checked in
+`AEChangingCellResidualDihedralFourBlock`,
+`AENormalizedMeanCellFixedBand`, `AENormalizedMeanCellScalarity` and
+`AESaturatedFairMeanCell`. Fixed-band mixed blocks vanish by reversal;
+one-phase duality gives $qq_{00}>0$ and $pp_{00}qq_{00}\ge1$. A separate
+criterion equates fixed-band pp/qq scalarity with same-marked native-axis
+reflection/transpose covariance, without asserting either side. After
+four-observable averaging, the fair response has explicit diagonal half-trace
+coefficients $a_B=(R_B(p_0,p_0)+R_B(p_1,p_1))/2$ and
+$b_B=(R_B(q_0,q_0)+R_B(q_1,q_1))/2$, with positive pure-flux coefficient and
+zero mixed blocks. This is not a numerical $2\bar{\mathbf s}+\bar{\mathbf s}d/2$
+evaluation and does not remove the orbit average. Fair local energy/difference
+transport preserves $-2\langle p,q\rangle$.
+
+The remaining next steps are genuine same-marked canonical-field covariance,
+an autonomous actual mean-cell evaluation and changing-scale defect control,
+still using the same $hfinite$, local maps and phase covariance as the
+two-cell package. They are not supplied by arbitrary marked-family transpose
+conversion, a finite augmented client or the four-observable evaluation alone.
+See `SMWYZZR70_INTEGRATION.md` for the three reviewed scopes and the exact
+same-band gap.
 
 
 Split omitted increments into stream intervals and error $t_n$:

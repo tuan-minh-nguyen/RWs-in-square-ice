@@ -159,18 +159,21 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,283 Lean files** and all
-**840 registered audits**, with **21,695 permitted axiom groups** and **343
+The latest **completed global pipeline** checked **1,334 Lean files** and all
+**864 registered audits**, with **22,215 permitted axiom groups** and **348
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1283_dependency_aware.log` and
-`verification/run-1283.log`, completed by an explicit zero exit status. Current
-proof scopes are in [SMWYFGAM2_INTEGRATION.md](SMWYFGAM2_INTEGRATION.md). This
-registry is incremental and dependency-aware, not a from-empty rebuild. At the preceding
-1,241 checkpoint, the registry completed in 993.766 seconds and all 2,087 frozen
-root inputs stayed unchanged. At the preceding 1,216 checkpoint, the first registry
-attempt rejected two missing audit imports in coordinator staging; the exact
-replayed audit files were restored, with no proof statement changed, before
-that checkpoint's successful run.
+`Classical.choice` and `Quot.sound`. See `BUILD_1334_dependency_aware.log` and
+`verification/run-1334.log`; build plus audit completed in 1319
+seconds with identical frozen before/after input snapshots. The registry is
+incremental and dependency-aware, not a from-empty rebuild. Current proof
+scopes are in [SMWYZZR70_INTEGRATION.md](SMWYZZR70_INTEGRATION.md).
+
+The `smwyzzr70` package proves fixed-band mixed-block cancellation, positive
+pure-flux response and the aligned pp/qq product bound, an exact same-marked
+scalarity-covariance criterion, and a four-observable fair four-block with
+explicit half-trace pp/qq coefficients. Fair local residual transport retains
+`-2<p,q>`. These results do not prove same-marked physical-field covariance,
+an autonomous `2*s+s*d/2` source evaluation, changing-scale `celiso` or QIP.
 
 Four further reviewed packages supply the exact four-state zero-winding
 four-torus sign fibre, the all-count physical Hermitian bridge, actual

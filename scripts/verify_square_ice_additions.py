@@ -924,6 +924,10 @@ AUDITS = [
     "AEChangingCellResidualDirectDefectCutoffComparisonAudit.lean",
     "AEChangingCellResidualDihedralAudit.lean",
     "AEChangingCellResidualTranslatedFairPhaseAudit.lean",
+    "AEChangingCellResidualDihedralFourBlockAudit.lean",
+    "AENormalizedMeanCellFixedBandAudit.lean",
+    "AESaturatedFairMeanCellAudit.lean",
+    "AESaturatedFairMeanCellClientAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

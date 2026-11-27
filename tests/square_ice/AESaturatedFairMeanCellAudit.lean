@@ -1,0 +1,29 @@
+import SquareIce.Components.AESaturatedFairMeanCell
+
+open SquareIce.CelisoDuality.AESaturatedFairMeanCell
+
+#check @fairCentreResponse
+#check @fairOrbitMean
+#check @fairLocalEnergy
+#check @fairLocalDifference
+#check @FourBlock
+#check @fairFourBlock
+#check @ppFairScalar
+#check @qqFairScalar
+#check @evaluatedFourBlock
+#check @fairCentreResponse_transposedSaturatedData
+#check @fairLocalEnergy_eq_fairCentreResponse
+#check @fairLocalDifference_eq_fairCentreResponse
+#check @fairLocalEnergy_transposedSaturatedData
+#check @fairLocalDifference_transposedSaturatedData
+#check @fairFourBlock_eq_evaluated
+#check @fairFourBlock_transposedSaturatedData
+#check @qqFairScalar_pos
+#print axioms SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairCentreResponse_transposedSaturatedData
+#print axioms SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairLocalEnergy_eq_fairCentreResponse
+#print axioms SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairLocalDifference_eq_fairCentreResponse
+#print axioms SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairLocalEnergy_transposedSaturatedData
+#print axioms SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairLocalDifference_transposedSaturatedData
+#print axioms SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairFourBlock_eq_evaluated
+#print axioms SquareIce.CelisoDuality.AESaturatedFairMeanCell.fairFourBlock_transposedSaturatedData
+#print axioms SquareIce.CelisoDuality.AESaturatedFairMeanCell.qqFairScalar_pos

@@ -9,16 +9,22 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,327 local modules** and **860
-registered audits**, reporting **22,172 permitted axiom groups** and **348
+The latest completed global gate checked **1,334 local modules** and **864
+registered audits**, reporting **22,215 permitted axiom groups** and **348
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1327_dependency_aware.log` and `verification/run-1327.log`. The build
-was incremental and dependency-aware, not a from-empty rebuild. These checks
-do not prove source fidelity of any hypothesis retained in a theorem.
+`BUILD_1334_dependency_aware.log` and `verification/run-1334.log`. Build plus
+audit elapsed 1319 seconds. The build was incremental
+and dependency-aware, not a from-empty rebuild. These checks do not prove
+source fidelity of any hypothesis retained in a theorem.
 
 Latest proof/scope records:
 
+- `SMWYZZR70_INTEGRATION.md`: fixed-band mixed cancellation and one-phase
+  positivity/product bounds, same-marked scalarity criteria, and evaluated
+  four-observable fair response with exact local residual transport. No full
+  same-marked field covariance, numerical source response or scale estimate
+  is supplied;
 - `SMWYYLH49_INTEGRATION.md`: constructive proof of the previously retained
   `hfair` compatibility, with an off-diagonal fixed/reindexed phase identity
   and a nonzero augmented-law client. Three proof packages were replayed,
@@ -112,6 +118,9 @@ principal target by itself.
 | `AEChangingCellResidualConstantShear` | Exact native celgaug conversion for coarse and centre responses, preserving the direct datum pairing at nonzero sheared data. Its actual finite-orbit client is not transpose-invariant and gives no scalar-cell evaluation. |
 | `AEChangingCellResidualDirectDefectCutoffComparison` | Finite-range residual difference for two saturated actual bands on one law, with the exact Young constants. Adjacent bands are componentwise disjoint and use one hfinite. Mixed cancellation, a cumulative full-cutoff identity and summable control remain open. |
 | `AEChangingCellResidualDihedralModel`, `...Comparison` and `...Client` | Explicit dihedral/reversal average with transported AE finiteness and affine seed reindexing. Fixed-phase transposition is proved, not mistaken for equal bands. The subsequent translated-fair-phase reconstruction discharges `hfair` for this family. Original-law full celiso and scalar evaluations remain open. |
+| `AEChangingCellResidualDihedralFourBlock` | Fixed-band four-by-four response with zero mixed blocks by reversal and arbitrary-data fair conversion for a reindexed transposed marked representative. Same-marked covariance remains a separate criterion, not a consequence of the conversion. |
+| `AENormalizedMeanCellFixedBand` and `...Scalarity` | Actual fixed-band matrix is symmetric and nonzero, with both mixed blocks zero, `qq00>0` and `pp00*qq00≥1`; pp/qq scalarity is exactly equivalent to explicit same-marked reflection/transpose covariance on native axes. Neither scalarity nor that covariance is asserted. |
+| `AESaturatedFairMeanCell` | Four-observable fair four-block with explicit half-two-axis-trace pp/qq coefficients, reversal-cancellation, positive qq and exact local energy/`F-R` transport retaining `-2⟨p,q⟩`. No same-mark scalarity, numerical response, changing-scale defect or QIP conclusion. |
 | `NativeMeanCellDuality` | Cell energy expansion and celdual give mean Young, `ab≥1`, nonnegative defect, positive inverse-flux coefficient and `sbar≥ν` under explicit four-orbit coarse integrability. Reflection/transposition scalarity proves the pp/qq normalization. Its empty-band client only tests the constant normalization. |
 | `Celmass2LocalStatistics` and finite-cell duality/Poincare tools | Local potential, gradient, primal and residual-current consequences of a fixed-datum `celiso` are available. These are not `celshort`, `celwide`, `celall`, full changing-field `celiso`, or a small-mass response theorem. |
 
@@ -586,14 +595,16 @@ scope record is not a Lean proof of the input.
 
 The active next directions, which are not being claimed as completed, are:
 
-1. use the now proved fixed-band fair-phase compatibility from
-   `AEChangingCellResidualTranslatedFairPhase` to obtain the actual mean-cell
-   evaluation and coherent short-comparison steps with summable bounds. This
-   is supported by an off-diagonal phase argument using saturated translated
-   reconstruction, not a phase-diagonal conversion alone, and has an explicit
-   positive augmented-law client;
-2. nonempty changing-field symmetry/integrability and full four-block `celiso`;
-2. nonempty changing-field symmetry/integrability and full four-block `celiso`;
+1. use the checked normalized response and scalarity criterion to isolate and
+   prove genuine canonical same-marked-field reflection/transposition
+   covariance, including the component primitive, gauge and radius cutoff.
+   Current fair transport between transposed marked representatives and
+   four-observable scalarity do not prove this fixed physical-field input;
+2. obtain an autonomous source fair-response evaluation of the form `2*s+s*d/2`
+   and nonempty changing-field/full four-block `celiso`, then derive coherent
+   short-comparison steps with summable bounds. Fixed-band `qq00>0` and
+   `pp00*qq00≥1`, and exact `F-R` transport, are available but are not the
+   source evaluation or a scale estimate;
 3. intended E1/raw torus convergence and positive sector mass, with transport of finite parent and flip mechanisms;
 4. intended-model reconstruction/null visibility, an off-diagonal covariation,
    and normalized bracket convergence beyond the conditional diagonal regular version.
