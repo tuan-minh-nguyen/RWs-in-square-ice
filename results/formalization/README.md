@@ -159,15 +159,17 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,241 Lean files** and all
-**820 registered audits**, with **2,546 integrated probes / 2,488 distinct
-probe names**, **21,209 permitted axiom groups** and **339 axiom-free
-declarations in the run**. Declarations use only `propext`, `Classical.choice`,
-and `Quot.sound`. See `BUILD_1241_dependency_aware.log`,
-`verification/run-1241.log` and the machine-derived
-`verification/qip-bounded-covariant-1241-pass.json` for the measured gate. The
-full registry completed in 993.766 seconds and all 2,087 frozen root
-inputs stayed unchanged. At the preceding 1,216 checkpoint, the first registry
+The latest **completed global pipeline** checked **1,258 Lean files** and all
+**828 registered audits**, with **21,425 permitted axiom groups** and **341
+axiom-free declarations in the run**. Declarations use only `propext`,
+`Classical.choice` and `Quot.sound`. See `BUILD_1258_dependency_aware.log` and
+`verification/run-1258.log`; the registry completed by an explicit zero exit
+status. The exact new mathematical scopes are recorded in
+[SMWYAACAG_INTEGRATION.md](SMWYAACAG_INTEGRATION.md) and
+[SMWYBBVKF_INTEGRATION.md](SMWYBBVKF_INTEGRATION.md). The complete registry is
+incremental and dependency-aware, not a from-empty rebuild. At the preceding
+1,241 checkpoint, the registry completed in 993.766 seconds and all 2,087 frozen
+root inputs stayed unchanged. At the preceding 1,216 checkpoint, the first registry
 attempt rejected two missing audit imports in coordinator staging; the exact
 replayed audit files were restored, with no proof statement changed, before
 that checkpoint's successful run.

@@ -884,6 +884,14 @@ AUDITS = [
     "NativeN2DyadicBudgetAudit.lean",
     "NativeBoundedComponentDLRAudit.lean",
     "NativeBoundedCumulativeCutoffBridgeAudit.lean",
+    "NativeN4DyadicBudgetAudit.lean",
+    "NativePhaseCumulativePathDictionaryAudit.lean",
+    "NativeJointComponentDLRAudit.lean",
+    "NativeTiledTrialU4Audit.lean",
+    "FiniteComponentFlipDLRAudit.lean",
+    "BalancedDiagonalUniformityAudit.lean",
+    "NativeMeanCellDualityAudit.lean",
+    "NativePhaseCumulativeN2BridgeAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

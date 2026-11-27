@@ -4,14 +4,14 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has 1,241 modules, 820 audits and
-1,170 aggregate imports, with 2,087 frozen inputs unchanged. The four
-finite-DLR/Hermitian/corrector-removal/local-celmass2 packages were verified at
-the preceding 1,216-module checkpoint; another nine modules from `smwy59aqs`
-add 116 audited declarations. The arbitrary-limit, balanced high-probability,
-actual occupation-adaptation, changing-cell nonlocal and remaining Whitt/FCLT
-inputs are still unproved. Every accepted fragment below is bounded by its
-actual hypotheses.
+remain open. The latest completed gate has **1,258 modules and 828 audits**,
+with 21,425 permitted axiom groups and 341 axiom-free declarations. Seventeen
+new source/client modules and eight audits from `smwyaacag` and `smwybbvkf`
+were integrated at this checkpoint. The arbitrary-limit, balanced
+high-probability, actual occupation-adaptation, changing-cell nonlocal and
+remaining Whitt/FCLT inputs are still unproved. Every accepted fragment below
+is bounded by its actual hypotheses; none is an integration certificate for
+the main theorem.
 
 The literal paper target is in `attachments/autoformalise-the-lean-code-rnuv/main.tex`,
 `qip` (lines 335–344). The corresponding definition, not a proof, is
@@ -196,6 +196,34 @@ unphased field only has even covariance; promotion requires a fully covariant
 representative agreeing at all four requested faces. These eight modules and
 125 declarations passed the 1,241-module/820-audit gate with all 2,087 frozen
 inputs unchanged.
+
+## The 1,258-module checkpoint and exact live boundaries
+
+The completed `smwyaacag` run and follow-up `smwybbvkf` both ended with four
+bounded acceptances. Exact source/audit lists, reproduction and scope evidence
+are in [SMWYAACAG_INTEGRATION.md](SMWYAACAG_INTEGRATION.md) and
+[SMWYBBVKF_INTEGRATION.md](SMWYBBVKF_INTEGRATION.md).
+
+They add coherent E3 transport from the explicitly retained all-seed native
+flip family on one measure; the scalar-promotion covariance obstruction and
+full checkerboard-phase three-path dictionary; scalar geometric hN4 under
+arm/radius/dictionary inputs; an unconditional square-cell hU4 with an
+explicit nonnegative corrector-gradient constant; exact period-family flip
+equimeasure together with a genuine failure of native-flip invariance on fixed
+zero-winding lifts; the uniform-slice-floor versus accelerated-diagonal
+distinction; native cell Young/celdual bounds, nonnegative defect and inverse
+flux normalization conditional on orbit well-posedness and symmetries; and the
+literal phase-augmented omitted-face N2 bridge with factor-two two-endpoint
+transport and unit-datum constant `160*dyadicIncrementSecondFactor`.
+
+The sbar/d diagonal normalization uses native reflection/transposition
+scalarity, not a newly invented scalarity hypothesis. The empty band client is
+just a normalization test. Mixed-block celiso, genuine nonempty changing-cell
+integrability/symmetry, phase N4, intended-law per-seed flip invariance,
+raw rectangular torus convergence and size-uniform slice floors remain open.
+The fixed-torus negative flip result does not refute the intended limiting law;
+it prohibits proving it by asserting invariance of each periodic lift.
+These distinctions are essential when using the new sources downstream.
 
 ## What not to repeat
 
