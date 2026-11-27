@@ -1,0 +1,64 @@
+/-
+Full-root external audit for the finite observed clock/choice segment package.
+
+The defining modules separately emit signatures and axiom reports for their
+private proof helpers.  Every non-private declaration and the new local
+instance is checked below after importing the complete committed SquareIce
+aggregate and the nontrivial client.
+-/
+import SquareIce
+import SquareIce.Probability.ObservedFiniteSegmentLawClient
+
+-- Finite observation data and measurable projections.
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.ResidualGapSegment
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.ObservedWalkSegment
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegment
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegmentOfPrefix
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegmentOfPrefix
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFutureProjection
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFutureProjection
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedRealTimeFuture
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedRealTimeFuture
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.measurable_observedWalkSegment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.measurable_observedWalkSegment
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.measurable_observedWalkSegmentOfPrefix
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.measurable_observedWalkSegmentOfPrefix
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.measurable_observedFutureProjection
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.measurable_observedFutureProjection
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.measurable_observedRealTimeFuture
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.measurable_observedRealTimeFuture
+
+-- Finite kernel, its instance, and the exact product law.
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel_isMarkov
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel_isMarkov
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.hasLaw_frestrictLe_rateTwoGap
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.hasLaw_frestrictLe_rateTwoGap
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.map_traj_observedWalkSegment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.map_traj_observedWalkSegment
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel_apply
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedFiniteKernel_apply
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.map_past_observedRealTimeFuture_succ
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.map_past_observedRealTimeFuture_succ
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.condDistrib_observedRealTimeFuture_succ
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.condDistrib_observedRealTimeFuture_succ
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegment_zero
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegment_zero
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegment_last
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.observedWalkSegment_last
+
+-- Actual diagonal-environment client and its nonzero data.
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.nextEastWalkEvent
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.nextEastWalkEvent
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.nextEastFullEvent
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.nextEastFullEvent
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.diagonal_observedFiniteKernel_nextEast
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.diagonal_observedFiniteKernel_nextEast
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.diagonal_observedFiniteKernel_nextEast_pos
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.diagonal_observedFiniteKernel_nextEast_pos
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.eastChoice_ne_southChoice
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Client.eastChoice_ne_southChoice

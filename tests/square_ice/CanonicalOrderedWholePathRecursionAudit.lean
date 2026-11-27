@@ -1,0 +1,74 @@
+import SquareIce
+import SquareIce.Probability.CanonicalOrderedWholePathRecursionClient
+
+open MeasureTheory Set Filter ProbabilityTheory
+open scoped NNReal ENNReal BigOperators ProbabilityTheory
+
+namespace SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionAudit
+
+open SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks
+open SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionClient
+
+set_option pp.universes true
+
+#check @FutureBlockSpace
+#print axioms FutureBlockSpace
+#check @futureBlockSpaceMeasurableSpace
+#print axioms futureBlockSpaceMeasurableSpace
+#check @futureBlockData
+#print axioms futureBlockData
+#check @measurable_futureBlockData
+#print axioms measurable_futureBlockData
+#check @futureBlockTuple
+#print axioms futureBlockTuple
+#check @futureBlockLaw
+#print axioms futureBlockLaw
+#check @ae_futureBlockData_canonicalFuturePath
+#print axioms ae_futureBlockData_canonicalFuturePath
+#check @indepFun_canonicalBlockPath_futureBlockTuple
+#print axioms indepFun_canonicalBlockPath_futureBlockTuple
+#check @hasLaw_futureBlockTuple
+#print axioms hasLaw_futureBlockTuple
+#check @orderedWholePathTuple
+#print axioms orderedWholePathTuple
+#check @orderedWholePathLaw
+#print axioms orderedWholePathLaw
+#check @indepFun_canonicalPastPath_futureBlockTuple
+#print axioms indepFun_canonicalPastPath_futureBlockTuple
+#check @hasLaw_orderedWholePathTuple
+#print axioms hasLaw_orderedWholePathTuple
+#check @hasLaw_canonicalPastPath_twoBlockPaths_futurePath
+#print axioms hasLaw_canonicalPastPath_twoBlockPaths_futurePath
+#check @realizedFutureBlockTuple
+#print axioms realizedFutureBlockTuple
+#check @realizedOrderedWholePathTuple
+#print axioms realizedOrderedWholePathTuple
+#check @ae_futureBlockTuple_eq_realizedFutureBlockTuple
+#print axioms ae_futureBlockTuple_eq_realizedFutureBlockTuple
+#check @ae_orderedWholePathTuple_eq_realized
+#print axioms ae_orderedWholePathTuple_eq_realized
+#check @hasLaw_realizedOrderedWholePathTuple
+#print axioms hasLaw_realizedOrderedWholePathTuple
+#check @indepFun_realizedPastPath_realizedFutureBlockTuple
+#print axioms indepFun_realizedPastPath_realizedFutureBlockTuple
+
+#check @positiveFourTimeChain
+#print axioms positiveFourTimeChain
+#check @positiveFourTimeWholePathLawClient
+#print axioms positiveFourTimeWholePathLawClient
+#check @positiveRealizedFourTimeWholePathLawClient
+#print axioms positiveRealizedFourTimeWholePathLawClient
+#check @positiveRealizedFourTimeIndependenceClient
+#print axioms positiveRealizedFourTimeIndependenceClient
+#check @firstInteriorLagMem
+#print axioms firstInteriorLagMem
+#check @secondInteriorLagMem
+#print axioms secondInteriorLagMem
+#check @firstBlockInteriorLawClient
+#print axioms firstBlockInteriorLawClient
+#check @secondBlockInteriorLawClient
+#print axioms secondBlockInteriorLawClient
+#check @twoInteriorCoordinatesJointLawClient
+#print axioms twoInteriorCoordinatesJointLawClient
+
+end SquareIce.FixedTimePoisson.NaturalFiltration.OrderedBlocks.RecursionAudit

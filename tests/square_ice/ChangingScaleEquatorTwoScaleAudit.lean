@@ -1,0 +1,51 @@
+import SquareIce
+import SquareIce.Components.ChangingScaleEquatorTwoScaleClient
+
+/-!
+# Full-root signatures and axiom audit
+
+All eleven declarations introduced by the two new source modules are checked.
+Neither module declares a local or global instance. The final seven checks are
+the existing root declarations on which the actual cumulative and nonzero
+clients rely. This file deliberately imports the complete root aggregate as
+well as the new client; it is not part of the library dependency chain.
+-/
+
+open SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect
+open SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator
+
+#check @oldScaleEquatorResidual_eq_oldDefect_add_mixed
+#print axioms oldScaleEquatorResidual_eq_oldDefect_add_mixed
+#check @oldScaleEquatorResidual_eq_defect_add_current_sq_div_flux
+#print axioms oldScaleEquatorResidual_eq_defect_add_current_sq_div_flux
+#check @oldScaleEquatorResidual_nonneg
+#print axioms oldScaleEquatorResidual_nonneg
+#check @oldScaleEquatorResidual_eq_zero_iff
+#print axioms oldScaleEquatorResidual_eq_zero_iff
+#check @oldScaleEquatorResidual_nonpos_iff
+#print axioms oldScaleEquatorResidual_nonpos_iff
+#check @oldScaleEquatorResidual_le_oldDefect_add_mixed_bound
+#print axioms oldScaleEquatorResidual_le_oldDefect_add_mixed_bound
+#check @cumulativeNormalized_oldScaleEquatorResidual_nonneg
+#print axioms cumulativeNormalized_oldScaleEquatorResidual_nonneg
+#check @cumulativeNormalized_oldScaleEquatorResidual_nonpos_iff
+#print axioms cumulativeNormalized_oldScaleEquatorResidual_nonpos_iff
+#check @cumulativeNormalized_oldScaleEquatorResidual_le_mixed
+#print axioms cumulativeNormalized_oldScaleEquatorResidual_le_mixed
+
+open SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.ChangingScaleDefect.TwoScaleEquator.Client
+
+#check @symmetricModel_zero_one_cutoff_two_four_two_scale_client
+#print axioms symmetricModel_zero_one_cutoff_two_four_two_scale_client
+#check @symmetricModel_weakEquator_obstruction
+#print axioms symmetricModel_weakEquator_obstruction
+
+-- Existing root dependencies: exact coefficient identity, actual cell signs,
+-- dihedral scalarity/normalization, and positive-source data.
+#print axioms meanCellDefect_eq_oldScale_coefficients
+#print axioms SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellMatrix_qq00_pos
+#print axioms SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedMeanCellDefect_nonneg
+#print axioms SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.cumulativeNormalizedOrbitMeanCellMatrix_qq00_pos
+#print axioms SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.cumulativeNormalizedOrbitMeanCellMatrix_eq_scalarFourBlock
+#print axioms SquareIce.ComponentBandBridge.RawCumulativeMeanCellDihedral.nu_le_cumulativeNormalizedOrbitMeanCell_inverseFlux
+#print axioms SquareIce.CelisoDuality.AEChangingCellResidual.DihedralClient.augmented_actualBand_source_second_moment_pos

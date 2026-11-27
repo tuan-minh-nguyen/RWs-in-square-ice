@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,396 modules and 894 registered audits**, with only
+The current root passes **1,410 modules and 901 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -1030,6 +1030,39 @@ Then U4-to-second-moment and exact common-scale omitted-stream identities give
 The scalar obstruction shows this is not yet a small mass/current bound or a
 spectral response limit: the complete band forcing and cell/hEnergy response
 must still be estimated on one carrier.
+
+**Residual currents, ordered clock/choice histories and conditional height
+variance.** The direct second-moment/dual bound is not a complete response:
+a constant bounded augmented field can have zero corrector and zero direct
+mass/stream budget while the genuine residual-current two-axis moment is
+4c²‖p‖². This computes a precise missing term; it does not disprove the direct
+estimate or provide its missing physical hEnergy comparison.
+
+For complete band forcing, absolute face data on the actual old minimizer give
+Sband≤4δ²(‖F₀‖²+ν⁻²‖R₀‖²), with an unconditional finite-cell absSum version
+and exact constant-field sharpness. This locates the datum absent from the
+three increments, but does not bound it statistically or equate it with the
+separate omitted full-height tail. On changing normalization, the exact
+relation e=(d/2+c²)/b′ makes weak equator equivalent to simultaneous zero new
+defect and zero current, while e=d₀/2+q₀(p−p₀)+c identifies the mixed inputs
+still to be bounded. The nonzero unequal-scale client computes no numerical
+response, and the strict obstruction retains its strictness premise.
+
+The canonical rate-two clock has arbitrary finite ordered whole-path block
+laws and simultaneous AE-cadlag transport, without an optional-stopping claim.
+Finite clock-plus-choice observations have explicit conditional Exp(2)
+residual-gap times prefix-conditioned partial-trajectory laws on positive
+strata; later choices are not declared independent of their past, and the
+zero-count stratum is not promoted.
+
+The actual augmented Green mass μ⁻¹ yields two-sided massive resolvent inverses
+and |μ−ν|μ⁻¹ν⁻¹ defect on every Lp, including both stream correctors with their
+mass-dependent constants. This is not discrete Mikhlin. Finally, a prescribed
+E1 limit plus p_winding→1 identifies the complete both-zero-winding sequence
+with the same law. Under PositiveLogTorusDCHLRRInput, its literal centred height
+variance has two-sided log bounds, with a nonzero 4/3 antipodal calculation and
+an explicit qhcomp premise downstream. The rectangular raw limit, both winding
+limits and analytic positive-log input all remain hypotheses, not E1/QIP closure.
 
 **Direct second moments, ordered blocks and exact forcing obstruction.** On
 the actual augmented bounded product carrier, the tiled zero-boundary potential

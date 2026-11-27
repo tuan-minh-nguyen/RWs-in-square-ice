@@ -159,23 +159,25 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,396 Lean files** and all
-**894 registered audits**, with **22,935 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,410 Lean files** and all
+**901 registered audits**, with **23,087 permitted axiom groups** and **348
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1396_dependency_aware.log` and
-`verification/run-1396.log`; build plus audit took 1262
+`Classical.choice` and `Quot.sound`. See `BUILD_1410_dependency_aware.log` and
+`verification/run-1410.log`; build plus audit took 1239
 seconds with identical frozen before/after input snapshots. This registry is
 incremental and dependency-aware, not a from-empty rebuild. Current proof
-scopes are in [SMWZDO27Z_INTEGRATION.md](SMWZDO27Z_INTEGRATION.md).
+scopes are in [SMWZENACD_INTEGRATION.md](SMWZENACD_INTEGRATION.md).
 
-The direct bounded-carrier second moment now satisfies U.m² times the genuine
-zero-boundary cell-gradient Poincare estimate, with explicit cell-gradient and
-native N4/N2 premises retained. A changing-normalization identity keeps both
-the balanced residual and current-square correction, without asserting actual
-contraction. The canonical clock has an ordered whole-path three-block law,
-and a constant-field example precisely rules out controlling complete band
-forcing by increment-only amplitudes. Full hEnergy/current response,
-changing-cutoff equator control, actual band smallness and QIP remain open.
+Seven new bounded packages supply a literal missing-residual-current example;
+sharp absolute-datum control of complete band forcing without its statistical
+smallness; exact two-scale equator/current formulas without a numerical
+contraction input; arbitrary finite ordered clock-path laws; actual finite
+clock-plus-choice conditional kernels; augmented massive-resolvent defect
+bounds; and conditional same-law both-zero-winding height-variance estimates.
+Their proof reports retain the missing hEnergy/current, changing-scale mixed
+statistics, singular/Mikhlin channels, future-process bounds, DKKLM/DCHLRR and
+both winding gates. QIP and `thm:main` remain unproved. Complete proof scopes
+are in the new integration report, not inferred from the closed swarm board.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

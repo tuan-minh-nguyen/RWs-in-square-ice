@@ -1,0 +1,70 @@
+/-
+Copyright (c) 2026 Square Ice formalisation contributors.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import SquareIce
+import SquareIce.InfiniteVolume.NativeAugmentedDirectResidualObstructionClient
+
+set_option maxHeartbeats 800000
+set_option autoImplicit false
+
+/-!
+# Full-root audit of the direct residual-current obstruction
+
+This imports the complete root aggregate and the new client. It does not claim
+that any still-open root goal has been proved. Private helpers are printed in
+`NativeAugmentedDirectResidualObstruction.lean`; all public declarations and
+local instances are replayed here.
+-/
+
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction
+open SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.CellTrial.TiledU4.DirectPrimal.ResidualObstruction.Client
+
+#check @augmentedDirect_mass_add_dualStream_le_commonScale_of_cellGradient
+
+#check @residualObstructionNeZeroM
+#check @residualObstructionNeZeroN
+#check @residualObstructionOffsetProbability
+#check @residualObstructionJointProbability
+#check @constantAugmentedField
+#check @constantAugmentedField_apply
+#check @augmentedCellFaceData_constant
+#check @augmentedResidualZValue
+#check @augmentedResidualCurrentSq
+#check @augmentedResidualZValue_eq_physical
+#check @augmentedResidualZValue_eq_glued
+#check @localPotential_constantStream_zero
+#check @augmentedTiledPotentialValue_constant_zero
+#check @integral_augmentedTiledPotential_constant_zero
+#check @integral_dirichletGradient_constant_zero
+#check @augmentedResidualZValue_unit_constant
+#check @augmentedResidualCurrentSq_unit_constant
+#check @augmentedResidualCurrentSq_unit_constant_of_unit
+#check @constantStream_commonScale_zero_directBudget_and_positive_current
+#check @clientOffsetProbability
+#check @clientFiniteOrbitJointProbability
+#check @finiteOrbit_unitX_directTheorem_zero_endpoint_and_current_32
+
+#print axioms residualObstructionNeZeroM
+#print axioms residualObstructionNeZeroN
+#print axioms residualObstructionOffsetProbability
+#print axioms residualObstructionJointProbability
+#print axioms constantAugmentedField
+#print axioms constantAugmentedField_apply
+#print axioms augmentedCellFaceData_constant
+#print axioms augmentedResidualZValue
+#print axioms augmentedResidualCurrentSq
+#print axioms augmentedResidualZValue_eq_physical
+#print axioms augmentedResidualZValue_eq_glued
+#print axioms localPotential_constantStream_zero
+#print axioms augmentedTiledPotentialValue_constant_zero
+#print axioms integral_augmentedTiledPotential_constant_zero
+#print axioms integral_dirichletGradient_constant_zero
+#print axioms augmentedResidualZValue_unit_constant
+#print axioms augmentedResidualCurrentSq_unit_constant
+#print axioms augmentedResidualCurrentSq_unit_constant_of_unit
+#print axioms constantStream_commonScale_zero_directBudget_and_positive_current
+#print axioms clientOffsetProbability
+#print axioms clientFiniteOrbitJointProbability
+#print axioms finiteOrbit_unitX_directTheorem_zero_endpoint_and_current_32

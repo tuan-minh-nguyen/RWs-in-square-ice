@@ -958,6 +958,13 @@ AUDITS = [
     "ChangingScaleDefectAudit.lean",
     "CanonicalOrderedFutureBlockLawAudit.lean",
     "BandForcingIncrementObstructionAudit.lean",
+    "NativeAugmentedDirectResidualObstructionAudit.lean",
+    "BandForcingAbsoluteDatumAudit.lean",
+    "ChangingScaleEquatorTwoScaleAudit.lean",
+    "CanonicalOrderedWholePathRecursionAudit.lean",
+    "ObservedFiniteSegmentLawAudit.lean",
+    "AugmentedResolventDefectAudit.lean",
+    "E1BothWindingHeightVarianceAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
