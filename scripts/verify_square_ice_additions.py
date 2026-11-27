@@ -896,6 +896,10 @@ AUDITS = [
     "NativeFlatFamilyLimitFlipAudit.lean",
     "NestedParentExternalBoundaryAudit.lean",
     "NativePhaseCumulativeN4BridgeAudit.lean",
+    "NativeMeanCellAssemblyAudit.lean",
+    "NativePhaseN4DyadicBudgetAudit.lean",
+    "FiniteParentExternalBoundaryAudit.lean",
+    "DiagonalProjectedOccupationOrderAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

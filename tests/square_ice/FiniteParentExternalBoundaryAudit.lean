@@ -1,0 +1,217 @@
+import SquareIce.Components.FiniteParentExternalBoundaryClient
+
+#check @SquareIce.FiniteParentExternalBoundary.NestingAlternationInputAt
+#print axioms SquareIce.FiniteParentExternalBoundary.NestingAlternationInputAt
+
+#check @SquareIce.FiniteParentExternalBoundary.NestingAlternationInputAt.ofDKKLM
+#print axioms SquareIce.FiniteParentExternalBoundary.NestingAlternationInputAt.ofDKKLM
+
+#check @SquareIce.FiniteParentExternalBoundary.finiteActiveLinearOrder
+#print axioms SquareIce.FiniteParentExternalBoundary.finiteActiveLinearOrder
+
+#check @SquareIce.FiniteParentExternalBoundary.enumerateFiniteActive
+#print axioms SquareIce.FiniteParentExternalBoundary.enumerateFiniteActive
+
+#check @SquareIce.FiniteParentExternalBoundary.finiteChildEntry
+#print axioms SquareIce.FiniteParentExternalBoundary.finiteChildEntry
+
+#check @SquareIce.FiniteParentExternalBoundary.finiteParentEntry
+#print axioms SquareIce.FiniteParentExternalBoundary.finiteParentEntry
+
+#check @SquareIce.FiniteParentExternalBoundary.finiteChildEntry_active
+#print axioms SquareIce.FiniteParentExternalBoundary.finiteChildEntry_active
+
+#check @SquareIce.FiniteParentExternalBoundary.finiteParentEntry_active
+#print axioms SquareIce.FiniteParentExternalBoundary.finiteParentEntry_active
+
+#check @SquareIce.FiniteParentExternalBoundary.finiteChildEntry_finiteParentEntry_prec
+#print axioms SquareIce.FiniteParentExternalBoundary.finiteChildEntry_finiteParentEntry_prec
+
+#check @SquareIce.FiniteParentExternalBoundary.finiteChildEntry_finiteParentEntry_consecutive
+#print axioms SquareIce.FiniteParentExternalBoundary.finiteChildEntry_finiteParentEntry_consecutive
+
+#check @SquareIce.FiniteParentExternalBoundary.finiteParentEntry_sign_reversal
+#print axioms SquareIce.FiniteParentExternalBoundary.finiteParentEntry_sign_reversal
+
+#check @SquareIce.FiniteParentExternalBoundary.finiteParentEntry_eq_of_consecutive
+#print axioms SquareIce.FiniteParentExternalBoundary.finiteParentEntry_eq_of_consecutive
+
+#check @SquareIce.FiniteParentExternalBoundary.finiteChildEntry_zero_eq_of_minimal
+#print axioms SquareIce.FiniteParentExternalBoundary.finiteChildEntry_zero_eq_of_minimal
+
+#check @SquareIce.FiniteParentExternalBoundary.finiteChildEntry_succ_eq_finiteParentEntry
+#print axioms SquareIce.FiniteParentExternalBoundary.finiteChildEntry_succ_eq_finiteParentEntry
+
+#check @SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry
+#print axioms SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry
+
+#check @SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry.potential
+#print axioms SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry.potential
+
+#check @SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry.height_sub_raw
+#print axioms SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry.height_sub_raw
+
+#check @SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry.raw_sub_height
+#print axioms SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry.raw_sub_height
+
+#check @SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry.height_sub_normalized
+#print axioms SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry.height_sub_normalized
+
+#check @SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry.normalized_sub_height
+#print axioms SquareIce.FiniteParentExternalBoundary.SourceSimpleFiniteGeometry.normalized_sub_height
+
+#check @SquareIce.FiniteParentExternalBoundary.heightLocallyPersistent_fixedAgreementCircuit
+#print axioms SquareIce.FiniteParentExternalBoundary.heightLocallyPersistent_fixedAgreementCircuit
+
+#check @SquareIce.FiniteParentExternalBoundary.measurableSet_fixedAgreementCircuit
+#print axioms SquareIce.FiniteParentExternalBoundary.measurableSet_fixedAgreementCircuit
+
+#check @SquareIce.FiniteParentExternalBoundary.innermostSeed
+#print axioms SquareIce.FiniteParentExternalBoundary.innermostSeed
+
+#check @SquareIce.FiniteParentExternalBoundary.oddFace_innermostSeed
+#print axioms SquareIce.FiniteParentExternalBoundary.oddFace_innermostSeed
+
+#check @SquareIce.FiniteParentExternalBoundary.finite_innermost
+#print axioms SquareIce.FiniteParentExternalBoundary.finite_innermost
+
+#check @SquareIce.FiniteParentExternalBoundary.innermostExternalCircuit
+#print axioms SquareIce.FiniteParentExternalBoundary.innermostExternalCircuit
+
+#check @SquareIce.FiniteParentExternalBoundary.signedCircuit_innermostExternalCircuit
+#print axioms SquareIce.FiniteParentExternalBoundary.signedCircuit_innermostExternalCircuit
+
+#check @SquareIce.FiniteParentExternalBoundary.oddSpin_innermostSeed
+#print axioms SquareIce.FiniteParentExternalBoundary.oddSpin_innermostSeed
+
+#check @SquareIce.FiniteParentExternalBoundary.potential_innermost_axis
+#print axioms SquareIce.FiniteParentExternalBoundary.potential_innermost_axis
+
+#check @SquareIce.FiniteParentExternalBoundary.potential_inner_at_innermost
+#print axioms SquareIce.FiniteParentExternalBoundary.potential_inner_at_innermost
+
+#check @SquareIce.FiniteParentExternalBoundary.potential_child_at_innermost
+#print axioms SquareIce.FiniteParentExternalBoundary.potential_child_at_innermost
+
+#check @SquareIce.FiniteParentExternalBoundary.innermost_externalInterior_ssubset_four
+#print axioms SquareIce.FiniteParentExternalBoundary.innermost_externalInterior_ssubset_four
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleSeed
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleSeed
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleFinite
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleFinite
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleCircuit
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleCircuit
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleSignedCircuit
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleSignedCircuit
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleGeometry
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleGeometry
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleSourceSimple
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleSourceSimple
+
+#check @SquareIce.FiniteParentExternalBoundary.triplePrec_zero_one
+#print axioms SquareIce.FiniteParentExternalBoundary.triplePrec_zero_one
+
+#check @SquareIce.FiniteParentExternalBoundary.triplePrec_one_two
+#print axioms SquareIce.FiniteParentExternalBoundary.triplePrec_one_two
+
+#check @SquareIce.FiniteParentExternalBoundary.triplePrec_zero_two
+#print axioms SquareIce.FiniteParentExternalBoundary.triplePrec_zero_two
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleActive
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleActive
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleCommonFace_mem_interior
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleCommonFace_mem_interior
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleConsecutive_zero_one
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleConsecutive_zero_one
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleConsecutive_one_two
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleConsecutive_one_two
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleNestingInput
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleNestingInput
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleActiveEquiv
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleActiveEquiv
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleActive_card
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleActive_card
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleCard_zero
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleCard_zero
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleCard_one
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleCard_one
+
+#check @SquareIce.FiniteParentExternalBoundary.triple_first_child
+#print axioms SquareIce.FiniteParentExternalBoundary.triple_first_child
+
+#check @SquareIce.FiniteParentExternalBoundary.triple_parent_zero
+#print axioms SquareIce.FiniteParentExternalBoundary.triple_parent_zero
+
+#check @SquareIce.FiniteParentExternalBoundary.triple_parent_one
+#print axioms SquareIce.FiniteParentExternalBoundary.triple_parent_one
+
+#check @SquareIce.FiniteParentExternalBoundary.triple_parent_signs
+#print axioms SquareIce.FiniteParentExternalBoundary.triple_parent_signs
+
+#check @SquareIce.FiniteParentExternalBoundary.innermostPaperPotential
+#print axioms SquareIce.FiniteParentExternalBoundary.innermostPaperPotential
+
+#check @SquareIce.FiniteParentExternalBoundary.innermostPaperPotential_axis
+#print axioms SquareIce.FiniteParentExternalBoundary.innermostPaperPotential_axis
+
+#check @SquareIce.FiniteParentExternalBoundary.innermost_raw_reconstruction
+#print axioms SquareIce.FiniteParentExternalBoundary.innermost_raw_reconstruction
+
+#check @SquareIce.FiniteParentExternalBoundary.innermost_normalized_reconstruction
+#print axioms SquareIce.FiniteParentExternalBoundary.innermost_normalized_reconstruction
+
+#check @SquareIce.FiniteParentExternalBoundary.innermost_origin_gauge
+#print axioms SquareIce.FiniteParentExternalBoundary.innermost_origin_gauge
+
+#check @SquareIce.FiniteParentExternalBoundary.innermost_normalized_at_two
+#print axioms SquareIce.FiniteParentExternalBoundary.innermost_normalized_at_two
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleCircuitEvent
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleCircuitEvent
+
+#check @SquareIce.FiniteParentExternalBoundary.measurableSet_tripleCircuitEvent
+#print axioms SquareIce.FiniteParentExternalBoundary.measurableSet_tripleCircuitEvent
+
+#check @SquareIce.FiniteParentExternalBoundary.actualTripleEnvironment
+#print axioms SquareIce.FiniteParentExternalBoundary.actualTripleEnvironment
+
+#check @SquareIce.FiniteParentExternalBoundary.normalizedHeight_actualTripleEnvironment
+#print axioms SquareIce.FiniteParentExternalBoundary.normalizedHeight_actualTripleEnvironment
+
+#check @SquareIce.FiniteParentExternalBoundary.actualTripleEnvironment_mem_circuitEvent
+#print axioms SquareIce.FiniteParentExternalBoundary.actualTripleEnvironment_mem_circuitEvent
+
+#check @SquareIce.FiniteParentExternalBoundary.tripleCircuitEvent_nonempty
+#print axioms SquareIce.FiniteParentExternalBoundary.tripleCircuitEvent_nonempty
+
+#check @SquareIce.FiniteParentExternalBoundary.radius_eq_one_of_mem_innermost
+#print axioms SquareIce.FiniteParentExternalBoundary.radius_eq_one_of_mem_innermost
+
+#check @SquareIce.FiniteParentExternalBoundary.innermost_inner_disjoint
+#print axioms SquareIce.FiniteParentExternalBoundary.innermost_inner_disjoint
+
+#check @SquareIce.FiniteParentExternalBoundary.innermost_child_disjoint
+#print axioms SquareIce.FiniteParentExternalBoundary.innermost_child_disjoint
+
+#check @SquareIce.FiniteParentExternalBoundary.triple_components_pairwise_disjoint
+#print axioms SquareIce.FiniteParentExternalBoundary.triple_components_pairwise_disjoint
+
+#check @SquareIce.FiniteParentExternalBoundary.nonempty_three_parent_client
+#print axioms SquareIce.FiniteParentExternalBoundary.nonempty_three_parent_client
+
+#check @SquareIce.FiniteParentExternalBoundary.nonzero_gauge_client
+#print axioms SquareIce.FiniteParentExternalBoundary.nonzero_gauge_client

@@ -9,16 +9,17 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,266 local modules** and **832
-registered audits**, reporting **21,508 permitted axiom groups** and **341
+The latest completed global gate checked **1,275 local modules** and **836
+registered audits**, reporting **21,640 permitted axiom groups** and **343
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1266_dependency_aware.log` and `verification/run-1266.log`. The build
+`BUILD_1275_dependency_aware.log` and `verification/run-1275.log`. The build
 was incremental and dependency-aware, not a from-empty rebuild. These checks
 do not prove source fidelity of any hypothesis retained in a theorem.
 
 Latest proof/scope records:
 
+- `SMWYEPGK3_INTEGRATION.md`: conditional four-block mean-cell assembly, weighted phase N4, finite parents and diagonal compensators;
 - `SMWYAACAG_INTEGRATION.md`: joint coherent-sign transport, phase cutoff
   dictionary, scalar hN4, square-cell hU4 and the scalar-promotion obstruction;
 - `SMWYBBVKF_INTEGRATION.md`: finite flips, phase N2, mean-cell duality and
@@ -62,7 +63,7 @@ principal target by itself.
 | `FiniteComponentFlipDLR` | Whole-period flat-family flips preserve their conditional finite law. A single native `boundedComponentFlip` is **not** measure-preserving on any nonzero even zero-winding torus lift. The proof uses heights -1 and 1 at period translates; this is not a counterexample to a limiting full-plane law. |
 | `NativeFlatFamilyLimitFlip` | On a real zero-winding weak cluster, native flip preserves the restriction of the law to a full flat-family sector. The proof uses local continuity and residue-unique finite windows. Normalization additionally needs positive sector mass. Arbitrary non-flat families, all-seed hflip and intended E1 remain open. |
 | `BalancedDiagonalUniformity` | One rectangular-size-independent conditional slice floor gives `1-(1-ε)^(2*(k+1)) ≤ evenTorusVerticalPeriodProbability k`, hence the full even-square limit with a separately supplied raw rectangular limit. Columnwise floors give only an accelerated diagonal. No uniform slice family or raw rectangular limit is constructed. |
-| `NestedParentExternalBoundary` | The NestedTent radius-4/6 source-simple circuits have strictly nested genuine Jordan interiors, total order, actual signs +1/-1 and correctly oriented finite potentials. This is one deterministic family, not general parent/external-boundary generation or a full-plane E4 certificate. |
+| `NestedParentExternalBoundary` | FiniteParentExternalBoundary now orders active interiors at one face to derive strict parent edges, no-between and uniqueness, with sign reversal and a genuine three-layer nonempty measured client. Raw versus origin-normalized potentials retain their distinct gauges. This is finite/local machinery, not full-plane E4, DLR or a radius law. |
 | `orientedComponentPotential` and the source/normalized flip identities | Signed potential has the exact `componentForm s` gradient, finite support and exterior normalization. Source uncentred difference is `2χ`; native origin-normalized difference is `2(χ(z)-χ(0))`. Do not drop the nonzero origin gauge. |
 | Radius/crossing, nesting and finite conditional-support modules | Actual statistical probability estimates and simultaneous AE full-plane laws remain inputs. Local circuit existence, raw Jordan inclusion or conditional shapes do not supply the required radius tail, arm exponent, protective shell or entire family of parents. |
 
@@ -75,7 +76,8 @@ principal target by itself.
 | `NativePhaseCumulativePathDictionary` | Arbitrary-path endpoint identities hold at both checkerboard phases, including the negative-x, negative-y and diagonal paths. The phase field is covariant under the checkerboard action. It does not identify a scalar four-face promoter by itself. |
 | `NativeUnphasedPromotionObstruction` | Even covariance plus agreement at the origin and one odd face forces agreement of a promoter with the original unphased field everywhere. This precisely exposes why the previous scalar four-face promotion route cannot avoid odd covariance. |
 | `NativePhaseCumulativeN2Bridge` | Actual Environment×Phase L2 omitted increments use both phase anchors and all three paths. The shared unit-datum bound is `160*dyadicIncrementSecondFactor*(s*d+s⁻¹)` for β≥14. The factor 2 comes from two translated origin tails. |
-| `NativePhaseCumulativeN4Bridge` | Actual phase L4 residual has the same path/anchor data and exact `‖T‖⁴ = (‖v₀‖⁴+‖v₁‖⁴)/2` averaging. The bound is `2*nativeShiftedTailBound4` for β>18. Literal three-face omitted increments are constructed; the weighted phase N4 budget is still open. |
+| `NativePhaseCumulativeN4Bridge` | Actual phase L4 residual has the same path/anchor data and exact `‖T‖⁴ = (‖v₀‖⁴+‖v₁‖⁴)/2` averaging. The bound is `2*nativeShiftedTailBound4` for β>18. Literal three-face omitted increments are constructed; the weighted budget is in the following NativePhaseN4DyadicBudget result. |
+| `NativePhaseN4DyadicBudget` | Three literal L4 omitted norms give `3*(2*nativeShiftedTailBound4)`, with the derived budget `(9216/ν)*K²`; the shared unit-datum N2 has constant `160F`. All β>18/geometric/dictionary inputs remain. The new phase coefficient is not identified with scalar `celmass2N4` or its physical response: the augmented covariance/dual-residual dictionary remains open. |
 | `NativeMeanCellDuality` | Cell energy expansion and celdual give mean Young, `ab≥1`, nonnegative defect, positive inverse-flux coefficient and `sbar≥ν` under explicit four-orbit coarse integrability. Reflection/transposition scalarity proves the pp/qq normalization. Its empty-band client only tests the constant normalization. |
 | `Celmass2LocalStatistics` and finite-cell duality/Poincare tools | Local potential, gradient, primal and residual-current consequences of a fixed-datum `celiso` are available. These are not `celshort`, `celwide`, `celall`, full changing-field `celiso`, or a small-mass response theorem. |
 
@@ -500,11 +502,11 @@ scope record is not a Lean proof of the input.
 
 The active next directions, which are not being claimed as completed, are:
 
-1. weighted phase-augmented N4 and its shared least-dyadic budget;
-2. full four-block mean-cell `celiso` and its non-vacuous band/nonempty input;
-3. a general finite parent/external-boundary mechanism, not just NestedTent;
-4. monotonicity/local regularity of `B_ii`, followed by a common predictable/
-   measurable local-variation construction if genuinely available.
+1. a genuine AE/local mean-cell carrier and the augmented N2/N4-to-physical covariance dictionary;
+2. nonempty changing-field symmetry/integrability and full four-block `celiso`;
+3. intended E1/raw torus convergence and positive sector mass, with transport of finite parent and flip mechanisms;
+4. intended-model reconstruction/null visibility, an off-diagonal covariation,
+   and normalized bracket convergence beyond the conditional diagonal regular version.
 
 Subsequent high-value targets, in dependency order:
 

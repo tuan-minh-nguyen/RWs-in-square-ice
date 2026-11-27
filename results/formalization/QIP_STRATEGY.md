@@ -4,14 +4,13 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has **1,266 modules and 832 audits**,
-with 21,508 permitted axiom groups and 341 axiom-free declarations. The next
-eight source/client modules and four audits from
-`smwyco4jc`/`smwyd8rta` are integrated. The arbitrary-limit, balanced
-high-probability, actual occupation-adaptation, changing-cell nonlocal and
-remaining Whitt/FCLT inputs are still unproved. Every accepted fragment below
-is bounded by its actual hypotheses; none is an integration certificate for
-the main theorem.
+remain open. The latest completed gate has **1,275 modules and 836 audits**,
+with 21,640 permitted axiom groups and 343 axiom-free declarations. The next
+nine source/client modules and four audits from `smwyepgk3` are integrated.
+The arbitrary-limit, balanced high-probability, actual occupation-adaptation,
+changing-cell nonlocal and remaining Whitt/FCLT inputs are still unproved.
+Every accepted fragment below is bounded by its actual hypotheses; none is an
+integration certificate for the main theorem.
 
 The literal paper target is in `attachments/autoformalise-the-lean-code-rnuv/main.tex`,
 `qip` (lines 335–344). The corresponding definition, not a proof, is
