@@ -9,18 +9,23 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,348 local modules** and **871
-registered audits**, reporting **22,338 permitted axiom groups** and **348
+The latest completed global gate checked **1,354 local modules** and **874
+registered audits**, reporting **22,411 permitted axiom groups** and **348
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1348_dependency_aware.log` and `verification/run-1348.log`. Build plus
-audit elapsed 1107 seconds. The build was incremental
+`BUILD_1354_dependency_aware.log` and `verification/run-1354.log`. Build plus
+audit elapsed 1195 seconds. The build was incremental
 and dependency-aware, not a from-empty rebuild. These checks do not prove
 source fidelity of any hypothesis retained in a theorem.
 
-
 Latest proof/scope records:
 
+- `SMWZ4O153_INTEGRATION.md`: actual phase-joint Poincare and
+  massive-primal statistics, precise legacy-only equality with `celmass2Primal`,
+  residual current/seam/transverse assembly, and native raw/normalized
+  multiplicity with the exact cutoff-zero dictionary. Overlapping Poincare
+  proofs are retained only as independent cross-checks. Positive cutoffs,
+  `d≤1`, physical response and changing-scale/QIP conclusions remain open;
 - `SMWZ36K25_INTEGRATION.md`: actual fair-phase evaluation of the direct
   residual defect, matched zero-boundary `celener` with explicit `d≤1`, and
   exact two-axis seam/transverse residual decomposition. These retain the
@@ -140,6 +145,7 @@ principal target by itself.
 | `AESaturatedFairMeanCell` | Four-observable fair four-block with explicit half-two-axis-trace pp/qq coefficients, reversal-cancellation, positive qq and exact local energy/`F-R` transport retaining `-2⟨p,q⟩`. No same-mark scalarity, numerical response, changing-scale defect or QIP conclusion. |
 | `AESaturatedSameField` and `AESaturatedFixedBandNormalization` | Complete all-odd seed saturation at a fixed scale determines the band by proof irrelevance; the actual oriented primitives, zero gauges, finite-component fibres and radius interval are stable under reflection/transposition. The native fixed-band matrix has the literal `sbar`/`d` diagonal shape, with `d≥0`, positive flux coefficient and `ν≤sbar`. It is not the changing-cutoff theorem, a numerical response or a construction of the intended plane law. |
 | `AEFairMeanCellDuality`, `AESaturatedFairNormalization` and `AESaturatedFairPhysical` | Actual fair Young/duality/positivity and zero-trial normalization; fair native matrix `diag(sbar(1+d/2)I, sbar⁻¹I)` on a complete saturated AE band; exact matched-axis `2*s+s*d/2` and `s*d/2`, including the `-2<p,q>` term. These are finite-cell identities, not scale-smallness, E1 or physical response. |
+| `AESaturatedFairLocalStatistics`, `AESaturatedFairLocalMass`, `NativePhaseJointMultiplicityDictionary` | Normalized zero-boundary potential and massive-primal estimates, legacy-law-only exact dictionaries, full residual-current assembly and native cutoff-zero raw/normalized equivalence. `d≤1` remains an input; no positive-cutoff promotion or physical response is proved. |
 | `AESaturatedFairResidual`, `AESaturatedFairCelener` and `AESaturatedFairResidualSemantics` | Evaluated actual fair residual `ν∫z_i² ≤ sd/2`; matched finite-cell `celener` conditional on `d≤1`; exact seam/transverse identities `ν(R_i+S_i+T_i)=sd/2`. No positive-residual example, changing-scale asymptotic or QIP. |
 | `NativeMeanCellDuality` | Cell energy expansion and celdual give mean Young, `ab≥1`, nonnegative defect, positive inverse-flux coefficient and `sbar≥ν` under explicit four-orbit coarse integrability. Reflection/transposition scalarity proves the pp/qq normalization. Its empty-band client only tests the constant normalization. |
 | `Celmass2LocalStatistics` and finite-cell duality/Poincare tools | Local potential, gradient, primal and residual-current consequences of a fixed-datum `celiso` are available. These are not `celshort`, `celwide`, `celall`, full changing-field `celiso`, or a small-mass response theorem. |
@@ -615,16 +621,16 @@ scope record is not a Lean proof of the input.
 
 The active next directions, which are not being claimed as completed, are:
 
-1. extend the evaluated fair residual and `celener` estimates to actual
-   potential/massive-primal statistics and native normalized cumulative fields,
-   retaining their exact product law, offset, datum, radius and multiplicity;
-2. derive scale-specific bounds on the fair defect, including the numerical
-   `d≤1` condition that remains an explicit input to `celener`, without
-   identifying inverse fair normalized flux with spectral variance;
-3. prove changing-cell `celiso/celshort/celwide/celall` and summable residual
-   control, then connect these to the physical response. Fixed-cell identities,
-   a nonzero client or a positive-mass comparison alone do not give the main
-   logarithmic response, E1 or QIP;
+1. prove the raw-to-one-copy normalized response dictionary at positive
+   cutoffs, or preserve an exact counterexample/conditional interface; the
+   singleton proof at cutoff zero does not apply to a later dyadic band;
+2. derive the successor-corrector zero-boundary system from the cutoff addition
+   formula, retaining all mixed terms, and build the correct bounded-covariant
+   phase-lifted carrier required by the bounded native cutoff/N2 interfaces;
+3. instantiate the real primal/current and higher-moment budgets on that same
+   carrier before pursuing scale-dependent `celiso/celshort/celwide/celall`,
+   physical response or QIP. Do not assert `d≤1`, spectral-scale identity or
+   finite-range representation without supplying their actual proofs;
 
 
 Subsequent high-value targets, in dependency order:

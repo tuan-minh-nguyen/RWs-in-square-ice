@@ -159,25 +159,27 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,348 Lean files** and all
-**871 registered audits**, with **22,338 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,354 Lean files** and all
+**874 registered audits**, with **22,411 permitted axiom groups** and **348
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1348_dependency_aware.log` and
-`verification/run-1348.log`; build plus audit completed in 1107
+`Classical.choice` and `Quot.sound`. See `BUILD_1354_dependency_aware.log` and
+`verification/run-1354.log`; build plus audit completed in 1195
 seconds with identical frozen before/after input snapshots. This registry is
 incremental and dependency-aware, not a from-empty rebuild. Current proof
-scopes are in [SMWZ36K25_INTEGRATION.md](SMWZ36K25_INTEGRATION.md).
+scopes are in [SMWZ4O153_INTEGRATION.md](SMWZ4O153_INTEGRATION.md).
 
-For a complete all-odd seed-saturated actual band with the required square
-symmetries, `AESaturatedFairResidual` proves the actual two-axis phase-joint
-residual bound `ν∫z_i² ≤ s*d/2`; `AESaturatedFairCelener` proves the matched
-zero-boundary gradient estimate `|ν*cellGradientMoment-(s-ν)| ≤ s*sqrt d`,
-with `d≤1` still an input. Exact seam/transverse identities
-`ν*(R_i+S_i+T_i)=s*d/2` preserve all local terms and boundary weights. The
-full `-2<p,q>` correction and original phase-law/offset product are retained.
-These remain finite normalized-cell results, not strict residual positivity,
-scale-uniform smallness, E1 construction, spectral-scale identification,
-changing-cell contraction or QIP.
+The integrated phase-joint packages prove the exact zero-boundary Poincare
+bound, potential/massive-primal common-scale control and the massive-primal
+error `|M-(s-ν)| ≤ 2*lambda*N²*G+s*sqrt d`. Exact identities with the older
+`tiledPotentialValue`, `twoJointMassiveEnergy` and `celmass2Primal` are retained
+only on the legacy `jointLaw`. A separate native dictionary identifies raw
+marked summands with multiplicity times their normalized summands, proves that
+cutoff-zero dyadic components are singletons, and thereby gives an exact
+phase-joint/native cumulative-zero field, potential and energy dictionary. A
+nonzero actual-orbit client and a four-mark raw/normalized obstruction are
+included. The numerical `d≤1` condition, positive-cutoff multiplicity problem,
+successor-corrector comparison, correct bounded-covariant response carrier,
+full-plane law and all changing-scale/QIP conclusions remain open.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

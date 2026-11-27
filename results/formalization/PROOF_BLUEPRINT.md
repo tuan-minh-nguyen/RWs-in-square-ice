@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,348 modules and 871 registered audits**, with only
+The current root passes **1,354 modules and 874 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -926,6 +926,28 @@ $\nu(R_i+S_i+T_i)=sd/2$, retaining all boundary-half weights and transverse
 terms. A positive residual implies $d>0$, but no positive-residual example is
 constructed. These fixed-cell results do not establish changing-scale defect
 smallness, spectral response, E1, MainMomentStatement or QIP.
+
+**Potential statistics and the native zero-cutoff dictionary.** The latest
+`AESaturatedFairLocalStatistics` package defines the actual normalized
+zero-boundary potential second moment and massive-primal quantity
+$M_\lambda=2\lambda P+\nu G$. It proves direct Poincare/radius control,
+$|M_\lambda-(s-\nu)|\le2\lambda N^2G+s\sqrt d$, and a common-scale estimate
+with `1 <= s`, `d <= 1` and the literal `lambda*N^2*s^2 = 1` conditions explicit.
+The legacy `cellMassivePrimalMoment = celmass2Primal` identity is confined to
+`fieldCellDataMap` on `jointLaw`; it is not used to identify this law with the
+phase-augmented product. The separate local-mass package proves
+`nu * fullResidual = s*d` without dropping seam/transverse terms.
+
+`NativePhaseJointMultiplicityDictionary` proves raw summand = component
+multiplicity times one-copy normalized summand. At cutoff zero every active
+component is a singleton, giving the literal native normalized field and
+potential/Dirichlet dictionary on the same phase-augmented product measure.
+The successor cutoff is old field plus next normalized band and cannot be
+absorbed by this zero-band proof. A real four-mark sample gives normalized =
+raw/4 and raw != normalized, retaining the exact obstruction outside level zero.
+The next missing analytic steps are the positive-cutoff normalization/response
+dictionary, successor-corrector interface, correct bounded-covariant phase
+carrier and scale-dependent defect estimates, not another fixed-cell alias.
 
 Split omitted increments into stream intervals and error $t_n$:
 $$d(h-g)=d\bar h_{>R}+dt_n.$$

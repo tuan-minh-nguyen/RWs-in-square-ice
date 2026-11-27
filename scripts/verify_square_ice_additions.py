@@ -935,6 +935,9 @@ AUDITS = [
     "AESaturatedFairResidualAudit.lean",
     "AESaturatedFairCelenerAudit.lean",
     "AESaturatedFairResidualSemanticsAudit.lean",
+    "AESaturatedFairLocalStatisticsAudit.lean",
+    "AESaturatedFairLocalMassAudit.lean",
+    "NativePhaseJointMultiplicityAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
