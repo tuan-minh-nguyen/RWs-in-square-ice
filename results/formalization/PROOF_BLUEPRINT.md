@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,430 modules and 911 registered audits**, with only
+The current root passes **1,438 modules and 915 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -1030,6 +1030,28 @@ Then U4-to-second-moment and exact common-scale omitted-stream identities give
 The scalar obstruction shows this is not yet a small mass/current bound or a
 spectral response limit: the complete band forcing and cell/hEnergy response
 must still be estimated on one carrier.
+
+**Finite two-period compensation, absolute-face conversion, sharp slices and dyadic bands.**
+Two actual residual periods now form a predictable clock/coefficient martingale
+and compensated-square martingale on the original history-conditioned finite
+kernel. The second coefficient remains restricted to the first gap and current
+state; this is not the whole next-choice spatial process or its FCLT.
+
+The literal old-minimizer weight is bounded by the constant-datum trial and
+then by an explicit old/new absolute-face moment, with no residual channel or
+independence shortcut. Constant old streams have an exact equality client.
+Actual nonzero smallness and joint-moment integrability remain unproved.
+
+Actual horizontal-arrow two-torus slices have cardinalities six and four, exact
+successive conditional probabilities 1/3, and sharp universal two-slice ceiling
+1/3. This finite computation does not produce uniform limiting statistics.
+
+The exact periodic source A H_lambda⁻¹ V has a low-window and open-left/closed-
+right dyadic decomposition with explicit denominator comparisons, retaining
+the physical Laplacian and response-amplitude normalization. Its nonzero large-
+mass three-torus client is not nonzero small-mass data. No upper response or
+logarithmic trace follows without genuine band-mass rates and skew-energy
+bounds on the intended nonperiodic law.
 
 **Absolute-band datum, mixed-scale obstruction and coherent rectangular transport.**
 Finite-face Cauchy--Schwarz now bounds the complete old-minimizer source by

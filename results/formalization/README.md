@@ -159,25 +159,26 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,430 Lean files** and all
-**911 registered audits**, with **23,402 permitted axiom groups** and **349
+The latest **completed global pipeline** checked **1,438 Lean files** and all
+**915 registered audits**, with **23,603 permitted axiom groups** and **349
 axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
 `Quot.sound` occur in audited declarations. See
-`BUILD_1430_dependency_aware.log` and `verification/run-1430.log`; build plus
-audit took 1101 seconds with identical frozen input
+`BUILD_1438_dependency_aware.log` and `verification/run-1438.log`; build plus
+audit took 1061 seconds with identical frozen input
 snapshots. This is incremental and cache-assisted, not a from-empty rebuild.
-The proof boundaries and next work order are
-[SMWZJ0CDN_INTEGRATION.md](SMWZJ0CDN_INTEGRATION.md) and
+The proof boundary and next work order are
+[SMWZJ0CDN_SM_WZKAE7N_INTEGRATION.md](SMWZJ0CDN_SM_WZKAE7N_INTEGRATION.md) and
 [PIVOTAL_GATES.md](PIVOTAL_GATES.md).
 
-The absolute-band package gives the true old-minimizer source bound by
-4mn times its literal weighted absolute-face second moment, retaining the old
-residual and physical 2lambda. The mixed-scale package evaluates nonzero
-potential/current terms on actual unequal-cutoff finite-orbit cells. The
-coherent rectangular package transports balanced and full zero-winding limits
-to one conditionally constructed E1 law with centred-height and cumulative
-clients. These are mechanisms and obstructions, not absolute-band smallness,
-actual changing-scale statistics, physical response or QIP.
+A finite two-residual-period construction now has a genuine predictable
+martingale and compensated square on the actual observed clock/choice kernel.
+The old-minimizer absolute-band weight has an explicit datum/absolute-face cap
+including its unscaled residual. Two-torus balanced slices have sharp
+conditional probability 1/3. Periodic physical source resolvents have complete
+low/dyadic mass-weighted estimates and normalized response-amplitude floors.
+None of these supplies an all-arrival normalized process, a size-uniform slice
+family, nonzero small-mass band statistics or the small-mass logarithmic
+response. QIP and the main moment remain open.
 
 
 Four further reviewed packages supply the exact four-state zero-winding
