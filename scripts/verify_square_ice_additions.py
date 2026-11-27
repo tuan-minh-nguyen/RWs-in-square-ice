@@ -916,6 +916,9 @@ AUDITS = [
     "NativeWindingConditioningDefectAudit.lean",
     "AEChangingCellResidualDictionaryAudit.lean",
     "DiagonalArrowDeterministicCovariationAudit.lean",
+    "NativeCumulativePhaseOddRecoveryAudit.lean",
+    "DiagonalArrowNormalizedGridAudit.lean",
+    "AEChangingCellResidualAreaGluingAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
@@ -956,7 +959,7 @@ with ThreadPoolExecutor(max_workers=args.jobs) as workers:
                 raise SystemExit(f"Nonstandard axioms in {name}: {sorted(used - allowed)}")
 
 sources = [*ROOT.glob("SquareIce/**/*.lean"), *ROOT.glob("Carleson/**/*.lean"),
-           *ROOT.glob("JordanPick/**/*.lean"), ROOT / "SquareIce.lean"]
+           *ROOT.glob("PicksTheorem/**/*.lean"), ROOT / "SquareIce.lean"]
 for path in sources:
     source = path.read_text()
     for n, line in enumerate(code_only(source).splitlines(), 1):

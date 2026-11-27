@@ -1,6 +1,6 @@
 module
 
-public import JordanPick.PicksTheorem.Defs
+public import PicksTheorem.Defs
 
 @[expose] public section
 

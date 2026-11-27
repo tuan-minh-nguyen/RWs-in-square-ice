@@ -35,12 +35,12 @@ def qip (D : StationaryModel) (sbar : ℝ → ℝ) : Prop :=
 
 ### Its second-moment consequence: `thm:main`
 
-For suitable positive constants, sufficiently small positive $\lambda$ and all
-sufficiently large $t$, the associated moment target is
-$$C^{-1}\sqrt{\log(\lambda^{-1})}\le \lambda^2D(\lambda)
-  \le C\sqrt{\log(\lambda^{-1})},$$
-and
+For a suitable positive constant $C$ and all sufficiently large $t$, the
+associated second-moment consequence is
+
 $$C^{-1}t\sqrt{\log t}\le \mathbb E|X_t|^2\le Ct\sqrt{\log t}.$$
+
+The Laplace formulation is only an intermediate step in its proof.
 
 It is a consequence of QIP through the same normalization and the moment and
 Tauberian arguments, not an independent replacement for QIP. It also needs
@@ -57,18 +57,23 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,308 local Lean modules and 852 registered audits**;
+- **1,315 local Lean modules and 855 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **22,030 permitted axiom groups** and **348
+  declarations, including **22,116 permitted axiom groups** and **348
   axiom-free declarations**.
 
-The root build is `BUILD_1308_dependency_aware.log`, and the complete audit log
-is `verification/run-1308.log`, both under `results/formalization/`. These are
+The root build is `BUILD_1315_dependency_aware.log`, and the complete audit log
+is `verification/run-1315.log`, both under `results/formalization/`. These are
 cache-assisted full checks, not from-empty rebuilds. Passing them does not
 prove the intended plane model or any theorem retained as a hypothesis.
 
 The detailed scope record is
-[`SMWYKYR97_INTEGRATION.md`](results/formalization/SMWYKYR97_INTEGRATION.md).
+[`SMWYNA2VV_INTEGRATION.md`](results/formalization/SMWYNA2VV_INTEGRATION.md).
+Four bounded independent reviews and their primary-source corrections are in
+[`SMWYSYL0N_REVIEW.md`](results/formalization/SMWYSYL0N_REVIEW.md); they prove
+no new QIP fragment. The mathematical proof blueprint is
+[`PROOF_BLUEPRINT.md`](results/formalization/PROOF_BLUEPRINT.md); it separates
+cited quantities, native proof arguments and unproved inputs in detail.
 Selected verified developments are:
 
 - finite/coherent physical-sign transport and restricted flat-family flip laws
@@ -97,8 +102,9 @@ The detailed, checked work order is
 [`REMAINING_OBLIGATIONS.md`](results/formalization/REMAINING_OBLIGATIONS.md).
 The largest gaps are:
 
-1. the intended full-sequence E1 model and simultaneous DLR sign, positive-
-   sector, radius/circuit and changing-field laws on that model;
+1. the intended full-sequence E1 model, a full both-zero-winding bridge for
+   DCHLRR, and simultaneous corrected coherent-sign, radius/circuit and
+   changing-field laws on that model;
 2. a genuine AE/local mean-cell carrier and full changing-cell
    `celshort/celwide/celall/celiso` statistics;
 3. the covariance/dual-residual dictionary that lets the phase N2/N4
@@ -108,8 +114,10 @@ The largest gaps are:
    deterministic normalized limit, including all unfinished-current residue;
 6. singular nonperiodic multiplier and augmented-action transference in the
    correct raw/phase norms;
-7. qerr/qjump/bracket series estimates, terminal UI, normalized Aldous bounds,
-   growing-corrector localization and J1 tightness;
+7. qerr/qjump/bracket series estimates, the augmented path-dependent Whitt
+   interface and its internal tightness argument, growing-corrector
+   localization, and direct terminal-$L^2$ covariance (with terminal-product UI
+   only as an alternative);
 8. quenched and annealed FCLT, exact covariance, and the separate moment
    assembly.
 
@@ -118,14 +126,15 @@ No approximate completion percentage is assigned.
 
 ## Repository guide
 
-- `SquareIce/`, `Carleson/` and `JordanPick/`: Lean source trees.
+- `SquareIce/`, `Carleson/` and `PicksTheorem/`: Lean source trees.
 - `scripts/`: deterministic build and audit drivers.
 - `tests/square_ice/`: registered signature and axiom audits.
 - `results/formalization/`: current proof-scope records and verification logs.
 - `results/formalization/QIP_STRATEGY.md`: native critical path.
-- `results/formalization/SMWYKYR97_INTEGRATION.md`: phase-channel and winding
-  conditioning controls, local residual moments and a deterministic bracket
-  segment; the remaining intended-model gaps are stated explicitly.
+- `results/formalization/SMWYNA2VV_INTEGRATION.md`: direct moment bounds,
+  two-cell fair-phase residual gluing and finite-grid bracket evaluations;
+- `results/formalization/PROOF_BLUEPRINT.md`: full mathematical argument and
+  its unresolved inputs, with formulas, scale conventions and current code anchors.
 
 Temporary member workspaces are not part of the root build. Higher-level Lean
 clauses labelled E1/E3/E4/E5 or cited result names remain hypotheses until
@@ -163,4 +172,5 @@ Third-party attribution is consolidated in
 [`SquareIce/THIRD_PARTY_NOTICES.md`](SquareIce/THIRD_PARTY_NOTICES.md).
 The separately vendored libraries retain
 [`Carleson/LICENSE`](Carleson/LICENSE) and
-[`Vendor/JORDAN_PICK_NOTICE`](Vendor/JORDAN_PICK_NOTICE).
+[`PicksTheorem/JORDAN_PICK_NOTICE`](PicksTheorem/JORDAN_PICK_NOTICE), with the
+licence itself at [`PicksTheorem/JORDAN_PICK_LICENSE`](PicksTheorem/JORDAN_PICK_LICENSE).

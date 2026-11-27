@@ -14,5 +14,5 @@ lean_lib SquareIce where
 lean_lib Carleson where
   globs := #[`Carleson.+]
 
-lean_lib JordanPick where
-  globs := #[`JordanPick.+]
+lean_lib PicksTheorem where
+  globs := #[`PicksTheorem.+]

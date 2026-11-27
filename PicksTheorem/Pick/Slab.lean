@@ -1,6 +1,6 @@
 module
 
-public import JordanPick.PicksTheorem.Pick.BoundaryArcs
+public import PicksTheorem.Pick.BoundaryArcs
 
 @[expose] public section
 

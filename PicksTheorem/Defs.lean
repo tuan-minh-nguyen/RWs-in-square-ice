@@ -137,7 +137,7 @@ open LatticePolygon
 lattice polygon equals `I + B/2 − 1`.
 
 The theorem is stated and proved as `Pick.pick` in
-`JordanPick/PicksTheorem/Pick.lean`: this `Defs` file is upstream of the entire
+`PicksTheorem/Pick.lean`: this `Defs` file is upstream of the entire
 Jordan-curve / ear-clipping development the proof relies on, so the final
 statement lives at the top of the import chain rather than here. -/
 

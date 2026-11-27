@@ -1,0 +1,152 @@
+/-
+Copyright (c) 2026 Square Ice formalisation contributors.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import SquareIce.InfiniteVolume.NativeCumulativePhaseOddRecovery
+import SquareIce.InfiniteVolume.NativeCumulativePhaseOddRecoveryClient
+import SquareIce.InfiniteVolume.NativeCumulativePhaseOddRecoveryBalancedClient
+
+open SquareIce.InfiniteVolume.StationaryCellTrial.PhaseFourierBridge.PhaseOddRecovery
+open SquareIce.InfiniteVolume.StationaryCellTrial.PhaseFourierBridge.PhaseOddRecovery.Client
+open SquareIce.InfiniteVolume.StationaryCellTrial.PhaseFourierBridge.PhaseOddRecovery.BalancedClient
+
+#check @phaseZeroIncrementFace
+#print axioms phaseZeroIncrementFace
+
+#check @phaseZeroIncrementFace_complex
+#print axioms phaseZeroIncrementFace_complex
+
+#check @phaseOddResidualFace
+#print axioms phaseOddResidualFace
+
+#check @phaseOddResidualFace_complex
+#print axioms phaseOddResidualFace_complex
+
+#check @phaseZeroDirectNegYFace
+#print axioms phaseZeroDirectNegYFace
+
+#check @phaseZeroDirectNegXFace
+#print axioms phaseZeroDirectNegXFace
+
+#check @phaseZeroDirectNegDiagonalFace
+#print axioms phaseZeroDirectNegDiagonalFace
+
+#check @phaseZeroDirectNegYFace_complex
+#print axioms phaseZeroDirectNegYFace_complex
+
+#check @phaseZeroDirectNegXFace_complex
+#print axioms phaseZeroDirectNegXFace_complex
+
+#check @phaseZeroDirectNegDiagonalFace_complex
+#print axioms phaseZeroDirectNegDiagonalFace_complex
+
+#check @phaseZeroDirectNegYFace_eq_mean_add_odd
+#print axioms phaseZeroDirectNegYFace_eq_mean_add_odd
+
+#check @phaseZeroDirectNegXFace_eq_mean_add_odd
+#print axioms phaseZeroDirectNegXFace_eq_mean_add_odd
+
+#check @phaseZeroDirectNegDiagonalFace_eq_mean_add_odd
+#print axioms phaseZeroDirectNegDiagonalFace_eq_mean_add_odd
+
+#check @phaseZeroDirect_two_moment_le
+#print axioms phaseZeroDirect_two_moment_le
+
+#check @phaseZeroDirect_four_moment_le
+#print axioms phaseZeroDirect_four_moment_le
+
+#check @phaseOdd_moment_two_le
+#print axioms phaseOdd_moment_two_le
+
+#check @phaseOdd_moment_four_le
+#print axioms phaseOdd_moment_four_le
+
+#check @phaseOddResidual_two_moment_le
+#print axioms phaseOddResidual_two_moment_le
+
+#check @phaseOddResidual_four_moment_le
+#print axioms phaseOddResidual_four_moment_le
+
+#check @phaseZeroDirect_two_le_sqrt_two
+#print axioms phaseZeroDirect_two_le_sqrt_two
+
+#check @phaseZeroDirect_threeFace_two_le_sqrt_two
+#print axioms phaseZeroDirect_threeFace_two_le_sqrt_two
+
+#check @phaseZeroDirect_threeFace_four_moment_le
+#print axioms phaseZeroDirect_threeFace_four_moment_le
+
+#check @cumulative_phaseZeroDirectNegY_eq_unphased
+#print axioms cumulative_phaseZeroDirectNegY_eq_unphased
+
+#check @cumulative_phaseZeroDirectNegX_eq_unphased
+#print axioms cumulative_phaseZeroDirectNegX_eq_unphased
+
+#check @cumulative_phaseZeroDirectNegDiagonal_eq_unphased
+#print axioms cumulative_phaseZeroDirectNegDiagonal_eq_unphased
+
+#check @cumulative_phaseZeroDirect_threeFace_two_le_sqrt_two
+#print axioms cumulative_phaseZeroDirect_threeFace_two_le_sqrt_two
+
+#check @cumulative_phaseZeroDirect_threeFace_four_moment_le
+#print axioms cumulative_phaseZeroDirect_threeFace_four_moment_le
+
+#check @phaseZeroDirectN2xi
+#print axioms phaseZeroDirectN2xi
+
+#check @phaseZeroDirectN2xi_nonneg
+#print axioms phaseZeroDirectN2xi_nonneg
+
+#check @phaseZeroDirectN4
+#print axioms phaseZeroDirectN4
+
+#check @phaseZeroDirectN4_nonneg
+#print axioms phaseZeroDirectN4_nonneg
+
+#check @phaseZeroDirectN2xi_le_sqrt_two_phase
+#print axioms phaseZeroDirectN2xi_le_sqrt_two_phase
+
+#check @phaseZeroDirectN4_le_two_phase
+#print axioms phaseZeroDirectN4_le_two_phase
+
+#check @phaseZeroDirect_hN2_of_phase_hN2
+#print axioms phaseZeroDirect_hN2_of_phase_hN2
+
+#check @phaseZeroDirect_hN4_of_phase_hN4
+#print axioms phaseZeroDirect_hN4_of_phase_hN4
+
+#check @phaseZeroDirectNegY_toLp_eq_legacy_of_agreement
+#print axioms phaseZeroDirectNegY_toLp_eq_legacy_of_agreement
+
+#check @phaseZeroDirectNegX_toLp_eq_legacy_of_agreement
+#print axioms phaseZeroDirectNegX_toLp_eq_legacy_of_agreement
+
+#check @phaseZeroDirectNegDiagonal_toLp_eq_legacy_of_agreement
+#print axioms phaseZeroDirectNegDiagonal_toLp_eq_legacy_of_agreement
+
+#check @finiteOrbitNormalizedPhaseField_zero_origin
+#print axioms finiteOrbitNormalizedPhaseField_zero_origin
+
+#check @finiteOrbitNormalizedPhaseField_one_origin
+#print axioms finiteOrbitNormalizedPhaseField_one_origin
+
+#check @finiteOrbitNormalizedPhaseField_zero_twoAnchor
+#print axioms finiteOrbitNormalizedPhaseField_zero_twoAnchor
+
+#check @finiteOrbitNormalizedPhaseField_one_twoAnchor
+#print axioms finiteOrbitNormalizedPhaseField_one_twoAnchor
+
+#check @normalizedValue_anchor_sample31
+#print axioms normalizedValue_anchor_sample31
+
+#check @phaseOddResidual_finiteOrbit_twoAnchor_sample01_ne_zero
+#print axioms phaseOddResidual_finiteOrbit_twoAnchor_sample01_ne_zero
+
+#check @no_scalarAgreement_and_nonzero_phaseOddResidual
+#print axioms no_scalarAgreement_and_nonzero_phaseOddResidual
+
+#check @balancedPlane_phaseZeroDirect_coefficients_le_phase
+#print axioms balancedPlane_phaseZeroDirect_coefficients_le_phase
+
+#check @balancedPlane_phaseZeroDirect_hN2_hN4_explicit_constants
+#print axioms balancedPlane_phaseZeroDirect_hN2_hN4_explicit_constants

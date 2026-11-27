@@ -1,6 +1,6 @@
 module
 
-public import JordanPick.PicksTheorem.Winding
+public import PicksTheorem.Winding
 
 @[expose] public section
 

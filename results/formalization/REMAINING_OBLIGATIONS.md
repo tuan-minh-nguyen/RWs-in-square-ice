@@ -9,16 +9,24 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,308 local modules** and **852
-registered audits**, reporting **22,030 permitted axiom groups** and **348
+The latest completed global gate checked **1,315 local modules** and **855
+registered audits**, reporting **22,116 permitted axiom groups** and **348
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1308_dependency_aware.log` and `verification/run-1308.log`. The build
+`BUILD_1315_dependency_aware.log` and `verification/run-1315.log`. The build
 was incremental and dependency-aware, not a from-empty rebuild. These checks
 do not prove source fidelity of any hypothesis retained in a theorem.
 
 Latest proof/scope records:
 
+- `SMWYSYL0N_REVIEW.md`: four bounded independently checked review bundles,
+  the raw/ordered/zero-winding distinction and Whitt/verification corrections;
+  these reviews establish no new main mathematical fragment;
+- `PROOF_BLUEPRINT.md`: detailed source-faithful chain from Gibbs/component
+  statistics through changing cells to response, quenched tightness and
+  covariance, with the required formulas and retained hypotheses;
+- `SMWYNA2VV_INTEGRATION.md`: direct unphased moments, two-cell fair-phase
+  residual gluing and exact diagonal-arrow Doob-grid brackets;
 - `SMWYKYR97_INTEGRATION.md`: phase-mean/odd decomposition and budgets,
   sharp winding-conditioning gates, direct local residual dictionary, and a
   deterministic covariation segment on diagonal-arrow data;
@@ -170,22 +178,38 @@ These rules prevent repeating actual false or inadequate claims.
 
 ## 3. Dependency-respecting route
 
-1. Construct the intended E1 model and full-sequence limit; identify all
-   native height/arrow marginals and isometry/reversal relations.
-2. Establish simultaneously the E3/E4/E5 conditional signs, nested parents,
-   radius/circuit conditions and changing-cell dictionary on that model.
+1. Supply the raw rectangular/DKKLM limit interface and construct the intended
+   E1 law. Use either a genuine size-uniform diagonal-conditioning estimate or
+   the separate infinite-volume DLR/ergodic-uniqueness argument; neither
+   ordered cylinders nor compactness supplies the full positive-even balanced
+   sequence. Independently identify a full **both-zero-winding** limit to that
+   same law before transferring DCHLRR.
+2. Establish simultaneously the corrected `CoherentE3Input`, E4/E5 nested
+   parents, actual radius/crossing traps and changing-cell dictionary on that
+   model, using one common AE finiteness witness. Legacy unrestricted E3 and
+   fixed-torus flip invariance are not available for this construction.
 3. Finish the actual mean-cell statistics, multiplier/field bridges and
-   changing-cell scale sequence `celiso/celshort/celwide/celall`.
+   changing-cell scale sequence `celiso/celdec/celshort/celwide/celall`.
 4. Convert the native cell/cutoff and spectral bounds into the physical
    small-mass response. In parallel obtain correct changing-cell qerr/qjump/
    bracket statistics with a common normalization.
-5. Build a common predictable local-BV covariation on the actual joint natural
-   filtration; prove its deterministic normalized limit, with all unfinished
-   current/holding terms handled.
-6. Prove normalized Aldous/maximal-path/corrector estimates and instantiate
-   the supplied Whitt theorem on the same process and filtration.
-7. Use the quenched J1 limit, actual path measurability and terminal UI to
-   obtain annealed convergence and identity covariance, hence qip.
+5. Build a common augmented raw/environment filtration and a common predictable
+   local-BV covariation on it, including the compensated-product martingales;
+   do not assume the disproved generic corrected-prefix reconstruction. Prove
+   the deterministic normalized bracket and process-jump conditions.
+6. Instantiate Whitt on the actual augmented, path-dependent compensator and
+   filtration. The current deterministic vector `H` does not encode the
+   occupied-time correction. Whitt proves tightness internally once its inputs
+   hold; a native re-proof or alternative Aldous route must prove that internal
+   tightness explicitly. For raw-path conversion, prove growing-ball correctors,
+   the $n$-then-$L$ escape localization and Slutsky removal; a second
+   independent raw-tightness proof is not then required.
+7. Obtain arrow-AE quenched J1 convergence by removing offsets/phases, and
+   annealed J1 convergence from the existing strong-measurability transport.
+   Obtain the identity covariance **separately** by direct corrected terminal
+   moments and residual $L^2$ removal, generalized to the changing augmented
+   family. Terminal-product UI is an optional alternative, not a further
+   requirement of this direct route.
 8. Independently, feed the Green–Kubo identity and two-sided physical response
    into the proved Tauberian transfer to establish MainMomentStatement and
    then the main theorem. Neither target is a corollary of the other merely by
@@ -206,18 +230,22 @@ not sup-norm substitutes.
 
 Open work:
 
-1. prove the raw rectangular torus limit and prescribed even-square balanced
-   probability limit at the same law, with lattice isometries and normalized
-   height/arrow marginal;
-2. construct a genuine size-uniform slice/floor estimate or another control
-   of the required diagonal. `E1.BalancedPlaneLimit` is currently a structure
-   requiring these data, not a construction of them;
-3. extend restricted flat sector flipping and conditional positivity to nonempty
-   changing sectors and general bounded/nested physical components, retaining
-   per-seed/all-seed distinctions and finite-measurable denominators;
+1. supply the raw rectangular torus limit and construct the prescribed even-
+   square balanced probability limit at the same law, with lattice isometries
+   and normalized height/arrow marginal; separately identify the full both-
+   zero-winding limit required for the DCHLRR transfer;
+2. construct a genuine size-uniform slice/floor estimate, or exchange that
+   high-probability route for the full infinite-volume DLR/ergodic-uniqueness
+   argument. The ordered cylinder limit and accelerated diagonals are not
+   square-diagonal statistics. `E1.BalancedPlaneLimit` is a structure requiring
+   these data, not a construction of them;
+3. instantiate the corrected `CoherentE3Input` by actual conditional flips,
+   with finite parent/external geometry and nonempty changing sectors. Do not
+   port legacy unrestricted E3 to new covariance packages. Restricted flat
+   sector flipping is not the full-plane sign law;
 4. define actual parent/external entries, prove nesting/sign-reversal and
    reconstruct their potentials with finite-record measurability, then take
-   the necessary countable AE intersections;
+   the necessary countable AE intersections, sharing one finiteness witness;
 5. instantiate actual crossing-arm/radius/circuit interfaces with power tails
    and protective rates. Show every conditional probability required in the
    changing-cell family, not merely the algebraic tail conversion;
@@ -384,18 +412,22 @@ Tasks:
    the same `celiso` and normalized coefficient recurrence. Different consumers
    of these cell statistics are not interchangeable;
 5. pass annealed summability to a single AE quenched family covering all required
-   dyadic shifts and times. A bounded-observable majorant cannot supply the
-   physical terminal UI without a separate proof.
+   dyadic shifts and times. If terminal UI is used rather than direct $L^2$
+   residual removal, a bounded-observable or raw-count majorant cannot supply it.
 
 **Completion test:** explicit per-index bounds with quantitative summability or
 vanishing normalized limits at the physical scale, including all quenched/null
 selection and source/exponent requirements.
 
-### O7 — Aldous modulus, tightness and J1 corrector conversion
+### O7 — Whitt-internal tightness, optional Aldous alternative and J1 corrector conversion
 
 **Status:** actual path measurability, knot representation and bounded-horizon
-stopped/optional bounds exist. Normalized Aldous, growing corrector maxima and
-tightness are not established.
+stopped/optional bounds exist. Whitt's own tightness argument, growing-
+corrector maxima and its actual application inputs are not established.
+On a cited Whitt 2.1(ii) route, tightness is proved inside the theorem from
+local-martingale, bracket-jump, process-jump and covariation hypotheses; no
+extra raw tightness field belongs in the application type. A native Whitt
+re-proof or independent Aldous route instead needs the tightness proof below.
 
 Needed:
 
@@ -431,20 +463,29 @@ start as intended by the paper. It needs:
 2. actual coordinate-martingale conditional local moments;
 3. O5's complete predictable covariation and bracket limit, with a single B;
 4. bracket-jump and process-jump bounds from O5/O6;
-5. maximal-path tightness and corrector-localization from O7;
-6. completion in distribution on every bounded horizon to the specified planar
-   Brownian law, with actual J1 weak topological machinery, not an aliased
-   expectation/covariance relation.
+5. Whitt's own tightness proof if formalized natively, or actual tightness if
+   using the alternative native martingale-FCLT/Aldous route; the cited
+   `..._of_whitt` theorem has no additional raw tightness premise;
+6. an adapter for the real augmented occupied-time compensator, not merely a
+   deterministic `H n : ℝ → WithLp 2 (ℝ × ℝ)`, together with corrector-
+   localization and completion in distribution on every bounded horizon to
+   the specified planar Brownian law, with actual J1 machinery rather than
+   an aliased expectation/covariance relation.
 
 After quenched convergence, use `annealedLocalJ1Convergence_of_ae_quenched`
 and actual path strong measurability. The removed old `hpath` obstruction
 must not be reintroduced without necessity.
 
-For covariance, use corrected terminal products and genuine second-moment or
-UI domination, together with axis and diagonal/isotropy reduction. Raw Poisson
-count majorants can diverge at the physical scale and are not a substitute for
-terminal UI. `NormalizedIdentityCovariance` is an independent condition of QIP,
-not a substitute for it.
+For covariance, prefer the paper's direct terminal $L^2$ residual removal:
+prove corrected axis and $e_1+e_2$ moments and a vanishing normalized residual,
+then generalize `normalizedIdentityCovariance_of_corrected_polarized_L2` (or
+the full-product version `normalizedIdentityCovariance_of_corrected_L2`) from
+its fixed bounded observable to the actual changing augmented corrector family.
+Terminal-product UI is an optional alternative through
+`normalizedIdentityCovariance_of_terminal_product_sq_bounds`, not an extra
+premise of the direct proof. Raw Poisson count majorants diverge at the
+physical scale and serve neither route. `NormalizedIdentityCovariance` is an
+independent condition of QIP, not a substitute for it.
 
 **Completion test:** the exact three-part quenched-J1/annealed-J1/identity
 covariance theorem for the actual D and its physical slowly varying `sbar`,
@@ -483,13 +524,30 @@ its fields must be meaningful named propositions corresponding to source
 statements. `qip`, MainMomentStatement, tightness, normalized qbrsum/qjump,
 and final physical response must never be inserted as opaque external facts.
 
-- **E1, DKKLM Theorem 2.2 and associated limit/marginal bridge:** the actual
-  zero-slope square-ice plane law, full-sequence/ordered-cylinder distinction,
-  lattice symmetries and native arrow marginal. A generic stationary model or
-  only compactness is not this construction.
-- **E2, DCHLRR Theorem 1.1:** uniform two-sided logarithmic square-ice height
-  variance, together with local/marginal translation and distance definitions.
-  The log-algebra conversion tools do not discharge its analytic input.
+- **E1, DKKLM Theorem 2.2 and associated limit/marginal bridge:** preserve
+  the raw arbitrary-rectangle convergence separately from the ordered
+  $\lim_L\lim_M$ balanced-cylinder statement and the full positive-even square
+  `balancedProbability` limit. Fixed-$L$ slice floors yield accelerated
+  diagonals only. A DLR-uniqueness alternative still has to construct the
+  full infinite-volume DLR property and ergodic-decomposition input.
+- **E2, DCHLRR Theorem 1.1 on both-zero-winding tori:** uniform logarithmic
+  height moments must be transferred along a full `zeroWindingProbability`
+  limit to the same E1 law, or proved separately on that law. Bounded local
+  observables alone do not identify balanced/raw and both-zero-winding
+  marginals. The log-algebra conversion tools do not discharge the analytic
+  theorem or this same-law bridge.
+- **Corrected E3 and actual geometry:** use `CoherentE3Input`; legacy
+  `E3PhysicalComponentSignInput` is refuted on a nonzero charged torus client.
+  Fixed-torus native-flip invariance is false in general. Restricted flat-
+  family limiting results are useful only on their proved positive sectors.
+- **One simultaneous AE event:** intersect actual component finiteness,
+  conditional coherent signs, parent/external geometry, literal arm/crossing
+  counters and their native radius/count comparisons on one `E.model`. Do not
+  confuse a tail-record field with construction of its geometric interface.
+- **Bounded-local colour versus separated-region coupling:** the anchored-
+  colouring law identification and full nested-region coupling/exterior
+  independence remain open. Bernoullicity and finite resampling factorizations
+  do not furnish these inputs.
 - **E3/E4/E5, DKKLM conditional signs, parent geometry, crossing/arm/circuit
   radius results:** exact bounded component and conditioning fields, pinned
   marginals, parent nesting, buffer/remote-conditioning hypotheses, exponent
@@ -530,8 +588,9 @@ Subsequent high-value targets, in dependency order:
    small-mass response;
 8. normalized qerr/qbrsum/qjump with a common physical normalization, and its
    interaction with the projected compensator;
-9. actual normalized Aldous/corrector maximum/J1 conversion, followed by
-   terminal UI and exact covariance;
+9. the actual occupied-compensator/Whitt adapter, growing-corrector maximum
+   with the $n$-then-$L$ escape localization, and direct terminal-$L^2$
+   covariance generalization (UI only if the alternative route is chosen);
 10. faithful singular phase approximants and multiplier transference, choosing
     specifically a route not refuted by the raw summable-norm obstruction.
 

@@ -4,13 +4,16 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has **1,308 modules and 852 audits**,
-with 22,030 permitted axiom groups and 348 axiom-free declarations. The nine
-source/client modules and four audits from `smwykyr97` are integrated; their
-mathematical scope is recorded in `SMWYKYR97_INTEGRATION.md`. The
+remain open. The latest completed gate has **1,315 modules and 855 audits**,
+with 22,116 permitted axiom groups and 348 axiom-free declarations. The seven
+source/client modules and three audits from `smwyna2vv` are integrated; their
+mathematical scope is recorded in `SMWYNA2VV_INTEGRATION.md`. The
 arbitrary-limit, balanced high-probability, reconstruction/null-visibility,
 changing-cell nonlocal and remaining Whitt/FCLT inputs are still unproved.
-The new 160F and (9216/ν)K² bounds are specifically for the phase mean.
+The 160F and (9216/ν)K² bounds are for the phase mean; direct phase-zero
+amplitudes have the separated factors two and four in their squared budgets.
+The detailed paper argument is laid out in `PROOF_BLUEPRINT.md` without
+mislabelling its open inputs as proved.
 Every accepted fragment below is bounded by its actual hypotheses; none is an
 integration certificate for the main theorem.
 
@@ -36,10 +39,17 @@ finite-dimensional substitute is acceptable for `qip`.
 
 E1 first has to supply the intended plane law, not an arbitrary stationary
 model. Balanced reflection is now proved, and the native rectangular family
-has exact square/even-square reduction. An arbitrary rectangular limit still
-has to be supplied or proved; the additional diagonal balancedness probability
-`evenTorusVerticalPeriodProbability k → 1` remains a separate input. DKKLM's
-ordered-cylinder conditioning bound does not prove this diagonal assertion.
+has exact square/even-square reduction. DKKLM's raw arbitrary-rectangle theorem
+and ordered balanced $\lim_L\lim_M$ statement are distinct from the full
+positive-even `balancedProbability` sequence required by `BalancedPlaneLimit`.
+Either construct that full limit from a size-uniform diagonal estimate or from
+a genuine limiting DLR/ergodic-uniqueness route. The balancedness probabilities
+`evenTorusVerticalPeriodProbability k → 1` and
+`balancedHorizontalPeriodProbability k → 1` remain separate optional high-
+probability inputs; fixed-$L$ slice floors do not establish them. DCHLRR
+additionally requires the **both-zero-winding** sequence to converge to that
+same E1 law (or a direct plane-law moment proof). Full balanced convergence
+and bounded local observables alone do not provide this bridge.
 
 On that common model, identify the actual selected/conditional sign field,
 bounded relevant components, radius/count laws and section-normalized height.
@@ -84,11 +94,14 @@ buried in `ExternalInputs`.
 This route is mandatory for the physically correct normalization and for
 `MainMomentStatement`. It does not automatically produce a J1 process limit.
 
-### 3. Pass from finite-time controls to the continuous joint bracket
+### 3. Pass from finite-time controls to a common augmented continuous bracket
 
-Use existing compensated-square and grid results to construct actual
-joint-natural covariation and match its deterministic normalized limiting
-bracket. Include same-block cross terms and the terminal residue, with
+Prefer the jointly augmented raw clock/choice/environment filtration, where
+raw increments and occupied densities are measurable, rather than assuming
+the false generic strict-prefix reconstruction. Use existing compensated-square
+and grid results to construct a common continuous predictable covariation on
+this filtration and its compensated-product martingales. Include same-block
+cross terms and the terminal residue, with
 pointwise-in-time integrability, a right-continuous process version and the required
 predictability. The paper's `qbrsum` needs a summable bracket error on the
 eventually selected subsequence, rather than a theorem with the desired
@@ -97,20 +110,26 @@ normalized convergence as a field.
 The relevant condition cannot be discharged by defining a new `QIPInput` that
 already contains normalized bracket convergence.
 
-### 4. Prove quenched tightness and the martingale FCLT
+### 4. Prove the Whitt hypotheses and convert its corrected FCLT to the raw walk
 
 The relevant manuscript steps are `qerrsum`, `qbrsum` and `qjump`: summable
 uniform drift/bracket errors and fourth-moment jump control after scaling,
-followed by a quenched FCLT. Using Whitt requires actual stopping/localization,
-predictable-bracket and jump conditions with original versus augmented path
-law handled on a common space.
+followed by a quenched FCLT. Citing Whitt requires local martingales, actual
+predictable covariation, bracket/process jump conditions and pointwise
+covariation convergence on one augmented law. Tightness is established inside
+Whitt's proof; it is not an extra field in the current cited application.
+Formalizing that proof, or choosing an independent Aldous route, makes the
+internal tightness its own obligation. The present deterministic vector `H n`
+also cannot encode the path-dependent occupied-time compensator: generalize
+that interface before applying Whitt.
 
-Finite Aldous calculations, a fixed-time fourth-jump sum and J1 measurability
-are useful, but are not a substitute for mesh-uniform modulus/tightness and
-quenched subsequence selection. Large-kernel or rough-cutoff counterexamples
-must not be hidden in an assumed convergent approximation. Preserve the
-largest-jump and truncated-current conventions so that the spatial corrector
-is removed uniformly on bounded horizons.
+After the corrected FCLT, prove the growing-ball corrector maximum and
+escape estimate, first passing $n\to\infty$ at fixed $L$ and then
+$L\to\infty$. Slutsky removal converts the limit to the raw path; no second
+independent raw-tightness proof is needed on that route. Finite Aldous or
+grid calculations are supporting mechanisms, not substitutes for these
+actual process hypotheses. Preserve largest-jump and truncated-current
+conventions throughout.
 
 The related local PDF is a three-dimensional Manhattan/Matheron–de Marsily
 paper (`Quenched_invariance_principle_for_random_walks_divergence_free_environments.pdf`).
@@ -127,11 +146,13 @@ same standard Brownian model through all three conclusions. Prove its
 continuity/local-horizon measurability and planar isotropy where those lemmas
 are genuinely missing.
 
-Covariance requires normalized corrected terminal moments and vanishing
-corrector/drift residuals, plus real UI or appropriate moment domination.
-A raw clock-count majorant that blows up under the physical scale cannot
-serve as terminal UI. The axis sum alone needs the existing diagonal and
-isotropy reduction for the off-diagonal identity covariance.
+Covariance follows the direct annealed $L^2$ route: normalized corrected
+axis/$e_1+e_2$ moments and a vanishing corrector/drift residual, uniformly on
+$[T_n,2T_n]$, then polarization and scale comparison. Generalize the existing
+fixed-observable reducers to that changing augmented family. Terminal UI is
+an optional alternative through terminal-product domination, not an extra
+requirement for either direct covariance or quenched-to-annealed path
+convergence. A divergent raw clock-count majorant supplies neither route.
 
 The proposed conditional target `CitedExternalInputs → qip` is an assembly
 milestone. It is not completion unless every premise is either proved natively
@@ -271,9 +292,10 @@ non-vacuous band mean-cell inputs and the physical response chain remain open.
 - Avoid the rejected summable-Wiener closure and sharp-cutoff Cauchy routes;
   the repository retains exact counterexamples rather than a reason to conceal
   them.
-- Distinguish finite-grid/one-window identities from joint-natural continuous
-  brackets and global tightness. Check actual terminal UI rather than raw-count
-  upper bounds at the physical scale.
+- Distinguish finite-grid/one-window identities from a common continuous
+  augmented covariation and Whitt-internal tightness. Use direct terminal $L^2$
+  covariance where available; only the optional UI alternative needs terminal-
+  product domination, not a divergent raw-count bound.
 
 ## Integration and retention policy
 

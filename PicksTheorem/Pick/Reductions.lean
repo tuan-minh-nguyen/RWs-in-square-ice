@@ -1,7 +1,7 @@
 module
 
-public import JordanPick.PicksTheorem.Jordan
-public import JordanPick.PicksTheorem.PerEdge
+public import PicksTheorem.Jordan
+public import PicksTheorem.PerEdge
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import JordanPick.PicksTheorem.Pick.Corners
+public import PicksTheorem.Pick.Corners
 
 @[expose] public section
 

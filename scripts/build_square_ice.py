@@ -14,7 +14,7 @@ incremental = sys.argv[1:] == ["--incremental"]
 
 BUILD_STATE_VERSION = 1
 root = Path(__file__).resolve().parent.parent
-source_roots = (root / "SquareIce", root / "Carleson", root / "JordanPick")
+source_roots = (root / "SquareIce", root / "Carleson", root / "PicksTheorem")
 out_root = root / ".lake/build/lib/lean"
 files = sorted(p for source_root in source_roots for p in source_root.rglob("*.lean"))
 if (root / "SquareIce.lean").exists():
@@ -22,7 +22,7 @@ if (root / "SquareIce.lean").exists():
 by_module = {
     ".".join(p.relative_to(root).with_suffix("").parts): p for p in files
 }
-pattern = re.compile(r"^\s*(?:public\s+)?import\s+((?:SquareIce|Carleson|JordanPick)(?:\.[A-Za-z0-9_']+)*)", re.MULTILINE)
+pattern = re.compile(r"^\s*(?:public\s+)?import\s+((?:SquareIce|Carleson|PicksTheorem)(?:\.[A-Za-z0-9_']+)*)", re.MULTILINE)
 state = {}
 ordered = []
 
@@ -126,4 +126,4 @@ for module in ordered:
         raise
     save_module(module)
 suffix = " (using the verified local cache where eligible)" if incremental else ""
-print(f"Built {len(ordered)} local SquareIce/Carleson/JordanPick modules{suffix}.")
+print(f"Built {len(ordered)} local SquareIce/Carleson/PicksTheorem modules{suffix}.")

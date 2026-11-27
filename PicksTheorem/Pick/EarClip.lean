@@ -1,6 +1,6 @@
 module
 
-public import JordanPick.PicksTheorem.Pick.Routing
+public import PicksTheorem.Pick.Routing
 
 @[expose] public section
 

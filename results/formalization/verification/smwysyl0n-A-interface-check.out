@@ -1,0 +1,101 @@
+@SquareIce.TorusLimit.NativeWindingConditioningDefect.abs_measureReal_inter_sub_mul_le : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] {H C : Set Ω},
+  MeasurableSet H → MeasurableSet C → |μ.real (H ∩ C) - μ.real C * μ.real H| ≤ μ.real H * (1 - μ.real H)
+@SquareIce.TorusLimit.NativeWindingConditioningDefect.abs_measureReal_cond_sub_le : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] {H C : Set Ω},
+  MeasurableSet H → MeasurableSet C → |μ[|H].real C - μ.real C| ≤ 1 - μ.real H
+SquareIce.TorusLimit.balanced_and_zeroWinding_tendsto_same_law_of_probability_tendsto_one : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput),
+  Filter.Tendsto SquareIce.TorusLimit.evenTorusVerticalPeriodProbability Filter.atTop (nhds 1) →
+    Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+      Filter.Tendsto SquareIce.TorusLimit.balancedProbability Filter.atTop (nhds H.law) ∧
+        Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds H.law)
+@SquareIce.TorusLimit.eventually_zeroWindingProbability_real_floor_of_balanced_floor : ∀
+  {C : Set SquareIce.Environment},
+  MeasurableSet C →
+    ∀ {δ : ℝ},
+      0 < δ →
+        (∀ᶠ (k : ℕ) in Filter.atTop, δ ≤ (↑(SquareIce.TorusLimit.balancedProbability k)).real C) →
+          Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds 1) →
+            ∀ᶠ (k : ℕ) in Filter.atTop, δ / 2 ≤ (↑(SquareIce.TorusLimit.zeroWindingProbability k)).real C
+SquareIce.TorusLimit.evenTorusVerticalPeriodProbability_mul_balancedHorizontalPeriodProbability : ∀ (k : ℕ),
+  SquareIce.TorusLimit.evenTorusVerticalPeriodProbability k *
+      SquareIce.TorusLimit.balancedHorizontalPeriodProbability k =
+    SquareIce.TorusLimit.evenTorusZeroWindingProbability k
+SquareIce.TorusLimit.tendsto_stripedWindingRatio : Filter.Tendsto
+  (fun k => SquareIce.TorusLimit.stripedWindingRatio (k + 1)) Filter.atTop (nhds 0)
+@SquareIce.TorusLimit.zeroWinding_log_height_variance_of_dchlrr_of_cluster : ∀
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  StrictMono φ →
+    Filter.Tendsto (SquareIce.TorusLimit.zeroWindingProbability ∘ φ) Filter.atTop (nhds π) →
+      SquareIce.TorusLimit.PositiveLogTorusDCHLRRInput →
+        ∃ K,
+          0 < K ∧
+            ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+              K⁻¹ * SquareIce.TorusLimit.logL1Distance x y ≤ SquareIce.TorusLimit.heightSecondMoment (↑π) x y ∧
+                SquareIce.TorusLimit.heightSecondMoment (↑π) x y ≤ K * SquareIce.TorusLimit.logL1Distance x y
+@SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.integral_originalCrossMoment_eq_unsignedCrossKernel : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel},
+  SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D →
+    ∀
+      (hfinite :
+        ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+          ∀ᵐ (ω : SquareIce.Environment) ∂D.π, SquareIce.ComponentBandBridge.FiniteComponentAt (↑seed) ω)
+      (m n : ℕ) (x y : SquareIce.InfiniteVolume.Lattice),
+      ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite m) x ω *
+            SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) y ω ∂D.π =
+        ∫ (ω : SquareIce.Environment),
+          SquareIce.ComponentBandBridge.CompatibleO1.UnsignedCovariance.originalUnsignedCrossKernel D hfinite m n x y
+            ω ∂D.π
+SquareIce.ComponentBandBridge.CompatibleO1.NativeJointComponentDLR.coherentE3Input_of_all_native_flips : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel),
+  (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex),
+      MeasureTheory.MeasurePreserving
+        (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip ↑i ⋯) D.π D.π) →
+    SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer.CoherentE3Input D
+SquareIce.ComponentBandBridge.CompatibleO1.SelectedFieldE3.zeroWindingFiniteVolumeStationaryModel_two_not_E3 : ¬SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput
+    (SquareIce.TorusLimit.zeroWindingFiniteVolumeStationaryModel 2)
+SquareIce.ComponentBandBridge.CompatibleO1.ae_phase_balancedPlane_simultaneous_oneCopy : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (seed : SquareIce.InfiniteVolume.Lattice)
+  (hseed : SquareIce.OddFace seed) (C β : ℝ) (hβ : 0 < β)
+  (htail :
+    ∀ (L : ℝ),
+      64 ≤ L → E.model.π (SquareIce.ComponentBandBridge.componentRadiusTail seed L) ≤ ENNReal.ofReal (C * L ^ (-β))),
+  have hfinite := ⋯;
+  ∀ᵐ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω) ∂E.phaseLaw,
+    (∀ (i : SquareIce.ComponentBandBridge.OddFaceIndex), SquareIce.ComponentBandBridge.FiniteComponentAt (↑i) a.1) ∧
+      (∀ {u v : SquareIce.InfiniteVolume.Lattice}
+          (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath u v),
+          ↑(SquareIce.normalizedHeight a.1 v - SquareIce.normalizedHeight a.1 u) =
+            SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedPathSum a.1 p) ∧
+        ∀ (n : ℕ) {u v : SquareIce.InfiniteVolume.Lattice} (huv : SquareIce.Adjacent u v) (hu : SquareIce.EvenFace u),
+          SquareIce.ComponentBandBridge.ComponentNormalized.globalNormalizedBandGradient
+              (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n) u v a.1 =
+            if
+                (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand E.model hfinite n).IsActiveAt ⟨v, ⋯⟩ v
+                  a.1 then
+              ↑(SquareIce.normalizedHeight a.1 v - SquareIce.normalizedHeight a.1 u)
+            else 0
+@SquareIce.ComponentBandBridge.InfiniteComponentWitness.actualBandData_no_index : ∀ {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.ActualBandData ι) (i : ι), False
+@SquareIce.Transverse.multiplier_eq_complex_ratio : ∀ {θ₁ θ₂ : ℝ},
+  Real.sin (θ₁ / 2) ^ 2 + Real.sin (θ₂ / 2) ^ 2 ≠ 0 →
+    SquareIce.Transverse.multiplier θ₁ θ₂ =
+      SquareIce.Transverse.complexTransverseNumerator θ₁ θ₂ / SquareIce.Transverse.complexGradientSymbol θ₁ θ₂
+SquareIce.Transverse.physicalEnergySum_bounds : ∀ (T : Finset (ℝ × ℝ)) (w : ℝ × ℝ → ℝ),
+  (∀ θ ∈ T, 0 ≤ w θ) →
+    (∀ θ ∈ T, 0 < Real.sin (θ.1 / 2) ^ 2 + Real.sin (θ.2 / 2) ^ 2) →
+      4 * SquareIce.Transverse.massSum T w - 1 / 2 * SquareIce.Transverse.physicalGradientMassSum T w ≤
+          SquareIce.Transverse.physicalEnergySum T w ∧
+        SquareIce.Transverse.physicalEnergySum T w ≤ 4 * SquareIce.Transverse.massSum T w
+@SquareIce.TorusLimit.balanced_cluster_eq_of_balanced_tendsto : ∀
+  {π ν : MeasureTheory.ProbabilityMeasure SquareIce.Environment} {φ : ℕ → ℕ},
+  StrictMono φ →
+    Filter.Tendsto SquareIce.TorusLimit.balancedProbability Filter.atTop (nhds π) →
+      Filter.Tendsto (SquareIce.TorusLimit.balancedProbability ∘ φ) Filter.atTop (nhds ν) → ν = π
+@SquareIce.CelisoDuality.MeanCellAssembly.actualBand_value_zero : ∀ {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.ActualBandData ι) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment), B.value x ω = 0

@@ -1,6 +1,6 @@
 module
 
-public import JordanPick.PicksTheorem.Pick.Alternation
+public import PicksTheorem.Pick.Alternation
 
 @[expose] public section
 

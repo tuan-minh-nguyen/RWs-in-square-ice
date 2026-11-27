@@ -1,6 +1,6 @@
 module
 
-public import JordanPick.PicksTheorem.Pick.Slab
+public import PicksTheorem.Pick.Slab
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import JordanPick.PicksTheorem.Pick.EarClip
+public import PicksTheorem.Pick.EarClip
 
 @[expose] public section
 
@@ -8,7 +8,7 @@ public import JordanPick.PicksTheorem.Pick.EarClip
 # Pick's theorem: the assembled reduction (top module)
 
 This capstone file is the top of the split `Pick` development. The bulk of the
-proof now lives in the `JordanPick.PicksTheorem.Pick.*` submodules (imported
+proof now lives in the `PicksTheorem.Pick.*` submodules (imported
 transitively via `Pick.EarClip`). What remains here is the
 `JordanAtMostTwo` section. Lives inside `namespace Pick`.
 -/

@@ -1,7 +1,7 @@
 module
 
-public import JordanPick.PicksTheorem.Weight
-public import JordanPick.PicksTheorem.Area
+public import PicksTheorem.Weight
+public import PicksTheorem.Area
 
 @[expose] public section
 

@@ -128,14 +128,15 @@ newer revision will require its own statement/proof audit before use.
 - Inspected and vendored commit: `7905cd4c75038b823a8204e5474996905dd50800`.
 - Upstream toolchain: Lean 4.35.0; local rebuild uses Lean 4.33.1 and the
   project's Mathlib, with no migration.
-- License: Apache-2.0. `Vendor/JORDAN_PICK_LICENSE` and the adaptation notice
-  `Vendor/JORDAN_PICK_NOTICE` are retained.
-- Content: 14 `JordanPick/PicksTheorem` modules for simple lattice polygons,
+- License: Apache-2.0. `PicksTheorem/JORDAN_PICK_LICENSE` and the adaptation notice
+  `PicksTheorem/JORDAN_PICK_NOTICE` are retained.
+- Content: 14 top-level `PicksTheorem` modules for simple lattice polygons,
   winding, exterior components, and polygonal Jordan separation. All are
   rebuilt by the root build and scanned by the root verifier.
 - Compatibility: only the four local `ite`/`dite` proof-name lemmas in
-  `Defs.lean`; other vendored theorem statements and proofs are unchanged.
-  See the exact diff description in the notice.
+  `Defs.lean`, plus the change from the JordanPick directory/library prefix to
+  top-level PicksTheorem imports. Other vendored theorem statements and proofs
+  are unchanged. See the exact diff and packaging notes in the relocated notice.
 - `TorusLimit/SourceJordanArm.lean` is a square-ice-specific consumer of those
   definitions. Its circuit polygon and segment proofs use the original signed
   agreement circuits and the existing graph-separation API. No upstream

@@ -44,7 +44,7 @@ those exact source scopes, not treated as blanket imported-model hypotheses.
 Earlier `SuperdiffusionCLT`, `CoarseGraining` and `openai/math` sources remain
 documented in the retained Root `results/formalization/UPSTREAM.md` inspection
 ledger; no source code from those first two projects was imported. The
-Carleson and JordanPick vendored libraries retain their own separate licence
+Carleson and PicksTheorem vendored libraries retain their own separate licence
 files outside `SquareIce/`.
 
 # Prior source-specific notices

@@ -1,4 +1,4 @@
-import JordanPick.PicksTheorem.Pick
+import PicksTheorem.Pick
 import SquareIce.TorusLimit.WiredAlternatingArm
 
 
