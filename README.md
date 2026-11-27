@@ -13,11 +13,13 @@ $$a_T=\sqrt{T}\,\mathcal V(h_{\le\sqrt{T}})^{1/4},$$
 the target is:
 
 For $\pi$-almost every $\omega$, under the quenched law $\mathbf P_\omega$,
-$$\left(a_T^{-1}X_{Tt}\right)_{t\ge0}\ \Longrightarrow\ (B_t)_{t\ge0}
-  \qquad(T\to\infty),$$
-where $B$ is standard planar Brownian motion and convergence is in the
-Skorokhod $J_1$ topology on $D([0,\infty),\mathbb R^2)$. The convergence also
-holds under the annealed law, and
+
+$$a_T^{-1}(X_{Tt})_{t\ge0}\ \Longrightarrow\ (B_t)_{t\ge0}\qquad(T\to\infty),$$
+
+where $B$ is standard planar Brownian motion. The convergence is in
+$D([0,\infty),\mathbb R^2)$ with the Skorokhod $J_1$ topology. It also holds
+under the annealed law, and
+
 $$a_T^{-2}\mathbb E[X_TX_T^{\mathsf t}]\longrightarrow I_2.$$
 
 The exact Lean definition is in
@@ -60,7 +62,7 @@ The current source checkpoint has:
   declarations.
 
 The root build is `BUILD_1283_dependency_aware.log`, and the complete audit log
-is `verification/run-1275.log`, both under `results/formalization/`. These are
+is `verification/run-1283.log`, both under `results/formalization/`. These are
 cache-assisted full checks, not from-empty rebuilds. Passing them does not
 prove the intended plane model or any theorem retained as a hypothesis.
 
@@ -120,7 +122,7 @@ No approximate completion percentage is assigned.
 - `tests/square_ice/`: registered signature and axiom audits.
 - `results/formalization/`: current proof-scope records and verification logs.
 - `results/formalization/QIP_STRATEGY.md`: native critical path.
-- `results/formalization/SMWYEPGK3_INTEGRATION.md`: exact new declarations,
+- `results/formalization/SMWYFGAM2_INTEGRATION.md`: same-law, AE mean-cell, phase scalar and projected moment results; exact declarations,
   hypotheses and remaining gaps.
 
 Temporary member workspaces are not part of the root build. Higher-level Lean
