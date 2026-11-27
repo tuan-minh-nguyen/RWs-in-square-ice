@@ -904,6 +904,10 @@ AUDITS = [
     "PhaseZeroScalarCoefficientBridgeAudit.lean",
     "AEMeanCellDualityAudit.lean",
     "ProjectedOccupationMomentsAudit.lean",
+    "PhaseZeroEvenExtensionAudit.lean",
+    "NativeTwoTorusFlatSectorFloorAudit.lean",
+    "HermitianComponentCovarianceAudit.lean",
+    "AEFourfoldMeanCellAssemblyAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

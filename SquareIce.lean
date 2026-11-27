@@ -1449,3 +1449,19 @@ import SquareIce.Components.AEMeanCellDualityClient
 import SquareIce.Probability.CorrectedNaturalProjectedOccupationMoments
 
 import SquareIce.Probability.CorrectedNaturalProjectedOccupationMomentsClient
+
+import SquareIce.InfiniteVolume.PhaseZeroEvenExtension
+
+import SquareIce.InfiniteVolume.PhaseZeroEvenExtensionClient
+
+import SquareIce.TorusLimit.NativeTwoTorusFlatSectorFloor
+
+import SquareIce.TorusLimit.NativeTwoTorusFlatSectorFloorClient
+
+import SquareIce.Components.HermitianComponentCovariance
+
+import SquareIce.Components.HermitianComponentCovarianceClient
+
+import SquareIce.Components.AEFourfoldMeanCellAssembly
+
+import SquareIce.Components.AEFourfoldMeanCellAssemblyClient

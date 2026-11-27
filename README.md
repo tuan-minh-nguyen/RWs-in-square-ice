@@ -57,17 +57,18 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,283 local Lean modules and 840 registered audits**;
+- **1,291 local Lean modules and 844 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations.
+  declarations, including **21,790 permitted axiom groups** and **343
+  axiom-free declarations**.
 
-The root build is `BUILD_1283_dependency_aware.log`, and the complete audit log
-is `verification/run-1283.log`, both under `results/formalization/`. These are
+The root build is `BUILD_1291_dependency_aware.log`, and the complete audit log
+is `verification/run-1291.log`, both under `results/formalization/`. These are
 cache-assisted full checks, not from-empty rebuilds. Passing them does not
 prove the intended plane model or any theorem retained as a hypothesis.
 
 The detailed scope record is
-[`SMWYFGAM2_INTEGRATION.md`](results/formalization/SMWYFGAM2_INTEGRATION.md).
+[`SMWYHNISK_INTEGRATION.md`](results/formalization/SMWYHNISK_INTEGRATION.md).
 Selected verified developments are:
 
 - finite/coherent physical-sign transport and restricted flat-family flip laws
@@ -122,8 +123,9 @@ No approximate completion percentage is assigned.
 - `tests/square_ice/`: registered signature and axiom audits.
 - `results/formalization/`: current proof-scope records and verification logs.
 - `results/formalization/QIP_STRATEGY.md`: native critical path.
-- `results/formalization/SMWYFGAM2_INTEGRATION.md`: same-law, AE mean-cell, phase scalar and projected moment results; exact declarations,
-  hypotheses and remaining gaps.
+- `results/formalization/SMWYHNISK_INTEGRATION.md`: phase-blindness,
+  finite-torus flat signs, Hermitian covariance and fourfold mean-cell results;
+  exact declarations, hypotheses and remaining gaps.
 
 Temporary member workspaces are not part of the root build. Higher-level Lean
 clauses labelled E1/E3/E4/E5 or cited result names remain hypotheses until
