@@ -965,6 +965,7 @@ AUDITS = [
     "ObservedFiniteSegmentLawAudit.lean",
     "AugmentedResolventDefectAudit.lean",
     "E1BothWindingHeightVarianceAudit.lean",
+    "NewB1A1WeakOneTransferenceAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

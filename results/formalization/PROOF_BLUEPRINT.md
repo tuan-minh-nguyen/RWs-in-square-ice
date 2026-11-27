@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,410 modules and 901 registered audits**, with only
+The current root passes **1,412 modules and 902 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -1030,6 +1030,15 @@ Then U4-to-second-moment and exact common-scale omitted-stream identities give
 The scalar obstruction shows this is not yet a small mass/current bound or a
 spectral response limit: the complete band forcing and cell/hEnergy response
 must still be estimated on one carrier.
+
+**Concrete B1A1 weak endpoint.** The first massive corrector's east and
+diagonal B1A1 phase-gradient rows now have mass-uniform weak-(1,1) bounds on
+every stationary augmented model for every μ>0. Their raw offsets are
+[1,0] and [1,1], with opposite face signs. Generic untruncated signed/reflected
+action transfer preserves the finite raw B1A1 constant on genuine full lattice
+rows. Both wnorm and all-input HasWeakType forms are proved; the two-torus
+phase sign supplies a nonconstant unit-L1 client. Do not infer strong L1,
+whole weak-vector, B1A2/B2A1, general singular-Mikhlin or physical response.
 
 **Residual currents, ordered clock/choice histories and conditional height
 variance.** The direct second-moment/dual bound is not a complete response:

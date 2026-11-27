@@ -159,25 +159,22 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,410 Lean files** and all
-**901 registered audits**, with **23,087 permitted axiom groups** and **348
-axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1410_dependency_aware.log` and
-`verification/run-1410.log`; build plus audit took 1239
-seconds with identical frozen before/after input snapshots. This registry is
-incremental and dependency-aware, not a from-empty rebuild. Current proof
-scopes are in [SMWZENACD_INTEGRATION.md](SMWZENACD_INTEGRATION.md).
+The latest **completed global pipeline** checked **1,412 Lean files** and all
+**902 registered audits**, with **23,097 permitted axiom groups** and **348
+axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
+`Quot.sound` occur in audited declarations. See
+`BUILD_1412_dependency_aware.log` and `verification/run-1412.log`; build plus
+audit took 1189 seconds with identical frozen
+before/after inputs. This is an incremental cache-assisted registry, not a
+from-empty rebuild. The focused proof scope is in
+[SMWZFLIB6_INTEGRATION.md](SMWZFLIB6_INTEGRATION.md).
 
-Seven new bounded packages supply a literal missing-residual-current example;
-sharp absolute-datum control of complete band forcing without its statistical
-smallness; exact two-scale equator/current formulas without a numerical
-contraction input; arbitrary finite ordered clock-path laws; actual finite
-clock-plus-choice conditional kernels; augmented massive-resolvent defect
-bounds; and conditional same-law both-zero-winding height-variance estimates.
-Their proof reports retain the missing hEnergy/current, changing-scale mixed
-statistics, singular/Mikhlin channels, future-process bounds, DKKLM/DCHLRR and
-both winding gates. QIP and `thm:main` remain unproved. Complete proof scopes
-are in the new integration report, not inferred from the closed swarm board.
+Two literal B1A1 first-corrector rows now have mass-uniform weak-(1,1) endpoints
+on the actual augmented phase carrier, with exact signs, offsets and finite
+constants, plus a nonconstant unit-L1 client. These are row instances, not a
+whole PiLp weak-vector result, a strong-L1 bound or a physical-response
+theorem. The remaining changing-scale, primal/current, process and main
+moment gates remain open.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

@@ -1600,3 +1600,5 @@ import SquareIce.Probability.CanonicalOrderedWholePathRecursionClient
 import SquareIce.Probability.ObservedFiniteSegmentLawClient
 import SquareIce.InfiniteVolume.AugmentedResolventDefectClient
 import SquareIce.TorusLimit.E1BothWindingHeightVarianceClient
+
+import SquareIce.InfiniteVolume.NewB1A1WeakOneTransferenceClient
