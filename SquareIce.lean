@@ -1548,3 +1548,9 @@ import SquareIce.Components.AESaturatedFairMeanCellClient
 import SquareIce.Components.AESaturatedSameField
 import SquareIce.Components.AESaturatedFixedBandNormalization
 import SquareIce.Components.AESaturatedFixedBandClient
+import SquareIce.Components.AEFairMeanCellDuality
+import SquareIce.Components.AEFairMeanCellDualityClient
+import SquareIce.Components.AESaturatedFairNormalization
+import SquareIce.Components.AESaturatedFairNormalizationClient
+import SquareIce.Components.AESaturatedFairPhysical
+import SquareIce.Components.AESaturatedFairPhysicalClient

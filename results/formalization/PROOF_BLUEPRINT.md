@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,337 modules and 865 registered audits**, with only
+The current root passes **1,343 modules and 868 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -891,6 +891,25 @@ scale-uniform small estimate. The immediate next obligation is to carry this
 normalization through the actual fair-phase `phaseJointCellDataMap`, retain
 $-2\langle p,q\rangle$, and only then address the changing-scale response.
 Its independently checked `m2`/`m3` covariance proofs are not duplicated.
+
+**Actual fair-phase normalization and matched moments.** `AEFairMeanCellDuality`
+averages Young before scaling and proves the two-axis product bound and
+zero-trial $\nu\le s$ for the actual fair response.
+`AESaturatedFairNormalization` defines its matrix directly on
+`nativeMeanCellBasis` and proves the literal diagonal shape and its equality
+with the earlier evaluated four-block assembly; no additional orbit is
+inserted. `AESaturatedFairPhysical` then proves, for either native unit axis
+$e_i$ and $P=(e_i,se_i)$, the actual joint-cell identities
+$$\nu\mathbb E(\|F\|^2+\|R\|^2)=2s+sd/2,\qquad
+  \nu\mathbb E\|F-R\|^2=sd/2.$$
+The mixed terms are zero by reversal; the native unit norm evaluates
+$\langle e_i,se_i\rangle=s$, so the exact $-2\langle p,q\rangle$
+subtraction is retained. The matched energy is positive from $s>0$ and
+$d\ge0$, not from assuming $d>0$. Its canonical coefficient aliases are
+checked by `rfl`. This is not an autonomous spectral-scale statement, a
+scale-uniform defect bound, a changing-cell contraction or a physical
+response asymptotic. It supplies the exact finite-cell evaluation needed by
+the direct residual corollary, whose consumer must now be instantiated.
 
 
 Split omitted increments into stream intervals and error $t_n$:

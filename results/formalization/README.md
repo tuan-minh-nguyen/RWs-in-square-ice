@@ -159,24 +159,22 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,337 Lean files** and all
-**865 registered audits**, with **22,247 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,343 Lean files** and all
+**868 registered audits**, with **22,301 permitted axiom groups** and **348
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1337_dependency_aware.log` and
-`verification/run-1337.log`; build plus audit completed in 1123
+`Classical.choice` and `Quot.sound`. See `BUILD_1343_dependency_aware.log` and
+`verification/run-1343.log`; build plus audit completed in 1147
 seconds with identical frozen before/after input snapshots. This registry is
 incremental and dependency-aware, not a from-empty rebuild. Current proof
-scopes are in [SMWZ10KWN_INTEGRATION.md](SMWZ10KWN_INTEGRATION.md).
+scopes are in [SMWZ230ND_INTEGRATION.md](SMWZ230ND_INTEGRATION.md).
 
-The `smwz10kwn` package proves complete all-odd seed-saturated actual-field
-covariance and the native fixed-band `celiso` diagonal shape: with
-`sbar=qq00⁻¹` and `d=2*(pp00*qq00-1)`, the pp block is
-`sbar*(1+d/2) • I` and the qq block is `sbar⁻¹ • I`, with zero mixed blocks,
-`d≥0` and `ν≤sbar`. Its augmented-law client has positive genuine normalized
-local energy. This does not compute numerical coefficients, construct the
-intended plane law, prove changing-scale contraction, physical response or QIP.
-The overlapping `m2`/`m3` covariance proofs were independently checked but not
-duplicated in the root.
+For a complete all-odd seed-saturated actual band with the required square
+symmetries, the current packages prove actual fair Young/positivity/zero-trial
+bounds, the fair normalized `celiso` diagonal matrix, and the local matched
+identities `fairLocalEnergy = 2*s + s*d/2` and `fairLocalDifference = s*d/2`
+at `(e_i,s*e_i)`. The exact `-2<p,q>` correction is retained. These are finite
+normalized-cell results, not scale-uniform smallness, E1 construction,
+spectral-scale identification, changing-cell contraction or QIP.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

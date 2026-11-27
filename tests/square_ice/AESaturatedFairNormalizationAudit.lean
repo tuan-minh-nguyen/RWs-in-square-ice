@@ -1,0 +1,46 @@
+import SquareIce.Components.AESaturatedFairNormalization
+import SquareIce.Components.AESaturatedFairNormalizationClient
+
+open SquareIce.CelisoDuality.AESaturatedFairMeanCell
+open SquareIce.CelisoDuality.AESaturatedFairMeanCell.Client
+
+#check @fairCentreResponse_quadratic_nonneg
+#print axioms fairCentreResponse_quadratic_nonneg
+#check @fairCentreResponse_zeroTrial_qq_le
+#print axioms fairCentreResponse_zeroTrial_qq_le
+#check @fairCentreResponse_young
+#print axioms fairCentreResponse_young
+#check @one_le_fairCentreResponse_pp00_mul_qq00
+#print axioms one_le_fairCentreResponse_pp00_mul_qq00
+#check @fairCentreResponse_pp00_eq_ppFairScalar
+#print axioms fairCentreResponse_pp00_eq_ppFairScalar
+#check @fairCentreResponse_qq00_eq_qqFairScalar
+#print axioms fairCentreResponse_qq00_eq_qqFairScalar
+#check @one_le_ppFairScalar_mul_qqFairScalar
+#print axioms one_le_ppFairScalar_mul_qqFairScalar
+#check @ppFairScalar_pos
+#print axioms ppFairScalar_pos
+#check @fairSbar
+#print axioms fairSbar
+#check @fairDefect
+#print axioms fairDefect
+#check @fairDefect_nonneg
+#print axioms fairDefect_nonneg
+#check @fairSbar_pos
+#print axioms fairSbar_pos
+#check @nu_le_fairSbar
+#print axioms nu_le_fairSbar
+#check @ppFairScalar_eq_fairSbar_mul
+#print axioms ppFairScalar_eq_fairSbar_mul
+#check @fairNormalizedMeanCellMatrix
+#print axioms fairNormalizedMeanCellMatrix
+#check @fairNormalizedMeanCellPPBlock
+#print axioms fairNormalizedMeanCellPPBlock
+#check @fairNormalizedMeanCellQQBlock
+#print axioms fairNormalizedMeanCellQQBlock
+#check @fairNormalizedMeanCellMatrix_eq_fairFourBlock
+#print axioms fairNormalizedMeanCellMatrix_eq_fairFourBlock
+#check @fairNormalizedMeanCellMatrix_celiso_of_isSeedSaturated
+#print axioms fairNormalizedMeanCellMatrix_celiso_of_isSeedSaturated
+#check @symmetricBand_zero_fairNormalization_client
+#print axioms symmetricBand_zero_fairNormalization_client

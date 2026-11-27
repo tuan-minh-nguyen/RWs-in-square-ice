@@ -9,18 +9,23 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,337 local modules** and **865
-registered audits**, reporting **22,247 permitted axiom groups** and **348
+The latest completed global gate checked **1,343 local modules** and **868
+registered audits**, reporting **22,301 permitted axiom groups** and **348
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1337_dependency_aware.log` and `verification/run-1337.log`. Build plus
-audit elapsed 1123 seconds. The build was incremental
+`BUILD_1343_dependency_aware.log` and `verification/run-1343.log`. Build plus
+audit elapsed 1147 seconds. The build was incremental
 and dependency-aware, not a from-empty rebuild. These checks do not prove
 source fidelity of any hypothesis retained in a theorem.
 
 
 Latest proof/scope records:
 
+- `SMWZ230ND_INTEGRATION.md`: actual fair Young, duality and
+  zero-trial bounds, the fair native normalized diagonal matrix and the exact
+  matched-axis joint-cell `2*s+s*d/2` and `s*d/2` identities. The actual
+  `-2<p,q>` term is retained. These are finite normalized-cell statements,
+  not scale-uniform smallness, E1, changing-cell contraction or plane-law QIP;
 - `SMWZ10KWN_INTEGRATION.md`: complete-index saturated-field covariance,
   native fixed-band scalar pp/qq blocks and the full `sbar`/`d` diagonal
   normalization, with duality signs and a positive normalized-energy client.
@@ -129,6 +134,7 @@ principal target by itself.
 | `AENormalizedMeanCellFixedBand` and `...Scalarity` | Actual fixed-band matrix is symmetric and nonzero, with both mixed blocks zero, `qq00>0` and `pp00*qq00≥1`; pp/qq scalarity is exactly equivalent to explicit same-marked reflection/transpose covariance on native axes. Neither scalarity nor that covariance is asserted. |
 | `AESaturatedFairMeanCell` | Four-observable fair four-block with explicit half-two-axis-trace pp/qq coefficients, reversal-cancellation, positive qq and exact local energy/`F-R` transport retaining `-2⟨p,q⟩`. No same-mark scalarity, numerical response, changing-scale defect or QIP conclusion. |
 | `AESaturatedSameField` and `AESaturatedFixedBandNormalization` | Complete all-odd seed saturation at a fixed scale determines the band by proof irrelevance; the actual oriented primitives, zero gauges, finite-component fibres and radius interval are stable under reflection/transposition. The native fixed-band matrix has the literal `sbar`/`d` diagonal shape, with `d≥0`, positive flux coefficient and `ν≤sbar`. It is not the changing-cutoff theorem, a numerical response or a construction of the intended plane law. |
+| `AEFairMeanCellDuality`, `AESaturatedFairNormalization` and `AESaturatedFairPhysical` | Actual fair Young/duality/positivity and zero-trial normalization; fair native matrix `diag(sbar(1+d/2)I, sbar⁻¹I)` on a complete saturated AE band; exact matched-axis `2*s+s*d/2` and `s*d/2`, including the `-2<p,q>` term. These are finite-cell identities, not scale-smallness, E1 or physical response. |
 | `NativeMeanCellDuality` | Cell energy expansion and celdual give mean Young, `ab≥1`, nonnegative defect, positive inverse-flux coefficient and `sbar≥ν` under explicit four-orbit coarse integrability. Reflection/transposition scalarity proves the pp/qq normalization. Its empty-band client only tests the constant normalization. |
 | `Celmass2LocalStatistics` and finite-cell duality/Poincare tools | Local potential, gradient, primal and residual-current consequences of a fixed-datum `celiso` are available. These are not `celshort`, `celwide`, `celall`, full changing-field `celiso`, or a small-mass response theorem. |
 
@@ -603,15 +609,17 @@ scope record is not a Lean proof of the input.
 
 The active next directions, which are not being claimed as completed, are:
 
-1. promote the proved fixed-field covariance and native normalization to the
-   actual fair-phase response through `phaseJointCellDataMap`, proving fair
-   positivity, variational duality and zero-trial normalization rather than
-   multiplying per-phase conclusions naively;
-2. evaluate the matched fair local energy and `F-R` residual as `2*s+s*d/2`
-   and `s*d/2`, preserving the exact `-2<p,q>` term; then obtain changing-scale
-   defect bounds and `celshort`/`celwide`/`celall`. The fixed-cell diagonal
-   equality and finite positive-energy client do not imply scale-uniform
-   smallness or an intended model;
+1. use the matched fair evaluations in `AESaturatedFairPhysical` to discharge
+   the exact input of `AEChangingCellResidualDirectDefectScalar`, preserving
+   the native unit datum, literal residual `z`, common law and the subtraction
+   `-2<p,q>`;
+2. instantiate the actual tile/`celener` corrector comparisons with proved
+   zero-boundary, centred-gradient, boundary-weight and finite-range/data-map
+   conventions, rather than assuming a guessed `FiniteRangeFaceField`;
+3. identify the local inverse-flux parameter with the appropriate physical
+   scale and derive changing-cell bounds on `d`, including summable residual
+   control and scale-uniform smallness. The new exact finite-cell identities
+   are not by themselves logarithmic response, E1 or QIP;
 
 
 Subsequent high-value targets, in dependency order:
