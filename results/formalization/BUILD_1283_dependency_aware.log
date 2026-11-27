@@ -1263,14 +1263,368 @@ cached SquareIce/Components/NestedParentExternalBoundary.lean
 cached SquareIce/Components/NestedParentExternalBoundaryClient.lean
 cached SquareIce/InfiniteVolume/NativePhaseCumulativeN4Bridge.lean
 cached SquareIce/InfiniteVolume/NativePhaseCumulativeN4BridgeClient.lean
-lean SquareIce/Components/NativeMeanCellAssembly.lean
-lean SquareIce/Components/NativeMeanCellAssemblyClient.lean
-lean SquareIce/InfiniteVolume/NativePhaseN4DyadicBudget.lean
-lean SquareIce/InfiniteVolume/NativePhaseN4DyadicBudgetClient.lean
-lean SquareIce/Components/FiniteParentExternalBoundary.lean
-lean SquareIce/Components/FiniteParentExternalBoundaryTriple.lean
-lean SquareIce/Components/FiniteParentExternalBoundaryClient.lean
-lean SquareIce/Probability/CorrectedNaturalDiagonalProjectedOccupationOrder.lean
-lean SquareIce/Probability/CorrectedNaturalDiagonalProjectedOccupationOrderClient.lean
+cached SquareIce/Components/NativeMeanCellAssembly.lean
+cached SquareIce/Components/NativeMeanCellAssemblyClient.lean
+cached SquareIce/InfiniteVolume/NativePhaseN4DyadicBudget.lean
+cached SquareIce/InfiniteVolume/NativePhaseN4DyadicBudgetClient.lean
+cached SquareIce/Components/FiniteParentExternalBoundary.lean
+cached SquareIce/Components/FiniteParentExternalBoundaryTriple.lean
+cached SquareIce/Components/FiniteParentExternalBoundaryClient.lean
+cached SquareIce/Probability/CorrectedNaturalDiagonalProjectedOccupationOrder.lean
+cached SquareIce/Probability/CorrectedNaturalDiagonalProjectedOccupationOrderClient.lean
+lean SquareIce/TorusLimit/NativeRectangularBalancedSameLaw.lean
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.balanced_and_zeroWinding_tendsto_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.zeroWinding_tendsto_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.measureReal_floor_of_tendsto_of_eventual_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_real_pos_of_zeroWinding_limit_of_eventual_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.measureReal_flatFamilySigned_of_zeroWinding_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.cond_flatFamilySigned_of_zeroWinding_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.map_nativeFlip_flatFamily_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_positive_conditional_data_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean SquareIce/TorusLimit/NativeRectangularBalancedSameLawClient.lean
+TorusLimit.NativeRectangularBalancedSameLaw.balanced_and_zeroWinding_tendsto_same_law : ∀
+  (H : TorusLimit.RectangularTorusLimitInput) (S : (m l : ℕ) → ℕ → Set (TorusLimit.RectIceEnvironment (m + 1) (l + 1)))
+  {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Tendsto TorusLimit.balancedHorizontalPeriodProbability atTop (𝓝 p) →
+              p ≠ 0 →
+                (∀ C ∈ TorusLimit.finiteArrowCylinders,
+                    Tendsto
+                      (fun k =>
+                        TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(TorusLimit.balancedProbability k)).real C *
+                            TorusLimit.balancedHorizontalPeriodProbability k)
+                      atTop (𝓝 0)) →
+                  Tendsto TorusLimit.balancedProbability atTop (𝓝 H.law) ∧
+                    Tendsto TorusLimit.zeroWindingProbability atTop (𝓝 H.law)
+TorusLimit.NativeRectangularBalancedSameLaw.zeroWinding_tendsto_same_law : ∀ (H : TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Tendsto TorusLimit.balancedHorizontalPeriodProbability atTop (𝓝 p) →
+              p ≠ 0 →
+                (∀ C ∈ TorusLimit.finiteArrowCylinders,
+                    Tendsto
+                      (fun k =>
+                        TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(TorusLimit.balancedProbability k)).real C *
+                            TorusLimit.balancedHorizontalPeriodProbability k)
+                      atTop (𝓝 0)) →
+                  Tendsto TorusLimit.zeroWindingProbability atTop (𝓝 H.law)
+@TorusLimit.NativeRectangularBalancedSameLaw.measureReal_floor_of_tendsto_of_eventual_floor : ∀
+  {μ : ℕ → ProbabilityMeasure Environment} {π : ProbabilityMeasure Environment},
+  Tendsto μ atTop (𝓝 π) →
+    ∀ {C : Set Environment}, IsClopen C → ∀ {δ : ℝ}, (∀ᶠ (k : ℕ) in atTop, δ ≤ (↑(μ k)).real C) → δ ≤ (↑π).real C
+@TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_real_pos_of_zeroWinding_limit_of_eventual_floor : ∀
+  {ι : Type u_1} [Fintype ι] [DecidableEq ι] {π : ProbabilityMeasure Environment},
+  Tendsto TorusLimit.zeroWindingProbability atTop (𝓝 π) →
+    ∀ (seeds : ι → InfiniteVolume.Lattice) {δ : ℝ},
+      0 < δ →
+        (∀ᶠ (k : ℕ) in atTop,
+            δ ≤ (↑(TorusLimit.zeroWindingProbability k)).real (TorusLimit.FlatStar.FlatFamilyEvent seeds)) →
+          0 < (↑π).real (TorusLimit.FlatStar.FlatFamilyEvent seeds)
+@TorusLimit.NativeRectangularBalancedSameLaw.measureReal_flatFamilySigned_of_zeroWinding_limit : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [DecidableEq ι] {π : ProbabilityMeasure Environment},
+  Tendsto TorusLimit.zeroWindingProbability atTop (𝓝 π) →
+    ∀ (seeds : ι → InfiniteVolume.Lattice),
+      Function.Injective seeds →
+        ∀ (s : ι → Bool),
+          (↑π).real (TorusLimit.FlatStar.FlatFamilySignedEvent seeds s) =
+            (2 ^ Fintype.card ι)⁻¹ * (↑π).real (TorusLimit.FlatStar.FlatFamilyEvent seeds)
+@TorusLimit.NativeRectangularBalancedSameLaw.cond_flatFamilySigned_of_zeroWinding_limit : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [DecidableEq ι] {π : ProbabilityMeasure Environment},
+  Tendsto TorusLimit.zeroWindingProbability atTop (𝓝 π) →
+    ∀ (seeds : ι → InfiniteVolume.Lattice),
+      Function.Injective seeds →
+        ∀ (s : ι → Bool),
+          0 < (↑π).real (TorusLimit.FlatStar.FlatFamilyEvent seeds) →
+            (↑π)[|TorusLimit.FlatStar.FlatFamilyEvent seeds].real (TorusLimit.FlatStar.FlatFamilySignedEvent seeds s) =
+              (2 ^ Fintype.card ι)⁻¹
+@TorusLimit.NativeRectangularBalancedSameLaw.map_nativeFlip_flatFamily_same_law : ∀ {ι : Type u_1} [Fintype ι]
+  [DecidableEq ι] (H : TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Tendsto TorusLimit.balancedHorizontalPeriodProbability atTop (𝓝 p) →
+              p ≠ 0 →
+                (∀ C ∈ TorusLimit.finiteArrowCylinders,
+                    Tendsto
+                      (fun k =>
+                        TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(TorusLimit.balancedProbability k)).real C *
+                            TorusLimit.balancedHorizontalPeriodProbability k)
+                      atTop (𝓝 0)) →
+                  ∀ (seeds : ι → InfiniteVolume.Lattice),
+                    Function.Injective seeds →
+                      ∀ (i : ι) (hseed : OddFace (seeds i)),
+                        Measure.map
+                            (fun ω =>
+                              ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i)
+                                hseed ↑ω)
+                            (Measure.comap Subtype.val ↑H.law) =
+                          (↑H.law).restrict (TorusLimit.FlatStar.FlatFamilyEvent seeds)
+@TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_positive_conditional_data_same_law : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [DecidableEq ι] (H : TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Tendsto TorusLimit.balancedHorizontalPeriodProbability atTop (𝓝 p) →
+              p ≠ 0 →
+                (∀ C ∈ TorusLimit.finiteArrowCylinders,
+                    Tendsto
+                      (fun k =>
+                        TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(TorusLimit.balancedProbability k)).real C *
+                            TorusLimit.balancedHorizontalPeriodProbability k)
+                      atTop (𝓝 0)) →
+                  ∀ (seeds : ι → InfiniteVolume.Lattice),
+                    Function.Injective seeds →
+                      ∀ (i : ι) (hseed : OddFace (seeds i)) {δ : ℝ},
+                        0 < δ →
+                          (∀ᶠ (k : ℕ) in atTop,
+                              δ ≤
+                                (↑(TorusLimit.zeroWindingProbability k)).real
+                                  (TorusLimit.FlatStar.FlatFamilyEvent seeds)) →
+                            δ ≤ (↑H.law).real (TorusLimit.FlatStar.FlatFamilyEvent seeds) ∧
+                              MeasurePreserving
+                                  (fun ω =>
+                                    ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                                      (seeds i) hseed ↑ω)
+                                  ((↑H.law (TorusLimit.FlatStar.FlatFamilyEvent seeds))⁻¹ •
+                                    Measure.comap Subtype.val ↑H.law)
+                                  (↑H.law)[|TorusLimit.FlatStar.FlatFamilyEvent seeds] ∧
+                                (∀ (s : ι → Bool),
+                                    (↑H.law)[|TorusLimit.FlatStar.FlatFamilyEvent seeds].real
+                                        (TorusLimit.FlatStar.FlatFamilySignedEvent seeds s) =
+                                      (2 ^ Fintype.card ι)⁻¹) ∧
+                                  ∀ (s : ι → Bool),
+                                    0 < (↑H.law).real (TorusLimit.FlatStar.FlatFamilySignedEvent seeds s)
+TorusLimit.NativeRectangularBalancedSameLaw.Client.singleton_trueSign_conditional_same_law : ∀
+  (H : TorusLimit.RectangularTorusLimitInput) (S : (m l : ℕ) → ℕ → Set (TorusLimit.RectIceEnvironment (m + 1) (l + 1)))
+  {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Tendsto TorusLimit.balancedHorizontalPeriodProbability atTop (𝓝 p) →
+              p ≠ 0 →
+                (∀ C ∈ TorusLimit.finiteArrowCylinders,
+                    Tendsto
+                      (fun k =>
+                        TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(TorusLimit.balancedProbability k)).real C *
+                            TorusLimit.balancedHorizontalPeriodProbability k)
+                      atTop (𝓝 0)) →
+                  ∀ (seed : InfiniteVolume.Lattice) (hseed : OddFace seed) {δ : ℝ},
+                    0 < δ →
+                      (∀ᶠ (k : ℕ) in atTop,
+                          δ ≤
+                            (↑(TorusLimit.zeroWindingProbability k)).real
+                              (TorusLimit.FlatStar.FlatFamilyEvent fun x => seed)) →
+                        0 < (↑H.law).real (TorusLimit.FlatStar.FlatFamilySignedEvent (fun x => seed) fun x => true) ∧
+                          MeasurePreserving
+                              (fun ω =>
+                                ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed
+                                  hseed ↑ω)
+                              ((↑H.law (TorusLimit.FlatStar.FlatFamilyEvent fun x => seed))⁻¹ •
+                                Measure.comap Subtype.val ↑H.law)
+                              (↑H.law)[|TorusLimit.FlatStar.FlatFamilyEvent fun x => seed] ∧
+                            (↑H.law)[|TorusLimit.FlatStar.FlatFamilyEvent fun x => seed].real
+                                (TorusLimit.FlatStar.FlatFamilySignedEvent (fun x => seed) fun x => true) =
+                              1 / 2
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.Client.singleton_trueSign_conditional_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean SquareIce/InfiniteVolume/PhaseZeroScalarCoefficientBridge.lean
+SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.PhaseZeroScalarFaceAgreement : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField → Prop
+SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseZero_moment_two_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (v₀ : ↥(Lp ℂ 2 D.π))
+  (v : ↥(Lp ℂ 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π, ↑↑v (ω, 0) = ↑↑v₀ ω) → ‖v₀‖ ^ 2 ≤ 2 * ‖v‖ ^ 2
+SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseZero_moment_four_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (v₀ : ↥(Lp ℂ 4 D.π))
+  (v : ↥(Lp ℂ 4 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π, ↑↑v (ω, 0) = ↑↑v₀ ω) → ‖v₀‖ ^ 4 ≤ 2 * ‖v‖ ^ 4
+SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.celmass2N2xi_le_two_mul_phaseCelmass2N2xi : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 10 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.PhaseZeroScalarFaceAgreement D G F →
+    ∀ (P : SquareIce.FiniteCell.Datum2),
+      SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi D G P ≤
+        2 *
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseCelmass2N2xi D E hradius
+            hβ N F C P
+SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.celmass2N4_le_two_mul_phaseCelmass2N4 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.PhaseZeroScalarFaceAgreement D G F →
+    SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G ≤
+      2 *
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4 D E
+          hradius hβ N F C
+SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.legacy_hN2_hN4_of_leastNativeCommonDyadicCutoff : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    ∀ (hβ : 18 < E.beta) {ν r s d : ℝ} (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+      (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+      (C :
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff hβ r
+            s)),
+      SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.PhaseZeroScalarFaceAgreement D G F →
+        ∀ (p : EuclideanSpace ℝ (Fin 2)),
+          ‖p‖ ^ 2 = 1 →
+            0 < ν →
+              0 < r →
+                1 ≤ s →
+                  0 ≤ d →
+                    4 *
+                          (r * s *
+                              SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi D G
+                                (SquareIce.FiniteCell.pair p (s • p))) ^
+                            2 ≤
+                        4 *
+                            (160 *
+                              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ActualCrossingArm.dyadicIncrementSecondFactor
+                                E.beta) *
+                          (s * d + s⁻¹) ∧
+                      256 / ν * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G) ^ 2 ≤
+                        4 *
+                            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+                              ν E.beta *
+                          (s * d + s⁻¹)
+lean SquareIce/InfiniteVolume/PhaseZeroScalarCoefficientBridgeClient.lean
+SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.balancedPlane_celmass2_coefficients_le_two_mul_phase : ∀
+  (P : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      P.model.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface P.model E) (hβ : 18 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField),
+  SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.PhaseZeroScalarFaceAgreement P.model G
+      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N) →
+    ∀ (Q : SquareIce.FiniteCell.Datum2),
+      SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi P.model G Q ≤
+          2 *
+            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseCelmass2N2xi P.model E
+              hradius ⋯ N (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N)
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.Client.balancedPlaneNativePhaseDictionary
+                P E hradius N)
+              Q ∧
+        SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 P.model G ≤
+          2 *
+            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4
+              P.model E hradius hβ N
+              (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N)
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.Client.balancedPlaneNativePhaseDictionary
+                P E hradius N)
+SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.balancedPlane_legacy_hN2_hN4_explicit_constants : ∀
+  (P : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      P.model.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface P.model E) (hβ : 18 < E.beta) {ν r s d : ℝ}
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField),
+  SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.PhaseZeroScalarFaceAgreement P.model G
+      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff hβ r
+          s)) →
+    ∀ (p : EuclideanSpace ℝ (Fin 2)),
+      ‖p‖ ^ 2 = 1 →
+        0 < ν →
+          0 < r →
+            1 ≤ s →
+              0 ≤ d →
+                4 *
+                      (r * s *
+                          SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi P.model G
+                            (SquareIce.FiniteCell.pair p (s • p))) ^
+                        2 ≤
+                    640 *
+                        SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ActualCrossingArm.dyadicIncrementSecondFactor
+                          E.beta *
+                      (s * d + s⁻¹) ∧
+                  256 / ν * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 P.model G) ^ 2 ≤
+                    36864 / ν *
+                        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.nativeFourthDyadicAmplitude
+                            E.beta ^
+                          2 *
+                      (s * d + s⁻¹)
+lean SquareIce/Components/AEMeanCellDuality.lean
+lean SquareIce/Components/AEMeanCellDualityClient.lean
+lean SquareIce/Probability/CorrectedNaturalProjectedOccupationMoments.lean
+lean SquareIce/Probability/CorrectedNaturalProjectedOccupationMomentsClient.lean
 lean SquareIce.lean
-Built 1275 local SquareIce/Carleson/JordanPick modules (using the verified local cache where eligible).
+Built 1283 local SquareIce/Carleson/JordanPick modules (using the verified local cache where eligible).

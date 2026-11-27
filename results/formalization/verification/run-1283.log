@@ -117074,6 +117074,1177 @@ SquareIce.FullPlaneWalk.CorrectedNaturalDiagonalProjectedOccupationOrderClient.d
 'SquareIce.FullPlaneWalk.CorrectedNaturalDiagonalProjectedOccupationOrderClient.diagonal_projectedConditionalIncrement_real_nonneg_client' depends on axioms: [propext,
  Classical.choice.{u},
  Quot.sound.{u}]
+SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.balanced_and_zeroWinding_tendsto_same_law : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds p) →
+              p ≠ 0 →
+                (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+                    Filter.Tendsto
+                      (fun k =>
+                        SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(SquareIce.TorusLimit.balancedProbability k)).real C *
+                            SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)
+                      Filter.atTop (nhds 0)) →
+                  Filter.Tendsto SquareIce.TorusLimit.balancedProbability Filter.atTop (nhds H.law) ∧
+                    Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds H.law)
+SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.zeroWinding_tendsto_same_law : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds p) →
+              p ≠ 0 →
+                (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+                    Filter.Tendsto
+                      (fun k =>
+                        SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(SquareIce.TorusLimit.balancedProbability k)).real C *
+                            SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)
+                      Filter.atTop (nhds 0)) →
+                  Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds H.law)
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.measureReal_floor_of_tendsto_of_eventual_floor : ∀
+  {μ : ℕ → MeasureTheory.ProbabilityMeasure SquareIce.Environment}
+  {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  Filter.Tendsto μ Filter.atTop (nhds π) →
+    ∀ {C : Set SquareIce.Environment},
+      IsClopen C → ∀ {δ : ℝ}, (∀ᶠ (k : ℕ) in Filter.atTop, δ ≤ (↑(μ k)).real C) → δ ≤ (↑π).real C
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_real_pos_of_zeroWinding_limit_of_eventual_floor : ∀
+  {ι : Type u_1} [Fintype ι] [DecidableEq ι] {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds π) →
+    ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice) {δ : ℝ},
+      0 < δ →
+        (∀ᶠ (k : ℕ) in Filter.atTop,
+            δ ≤
+              (↑(SquareIce.TorusLimit.zeroWindingProbability k)).real
+                (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)) →
+          0 < (↑π).real (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.measureReal_flatFamilySigned_of_zeroWinding_limit : ∀
+  {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds π) →
+    ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+      Function.Injective seeds →
+        ∀ (s : ι → Bool),
+          (↑π).real (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s) =
+            (2 ^ Fintype.card ι)⁻¹ * (↑π).real (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.cond_flatFamilySigned_of_zeroWinding_limit : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [DecidableEq ι] {π : MeasureTheory.ProbabilityMeasure SquareIce.Environment},
+  Filter.Tendsto SquareIce.TorusLimit.zeroWindingProbability Filter.atTop (nhds π) →
+    ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+      Function.Injective seeds →
+        ∀ (s : ι → Bool),
+          0 < (↑π).real (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds) →
+            (↑π)[|SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds].real
+                (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s) =
+              (2 ^ Fintype.card ι)⁻¹
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.map_nativeFlip_flatFamily_same_law : ∀ {ι : Type u_1} [Fintype ι]
+  [DecidableEq ι] (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds p) →
+              p ≠ 0 →
+                (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+                    Filter.Tendsto
+                      (fun k =>
+                        SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(SquareIce.TorusLimit.balancedProbability k)).real C *
+                            SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)
+                      Filter.atTop (nhds 0)) →
+                  ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+                    Function.Injective seeds →
+                      ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)),
+                        MeasureTheory.Measure.map
+                            (fun ω =>
+                              SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                                (seeds i) hseed ↑ω)
+                            (MeasureTheory.Measure.comap Subtype.val ↑H.law) =
+                          (↑H.law).restrict (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)
+@SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_positive_conditional_data_same_law : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [DecidableEq ι] (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds p) →
+              p ≠ 0 →
+                (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+                    Filter.Tendsto
+                      (fun k =>
+                        SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(SquareIce.TorusLimit.balancedProbability k)).real C *
+                            SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)
+                      Filter.atTop (nhds 0)) →
+                  ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+                    Function.Injective seeds →
+                      ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)) {δ : ℝ},
+                        0 < δ →
+                          (∀ᶠ (k : ℕ) in Filter.atTop,
+                              δ ≤
+                                (↑(SquareIce.TorusLimit.zeroWindingProbability k)).real
+                                  (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds)) →
+                            δ ≤ (↑H.law).real (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds) ∧
+                              MeasureTheory.MeasurePreserving
+                                  (fun ω =>
+                                    SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                                      (seeds i) hseed ↑ω)
+                                  ((↑H.law (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds))⁻¹ •
+                                    MeasureTheory.Measure.comap Subtype.val ↑H.law)
+                                  (↑H.law)[|SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds] ∧
+                                (∀ (s : ι → Bool),
+                                    (↑H.law)[|SquareIce.TorusLimit.FlatStar.FlatFamilyEvent seeds].real
+                                        (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s) =
+                                      (2 ^ Fintype.card ι)⁻¹) ∧
+                                  ∀ (s : ι → Bool),
+                                    0 < (↑H.law).real (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent seeds s)
+SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.Client.singleton_trueSign_conditional_same_law : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (S : (m l : ℕ) → ℕ → Set (SquareIce.TorusLimit.RectIceEnvironment (m + 1) (l + 1))) {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 →
+      (∀ (m l n : ℕ), S m l n ⊆ {ω | SquareIce.TorusLimit.RectBalanced ω}) →
+        (∀ (m l j : ℕ),
+            j < m + 1 →
+              ε ≤
+                (SquareIce.TorusLimit.rectUniformMeasure (m + 1)
+                        (l + 1))[|(SquareIce.TorusLimit.OrderedBalancedSliceEstimate.sliceUnion (S m l) j)ᶜ].real
+                  (S m l j)) →
+          ∀ {p : ℝ},
+            Filter.Tendsto SquareIce.TorusLimit.balancedHorizontalPeriodProbability Filter.atTop (nhds p) →
+              p ≠ 0 →
+                (∀ C ∈ SquareIce.TorusLimit.finiteArrowCylinders,
+                    Filter.Tendsto
+                      (fun k =>
+                        SquareIce.TorusLimit.balancedHorizontalPeriodIntersectionProbability k C -
+                          (↑(SquareIce.TorusLimit.balancedProbability k)).real C *
+                            SquareIce.TorusLimit.balancedHorizontalPeriodProbability k)
+                      Filter.atTop (nhds 0)) →
+                  ∀ (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed) {δ : ℝ},
+                    0 < δ →
+                      (∀ᶠ (k : ℕ) in Filter.atTop,
+                          δ ≤
+                            (↑(SquareIce.TorusLimit.zeroWindingProbability k)).real
+                              (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent fun x => seed)) →
+                        0 <
+                            (↑H.law).real
+                              (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent (fun x => seed) fun x => true) ∧
+                          MeasureTheory.MeasurePreserving
+                              (fun ω =>
+                                SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                                  seed hseed ↑ω)
+                              ((↑H.law (SquareIce.TorusLimit.FlatStar.FlatFamilyEvent fun x => seed))⁻¹ •
+                                MeasureTheory.Measure.comap Subtype.val ↑H.law)
+                              (↑H.law)[|SquareIce.TorusLimit.FlatStar.FlatFamilyEvent fun x => seed] ∧
+                            (↑H.law)[|SquareIce.TorusLimit.FlatStar.FlatFamilyEvent fun x => seed].real
+                                (SquareIce.TorusLimit.FlatStar.FlatFamilySignedEvent (fun x => seed) fun x => true) =
+                              1 / 2
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.Client.singleton_trueSign_conditional_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.balanced_and_zeroWinding_tendsto_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.zeroWinding_tendsto_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.measureReal_floor_of_tendsto_of_eventual_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_real_pos_of_zeroWinding_limit_of_eventual_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.measureReal_flatFamilySigned_of_zeroWinding_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.cond_flatFamilySigned_of_zeroWinding_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.map_nativeFlip_flatFamily_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.TorusLimit.NativeRectangularBalancedSameLaw.flatFamily_positive_conditional_data_same_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ae_phaseLaw_iff : ∀ (p : SquareIce.InfiniteVolume.PhaseAugmented.Phase → Prop),
+  (∀ᵐ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw, p σ) ↔
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase), p σ
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.ae_phaseLaw_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ae_phaseZero_of_ae : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  {p : SquareIce.InfiniteVolume.PhaseAugmented.Ω → Prop},
+  (∀ᵐ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω) ∂SquareIce.InfiniteVolume.PhaseAugmented.law D, p a) →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π, p (ω, 0)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.ae_phaseZero_of_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ae_phaseOne_of_ae : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  {p : SquareIce.InfiniteVolume.PhaseAugmented.Ω → Prop},
+  (∀ᵐ (a : SquareIce.InfiniteVolume.PhaseAugmented.Ω) ∂SquareIce.InfiniteVolume.PhaseAugmented.law D, p a) →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π, p (ω, 1)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.ae_phaseOne_of_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@norm_Lp_two : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  (v : ↥(MeasureTheory.Lp ℂ 2 μ)), ‖v‖ ^ 2 = ∫ (x : X), ‖↑↑v x‖ ^ 2 ∂μ
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.norm_Lp_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+integral_phaseLaw_eq_sector_average : ∀ (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → ℝ) (ω : SquareIce.Environment),
+  ∫ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase), f (ω, σ) ∂SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw =
+    (f (ω, 0) + f (ω, 1)) / 2
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.integral_phaseLaw_eq_sector_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseZero_moment_two_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (v₀ : ↥(MeasureTheory.Lp ℂ 2 D.π))
+  (v : ↥(MeasureTheory.Lp ℂ 2 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π, ↑↑v (ω, 0) = ↑↑v₀ ω) → ‖v₀‖ ^ 2 ≤ 2 * ‖v‖ ^ 2
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseZero_moment_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseZero_moment_four_le : ∀ (D : SquareIce.InfiniteVolume.StationaryModel) (v₀ : ↥(MeasureTheory.Lp ℂ 4 D.π))
+  (v : ↥(MeasureTheory.Lp ℂ 4 (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π, ↑↑v (ω, 0) = ↑↑v₀ ω) → ‖v₀‖ ^ 4 ≤ 2 * ‖v‖ ^ 4
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseZero_moment_four_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@le_two_mul_of_sq_le_two_mul_sq : ∀ {a b : ℝ}, 0 ≤ a → 0 ≤ b → a ^ 2 ≤ 2 * b ^ 2 → a ≤ 2 * b
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.le_two_mul_of_sq_le_two_mul_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@le_two_mul_of_pow_four_le_two_mul_pow_four : ∀ {a b : ℝ}, 0 ≤ a → 0 ≤ b → a ^ 4 ≤ 2 * b ^ 4 → a ≤ 2 * b
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.le_two_mul_of_pow_four_le_two_mul_pow_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PhaseZeroScalarFaceAgreement : SquareIce.InfiniteVolume.StationaryModel →
+  SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField →
+    SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField → Prop
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.PhaseZeroScalarFaceAgreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseOmittedIncrement_zero_eq_height_sub_of_agreement : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π, F.toFun 0 ω 0 = G.data.toFun ω 0) →
+    (∀ᵐ (ω : SquareIce.Environment) ∂D.π, F.toFun 0 ω x = G.data.toFun ω x) →
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F x
+            (ω, 0) =
+          ↑(SquareIce.normalizedHeight ω x) - (↑(G.data.toFun ω x) - ↑(G.data.toFun ω 0))
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseOmittedIncrement_zero_eq_height_sub_of_agreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseOmittedIncrement_zero_eq_omittedNegY : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F
+          (-SquareIce.InfiniteVolume.step 1) (ω, 0) =
+        (D.omittedNegYFace (D.cutoffFace G)).complex ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseOmittedIncrement_zero_eq_omittedNegY' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseOmittedIncrement_zero_eq_omittedNegX : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F
+          (-SquareIce.InfiniteVolume.step 0) (ω, 0) =
+        (D.omittedNegXFace (D.cutoffFace G)).complex ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseOmittedIncrement_zero_eq_omittedNegX' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+phaseOmittedIncrement_zero_eq_omittedNegDiagonal : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F
+          (-(SquareIce.InfiniteVolume.step 0 + SquareIce.InfiniteVolume.step 1)) (ω, 0) =
+        (D.omittedNegDiagonalFace (D.cutoffFace G)).complex ω
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.phaseOmittedIncrement_zero_eq_omittedNegDiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+scalar_toLp_two_moment_le_phaseOmittedIncrementLp : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 10 < E.beta) (N : ℕ)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  {x : SquareIce.InfiniteVolume.Lattice} (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x)
+  (hgradient :
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+        F.toFun σ ω x - F.toFun σ ω 0 =
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.cumulativePhasePathSum D N σ ω p)
+  (χ : SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace D),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F x
+          (ω, 0) =
+        χ.complex ω) →
+    ‖χ.toLp 2‖ ^ 2 ≤
+      2 *
+        ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrementLp D E
+              hradius hβ N F p hgradient‖ ^
+          2
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.scalar_toLp_two_moment_le_phaseOmittedIncrementLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+scalar_toLp_four_moment_le_phaseOmittedIncrementLp4 : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  {x : SquareIce.InfiniteVolume.Lattice} (p : SquareIce.ComponentBandBridge.ComponentNormalized.ComponentFacePath 0 x)
+  (hgradient :
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase),
+      ∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+        F.toFun σ ω x - F.toFun σ ω 0 =
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.cumulativePhasePathSum D N σ ω p)
+  (χ : SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace D),
+  (∀ᵐ (ω : SquareIce.Environment) ∂D.π,
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedIncrement F x
+          (ω, 0) =
+        χ.complex ω) →
+    ‖χ.toLp 4‖ ^ 4 ≤
+      2 *
+        ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.phaseOmittedIncrementLp4 D E
+              hradius hβ N F p hgradient‖ ^
+          4
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.scalar_toLp_four_moment_le_phaseOmittedIncrementLp4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+legacy_scalar_threeFace_two_le_phase : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 10 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    ‖(D.omittedNegYFace (D.cutoffFace G)).toLp 2‖ ≤
+        2 *
+          ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedNegYLp D E
+              hradius hβ N F C‖ ∧
+      ‖(D.omittedNegXFace (D.cutoffFace G)).toLp 2‖ ≤
+          2 *
+            ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedNegXLp D E
+                hradius hβ N F C‖ ∧
+        ‖(D.omittedNegDiagonalFace (D.cutoffFace G)).toLp 2‖ ≤
+          2 *
+            ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseOmittedNegDiagonalLp
+                D E hradius hβ N F C‖
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.legacy_scalar_threeFace_two_le_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+legacy_scalar_threeFace_four_le_phase : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    ‖(D.omittedNegYFace (D.cutoffFace G)).toLp 4‖ ≤
+        2 *
+          ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.phaseOmittedNegYLp4 D E
+              hradius hβ N F C‖ ∧
+      ‖(D.omittedNegXFace (D.cutoffFace G)).toLp 4‖ ≤
+          2 *
+            ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.phaseOmittedNegXLp4 D E
+                hradius hβ N F C‖ ∧
+        ‖(D.omittedNegDiagonalFace (D.cutoffFace G)).toLp 4‖ ≤
+          2 *
+            ‖SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.phaseOmittedNegDiagonalLp4 D
+                E hradius hβ N F C‖
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.legacy_scalar_threeFace_four_le_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+celmass2N2xi_le_two_mul_phaseCelmass2N2xi : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 10 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ (P : SquareIce.FiniteCell.Datum2),
+      SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi D G P ≤
+        2 *
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseCelmass2N2xi D E hradius
+            hβ N F C P
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.celmass2N2xi_le_two_mul_phaseCelmass2N2xi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+celmass2N4_le_two_mul_phaseCelmass2N4 : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G ≤
+      2 *
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4 D E
+          hradius hβ N F C
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.celmass2N4_le_two_mul_phaseCelmass2N4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+legacy_hN2_of_phase_hN2 : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 10 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ (P : SquareIce.FiniteCell.Datum2) {r s C2 T : ℝ},
+      4 *
+            (r * s *
+                SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseCelmass2N2xi D E
+                  hradius hβ N F C P) ^
+              2 ≤
+          C2 * T →
+        4 * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi D G P) ^ 2 ≤ 4 * (C2 * T)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.legacy_hN2_of_phase_hN2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+legacy_hN4_of_phase_hN4 : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E) (hβ : 18 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+  (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+  (C : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F N),
+  PhaseZeroScalarFaceAgreement D G F →
+    ∀ {ν r s B4 T : ℝ},
+      0 < ν →
+        256 / ν *
+              (r * s *
+                  SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4
+                    D E hradius hβ N F C) ^
+                2 ≤
+            B4 * T →
+          256 / ν * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G) ^ 2 ≤ 4 * (B4 * T)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.legacy_hN4_of_phase_hN4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+legacy_hN2_hN4_of_leastNativeCommonDyadicCutoff : ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    ∀ (hβ : 18 < E.beta) {ν r s d : ℝ} (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField)
+      (F : SquareIce.ComponentBandBridge.SaturatedActualPhase.BoundedCovariantPhaseFaceField)
+      (C :
+        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseCumulativeCutoffDictionary D F
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff hβ r
+            s)),
+      PhaseZeroScalarFaceAgreement D G F →
+        ∀ (p : EuclideanSpace ℝ (Fin 2)),
+          ‖p‖ ^ 2 = 1 →
+            0 < ν →
+              0 < r →
+                1 ≤ s →
+                  0 ≤ d →
+                    4 *
+                          (r * s *
+                              SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi D G
+                                (SquareIce.FiniteCell.pair p (s • p))) ^
+                            2 ≤
+                        4 *
+                            (160 *
+                              SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ActualCrossingArm.dyadicIncrementSecondFactor
+                                E.beta) *
+                          (s * d + s⁻¹) ∧
+                      256 / ν * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 D G) ^ 2 ≤
+                        4 *
+                            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseNativeFourthBudgetConstant
+                              ν E.beta *
+                          (s * d + s⁻¹)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.legacy_hN2_hN4_of_leastNativeCommonDyadicCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+balancedPlane_celmass2_coefficients_le_two_mul_phase : ∀ (P : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      P.model.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface P.model E) (hβ : 18 < E.beta) (N : ℕ)
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField),
+  PhaseZeroScalarFaceAgreement P.model G
+      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N) →
+    ∀ (Q : SquareIce.FiniteCell.Datum2),
+      SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi P.model G Q ≤
+          2 *
+            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.PhaseAugmentedN2.phaseCelmass2N2xi P.model E
+              hradius ⋯ N (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N)
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.Client.balancedPlaneNativePhaseDictionary
+                P E hradius N)
+              Q ∧
+        SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 P.model G ≤
+          2 *
+            SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.PhaseAugmentedN4.DyadicBudget.phaseCelmass2N4
+              P.model E hradius hβ N
+              (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯ N)
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.Client.balancedPlaneNativePhaseDictionary
+                P E hradius N)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.balancedPlane_celmass2_coefficients_le_two_mul_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+balancedPlane_legacy_hN2_hN4_explicit_constants : ∀ (P : SquareIce.TorusLimit.E1.BalancedPlaneLimit)
+  (E :
+    SquareIce.CrossingArmTails SquareIce.Environment SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+      P.model.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface P.model E) (hβ : 18 < E.beta) {ν r s d : ℝ}
+  (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField),
+  PhaseZeroScalarFaceAgreement P.model G
+      (SquareIce.Analysis.CumulativeNonperiodicSpectral.cumulativeNormalizedPhaseField P.model ⋯
+        (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.leastNativeCommonDyadicCutoff hβ r
+          s)) →
+    ∀ (p : EuclideanSpace ℝ (Fin 2)),
+      ‖p‖ ^ 2 = 1 →
+        0 < ν →
+          0 < r →
+            1 ≤ s →
+              0 ≤ d →
+                4 *
+                      (r * s *
+                          SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N2xi P.model G
+                            (SquareIce.FiniteCell.pair p (s • p))) ^
+                        2 ≤
+                    640 *
+                        SquareIce.ComponentBandBridge.ComponentNormalized.ProtectiveTail.ActualCrossingArm.dyadicIncrementSecondFactor
+                          E.beta *
+                      (s * d + s⁻¹) ∧
+                  256 / ν * (r * s * SquareIce.InfiniteVolume.StationaryCellTrial.celmass2N4 P.model G) ^ 2 ≤
+                    36864 / ν *
+                        SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.DyadicBudget.nativeFourthDyadicAmplitude
+                            E.beta ^
+                          2 *
+                      (s * d + s⁻¹)
+'SquareIce.InfiniteVolume.StationaryCellTrial.PhaseZeroScalarBridge.Client.balancedPlane_legacy_hN2_hN4_explicit_constants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.CelisoDuality.AEMeanCell.finite_range_phaseValue.{u_1} : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice),
+  Set.Finite.{0} (Set.range.{0, 1} fun ω => SquareIce.ComponentBandBridge.AEActualBandData.phaseValue.{u_1} B σ x ω)
+@SquareIce.CelisoDuality.AEMeanCell.finite_range_phaseCellFaceData.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  (U : SquareIce.CellGrid.Rect) (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (x : SquareIce.InfiniteVolume.Lattice),
+  Set.Finite.{0}
+    (Set.range.{0, 1} fun ω => SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData.{u_1} B σ U θ x ω)
+@SquareIce.CelisoDuality.AEMeanCell.phaseCellDataFixedMap.{u_1} : {D : SquareIce.InfiniteVolume.StationaryModel} →
+  {ι : Type u_1} →
+    SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι →
+      SquareIce.InfiniteVolume.PhaseAugmented.Phase →
+        (U : SquareIce.CellGrid.Rect) →
+          SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+            SquareIce.InfiniteVolume.Lattice →
+              SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap.{0, 0} SquareIce.Environment (U.Face → ℝ)
+@SquareIce.CelisoDuality.AEMeanCell.phaseCellDataFixedMap_toFun.{u_1} : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (U : SquareIce.CellGrid.Rect)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  Eq.{1}
+    (SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeMap.toFun.{0, 0}
+      (SquareIce.CelisoDuality.AEMeanCell.phaseCellDataFixedMap.{u_1} B σ U θ x) ω)
+    (SquareIce.CelisoReversal.AEPhaseResponse.phaseCellFaceData.{u_1} B σ U θ x ω)
+@SquareIce.CelisoDuality.AEMeanCell.integrable_phaseBandCoarse_quadratic.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) {μ : MeasureTheory.Measure.{0} SquareIce.Environment}
+  [MeasureTheory.IsFiniteMeasure.{0} μ] (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : LT.lt.{0} 0 ν)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (x : SquareIce.InfiniteVolume.Lattice)
+  (P : SquareIce.FiniteCell.Datum2),
+  MeasureTheory.Integrable.{0, 0}
+    (fun ω => inner.{0, 0} ℝ P ((SquareIce.CelisoReversal.AEPhaseResponse.phaseBandCoarse.{u_1} B σ U ν hν θ x ω) P)) μ
+@SquareIce.CelisoDuality.AEMeanCell.integrable_offset_phaseBandCoarse_quadratic.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) {μ : MeasureTheory.Measure.{0} SquareIce.Environment}
+  [MeasureTheory.IsFiniteMeasure.{0} μ] (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : LT.lt.{0} 0 ν) (x : SquareIce.InfiniteVolume.Lattice)
+  (P : SquareIce.FiniteCell.Datum2),
+  MeasureTheory.Integrable.{0, 0}
+    (fun θ =>
+      ∫ (ω : SquareIce.Environment),
+        inner.{0, 0} ℝ P ((SquareIce.CelisoReversal.AEPhaseResponse.phaseBandCoarse.{u_1} B σ U ν hν θ x ω) P) ∂μ)
+    (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)
+@SquareIce.CelisoDuality.AEMeanCell.phaseBandCoarse_quadratic_nonneg.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : LT.lt.{0} 0 ν)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment) (P : SquareIce.FiniteCell.Datum2),
+  LE.le.{0} 0 (inner.{0, 0} ℝ P ((SquareIce.CelisoReversal.AEPhaseResponse.phaseBandCoarse.{u_1} B σ U ν hν θ x ω) P))
+@SquareIce.CelisoDuality.AEMeanCell.phaseBandCoarse_zeroTrial_qq_le.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1}
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  (U : SquareIce.CellGrid.Rect) (ν : ℝ) (hν : LT.lt.{0} 0 ν)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (x : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment) (q : EuclideanSpace.{0, 0} ℝ (Fin 2)),
+  LE.le.{0}
+    (inner.{0, 0} ℝ (SquareIce.FiniteCell.pair.{0} 0 q)
+      ((SquareIce.CelisoReversal.AEPhaseResponse.phaseBandCoarse.{u_1} B σ U ν hν θ x ω)
+        (SquareIce.FiniteCell.pair.{0} 0 q)))
+    (HMul.hMul.{0, 0, 0} (Inv.inv.{0} ν) (HPow.hPow.{0, 0, 0} (norm.{0} q) 2))
+@SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_quadratic_nonneg.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (μ : MeasureTheory.Measure.{0} SquareIce.Environment)
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  {N : ℕ} (hN : LT.lt.{0} 0 N) (ν : ℝ) (hν : LT.lt.{0} 0 ν) (P : SquareIce.FiniteCell.Datum2),
+  LE.le.{0} 0 (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{u_1} μ B σ hN ν hν P P)
+@SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_zeroTrial_qq_le.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (μ : MeasureTheory.Measure.{0} SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure.{0} μ] (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : LT.lt.{0} 0 N) (ν : ℝ) (hν : LT.lt.{0} 0 ν)
+  (q : EuclideanSpace.{0, 0} ℝ (Fin 2)),
+  LE.le.{0}
+    (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{u_1} μ B σ hN ν hν
+      (SquareIce.FiniteCell.pair.{0} 0 q) (SquareIce.FiniteCell.pair.{0} 0 q))
+    (HMul.hMul.{0, 0, 0} (Inv.inv.{0} ν) (HPow.hPow.{0, 0, 0} (norm.{0} q) 2))
+@SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_young.{u_1} : ∀ {D : SquareIce.InfiniteVolume.StationaryModel}
+  {ι : Type u_1} (μ : MeasureTheory.Measure.{0} SquareIce.Environment) [MeasureTheory.IsProbabilityMeasure.{0} μ]
+  (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι) (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase)
+  {N : ℕ} (hN : LT.lt.{0} 0 N) (ν : ℝ) (hν : LT.lt.{0} 0 ν) (P Q : SquareIce.FiniteCell.Datum2),
+  LE.le.{0}
+    (HMul.hMul.{0, 0, 0} 2 (inner.{0, 0} ℝ P ((SquareIce.FiniteCell.exchange.{0} (EuclideanSpace.{0, 0} ℝ (Fin 2))) Q)))
+    (HAdd.hAdd.{0, 0, 0} (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{u_1} μ B σ hN ν hν P P)
+      (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{u_1} μ B σ hN ν hν Q Q))
+@SquareIce.CelisoDuality.AEMeanCell.one_le_phaseCentreResponse_pp00_mul_qq00.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (μ : MeasureTheory.Measure.{0} SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure.{0} μ] (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : LT.lt.{0} 0 N) (ν : ℝ) (hν : LT.lt.{0} 0 ν),
+  LE.le.{0} 1
+    (HMul.hMul.{0, 0, 0}
+      (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{u_1} μ B σ hN ν hν
+        (SquareIce.FiniteCell.pair.{0} SquareIce.CelisoTranspose.SquareOrbit.e0 0)
+        (SquareIce.FiniteCell.pair.{0} SquareIce.CelisoTranspose.SquareOrbit.e0 0))
+      (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{u_1} μ B σ hN ν hν
+        (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+        (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0)))
+@SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_qq00_pos.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (μ : MeasureTheory.Measure.{0} SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure.{0} μ] (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : LT.lt.{0} 0 N) (ν : ℝ) (hν : LT.lt.{0} 0 ν),
+  LT.lt.{0} 0
+    (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{u_1} μ B σ hN ν hν
+      (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+      (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0))
+@SquareIce.CelisoDuality.AEMeanCell.nu_le_phaseCentreResponse_qq00_inv.{u_1} : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {ι : Type u_1} (μ : MeasureTheory.Measure.{0} SquareIce.Environment)
+  [MeasureTheory.IsProbabilityMeasure.{0} μ] (B : SquareIce.ComponentBandBridge.AEActualBandData.{u_1} D ι)
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : LT.lt.{0} 0 N) (ν : ℝ) (hν : LT.lt.{0} 0 ν),
+  LE.le.{0} ν
+    (Inv.inv.{0}
+      (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{u_1} μ B σ hN ν hν
+        (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+        (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0)))
+SquareIce.CelisoDuality.AEMeanCell.Client.finiteOrbit_nonzero_source_and_meanCell_duality : ∀
+  (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) {N : ℕ} (hN : LT.lt.{0} 0 N) (ν : ℝ) (hν : LT.lt.{0} 0 ν),
+  Eq.{1}
+      (∫ (ω : SquareIce.Environment),
+        HPow.hPow.{0, 0, 0}
+          (SquareIce.ComponentBandBridge.AEActualBandData.value.{0} SquareIce.FiniteOrbitExample.actualBand
+            SquareIce.FiniteOrbitExample.seed ω)
+          2 ∂SquareIce.FiniteOrbitExample.model.π)
+      (3 / 4) ∧
+    LT.lt.{0} 0
+        (∫ (ω : SquareIce.Environment),
+          HPow.hPow.{0, 0, 0}
+            (SquareIce.ComponentBandBridge.AEActualBandData.value.{0} SquareIce.FiniteOrbitExample.actualBand
+              SquareIce.FiniteOrbitExample.seed ω)
+            2 ∂SquareIce.FiniteOrbitExample.model.π) ∧
+      LE.le.{0} 1
+          (HMul.hMul.{0, 0, 0}
+            (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{0} SquareIce.FiniteOrbitExample.model.π
+              SquareIce.FiniteOrbitExample.actualBand σ hN ν hν
+              (SquareIce.FiniteCell.pair.{0} SquareIce.CelisoTranspose.SquareOrbit.e0 0)
+              (SquareIce.FiniteCell.pair.{0} SquareIce.CelisoTranspose.SquareOrbit.e0 0))
+            (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{0} SquareIce.FiniteOrbitExample.model.π
+              SquareIce.FiniteOrbitExample.actualBand σ hN ν hν
+              (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+              (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0))) ∧
+        LT.lt.{0} 0
+            (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{0} SquareIce.FiniteOrbitExample.model.π
+              SquareIce.FiniteOrbitExample.actualBand σ hN ν hν
+              (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+              (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0)) ∧
+          LE.le.{0}
+              (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{0} SquareIce.FiniteOrbitExample.model.π
+                SquareIce.FiniteOrbitExample.actualBand σ hN ν hν
+                (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+                (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0))
+              (Inv.inv.{0} ν) ∧
+            LE.le.{0} ν
+              (Inv.inv.{0}
+                (SquareIce.CelisoReversal.AEPhaseResponse.phaseCentreResponse.{0} SquareIce.FiniteOrbitExample.model.π
+                  SquareIce.FiniteOrbitExample.actualBand σ hN ν hν
+                  (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0)
+                  (SquareIce.FiniteCell.pair.{0} 0 SquareIce.CelisoTranspose.SquareOrbit.e0)))
+'SquareIce.CelisoDuality.AEMeanCell.finite_range_phaseValue' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.finite_range_phaseCellFaceData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.phaseCellDataFixedMap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.phaseCellDataFixedMap_toFun' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.integrable_phaseBandCoarse_quadratic' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.integrable_offset_phaseBandCoarse_quadratic' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.phaseBandCoarse_quadratic_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.phaseBandCoarse_zeroTrial_qq_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_quadratic_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_zeroTrial_qq_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_young' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.one_le_phaseCentreResponse_pp00_mul_qq00' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_qq00_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.nu_le_phaseCentreResponse_qq00_inv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'SquareIce.CelisoDuality.AEMeanCell.Client.finiteOrbit_nonzero_source_and_meanCell_duality' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMoments.ae_norm_fixedTimeHermitianOccupation_le_two_energy_add_mul : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice),
+  @Filter.Eventually.{0} (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+    (fun z =>
+      ∀ (t : NNReal),
+        @LE.le.{0} Real Real.instLE
+          (@Norm.norm.{0} Complex Complex.instNorm
+            (SquareIce.FullPlaneWalk.CorrectedNaturalNormalizedGridHermitian.fixedTimeHermitianOccupation i j F ω start
+              t z))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start)
+                (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap j F ω start)))
+            ↑t))
+    (@MeasureTheory.ae.{0, 0}
+      (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+      (@MeasureTheory.Measure.{0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace)))
+      (@MeasureTheory.Measure.instFunLike.{0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace)))
+      ⋯ (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start))
+'SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMoments.ae_norm_fixedTimeHermitianOccupation_le_two_energy_add_mul' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMoments.ae_norm_jointNaturalHermitianOccupationProjection_le_two_energy_add_mul : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal),
+  @Filter.Eventually.{0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+    (fun z =>
+      @LE.le.{0} Real Real.instLE
+        (@Norm.norm.{0} Complex Complex.instNorm
+          (SquareIce.FullPlaneWalk.CorrectedNaturalProjectedHermitianCompensator.jointNaturalHermitianOccupationProjection
+            i j F ω start t z))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start)
+              (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap j F ω start)))
+          ↑t))
+    (@MeasureTheory.ae.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+      (@MeasureTheory.Measure.{0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace)))
+      (@MeasureTheory.Measure.instFunLike.{0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace)))
+      ⋯ (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start))
+'SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMoments.ae_norm_jointNaturalHermitianOccupationProjection_le_two_energy_add_mul' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMoments.memLp_jointNaturalHermitianOccupationProjection : ∀
+  (p : ENNReal) (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal),
+  @MeasureTheory.MemLp.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace Complex
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+          (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          Bool.instMeasurableSpace))
+    (@ContinuousENorm.toENorm.{0} Complex
+      (@UniformSpace.toTopologicalSpace.{0} Complex
+        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+          (@SeminormedAddGroup.toPseudoMetricSpace.{0} Complex
+            (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Complex
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))))))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Complex
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Complex
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))))
+    (@UniformSpace.toTopologicalSpace.{0} Complex
+      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+              (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+    (SquareIce.FullPlaneWalk.CorrectedNaturalProjectedHermitianCompensator.jointNaturalHermitianOccupationProjection i j
+      F ω start t)
+    p (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMoments.memLp_jointNaturalHermitianOccupationProjection' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMoments.integral_norm_jointNaturalHermitianOccupationProjection_le : ∀
+  (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal),
+  @LE.le.{0} Real Real.instLE
+    (@MeasureTheory.integral.{0, 0}
+      (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Real
+      Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+      @Norm.norm.{0} Complex Complex.instNorm
+        (SquareIce.FullPlaneWalk.CorrectedNaturalProjectedHermitianCompensator.jointNaturalHermitianOccupationProjection
+          i j F ω start t z))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+          (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap i F ω start)
+          (SquareIce.FullPlaneWalk.CompletedArrival.OptionalL2.completedJumpEnergyCap j F ω start)))
+      ↑t)
+'SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMoments.integral_norm_jointNaturalHermitianOccupationProjection_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMoments.uniformIntegrable_jointNaturalHermitianOccupationProjection_bounded : ∀
+  {p : ENNReal},
+  @LE.le.{0} ENNReal ENNReal.instLE (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne))
+      p →
+    @Ne.{1} ENNReal p (@Top.top.{0} ENNReal ENNReal.instTop) →
+      ∀ (i j : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+        (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (T : NNReal),
+        @MeasureTheory.UniformIntegrable.{0, 0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+          Complex
+          (@Subtype.{1} NNReal fun t =>
+            @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+              t T)
+          Complex.instNormedAddCommGroup
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+            (Nat → SquareIce.FullPlaneWalk.Choice)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                Bool.instMeasurableSpace))
+          (fun t =>
+            SquareIce.FullPlaneWalk.CorrectedNaturalProjectedHermitianCompensator.jointNaturalHermitianOccupationProjection
+              i j F ω start
+              (@Subtype.val.{1} NNReal
+                (fun t =>
+                  @LE.le.{0} NNReal
+                    (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder)) t T)
+                t))
+          p (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMoments.uniformIntegrable_jointNaturalHermitianOccupationProjection_bounded' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMomentsClient.diagonal_offDiagonal_projectedOccupation_moment_client : ∀
+  (C : Nat → SquareIce.FullPlaneWalk.Choice) (n : Nat) (start : SquareIce.InfiniteVolume.Lattice),
+  And
+    (And
+      (@Eq.{1} Complex
+        (SquareIce.FullPlaneWalk.continuousCorrectedDrift
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start C n)
+        (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne)))
+      (@Eq.{1} Complex
+        (SquareIce.FullPlaneWalk.continuousCorrectedDrift
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start C n)
+        (@Neg.neg.{0} Complex Complex.instNeg
+          (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne)))))
+    (And
+      (@MeasureTheory.MemLp.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace Complex
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (@ContinuousENorm.toENorm.{0} Complex
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedAddGroup.toPseudoMetricSpace.{0} Complex
+                (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Complex
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))))))
+          (@SeminormedAddGroup.toContinuousENorm.{0} Complex
+            (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Complex
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))))
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+        (SquareIce.FullPlaneWalk.CorrectedNaturalProjectedHermitianCompensator.jointNaturalHermitianOccupationProjection
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start
+          (@HDiv.hDiv.{0, 0, 0} NNReal NNReal NNReal (@instHDiv.{0} NNReal NNReal.instDiv)
+            (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne))
+            (@OfNat.ofNat.{0} NNReal (nat_lit 3)
+              (@instOfNatAtLeastTwo.{0} NNReal (nat_lit 3)
+                (@AddMonoidWithOne.toNatCast.{0} NNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                    (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                      (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+                ⋯))))
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            ⋯))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw
+          SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start))
+      (And
+        (@MeasureTheory.MemLp.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace Complex
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+            (Nat → SquareIce.FullPlaneWalk.Choice)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                Bool.instMeasurableSpace))
+          (@ContinuousENorm.toENorm.{0} Complex
+            (@UniformSpace.toTopologicalSpace.{0} Complex
+              (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                (@SeminormedAddGroup.toPseudoMetricSpace.{0} Complex
+                  (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Complex
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))))))
+            (@SeminormedAddGroup.toContinuousENorm.{0} Complex
+              (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Complex
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))))
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+          (SquareIce.FullPlaneWalk.CorrectedNaturalProjectedHermitianCompensator.jointNaturalHermitianOccupationProjection
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start
+            (@HDiv.hDiv.{0, 0, 0} NNReal NNReal NNReal (@instHDiv.{0} NNReal NNReal.instDiv)
+              (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne))
+              (@OfNat.ofNat.{0} NNReal (nat_lit 3)
+                (@instOfNatAtLeastTwo.{0} NNReal (nat_lit 3)
+                  (@AddMonoidWithOne.toNatCast.{0} NNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                      (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                        (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+                  ⋯))))
+          (@Top.top.{0} ENNReal ENNReal.instTop)
+          (SquareIce.FullPlaneWalk.independentQuenchedLaw
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start))
+        (@MeasureTheory.UniformIntegrable.{0, 0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+          Complex
+          (@Subtype.{1} NNReal fun t =>
+            @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+              t
+              (@HDiv.hDiv.{0, 0, 0} NNReal NNReal NNReal (@instHDiv.{0} NNReal NNReal.instDiv)
+                (@OfNat.ofNat.{0} NNReal (nat_lit 5)
+                  (@instOfNatAtLeastTwo.{0} NNReal (nat_lit 5)
+                    (@AddMonoidWithOne.toNatCast.{0} NNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                        (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                          (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+                    ⋯))
+                (@OfNat.ofNat.{0} NNReal (nat_lit 7)
+                  (@instOfNatAtLeastTwo.{0} NNReal (nat_lit 7)
+                    (@AddMonoidWithOne.toNatCast.{0} NNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                        (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                          (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+                    ⋯))))
+          Complex.instNormedAddCommGroup
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+            (Nat → SquareIce.FullPlaneWalk.Choice)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                Bool.instMeasurableSpace))
+          (fun t =>
+            SquareIce.FullPlaneWalk.CorrectedNaturalProjectedHermitianCompensator.jointNaturalHermitianOccupationProjection
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityZeroObservable
+              SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start
+              (@Subtype.val.{1} NNReal
+                (fun t =>
+                  @LE.le.{0} NNReal
+                    (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder)) t
+                    (@HDiv.hDiv.{0, 0, 0} NNReal NNReal NNReal (@instHDiv.{0} NNReal NNReal.instDiv)
+                      (@OfNat.ofNat.{0} NNReal (nat_lit 5)
+                        (@instOfNatAtLeastTwo.{0} NNReal (nat_lit 5)
+                          (@AddMonoidWithOne.toNatCast.{0} NNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                              (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                                (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+                          ⋯))
+                      (@OfNat.ofNat.{0} NNReal (nat_lit 7)
+                        (@instOfNatAtLeastTwo.{0} NNReal (nat_lit 7)
+                          (@AddMonoidWithOne.toNatCast.{0} NNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} NNReal
+                              (@NonAssocSemiring.toAddCommMonoidWithOne.{0} NNReal
+                                (@Semiring.toNonAssocSemiring.{0} NNReal NNReal.instSemiring))))
+                          ⋯))))
+                t))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯))
+          (SquareIce.FullPlaneWalk.independentQuenchedLaw
+            SquareIce.FullPlaneWalk.CorrectedNaturalRawExitVisibilityClient.exitVisibilityDiagonalEnvironment start))))
+'SquareIce.FullPlaneWalk.CorrectedNaturalProjectedOccupationMomentsClient.diagonal_offDiagonal_projectedOccupation_moment_client' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
 'SquareIce.Environment.Torus.uniform_resolvent_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SquareIce.Environment.Torus.uniform_expectation_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SquareIce.eventual_time_bounds_of_laplace_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -192348,5 +193519,5 @@ SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.Client.actualBan
 'SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.Client.actualBand_phasedEndpointIncrement_ne_unphasedPath' depends on axioms: [propext,
  Classical.choice.{u},
  Quot.sound.{u}]
-Verified 836 audits and scanned 1275 local Lean source files.
+Verified 840 audits and scanned 1283 local Lean source files.
 Only propext, Classical.choice and Quot.sound occur in audited declarations.

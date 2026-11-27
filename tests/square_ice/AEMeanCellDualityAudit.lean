@@ -1,0 +1,35 @@
+import SquareIce.Components.AEMeanCellDualityClient
+
+set_option pp.universes true
+
+#check @SquareIce.CelisoDuality.AEMeanCell.finite_range_phaseValue
+#check @SquareIce.CelisoDuality.AEMeanCell.finite_range_phaseCellFaceData
+#check @SquareIce.CelisoDuality.AEMeanCell.phaseCellDataFixedMap
+#check @SquareIce.CelisoDuality.AEMeanCell.phaseCellDataFixedMap_toFun
+#check @SquareIce.CelisoDuality.AEMeanCell.integrable_phaseBandCoarse_quadratic
+#check @SquareIce.CelisoDuality.AEMeanCell.integrable_offset_phaseBandCoarse_quadratic
+#check @SquareIce.CelisoDuality.AEMeanCell.phaseBandCoarse_quadratic_nonneg
+#check @SquareIce.CelisoDuality.AEMeanCell.phaseBandCoarse_zeroTrial_qq_le
+#check @SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_quadratic_nonneg
+#check @SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_zeroTrial_qq_le
+#check @SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_young
+#check @SquareIce.CelisoDuality.AEMeanCell.one_le_phaseCentreResponse_pp00_mul_qq00
+#check @SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_qq00_pos
+#check @SquareIce.CelisoDuality.AEMeanCell.nu_le_phaseCentreResponse_qq00_inv
+#check @SquareIce.CelisoDuality.AEMeanCell.Client.finiteOrbit_nonzero_source_and_meanCell_duality
+
+#print axioms SquareIce.CelisoDuality.AEMeanCell.finite_range_phaseValue
+#print axioms SquareIce.CelisoDuality.AEMeanCell.finite_range_phaseCellFaceData
+#print axioms SquareIce.CelisoDuality.AEMeanCell.phaseCellDataFixedMap
+#print axioms SquareIce.CelisoDuality.AEMeanCell.phaseCellDataFixedMap_toFun
+#print axioms SquareIce.CelisoDuality.AEMeanCell.integrable_phaseBandCoarse_quadratic
+#print axioms SquareIce.CelisoDuality.AEMeanCell.integrable_offset_phaseBandCoarse_quadratic
+#print axioms SquareIce.CelisoDuality.AEMeanCell.phaseBandCoarse_quadratic_nonneg
+#print axioms SquareIce.CelisoDuality.AEMeanCell.phaseBandCoarse_zeroTrial_qq_le
+#print axioms SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_quadratic_nonneg
+#print axioms SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_zeroTrial_qq_le
+#print axioms SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_young
+#print axioms SquareIce.CelisoDuality.AEMeanCell.one_le_phaseCentreResponse_pp00_mul_qq00
+#print axioms SquareIce.CelisoDuality.AEMeanCell.phaseCentreResponse_qq00_pos
+#print axioms SquareIce.CelisoDuality.AEMeanCell.nu_le_phaseCentreResponse_qq00_inv
+#print axioms SquareIce.CelisoDuality.AEMeanCell.Client.finiteOrbit_nonzero_source_and_meanCell_duality

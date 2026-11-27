@@ -55,7 +55,7 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,275 local Lean modules and 836 registered audits**;
+- **1,283 local Lean modules and 840 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
   declarations.
 
@@ -65,7 +65,7 @@ cache-assisted full checks, not from-empty rebuilds. Passing them does not
 prove the intended plane model or any theorem retained as a hypothesis.
 
 The detailed scope record is
-[`SMWYEPGK3_INTEGRATION.md`](results/formalization/SMWYEPGK3_INTEGRATION.md).
+[`SMWYFGAM2_INTEGRATION.md`](results/formalization/SMWYFGAM2_INTEGRATION.md).
 Selected verified developments are:
 
 - finite/coherent physical-sign transport and restricted flat-family flip laws

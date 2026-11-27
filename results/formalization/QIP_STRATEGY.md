@@ -4,9 +4,9 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has **1,275 modules and 836 audits**,
-with 21,640 permitted axiom groups and 343 axiom-free declarations. The next
-nine source/client modules and four audits from `smwyepgk3` are integrated.
+remain open. The latest completed gate has **1,283 modules and 840 audits**,
+with 21,695 permitted axiom groups and 343 axiom-free declarations. The next
+eight source/client modules and four audits from `smwyfgam2` are integrated.
 The arbitrary-limit, balanced high-probability, actual occupation-adaptation,
 changing-cell nonlocal and remaining Whitt/FCLT inputs are still unproved.
 Every accepted fragment below is bounded by its actual hypotheses; none is an

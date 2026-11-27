@@ -159,12 +159,12 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,275 Lean files** and all
-**836 registered audits**, with **21,640 permitted axiom groups** and **343
+The latest **completed global pipeline** checked **1,283 Lean files** and all
+**840 registered audits**, with **21,695 permitted axiom groups** and **343
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1275_dependency_aware.log` and
-`verification/run-1275.log`, completed by an explicit zero exit status. Current
-proof scopes are in [SMWYEPGK3_INTEGRATION.md](SMWYEPGK3_INTEGRATION.md). This
+`Classical.choice` and `Quot.sound`. See `BUILD_1283_dependency_aware.log` and
+`verification/run-1283.log`, completed by an explicit zero exit status. Current
+proof scopes are in [SMWYFGAM2_INTEGRATION.md](SMWYFGAM2_INTEGRATION.md). This
 registry is incremental and dependency-aware, not a from-empty rebuild. At the preceding
 1,241 checkpoint, the registry completed in 993.766 seconds and all 2,087 frozen
 root inputs stayed unchanged. At the preceding 1,216 checkpoint, the first registry

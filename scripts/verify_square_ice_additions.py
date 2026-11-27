@@ -900,6 +900,10 @@ AUDITS = [
     "NativePhaseN4DyadicBudgetAudit.lean",
     "FiniteParentExternalBoundaryAudit.lean",
     "DiagonalProjectedOccupationOrderAudit.lean",
+    "NativeRectangularBalancedSameLawAudit.lean",
+    "PhaseZeroScalarCoefficientBridgeAudit.lean",
+    "AEMeanCellDualityAudit.lean",
+    "ProjectedOccupationMomentsAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
