@@ -972,6 +972,9 @@ AUDITS = [
     "FullVectorWeakOneOneAudit.lean",
     "NativeMassiveBandResponseAudit.lean",
     "ObservedFiniteSegmentCappedLagAudit.lean",
+    "NativeAbsoluteBandResponseAudit.lean",
+    "ChangingScaleActualMixedObstructionAudit.lean",
+    "NativeRectangularCoherentRealizationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

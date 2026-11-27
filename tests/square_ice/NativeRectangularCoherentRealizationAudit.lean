@@ -1,0 +1,34 @@
+import SquareIce.TorusLimit.NativeRectangularCoherentRealizationClient
+import SquareIce
+
+/-!
+# Full-root audit for the coherent rectangular realization
+
+Every declaration added by this member is checked with fully qualified names.
+No declaration-level axioms, unsafe/opaque declarations or additional constants
+are used to manufacture the external statistical hypotheses.
+-/
+
+set_option autoImplicit false
+set_option pp.fullNames true
+set_option pp.proofs true
+
+#check @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane
+#check @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane_law
+#check @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane_balanced_tendsto
+#check @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane_zeroWinding_tendsto
+#check @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane_tendsto_zeroWindingCenteredHeightSecondMoment
+#check @SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane_log_centeredHeightVariance
+#check @SquareIce.TorusLimit.NativeRectangularCoherentRealization.exists_coherentPlane_with_bothWinding_and_log
+#check @SquareIce.TorusLimit.NativeRectangularCoherentRealization.Client.antipodal_log_three_client
+#check @SquareIce.TorusLimit.NativeRectangularCoherentRealization.Client.cutoffOne_twoByTwo_cumulative_client
+
+#print axioms SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane
+#print axioms SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane_law
+#print axioms SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane_balanced_tendsto
+#print axioms SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane_zeroWinding_tendsto
+#print axioms SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane_tendsto_zeroWindingCenteredHeightSecondMoment
+#print axioms SquareIce.TorusLimit.NativeRectangularCoherentRealization.coherentPlane_log_centeredHeightVariance
+#print axioms SquareIce.TorusLimit.NativeRectangularCoherentRealization.exists_coherentPlane_with_bothWinding_and_log
+#print axioms SquareIce.TorusLimit.NativeRectangularCoherentRealization.Client.antipodal_log_three_client
+#print axioms SquareIce.TorusLimit.NativeRectangularCoherentRealization.Client.cutoffOne_twoByTwo_cumulative_client

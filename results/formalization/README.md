@@ -159,26 +159,25 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,424 Lean files** and all
-**908 registered audits**, with **23,345 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,430 Lean files** and all
+**911 registered audits**, with **23,402 permitted axiom groups** and **349
 axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
 `Quot.sound` occur in audited declarations. See
-`BUILD_1424_dependency_aware.log` and `verification/run-1424.log`; build plus
-audit took 1218 seconds with identical frozen input
+`BUILD_1430_dependency_aware.log` and `verification/run-1430.log`; build plus
+audit took 1101 seconds with identical frozen input
 snapshots. This is incremental and cache-assisted, not a from-empty rebuild.
 The proof boundaries and next work order are
-[SMWZH0EHE_INTEGRATION.md](SMWZH0EHE_INTEGRATION.md) and
+[SMWZJ0CDN_INTEGRATION.md](SMWZJ0CDN_INTEGRATION.md) and
 [PIVOTAL_GATES.md](PIVOTAL_GATES.md).
 
-The full four-face weak-(1,1) endpoint now includes all eight augmented rows
-and AE actual-corrector/output identification. Massive successor-band response
-has exact corrector/residual/polarization stability under the complete
-old-minimizer forcing. The capped-holding halfway decomposition retains its
-unfinished and mixed terms and proves exact conditional brackets on the actual
-prefix-dependent spatial law. These mechanisms feed, but do not close, coherent
-plane-model realization, changing-cell small-mass response and normalized
-continuous-process FCLT. No full-vector strong-L1, changing-cell response,
-multi-arrival tightness, QIP or thm:main is asserted.
+The absolute-band package gives the true old-minimizer source bound by
+4mn times its literal weighted absolute-face second moment, retaining the old
+residual and physical 2lambda. The mixed-scale package evaluates nonzero
+potential/current terms on actual unequal-cutoff finite-orbit cells. The
+coherent rectangular package transports balanced and full zero-winding limits
+to one conditionally constructed E1 law with centred-height and cumulative
+clients. These are mechanisms and obstructions, not absolute-band smallness,
+actual changing-scale statistics, physical response or QIP.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

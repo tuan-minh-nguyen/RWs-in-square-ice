@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,424 modules and 908 registered audits**, with only
+The current root passes **1,430 modules and 911 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -1030,6 +1030,24 @@ Then U4-to-second-moment and exact common-scale omitted-stream identities give
 The scalar obstruction shows this is not yet a small mass/current bound or a
 spectral response limit: the complete band forcing and cell/hEnergy response
 must still be estimated on one carrier.
+
+**Absolute-band datum, mixed-scale obstruction and coherent rectangular transport.**
+Finite-face Cauchy--Schwarz now bounds the complete old-minimizer source by
+4mn times the integrated product of its coercive norm and the actual absolute
+band-face square sum. This retains both F0 and the unscaled old residual and
+propagates physical 2lambda through the true old/new local massive, residual
+and dual-residual responses. No smallness of the new absolute datum is proved.
+
+The actual normalized two-by-two old and one-by-one new finite-orbit cells have
+new zero defect but nonzero old/new mixed potential and current inputs, with
+explicit positive lower bounds and equator q*c^2. This rejects a zero-input
+shortcut without implying a changing-scale contraction.
+
+One conditionally constructed rectangular E1 realization now carries balanced
+and full both-zero-winding convergence, centred-height variance and shared
+finite-component cumulative-cell symmetry on the same law. Raw convergence,
+slice floor, nonzero limiting horizontal probability, mixing, DCHLRR and radius
+statistics remain explicit premises, not constructions of the intended model.
 
 **Full four-face weak endpoint, band stability and capped brackets.** All
 eight augmented first/second-corrector rows now have non-vacuous mass-uniform

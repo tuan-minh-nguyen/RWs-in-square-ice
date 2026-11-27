@@ -1,0 +1,95 @@
+/-
+Copyright (c) 2026 Square Ice formalisation contributors.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import SquareIce
+import SquareIce.InfiniteVolume.NativeAbsoluteBandResponseClient
+
+set_option autoImplicit false
+set_option pp.fullNames true
+
+/-!
+# Full-root signature and axiom audit for absolute band response
+
+This audit intentionally imports the complete current root together with the
+member-local library and nontrivial native client. There are no private
+helper declarations and no local instance declarations outside proof bodies.
+Every declaration introduced by the two member-local source files is checked
+and has an axiom report below.-/
+
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Client
+
+#check @oldMinimizerEnergySq
+#check @bandFaceSquareSum
+#check @absoluteBandSecondMoment
+#check @oldMinimizerEnergySq_nonneg
+#check @bandFaceSquareSum_nonneg
+#check @absoluteBandSecondMoment_nonneg
+#check @sq_absSum_le_card_mul_bandFaceSquareSum
+#check @local_bandForcing_sq_le_faceSquare_oldMinimizer
+#check @bandForcingIntegral_le_absoluteBandSecondMoment
+#check @bandPotentialForcingIntegral_le_bandForcingIntegral
+#check @cellMassivePrimalDifferenceIntegral_le_absoluteBandSecondMoment
+#check @normalizedResidualDifferenceIntegral_le_absoluteBandSecondMoment
+#check @dualResidualDifferenceIntegral_le_absoluteBandSecondMoment
+#check @nativeOldCellData
+#check @nativeNewCellData
+#check @nativeNextBandCellData
+#check @cumulativeAbsoluteBandSecondMoment
+#check @nativeNewCellData_eq_old_add_band
+#check @cumulativeAugmentedSuccessor_bandForcing_le_absoluteBandSecondMoment
+#check @cumulativeAugmentedSuccessor_massivePrimalDifference_le_absoluteBandSecondMoment
+#check @cumulativeAugmentedSuccessor_normalizedResidualDifference_le_absoluteBandSecondMoment
+#check @cumulativeAugmentedSuccessor_dualResidualDifference_le_absoluteBandSecondMoment
+#check @OrbitTestIndex
+#check @orbitTestSample
+#check @initialOrbitCellData
+#check @zeroOrbitCellData
+#check @zeroOrbitCellData_eq_zero
+#check @chargedIndex
+#check @chargedBandSign_sq
+#check @initialOrbitCellData_charged
+#check @initialOrbitCellData_charged_bandFaceSquareSum
+#check @zeroOrbitCellData_oldMinimizerEnergySq
+#check @initialOrbitCellData_charged_bandForcing_pos_and_le_four
+#check @initialOrbit_absoluteBandSecondMoment_dirac
+#check @initialOrbit_bandForcingIntegral_dirac_pos_and_le_four
+#check @finiteOrbit_initial_absoluteBand_response_client
+
+#print axioms oldMinimizerEnergySq
+#print axioms bandFaceSquareSum
+#print axioms absoluteBandSecondMoment
+#print axioms oldMinimizerEnergySq_nonneg
+#print axioms bandFaceSquareSum_nonneg
+#print axioms absoluteBandSecondMoment_nonneg
+#print axioms sq_absSum_le_card_mul_bandFaceSquareSum
+#print axioms local_bandForcing_sq_le_faceSquare_oldMinimizer
+#print axioms bandForcingIntegral_le_absoluteBandSecondMoment
+#print axioms bandPotentialForcingIntegral_le_bandForcingIntegral
+#print axioms cellMassivePrimalDifferenceIntegral_le_absoluteBandSecondMoment
+#print axioms normalizedResidualDifferenceIntegral_le_absoluteBandSecondMoment
+#print axioms dualResidualDifferenceIntegral_le_absoluteBandSecondMoment
+#print axioms nativeOldCellData
+#print axioms nativeNewCellData
+#print axioms nativeNextBandCellData
+#print axioms cumulativeAbsoluteBandSecondMoment
+#print axioms nativeNewCellData_eq_old_add_band
+#print axioms cumulativeAugmentedSuccessor_bandForcing_le_absoluteBandSecondMoment
+#print axioms cumulativeAugmentedSuccessor_massivePrimalDifference_le_absoluteBandSecondMoment
+#print axioms cumulativeAugmentedSuccessor_normalizedResidualDifference_le_absoluteBandSecondMoment
+#print axioms cumulativeAugmentedSuccessor_dualResidualDifference_le_absoluteBandSecondMoment
+#print axioms OrbitTestIndex
+#print axioms orbitTestSample
+#print axioms initialOrbitCellData
+#print axioms zeroOrbitCellData
+#print axioms zeroOrbitCellData_eq_zero
+#print axioms chargedIndex
+#print axioms chargedBandSign_sq
+#print axioms initialOrbitCellData_charged
+#print axioms initialOrbitCellData_charged_bandFaceSquareSum
+#print axioms zeroOrbitCellData_oldMinimizerEnergySq
+#print axioms initialOrbitCellData_charged_bandForcing_pos_and_le_four
+#print axioms initialOrbit_absoluteBandSecondMoment_dirac
+#print axioms initialOrbit_bandForcingIntegral_dirac_pos_and_le_four
+#print axioms finiteOrbit_initial_absoluteBand_response_client

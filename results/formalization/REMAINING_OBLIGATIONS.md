@@ -9,17 +9,22 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,424 local modules** and **908
-registered audits**, reporting **23,345 permitted axiom groups** and **348
+The latest completed global gate checked **1,430 local modules** and **911
+registered audits**, reporting **23,402 permitted axiom groups** and **349
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1424_dependency_aware.log` and `verification/run-1424.log`. Build plus
-audit took 1218 seconds. The build was incremental
+`BUILD_1430_dependency_aware.log` and `verification/run-1430.log`. Build plus
+audit took 1101 seconds. The build was incremental
 and dependency-aware, not a from-empty rebuild. Proof checks do not establish
 source fidelity of retained statistical premises.
 
 Latest proof/scope records:
 
+- `SMWZJ0CDN_INTEGRATION.md`: absolute-face L2 reduction for the complete
+  old-minimizer band source; evaluated unequal-cutoff finite-orbit mixed-input
+  obstruction; conditional coherent rectangular common-law and centred-height
+  transport. No absolute-band smallness, changing-cell statistical estimate,
+  unconditional intended realization, physical response or QIP is claimed.
 - `SMWZH0EHE_INTEGRATION.md`: full four-face weak-(1,1) endpoint with AE
   genuine-corrector dictionary; massive band correction/residual/polarization
   stability preserving B/B_F and integrability; capped current-holding and
@@ -205,6 +210,7 @@ principal target by itself.
 | `NativeAugmentedDirectResidualObstruction`, `BandForcingAbsoluteDatum`, `ChangingScaleEquatorTwoScale`, `CanonicalOrderedWholePathRecursion`, `ObservedFiniteSegmentLaw`, `AugmentedResolventDefect`, `E1BothWindingHeightVariance` | Exact residual-current counterexample and sharp finite-cell forcing estimate; exact equator/current dictionary; arbitrary ordered clock blocks; prefix-conditioned finite observed kernel; two-sided Green resolvent and defect; conditional same-law centred height-variance bounds. Every statistical/equator/DCHLRR/winding premise remains explicit; none of the main theorem or QIP is discharged. |
 | `NewB1A1WeakOneTransference` | Weak-(1,1) row bounds at every positive mass for east/diagonal B1A1 first-corrector kernels on the actual augmented carrier, with finite constants and nonconstant client. No full weak vector, other kernel family, physical response or QIP. |
 | `ChangingScaleActualStrictFlux`, `AESaturatedFairEnergyAssembly`, `ObservedFiniteSegmentMoments` | Exact numerical normalized-cell flux/current mismatch and positive equator; signed polarization, doubled residual and Cauchy energy estimate; finite observable-gap compensated first/second moments. Finite scopes, hfinite/symmetry/bounded-input and positive-stratum premises all retained; no changing-scale asymptotic, full physical response, tightness, E1 or QIP. |
+| `NativeAbsoluteBandResponse`, `ChangingScaleActualMixedObstruction`, `NativeRectangularCoherentRealization` | Literal absolute-face second-moment control of the complete old-minimizer source and physical successor responses; nonzero actual mixed-scale finite-orbit inputs; conditional common rectangular law for balanced/zero-winding and centred-height transport. Band smallness, all raw/mixing/radius inputs and main response remain open. |
 | `FullVectorWeakOneOne`, `NativeMassiveBandResponse`, `ObservedFiniteSegmentCappedLag` | Full PiLp 1 weak-(1,1) and actual representative endpoints; successor band massive/residual stability; exact holding-capped/unfinished/mixed compensation. Absolute-band smallness, glued-current statistics, multi-arrival predictable bracket and FCLT remain open. |
 | `AESaturatedFairLocalStatistics`, `AESaturatedFairLocalMass`, `NativePhaseJointMultiplicityDictionary` | Normalized zero-boundary potential and massive-primal estimates, legacy-law-only exact dictionaries, full residual-current assembly and native cutoff-zero raw/normalized equivalence. `d≤1` remains an input; no positive-cutoff promotion or physical response is proved. |
 | `AESaturatedFairResidual`, `AESaturatedFairCelener` and `AESaturatedFairResidualSemantics` | Evaluated actual fair residual `ν∫z_i² ≤ sd/2`; matched finite-cell `celener` conditional on `d≤1`; exact seam/transverse identities `ν(R_i+S_i+T_i)=sd/2`. No positive-residual example, changing-scale asymptotic or QIP. |
