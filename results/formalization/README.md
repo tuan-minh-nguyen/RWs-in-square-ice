@@ -159,14 +159,14 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,233 Lean files** and all
-**816 registered audits**, with **2,421 integrated probes / 2,363 distinct
-probe names**, **20,963 permitted axiom groups** and **335 axiom-free
+The latest **completed global pipeline** checked **1,241 Lean files** and all
+**820 registered audits**, with **2,546 integrated probes / 2,488 distinct
+probe names**, **21,209 permitted axiom groups** and **339 axiom-free
 declarations in the run**. Declarations use only `propext`, `Classical.choice`,
-and `Quot.sound`. See `BUILD_1233_dependency_aware.log`,
-`verification/run-1233.log` and the machine-derived
-`verification/qip-geometry-tail-1233-pass.json` for the measured gate. The
-full registry completed in 969.747 seconds and all 2,075 frozen root
+and `Quot.sound`. See `BUILD_1241_dependency_aware.log`,
+`verification/run-1241.log` and the machine-derived
+`verification/qip-bounded-covariant-1241-pass.json` for the measured gate. The
+full registry completed in 993.766 seconds and all 2,087 frozen root
 inputs stayed unchanged. At the preceding 1,216 checkpoint, the first registry
 attempt rejected two missing audit imports in coordinator staging; the exact
 replayed audit files were restored, with no proof statement changed, before
@@ -197,6 +197,13 @@ literal mixed-occupation continuity/predictability with common-event local BV.
 The coherent flip law, radius geometry, scale-specific native budget, changing
 cutoff dictionary, off-diagonal adaptation, bracket convergence and QIP remain
 open.
+
+The next four accepted packages add eight modules and 125 declarations:
+a whole-environment bounded-component involution and one-seed DLR transport,
+an exact complex-$L^4$ omitted-face dictionary, a deterministic dyadic `hN2`
+budget, and an unphased even-covariant cutoff with its bounded-covariant `N2`
+bridge. Flip invariance of the intended law, the full-covariance promotion,
+common-scale response, `hU4/hN4/hN2`, normalized brackets and QIP remain open.
 
 Earlier ten accepted packages supplied the orthogonality and same-scale
 covariance needed for cumulative additivity, the quotient/multiplicity

@@ -4,8 +4,8 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has 1,233 modules, 816 audits and
-1,162 aggregate imports, with 2,075 frozen inputs unchanged. The four
+remain open. The latest completed gate has 1,241 modules, 820 audits and
+1,170 aggregate imports, with 2,087 frozen inputs unchanged. The four
 finite-DLR/Hermitian/corrector-removal/local-celmass2 packages were verified at
 the preceding 1,216-module checkpoint; another nine modules from `smwy59aqs`
 add 116 audited declarations. The arbitrary-limit, balanced high-probability,
@@ -183,6 +183,19 @@ needed for `hN2`, the finite-range dictionary for changing cutoffs, `hU4/hN4`,
 arbitrary off-diagonal adaptedness, normalized bracket convergence, tightness
 and QIP remain open. These eight modules and 121 declarations passed the
 1,233-module/816-audit gate with all 2,075 frozen inputs unchanged.
+
+
+The next run `smwy8xib0` also closed with four bounded, independently replayed
+acceptances: whole-environment bounded-flip invariance of selected geometry and
+one-seed conditional symmetry; the exact complex-$L^4$ N4 bridge; an explicit
+least-dyadic `hN2` budget; and an unphased finite dyadic field whose arbitrary
+path differences equal the cumulative normalized path sum, plus a bounded
+covariant N2 bridge. The intended full-plane flip law, joint coherent E3
+boundary and changing-cutoff promotion are still open. In particular, the
+unphased field only has even covariance; promotion requires a fully covariant
+representative agreeing at all four requested faces. These eight modules and
+125 declarations passed the 1,241-module/820-audit gate with all 2,087 frozen
+inputs unchanged.
 
 ## What not to repeat
 

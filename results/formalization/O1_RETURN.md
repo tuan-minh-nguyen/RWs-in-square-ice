@@ -251,3 +251,29 @@ The complete 1,233-module/816-audit registry passed in 969.747 seconds with
 2,075 frozen root inputs unchanged: 2,421 integrated probes/2,363 distinct
 names, 20,963 permitted axiom groups and 335 axiom-free declarations. Full O1,
 `MainMomentStatement` and QIP remain open.
+
+
+## Bounded flip and native dictionary progress at 1,241 modules
+
+`smwy8xib0` closed with four independently reviewed bounded results. The
+whole-environment `boundedComponentFlip` is involutive, fixes the selected field
+and every component/finiteness condition, and supplies one-seed fair integrals
+only under a supplied flip-invariance premise. The intended plane law's
+invariance and all joint coherent E3 assertions remain open. The complex-$L^4$
+N4 dictionary and explicit least-dyadic N2 budget preserve their respective
+gradient/radius/statistical inputs; they have not completed `hN4`/response.
+
+The unphased finite dyadic field is bounded, measurable and even-covariant,
+and its endpoint differences equal the cumulative normalized path sum for every
+actual finite path. The actual phased endpoint has a computed counterexample to
+blindly replacing it with the unphased path dictionary, but not a proof that no
+fully covariant bounded representative exists. Promotion of that dictionary
+into the bounded-covariant N2 bridge requires four-face agreement of that
+representative. This precisely separates the actual East-stream non-finite-range
+obstruction from the conditional bounded bridge; it does not eliminate it.
+
+All eight modules and 125 declarations passed the complete 1,241-module,
+820-audit gate in 993.766 seconds with 2,087 frozen root inputs unchanged:
+2,546 probes/2,488 distinct names, 21,209 permitted axiom groups and 339
+axiom-free declarations. Full E1/E3, changing-cell statistics, QIP and
+`thm:main` remain open.
