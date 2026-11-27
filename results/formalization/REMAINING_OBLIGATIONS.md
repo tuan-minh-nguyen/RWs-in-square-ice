@@ -9,16 +9,20 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,291 local modules** and **844
-registered audits**, reporting **21,790 permitted axiom groups** and **343
+The latest completed global gate checked **1,299 local modules** and **848
+registered audits**, reporting **21,890 permitted axiom groups** and **348
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1291_dependency_aware.log` and `verification/run-1291.log`. The build
+`BUILD_1299_dependency_aware.log` and `verification/run-1299.log`. The build
 was incremental and dependency-aware, not a from-empty rebuild. These checks
 do not prove source fidelity of any hypothesis retained in a theorem.
 
 Latest proof/scope records:
 
+- `SMWYISXFI_INTEGRATION.md`: a literal level-zero cumulative-phase
+  obstruction, the exact four-torus signed-sector law, covariance transport
+  between original and fourfold cell responses, and conditional all-axis
+  covariation with pathwise local bounded variation;
 - `SMWYHNISK_INTEGRATION.md`: phase-blindness of the scalar-promotion
   interface, exact two-torus flat-sector masses, finite-stratum Hermitian
   covariance and a nonzero fourfold AE mean-cell client;

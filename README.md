@@ -57,18 +57,18 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,291 local Lean modules and 844 registered audits**;
+- **1,299 local Lean modules and 848 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **21,790 permitted axiom groups** and **343
+  declarations, including **21,890 permitted axiom groups** and **348
   axiom-free declarations**.
 
-The root build is `BUILD_1291_dependency_aware.log`, and the complete audit log
-is `verification/run-1291.log`, both under `results/formalization/`. These are
+The root build is `BUILD_1299_dependency_aware.log`, and the complete audit log
+is `verification/run-1299.log`, both under `results/formalization/`. These are
 cache-assisted full checks, not from-empty rebuilds. Passing them does not
 prove the intended plane model or any theorem retained as a hypothesis.
 
 The detailed scope record is
-[`SMWYHNISK_INTEGRATION.md`](results/formalization/SMWYHNISK_INTEGRATION.md).
+[`SMWYISXFI_INTEGRATION.md`](results/formalization/SMWYISXFI_INTEGRATION.md).
 Selected verified developments are:
 
 - finite/coherent physical-sign transport and restricted flat-family flip laws
@@ -123,9 +123,9 @@ No approximate completion percentage is assigned.
 - `tests/square_ice/`: registered signature and axiom audits.
 - `results/formalization/`: current proof-scope records and verification logs.
 - `results/formalization/QIP_STRATEGY.md`: native critical path.
-- `results/formalization/SMWYHNISK_INTEGRATION.md`: phase-blindness,
-  finite-torus flat signs, Hermitian covariance and fourfold mean-cell results;
-  exact declarations, hypotheses and remaining gaps.
+- `results/formalization/SMWYISXFI_INTEGRATION.md`: native cumulative-phase
+  obstruction, four-torus sign sectors, changing-cell covariance transport and
+  conditional common predictable covariation; exact limits and open inputs.
 
 Temporary member workspaces are not part of the root build. Higher-level Lean
 clauses labelled E1/E3/E4/E5 or cited result names remain hypotheses until
