@@ -4,12 +4,16 @@
 
 This is the working plan for the **full formalisation**, not a claim that QIP is
 proved. `qip`, the proposed cited-input conditional QIP, and `MainMomentStatement`
-remain open. The latest completed gate has **1,318 modules and 856 audits**,
-with 22,120 permitted axiom groups and 348 axiom-free declarations. The seven
+remain open. The latest completed gate has **1,325 modules and 859 audits**,
+with 22,165 permitted axiom groups and 348 axiom-free declarations. The seven
 source/client modules and three audits from `smwyna2vv` are integrated; their
 mathematical scope is recorded in `SMWYNA2VV_INTEGRATION.md`. Three further
 modules and one audit from `smwyv7htp` prove the direct residual defect and
-conditional scalar specialization recorded in `SMWYV7HTP_INTEGRATION.md`. The
+conditional scalar specialization recorded in `SMWYV7HTP_INTEGRATION.md`.
+Seven additional modules and three audits from `smwywdxrf` give constant-height
+shear, adjacent-cutoff Young comparison and an explicitly augmented transposed
+comparison, recorded in `SMWYWDXRF_INTEGRATION.md`. Their local scope and the
+retained fair-phase compatibility `hfair` are not completions of celiso. The
 arbitrary-limit, balanced high-probability, reconstruction/null-visibility,
 changing-cell nonlocal and remaining Whitt/FCLT inputs are still unproved.
 The 160F and (9216/ν)K² bounds are for the phase mean; direct phase-zero
@@ -102,6 +106,12 @@ both axes. Its conditional `$s*d/2` corollary in `...DirectDefectScalar` still
 consumes the exact phase-averaged mean-cell evaluation, with unit potential
 norm and all other hypotheses explicitly retained. That input—and hence the
 actual changing-cell `celiso` required for the physical response—remains open.
+Now also available are exact native shear, an adjacent-band Young bound and a
+transposed seed-saturated comparison on a separate augmented stationary law.
+These mechanisms have real nonzero clients. Their reindexed transposed family
+needs the separate displayed `hfair` equality before its residual estimate can
+be placed on the original band's fair-phase right side. No whole-band symmetry
+or cutoff-Cauchy chain is inferred from those fixed-phase comparisons.
 
 ### 3. Pass from finite-time controls to a common augmented continuous bracket
 

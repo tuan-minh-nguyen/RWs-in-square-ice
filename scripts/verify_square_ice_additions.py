@@ -920,6 +920,9 @@ AUDITS = [
     "DiagonalArrowNormalizedGridAudit.lean",
     "AEChangingCellResidualAreaGluingAudit.lean",
     "AEChangingCellResidualDirectDefectAudit.lean",
+    "AEChangingCellResidualConstantShearAudit.lean",
+    "AEChangingCellResidualDirectDefectCutoffComparisonAudit.lean",
+    "AEChangingCellResidualDihedralAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

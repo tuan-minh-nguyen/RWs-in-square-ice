@@ -57,20 +57,23 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,318 local Lean modules and 856 registered audits**;
+- **1,325 local Lean modules and 859 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **22,120 permitted axiom groups** and **348
+  declarations, including **22,165 permitted axiom groups** and **348
   axiom-free declarations**.
 
-The root build is `BUILD_1318_dependency_aware.log`, and the complete audit log
-is `verification/run-1318.log`, both under `results/formalization/`. These are
+The root build is `BUILD_1325_dependency_aware.log`, and the complete audit log
+is `verification/run-1325.log`, both under `results/formalization/`. These are
 cache-assisted full checks, not from-empty rebuilds. Passing them does not
 prove the intended plane model or any theorem retained as a hypothesis.
 
 The latest scope record is
+[`SMWYWDXRF_INTEGRATION.md`](results/formalization/SMWYWDXRF_INTEGRATION.md).
+It covers exact constant-height shear, adjacent-band residual comparison and
+transposition on an explicitly augmented law. The intermediate direct defect
+and scalar corollary are recorded in
 [`SMWYV7HTP_INTEGRATION.md`](results/formalization/SMWYV7HTP_INTEGRATION.md).
-It records the direct fair-phase residual-defect theorem and the separately
-conditional scalar corollary. The previous accepted package is in
+The previous accepted package is in
 [`SMWYNA2VV_INTEGRATION.md`](results/formalization/SMWYNA2VV_INTEGRATION.md).
 Four bounded independent reviews and their primary-source corrections are in
 [`SMWYSYL0N_REVIEW.md`](results/formalization/SMWYSYL0N_REVIEW.md); they prove
@@ -79,6 +82,11 @@ no new QIP fragment. The mathematical proof blueprint is
 cited quantities, native proof arguments and unproved inputs in detail.
 Selected verified developments are:
 
+- exact constant-height shear with nonzero anisotropic finite-orbit and dyadic
+  clients, adjacent-band Young comparison with strict scale and activity
+  disjointness, and a transposed seed-saturated family on an explicitly
+  augmented stationary law; its remaining fair-phase compatibility `hfair`
+  remains an input;
 - the direct fair-phase centre-response-minus-datum bound, with no orbit
   factor 64, a strictly positive local-energy client, and a conditional $s*d/2$
   corollary whose exact mean-cell evaluation remains an input, not a supplied

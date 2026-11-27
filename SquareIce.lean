@@ -1519,3 +1519,17 @@ import SquareIce.Components.AEChangingCellResidualDirectDefect
 import SquareIce.Components.AEChangingCellResidualDirectDefectScalar
 
 import SquareIce.Components.AEChangingCellResidualDirectDefectClient
+
+import SquareIce.Components.AEChangingCellResidualConstantShear
+
+import SquareIce.Components.AEChangingCellResidualConstantShearClient
+
+import SquareIce.Components.AEChangingCellResidualDirectDefectCutoffComparison
+
+import SquareIce.Components.AEChangingCellResidualDirectDefectCutoffComparisonClient
+
+import SquareIce.Components.AEChangingCellResidualDihedralModel
+
+import SquareIce.Components.AEChangingCellResidualDihedralComparison
+
+import SquareIce.Components.AEChangingCellResidualDihedralClient

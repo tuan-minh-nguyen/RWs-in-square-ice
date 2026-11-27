@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,318 modules and 856 registered audits**, with only
+The current root passes **1,325 modules and 859 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -840,11 +840,16 @@ The checked declaration is
 normalized identity alongside it in `AEChangingCellResidualDirectDefect`.
 The separately conditional `s*d/2` specialization is in
 `AEChangingCellResidualDirectDefectScalar`; its exact supplied phase-averaged
-cell evaluation is not constructed. The remaining next steps are an actual
-changing-cell field instantiation and those mean-cell statistics, still using
-the same $hfinite$, local maps and phase covariance used by the two-cell
-package, not a scale-uniform figure or unrelated iteration. See
-`SMWYV7HTP_INTEGRATION.md` for its verification record and scope.
+cell evaluation is not constructed. Constant-height shear now supplies exact
+native celgaug conversions with nondegenerate clients. Adjacent cutoffs supply
+a literal residual Young bound but discard its mixed term. A separate augmented
+transposition construction proves seed saturation and fixed-phase comparison,
+while leaving the fixed-band fair-phase compatibility `hfair` explicitly open.
+The remaining next steps are that fair compatibility and the actual mean-cell
+statistics, still using the same $hfinite$, local maps and phase covariance
+used by the two-cell package, not a scale-uniform figure or unrelated iteration.
+See `SMWYV7HTP_INTEGRATION.md` and `SMWYWDXRF_INTEGRATION.md` for their
+verification records and scopes.
 
 
 Split omitted increments into stream intervals and error $t_n$:
