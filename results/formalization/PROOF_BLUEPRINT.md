@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,418 modules and 905 registered audits**, with only
+The current root passes **1,424 modules and 908 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -1030,6 +1030,29 @@ Then U4-to-second-moment and exact common-scale omitted-stream identities give
 The scalar obstruction shows this is not yet a small mass/current bound or a
 spectral response limit: the complete band forcing and cell/hEnergy response
 must still be estimated on one carrier.
+
+**Full four-face weak endpoint, band stability and capped brackets.** All
+eight augmented first/second-corrector rows now have non-vacuous mass-uniform
+weak-(1,1) bounds. Finite PiLp 1 union thresholds assemble them into genuine
+vector estimates with full constant 4Σ(rowConstant), and the same vector is
+matched AE to the actual phaseFaceMapLp massive-corrector output. This is not
+strong L1 or discrete Mikhlin.
+
+The actual massive successor's complete old-minimizer forcing controls its
+massive corrector difference, normalized residual and local dual-residual
+increment, with radius, ν and 2λ retained. Signed polarization increment admits
+precise Hilbert CS propagation using complete/old-potential sources and
+old/new sum energies. Native cumulative corollaries preserve hfinite and the
+specified integrability premises. These do not prove smallness of absolute band
+data or glued current/seam/transverse corrections.
+
+The capped-current holding Exp(2) decomposition now computes capped variance,
+unfinished variance and the nonzero capped/unfinished covariance, summing to
+1/4. A current-history kernel has conditional mean zero and exact conditional
+bracket cappedBracket_h ∫F² on the actual partial-trajectory law. At h=log 2,
+normalized east bracket is (15−16log2)/(64log2)>0 and mixed cross bracket
+log2/8−3/64>0. This supplies interpolation data, but not yet a common
+multi-arrival martingale or Whitt/J1 convergence.
 
 **Actual strict flux, polarization and observed moments.** A signed corner
 inside the original normalized four-torus gives exact local flux 59/62. Its

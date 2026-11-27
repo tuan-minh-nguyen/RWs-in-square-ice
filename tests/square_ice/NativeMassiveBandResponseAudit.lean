@@ -1,0 +1,110 @@
+/-
+Copyright (c) 2026 Square Ice formalisation contributors.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import SquareIce
+import SquareIce.InfiniteVolume.NativeMassiveBandResponse
+import SquareIce.InfiniteVolume.NativeMassiveBandResponseClient
+
+set_option autoImplicit false
+
+/-!
+# Complete-root signature and axiom audit for massive band response
+
+Every declaration in the new library and client is checked. The integration
+helper `pair_integrable` is deliberately public so this external audit can
+probe it exactly; there are no private helper declarations and no new local
+instance declarations outside proof bodies. `pp.fullNames` is enabled for the
+axiom section so permitted choice is displayed as `Classical.choice`.
+-/
+
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.MassiveResponse
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.MassiveResponse.Client
+
+#check @localBandForcingSq
+#check @localBandPotentialForcingSq
+#check @localBandPotentialForcingSq_le
+#check @cellBandForcingMoment
+#check @cellBandPotentialForcingMoment
+#check @cellNormalizedResidualDifferenceMoment
+#check @cellDualResidualDifferenceMoment
+#check @pair_integrable
+#check @local_vertexInner_potential_sub_le_bandForcing
+#check @local_normalizedResidual_sub_sq_le_bandForcing
+#check @local_dualResidual_sub_sq_le_bandForcing
+#check @cellDirichletDifferenceIntegral_le_bandForcing
+#check @cellMassivePrimalDifferenceIntegral_le_bandForcing
+#check @cellNormalizedResidualDifferenceMoment_le_bandForcing
+#check @cellDualResidualDifferenceMoment_le_bandForcing
+#check @cellMassivePrimal_add_nu_dualDifference_le_bandForcing
+#check @successorCellDataMap
+#check @successorCellDataMap_toFun
+#check @localPolarizationMoment_successor_sub_eq
+#check @abs_integral_nu_inner_sub_add_le
+#check @abs_localPolarizationMoment_successor_sub_le
+#check @bandForcingIntegral
+#check @bandPotentialForcingIntegral
+#check @normalizedResidualDifferenceIntegral
+#check @dualResidualDifferenceIntegral
+#check @cellMassivePrimalDifferenceIntegral_le_bandForcing_of_integrable
+#check @normalizedResidualDifferenceIntegral_le_bandForcing_of_integrable
+#check @dualResidualDifferenceIntegral_le_bandForcing_of_integrable
+#check @cumulativeAugmentedSuccessor_cellData_eq_old_add_band
+#check @cumulativeAugmentedSuccessor_massivePrimalDifference_le_bandForcing
+#check @cumulativeAugmentedSuccessor_normalizedResidualDifference_le_bandForcing
+#check @cumulativeAugmentedSuccessor_dualResidualDifference_le_bandForcing
+#check @constantCellData
+#check @cornerOldData
+#check @cornerBandData
+#check @cornerOldData_apply
+#check @cornerBandData_apply
+#check @cornerBandForcingMoment_dirac
+#check @cornerBandPotentialForcingMoment_dirac
+#check @cornerBandForcing_pos_and_le_four
+#check @cornerBandPotentialForcingMoment_le
+#check @corner_massive_band_response_client
+
+set_option pp.fullNames true
+
+#print axioms localBandForcingSq
+#print axioms localBandPotentialForcingSq
+#print axioms localBandPotentialForcingSq_le
+#print axioms cellBandForcingMoment
+#print axioms cellBandPotentialForcingMoment
+#print axioms cellNormalizedResidualDifferenceMoment
+#print axioms cellDualResidualDifferenceMoment
+#print axioms pair_integrable
+#print axioms local_vertexInner_potential_sub_le_bandForcing
+#print axioms local_normalizedResidual_sub_sq_le_bandForcing
+#print axioms local_dualResidual_sub_sq_le_bandForcing
+#print axioms cellDirichletDifferenceIntegral_le_bandForcing
+#print axioms cellMassivePrimalDifferenceIntegral_le_bandForcing
+#print axioms cellNormalizedResidualDifferenceMoment_le_bandForcing
+#print axioms cellDualResidualDifferenceMoment_le_bandForcing
+#print axioms cellMassivePrimal_add_nu_dualDifference_le_bandForcing
+#print axioms successorCellDataMap
+#print axioms successorCellDataMap_toFun
+#print axioms localPolarizationMoment_successor_sub_eq
+#print axioms abs_integral_nu_inner_sub_add_le
+#print axioms abs_localPolarizationMoment_successor_sub_le
+#print axioms bandForcingIntegral
+#print axioms bandPotentialForcingIntegral
+#print axioms normalizedResidualDifferenceIntegral
+#print axioms dualResidualDifferenceIntegral
+#print axioms cellMassivePrimalDifferenceIntegral_le_bandForcing_of_integrable
+#print axioms normalizedResidualDifferenceIntegral_le_bandForcing_of_integrable
+#print axioms dualResidualDifferenceIntegral_le_bandForcing_of_integrable
+#print axioms cumulativeAugmentedSuccessor_cellData_eq_old_add_band
+#print axioms cumulativeAugmentedSuccessor_massivePrimalDifference_le_bandForcing
+#print axioms cumulativeAugmentedSuccessor_normalizedResidualDifference_le_bandForcing
+#print axioms cumulativeAugmentedSuccessor_dualResidualDifference_le_bandForcing
+#print axioms constantCellData
+#print axioms cornerOldData
+#print axioms cornerBandData
+#print axioms cornerOldData_apply
+#print axioms cornerBandData_apply
+#print axioms cornerBandForcingMoment_dirac
+#print axioms cornerBandPotentialForcingMoment_dirac
+#print axioms cornerBandForcing_pos_and_le_four
+#print axioms cornerBandPotentialForcingMoment_le
+#print axioms corner_massive_band_response_client

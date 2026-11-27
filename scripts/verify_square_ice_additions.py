@@ -969,6 +969,9 @@ AUDITS = [
     "AESaturatedFairEnergyAssemblyAudit.lean",
     "ChangingScaleActualStrictFluxAudit.lean",
     "ObservedFiniteSegmentMomentsAudit.lean",
+    "FullVectorWeakOneOneAudit.lean",
+    "NativeMassiveBandResponseAudit.lean",
+    "ObservedFiniteSegmentCappedLagAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

@@ -1,0 +1,275 @@
+/-
+Full-root external audit for the capped residual-holding and unfinished-lag
+package.  The defining modules audit every private helper and the module-local
+instance with full names enabled.  Every public declaration is checked here.
+-/
+import SquareIce
+import SquareIce.Probability.ObservedFiniteSegmentCappedLagClient
+
+set_option pp.fullNames true
+set_option pp.universes true
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHolding
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHolding
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.unfinishedLag
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.unfinishedLag
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHoldingMean
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHoldingMean
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.unfinishedLagMean
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.unfinishedLagMean
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHoldingInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHoldingInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.unfinishedLagInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.unfinishedLagInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHoldingBracket
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHoldingBracket
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.unfinishedLagBracket
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.unfinishedLagBracket
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedUnfinishedCrossBracket
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedUnfinishedCrossBracket
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_cappedHolding
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_cappedHolding
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_unfinishedLag
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_unfinishedLag
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_cappedHoldingInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_cappedHoldingInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_unfinishedLagInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_unfinishedLagInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHolding_add_unfinishedLag
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHolding_add_unfinishedLag
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHolding_eq_sub_unfinishedLag
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHolding_eq_sub_unfinishedLag
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.rateTwoCenteredResidual_eq_capped_add_unfinished
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.rateTwoCenteredResidual_eq_capped_add_unfinished
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_unfinishedLag
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_unfinishedLag
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_cappedHolding
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_cappedHolding
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_cappedHoldingInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_cappedHoldingInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_unfinishedLagInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_unfinishedLagInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_unfinishedLag_pow_succ
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_unfinishedLag_pow_succ
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_unfinishedLag
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_unfinishedLag
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_unfinishedLag_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_unfinishedLag_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_id_mul_unfinishedLag
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_id_mul_unfinishedLag
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedHolding
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedHolding
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedHolding_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedHolding_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedHolding_mul_unfinishedLag
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedHolding_mul_unfinishedLag
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedHoldingInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedHoldingInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_unfinishedLagInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_unfinishedLagInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedHoldingInnovation_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedHoldingInnovation_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_unfinishedLagInnovation_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_unfinishedLagInnovation_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedInnovation_mul_unfinishedInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_cappedInnovation_mul_unfinishedInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.capped_unfinished_bracket_add_cross
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.capped_unfinished_bracket_add_cross
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHoldingBracket_nonneg
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.cappedHoldingBracket_nonneg
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.unfinishedLagBracket_nonneg
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.unfinishedLagBracket_nonneg
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.segmentZero
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.segmentZero
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCappedCurrentOccupation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCappedCurrentOccupation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCappedCurrentInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCappedCurrentInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedUnfinishedCurrentInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedUnfinishedCurrentInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_observedCappedCurrentOccupation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_observedCappedCurrentOccupation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_observedCappedCurrentInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_observedCappedCurrentInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_observedUnfinishedCurrentInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.measurable_observedUnfinishedCurrentInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCappedCurrentOccupation_eq_innovation_add
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCappedCurrentOccupation_eq_innovation_add
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCompensatedSum_zero_eq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCompensatedSum_zero_eq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCompensatedSum_zero_eq_capped_add_unfinished
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCompensatedSum_zero_eq_capped_add_unfinished
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedRealTimeFuture_zero_walkState
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedRealTimeFuture_zero_walkState
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_observedCappedCurrentInnovation_prod
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_observedCappedCurrentInnovation_prod
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_observedUnfinishedCurrentInnovation_prod
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_observedUnfinishedCurrentInnovation_prod
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation_prod
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation_prod
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation_sq_prod
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation_sq_prod
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_observedCappedCurrentInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.memLp_observedCappedCurrentInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCappedSecondMomentCap
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.observedCappedSecondMomentCap
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_currentSq_le
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_currentSq_le
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation_sq_le
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation_sq_le
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation_norm_le
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integral_observedCappedCurrentInnovation_norm_le
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integrable_observedCappedCurrentInnovation_sq_compProd
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integrable_observedCappedCurrentInnovation_sq_compProd
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integrable_observedCappedCurrentInnovation_compProd
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integrable_observedCappedCurrentInnovation_compProd
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integrable_observedCappedCurrentInnovation_realTimeFuture
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integrable_observedCappedCurrentInnovation_realTimeFuture
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integrable_observedCappedCurrentInnovation_sq_realTimeFuture
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.integrable_observedCappedCurrentInnovation_sq_realTimeFuture
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.condExp_observedCappedCurrentInnovation_succ
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.condExp_observedCappedCurrentInnovation_succ
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.condExp_observedCappedCurrentInnovation_sq_succ
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.condExp_observedCappedCurrentInnovation_sq_succ
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastEvent
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastEvent
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastObservable
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastObservable
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastObservable_apply
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastObservable_apply
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastObservable_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastObservable_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastObservable_bound
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastObservable_bound
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.concretePrefix
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.concretePrefix
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastObservable_observedPrefix
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentEastObservable_observedPrefix
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentPrefixSpatialMeasure_eq_dirac
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.currentPrefixSpatialMeasure_eq_dirac
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedCurrentObservable
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedCurrentObservable
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedCurrentObservable_bound
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedCurrentObservable_bound
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedCurrentObservable_sq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedCurrentObservable_sq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.exp_neg_two_log_two
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.exp_neg_two_log_two
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.cappedHoldingMean_log_two
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.cappedHoldingMean_log_two
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.cappedHoldingBracket_log_two
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.cappedHoldingBracket_log_two
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.unfinishedLagBracket_log_two
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.unfinishedLagBracket_log_two
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.cappedUnfinishedCrossBracket_log_two
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.cappedUnfinishedCrossBracket_log_two
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.cappedUnfinishedCrossBracket_log_two_pos
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.cappedUnfinishedCrossBracket_log_two_pos
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedLogTwoBracket
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedLogTwoBracket
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedLogTwoBracket_eq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedLogTwoBracket_eq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedLogTwoBracket_pos
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.normalizedLogTwoBracket_pos
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.diagonal_normalized_current_bracket
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.diagonal_normalized_current_bracket
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.diagonal_east_normalized_current_bracket_pos
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.diagonal_east_normalized_current_bracket_pos
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.diagonal_normalized_current_firstMoment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.diagonal_normalized_current_firstMoment
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.diagonal_normalized_current_condExp_bracket
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.diagonal_normalized_current_condExp_bracket
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.diagonal_normalized_current_condExp_mean
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.CappedLag.Client.diagonal_normalized_current_condExp_mean
+

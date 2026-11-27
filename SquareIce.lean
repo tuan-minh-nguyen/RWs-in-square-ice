@@ -1606,3 +1606,7 @@ import SquareIce.InfiniteVolume.NewB1A1WeakOneTransferenceClient
 import SquareIce.Components.AESaturatedFairEnergyAssemblyClient
 import SquareIce.Components.ChangingScaleActualStrictFluxClient
 import SquareIce.Probability.ObservedFiniteSegmentMomentsClient
+
+import SquareIce.InfiniteVolume.FullVectorWeakOneOneClient
+import SquareIce.InfiniteVolume.NativeMassiveBandResponseClient
+import SquareIce.Probability.ObservedFiniteSegmentCappedLagClient

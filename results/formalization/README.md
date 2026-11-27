@@ -159,25 +159,26 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,418 Lean files** and all
-**905 registered audits**, with **23,182 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,424 Lean files** and all
+**908 registered audits**, with **23,345 permitted axiom groups** and **348
 axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
 `Quot.sound` occur in audited declarations. See
-`BUILD_1418_dependency_aware.log` and `verification/run-1418.log`; build plus
-audit took 1227 seconds with identical frozen input
+`BUILD_1424_dependency_aware.log` and `verification/run-1424.log`; build plus
+audit took 1218 seconds with identical frozen input
 snapshots. This is incremental and cache-assisted, not a from-empty rebuild.
-The proof boundaries are in
-[SMWZFLIB6_ASSEMBLY_INTEGRATION.md](SMWZFLIB6_ASSEMBLY_INTEGRATION.md).
+The proof boundaries and next work order are
+[SMWZH0EHE_INTEGRATION.md](SMWZH0EHE_INTEGRATION.md) and
+[PIVOTAL_GATES.md](PIVOTAL_GATES.md).
 
-The strict-flux package proves an actual normalized four-torus response
-q₀≤3965/3968, qnew=1, nonzero current mismatch and positive equator on
-unequal cutoffs/cell sizes. The massive-primal package gives the exact signed
-polarization and complete current/seam/transverse identities with a precise
-Cauchy bound. Observed finite histories now have exact compensated first and
-conditional second moments on the actual correlated spatial law. These are
-finite-model/structural advances, not changing-scale contraction, full physical
-response, tightness, E1, QIP or thm:main. Ten reviewed proposition-valued
-letI warnings are explicitly recorded in the gate metadata.
+The full four-face weak-(1,1) endpoint now includes all eight augmented rows
+and AE actual-corrector/output identification. Massive successor-band response
+has exact corrector/residual/polarization stability under the complete
+old-minimizer forcing. The capped-holding halfway decomposition retains its
+unfinished and mixed terms and proves exact conditional brackets on the actual
+prefix-dependent spatial law. These mechanisms feed, but do not close, coherent
+plane-model realization, changing-cell small-mass response and normalized
+continuous-process FCLT. No full-vector strong-L1, changing-cell response,
+multi-arrival tightness, QIP or thm:main is asserted.
 
 
 Four further reviewed packages supply the exact four-state zero-winding
