@@ -950,6 +950,10 @@ AUDITS = [
     "NativeAugmentedBoundedTiledTrialU4Audit.lean",
     "CanonicalFiniteUnionJointLawAudit.lean",
     "RawCumulativeMeanCellCorrectionAudit.lean",
+    "CanonicalCountableUnionJointLawAudit.lean",
+    "RawCumulativeMeanCellDihedralAudit.lean",
+    "NativeSuccessorBandCoercivityAudit.lean",
+    "NativeAugmentedBoundedDirectDualBudgetAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

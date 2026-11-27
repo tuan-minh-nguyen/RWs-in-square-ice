@@ -159,27 +159,25 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,380 Lean files** and all
-**886 registered audits**, with **22,732 permitted axiom groups** and **348
+The latest **completed global pipeline** checked **1,388 Lean files** and all
+**890 registered audits**, with **22,828 permitted axiom groups** and **348
 axiom-free declarations in the run**. Declarations use only `propext`,
-`Classical.choice` and `Quot.sound`. See `BUILD_1380_dependency_aware.log` and
-`verification/run-1380.log`; build plus audit took 1110
+`Classical.choice` and `Quot.sound`. See `BUILD_1388_dependency_aware.log` and
+`verification/run-1388.log`; build plus audit took 1158
 seconds with identical frozen before/after input snapshots. This registry is
 incremental and dependency-aware, not a from-empty rebuild. Current proof
-scopes are in [SMWZ9QLA3_INTEGRATION.md](SMWZ9QLA3_INTEGRATION.md).
+scopes are in [SMWZBYIP3_INTEGRATION.md](SMWZBYIP3_INTEGRATION.md).
 
-There is now a literal tiled zero-boundary potential on every bounded
-phase-augmented field and its finite-cutoff L4/hU4 estimate on the genuine
-product carrier, using the original solver and phase/offset
-stationarity. The new bounded-response package discharges mixed-gradient
-integrability and proves exact successor polarization, while the raw/normalized
-mean-cell package establishes positive pure-flux responses and exact
-inverse-flux, pressure and potential corrections under finite-cutoff
-Young-duality. Canonical finite blocks of disjoint clock unions have mutual
-independence and exact extended-Poisson product laws, not merely singleton
-marginals. Infinite-cutoff stationarization, physical response, matrix
-contraction, all-Borel PPP and arbitrary multi-interval increments remain
-outside these results; `qip` and `thm:main` remain unproved.
+Countable disjoint interval unions now have mutual independence and exact
+finite joint laws of literal union marginals, with a summable-length void
+probability and a genuine dyadic/shifted client. Bounded raw and normalized
+cumulative mean-cell matrices have reversal cancellation and genuine fourfold
+scalar blocks under reflection/transposition invariance, not inferred equal or
+small coefficients. Successor skew-band coercivity gives the actual minimizer
+gradient and residual estimates, and the direct dual budget couples the direct
+hU4 field to the native common-mass and omitted-stream bounds. These are
+finite-cutoff/bounded results. The full massive hEnergy/current comparison,
+changing-cutoff defect decay, physical response and QIP are still open.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

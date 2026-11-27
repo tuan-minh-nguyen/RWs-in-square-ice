@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,380 modules and 886 registered audits**, with only
+The current root passes **1,388 modules and 890 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -1005,6 +1005,31 @@ product interval-ring independence to arbitrary finite blocks of disjoint
 unions with exact extended-Poisson rates, including reversed/empty intervals.
 This is still short of arbitrary Borel Poisson-process characterization,
 actual selection from optional prefixes and independence increments globally.
+
+**Countably disjoint clocks, mean-cell blocks and band coercivity.** The
+canonical clock now extends mutual independence from finite interval rings to
+arbitrary disjoint interval families and countable unions, with exact finite
+product joint laws and a correct summable-rate void probability. The dyadic
+proof is exact, not schematic: lengths sum to one, shift by three gives a
+disjoint independent union, and void probability is exp(-2). One-copy/countable-
+union Poisson convolution and arbitrary-Borel process characterization are not
+claimed.
+
+On raw and normalized mean-cell matrices, reversal kills pq/qp blocks, while
+reflection/transposition scalarizes the genuine fourfold average. The remaining
+locals b, a and inverse flux have exact algebraic corrections but no numeric or
+spectral identification. To compare scales, use the exact band forcing rather
+than scalar positivity alone. In particular, self-testing the subtracted
+minimizer now yields ν*energy_difference = ⟨R_Y,KbF₀⟩−⟨F_Y,KbR₀⟩. Weighted
+Young bounds its transition by |KbF₀|²+ν⁻²|KbR₀|². This is the explicit coercive
+energy term whose statistical tail must be controlled. Zero forcing forces
+identical minimizers; smallness of the forcing is not asserted. The normalized
+residual has extra ν⁻¹(KbF₀), with factor two.
+Then U4-to-second-moment and exact common-scale omitted-stream identities give
+4λu2≤16*Cν and their dual term bounds in native style, preserving ν and 2λ.
+The scalar obstruction shows this is not yet a small mass/current bound or a
+spectral response limit: the complete band forcing and cell/hEnergy response
+must still be estimated on one carrier.
 
 Split omitted increments into stream intervals and error $t_n$:
 $$d(h-g)=d\bar h_{>R}+dt_n.$$
