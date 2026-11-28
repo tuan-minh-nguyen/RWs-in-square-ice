@@ -19,11 +19,9 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The last completed root passed **1,482 modules and 933 registered audits**,
+The current completed root passed **1,486 modules and 935 registered audits**,
 with only `propext`, `Classical.choice` and `Quot.sound` in audited declarations.
-The pending consolidated candidate has 1,486 sources and 935 audit files; its
-full registry is not yet reported complete. These checks certify local proof
-fragments, not the paper. Finite orbit clients, weak-
+These checks certify local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
 construct the intended full-plane Gibbs law or discharge the QIP. The four
 bounded `smwzp5srs` packages add a physical observed càdlàg candidate,

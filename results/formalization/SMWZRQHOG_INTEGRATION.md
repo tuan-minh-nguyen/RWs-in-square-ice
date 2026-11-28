@@ -1,4 +1,4 @@
-# `smwzrqhog` candidate integration: band Khintchine rate and reversible zero-mode window
+# Final `smwzrqhog` registry-verified integration: band rate and reversible projection
 
 ## Scope
 
@@ -93,24 +93,30 @@ source/client elaboration, and full-root declarations and axiom checks. Only
 custom axiom, `native_decide`, `unsafe`, `opaque`, declaration-level
 constant/proof-wanted statement, or bare `choice` is used.
 
-The pending consolidated snapshot has 1,486 local Lean sources and 935
-registered audit files, with 62 new full-`@` signature/axiom reports from the
-two packages. Its exact frozen-input digest is
-`77ab860f50b14a65aef46e7a01fc0686189bd9b4546f5b8d96a43c81db7a7d91`.
-The source build has passed. The complete serial registry is still running
-and is **not described here as complete**. The last completed full-root gate
-before the two packages checked 1,482 sources and 933 audits, with 24,313
-permitted-axiom groups and 357 axiom-free reports. Do not use module counts
-as evidence of the paper's remaining statistical premises.
+The consolidated complete registry checked **1,486 local Lean sources and 935
+registered audits**, with **24,375 permitted-axiom groups** and **357
+axiom-free declaration reports**. The two packages contributed all 62 of those
+permitted-axiom groups and no axiom-free declarations. There were zero Lean
+warnings in the aggregate build or the full registry, and no banned construct
+in the comment/string-stripped scan of all 1,486 sources.
 
-The original m5 reproduction also included its own full registry covering 1,486
-sources and 934 existing-root audits. This is a candidate-registry replay, not
-a substitute for the coordinator's complete consolidated metadata. The signed
-candidate input is in `.scratch/integrate-smwzrqhog-final/` during validation.
-`BUILD_1486_dependency_aware.log` records the completed build. The registry is
-being written to `verification/run-1486.log`; an earlier interrupted version is
-preserved separately. No complete `final-1486-gate.json`, final source-scan
-publication record, or consolidated publication hash is asserted to exist yet.
+The exact frozen-input digest is
+`77ab860f50b14a65aef46e7a01fc0686189bd9b4546f5b8d96a43c81db7a7d91`,
+unchanged during the gate. Build plus registry took **2,327 seconds**, with a
+single audit worker on the small VM. All 1,486 canonical library modules were
+reused from hash-verified compilation caches rather than compiled from empty.
+The final registry's completion sentinel is
+`Verified 935 audits and scanned 1486 local Lean source files.`
+
+`BUILD_1486_dependency_aware.log` records the incremental and cache-assisted
+build, `verification/run-1486.log` is the completed registry,
+`verification/final-1486-gate.json` has the exact timing/counts,
+`verification/source-1486-scan.txt` records the complete forbidden-construct
+scan, and `SMWZRQHOG_INTEGRATION.sha256` freezes these selected sources and
+scrutiny records. The earlier progress record is retained as historical
+progress metadata, not confusion about the final registry result. Earlier
+interrupted registry logs remain outside the finalized provenance manifest.
+
 
 
 ## Handoff boundary

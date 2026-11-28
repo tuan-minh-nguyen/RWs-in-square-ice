@@ -1,10 +1,9 @@
 # Square-ice formalization
 
-**Publication status:** this is a progress checkpoint on `main`. The newly added
-band-rate and reversible-zero-mode packages have
-independent source/client and declaration axiom replays, but the consolidated
-1,486-source / 935-audit registry is still being checked. The last completed
-full-root registry before these two packages is **1,482 sources / 933 audits**.
+**Publication status:** the consolidated 1,486-source / 935-audit registry is
+complete. This adds verified finite and conditional mechanisms on `main`; it
+does not prove a pivotal gate or the paper's main theorem. The earlier progress
+record is retained as a historical checkpoint.
 
 Latest supplied source: `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
 (the older `main.tex` is retained for comparison).
@@ -166,12 +165,12 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The last **completed global pipeline** checked **1,482 Lean files** and all
-**933 registered audits**, with **24,313 permitted axiom groups** and **357
+The latest **completed global pipeline** checked **1,486 Lean files** and all
+**935 registered audits**, with **24,375 permitted axiom groups** and **357
 axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
 `Quot.sound` occur in audited declarations. See
-`BUILD_1482_dependency_aware.log` and `verification/run-1482.log`; build plus
-audit took 2135 seconds with identical frozen input
+`BUILD_1486_dependency_aware.log` and `verification/run-1486.log`; build plus
+audit took 2327 seconds with identical frozen input
 snapshots. This is incremental and cache-assisted, not a from-empty rebuild.
 The proof boundary and next work order are
 [SMWZRQHOG_INTEGRATION.md](SMWZRQHOG_INTEGRATION.md),
@@ -187,7 +186,7 @@ conditioning separation; and a native non-stopping-time counterexample. These
 close none of the pivotal gates. In particular the physical response estimates
 still require covariance and dual-skew inputs, and the observed bracket bridge
 is not a corrected-process FCLT. M8's band-rate and m5's projected reversible-zero-mode package are included
-on `main` pending the consolidated registry; neither claims
+on `main` with their completed registry; neither claims
 completion of the small-mass response.
 
 The physical next-choice observable now gives one restriction-stable coefficient

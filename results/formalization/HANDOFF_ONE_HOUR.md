@@ -4,17 +4,15 @@
 
 Repository: https://github.com/tuan-minh-nguyen/RWs-in-square-ice.git
 Branch: `main`.
-Start from the GitHub branch **`main`**, at its exact tip communicated at the
-end of this handoff. This is an explicitly marked progress checkpoint, not the
-final full-registry release. Check `git rev-parse HEAD` first.
+Start from the GitHub branch **`main`**, at its exact registry-verified tip
+communicated at the end of this handoff. Check `git rev-parse HEAD` first.
 
-The last completed full-root registry before the two newest packages reports
-**1,482 local Lean sources and 933 registered audits**. The new consolidated
-root has 1,486 sources and 935 registered audits in its current candidate
-snapshot, and its complete registry is also being run. All 62 new declarations
-were independently replayed with only permitted axioms. Do not relabel the
-whole consolidated registry as completed yet. That verification concerns
-fragments, not the square-ice paper.
+The consolidated full-root verification now reports **1,486 local Lean sources
+and 935 registered audits**, with 62 new full-`@` declaration/axiom reports from
+the two newest packages. Its build plus registry took 2327 seconds and reused
+verified local compilation caches. This verifies fragments, not the square-ice
+paper. The nonzero-tilt bridge and conditional reductions are not silently
+promoted to a small-mass response.
 There are no remaining latent agents to restart and no new campaign to use as
 a substitute for doing the mathematics.
 
@@ -135,8 +133,9 @@ Suggested order of attack (adjust after inspecting actual statements):
 
 ## Integration and report
 
-Place only new focused modules and their audits in a clearly named branch or
-workspace; do not overwrite or revert historical diagnostics or the unrelated
+Place only new focused modules and their audits in a clearly named workspace;
+do not create an extra branch unless explicitly requested. Work on `main` where
+authorized, and do not overwrite or revert historical diagnostics or the unrelated
 modified `results/formalization/verification/IntegratedAudit.log`. Do not
 rewrite the theorem statements to make it easier. Use canonical
 `SquareIce.*` imports in library/client files and keep `import SquareIce`

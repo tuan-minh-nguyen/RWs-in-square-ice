@@ -9,14 +9,14 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The last completed global gate checked **1,482 local modules** and **933
-registered audits**, reporting **24,313 permitted axiom groups** and **357
+The latest completed global gate checked **1,486 local modules** and **935
+registered audits**, reporting **24,375 permitted axiom groups** and **357
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1482_dependency_aware.log` and `verification/run-1482.log`. Build plus
-audit took 2135 seconds. The two newest packages below add four local modules
-and 62 independently replayed full-`@` declaration reports, but their
-consolidated registry is still being checked. The build was incremental
+`BUILD_1486_dependency_aware.log` and `verification/run-1486.log`. Build plus
+audit took 2327 seconds. The two newest packages below add four local modules
+and 62 independently replayed full-`@` declaration reports. Serial auditing
+was used on the small VM and reused the verified local compilation cache.
 and dependency-aware, not a from-empty rebuild. Proof checks do not establish
 source fidelity of retained statistical premises.
 
