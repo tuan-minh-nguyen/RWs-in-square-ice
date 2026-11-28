@@ -119,7 +119,11 @@ absolute-datum estimate needed because increment-only budgets can vanish.
 `NativeAbsoluteBandResponseRate` expands the old datum into every literal
 normalized level/new pair and turns its quadratic mixed budget into weighted
 complete-source, $B_F$, normalized-residual, local $F-R$ and massive-primal
-summability. The nonperiodic Green/covariance identity and
+summability. `NonperiodicGreenLowerWindow` adds a geometrical lower bound for
+the diagonal heat/Green coefficient, but physical response estimates retain
+nonnegative intended-source covariance, $a\ge1$, and the dual-skew control at
+the reversible minimizer. No replacement of that open dual-skew estimate is
+claimed. The nonperiodic Green/covariance identity and
 `massiveWalkKernel_le_four_mul_log_window` moreover give explicit finite-range
 upper response windows with the physical $2\lambda$ scaling. Neither replaces
 the missing mixed-scale statistics, omitted tails, lower response or

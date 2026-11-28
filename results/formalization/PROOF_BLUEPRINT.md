@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,470 modules and 927 registered audits**, with only
+The current root passes **1,482 modules and 933 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -25,7 +25,12 @@ bounded `smwzp5srs` packages add a physical observed càdlàg candidate,
 unequal-scale band budgets with weighted residuals, finite-range upper response
 windows and exact larger-transverse width-two enumeration; they do not remove
 the central realization, lower-response or normalized-convergence inputs. See
-[SMWZP5SRS_INTEGRATION.md](SMWZP5SRS_INTEGRATION.md).
+[SMWZP5SRS_INTEGRATION.md](SMWZP5SRS_INTEGRATION.md). The next six independently
+replayed packages add the lower diagonal Green estimate, exact physical
+bracket-variation/mixed-lag identities and exact finite two-sided probabilities,
+growth and stopping obstructions. They leave the common intended realization,
+dual-skew lower response and normalized process convergence open; see
+[SMWZRQHOG_FIRST_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATION.md).
 
 ### 1. The complete dependency chain
 

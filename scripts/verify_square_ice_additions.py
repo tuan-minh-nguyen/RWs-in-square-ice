@@ -991,6 +991,12 @@ AUDITS = [
     "ObservedPhysicalCadlagAudit.lean",
     "NonperiodicResponseAudit.lean",
     "NativeBalancedWidthTwoAudit.lean",
+    "NativeBalancedWidthTwoProbabilityAudit.lean",
+    "NativeBalancedWidthTwoGrowthAudit.lean",
+    "NativeCommonPlaneRealizationObstructionAudit.lean",
+    "ObservedArrivalCountStoppingObstructionAudit.lean",
+    "NonperiodicGreenLowerWindowAudit.lean",
+    "ObservedPhysicalBracketVariationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

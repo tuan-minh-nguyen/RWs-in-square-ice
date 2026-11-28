@@ -159,16 +159,27 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,470 Lean files** and all
-**927 registered audits**, with **24,202 permitted axiom groups** and **355
+The latest **completed global pipeline** checked **1,482 Lean files** and all
+**933 registered audits**, with **24,313 permitted axiom groups** and **357
 axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
 `Quot.sound` occur in audited declarations. See
-`BUILD_1470_dependency_aware.log` and `verification/run-1470.log`; build plus
-audit took 1147 seconds with identical frozen input
+`BUILD_1482_dependency_aware.log` and `verification/run-1482.log`; build plus
+audit took 2135 seconds with identical frozen input
 snapshots. This is incremental and cache-assisted, not a from-empty rebuild.
 The proof boundary and next work order are
+[SMWZRQHOG_FIRST_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATION.md),
 [SMWZP5SRS_INTEGRATION.md](SMWZP5SRS_INTEGRATION.md) and
 [PIVOTAL_GATES.md](PIVOTAL_GATES.md).
+
+The first six follow-up packages added an unconditional diagonal Green lower
+window and conditional reversible/physical response reductions; exact bracket
+variation, unfinished holding and mixed-square identities; two-sided finite
+width-two balanced probability and growth-radius estimates; a finite-volume
+conditioning separation; and a native non-stopping-time counterexample. These
+close none of the pivotal gates. In particular the physical response estimates
+still require covariance and dual-skew inputs, and the observed bracket bridge
+is not a corrected-process FCLT. M8's further accepted band rate remains a separate
+integration package.
 
 The physical next-choice observable now gives one restriction-stable coefficient
 family, its actual finite martingales, and an almost-everywhere càdlàg observed

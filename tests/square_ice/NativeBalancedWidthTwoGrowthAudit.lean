@@ -1,0 +1,37 @@
+import SquareIce
+import SquareIce.TorusLimit.NativeBalancedWidthTwoGrowthClient
+
+/-!
+Full-root exact-signature and individual permitted-axiom audit.
+The library and client do not import the root umbrella; only this audit does.
+-/
+
+#check @SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_widthTwo_real
+#print axioms SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_widthTwo_real
+
+#check @SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_div_three_pow
+#print axioms SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_div_three_pow
+
+#check @SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_growth_bounds
+#print axioms SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.card_all_growth_bounds
+
+#check @SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.nonempty_rectIceEnvironment
+#print axioms SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.nonempty_rectIceEnvironment
+
+#check @SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.tendsto_card_all_div_three_pow
+#print axioms SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.tendsto_card_all_div_three_pow
+
+#check @SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.tendsto_card_all_root
+#print axioms SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.tendsto_card_all_root
+
+#check @SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.card_all_two_eight
+#print axioms SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.card_all_two_eight
+
+#check @SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.normalized_card_two_eight
+#print axioms SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.normalized_card_two_eight
+
+#check @SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.growth_bounds_two_eight
+#print axioms SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.growth_bounds_two_eight
+
+#check @SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.nonempty_two_eight
+#print axioms SquareIce.TorusLimit.NativeBalancedWidthTwoGrowth.Client.nonempty_two_eight

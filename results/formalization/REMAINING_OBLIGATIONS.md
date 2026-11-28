@@ -9,17 +9,23 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,470 local modules** and **927
-registered audits**, reporting **24,202 permitted axiom groups** and **355
+The latest completed global gate checked **1,482 local modules** and **933
+registered audits**, reporting **24,313 permitted axiom groups** and **357
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1470_dependency_aware.log` and `verification/run-1470.log`. Build plus
-audit took 1147 seconds. The build was incremental
+`BUILD_1482_dependency_aware.log` and `verification/run-1482.log`. Build plus
+audit took 2135 seconds. The build was incremental
 and dependency-aware, not a from-empty rebuild. Proof checks do not establish
 source fidelity of retained statistical premises.
 
 Latest proof/scope records:
 
+- `SMWZRQHOG_FIRST_INTEGRATION.md`: unconditional diagonal Green lower window;
+  conditional reversible/physical response reductions retaining covariance and
+  dual-skew gaps; exact observed bracket-BV/mixed-lag identities; exact
+  width-two probabilities and growth; volume-changing conditioning separation;
+  and non-stoppingness of the literal arrival count. None of these closes the
+  common plane realization, lower-response or normalized-process convergence.
 - `SMWZP5SRS_INTEGRATION.md`: the genuine physical next-choice observable and
   almost-everywhere càdlàg observed-arrival assembly; explicit unequal-scale
   band joint budgets and weighted residuals under retained statistics;
