@@ -57,27 +57,27 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,591 local Lean modules and 1001 registered audits**;
+- **1,598 local Lean modules and 1008 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **25,924 permitted axiom groups** and **373
+  declarations, including **26,007 permitted axiom groups** and **373
   axiom-free reports**.
 
-The root build is `BUILD_1591_dependency_aware.log`, and the complete audit log
-is `verification/run-1591.log`, both under `results/formalization/`. These are
-cache-assisted full checks, taking 2,342 seconds, not from-empty rebuilds.
+The root build is `BUILD_1598_dependency_aware.log`, and the complete audit log
+is `verification/run-1598.log`, both under `results/formalization/`. These are
+cache-assisted full checks, taking 2,540 seconds, not from-empty rebuilds.
 Passing them does not prove the intended plane model or any theorem retained
 as a hypothesis. The exact source digest and machine counts are recorded in
-[`verification/final-1591-gate.json`](results/formalization/verification/final-1591-gate.json).
+[`verification/final-1598-gate.json`](results/formalization/verification/final-1598-gate.json).
 
-The latest additions prove the actual base corrector and omitted-stream
-residual decompositions with the omitted-dual estimate, conditional dyadic
-normalization convergence, a native changing-cutoff shear, terminal current
-integrability and random-count occupation tails. They also construct restricted
-native-flip invariance and an AE-completed projected real covariation. The
-matching of the residual used by the common-scale client, its statistical data,
-regular bracket paths and changing-cell assembly remain explicit inputs.
+The latest additions prove a fixed-mass response comparison with exact trial
+skew and residual errors, fair omitted-tail and fixed-trial convergence, an
+exact two-cutoff massive-primal comparison, and a literal completed regular
+covariation under reconstruction. A projected-to-literal bracket bridge retains
+its three projected scalar limits and literal/projected defect. The two
+obstructions are explicit: persistent occupation defeats bounded-density qcur
+shortcuts, and global reversal cannot cancel the mixed shear coefficient.
 Full scopes are recorded in
-[`SMX0OQWBB_INTEGRATION.md`](results/formalization/SMX0OQWBB_INTEGRATION.md).
+[`SMX0S4RGD_INTEGRATION.md`](results/formalization/SMX0S4RGD_INTEGRATION.md).
 The conditional common-limit's three sourced mathematical premises and their
 scope are separately recorded in
 [`SMX0EMYPP_INTEGRATION.md`](results/formalization/SMX0EMYPP_INTEGRATION.md).

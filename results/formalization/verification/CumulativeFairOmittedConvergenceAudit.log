@@ -1,0 +1,2702 @@
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.fairConvergenceFactOneLeFour : Fact
+  (@LE.le.{0} ENNReal ENNReal.instLE (@OfNat.ofNat.{0} ENNReal (nat_lit 1) (@One.toOfNat1.{0} ENNReal ENNReal.instOne))
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        ⋯)))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.fairConvergenceFactOneLeFour' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.integral_norm_average_pow_le.{u_1} : ∀ {α : Type u_1}
+  [inst : MeasurableSpace.{u_1} α] (μ : @MeasureTheory.Measure.{u_1} α inst)
+  [@MeasureTheory.IsProbabilityMeasure.{u_1} α inst μ] (f : α → Complex) {n : Nat},
+  @Even.{0} Nat instAddNat n →
+    @MeasureTheory.Integrable.{0, u_1} Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Complex
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Complex
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))))
+        α inst f μ →
+      @MeasureTheory.Integrable.{0, u_1} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@SeminormedAddGroup.toContinuousENorm.{0} Real
+            (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+          α inst
+          (fun x =>
+            @HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@Norm.norm.{0} Complex Complex.instNorm (f x)) n)
+          μ →
+        @LE.le.{0} Real Real.instLE
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@Norm.norm.{0} Complex Complex.instNorm
+              (@MeasureTheory.integral.{u_1, 0} α Complex Complex.instNormedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+                  instInnerProductSpaceRealComplex)
+                inst μ fun x => f x))
+            n)
+          (@MeasureTheory.integral.{u_1, 0} α Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            inst μ fun x =>
+            @HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@Norm.norm.{0} Complex Complex.instNorm (f x)) n)
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.integral_norm_average_pow_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.phaseAverage_norm_sq_le : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (v :
+    ↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        Complex.instNormedAddCommGroup
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            ⋯))
+        D.π))
+  (V :
+    ↥(@MeasureTheory.Lp.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        Complex.instNormedAddCommGroup
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            ⋯))
+        (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  @Filter.Eventually.{0} SquareIce.Environment
+      (fun ω =>
+        @Eq.{1} Complex
+          (@MeasureTheory.AEEqFun.cast.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+            (@UniformSpace.toTopologicalSpace.{0} Complex
+              (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+            (@Subtype.val.{1}
+              (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                D.π)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                    D.π)
+                  (@AddSubgroup.{0}
+                    (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                      D.π)
+                    (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                      (@AddCommGroup.toAddGroup.{0} Complex
+                        (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                      ⋯))
+                  (@SetLike.instMembership.{0, 0}
+                    (@AddSubgroup.{0}
+                      (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        D.π)
+                      (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (@AddCommGroup.toAddGroup.{0} Complex
+                          (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                        ⋯))
+                    (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                      D.π)
+                    (@AddSubgroup.instSetLike.{0}
+                      (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        D.π)
+                      (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (@AddCommGroup.toAddGroup.{0} Complex
+                          (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                        ⋯)))
+                  (@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        ⋯))
+                    D.π)
+                  x)
+              v)
+            ω)
+          (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Complex
+            Complex.instNormedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+              instInnerProductSpaceRealComplex)
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+            SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw fun σ =>
+            @MeasureTheory.AEEqFun.cast.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+              (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+              (@UniformSpace.toTopologicalSpace.{0} Complex
+                (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+              (@Subtype.val.{1}
+                (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                (fun x =>
+                  @Membership.mem.{0, 0}
+                    (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                      (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                    (@AddSubgroup.{0}
+                      (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                      (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (@AddCommGroup.toAddGroup.{0} Complex
+                          (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                        ⋯))
+                    (@SetLike.instMembership.{0, 0}
+                      (@AddSubgroup.{0}
+                        (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                        (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (@AddCommGroup.toAddGroup.{0} Complex
+                            (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                          ⋯))
+                      (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                      (@AddSubgroup.instSetLike.{0}
+                        (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                        (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (@AddCommGroup.toAddGroup.{0} Complex
+                            (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                          ⋯)))
+                    (@MeasureTheory.Lp.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                      Complex.instNormedAddCommGroup
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          ⋯))
+                      (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                    x)
+                V)
+              (@Prod.mk.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase ω σ)))
+      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        ⋯ D.π) →
+    @LE.le.{0} Real Real.instLE
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Norm.norm.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            D.π Complex.instNormedAddCommGroup)
+          v)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Norm.norm.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+              Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+          (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            (SquareIce.InfiniteVolume.PhaseAugmented.law D) Complex.instNormedAddCommGroup)
+          V)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.phaseAverage_norm_sq_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.phaseAverage_norm_pow_four_le : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel}
+  (v :
+    ↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        Complex.instNormedAddCommGroup
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            ⋯))
+        D.π))
+  (V :
+    ↥(@MeasureTheory.Lp.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        Complex.instNormedAddCommGroup
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            ⋯))
+        (SquareIce.InfiniteVolume.PhaseAugmented.law D))),
+  @Filter.Eventually.{0} SquareIce.Environment
+      (fun ω =>
+        @Eq.{1} Complex
+          (@MeasureTheory.AEEqFun.cast.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+            (@UniformSpace.toTopologicalSpace.{0} Complex
+              (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+            (@Subtype.val.{1}
+              (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                D.π)
+              (fun x =>
+                @Membership.mem.{0, 0}
+                  (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                    D.π)
+                  (@AddSubgroup.{0}
+                    (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                      D.π)
+                    (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                      (@AddCommGroup.toAddGroup.{0} Complex
+                        (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                      ⋯))
+                  (@SetLike.instMembership.{0, 0}
+                    (@AddSubgroup.{0}
+                      (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        D.π)
+                      (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (@AddCommGroup.toAddGroup.{0} Complex
+                          (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                        ⋯))
+                    (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                      D.π)
+                    (@AddSubgroup.instSetLike.{0}
+                      (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        D.π)
+                      (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (@AddCommGroup.toAddGroup.{0} Complex
+                          (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                        ⋯)))
+                  (@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        ⋯))
+                    D.π)
+                  x)
+              v)
+            ω)
+          (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Complex
+            Complex.instNormedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+              instInnerProductSpaceRealComplex)
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+            SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw fun σ =>
+            @MeasureTheory.AEEqFun.cast.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+              (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+              (@UniformSpace.toTopologicalSpace.{0} Complex
+                (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+              (@Subtype.val.{1}
+                (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                (fun x =>
+                  @Membership.mem.{0, 0}
+                    (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                      (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                    (@AddSubgroup.{0}
+                      (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                      (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (@AddCommGroup.toAddGroup.{0} Complex
+                          (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                        ⋯))
+                    (@SetLike.instMembership.{0, 0}
+                      (@AddSubgroup.{0}
+                        (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                        (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (@AddCommGroup.toAddGroup.{0} Complex
+                            (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                          ⋯))
+                      (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                      (@AddSubgroup.instSetLike.{0}
+                        (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                        (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (@AddCommGroup.toAddGroup.{0} Complex
+                            (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                          ⋯)))
+                    (@MeasureTheory.Lp.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                      Complex.instNormedAddCommGroup
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          ⋯))
+                      (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                    x)
+                V)
+              (@Prod.mk.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase ω σ)))
+      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        ⋯ D.π) →
+    @LE.le.{0} Real Real.instLE
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Norm.norm.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            D.π Complex.instNormedAddCommGroup)
+          v)
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@Norm.norm.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+              Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+          (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            (SquareIce.InfiniteVolume.PhaseAugmented.law D) Complex.instNormedAddCommGroup)
+          V)
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.phaseAverage_norm_pow_four_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.omittedNegYFace_fairCutoffFace_complex : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (D : SquareIce.InfiniteVolume.StationaryModel) (ω : SquareIce.Environment),
+  @Eq.{1} Complex
+    (@SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.complex D
+      (D.omittedNegYFace (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace G D)) ω)
+    (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Complex Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        instInnerProductSpaceRealComplex)
+      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw
+      fun σ =>
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.augmentedOmittedIncrement G
+        (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+          (SquareIce.InfiniteVolume.step
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))))
+        (@Prod.mk.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase ω σ))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.omittedNegYFace_fairCutoffFace_complex' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.omittedNegXFace_fairCutoffFace_complex : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (D : SquareIce.InfiniteVolume.StationaryModel) (ω : SquareIce.Environment),
+  @Eq.{1} Complex
+    (@SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.complex D
+      (D.omittedNegXFace (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace G D)) ω)
+    (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Complex Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        instInnerProductSpaceRealComplex)
+      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw
+      fun σ =>
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.augmentedOmittedIncrement G
+        (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+          (SquareIce.InfiniteVolume.step
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))))
+        (@Prod.mk.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase ω σ))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.omittedNegXFace_fairCutoffFace_complex' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.omittedNegDiagonalFace_fairCutoffFace_complex : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (D : SquareIce.InfiniteVolume.StationaryModel) (ω : SquareIce.Environment),
+  @Eq.{1} Complex
+    (@SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.complex D
+      (D.omittedNegDiagonalFace (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace G D)) ω)
+    (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Complex Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        instInnerProductSpaceRealComplex)
+      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw
+      fun σ =>
+      SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.augmentedOmittedIncrement G
+        (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+          (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+            SquareIce.InfiniteVolume.Lattice
+            (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd))
+            (SquareIce.InfiniteVolume.step
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+            (SquareIce.InfiniteVolume.step
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))))
+        (@Prod.mk.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase ω σ))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.omittedNegDiagonalFace_fairCutoffFace_complex' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.phaseAverage_congr_ae : ∀
+  {D : SquareIce.InfiniteVolume.StationaryModel} {p : ENNReal}
+  (V :
+    ↥(@MeasureTheory.Lp.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        Complex.instNormedAddCommGroup p (SquareIce.InfiniteVolume.PhaseAugmented.law D)))
+  (f : SquareIce.InfiniteVolume.PhaseAugmented.Ω → Complex),
+  @Filter.EventuallyEq.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+      (@MeasureTheory.ae.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+        (@MeasureTheory.Measure.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.InfiniteVolume.PhaseAugmented.Ω
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase))
+        ⋯ (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+      (@MeasureTheory.AEEqFun.cast.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+        (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        (@Subtype.val.{1}
+          (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+            (@UniformSpace.toTopologicalSpace.{0} Complex
+              (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+            (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+          (fun x =>
+            @Membership.mem.{0, 0}
+              (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+              (@AddSubgroup.{0}
+                (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                  (@AddCommGroup.toAddGroup.{0} Complex
+                    (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                  ⋯))
+              (@SetLike.instMembership.{0, 0}
+                (@AddSubgroup.{0}
+                  (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                    (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                    (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                  (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                    (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                    (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                    (@AddCommGroup.toAddGroup.{0} Complex
+                      (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                    ⋯))
+                (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                (@AddSubgroup.instSetLike.{0}
+                  (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                    (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                    (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                  (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                    (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                    (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                    (@AddCommGroup.toAddGroup.{0} Complex
+                      (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                    ⋯)))
+              (@MeasureTheory.Lp.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                Complex.instNormedAddCommGroup p (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+              x)
+          V))
+      f →
+    @Filter.Eventually.{0} SquareIce.Environment
+      (fun ω =>
+        @Eq.{1} Complex
+          (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Complex
+            Complex.instNormedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+              instInnerProductSpaceRealComplex)
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+            SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw fun σ =>
+            @MeasureTheory.AEEqFun.cast.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+              (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+              (@UniformSpace.toTopologicalSpace.{0} Complex
+                (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+              (@Subtype.val.{1}
+                (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                  (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                  (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                (fun x =>
+                  @Membership.mem.{0, 0}
+                    (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                      (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                    (@AddSubgroup.{0}
+                      (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                      (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (@AddCommGroup.toAddGroup.{0} Complex
+                          (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                        ⋯))
+                    (@SetLike.instMembership.{0, 0}
+                      (@AddSubgroup.{0}
+                        (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                        (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (@AddCommGroup.toAddGroup.{0} Complex
+                            (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                          ⋯))
+                      (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                        (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                          SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                      (@AddSubgroup.instSetLike.{0}
+                        (@MeasureTheory.AEEqFun.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                        (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                          (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                            SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                          (SquareIce.InfiniteVolume.PhaseAugmented.law D)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                  Complex.instNormedAddCommGroup))))
+                          (@AddCommGroup.toAddGroup.{0} Complex
+                            (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                          ⋯)))
+                    (@MeasureTheory.Lp.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Ω Complex
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase)
+                      Complex.instNormedAddCommGroup p (SquareIce.InfiniteVolume.PhaseAugmented.law D))
+                    x)
+                V)
+              (@Prod.mk.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase ω σ))
+          (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Complex
+            Complex.instNormedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+              instInnerProductSpaceRealComplex)
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+            SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw fun σ =>
+            f (@Prod.mk.{0, 0} SquareIce.Environment SquareIce.InfiniteVolume.PhaseAugmented.Phase ω σ)))
+      (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        ⋯ D.π)
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.phaseAverage_congr_ae' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegYFace_fairCutoffFace_two_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    @LT.lt.{0} Real Real.instLT
+        (@OfNat.ofNat.{0} Real (nat_lit 10) (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast ⋯))
+        (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+      ∀ (N : Nat)
+        (G :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+        (C :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedCumulativeCutoffDictionary
+            D G N),
+        @LE.le.{0} Real Real.instLE
+          (@Norm.norm.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π Complex.instNormedAddCommGroup)
+            (@SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+              (D.omittedNegYFace (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace G D))
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.nativeShiftedTailBound
+              (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)
+              N))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegYFace_fairCutoffFace_two_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegXFace_fairCutoffFace_two_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    @LT.lt.{0} Real Real.instLT
+        (@OfNat.ofNat.{0} Real (nat_lit 10) (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast ⋯))
+        (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+      ∀ (N : Nat)
+        (G :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+        (C :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedCumulativeCutoffDictionary
+            D G N),
+        @LE.le.{0} Real Real.instLE
+          (@Norm.norm.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π Complex.instNormedAddCommGroup)
+            (@SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+              (D.omittedNegXFace (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace G D))
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.nativeShiftedTailBound
+              (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)
+              N))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegXFace_fairCutoffFace_two_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegDiagonalFace_fairCutoffFace_two_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    @LT.lt.{0} Real Real.instLT
+        (@OfNat.ofNat.{0} Real (nat_lit 10) (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast ⋯))
+        (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+      ∀ (N : Nat)
+        (G :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+        (C :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedCumulativeCutoffDictionary
+            D G N),
+        @LE.le.{0} Real Real.instLE
+          (@Norm.norm.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π Complex.instNormedAddCommGroup)
+            (@SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+              (D.omittedNegDiagonalFace (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace G D))
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.nativeShiftedTailBound
+              (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)
+              N))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegDiagonalFace_fairCutoffFace_two_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegYFace_fairCutoffFace_four_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    @LT.lt.{0} Real Real.instLT
+        (@OfNat.ofNat.{0} Real (nat_lit 18) (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯))
+        (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+      ∀ (N : Nat)
+        (G :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+        (C :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedCumulativeCutoffDictionary
+            D G N),
+        @LE.le.{0} Real Real.instLE
+          (@Norm.norm.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π Complex.instNormedAddCommGroup)
+            (@SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+              (D.omittedNegYFace (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace G D))
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4
+              (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)
+              N))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegYFace_fairCutoffFace_four_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegXFace_fairCutoffFace_four_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    @LT.lt.{0} Real Real.instLT
+        (@OfNat.ofNat.{0} Real (nat_lit 18) (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯))
+        (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+      ∀ (N : Nat)
+        (G :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+        (C :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedCumulativeCutoffDictionary
+            D G N),
+        @LE.le.{0} Real Real.instLE
+          (@Norm.norm.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π Complex.instNormedAddCommGroup)
+            (@SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+              (D.omittedNegXFace (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace G D))
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4
+              (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)
+              N))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegXFace_fairCutoffFace_four_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegDiagonalFace_fairCutoffFace_four_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    @LT.lt.{0} Real Real.instLT
+        (@OfNat.ofNat.{0} Real (nat_lit 18) (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯))
+        (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+      ∀ (N : Nat)
+        (G :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+        (C :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedCumulativeCutoffDictionary
+            D G N),
+        @LE.le.{0} Real Real.instLE
+          (@Norm.norm.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@MeasureTheory.Lp.instNorm.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π Complex.instNormedAddCommGroup)
+            (@SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+              (D.omittedNegDiagonalFace (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace G D))
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+            (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4
+              (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)
+              N))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.norm_omittedNegDiagonalFace_fairCutoffFace_four_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.fairOmittedN2_nonneg : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (D : SquareIce.InfiniteVolume.StationaryModel) (xi : SquareIce.InfiniteVolume.Axis → Real),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairOmittedN2 G D xi)
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.fairOmittedN2_nonneg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.fairOmittedN2_le_native_weight_mul_tailBound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    @LT.lt.{0} Real Real.instLT
+        (@OfNat.ofNat.{0} Real (nat_lit 10) (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast ⋯))
+        (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+      ∀ (N : Nat)
+        (G :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+        (C :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedCumulativeCutoffDictionary
+            D G N)
+        (xi : SquareIce.InfiniteVolume.Axis → Real),
+        @LE.le.{0} Real Real.instLE (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairOmittedN2 G D xi)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@abs.{0} Real Real.lattice Real.instAddGroup
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (xi
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+                    (xi
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+                          (nat_lit 1)))))))
+              (@abs.{0} Real Real.lattice Real.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (xi
+                    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+                  (xi
+                    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))))))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.nativeShiftedTailBound
+                (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                  SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)
+                N)))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.fairOmittedN2_le_native_weight_mul_tailBound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.fairOmittedN4_le_six_nativeShiftedTailBound4 : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface D E →
+    @LT.lt.{0} Real Real.instLT
+        (@OfNat.ofNat.{0} Real (nat_lit 18) (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯))
+        (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+          SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+      ∀ (N : Nat)
+        (G :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+        (C :
+          SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedCumulativeCutoffDictionary
+            D G N),
+        @LE.le.{0} Real Real.instLE (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairOmittedN4 G D)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4
+                (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+                  SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E)
+                N)))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.fairOmittedN4_le_six_nativeShiftedTailBound4' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_geometric_shifted_tail : ∀ (A q : Real),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q →
+    @LT.lt.{0} Real Real.instLT q (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      @Filter.Tendsto.{0, 0} Nat Real
+        (fun N =>
+          @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) A
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) q
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) q))
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_geometric_shifted_tail' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_nativeShiftedTailBound : ∀ {β : Real},
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 10) (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast ⋯)) β →
+    @Filter.Tendsto.{0, 0} Nat Real
+      (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.nativeShiftedTailBound β)
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_nativeShiftedTailBound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_nativeShiftedTailBound4 : ∀ {β : Real},
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 18) (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯)) β →
+    @Filter.Tendsto.{0, 0} Nat Real
+      (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N4.nativeShiftedTailBound4 β)
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_nativeShiftedTailBound4' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_fairOmittedN2_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 10) (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    ∀ (xi : SquareIce.InfiniteVolume.Axis → Real),
+      @Filter.Tendsto.{0, 0} Nat Real
+        (fun N =>
+          SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairOmittedN2
+            (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+              D ⋯ N)
+            D xi)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_fairOmittedN2_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_fairOmittedN4_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 18) (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    @Filter.Tendsto.{0, 0} Nat Real
+      (fun N =>
+        SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairOmittedN4
+          (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+            D ⋯ N)
+          D)
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_fairOmittedN4_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedForcing_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 10) (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    ∀ (xi : SquareIce.InfiniteVolume.Axis → Real),
+      @Filter.Tendsto.{0, 0} Nat (↥D.H)
+        (fun N =>
+          D.omittedForcing
+            (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                D ⋯ N)
+              D)
+            xi)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} (↥D.H)
+          (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+            (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                  (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+          (@OfNat.ofNat.{0} (↥D.H) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (↥D.H)
+              (@AddSubgroup.zero.{0}
+                (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                  D.π)
+                (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                  (@AddCommGroup.toAddGroup.{0} Complex
+                    (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                  ⋯)
+                D.H))))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedForcing_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_scaledStreamDualEnergy_omittedStream_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 18) (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    ∀
+      (u :
+        ↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            Complex.instNormedAddCommGroup
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            D.π))
+      {nu m : Real}
+      (hnu : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) nu)
+      (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m),
+      @Filter.Tendsto.{0, 0} Nat Real
+        (fun N =>
+          @SquareIce.InfiniteVolume.StationaryModel.scaledStreamDualEnergy D nu ⋯ m hm
+            (@DFunLike.coe.{1, 1, 1}
+              (@ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) (↥D.H)
+                (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                  (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                          D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                  (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    D.π Complex.instNormedAddCommGroup))
+                (↥D.H)
+                (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                  (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                          D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                  (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    D.π Complex.instNormedAddCommGroup))
+                (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                  D.π Complex.instNormedAddCommGroup
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                  (@Semiring.toModule.{0} Complex
+                    (@Ring.toSemiring.{0} Complex
+                      (@NormedRing.toRing.{0} Complex
+                        (@CStarAlgebra.toNormedRing.{0} Complex
+                          (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                  ⋯)
+                (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                  D.π Complex.instNormedAddCommGroup
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                  (@Semiring.toModule.{0} Complex
+                    (@Ring.toSemiring.{0} Complex
+                      (@NormedRing.toRing.{0} Complex
+                        (@CStarAlgebra.toNormedRing.{0} Complex
+                          (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                  ⋯))
+              (↥D.H) (fun x => ↥D.H)
+              (@ContinuousLinearMap.funLike.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) (↥D.H)
+                (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                  (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                          D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                  (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    D.π Complex.instNormedAddCommGroup))
+                (↥D.H)
+                (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                  (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                          D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                  (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    D.π Complex.instNormedAddCommGroup))
+                (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                  D.π Complex.instNormedAddCommGroup
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                  (@Semiring.toModule.{0} Complex
+                    (@Ring.toSemiring.{0} Complex
+                      (@NormedRing.toRing.{0} Complex
+                        (@CStarAlgebra.toNormedRing.{0} Complex
+                          (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                  ⋯)
+                (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                  D.π Complex.instNormedAddCommGroup
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                  (@Semiring.toModule.{0} Complex
+                    (@Ring.toSemiring.{0} Complex
+                      (@NormedRing.toRing.{0} Complex
+                        (@CStarAlgebra.toNormedRing.{0} Complex
+                          (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                  ⋯))
+              (D.omittedStreamOperator
+                (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace
+                  (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                    D ⋯ N)
+                  D))
+              (SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.fourToTwo D u)))
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_scaledStreamDualEnergy_omittedStream_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_zero_of_norm_le.{u_1} : ∀ {X : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} X] (v : Nat → X) (a : Nat → Real),
+  @Filter.Tendsto.{0, 0} Nat Real a (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) →
+    (∀ (N : Nat),
+        @LE.le.{0} Real Real.instLE (@Norm.norm.{u_1} X (@NormedAddCommGroup.toNorm.{u_1} X inst) (v N)) (a N)) →
+      @Filter.Tendsto.{0, u_1} Nat X v (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{u_1} X
+          (@UniformSpace.toTopologicalSpace.{u_1} X
+            (@PseudoMetricSpace.toUniformSpace.{u_1} X
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} X
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst))))
+          (@OfNat.ofNat.{u_1} X (nat_lit 0)
+            (@Zero.toOfNat0.{u_1} X
+              (@NegZeroClass.toZero.{u_1} X
+                (@SubNegZeroMonoid.toNegZeroClass.{u_1} X
+                  (@SubtractionMonoid.toSubNegZeroMonoid.{u_1} X
+                    (@SubtractionCommMonoid.toSubtractionMonoid.{u_1} X
+                      (@AddCommGroup.toDivisionAddCommMonoid.{u_1} X
+                        (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst)))))))))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_zero_of_norm_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegYFace_fairCutoffFace_two_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 10) (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    @Filter.Tendsto.{0, 0} Nat
+      (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          Complex.instNormedAddCommGroup
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯))
+          D.π))
+      (fun N =>
+        @SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+          (D.omittedNegYFace
+            (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                D ⋯ N)
+              D))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯)))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            D.π))
+        (@UniformSpace.toTopologicalSpace.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (@PseudoMetricSpace.toUniformSpace.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0}
+              (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π))
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        ⋯))
+                    D.π))
+                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+        (@OfNat.ofNat.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (nat_lit 0)
+          (@Zero.toOfNat0.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@AddSubgroup.zero.{0}
+              (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                D.π)
+              (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                (@AddCommGroup.toAddGroup.{0} Complex
+                  (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                ⋯)
+              (@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π)))))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegYFace_fairCutoffFace_two_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegXFace_fairCutoffFace_two_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 10) (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    @Filter.Tendsto.{0, 0} Nat
+      (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          Complex.instNormedAddCommGroup
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯))
+          D.π))
+      (fun N =>
+        @SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+          (D.omittedNegXFace
+            (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                D ⋯ N)
+              D))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯)))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            D.π))
+        (@UniformSpace.toTopologicalSpace.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (@PseudoMetricSpace.toUniformSpace.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0}
+              (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π))
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        ⋯))
+                    D.π))
+                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+        (@OfNat.ofNat.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (nat_lit 0)
+          (@Zero.toOfNat0.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@AddSubgroup.zero.{0}
+              (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                D.π)
+              (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                (@AddCommGroup.toAddGroup.{0} Complex
+                  (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                ⋯)
+              (@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π)))))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegXFace_fairCutoffFace_two_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegDiagonalFace_fairCutoffFace_two_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 10) (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    @Filter.Tendsto.{0, 0} Nat
+      (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          Complex.instNormedAddCommGroup
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯))
+          D.π))
+      (fun N =>
+        @SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+          (D.omittedNegDiagonalFace
+            (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                D ⋯ N)
+              D))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯)))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            D.π))
+        (@UniformSpace.toTopologicalSpace.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (@PseudoMetricSpace.toUniformSpace.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0}
+              (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π))
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        ⋯))
+                    D.π))
+                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+        (@OfNat.ofNat.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (nat_lit 0)
+          (@Zero.toOfNat0.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@AddSubgroup.zero.{0}
+              (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                D.π)
+              (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                (@AddCommGroup.toAddGroup.{0} Complex
+                  (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                ⋯)
+              (@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π)))))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegDiagonalFace_fairCutoffFace_two_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegYFace_fairCutoffFace_four_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 18) (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    @Filter.Tendsto.{0, 0} Nat
+      (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          Complex.instNormedAddCommGroup
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯))
+          D.π))
+      (fun N =>
+        @SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+          (D.omittedNegYFace
+            (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                D ⋯ N)
+              D))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯)))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            D.π))
+        (@UniformSpace.toTopologicalSpace.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (@PseudoMetricSpace.toUniformSpace.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0}
+              (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π))
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        ⋯))
+                    D.π))
+                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π Complex.instNormedAddCommGroup
+                  SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.fairConvergenceFactOneLeFour)))))
+        (@OfNat.ofNat.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (nat_lit 0)
+          (@Zero.toOfNat0.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@AddSubgroup.zero.{0}
+              (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                D.π)
+              (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                (@AddCommGroup.toAddGroup.{0} Complex
+                  (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                ⋯)
+              (@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π)))))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegYFace_fairCutoffFace_four_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegXFace_fairCutoffFace_four_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 18) (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    @Filter.Tendsto.{0, 0} Nat
+      (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          Complex.instNormedAddCommGroup
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯))
+          D.π))
+      (fun N =>
+        @SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+          (D.omittedNegXFace
+            (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                D ⋯ N)
+              D))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯)))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            D.π))
+        (@UniformSpace.toTopologicalSpace.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (@PseudoMetricSpace.toUniformSpace.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0}
+              (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π))
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        ⋯))
+                    D.π))
+                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π Complex.instNormedAddCommGroup
+                  SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.fairConvergenceFactOneLeFour)))))
+        (@OfNat.ofNat.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (nat_lit 0)
+          (@Zero.toOfNat0.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@AddSubgroup.zero.{0}
+              (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                D.π)
+              (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                (@AddCommGroup.toAddGroup.{0} Complex
+                  (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                ⋯)
+              (@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π)))))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegXFace_fairCutoffFace_four_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegDiagonalFace_fairCutoffFace_four_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 18) (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    @Filter.Tendsto.{0, 0} Nat
+      (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          Complex.instNormedAddCommGroup
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯))
+          D.π))
+      (fun N =>
+        @SquareIce.InfiniteVolume.StationaryModel.StreamEstimates.StreamBoundedFace.toLp D
+          (D.omittedNegDiagonalFace
+            (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                D ⋯ N)
+              D))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯)))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            D.π))
+        (@UniformSpace.toTopologicalSpace.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (@PseudoMetricSpace.toUniformSpace.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0}
+              (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π))
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        ⋯))
+                    D.π))
+                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      ⋯))
+                  D.π Complex.instNormedAddCommGroup
+                  SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.fairConvergenceFactOneLeFour)))))
+        (@OfNat.ofNat.{0}
+          (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  ⋯))
+              D.π))
+          (nat_lit 0)
+          (@Zero.toOfNat0.{0}
+            (↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π))
+            (@AddSubgroup.zero.{0}
+              (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                D.π)
+              (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+                (@AddCommGroup.toAddGroup.{0} Complex
+                  (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                ⋯)
+              (@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment Complex.instNormedAddCommGroup
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    ⋯))
+                D.π)))))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_omittedNegDiagonalFace_fairCutoffFace_four_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_scaledStreamDualEnergy_omittedResidual_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 18) (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    ∀
+      (u :
+        ↥(@MeasureTheory.Lp.{0, 0} SquareIce.Environment Complex SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            Complex.instNormedAddCommGroup
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            D.π))
+      (xi : SquareIce.InfiniteVolume.Axis → Real) {nu m : Real}
+      (hnu : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) nu)
+      (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m),
+      @Filter.Tendsto.{0, 0} Nat Real
+        (fun N =>
+          @SquareIce.InfiniteVolume.StationaryModel.scaledStreamDualEnergy D nu ⋯ m hm
+            (D.omittedResidual
+              (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace
+                (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                  D ⋯ N)
+                D)
+              xi u))
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_scaledStreamDualEnergy_omittedResidual_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_streamForcing_cumulative : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π)
+  (hradius : SquareIce.TorusLimit.ActualRadiusCircuitInterface D E),
+  @LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 10) (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast ⋯))
+      (@SquareIce.CrossingArmTails.beta.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π E) →
+    ∀ (xi : SquareIce.InfiniteVolume.Axis → Real),
+      @Filter.Tendsto.{0, 0} Nat (↥D.H)
+        (fun N =>
+          D.streamForcing
+            (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairCutoffFace
+              (SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.cumulativeAugmentedFaceField
+                D ⋯ N)
+              D)
+            xi)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} (↥D.H)
+          (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+            (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                  (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+          (D.fullForcing xi))
+'SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence.tendsto_streamForcing_cumulative' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

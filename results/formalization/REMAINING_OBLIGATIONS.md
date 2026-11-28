@@ -9,17 +9,17 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,591 local sources** and **1001
-registered audits**, reporting **25,924 nonempty permitted-axiom groups** and
-**373 axiom-free reports**. The 163 new declarations have full-@/axiom
+The latest completed global gate checked **1,598 local sources** and **1,008
+registered audits**, reporting **26,007 nonempty permitted-axiom groups** and
+**373 axiom-free reports**. The 83 new declarations have full-@/axiom
 coverage. Only `propext`, `Classical.choice` and `Quot.sound` occur. Logs are
-`BUILD_1591_dependency_aware.log` and `verification/run-1591.log`; build plus
-serial registry took 2,342 seconds with unchanged frozen inputs and the
+`BUILD_1598_dependency_aware.log` and `verification/run-1598.log`; build plus
+serial registry took 2,540 seconds with unchanged frozen inputs and the
 verified cache, not from empty. Scope is documented in
-[SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md). This does not prove a
-coherent intended realization, changing-cell statistics, physical small-mass
-response or QIP, and it does not establish source fidelity of the retained
-statistical premises.
+[SMX0S4RGD_INTEGRATION.md](SMX0S4RGD_INTEGRATION.md). This does not prove a
+coherent intended realization, changing-cell statistics, actual qcur, physical
+small-mass response or QIP, and it does not discharge the remaining statistical
+premises.
 
 Latest proof/scope records:
 
@@ -48,6 +48,14 @@ Latest proof/scope records:
   spatial/unfinished occupation tails without qgood; restricted flat-family
   flips without global invariance/positive-mass assumptions; and AE-completed
   projected covariation without a common predictable path or bracket limit.
+- `SMX0S4RGD_INTEGRATION.md`: trial-skew/residual comparison, persistent qcur
+  obstruction, exact global-reversal barrier for mixed shear, two-cutoff massive
+  estimate, changing-cell-free omitted tail convergence, completed regular
+  covariation under reconstruction, and bracket convergence under projected limits
+  plus a literal/projected defect. These remain conditional mechanisms; actual
+  residual factorization, changing-cell statistics, qcur assembly, physical
+  response and normalized bracket limits are still open.
+- `SMX0OQWBB_INTEGRATION.md`: base corrector/omitted residual and completed projected covariation.
 - `SMX0JO7MN_INTEGRATION.md`: native flip measurability and restricted-stratum
   mass convergence without flip equimeasure; fixed-mass physical-source and
   Laplace trace identities; fixed-cutoff tiled-cell reality; normalized

@@ -1,0 +1,31 @@
+/-
+Copyright (c) 2026 Square Ice formalisation contributors.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import SquareIce.Components.CumulativeFairResponseComparison
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+set_option autoImplicit false
+
+/- Full-@ signatures and individual axiom reports for every source declaration. -/
+#check @SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_le_two_trialSkew_add_two_residual
+#print axioms SquareIce.Analysis.DissipativeSkewPair.responseMinimizerDefect_le_two_trialSkew_add_two_residual
+
+#check @SquareIce.Analysis.DissipativeSkewPair.abs_two_resolventQuadratic_sub_two_hMinusEnergy_le_trialSkew_add_residual
+#print axioms SquareIce.Analysis.DissipativeSkewPair.abs_two_resolventQuadratic_sub_two_hMinusEnergy_le_trialSkew_add_residual
+
+#check @SquareIce.InfiniteVolume.StationaryModel.abs_scaledMassiveResponse_sub_two_hMinusEnergy_le_trialSkew_add_residual
+#print axioms SquareIce.InfiniteVolume.StationaryModel.abs_scaledMassiveResponse_sub_two_hMinusEnergy_le_trialSkew_add_residual
+
+open SquareIce.ComponentBandBridge.CumulativeFairResponseComparison
+
+#check @fairResponseOffsetProbability
+#print axioms fairResponseOffsetProbability
+
+#check @fairResponseJointProbability
+#print axioms fairResponseJointProbability
+
+#check @abs_scaledMassiveResponse_cumulativeFairTrial_le_trialSkew_add_commonScale
+#print axioms abs_scaledMassiveResponse_cumulativeFairTrial_le_trialSkew_add_commonScale

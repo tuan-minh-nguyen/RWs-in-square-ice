@@ -1,21 +1,16 @@
-**Publication status:** the consolidated **1,591-source / 1001-audit** registry
-is complete. The newest bounded mechanisms include the actual marginalized base corrector,
-a phase-mean omitted-stream dual estimate, conditional dyadic normalization
-convergence, native two-cutoff cell gauge, terminal current square integrability
-and exact Poisson spatial occupation bounds. Native flips are invariant on
-flat-family restrictions, and AE-completed corrected filtrations transport
-conditional expectations while giving a projected real covariation. Their
-statistical and assembly obligations remain open;
-[SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md) separates the full-minus-
-cutoff residual identification, changing-cell statistics, regular bracket paths
-and QIP. Preceding bounded results are in
-[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md) and
-[SMX0N0OJN_INTEGRATION.md](SMX0N0OJN_INTEGRATION.md), with sourced common-limit
+**Publication status:** the consolidated **1,598-source / 1008-audit** registry
+is complete. Its newest mechanisms give trial-skew/residual response comparisons,
+fair omitted-tail convergence, exact finite-DLR mixed-shear parity, a two-cell
+massive-primal bound, completed regular covariation under reconstruction, and
+projected bracket transport under an explicit defect. A persistent occupation
+countermodel excludes bounded-density shortcuts to qcur. None establishes the
+intended realization, changing-cell statistics, actual qcur, physical small-mass
+response or QIP. See [SMX0S4RGD_INTEGRATION.md](SMX0S4RGD_INTEGRATION.md).
+Preceding corrector/omitted-dual and covariation work is in
+[SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md), with sourced common-limit
 assumptions in [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md).
-No pivotal gate, physical response asymptotic, changing-cell closure or main
-theorem is completed. The next work order is
-[HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md). A weighted planning
-judgment, not a proof-completion percentage, is in
+The next work order is [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md). A
+weighted planning judgment, not a proof-completion percentage, is in
 [FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md).
 
 Latest supplied source: `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
@@ -178,19 +173,17 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,591 Lean source files** and
-all **1001 registered audits**, with **25,924 permitted axiom groups** and **373
+The latest **completed global pipeline** checked **1,598 Lean source files** and
+all **1,008 registered audits**, with **26,007 permitted axiom groups** and **373
 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound` occur
-in audited declarations. See `BUILD_1591_dependency_aware.log` and
-`verification/run-1591.log`; build plus registry took 2,342 seconds with
+in audited declarations. See `BUILD_1598_dependency_aware.log` and
+`verification/run-1598.log`; build plus registry took 2,540 seconds with
 identical frozen inputs, cache-assisted and not from empty. Machine counts are
-in `verification/final-1591-gate.json`; the full comment/string-stripped scan
-is `verification/source-1591-scan.txt`. The new declarations do not prove
-their finiteness/symmetry, N2/N4, changing-cell, native-escape, qgood/tail or
-corrected-process inputs. Scope is recorded in
-[SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md), with earlier work in
-[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md) and the standing
-[HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md) work order.
+in `verification/final-1598-gate.json`; the full comment/string-stripped scan
+is `verification/source-1598-scan.txt`. The seven packages do not prove their
+statistical or realization inputs, actual qcur, normalized bracket limit or main
+theorem. Scope is recorded in [SMX0S4RGD_INTEGRATION.md](SMX0S4RGD_INTEGRATION.md),
+with the standing [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md) work order.
 
 The first six follow-up packages added an unconditional diagonal Green lower
 window and conditional reversible/physical response reductions; exact bracket

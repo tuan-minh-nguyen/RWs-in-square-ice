@@ -1065,6 +1065,13 @@ AUDITS = [
     "CumulativeFairBaseCorrectorAudit.lean",
     "CorrectedNaturalNullCompletedCovariationAudit.lean",
     "CumulativeFairOmittedDualAudit.lean",
+    "CumulativeFairResponseComparisonAudit.lean",
+    "TiledCorrectorQcurPersistenceObstructionAudit.lean",
+    "CumulativeChangingCellGaugeStatisticsAudit.lean",
+    "CumulativeChangingCellMassiveIncrementAudit.lean",
+    "CorrectedNaturalCompletedRegularCovariationAudit.lean",
+    "CumulativeFairOmittedConvergenceAudit.lean",
+    "CorrectedNaturalCompletedProjectedBracketAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

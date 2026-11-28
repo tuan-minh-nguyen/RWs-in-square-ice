@@ -1,0 +1,113 @@
+/-
+Copyright (c) 2026 Square Ice formalisation contributors.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import SquareIce.Components.CumulativeFairOmittedConvergence
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+set_option autoImplicit false
+
+/- Full-@ signatures and individual axiom reports for every source declaration. -/
+
+open SquareIce.ComponentBandBridge.CumulativeFairOmittedConvergence
+
+#check @fairConvergenceFactOneLeFour
+#print axioms fairConvergenceFactOneLeFour
+
+#check @integral_norm_average_pow_le
+#print axioms integral_norm_average_pow_le
+
+#check @phaseAverage_norm_sq_le
+#print axioms phaseAverage_norm_sq_le
+
+#check @phaseAverage_norm_pow_four_le
+#print axioms phaseAverage_norm_pow_four_le
+
+#check @omittedNegYFace_fairCutoffFace_complex
+#print axioms omittedNegYFace_fairCutoffFace_complex
+
+#check @omittedNegXFace_fairCutoffFace_complex
+#print axioms omittedNegXFace_fairCutoffFace_complex
+
+#check @omittedNegDiagonalFace_fairCutoffFace_complex
+#print axioms omittedNegDiagonalFace_fairCutoffFace_complex
+
+#check @phaseAverage_congr_ae
+#print axioms phaseAverage_congr_ae
+
+#check @norm_omittedNegYFace_fairCutoffFace_two_le
+#print axioms norm_omittedNegYFace_fairCutoffFace_two_le
+
+#check @norm_omittedNegXFace_fairCutoffFace_two_le
+#print axioms norm_omittedNegXFace_fairCutoffFace_two_le
+
+#check @norm_omittedNegDiagonalFace_fairCutoffFace_two_le
+#print axioms norm_omittedNegDiagonalFace_fairCutoffFace_two_le
+
+#check @norm_omittedNegYFace_fairCutoffFace_four_le
+#print axioms norm_omittedNegYFace_fairCutoffFace_four_le
+
+#check @norm_omittedNegXFace_fairCutoffFace_four_le
+#print axioms norm_omittedNegXFace_fairCutoffFace_four_le
+
+#check @norm_omittedNegDiagonalFace_fairCutoffFace_four_le
+#print axioms norm_omittedNegDiagonalFace_fairCutoffFace_four_le
+
+#check @fairOmittedN2_nonneg
+#print axioms fairOmittedN2_nonneg
+
+#check @fairOmittedN2_le_native_weight_mul_tailBound
+#print axioms fairOmittedN2_le_native_weight_mul_tailBound
+
+#check @fairOmittedN4_le_six_nativeShiftedTailBound4
+#print axioms fairOmittedN4_le_six_nativeShiftedTailBound4
+
+#check @tendsto_geometric_shifted_tail
+#print axioms tendsto_geometric_shifted_tail
+
+#check @tendsto_nativeShiftedTailBound
+#print axioms tendsto_nativeShiftedTailBound
+
+#check @tendsto_nativeShiftedTailBound4
+#print axioms tendsto_nativeShiftedTailBound4
+
+#check @tendsto_fairOmittedN2_cumulative
+#print axioms tendsto_fairOmittedN2_cumulative
+
+#check @tendsto_fairOmittedN4_cumulative
+#print axioms tendsto_fairOmittedN4_cumulative
+
+#check @tendsto_omittedForcing_cumulative
+#print axioms tendsto_omittedForcing_cumulative
+
+#check @tendsto_scaledStreamDualEnergy_omittedStream_cumulative
+#print axioms tendsto_scaledStreamDualEnergy_omittedStream_cumulative
+
+#check @tendsto_zero_of_norm_le
+#print axioms tendsto_zero_of_norm_le
+
+#check @tendsto_omittedNegYFace_fairCutoffFace_two_cumulative
+#print axioms tendsto_omittedNegYFace_fairCutoffFace_two_cumulative
+
+#check @tendsto_omittedNegXFace_fairCutoffFace_two_cumulative
+#print axioms tendsto_omittedNegXFace_fairCutoffFace_two_cumulative
+
+#check @tendsto_omittedNegDiagonalFace_fairCutoffFace_two_cumulative
+#print axioms tendsto_omittedNegDiagonalFace_fairCutoffFace_two_cumulative
+
+#check @tendsto_omittedNegYFace_fairCutoffFace_four_cumulative
+#print axioms tendsto_omittedNegYFace_fairCutoffFace_four_cumulative
+
+#check @tendsto_omittedNegXFace_fairCutoffFace_four_cumulative
+#print axioms tendsto_omittedNegXFace_fairCutoffFace_four_cumulative
+
+#check @tendsto_omittedNegDiagonalFace_fairCutoffFace_four_cumulative
+#print axioms tendsto_omittedNegDiagonalFace_fairCutoffFace_four_cumulative
+
+#check @tendsto_scaledStreamDualEnergy_omittedResidual_cumulative
+#print axioms tendsto_scaledStreamDualEnergy_omittedResidual_cumulative
+
+#check @tendsto_streamForcing_cumulative
+#print axioms tendsto_streamForcing_cumulative
