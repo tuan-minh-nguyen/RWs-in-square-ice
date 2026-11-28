@@ -1728,6 +1728,7 @@ import SquareIce.Components.CumulativeFairResidualProductDefect
 import SquareIce.Components.NativeComponentFourthCovariance
 import SquareIce.Probability.TiledCorrectorForwardBackwardCurrent
 import SquareIce.Components.CumulativeChangingCellAddedSignResampling
+import SquareIce.TorusLimit.Bridge.CommonLimitAperiodicity
 
 import SquareIce.Components.CumulativeChangingCellQuadraticShearMoment
 import SquareIce.Analysis.CellJoinedMoserBaseEstimate

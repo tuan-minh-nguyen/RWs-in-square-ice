@@ -1025,6 +1025,7 @@ AUDITS = [
     "ConditionedEquivarianceAudit.lean",
     "EntropyRigidityAudit.lean",
     "CommonLimitApplicationAudit.lean",
+    "CommonLimitAperiodicityAudit.lean",
     "RestrictedGoodSeedsDLRAudit.lean",
     "CorrectedNaturalRealCovariationAudit.lean",
     "PhysicalStoppedIncrementModulusAudit.lean",
