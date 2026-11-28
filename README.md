@@ -57,15 +57,15 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,615 local Lean modules and 1024 registered audits**;
+- **1,626 local Lean modules and 1026 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited declarations,
-  including **26,271 permitted axiom groups** and **373 axiom-free reports**.
+  including **26,462 permitted axiom groups** and **374 axiom-free reports**.
 
-The root build is `BUILD_1615_dependency_aware.log`, and the complete registry is
-`verification/run-1615.log`, both under `results/formalization/`. Total elapsed
-time was 2,488 seconds with the verified cache, not a from-empty rebuild.
+The root build is `BUILD_1626_dependency_aware.log`, and the complete registry is
+`verification/run-1626.log`, both under `results/formalization/`. Total elapsed
+time was 3,015 seconds with the verified cache, not a from-empty rebuild.
 The input digest and exact counts are in
-[`verification/final-1615-gate.json`](results/formalization/verification/final-1615-gate.json).
+[`verification/final-1626-gate.json`](results/formalization/verification/final-1626-gate.json).
 
 The new packages prove forward completed-jump compensation, changing-cell quadratic moments, an exact
 residual covariance defect, forward completed-jump martingales and terminal hcur decompositions, fixed-mass
@@ -195,3 +195,6 @@ The separately vendored libraries retain
 [`Carleson/LICENSE`](Carleson/LICENSE) and
 [`PicksTheorem/JORDAN_PICK_NOTICE`](PicksTheorem/JORDAN_PICK_NOTICE), with the
 licence itself at [`PicksTheorem/JORDAN_PICK_LICENSE`](PicksTheorem/JORDAN_PICK_LICENSE).
+
+
+The newest canonical proof establishes restricted native bounded-component flip invariance on the common law and its coherent E3 input. It uses raw finite torus pattern exchanges and clopen bounded-box exhaustion, with no vanishing escape or winding premise. Remaining crossing-tail/radius, backward bracket and QIP gates are listed in `results/formalization/HANDOFF_CHATGPT_NEXT.md`.

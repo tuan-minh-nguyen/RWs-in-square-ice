@@ -24,7 +24,7 @@ The independently replayed primary raw native-witness package proves, with only
 - raw finite local arrow-pattern exchange and monotone bounded-box exhaustion.
 
 The five production modules have 156 full signatures and only permitted axioms.
-Its canonical gate is the next task. The actual same-model crossing-tail
+Its full canonical 1,626-module / 1,026-audit registry is now complete. The raw proof and all declarations are integrated and verified. The actual same-model crossing-tail
 `A`, radius-circuit `hradius`, DCHLRR, parent/external geometry and all
 subsequent moment/process statistics remain open. There is no simultaneous
 marked-sign result merely from this flip theorem.

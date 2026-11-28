@@ -1739,3 +1739,10 @@ import SquareIce.Probability.CorrectedNaturalProjectedScalarMoment
 import SquareIce.Probability.TiledCorrectorForwardJumpCompensation
 import SquareIce.Components.CumulativeFairResidualDefectEnergy
 import SquareIce.Components.CumulativeFairResidualDefectHodge
+
+-- Restricted native bounded-component flips via raw finite-pattern exchange.
+import SquareIce.TorusLimit.FinitePatternExchange
+import SquareIce.TorusLimit.Bridge.CommonFinitePatternExchange
+import SquareIce.TorusLimit.RawNativePatternExchange
+import SquareIce.Components.NativeBoundedComponentWitness
+import SquareIce.TorusLimit.RawNativeWitnessAssembly

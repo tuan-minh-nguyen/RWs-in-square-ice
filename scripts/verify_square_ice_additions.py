@@ -1089,6 +1089,7 @@ AUDITS = [
     "CorrectedNaturalProjectedScalarMomentAudit.lean",
     "TiledCorrectorForwardJumpCompensationAudit.lean",
     "CumulativeFairResidualDefectHodgeAudit.lean",
+    "RawNativeFlipAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
