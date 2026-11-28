@@ -53,15 +53,18 @@ used downstream on **that same law**:
 - a dictionary from these native objects to the genuinely current and residual
   observables used by the massive cell and process formulas.
 
-The existing `E1BothWindingHeightVariance` bridge is conditional: it needs
-`H`, both winding limits and `PositiveLogTorusDCHLRRInput`. It is not Gate 1.
-The `BalancedPlaneLimit` record does not construct its own premises either.
+The existing `E1BothWindingHeightVariance` bridge is conditional at its own
+level. The newer entropy client supplies its two full tendencies but retains
+`RectangularTorusLimitInput`, maximal-entropy uniqueness and
+`PositiveLogTorusDCHLRRInput`; it does not supply the rest of Gate 1. A supplied
+`BalancedPlaneLimit` record never constructs the whole coherent realization.
 
 ### Existing useful pieces
 
 Raw torus convergence, balanced and zero-winding transport, reversal and
-centred-height dictionaries, and the current same-law logarithmic-height bound
-under the named inputs are available. Closed-form normalized band data and
+centred-height dictionaries are available. The bounded entropy scope below now
+constructs their common law and per-axis reversible logarithmic bounds under
+the named sourced inputs. Closed-form normalized band data and
 local nonzero examples are useful tests, but do not supply a full-plane law.
 `NativeBalancedWidthTwoCharge/Transfer/Obstruction` evaluates the marked
 transfer matrix on width two at arbitrary positive transverse length and proves
@@ -246,6 +249,37 @@ verification of all evidence for that comparison.
 This is the intended main theorem and covariance conclusion, not just a
 conditional Laplace-bound or an unproved `qip` predicate. All named external
 statistical premises remaining after Gate 4 must be called out individually.
+
+## Bounded entropy, common-limit and covariation scope
+
+The accepted conditional entropy construction identifies raw, balanced and
+both-zero-winding positive-even-square limits on one actual `Environment` law.
+It uses fixed-colour fibre bounds for actual mapped uniform sources, corrected
+sector entropy densities, maximal-colouring recovery and the supplied
+stationary maximal-entropy uniqueness input. From `commonLimitCertificate H U`,
+`balancedPlaneLimit` constructs an `E1.BalancedPlaneLimit` using the balanced tendency and
+raw-torus transposition. The final application is staged for the next
+canonical gate; old rejected probability-one winding shortcuts and the
+uncompiled singular `LocalFiber` helper are not part of it. Under
+`PositiveLogTorusDCHLRRInput`, the same model has the per-axis reversible
+`hMinusEnergy` logarithmic bounds with the original $K^{-1}$ lower and $2K$
+upper slack. The three explicit sourced premises are
+`RectangularTorusLimitInput`,
+`MaxEntropyColoringUniquenessInput Entropy.boxTopologicalEntropy` and
+`PositiveLogTorusDCHLRRInput`. This is neither physical `massiveResponse` nor
+a coherent realization of every component, sign, circuit and cell statistic.
+
+Raw pre-stopping mixed occupation now supplies a genuinely compensated
+Hermitian product with continuity, adaptedness/predictability, fixed-time
+integrability, AE local bounded variation and a martingale theorem. Its spatial
+history remains arbitrary and correlated. It gives no corrected-natural
+covariation, normalized-bracket limit, Whitt/FCLT step or QIP. Separately, the
+compact-window theorem still assumes the actual pointwise bracket convergence,
+zero initialization and monotonicity.
+
+For this checkpoint, see `HANDOFF_NEXT_PIVOTAL.md` and
+`verification/final-1542-gate.json`; the later canonical common-limit gate
+must be completed before those eight application modules are called integrated.
 
 ## Verified symmetry record: `smx06or8n`
 

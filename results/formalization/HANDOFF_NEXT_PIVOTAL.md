@@ -8,15 +8,13 @@ obligations, not aliases or counts. Start with this repository's verified
 `main`, then check `git fetch` and `git status` before editing so later inputs
 are not overwritten.
 
-The immediate proof programme is:
-
-1. complete the entropy identification of the raw, balanced and both-zero-
-   winding torus limits on **one** law, and construct the corresponding
-   `E1.BalancedPlaneLimit` without probability-one winding shortcuts;
-2. apply the existing DCHLRR, height-comparison and geometric-time theorems at
-   that same law to obtain the per-axis `hMinusEnergy` logarithmic bound;
-3. then attack the actual physical-response, changing-cell and corrected-process
-   gaps without mistaking reversible auxiliary estimates for `thm:main` or QIP.
+The entropy identification and reversible application have now been accepted
+as a **conditional** proof package: raw, balanced and both-zero-winding torus
+limits are constructed on **one** law, followed by the corresponding
+`E1.BalancedPlaneLimit` and per-axis `hMinusEnergy` logarithmic bounds. They
+retain exactly the three sourced premises described below. The next proof
+programme is the actual physical-response, changing-cell and corrected-process
+work; reversible auxiliary estimates must not be mistaken for `thm:main` or QIP.
 
 The programming and proof environment is already present. Do not replace it,
 the original mathematical definitions, or the supplied model with convenient
@@ -25,10 +23,21 @@ and common-carrier requirements.
 
 ## Verified starting point and source of truth
 
-At the time of writing, `main` is
-`9c184ebe091d8e1b9e42b258336c2b87b4b65a03`; check whether it has advanced.
-It contains the reflected-box counting construction and its audit in addition
-to the earlier 1,518-source / 950-audit global checkpoint.
+At the 1,542-source checkpoint `main` is
+`da54ff63f0dfd750975ffd224c82af64112559c4` plus the selected local
+integration described here. The completed global gate checked **1,542 local
+Lean sources / 957 audits**, with **25,278 nonempty permitted-axiom groups**
+and **371 axiom-free reports**, in **2,422 seconds** (cache-assisted). The
+frozen input digest before and after was
+`53e9613c1f417b5c7de39aa1116587275a1eba97ce32a037d23aafa9c13c3f87`.
+The records are `verification/final-1542-gate.json`, `verification/run-1542.log`
+and `verification/source-1542-scan.txt` under `results/formalization/`.
+It contains the reflected-box counting, finite-entropy, reversible-skeleton
+and raw-pre-stopping covariance constructions. The final common-limit client
+was accepted in `.ultramath/smx0emypp/m4/` and staged in
+`.scratch/common-delivery/`; check the current canonical tree and later
+registry before treating its integration as complete. Remote updates must be
+fetched and merged normally.
 
 Read first:
 
@@ -72,31 +81,50 @@ with the actual cutoff energy. For the remaining `T ≥ 2`, it uses
 `a_T = sqrt(T) * (log T)^(1/4)`. Preserve this definition in any assembly of
 the physical-scale result.
 
-### Work already in progress, not to duplicate unnecessarily
+### Accepted work, its canonical state and bounded review
 
-An active three-member campaign `.ultramath/smx0ba07r/` is working on exactly
-this entropy/common-limit programme. It has disjoint directions:
+The earlier entropy/common-limit campaign has concluded. Its accepted primary
+application is `.ultramath/smx0emypp/m4/`, prepared for canonical deployment
+in `.scratch/common-delivery/`. It contains eight library modules and four
+registered-audit modules, with the rigidity client used by the audit layer.
+The 1,542-source checkpoint contains the finite-entropy predecessors and
+`CommonTorusLimitReversible`, but **not** those final eight application
+modules; the next canonical registry must check them in-place. Do not discard
+the original private-source helpers that solve the same job unless their exact
+replacements have compiled at the canonical paths.
 
-- finite colouring/height boundary classes and cardinalities;
-- finite shifted-colouring entropy and weak-cluster entropy maximality;
-- common-law E1/DCHLRR/reversible assembly.
+Four independent accepted reviews checked the conditional-fibre construction,
+the three-colouring recovery alternative, client and source-premise fidelity,
+and sequential release declarations. Their reruns are recorded under
+`.scratch/review-smx0emypp/`. These are scoped reproducible checks, not
+independent verification of `qip`, physical response or main moments.
 
-Separate process campaign `.ultramath/smx0arc3o/` is working on genuine joint-
-natural predictable covariation. Its accepted compact-window contribution is
-in `smx0arc3o/m2/WhittCompactBracketWindow.lean`: existing diagonal pointwise
+The accepted compact-window contribution is in
+`smx0arc3o/m2/WhittCompactBracketWindow.lean`: existing diagonal pointwise
 weak convergence plus zero initialization and monotonicity gives compact-window
-convergence in probability. It was independently replayed with a full-root
-audit and **is now integrated into `main`**. It assumes the actual square-ice
-pointwise bracket convergence, monotonicity, and zero; none is constructed by
-that proof. The globally checked 1,521-source / 952-audit registry records the
-verified integration, not those missing statistical hypotheses.
+convergence in probability. It is integrated into `main`. It assumes the actual
+square-ice pointwise bracket convergence, monotonicity and zero; none is
+constructed by that proof. The current raw pre-stopping compensated-Hermitian
+package likewise preserves arbitrary correlated spatial histories. It proves
+continuity, adaptation/predictability, fixed-time integrability, AE local
+bounded variation and the compensated-product martingale before optional
+stopping. It is **not** common corrected-natural covariation, a deterministic
+bracket limit, tightness or QIP.
 
-If working as a subsequent model, first inspect the new main and the active
-boards/files. Integrate finished work instead of starting a competing copy.
-If a complete new result has landed, preserve its statement and audit it rather
-than assuming the old snapshot is current.
+The new common-limit work constructs the balanced and both-zero-winding
+tendencies from actual finite source PMFs and the entropy theorem; no
+`CommonLimitCertificate` is postulated. On its certificate law,
+`balancedPlaneLimit` uses the true raw-limit transposition and balanced-limit
+constructor. The downstream radius and energy theorems are evaluated on that
+same model. Check for a later canonical integration record before writing new
+wrappers around this application.
 
-## Part I: exact entropy/carrier work required
+## Part I: exact entropy/carrier argument retained as a fidelity specification
+
+The argument below is retained because it fixes the mathematical content of
+the accepted implementation. It is no longer an instruction to redo the
+construction. Compare exact declarations against these sources and premises,
+especially finite-box measures versus changing global winding probabilities:
 
 Read the handoff's mathematics rather than just its request. It is substantive:
 the earlier route did not prove that either winding probability tends to one.
@@ -174,8 +202,15 @@ in a report.
 
 ## Part II: one law, one `BalancedPlaneLimit`, reversible estimate
 
-Once genuine common limits are established, do not pick a new stationary law,
-finite orbit, or periodic example. On the common arrow law:
+The accepted `commonLimitCertificate H U` is definitionally on `H.law`.
+`balancedProbability_tendsto H U` and `zeroWindingProbability_tendsto H U`
+are proved from finite sector uniform-source entropy bounds and
+maximal-colouring recovery, not supplied as certificate fields. A second
+`commonLimitCertificate_of_finite_bounds` is a lower-level assembly interface,
+not evidence that arbitrary entropy bounds have already been established.
+
+The following is the construction chain on that one common arrow law; it must
+not be replaced by a new stationary law, finite orbit, or periodic example:
 
 - derive transpose invariance using the raw torus transport;
 - use `E1.BalancedPlaneLimit.of_balancedLimit_and_transpose` with the completed
@@ -209,9 +244,9 @@ input and the genuinely supplied common limits established above.
 
 ## Part III: next genuinely hard obligations after this pass
 
-After the common-limit and reversible estimate are independently checked,
-the solver should address substantive unfinished mathematics rather than more
-wrappers:
+The common-limit and reversible estimate are accepted in their bounded
+conditional scope. The solver should now address substantive unfinished
+mathematics rather than more wrappers:
 
 1. one coherent intended realization of all component/sign, parent/external,
    DKKLM, radius/crossing, phase, offset and `hfinite` fields on the same law;

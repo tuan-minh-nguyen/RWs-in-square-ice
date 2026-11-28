@@ -1663,3 +1663,9 @@ import SquareIce.Analysis.BalancedPlaneReversibleTranspose
 import SquareIce.TorusLimit.StoppedWalkHeightVarianceClient
 
 import SquareIce.Probability.WhittCompactBracketWindow
+
+import SquareIce.Probability.RawPreStoppingHermitianCompensator
+import SquareIce.TorusLimit.Entropy.TorusEntropy
+import SquareIce.TorusLimit.Entropy.LocalFibers
+import SquareIce.TorusLimit.CommonLimit.RawColoringRecovery
+import SquareIce.TorusLimit.CommonTorusLimitReversible

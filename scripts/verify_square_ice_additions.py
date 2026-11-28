@@ -1017,6 +1017,10 @@ AUDITS = [
     "ReflectedHeightCountingAudit.lean",
     "WhittCompactBracketWindowAudit.lean",
     "TorusEntropyDensityAudit.lean",
+    "FiniteEntropyBoxAudit.lean",
+    "CommonTorusLimitReversibleAudit.lean",
+    "RawPreStoppingHermitianCompensatorAudit.lean",
+    "CommonLimitEntropyAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

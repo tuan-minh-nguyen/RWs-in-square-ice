@@ -57,30 +57,26 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,327 local Lean modules and 860 registered audits**;
+- **1,542 local Lean modules and 957 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **22,172 permitted axiom groups** and **348
-  axiom-free declarations**.
+  declarations, including **25,278 permitted axiom groups** and **371
+  axiom-free reports**.
 
-The root build is `BUILD_1327_dependency_aware.log`, and the complete audit log
-is `verification/run-1327.log`, both under `results/formalization/`. These are
-cache-assisted full checks, not from-empty rebuilds. Passing them does not
-prove the intended plane model or any theorem retained as a hypothesis.
+The root build is `BUILD_1542_dependency_aware.log`, and the complete audit log
+is `verification/run-1542.log`, both under `results/formalization/`. These are
+cache-assisted full checks, taking 2,422 seconds, not from-empty rebuilds.
+Passing them does not prove the intended plane model or any theorem retained
+as a hypothesis. The exact source digest and machine counts are recorded in
+[`verification/final-1542-gate.json`](results/formalization/verification/final-1542-gate.json).
 
-The latest scope record is
-[`SMWYYLH49_INTEGRATION.md`](results/formalization/SMWYYLH49_INTEGRATION.md).
-It proves the formerly conditional fixed-band `hfair` compatibility from exact
-seed saturation and transposition preservation, using an off-diagonal phase
-argument and a genuine augmented-law client. Further cell comparisons are in
-[`SMWYWDXRF_INTEGRATION.md`](results/formalization/SMWYWDXRF_INTEGRATION.md).
-The intermediate direct defect
-and scalar corollary are recorded in
-[`SMWYV7HTP_INTEGRATION.md`](results/formalization/SMWYV7HTP_INTEGRATION.md).
-The previous accepted package is in
-[`SMWYNA2VV_INTEGRATION.md`](results/formalization/SMWYNA2VV_INTEGRATION.md).
-Four bounded independent reviews and their primary-source corrections are in
-[`SMWYSYL0N_REVIEW.md`](results/formalization/SMWYSYL0N_REVIEW.md); they prove
-no new QIP fragment. The mathematical proof blueprint is
+The latest verified additions provide finite-box entropy and
+maximal-colouring infrastructure, a conditional common-limit reversible
+certificate, raw pre-stopping covariance, reflected-height counting and
+monotone compact-window bracket transport. They do not prove the physical
+response, changing-cell statistics, actual corrected-process convergence or
+QIP. The entropy proof programme and its three sourced mathematical inputs
+are stated in [`HANDOFF_NEXT_PIVOTAL.md`](results/formalization/HANDOFF_NEXT_PIVOTAL.md).
+The mathematical proof blueprint is
 [`PROOF_BLUEPRINT.md`](results/formalization/PROOF_BLUEPRINT.md); it separates
 cited quantities, native proof arguments and unproved inputs in detail.
 Selected verified developments are:
