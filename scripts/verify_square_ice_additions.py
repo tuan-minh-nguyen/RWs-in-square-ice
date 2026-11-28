@@ -983,6 +983,10 @@ AUDITS = [
     "RowBandSmallMassSpectrumAudit.lean",
     "ObservedFiniteSegmentPredictableFiniteAudit.lean",
     "NativeBalancedTwoRowAudit.lean",
+    "ObservedFiniteSegmentCoherenceAudit.lean",
+    "CumulativeNonperiodicCesaroAudit.lean",
+    "NativeAbsoluteBandStatisticalRateAudit.lean",
+    "NativeBalancedOrderedTwoRowAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

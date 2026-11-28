@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,448 modules and 919 registered audits**, with only
+The current root passes **1,456 modules and 923 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -1047,6 +1047,26 @@ N×2 balanced states have cardinality 3^N+1 out of total
 3^N+2^(N+1)+1, with exact probability formula and limit one. Balancing the
 other transverse dimension, ordered slices, winding and the intended plane
 law remain independent problems.
+
+**Projective coherence, zero mode, weighted band rates and ordered slices.**
+The common full observed clock/choice kernel has exact finite marginals and
+canonical coefficient restriction, with joint normalized process/bracket law
+preserved at common horizons. This solves discrete projectivity, not continuous
+FCLT or physical observable selection.
+
+Direct box-Cesàro averages of the normalized cumulative fields tend to zero
+using 2^N covariance range; invariant components are exactly zero. This remains
+a zero-frequency statement, not a spectral resolvent or response bound.
+
+At fixed fourth moment, cumulative old bands give the N⁴ estimate and next
+bands a level-uniform second-moment budget, so A_N=O(N²). Inverse-fourth-log
+weights are summable on the literal augmented law. Removing that cutoff growth
+still needs stronger changing-cell correlations.
+
+Each positive N has a nonempty first-change slice family with conditional
+floor 1/9 at every active edge and terminal weight 1/2, exact balanced coverage
+and positive cardinality. This yields real ordered-slice probability bounds
+only in the transverse-two setting, not a free full rectangle model.
 
 **Finite two-period compensation, absolute-face conversion, sharp slices and dyadic bands.**
 Two actual residual periods now form a predictable clock/coefficient martingale

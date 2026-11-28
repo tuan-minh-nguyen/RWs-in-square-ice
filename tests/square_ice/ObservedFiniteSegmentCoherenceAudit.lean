@@ -1,0 +1,177 @@
+import SquareIce
+import SquareIce.Probability.ObservedFiniteSegmentCoherenceClient
+
+/-! Full-root signature and permitted-axiom audit for every public declaration
+in the candidate library and nonzero client.  There are no private declarations or
+local instances in either source. -/
+
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.ObservedFullSegment
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullWalk
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullWalk
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullFutureProjection
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullFutureProjection
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedIndexCast
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedIndexCast
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedSegmentRestrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedSegmentRestrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFullWalk
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFullWalk
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFullFutureProjection
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFullFutureProjection
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFullRestrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFullRestrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedSegmentRestrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedSegmentRestrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict_comp
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullRestrict_comp
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedSegmentRestrict_comp_fullRestrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedSegmentRestrict_comp_fullRestrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedSegmentRestrict_comp
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedSegmentRestrict_comp
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullKernel
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullKernel
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullKernel_isMarkov
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullKernel_isMarkov
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullKernel_map_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFullKernel_map_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteKernel_map_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteKernel_map_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedPrefixCutoffEmbed
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedPrefixCutoffEmbed
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedPrefixCutoffRestrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedPrefixCutoffRestrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedPrefixCutoffEmbed
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedPrefixCutoffEmbed
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedPrefixCutoffRestrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedPrefixCutoffRestrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedPrefixCutoffRestrict_embed
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedPrefixCutoffRestrict_embed
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedPrefixCutoffEmbed_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedPrefixCutoffEmbed_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedCoefficientFamilyRestrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedCoefficientFamilyRestrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedCoefficientFamilyRestrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedCoefficientFamilyRestrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedPrefixCutoffEmbed_observedPrefix
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedPrefixCutoffEmbed_observedPrefix
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedCoefficientFamilyRestrict_observedPrefix
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedCoefficientFamilyRestrict_observedPrefix
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteInnovation_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteInnovation_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteBracketIncrement_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteBracketIncrement_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteInnovation_restrict_of_eq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteInnovation_restrict_of_eq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteBracketIncrement_restrict_of_eq
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteBracketIncrement_restrict_of_eq
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteInnovationAt_restrict_of_lt
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteInnovationAt_restrict_of_lt
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteBracketIncrementAt_restrict_of_lt
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteBracketIncrementAt_restrict_of_lt
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteProcess_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteProcess_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedFiniteProcess_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedFiniteProcess_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteBracket_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteBracket_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedFiniteBracket_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedFiniteBracket_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedFiniteCompensatedSquare_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedFiniteCompensatedSquare_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFiniteInnovationAt
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFiniteInnovationAt
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFiniteBracketIncrementAt
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFiniteBracketIncrementAt
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFiniteProcess
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFiniteProcess
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFiniteBracket
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_observedFiniteBracket
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedProfile
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedProfile
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_normalizedObservedProfile
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.measurable_normalizedObservedProfile
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedProfile_comp_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.normalizedObservedProfile_comp_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteKernel_map_normalizedObservedProfile
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.observedFiniteKernel_map_normalizedObservedProfile
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.unitCoefficients
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.unitCoefficients
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.measurable_unitCoefficients
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.measurable_unitCoefficients
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.sampleObservedSegment
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.sampleObservedSegment
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.unit_sample_innovation_zero
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.unit_sample_innovation_zero
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.unit_sample_innovation_one
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.unit_sample_innovation_one
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.unit_sample_bracket_zero
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.unit_sample_bracket_zero
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.unit_sample_bracket_one
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.unit_sample_bracket_one
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.normalizedObservedProfile_unit_sample_one
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.normalizedObservedProfile_unit_sample_one
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.normalizedObservedProfile_unit_sample_restrict
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.normalizedObservedProfile_unit_sample_restrict
+
+#check @SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.normalizedObservedProfile_unit_sample_two
+#print axioms SquareIce.FullPlaneWalk.ObservedFiniteSegment.Coherence.Client.normalizedObservedProfile_unit_sample_two

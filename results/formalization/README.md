@@ -159,23 +159,25 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,448 Lean files** and all
-**919 registered audits**, with **23,829 permitted axiom groups** and **354
+The latest **completed global pipeline** checked **1,456 Lean files** and all
+**923 registered audits**, with **23,989 permitted axiom groups** and **354
 axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
 `Quot.sound` occur in audited declarations. See
-`BUILD_1448_dependency_aware.log` and `verification/run-1448.log`; build plus
-audit took 1140 seconds with identical frozen input
+`BUILD_1456_dependency_aware.log` and `verification/run-1456.log`; build plus
+audit took 1119 seconds with identical frozen input
 snapshots. This is incremental and cache-assisted, not a from-empty rebuild.
 The proof boundary and next work order are
-[SMWZLU87A_INTEGRATION.md](SMWZLU87A_INTEGRATION.md) and
+[SMWZNRTNP_INTEGRATION.md](SMWZNRTNP_INTEGRATION.md) and
 [PIVOTAL_GATES.md](PIVOTAL_GATES.md).
 
-Arithmetic now supplies four bounded mechanisms: unconditional finite-cutoff
-joint-moment integrability, exact periodic row-band response controls, genuine
-arbitrary-finite predictable martingales with spatial histories, and exact
-balanced probabilities along two-row tori. None settles uniform band decay,
-nonperiodic logarithmic response, cross-cutoff continuous-time coherence or an
-intended square-diagonal realization. The main theorem and QIP remain open.
+Cross-cutoff projectivity now transports arbitrary finite martingales and
+normalized brackets on the original conditional kernels. Nonperiodic Cesàro
+averages vanish at fixed cutoff, rejecting a nonzero zero-mode component by
+actual covariance range. Native old/new absolute bands have quadratic cutoff
+cap and inverse-fourth-log weighted summability under E3/radius/crossing
+inputs. Ordered native two-row slices have nonempty conditional floor 1/9
+and exact balanced exhaustion. None supplies large-transverse realization,
+response-grade small-mass control or continuous FCLT.
 
 
 Four further reviewed packages supply the exact four-state zero-winding
