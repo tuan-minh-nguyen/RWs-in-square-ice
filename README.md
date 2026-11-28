@@ -57,24 +57,24 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,606 local Lean modules and 1016 registered audits**;
+- **1,615 local Lean modules and 1024 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited declarations,
-  including **26,136 permitted axiom groups** and **373 axiom-free reports**.
+  including **26,271 permitted axiom groups** and **373 axiom-free reports**.
 
-The root build is `BUILD_1606_dependency_aware.log`, and the complete registry is
-`verification/run-1606.log`, both under `results/formalization/`. Total elapsed
-time was 2,506 seconds with the verified cache, not a from-empty rebuild.
+The root build is `BUILD_1615_dependency_aware.log`, and the complete registry is
+`verification/run-1615.log`, both under `results/formalization/`. Total elapsed
+time was 2,488 seconds with the verified cache, not a from-empty rebuild.
 The input digest and exact counts are in
-[`verification/final-1606-gate.json`](results/formalization/verification/final-1606-gate.json).
+[`verification/final-1615-gate.json`](results/formalization/verification/final-1615-gate.json).
 
-The new packages prove added-sign mixed-shear cancellation under E3, an exact
-residual covariance defect, terminal qfb/bracket decompositions, fixed-mass
+The new packages prove forward completed-jump compensation, changing-cell quadratic moments, an exact
+residual covariance defect, forward completed-jump martingales and terminal hcur decompositions, fixed-mass
 skew control, changing-trial omitted convergence, and exact finite-DLR fourth
 covariance. The projected/literal bracket defect is discharged from fixed-time
 AE equality, while all projected limits remain inputs. The diagonal
 reconstruction obstruction and covariance counterexample are bounded diagnostics,
 not intended-model impossibility results. See
-[`SMX0T361C_INTEGRATION.md`](results/formalization/SMX0T361C_INTEGRATION.md).
+[`SMX0URJY2_INTEGRATION.md`](results/formalization/SMX0URJY2_INTEGRATION.md).
 The conditional common-limit's three sourced mathematical premises and their
 scope are separately recorded in
 [`SMX0EMYPP_INTEGRATION.md`](results/formalization/SMX0EMYPP_INTEGRATION.md).

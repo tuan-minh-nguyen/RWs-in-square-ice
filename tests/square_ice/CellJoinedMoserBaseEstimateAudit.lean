@@ -1,0 +1,17 @@
+import SquareIce.Analysis.CellJoinedMoserBaseEstimate
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.CellGrid.Rect.joinedShiftPowerMoment_zero
+#print axioms SquareIce.CellGrid.Rect.joinedShiftPowerMoment_zero
+
+#check @SquareIce.CellGrid.Rect.joinedShiftPowerMoment_one_sq_le_two_area_mul_two
+#print axioms SquareIce.CellGrid.Rect.joinedShiftPowerMoment_one_sq_le_two_area_mul_two
+
+#check @SquareIce.CellGrid.Rect.normalized_joinedShiftPowerMoment_two_le_base_add_source_residual
+#print axioms SquareIce.CellGrid.Rect.normalized_joinedShiftPowerMoment_two_le_base_add_source_residual
+
+#check @SquareIce.CellGrid.Rect.normalized_joinedShiftPowerMoment_two_le_base_add_source_meanExcess_oscillation
+#print axioms SquareIce.CellGrid.Rect.normalized_joinedShiftPowerMoment_two_le_base_add_source_meanExcess_oscillation

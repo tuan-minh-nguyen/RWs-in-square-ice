@@ -1,0 +1,219 @@
+SquareIce.FullPlaneWalk.CorrectedNaturalProjectedScalarMoment.integral_normalizedProjectedRealCovariation_self_completed : ∀
+  (a : Real) (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable)
+  (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal),
+  (∀ (s : NNReal) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace)
+      (k : SquareIce.InfiniteVolume.Axis),
+      @Eq.{1} Real
+        (@WithLp.ofLp.{0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                PiLp.innerProductSpace._proof_1))
+            ((i : SquareIce.InfiniteVolume.Axis) → (fun x => Complex) i)
+            (SquareIce.FullPlaneWalk.ContinuousNaturalFiltration.realizedCorrectedVectorProcess F ω start s z) k).im
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) →
+    @Eq.{1} Real
+      (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace Real
+        Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.completedSpace.{0}
+          SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+          (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+            (Nat → SquareIce.FullPlaneWalk.Choice)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+            (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+              @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                Bool.instMeasurableSpace))
+          (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start))
+        (SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.completedIndependentQuenchedLaw ω start)
+        fun z =>
+        SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.normalizedProjectedRealCovariation a i i F ω
+          start t z)
+      (SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.normalizedCorrectedRealSecondMoment a i F ω start t)
+'SquareIce.FullPlaneWalk.CorrectedNaturalProjectedScalarMoment.integral_normalizedProjectedRealCovariation_self_completed' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.CorrectedNaturalProjectedScalarMoment.integral_normalizedProjectedRealCovariation_self_completed_of_realValued : ∀
+  (a : Real) (i : SquareIce.InfiniteVolume.Axis) {F : SquareIce.FullPlaneWalk.BoundedObservable},
+  SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.RealValuedObservable F →
+    ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) (t : NNReal),
+      @Eq.{1} Real
+        (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace Real
+          Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          (@SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.completedSpace.{0}
+            SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+              (Nat → SquareIce.FullPlaneWalk.Choice)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                  (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  Bool.instMeasurableSpace))
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start))
+          (SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.completedIndependentQuenchedLaw ω start)
+          fun z =>
+          SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.normalizedProjectedRealCovariation a i i F ω
+            start t z)
+        (SquareIce.FullPlaneWalk.PhysicalNormalizedDiagonalBracket.normalizedCorrectedSecondMoment a i F ω start t)
+'SquareIce.FullPlaneWalk.CorrectedNaturalProjectedScalarMoment.integral_normalizedProjectedRealCovariation_self_completed_of_realValued' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.CorrectedNaturalProjectedScalarMoment.integral_normalizedProjectedRealCovariation_self_completed_eq_physical_budget : ∀
+  (a : Real) (i : SquareIce.InfiniteVolume.Axis) {F : SquareIce.FullPlaneWalk.BoundedObservable},
+  SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.RealValuedObservable F →
+    ∀ (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice) {t : NNReal},
+      @LT.lt.{0} NNReal (@Preorder.toLT.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+          (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) t →
+        @Eq.{1} Real
+          (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace Real
+            Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            (@SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.completedSpace.{0}
+              SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                (Nat → SquareIce.FullPlaneWalk.Choice)
+                (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+                (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                    (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Bool.instMeasurableSpace))
+              (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start))
+            (SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.completedIndependentQuenchedLaw ω start)
+            fun z =>
+            SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.normalizedProjectedRealCovariation a i i F
+              ω start t z)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (SquareIce.FullPlaneWalk.PhysicalNormalizedDiagonalBracket.normalizedPhysicalBudget a i F ω start t)
+            (SquareIce.FullPlaneWalk.PhysicalNormalizedDiagonalBracket.normalizedUnfinishedResidue a i F ω start t))
+'SquareIce.FullPlaneWalk.CorrectedNaturalProjectedScalarMoment.integral_normalizedProjectedRealCovariation_self_completed_eq_physical_budget' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.CorrectedNaturalProjectedScalarMoment.tendsto_integral_normalizedProjectedRealCovariation_self_completed_of_occupation.{u_1} : ∀
+  {ι : Type u_1} {l : Filter.{u_1} ι} (a : ι → Real) (s : ι → NNReal) (L : Real),
+  @Filter.Tendsto.{u_1, 0} ι Real
+      (fun n =>
+        @Inv.inv.{0} Real Real.instInv
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (a n)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      l
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) →
+    @Filter.Eventually.{u_1} ι
+        (fun n =>
+          @LT.lt.{0} NNReal (@Preorder.toLT.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+            (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) (s n))
+        l →
+      ∀ {F : SquareIce.FullPlaneWalk.BoundedObservable},
+        SquareIce.FullPlaneWalk.PhysicalCorrectedTerminalRealMoment.RealValuedObservable F →
+          ∀ (i : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment) (start : SquareIce.InfiniteVolume.Lattice),
+            @Filter.Tendsto.{u_1, 0} ι Real
+                (fun n =>
+                  SquareIce.FullPlaneWalk.PhysicalNormalizedDiagonalBracket.normalizedFixedTimePhysicalOccupation (a n)
+                    i F ω start (s n))
+                l
+                (@nhds.{0} Real
+                  (@UniformSpace.toTopologicalSpace.{0} Real
+                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                  L) →
+              @Filter.Tendsto.{u_1, 0} ι Real
+                (fun n =>
+                  @MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace Real
+                    Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    (@SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.completedSpace.{0}
+                      SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+                      (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                        (Nat → SquareIce.FullPlaneWalk.Choice)
+                        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+                        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            Bool.instMeasurableSpace))
+                      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start))
+                    (SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.completedIndependentQuenchedLaw ω
+                      start)
+                    fun z =>
+                    SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.normalizedProjectedRealCovariation
+                      (a n) i i F ω start (s n) z)
+                l
+                (@nhds.{0} Real
+                  (@UniformSpace.toTopologicalSpace.{0} Real
+                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                  L)
+'SquareIce.FullPlaneWalk.CorrectedNaturalProjectedScalarMoment.tendsto_integral_normalizedProjectedRealCovariation_self_completed_of_occupation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.CorrectedNaturalProjectedScalarMoment.tendsto_integral_tiledTrialNormalizedProjectedRealCovariation_self_completed_of_occupation.{u_1} : ∀
+  {ι : Type u_1} {l : Filter.{u_1} ι} (a : ι → Real) (s : ι → NNReal) (L : Real),
+  @Filter.Tendsto.{u_1, 0} ι Real
+      (fun n =>
+        @Inv.inv.{0} Real Real.instInv
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (a n)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      l
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) →
+    @Filter.Eventually.{u_1} ι
+        (fun n =>
+          @LT.lt.{0} NNReal (@Preorder.toLT.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+            (@OfNat.ofNat.{0} NNReal (nat_lit 0) (@Zero.toOfNat0.{0} NNReal NNReal.instZero)) (s n))
+        l →
+      ∀ (D : SquareIce.InfiniteVolume.StationaryModel)
+        (G : SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : SquareIce.CellGrid.Rect) (ν : Real)
+        (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+        (P : SquareIce.FiniteCell.Datum2) (i : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment)
+        (start : SquareIce.InfiniteVolume.Lattice),
+        @Filter.Tendsto.{u_1, 0} ι Real
+            (fun n =>
+              SquareIce.FullPlaneWalk.PhysicalNormalizedDiagonalBracket.normalizedFixedTimePhysicalOccupation (a n) i
+                (SquareIce.FullPlaneWalk.tiledTrialObservable D G U ν hν P) ω start (s n))
+            l
+            (@nhds.{0} Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              L) →
+          @Filter.Tendsto.{u_1, 0} ι Real
+            (fun n =>
+              @MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace Real
+                Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                (@SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.completedSpace.{0}
+                  SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+                  (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                    (Nat → SquareIce.FullPlaneWalk.Choice)
+                    (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+                    (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                      @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                        (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        Bool.instMeasurableSpace))
+                  (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start))
+                (SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.completedIndependentQuenchedLaw ω
+                  start)
+                fun z =>
+                SquareIce.FullPlaneWalk.CorrectedNaturalNullCompletedCovariation.normalizedProjectedRealCovariation
+                  (a n) i i (SquareIce.FullPlaneWalk.tiledTrialObservable D G U ν hν P) ω start (s n) z)
+            l
+            (@nhds.{0} Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              L)
+'SquareIce.FullPlaneWalk.CorrectedNaturalProjectedScalarMoment.tendsto_integral_tiledTrialNormalizedProjectedRealCovariation_self_completed_of_occupation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

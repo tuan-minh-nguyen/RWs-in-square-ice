@@ -1,0 +1,1755 @@
+SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.intervalCylinder_subset_cumulativeTailCylinder_of_upper : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  {R : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) R →
+    ∀ (N : Nat) (x : SquareIce.InfiniteVolume.Lattice),
+      @LE.le.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+        (@Preorder.toLE.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+          (@PartialOrder.toPreorder.{0} (Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+            (@Finset.instPartialOrder.{0} SquareIce.ComponentBandBridge.OddFaceIndex)))
+        (SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments.intervalCylinder D hfinite R
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) N)
+          x)
+        (SquareIce.InfiniteVolume.NativeAbsoluteBandKhintchineRate.cumulativeTailCylinder D hfinite N x)
+'SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.intervalCylinder_subset_cumulativeTailCylinder_of_upper' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.integrable_and_integral_originalCumulativeInterval_sq_le_of_source_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∀
+        (hfinite :
+          ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+            @Filter.Eventually.{0} SquareIce.Environment
+              (fun ω =>
+                SquareIce.ComponentBandBridge.FiniteComponentAt
+                  (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+              (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                (@MeasureTheory.Measure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                ⋯ D.π))
+        {M N : Nat},
+        @LE.le.{0} Nat instLENat M N →
+          ∀ (x : SquareIce.InfiniteVolume.Lattice) (Cs : Real),
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) Cs →
+              (∀ (y : SquareIce.InfiniteVolume.Lattice) (j : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                      SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) y j)
+                    Cs) →
+                have f := fun ω =>
+                  @HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (∑
+                      n ∈
+                        @Finset.Ico.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) M
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))),
+                      @SquareIce.ComponentBandBridge.ComponentNormalized.AEActualBandData.normalizedValue.{0} D
+                        SquareIce.ComponentBandBridge.OddFaceIndex
+                        (SquareIce.ComponentBandBridge.AEActualBandData.dyadicBand D hfinite n) x ω)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)));
+                And
+                  (@MeasureTheory.Integrable.{0, 0} Real
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+                      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+                    SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment f D.π)
+                  (And
+                    (@LE.le.{0} Real Real.instLE
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω => f ω))
+                    (@LE.le.{0} Real Real.instLE
+                      (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω => f ω)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@Nat.cast.{0} Real Real.instNatCast
+                            (SquareIce.ComponentSigns.oddDF
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                          Cs)
+                        (@Nat.cast.{0} Real Real.instNatCast
+                          (SquareIce.BandMoments.bandJ
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                              M)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                              N))))))
+'SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.integrable_and_integral_originalCumulativeInterval_sq_le_of_source_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.integrable_and_integral_cumulativeIntervalPhaseValue_sq_le_of_source_bound : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∀
+        (hfinite :
+          ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+            @Filter.Eventually.{0} SquareIce.Environment
+              (fun ω =>
+                SquareIce.ComponentBandBridge.FiniteComponentAt
+                  (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+              (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                (@MeasureTheory.Measure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                ⋯ D.π))
+        {M N : Nat},
+        @LE.le.{0} Nat instLENat M N →
+          ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (x : SquareIce.InfiniteVolume.Lattice) (Cs : Real),
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) Cs →
+              (∀ (y : SquareIce.InfiniteVolume.Lattice) (j : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                      SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) y j)
+                    Cs) →
+                have f := fun ω =>
+                  @HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.cumulativeIntervalPhaseValue D hfinite M
+                      N σ x ω)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)));
+                And
+                  (@MeasureTheory.Integrable.{0, 0} Real
+                    (@UniformSpace.toTopologicalSpace.{0} Real
+                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+                      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+                    SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment f D.π)
+                  (And
+                    (@LE.le.{0} Real Real.instLE
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω => f ω))
+                    (@LE.le.{0} Real Real.instLE
+                      (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω => f ω)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@Nat.cast.{0} Real Real.instNatCast
+                            (SquareIce.ComponentSigns.oddDF
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                          Cs)
+                        (@Nat.cast.{0} Real Real.instNatCast
+                          (SquareIce.BandMoments.bandJ
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                              M)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                              N))))))
+'SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.integrable_and_integral_cumulativeIntervalPhaseValue_sq_le_of_source_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.cumulativeOldCellResponseBound : (D :
+    SquareIce.InfiniteVolume.StationaryModel) →
+  (∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)) →
+    Nat →
+      (U : SquareIce.CellGrid.Rect) →
+        SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U →
+          SquareIce.InfiniteVolume.Lattice → Real → SquareIce.FiniteCell.Datum2 → Real
+'SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.cumulativeOldCellResponseBound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.ae_abs_cumulativeOldCellPotentialResponse_le : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (hfinite :
+    ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          SquareIce.ComponentBandBridge.FiniteComponentAt
+            (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π))
+  {M N : Nat},
+  @LE.le.{0} Nat instLENat M N →
+    ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (U : SquareIce.CellGrid.Rect)
+      (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (x : SquareIce.InfiniteVolume.Lattice) (ν : Real)
+      (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+      (P : SquareIce.FiniteCell.Datum2),
+      @Filter.Eventually.{0} SquareIce.Environment
+        (fun ω =>
+          @LE.le.{0} Real Real.instLE
+            (@abs.{0} Real Real.lattice Real.instAddGroup
+              (@Inner.inner.{0, 0} Real SquareIce.FiniteCell.Datum2
+                (@InnerProductSpace.toInner.{0, 0} Real SquareIce.FiniteCell.Datum2 Real.instRCLike
+                  (@WithLp.instProdSeminormedAddCommGroup.{0, 0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        ⋯))
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    fact_one_le_two_ennreal
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                      (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                      (@PiLp.normedAddCommGroup.{0, 0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            PiLp.innerProductSpace._proof_1))
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                        fact_one_le_two_ennreal
+                        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                        Real.normedAddCommGroup))
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                      (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                      (@PiLp.normedAddCommGroup.{0, 0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            PiLp.innerProductSpace._proof_1))
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                        fact_one_le_two_ennreal
+                        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                        Real.normedAddCommGroup)))
+                  (@WithLp.instProdInnerProductSpace.{0, 0, 0} Real
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    Real.instRCLike
+                    (@PiLp.normedAddCommGroup.{0, 0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_1))
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                      fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                      Real.normedAddCommGroup)
+                    (@PiLp.innerProductSpace.{0, 0, 0} Real Real.instRCLike
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                      (fun i => Real.normedAddCommGroup) fun i =>
+                      @RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)
+                    (@PiLp.normedAddCommGroup.{0, 0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_1))
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                      fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                      Real.normedAddCommGroup)
+                    (@PiLp.innerProductSpace.{0, 0, 0} Real Real.instRCLike
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                      (fun i => Real.normedAddCommGroup) fun i =>
+                      @RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)))
+                (SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.potentialShearDatum P)
+                (@DFunLike.coe.{1, 1, 1}
+                  (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                    (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                    SquareIce.FiniteCell.Datum2 SquareIce.FiniteCell.Datum2
+                    (@AddCommGroup.toAddCommMonoid.{0} SquareIce.FiniteCell.Datum2
+                      (@WithLp.instAddCommGroup.{0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.FiniteCell.PairSpace._proof_1))
+                        (Prod.{0, 0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                        (@Prod.instAddCommGroup.{0, 0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))))
+                    (@AddCommGroup.toAddCommMonoid.{0} SquareIce.FiniteCell.Datum2
+                      (@WithLp.instAddCommGroup.{0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.FiniteCell.PairSpace._proof_1))
+                        (Prod.{0, 0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                        (@Prod.instAddCommGroup.{0, 0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))))
+                    (@WithLp.instModule.{0, 0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          SquareIce.FiniteCell.PairSpace._proof_1))
+                      Real
+                      (Prod.{0, 0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                      Real.semiring
+                      (@Prod.instAddCommGroup.{0, 0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@WithLp.instAddCommGroup.{0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup))
+                        (@WithLp.instAddCommGroup.{0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)))
+                      (@Prod.instModule.{0, 0, 0} Real
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        Real.semiring
+                        (@AddCommGroup.toAddCommMonoid.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))
+                        (@AddCommGroup.toAddCommMonoid.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          Real
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          Real.semiring
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)
+                          (@Pi.Function.module.{0, 0, 0}
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real Real.semiring
+                            (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                            (@Semiring.toModule.{0} Real Real.semiring)))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          Real
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          Real.semiring
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)
+                          (@Pi.Function.module.{0, 0, 0}
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real Real.semiring
+                            (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                            (@Semiring.toModule.{0} Real Real.semiring)))))
+                    (@WithLp.instModule.{0, 0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          SquareIce.FiniteCell.PairSpace._proof_1))
+                      Real
+                      (Prod.{0, 0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                      Real.semiring
+                      (@Prod.instAddCommGroup.{0, 0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@WithLp.instAddCommGroup.{0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup))
+                        (@WithLp.instAddCommGroup.{0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)))
+                      (@Prod.instModule.{0, 0, 0} Real
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        Real.semiring
+                        (@AddCommGroup.toAddCommMonoid.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))
+                        (@AddCommGroup.toAddCommMonoid.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          Real
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          Real.semiring
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)
+                          (@Pi.Function.module.{0, 0, 0}
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real Real.semiring
+                            (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                            (@Semiring.toModule.{0} Real Real.semiring)))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          Real
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          Real.semiring
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)
+                          (@Pi.Function.module.{0, 0, 0}
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real Real.semiring
+                            (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                            (@Semiring.toModule.{0} Real Real.semiring))))))
+                  SquareIce.FiniteCell.Datum2 (fun x => SquareIce.FiniteCell.Datum2)
+                  (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real SquareIce.FiniteCell.Datum2 SquareIce.FiniteCell.Datum2
+                    Real.semiring Real.semiring
+                    (@AddCommGroup.toAddCommMonoid.{0} SquareIce.FiniteCell.Datum2
+                      (@WithLp.instAddCommGroup.{0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.FiniteCell.PairSpace._proof_1))
+                        (Prod.{0, 0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                        (@Prod.instAddCommGroup.{0, 0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))))
+                    (@AddCommGroup.toAddCommMonoid.{0} SquareIce.FiniteCell.Datum2
+                      (@WithLp.instAddCommGroup.{0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.FiniteCell.PairSpace._proof_1))
+                        (Prod.{0, 0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                        (@Prod.instAddCommGroup.{0, 0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))))
+                    (@WithLp.instModule.{0, 0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          SquareIce.FiniteCell.PairSpace._proof_1))
+                      Real
+                      (Prod.{0, 0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                      Real.semiring
+                      (@Prod.instAddCommGroup.{0, 0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@WithLp.instAddCommGroup.{0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup))
+                        (@WithLp.instAddCommGroup.{0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)))
+                      (@Prod.instModule.{0, 0, 0} Real
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        Real.semiring
+                        (@AddCommGroup.toAddCommMonoid.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))
+                        (@AddCommGroup.toAddCommMonoid.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          Real
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          Real.semiring
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)
+                          (@Pi.Function.module.{0, 0, 0}
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real Real.semiring
+                            (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                            (@Semiring.toModule.{0} Real Real.semiring)))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          Real
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          Real.semiring
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)
+                          (@Pi.Function.module.{0, 0, 0}
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real Real.semiring
+                            (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                            (@Semiring.toModule.{0} Real Real.semiring)))))
+                    (@WithLp.instModule.{0, 0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          SquareIce.FiniteCell.PairSpace._proof_1))
+                      Real
+                      (Prod.{0, 0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                      Real.semiring
+                      (@Prod.instAddCommGroup.{0, 0}
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@WithLp.instAddCommGroup.{0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup))
+                        (@WithLp.instAddCommGroup.{0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)))
+                      (@Prod.instModule.{0, 0, 0} Real
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        Real.semiring
+                        (@AddCommGroup.toAddCommMonoid.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))
+                        (@AddCommGroup.toAddCommMonoid.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                              (fun x => Real) i)
+                            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (fun x => Real) fun i => Real.instAddCommGroup)))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          Real
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          Real.semiring
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)
+                          (@Pi.Function.module.{0, 0, 0}
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real Real.semiring
+                            (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                            (@Semiring.toModule.{0} Real Real.semiring)))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          Real
+                          ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) → (fun x => Real) i)
+                          Real.semiring
+                          (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (fun x => Real) fun i => Real.instAddCommGroup)
+                          (@Pi.Function.module.{0, 0, 0}
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real Real.semiring
+                            (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                            (@Semiring.toModule.{0} Real Real.semiring)))))
+                    (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                  (SquareIce.CelisoReflection.AEObservableResponse.observableCoarse
+                    (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedPhaseObservable D
+                      hfinite M σ)
+                    U ν hν θ x ω)
+                  (SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.potentialShearDatum P))))
+            (SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.cumulativeOldCellResponseBound D
+              hfinite N U
+              (@HSub.hSub.{0, 0, 0} (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                (@instHSub.{0} (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                  (@Prod.instSub.{0, 0} (ZMod U.m) (ZMod U.n)
+                    (@SubNegMonoid.toSub.{0} (ZMod U.m)
+                      (@AddGroup.toSubNegMonoid.{0} (ZMod U.m)
+                        (@AddGroupWithOne.toAddGroup.{0} (ZMod U.m)
+                          (@Ring.toAddGroupWithOne.{0} (ZMod U.m)
+                            (@CommRing.toRing.{0} (ZMod U.m) (ZMod.commRing U.m))))))
+                    (@SubNegMonoid.toSub.{0} (ZMod U.n)
+                      (@AddGroup.toSubNegMonoid.{0} (ZMod U.n)
+                        (@AddGroupWithOne.toAddGroup.{0} (ZMod U.n)
+                          (@Ring.toAddGroupWithOne.{0} (ZMod U.n)
+                            (@CommRing.toRing.{0} (ZMod U.n) (ZMod.commRing U.n))))))))
+                θ
+                (SquareIce.InfiniteVolume.StationaryCellTrial.offsetCast U
+                  (SquareIce.ComponentBandBridge.phaseAnchor σ)))
+              (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                SquareIce.InfiniteVolume.Lattice
+                (@instHSub.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+                x (SquareIce.ComponentBandBridge.phaseAnchor σ))
+              ν P))
+        (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+          (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          ⋯ D.π)
+'SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.ae_abs_cumulativeOldCellPotentialResponse_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.integral_protective_cumulativeInterval_quadraticShear_bounds : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel)
+  (E :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π),
+  SquareIce.TorusLimit.ActualSameScaleCrossingInterface D E →
+    SquareIce.ComponentBandBridge.CompatibleO1.E3PhysicalComponentSignInput D →
+      ∀
+        (hfinite :
+          ∀ (seed : SquareIce.ComponentBandBridge.OddFaceIndex),
+            @Filter.Eventually.{0} SquareIce.Environment
+              (fun ω =>
+                SquareIce.ComponentBandBridge.FiniteComponentAt
+                  (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) seed) ω)
+              (@MeasureTheory.ae.{0, 0} SquareIce.Environment
+                (@MeasureTheory.Measure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                ⋯ D.π))
+        {M N : Nat},
+        @LE.le.{0} Nat instLENat M N →
+          ∀ (σ : SquareIce.InfiniteVolume.PhaseAugmented.Phase) (U : SquareIce.CellGrid.Rect)
+            (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (x : SquareIce.InfiniteVolume.Lattice)
+            (ν : Real)
+            (hν :
+              @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+            (P : SquareIce.FiniteCell.Datum2) (Cs : Real),
+            @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) Cs →
+              (∀ (y : SquareIce.InfiniteVolume.Lattice) (j : Nat),
+                  @LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                      SquareIce.TorusLimit.sourceDyadicEnergy (SquareIce.normalizedHeight ω) y j)
+                    Cs) →
+                have J := SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.potentialShearDatum P;
+                have c := fun ω =>
+                  SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.cumulativeIntervalPhaseValue D hfinite M N σ
+                    (SquareIce.InfiniteVolume.StationaryCellTrial.cellAnchor U θ x) ω;
+                have q := fun ω =>
+                  @Inner.inner.{0, 0} Real SquareIce.FiniteCell.Datum2
+                    (@InnerProductSpace.toInner.{0, 0} Real SquareIce.FiniteCell.Datum2 Real.instRCLike
+                      (@WithLp.instProdSeminormedAddCommGroup.{0, 0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            ⋯))
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        fact_one_le_two_ennreal
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@PiLp.normedAddCommGroup.{0, 0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                            fact_one_le_two_ennreal
+                            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                            Real.normedAddCommGroup))
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+                          (EuclideanSpace.{0, 0} Real
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@PiLp.normedAddCommGroup.{0, 0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                PiLp.innerProductSpace._proof_1))
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                            fact_one_le_two_ennreal
+                            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                            Real.normedAddCommGroup)))
+                      (@WithLp.instProdInnerProductSpace.{0, 0, 0} Real
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        Real.instRCLike
+                        (@PiLp.normedAddCommGroup.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                          fact_one_le_two_ennreal
+                          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                          Real.normedAddCommGroup)
+                        (@PiLp.innerProductSpace.{0, 0, 0} Real Real.instRCLike
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                          (fun i => Real.normedAddCommGroup) fun i =>
+                          @RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)
+                        (@PiLp.normedAddCommGroup.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              PiLp.innerProductSpace._proof_1))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                          fact_one_le_two_ennreal
+                          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun i =>
+                          Real.normedAddCommGroup)
+                        (@PiLp.innerProductSpace.{0, 0, 0} Real Real.instRCLike
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                          (fun i => Real.normedAddCommGroup) fun i =>
+                          @RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)))
+                    J
+                    (@DFunLike.coe.{1, 1, 1}
+                      (@LinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring
+                        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+                        SquareIce.FiniteCell.Datum2 SquareIce.FiniteCell.Datum2
+                        (@AddCommGroup.toAddCommMonoid.{0} SquareIce.FiniteCell.Datum2
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.FiniteCell.PairSpace._proof_1))
+                            (Prod.{0, 0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                            (@Prod.instAddCommGroup.{0, 0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))))
+                        (@AddCommGroup.toAddCommMonoid.{0} SquareIce.FiniteCell.Datum2
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.FiniteCell.PairSpace._proof_1))
+                            (Prod.{0, 0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                            (@Prod.instAddCommGroup.{0, 0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.FiniteCell.PairSpace._proof_1))
+                          Real
+                          (Prod.{0, 0}
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                          Real.semiring
+                          (@Prod.instAddCommGroup.{0, 0}
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (@WithLp.instAddCommGroup.{0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup))
+                            (@WithLp.instAddCommGroup.{0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)))
+                          (@Prod.instModule.{0, 0, 0} Real
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            Real.semiring
+                            (@AddCommGroup.toAddCommMonoid.{0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))
+                            (@AddCommGroup.toAddCommMonoid.{0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))
+                            (@WithLp.instModule.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              Real
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              Real.semiring
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)
+                              (@Pi.Function.module.{0, 0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real
+                                Real.semiring
+                                (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                                (@Semiring.toModule.{0} Real Real.semiring)))
+                            (@WithLp.instModule.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              Real
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              Real.semiring
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)
+                              (@Pi.Function.module.{0, 0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real
+                                Real.semiring
+                                (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                                (@Semiring.toModule.{0} Real Real.semiring)))))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.FiniteCell.PairSpace._proof_1))
+                          Real
+                          (Prod.{0, 0}
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                          Real.semiring
+                          (@Prod.instAddCommGroup.{0, 0}
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (@WithLp.instAddCommGroup.{0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup))
+                            (@WithLp.instAddCommGroup.{0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)))
+                          (@Prod.instModule.{0, 0, 0} Real
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            Real.semiring
+                            (@AddCommGroup.toAddCommMonoid.{0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))
+                            (@AddCommGroup.toAddCommMonoid.{0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))
+                            (@WithLp.instModule.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              Real
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              Real.semiring
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)
+                              (@Pi.Function.module.{0, 0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real
+                                Real.semiring
+                                (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                                (@Semiring.toModule.{0} Real Real.semiring)))
+                            (@WithLp.instModule.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              Real
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              Real.semiring
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)
+                              (@Pi.Function.module.{0, 0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real
+                                Real.semiring
+                                (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                                (@Semiring.toModule.{0} Real Real.semiring))))))
+                      SquareIce.FiniteCell.Datum2 (fun x => SquareIce.FiniteCell.Datum2)
+                      (@LinearMap.instFunLike.{0, 0, 0, 0} Real Real SquareIce.FiniteCell.Datum2
+                        SquareIce.FiniteCell.Datum2 Real.semiring Real.semiring
+                        (@AddCommGroup.toAddCommMonoid.{0} SquareIce.FiniteCell.Datum2
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.FiniteCell.PairSpace._proof_1))
+                            (Prod.{0, 0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                            (@Prod.instAddCommGroup.{0, 0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))))
+                        (@AddCommGroup.toAddCommMonoid.{0} SquareIce.FiniteCell.Datum2
+                          (@WithLp.instAddCommGroup.{0}
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.FiniteCell.PairSpace._proof_1))
+                            (Prod.{0, 0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                            (@Prod.instAddCommGroup.{0, 0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.FiniteCell.PairSpace._proof_1))
+                          Real
+                          (Prod.{0, 0}
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                          Real.semiring
+                          (@Prod.instAddCommGroup.{0, 0}
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (@WithLp.instAddCommGroup.{0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup))
+                            (@WithLp.instAddCommGroup.{0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)))
+                          (@Prod.instModule.{0, 0, 0} Real
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            Real.semiring
+                            (@AddCommGroup.toAddCommMonoid.{0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))
+                            (@AddCommGroup.toAddCommMonoid.{0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))
+                            (@WithLp.instModule.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              Real
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              Real.semiring
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)
+                              (@Pi.Function.module.{0, 0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real
+                                Real.semiring
+                                (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                                (@Semiring.toModule.{0} Real Real.semiring)))
+                            (@WithLp.instModule.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              Real
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              Real.semiring
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)
+                              (@Pi.Function.module.{0, 0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real
+                                Real.semiring
+                                (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                                (@Semiring.toModule.{0} Real Real.semiring)))))
+                        (@WithLp.instModule.{0, 0}
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.FiniteCell.PairSpace._proof_1))
+                          Real
+                          (Prod.{0, 0}
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                          Real.semiring
+                          (@Prod.instAddCommGroup.{0, 0}
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (@WithLp.instAddCommGroup.{0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup))
+                            (@WithLp.instAddCommGroup.{0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)))
+                          (@Prod.instModule.{0, 0, 0} Real
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            (EuclideanSpace.{0, 0} Real
+                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                            Real.semiring
+                            (@AddCommGroup.toAddCommMonoid.{0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))
+                            (@AddCommGroup.toAddCommMonoid.{0}
+                              (EuclideanSpace.{0, 0} Real
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@WithLp.instAddCommGroup.{0}
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    PiLp.innerProductSpace._proof_1))
+                                ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                  (fun x => Real) i)
+                                (@Pi.addCommGroup.{0, 0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                  fun i => Real.instAddCommGroup)))
+                            (@WithLp.instModule.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              Real
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              Real.semiring
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)
+                              (@Pi.Function.module.{0, 0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real
+                                Real.semiring
+                                (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                                (@Semiring.toModule.{0} Real Real.semiring)))
+                            (@WithLp.instModule.{0, 0}
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  PiLp.innerProductSpace._proof_1))
+                              Real
+                              ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+                                (fun x => Real) i)
+                              Real.semiring
+                              (@Pi.addCommGroup.{0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (fun x => Real)
+                                fun i => Real.instAddCommGroup)
+                              (@Pi.Function.module.{0, 0, 0}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real
+                                Real.semiring
+                                (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                                (@Semiring.toModule.{0} Real Real.semiring)))))
+                        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+                      (SquareIce.CelisoReflection.AEObservableResponse.observableCoarse
+                        (SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection.cumulativeNormalizedPhaseObservable
+                          D hfinite M σ)
+                        U ν hν θ x ω)
+                      J);
+                And
+                  (@LE.le.{0} Real Real.instLE
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                      @Set.indicator.{0, 0} SquareIce.Environment Real Real.instZero
+                        (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                          SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.CumulativeCellConstantBetween D
+                            hfinite M N σ U θ x ω)
+                        (fun ω =>
+                          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (c ω) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (q ω))
+                        ω))
+                  (@LE.le.{0} Real Real.instLE
+                    (@MeasureTheory.integral.{0, 0} SquareIce.Environment Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π fun ω =>
+                      @Set.indicator.{0, 0} SquareIce.Environment Real Real.instZero
+                        (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                          SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.CumulativeCellConstantBetween D
+                            hfinite M N σ U θ x ω)
+                        (fun ω =>
+                          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (c ω) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (q ω))
+                        ω)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.cumulativeOldCellResponseBound
+                        D hfinite N U
+                        (@HSub.hSub.{0, 0, 0} (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                          (@instHSub.{0} (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+                            (@Prod.instSub.{0, 0} (ZMod U.m) (ZMod U.n)
+                              (@SubNegMonoid.toSub.{0} (ZMod U.m)
+                                (@AddGroup.toSubNegMonoid.{0} (ZMod U.m)
+                                  (@AddGroupWithOne.toAddGroup.{0} (ZMod U.m)
+                                    (@Ring.toAddGroupWithOne.{0} (ZMod U.m)
+                                      (@CommRing.toRing.{0} (ZMod U.m) (ZMod.commRing U.m))))))
+                              (@SubNegMonoid.toSub.{0} (ZMod U.n)
+                                (@AddGroup.toSubNegMonoid.{0} (ZMod U.n)
+                                  (@AddGroupWithOne.toAddGroup.{0} (ZMod U.n)
+                                    (@Ring.toAddGroupWithOne.{0} (ZMod U.n)
+                                      (@CommRing.toRing.{0} (ZMod U.n) (ZMod.commRing U.n))))))))
+                          θ
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.offsetCast U
+                            (SquareIce.ComponentBandBridge.phaseAnchor σ)))
+                        (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                          SquareIce.InfiniteVolume.Lattice
+                          (@instHSub.{0} SquareIce.InfiniteVolume.Lattice
+                            (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+                          x (SquareIce.ComponentBandBridge.phaseAnchor σ))
+                        ν P)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@Nat.cast.{0} Real Real.instNatCast
+                            (SquareIce.ComponentSigns.oddDF
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                          Cs)
+                        (@Nat.cast.{0} Real Real.instNatCast
+                          (SquareIce.BandMoments.bandJ
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                              M)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                              N))))))
+'SquareIce.ComponentBandBridge.CumulativeChangingCellQuadraticShearMoment.integral_protective_cumulativeInterval_quadraticShear_bounds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

@@ -1,12 +1,12 @@
-# Next proof work after the 1,606/1016 checkpoint
+# Next proof work after the 1,615/1024 checkpoint
 
 ## Authoritative checkpoint
 
-The predecessor is `b7d01e8a6c40af5f31961d96b2b88380ac298de7`. This
-integration verifies **1,606 local Lean modules / 1,016 audits**, **26,136
-permitted axiom groups** and **373 axiom-free declarations** in 2,506
-seconds (cache-assisted, not from empty). Frozen input digest `9a3197de1180766bb18cc6bcdcf622bae7e892eaeb9d89ef5a06b66e8aae5600`.
-Read [SMX0T361C_INTEGRATION.md](SMX0T361C_INTEGRATION.md) for exact scopes.
+The predecessor is `19bdb8d25ce5ea0c27959f90839fbe89101b8581`. This
+integration verifies **1,615 local Lean modules / 1,024 audits**, **26,271
+permitted axiom groups** and **373 axiom-free declarations** in 2,488
+seconds (cache-assisted, not from empty). Frozen input digest `4c20a0fa2a64cecd0c45eca655b59c81a8c51154d9fdd1d6fa6b14f8788fa4c7`.
+Read [SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md) for exact scopes.
 Fetch/check HEAD before installing later private submissions. `qip`,
 `MainMomentStatement`, `thm:main`, physical response, qcur, changing-cell
 statistics and normalized bracket limits remain open.

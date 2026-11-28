@@ -1,4 +1,4 @@
-**Publication status:** the consolidated **1,606-source / 1016-audit** registry
+**Publication status:** the consolidated **1,615-source / 1024-audit** registry
 is complete. Its additions establish conditional physical-component mixed-shear
 cancellation, an explicit residual covariance defect, qfb terminal algebra and
 bracket bounds, normalized trial-skew and changing-trial estimates, a regular
@@ -6,7 +6,7 @@ covariation-to-bracket bridge, and exact finite-DLR fourth moments. They leave
 `qip`, `MainMomentStatement`, `thm:main`, intended realization, physical response,
 actual qcur, changing-cell contraction and projected bracket limits open.
 The complete descriptions and input boundaries are in
-[SMX0T361C_INTEGRATION.md](SMX0T361C_INTEGRATION.md). Preceding bounded packages
+[SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md). Preceding bounded packages
 are in [SMX0S4RGD_INTEGRATION.md](SMX0S4RGD_INTEGRATION.md) and
 [SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md). The next obligations are
 in [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
@@ -170,16 +170,16 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,606 Lean source files** and
-all **1,016 registered audits**, with **26,136 permitted axiom groups** and
+The latest **completed global pipeline** checked **1,615 Lean source files** and
+all **1,024 registered audits**, with **26,271 permitted axiom groups** and
 **373 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound`
-occur in audited declarations. See `BUILD_1606_dependency_aware.log` and
-`verification/run-1606.log`; build plus registry took 2,506 seconds with
+occur in audited declarations. See `BUILD_1615_dependency_aware.log` and
+`verification/run-1615.log`; build plus registry took 2,488 seconds with
 byte-identical frozen inputs and the verified cache, not from empty. Counts are
-in `verification/final-1606-gate.json`; the forbidden construct scan is
-`verification/source-1606-scan.txt`. None of the remaining statistical inputs
+in `verification/final-1615-gate.json`; the forbidden construct scan is
+`verification/source-1615-scan.txt`. None of the remaining statistical inputs
 or main conclusions is implied. Scope is in
-[SMX0T361C_INTEGRATION.md](SMX0T361C_INTEGRATION.md) and the continuing work
+[SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md) and the continuing work
 order [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
 
 The first six follow-up packages added an unconditional diagonal Green lower

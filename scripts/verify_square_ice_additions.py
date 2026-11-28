@@ -1080,6 +1080,14 @@ AUDITS = [
     "NativeComponentFourthCovarianceAudit.lean",
     "TiledCorrectorForwardBackwardCurrentAudit.lean",
     "CumulativeChangingCellAddedSignResamplingAudit.lean",
+    "CumulativeChangingCellQuadraticShearMomentAudit.lean",
+    "CellJoinedMoserBaseEstimateAudit.lean",
+    "TiledCorrectorForwardBackwardCurrentHcurAudit.lean",
+    "CumulativeFairTrialNormalizedControlAudit.lean",
+    "NativeComponentFourthCrossCovarianceAudit.lean",
+    "CorrectedNaturalProjectedScalarMomentAudit.lean",
+    "TiledCorrectorForwardJumpCompensationAudit.lean",
+    "CumulativeFairResidualDefectHodgeAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
