@@ -23,18 +23,18 @@ and common-carrier requirements.
 
 ## Verified starting point and source of truth
 
-The published 1,542-source predecessor is
-`b30af84b067c4dd1b05b228824148fc8aba3922d`, based on
-`da54ff63f0dfd750975ffd224c82af64112559c4`. The completed final common-limit
-gate checked **1,550 local Lean sources / 961 audits**, with **25,346
+The published common-limit predecessor is
+`7c46935e0a0270e93c5c1ca82f977d143dc85456`. The final follow-up registry
+checked **1,559 local Lean sources / 969 audits**, with **25,468
 nonempty permitted-axiom groups** and **371 axiom-free reports**, in
-**2,194 seconds** (cache-assisted). The frozen input digest before and after
-was `b827d6eb19ad8bf82910e78dff2c78e211dbf8fb60667063d48cb09f1ff9f7f3`.
-The records are `verification/final-1550-gate.json`, `verification/run-1550.log`
-and `verification/source-1550-scan.txt` under `results/formalization/`.
-The bounded theorem and its three sourced premises are documented in
-[SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md). Check the actual current
-HEAD and fetch/merge remote updates normally before the next integration.
+**2,361 seconds** (cache-assisted). The frozen input digest before and after
+was `64e28c04fe9c90e5c8ad71ec5b03499f32e8f5a8b72c303534ecd3b6dfb9ee81`.
+The records are `verification/final-1559-gate.json`, `verification/run-1559.log`
+and `verification/source-1559-scan.txt` under `results/formalization/`.
+The bounded follow-up packages are documented in
+[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md). They retain explicit
+restricted-flip, radius, cell and corrected-process statistical premises. Check
+actual HEAD and fetch/merge remote updates normally before the next integration.
 
 Read first:
 

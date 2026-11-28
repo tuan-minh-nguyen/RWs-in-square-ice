@@ -9,17 +9,20 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,550 local sources** and **961
-registered audits**, reporting **25,346 nonempty permitted-axiom groups** and
-**371 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound`
-occur in audited declarations. Logs are
-`BUILD_1550_dependency_aware.log` and `verification/run-1550.log`. Build plus
-audit took 2,194 seconds. This verifies the conditional common torus-limit
-identification and its same-model reversible radius/energy application in
-addition to the preceding entropy, covariance and counting infrastructure.
-Serial auditing used the verified local compilation cache; this was not a
-from-empty rebuild. Input hashes were unchanged. The three retained sourced
-premises and the full scope boundary are in
+The latest completed global gate checked **1,559 local sources** and **969
+registered audits**, reporting **25,468 nonempty permitted-axiom groups** and
+**371 axiom-free reports**. All 122 new declaration reports are nonempty.
+Only `propext`, `Classical.choice` and `Quot.sound` occur in audited declarations.
+Logs are
+`BUILD_1559_dependency_aware.log` and `verification/run-1559.log`. Build plus
+audit took 2,361 seconds. This verifies bounded restricted-flip, fixed-cutoff,
+response, entropy and corrected-process mechanisms in addition to the
+conditional common torus limit. It does not prove changing-scale celiso,
+actual bracket limits, physical small-mass response or QIP. Serial auditing
+used the verified local compilation cache; this was not a from-empty rebuild.
+Input hashes were unchanged. Scope is documented in
+[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md), while the three sourced
+common-limit premises remain in
 [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md). See
 [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md) for the remaining work,
 and
@@ -29,6 +32,14 @@ retained statistical premises.
 
 Latest proof/scope records:
 
+- `SMX0G4ZWA_INTEGRATION.md`: restricted finite-cylinder flips and common-limit
+  marked signs; cumulative raw/normalized fixed-phase matrix normalization;
+  common-cutoff omitted tails; exact full/reversible gap identities and
+  arbitrary-mass response transport; abstract spectral obstruction to a
+  stand-alone reversible three-halves argument; arbitrary stopped-increment
+  identities and corrected-real covariation plus Whitt reduction. None of these
+  discharges changing-cell estimates, physical response, actual bracket
+  convergence or full realization/QIP.
 - `SMX0EMYPP_INTEGRATION.md`: actual finite-sector uniform-source identities,
   per-atom and Shannon-entropy bounds, maximal-colouring recovery, the common
   environment law and its balanced/both-zero-winding full convergence, one

@@ -1025,6 +1025,14 @@ AUDITS = [
     "ConditionedEquivarianceAudit.lean",
     "EntropyRigidityAudit.lean",
     "CommonLimitApplicationAudit.lean",
+    "RestrictedGoodSeedsDLRAudit.lean",
+    "CorrectedNaturalRealCovariationAudit.lean",
+    "PhysicalStoppedIncrementModulusAudit.lean",
+    "ResponseDefectSkewDecompositionAudit.lean",
+    "CumulativeSameFieldAudit.lean",
+    "NativeCelmass2DyadicResponseAudit.lean",
+    "MaxEntropyMixtureRigidityAudit.lean",
+    "DirectSkewSpectralObstructionAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

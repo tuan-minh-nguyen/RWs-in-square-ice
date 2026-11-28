@@ -1,10 +1,12 @@
 # Square-ice formalization
 
-**Publication status:** the consolidated **1,550-source / 961-audit** registry
-is complete. It adds the conditional common torus-limit identification and its
-same-model reversible application, retaining exactly three sourced premises.
-That result is scoped in [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md).
-It does not complete a pivotal gate or main theorem. The square-axis and
+**Publication status:** the consolidated **1,559-source / 969-audit** registry
+is complete. It adds a common torus-limit application plus bounded restricted-
+flip, fixed-cutoff, response-defect, entropy, spectral-obstruction and
+corrected-process packages, all with explicit retained inputs. These are scoped
+in [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md) and
+[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md).
+They do not complete a pivotal gate or main theorem. The square-axis and
 stopped-radius work is documented in
 [SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md) and
 [SMX08TMG1_INTEGRATION.md](SMX08TMG1_INTEGRATION.md); the separate winding
@@ -175,22 +177,23 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,550 Lean source files** and
-all **961 registered audits**, with **25,346 permitted axiom groups** and **371
+The latest **completed global pipeline** checked **1,559 Lean source files** and
+all **969 registered audits**, with **25,468 permitted axiom groups** and **371
 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound` occur
-in audited declarations. See `BUILD_1550_dependency_aware.log` and
-`verification/run-1550.log`; build plus registry took 2,194 seconds with
+in audited declarations. See `BUILD_1559_dependency_aware.log` and
+`verification/run-1559.log`; build plus registry took 2,361 seconds with
 identical frozen inputs. This is cache-assisted, not a from-empty rebuild.
-Machine metrics are in `verification/final-1550-gate.json` and the full
-comment/string-stripped source scan is `verification/source-1550-scan.txt`.
-It includes the conditional common-limit identification, its same-model
-reversible radius/energy application, finite-box entropy, maximal-colouring
-infrastructure, raw pre-stopping covariance and earlier counting/covariation
-work. The latter compact-window transport
-upgrades existing diagonal pointwise weak bracket convergence to compact-window
-convergence in probability, assuming zero initialization and monotonicity. It
-does not construct the actual covariation, statistical convergence or normalized
-QIP. The proof boundary and next work order are
+Machine metrics are in `verification/final-1559-gate.json` and the full
+comment/string-stripped source scan is `verification/source-1559-scan.txt`.
+The new bounded mechanisms include finite-cylinder restricted-DLR sign
+transport, fixed-cutoff omitted-tail and cumulative-matrix normalizations,
+exact full/reversible response-defect identities, a generic spectral
+obstruction to reversible-window-only three-halves estimates, arbitrary
+bounded stopped-increment identities and real corrected-natural covariation
+with the Whitt bracket-convergence reduction. They do not supply changing-scale
+statistics, physical response, the three actual bracket limits or QIP. The
+proof boundary and next work order are
+[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md),
 [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md),
 [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md),
 [HANDOFF_COMMON_TORUS_LIMIT.md](HANDOFF_COMMON_TORUS_LIMIT.md),

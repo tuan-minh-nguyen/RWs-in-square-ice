@@ -57,27 +57,30 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,550 local Lean modules and 961 registered audits**;
+- **1,559 local Lean modules and 969 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **25,346 permitted axiom groups** and **371
+  declarations, including **25,468 permitted axiom groups** and **371
   axiom-free reports**.
 
-The root build is `BUILD_1550_dependency_aware.log`, and the complete audit log
-is `verification/run-1550.log`, both under `results/formalization/`. These are
-cache-assisted full checks, taking 2,194 seconds, not from-empty rebuilds.
+The root build is `BUILD_1559_dependency_aware.log`, and the complete audit log
+is `verification/run-1559.log`, both under `results/formalization/`. These are
+cache-assisted full checks, taking 2,361 seconds, not from-empty rebuilds.
 Passing them does not prove the intended plane model or any theorem retained
 as a hypothesis. The exact source digest and machine counts are recorded in
-[`verification/final-1550-gate.json`](results/formalization/verification/final-1550-gate.json).
+[`verification/final-1559-gate.json`](results/formalization/verification/final-1559-gate.json).
 
-The latest verified additions identify the raw, balanced and both-zero-winding
-positive-even-square torus limits on one actual environment law, using finite
-sector entropy and maximal-colouring recovery. On that law, reversible
-radius/log-energy bounds are derived under their sourced inputs. These remain
-exactly three explicit premises: arbitrary-rectangle convergence,
-maximal-colouring entropy uniqueness and positive-log DCHLRR. The proof and
-scope record is [`SMX0EMYPP_INTEGRATION.md`](results/formalization/SMX0EMYPP_INTEGRATION.md).
-Physical response, changing-cell statistics, actual corrected-process
-convergence and QIP remain open. The next proof programme is stated in
+The latest additions provide finite-cylinder restricted-DLR marked signs,
+common-cutoff omitted-tail controls, fixed-phase raw and normalized cumulative
+cell normalization, exact full/reversible response defect decomposition and
+physical transport, an abstract spectral obstruction, arbitrary stopped
+increments and corrected-real covariation. The precise proofs and retained
+inputs are recorded in [`SMX0G4ZWA_INTEGRATION.md`](results/formalization/SMX0G4ZWA_INTEGRATION.md).
+The conditional common-limit's three sourced mathematical premises and their
+scope are separately recorded in
+[`SMX0EMYPP_INTEGRATION.md`](results/formalization/SMX0EMYPP_INTEGRATION.md).
+These bounded mechanisms do not prove physical response, changing-cell
+statistics, actual corrected-process convergence or QIP. The remaining work
+is stated in
 [`HANDOFF_NEXT_PIVOTAL.md`](results/formalization/HANDOFF_NEXT_PIVOTAL.md).
 The mathematical proof blueprint is
 [`PROOF_BLUEPRINT.md`](results/formalization/PROOF_BLUEPRINT.md); it separates

@@ -284,6 +284,38 @@ For the completed 1,550-source / 961-audit checkpoint, see
 `verification/final-1550-gate.json`. The remaining geometry, changing-cell,
 physical-response and correct-process contracts below are still open.
 
+## Further bounded mechanisms: `smx0g4zwa`
+
+The completed 1,559-source / 969-audit registry adds exact but conditional
+mechanisms rather than closure of these four gates:
+
+- restricted `GoodSeeds` finite-word flips give corrected E3 and a marked-sign
+  client on the common model, but restricted DLR, radius/crossing and
+  parent/external geometry remain explicit inputs;
+- fixed-cutoff N2/N4 tails at $\beta\ge26$ and cumulative fixed-phase mean-cell
+  matrices give exact normalization on the actual augmented fields, with
+  `hceliso`, changing-field statistics and small-defect estimates still open;
+- for full/reversible minimizers $x,y$ and $d=x-y$, exact identities
+  $s=g+t$ and $q=a-s+t$ are transported to the literal physical response at
+  augmented mass $2\lambda$. They do not give $s\le C a^{3/2}$ or a small-mass
+  asymptotic. An abstract dyadic spectral example independently shows why a
+  reversible log window alone cannot imply that estimate; it is not a refutation
+  of the intended square-ice statement;
+- arbitrary bounded stopped increments have exact second-moment identities,
+  including the complete projected residue together with right-version and
+  occupation inputs. Symmetric real corrected-natural covariation, diagonal-sum
+  compensation and polarization give `CorrectedBracketConvergence` from actual
+  AE axis and $e_1+e_2$ limits, while prefix reconstruction, null visibility,
+  pointwise reality and those limits remain unproved;
+- finite-box entropy concavity and stationary-cylinder identification leave
+  ergodic/Gibbs-maximality bridges unresolved, rather than proving external
+  maximal-colouring uniqueness.
+
+See [SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md) for exact exports,
+retained premises and the measured 25,468 nonempty groups / 371 axiom-free
+reports. In particular the combination of exact algebra, finite cutoff and
+these interfaces does not invoke tightness, `qip` or `thm:main`.
+
 ## Verified symmetry record: `smx06or8n`
 
 The 1,516-source / 949-audit registry includes exact square-axis and unitary

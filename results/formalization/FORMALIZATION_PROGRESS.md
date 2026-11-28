@@ -15,18 +15,19 @@ a theorem retains `A → MissingInput → B` as one of its assumptions.
 
 ## Verified checkpoint
 
-The canonical **1,550-source / 961-audit** run completed. It reported
-**25,346 nonempty permitted-axiom groups** and **371 axiom-free reports**,
+The canonical **1,559-source / 969-audit** run completed. It reported
+**25,468 nonempty permitted-axiom groups** and **371 axiom-free reports**,
 using only `propext`, `Classical.choice` and `Quot.sound`. No Lean error or
 warning was reported. The frozen input digest is
-`b827d6eb19ad8bf82910e78dff2c78e211dbf8fb60667063d48cb09f1ff9f7f3`.
-The build and registry took 2,194 seconds, cache-assisted and not from empty.
+`64e28c04fe9c90e5c8ad71ec5b03499f32e8f5a8b72c303534ecd3b6dfb9ee81`.
+The build and registry took 2,361 seconds, cache-assisted and not from empty.
 Inputs are byte-identical before and after the run. Exact records are
-`BUILD_1550_dependency_aware.log`, `verification/run-1550.log`,
-`verification/final-1550-gate.json`, and
-`verification/source-1550-scan.txt`.
-The bounded result and its three sourced premises are documented in
-[SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md).
+`BUILD_1559_dependency_aware.log`, `verification/run-1559.log`,
+`verification/final-1559-gate.json`, and
+`verification/source-1559-scan.txt`.
+The scoped result is documented in
+[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md); it retains its
+geometric, cell, bracket and sourced external inputs.
 
 These figures verify source coherence, kernel elaboration and absence of
 custom logical assumptions. They do **not** measure mathematical completion.
