@@ -1,0 +1,1158 @@
+SquareIce.FullPlaneWalk.fullPlane_scaledLaplace_eq_reversible_dualSkew_gap_trace : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (start : SquareIce.InfiniteVolume.Lattice) {lambda : Real}
+  (hlambda :
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) lambda),
+  @Eq.{1} Real
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) lambda
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (SquareIce.secondMomentLaplace (SquareIce.FullPlaneWalk.fullPlaneAnnealedSecondMoment D start) lambda))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+      (∑ i,
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥D.H)
+                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex Complex.instRCLike
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π Complex.instNormedAddCommGroup
+                  (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                ⋯ D.dissipativeSkewPair lambda hlambda (D.phi i))
+              (@SquareIce.Analysis.DissipativeSkewPair.dualSkewEnergy.{0} (↥D.H)
+                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex Complex.instRCLike
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π Complex.instNormedAddCommGroup
+                  (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                ⋯ D.dissipativeSkewPair lambda hlambda (D.phi i)))
+            (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥D.H)
+              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+              (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex Complex.instRCLike
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π Complex.instNormedAddCommGroup
+                (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+              ⋯ D.dissipativeSkewPair lambda hlambda
+              (@DFunLike.coe.{1, 1, 1}
+                (@ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                  (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) (↥D.H)
+                  (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                    (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                  (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                    (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                  (↥D.H)
+                  (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                    (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                  (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                    (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                  (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                          D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                      (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                        Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                        Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                  (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                          D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                      (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                        Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                        Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))))
+                (↥D.H) (fun x => ↥D.H)
+                (@ContinuousLinearMap.funLike.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                  (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) (↥D.H)
+                  (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                    (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                  (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                    (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                  (↥D.H)
+                  (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                    (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                  (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                    (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                  (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                          D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                      (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                        Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                        Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                  (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                          D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                      (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                        Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                        Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))))
+                (@SquareIce.Analysis.DissipativeSkewPair.A.{0} (↥D.H)
+                  (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                  (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                    Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                    Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                  ⋯ D.dissipativeSkewPair)
+                (@HSub.hSub.{0, 0, 0} (↥D.H) (↥D.H) (↥D.H)
+                  (@instHSub.{0} (↥D.H)
+                    (@AddSubgroup.sub.{0}
+                      (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        D.π)
+                      (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex
+                                Complex.instNormedAddCommGroup))))
+                        (@AddCommGroup.toAddGroup.{0} Complex
+                          (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+                        ⋯)
+                      D.H))
+                  (@DFunLike.coe.{1, 1, 1}
+                    (@ContinuousLinearEquiv.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                      (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                      (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) ⋯ ⋯
+                      (↥D.H)
+                      (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                        (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                      (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                        (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                      (↥D.H)
+                      (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                        (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                      (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                        (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                      (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                            Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                            Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                      (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                            Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                            Complex.instNormedAddCommGroup
+                            (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))))
+                    (↥D.H) (fun x => ↥D.H)
+                    (@EquivLike.toFunLike.{1, 1, 1}
+                      (@ContinuousLinearEquiv.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) ⋯ ⋯
+                        (↥D.H)
+                        (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                          (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                          ENNReal.instAddCommMonoidWithOne))
+                                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                        (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                          (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                        (↥D.H)
+                        (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                          (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                          ENNReal.instAddCommMonoidWithOne))
+                                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                        (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                          (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                        (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                            (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                              Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                              Complex.instNormedAddCommGroup
+                              (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                        (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                            (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                              Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                              Complex.instNormedAddCommGroup
+                              (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))))
+                      (↥D.H) (↥D.H)
+                      (@ContinuousLinearEquiv.equivLike.{0, 0, 0, 0} Complex Complex Complex.instSemiring
+                        Complex.instSemiring
+                        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) ⋯ ⋯
+                        (↥D.H)
+                        (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                          (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                          ENNReal.instAddCommMonoidWithOne))
+                                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                        (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                          (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                        (↥D.H)
+                        (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                          (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                          ENNReal.instAddCommMonoidWithOne))
+                                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                        (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                          (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                        (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                            (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                              Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                              Complex.instNormedAddCommGroup
+                              (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                        (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                            (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                              Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                              Complex.instNormedAddCommGroup
+                              (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))))
+                    (@ContinuousLinearEquiv.symm.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                      (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                      (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) ⋯ ⋯
+                      (↥D.H)
+                      (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                        (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                      (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                        (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                      (↥D.H)
+                      (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                        (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                      (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                        (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                      (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                            Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                            Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                      (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                            Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                            Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                      (@SquareIce.Analysis.DissipativeSkewPair.minusEquiv.{0} (↥D.H)
+                        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                          D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                        (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                          Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                          Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                        ⋯ D.dissipativeSkewPair lambda hlambda))
+                    (D.phi i))
+                  (@DFunLike.coe.{1, 1, 1}
+                    (@ContinuousLinearEquiv.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                      (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                      (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) ⋯ ⋯
+                      (↥D.H)
+                      (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                        (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                      (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                        (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                      (↥D.H)
+                      (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                        (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                      (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                        (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                      (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                            Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                            Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                      (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                            Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                            Complex.instNormedAddCommGroup
+                            (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))))
+                    (↥D.H) (fun x => ↥D.H)
+                    (@EquivLike.toFunLike.{1, 1, 1}
+                      (@ContinuousLinearEquiv.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) ⋯ ⋯
+                        (↥D.H)
+                        (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                          (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                          ENNReal.instAddCommMonoidWithOne))
+                                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                        (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                          (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                        (↥D.H)
+                        (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                          (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                          ENNReal.instAddCommMonoidWithOne))
+                                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                        (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                          (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                        (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                            (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                              Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                              Complex.instNormedAddCommGroup
+                              (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                        (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                            (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                              Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                              Complex.instNormedAddCommGroup
+                              (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))))
+                      (↥D.H) (↥D.H)
+                      (@ContinuousLinearEquiv.equivLike.{0, 0, 0, 0} Complex Complex Complex.instSemiring
+                        Complex.instSemiring
+                        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) ⋯ ⋯
+                        (↥D.H)
+                        (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                          (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                          ENNReal.instAddCommMonoidWithOne))
+                                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                        (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                          (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                        (↥D.H)
+                        (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                          (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                                (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                          ENNReal.instAddCommMonoidWithOne))
+                                      SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                  D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                        (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                          (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                        (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                            (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                              Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                              Complex.instNormedAddCommGroup
+                              (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                        (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                            (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                              Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                              Complex.instNormedAddCommGroup
+                              (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))))
+                    (@ContinuousLinearEquiv.symm.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                      (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                      (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) ⋯ ⋯
+                      (↥D.H)
+                      (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                        (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                      (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                        (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                      (↥D.H)
+                      (@UniformSpace.toTopologicalSpace.{0} (↥D.H)
+                        (@PseudoMetricSpace.toUniformSpace.{0} (↥D.H)
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥D.H)
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                        ENNReal.instAddCommMonoidWithOne))
+                                    SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                                D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+                      (@AddCommGroup.toAddCommMonoid.{0} (↥D.H)
+                        (@NormedAddCommGroup.toAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))
+                      (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                            Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                            Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                      (@NormedSpace.toModule.{0, 0} Complex (↥D.H) Complex.instNormedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                          (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                            D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Complex (↥D.H) Complex.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥D.H)
+                            (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                      ENNReal.instAddCommMonoidWithOne))
+                                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                              D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal))
+                          (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                            Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                            Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+                      (@SquareIce.Analysis.DissipativeSkewPair.hEquiv.{0} (↥D.H)
+                        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                          D.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                        (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                          Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+                          Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                        ⋯ D.dissipativeSkewPair lambda hlambda))
+                    (D.phi i))))))))
+'SquareIce.FullPlaneWalk.fullPlane_scaledLaplace_eq_reversible_dualSkew_gap_trace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

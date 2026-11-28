@@ -57,24 +57,25 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,559 local Lean modules and 969 registered audits**;
+- **1,567 local Lean modules and 977 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **25,468 permitted axiom groups** and **371
+  declarations, including **25,541 permitted axiom groups** and **371
   axiom-free reports**.
 
-The root build is `BUILD_1559_dependency_aware.log`, and the complete audit log
-is `verification/run-1559.log`, both under `results/formalization/`. These are
-cache-assisted full checks, taking 2,361 seconds, not from-empty rebuilds.
+The root build is `BUILD_1567_dependency_aware.log`, and the complete audit log
+is `verification/run-1567.log`, both under `results/formalization/`. These are
+cache-assisted full checks, taking 2,379 seconds, not from-empty rebuilds.
 Passing them does not prove the intended plane model or any theorem retained
 as a hypothesis. The exact source digest and machine counts are recorded in
-[`verification/final-1559-gate.json`](results/formalization/verification/final-1559-gate.json).
+[`verification/final-1567-gate.json`](results/formalization/verification/final-1567-gate.json).
 
-The latest additions provide finite-cylinder restricted-DLR marked signs,
-common-cutoff omitted-tail controls, fixed-phase raw and normalized cumulative
-cell normalization, exact full/reversible response defect decomposition and
-physical transport, an abstract spectral obstruction, arbitrary stopped
-increments and corrected-real covariation. The precise proofs and retained
-inputs are recorded in [`SMX0G4ZWA_INTEGRATION.md`](results/formalization/SMX0G4ZWA_INTEGRATION.md).
+The latest additions provide native bounded-component flip locality and
+restricted mass convergence, physical-source gap and full-plane trace
+identities, concrete fixed-cutoff real covariation, changing-path cell-residual
+exceptional-probability summability, the CPST reflection/fibre boundary,
+fixed-phase cumulative `hceliso`, and arbitrary stopped lag bounds. The
+precise proofs and retained inputs are recorded in
+[`SMX0JO7MN_INTEGRATION.md`](results/formalization/SMX0JO7MN_INTEGRATION.md).
 The conditional common-limit's three sourced mathematical premises and their
 scope are separately recorded in
 [`SMX0EMYPP_INTEGRATION.md`](results/formalization/SMX0EMYPP_INTEGRATION.md).

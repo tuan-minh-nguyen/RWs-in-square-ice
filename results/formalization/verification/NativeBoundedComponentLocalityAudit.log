@@ -1,0 +1,309 @@
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.normalizedHeight_boundedComponentFlip_sub_eq_of_agree_on_box : ∀
+  {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed) {ω η : SquareIce.Environment},
+  SquareIce.ComponentBandBridge.FiniteComponentAt seed ω →
+    ∀ {R : Nat},
+      (∀ (z : Prod.{0, 0} Int Int),
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+                (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+              (SquareIce.boxFaces
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) R
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              z →
+            @Eq.{1} Int (SquareIce.normalizedHeight ω z) (SquareIce.normalizedHeight η z)) →
+        SquareIce.ContainedInBox R (SquareIce.complementComponent (SquareIce.normalizedHeight ω) seed) →
+          ∀ (z : SquareIce.InfiniteVolume.Lattice),
+            @Eq.{1} Int
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                (SquareIce.normalizedHeight
+                  (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed
+                    η)
+                  z)
+                (SquareIce.normalizedHeight η z))
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                (SquareIce.normalizedHeight
+                  (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed
+                    ω)
+                  z)
+                (SquareIce.normalizedHeight ω z))
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.normalizedHeight_boundedComponentFlip_sub_eq_of_agree_on_box' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.heightLocallyPersistent_finite_and_nativeFlip_mem : ∀
+  {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed) {C : Set.{0} SquareIce.Environment}
+  (J : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+  (∀ (ω η : SquareIce.Environment),
+      (∀ (z : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                SquareIce.InfiniteVolume.Lattice (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice))
+              J z →
+            @Eq.{1} Int (SquareIce.normalizedHeight η z) (SquareIce.normalizedHeight ω z)) →
+        Iff
+          (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+            (@Set.instMembership.{0} SquareIce.Environment) C η)
+          (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+            (@Set.instMembership.{0} SquareIce.Environment) C ω)) →
+    SquareIce.ComponentBandBridge.HeightLocallyPersistent fun ω =>
+      And (SquareIce.ComponentBandBridge.FiniteComponentAt seed ω)
+        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+          (@Set.instMembership.{0} SquareIce.Environment) C
+          (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω))
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.heightLocallyPersistent_finite_and_nativeFlip_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.measurableSet_finite_and_nativeFlip_mem : ∀
+  {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed) {C : Set.{0} SquareIce.Environment},
+  @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+      (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders C →
+    @MeasurableSet.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+        And (SquareIce.ComponentBandBridge.FiniteComponentAt seed ω)
+          (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+            (@Set.instMembership.{0} SquareIce.Environment) C
+            (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω)))
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.measurableSet_finite_and_nativeFlip_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.isOpen_finite_and_nativeFlip_mem : ∀
+  {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed) {C : Set.{0} SquareIce.Environment},
+  @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+      (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders C →
+    @IsOpen.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+      (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+        And (SquareIce.ComponentBandBridge.FiniteComponentAt seed ω)
+          (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+            (@Set.instMembership.{0} SquareIce.Environment) C
+            (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed ω)))
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.isOpen_finite_and_nativeFlip_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.measurable_boundedComponentFlip : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed),
+  @Measurable.{0, 0} SquareIce.Environment SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+    (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed)
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.measurable_boundedComponentFlip' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.heightLocallyPersistent_and : ∀
+  {P Q : SquareIce.Environment → Prop},
+  SquareIce.ComponentBandBridge.HeightLocallyPersistent P →
+    SquareIce.ComponentBandBridge.HeightLocallyPersistent Q →
+      SquareIce.ComponentBandBridge.HeightLocallyPersistent fun ω => And (P ω) (Q ω)
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.heightLocallyPersistent_and' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.heightLocallyPersistent_goodSeeds : ∀
+  (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex),
+  SquareIce.ComponentBandBridge.HeightLocallyPersistent
+    (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s)
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.heightLocallyPersistent_goodSeeds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.isOpen_goodSeeds_finite_and_nativeFlip_mem : ∀
+  (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex) (i : SquareIce.ComponentBandBridge.OddFaceIndex)
+  {C : Set.{0} SquareIce.Environment},
+  @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+      (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders C →
+    @IsOpen.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+      (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+        And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+          (And
+            (SquareIce.ComponentBandBridge.FiniteComponentAt
+              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+            (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+              (@Set.instMembership.{0} SquareIce.Environment) C
+              (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯ ω))))
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.isOpen_goodSeeds_finite_and_nativeFlip_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.measurableSet_goodSeeds_finite_and_nativeFlip_mem : ∀
+  (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex) (i : SquareIce.ComponentBandBridge.OddFaceIndex)
+  {C : Set.{0} SquareIce.Environment},
+  @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+      (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders C →
+    @MeasurableSet.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+        And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+          (And
+            (SquareIce.ComponentBandBridge.FiniteComponentAt
+              (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+            (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+              (@Set.instMembership.{0} SquareIce.Environment) C
+              (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯ ω))))
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.measurableSet_goodSeeds_finite_and_nativeFlip_mem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.commonLimit_goodSeeds_finite_nativeFlip_measure_le_liminf : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex) (i : SquareIce.ComponentBandBridge.OddFaceIndex)
+  {C : Set.{0} SquareIce.Environment},
+  @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+      (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders C →
+    @LE.le.{0} ENNReal ENNReal.instLE
+      (@DFunLike.coe.{1, 1, 1}
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment H.law)
+        (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+          And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+            (And
+              (SquareIce.ComponentBandBridge.FiniteComponentAt
+                (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+              (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                (@Set.instMembership.{0} SquareIce.Environment) C
+                (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                  (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯ ω)))))
+      (@Filter.liminf.{0, 0} ENNReal Nat
+        (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+          (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+            (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal ENNReal.instCompleteLinearOrder)))
+        (fun k =>
+          @DFunLike.coe.{1, 1, 1}
+            (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment (SquareIce.TorusLimit.zeroWindingProbability k))
+            (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+              And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                (And
+                  (SquareIce.ComponentBandBridge.FiniteComponentAt
+                    (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                  (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                    (@Set.instMembership.{0} SquareIce.Environment) C
+                    (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯ ω)))))
+        (@Filter.atTop.{0} Nat Nat.instPreorder))
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.commonLimit_goodSeeds_finite_nativeFlip_measure_le_liminf' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.compl_mem_finiteHeightCylinders : ∀
+  {C : Set.{0} SquareIce.Environment},
+  @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+      (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders C →
+    @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+      (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders
+      (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment) C)
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.compl_mem_finiteHeightCylinders' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.frontier_subset_compl_of_open_partition : ∀
+  {G D E : Set.{0} SquareIce.Environment},
+  @IsOpen.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace D →
+    @IsOpen.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace E →
+      @Disjoint.{0} (Set.{0} SquareIce.Environment)
+          (@CompletePartialOrder.toPartialOrder.{0} (Set.{0} SquareIce.Environment)
+            (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} SquareIce.Environment)
+              (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} SquareIce.Environment)
+                (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} SquareIce.Environment)
+                  (@Set.instCompleteAtomicBooleanAlgebra.{0} SquareIce.Environment)))))
+          (@CompletePartialOrder.toOrderBot.{0} (Set.{0} SquareIce.Environment)
+            (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} SquareIce.Environment)
+              (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} SquareIce.Environment)
+                (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} SquareIce.Environment)
+                  (@Set.instCompleteAtomicBooleanAlgebra.{0} SquareIce.Environment)))))
+          D E →
+        @LE.le.{0} (Set.{0} SquareIce.Environment) (@Set.instLE.{0} SquareIce.Environment) G
+            (@Union.union.{0} (Set.{0} SquareIce.Environment) (@Set.instUnion.{0} SquareIce.Environment) D E) →
+          @LE.le.{0} (Set.{0} SquareIce.Environment) (@Set.instLE.{0} SquareIce.Environment)
+            (@frontier.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace D)
+            (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment) G)
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.frontier_subset_compl_of_open_partition' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.commonLimit_frontier_goodSeeds_finite_nativeFlip_null : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (A :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model A →
+    ∀ (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex) (i : SquareIce.ComponentBandBridge.OddFaceIndex)
+      {C : Set.{0} SquareIce.Environment},
+      @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+          (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders C →
+        @Eq.{1} ENNReal
+          (@DFunLike.coe.{1, 1, 1}
+            (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment H.law)
+            (@frontier.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+              (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                  (And
+                    (SquareIce.ComponentBandBridge.FiniteComponentAt
+                      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                    (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                      (@Set.instMembership.{0} SquareIce.Environment) C
+                      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯ ω))))))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.commonLimit_frontier_goodSeeds_finite_nativeFlip_null' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.commonLimit_tendsto_goodSeeds_finite_nativeFlip_measure : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (A :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model A →
+    ∀ (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex) (i : SquareIce.ComponentBandBridge.OddFaceIndex)
+      {C : Set.{0} SquareIce.Environment},
+      @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+          (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders C →
+        @Filter.Tendsto.{0, 0} Nat ENNReal
+          (fun k =>
+            @DFunLike.coe.{1, 1, 1}
+              (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+              (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment (SquareIce.TorusLimit.zeroWindingProbability k))
+              (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                  (And
+                    (SquareIce.ComponentBandBridge.FiniteComponentAt
+                      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                    (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                      (@Set.instMembership.{0} SquareIce.Environment) C
+                      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯ ω)))))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0} ENNReal ENNReal.instTopologicalSpace
+            (@DFunLike.coe.{1, 1, 1}
+              (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+              (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment H.law)
+              (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                  (And
+                    (SquareIce.ComponentBandBridge.FiniteComponentAt
+                      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                    (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                      (@Set.instMembership.{0} SquareIce.Environment) C
+                      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯ ω))))))
+'SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentLocality.commonLimit_tendsto_goodSeeds_finite_nativeFlip_measure' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

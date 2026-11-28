@@ -9,29 +9,31 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,559 local sources** and **969
-registered audits**, reporting **25,468 nonempty permitted-axiom groups** and
-**371 axiom-free reports**. All 122 new declaration reports are nonempty.
+The latest completed global gate checked **1,567 local sources** and **977
+registered audits**, reporting **25,541 nonempty permitted-axiom groups** and
+**371 axiom-free reports**. All 73 new declaration reports are nonempty.
 Only `propext`, `Classical.choice` and `Quot.sound` occur in audited declarations.
-Logs are
-`BUILD_1559_dependency_aware.log` and `verification/run-1559.log`. Build plus
-audit took 2,361 seconds. This verifies bounded restricted-flip, fixed-cutoff,
-response, entropy and corrected-process mechanisms in addition to the
-conditional common torus limit. It does not prove changing-scale celiso,
-actual bracket limits, physical small-mass response or QIP. Serial auditing
-used the verified local compilation cache; this was not a from-empty rebuild.
-Input hashes were unchanged. Scope is documented in
-[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md), while the three sourced
-common-limit premises remain in
-[SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md). See
-[HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md) for the remaining work,
-and
-[SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md) for the abandoned
-striped-winding shortcut. Proof checks do not establish source fidelity of
-retained statistical premises.
+Logs are `BUILD_1567_dependency_aware.log` and `verification/run-1567.log`.
+Build plus audit took 2,379 seconds with unchanged input hashes and a verified
+local cache, not from empty. This verifies bounded native-flip locality,
+physical-source, changing-path residual, CPST, fixed-phase and stopped-increment
+mechanisms. It discharges neither changing-scale celiso, physical small-mass
+response nor QIP. Scope is documented in
+[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md), while the three sourced
+common-limit premises remain in [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md).
+See [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md) for the remaining work.
+Proof checks do not establish source fidelity of retained statistical premises.
 
 Latest proof/scope records:
 
+- `SMX0JO7MN_INTEGRATION.md`: native flip measurability and restricted-stratum
+  mass convergence without flip equimeasure; fixed-mass physical-source and
+  Laplace trace identities; fixed-cutoff tiled-cell reality; normalized
+  changing-path cell-residual probability summability under retained inputs;
+  CPST reflection/fibre non-identification; cumulative fixed-phase celiso; and
+  arbitrary bounded stopped lag bounds under supplied right-version/version
+  premises. No intended coherent realization, changing-cell statistic,
+  physical response or corrected-path convergence is constructed.
 - `SMX0G4ZWA_INTEGRATION.md`: restricted finite-cylinder flips and common-limit
   marked signs; cumulative raw/normalized fixed-phase matrix normalization;
   common-cutoff omitted tails; exact full/reversible gap identities and

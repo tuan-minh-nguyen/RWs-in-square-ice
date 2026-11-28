@@ -1,20 +1,18 @@
-# Square-ice formalization
-
-**Publication status:** the consolidated **1,559-source / 969-audit** registry
-is complete. It adds a common torus-limit application plus bounded restricted-
-flip, fixed-cutoff, response-defect, entropy, spectral-obstruction and
-corrected-process packages, all with explicit retained inputs. These are scoped
-in [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md) and
-[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md).
-They do not complete a pivotal gate or main theorem. The square-axis and
-stopped-radius work is documented in
-[SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md) and
-[SMX08TMG1_INTEGRATION.md](SMX08TMG1_INTEGRATION.md); the separate winding
-shortcut audit is [SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md).
-The next proof programme is [HANDOFF_COMMON_TORUS_LIMIT.md](HANDOFF_COMMON_TORUS_LIMIT.md),
-with a reviewable handoff in [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
-An explicitly weighted estimation of overall formalisation is recorded separately in
-[FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md); that is planning
+**Publication status:** the consolidated **1,567-source / 977-audit** registry
+is complete. It adds native flip locality, fixed-mass physical source/response
+and exact Laplace trace identities, concrete tiled-cell real covariation,
+changing-path cell-residual summability, CPST reflection/fibre comparisons,
+fixed-phase cumulative `hceliso`, and stopped lag bounds, all with explicit
+retained inputs. They are scoped in
+[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md). The conditional common
+limit remains documented in [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md),
+with the preceding bounded packages in
+[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md). No pivotal gate or main
+theorem is completed.
+The next proof programme is [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md),
+with the common-limit source record in [HANDOFF_COMMON_TORUS_LIMIT.md](HANDOFF_COMMON_TORUS_LIMIT.md).
+An explicitly weighted estimate is recorded separately in
+[FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md); it is a planning
 judgment, not a proof-completion metric.
 
 Latest supplied source: `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
@@ -177,34 +175,23 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,559 Lean source files** and
-all **969 registered audits**, with **25,468 permitted axiom groups** and **371
+The latest **completed global pipeline** checked **1,567 Lean source files** and
+all **977 registered audits**, with **25,541 permitted axiom groups** and **371
 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound` occur
-in audited declarations. See `BUILD_1559_dependency_aware.log` and
-`verification/run-1559.log`; build plus registry took 2,361 seconds with
+in audited declarations. See `BUILD_1567_dependency_aware.log` and
+`verification/run-1567.log`; build plus registry took 2,379 seconds with
 identical frozen inputs. This is cache-assisted, not a from-empty rebuild.
-Machine metrics are in `verification/final-1559-gate.json` and the full
-comment/string-stripped source scan is `verification/source-1559-scan.txt`.
-The new bounded mechanisms include finite-cylinder restricted-DLR sign
-transport, fixed-cutoff omitted-tail and cumulative-matrix normalizations,
-exact full/reversible response-defect identities, a generic spectral
-obstruction to reversible-window-only three-halves estimates, arbitrary
-bounded stopped-increment identities and real corrected-natural covariation
-with the Whitt bracket-convergence reduction. They do not supply changing-scale
-statistics, physical response, the three actual bracket limits or QIP. The
-proof boundary and next work order are
-[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md),
-[SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md),
-[HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md),
-[HANDOFF_COMMON_TORUS_LIMIT.md](HANDOFF_COMMON_TORUS_LIMIT.md),
-[SMX0ARC3O_PHASE1_INTEGRATION.md](SMX0ARC3O_PHASE1_INTEGRATION.md),
-[SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md),
-[SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md),
-[SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md),
-[SMWZRQHOG_INTEGRATION.md](SMWZRQHOG_INTEGRATION.md),
-[SMWZRQHOG_FIRST_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATION.md),
-[SMWZP5SRS_INTEGRATION.md](SMWZP5SRS_INTEGRATION.md) and
-[PIVOTAL_GATES.md](PIVOTAL_GATES.md).
+Machine metrics are in `verification/final-1567-gate.json` and the full
+comment/string-stripped source scan is `verification/source-1567-scan.txt`.
+The new bounded mechanisms retain explicit radius, common-limit, fixed-phase,
+good-occupation, normalization and process-version inputs; they do not supply
+changing-cell asymptotics, a physical small-mass response or QIP. Their exact
+scope is documented in
+[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md), beside the earlier
+[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md) and
+[SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md), and the standing
+[HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md) work order.
+
 
 The first six follow-up packages added an unconditional diagonal Green lower
 window and conditional reversible/physical response reductions; exact bracket

@@ -23,18 +23,20 @@ and common-carrier requirements.
 
 ## Verified starting point and source of truth
 
-The published common-limit predecessor is
-`7c46935e0a0270e93c5c1ca82f977d143dc85456`. The final follow-up registry
-checked **1,559 local Lean sources / 969 audits**, with **25,468
+The published predecessor at this wave's start is
+`f12e75d399cd7e7949c76a17a53f0ca8c62144de`. The final follow-up registry
+checked **1,567 local Lean sources / 977 audits**, with **25,541
 nonempty permitted-axiom groups** and **371 axiom-free reports**, in
-**2,361 seconds** (cache-assisted). The frozen input digest before and after
-was `64e28c04fe9c90e5c8ad71ec5b03499f32e8f5a8b72c303534ecd3b6dfb9ee81`.
-The records are `verification/final-1559-gate.json`, `verification/run-1559.log`
-and `verification/source-1559-scan.txt` under `results/formalization/`.
-The bounded follow-up packages are documented in
-[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md). They retain explicit
-restricted-flip, radius, cell and corrected-process statistical premises. Check
-actual HEAD and fetch/merge remote updates normally before the next integration.
+**2,379 seconds** (cache-assisted). The frozen input digest before and after
+was `e585b801de547f77335305aeb0ae028acfea2ac057b373196a60b081999b6c37`.
+The records are `verification/final-1567-gate.json`, `verification/run-1567.log`
+and `verification/source-1567-scan.txt` under `results/formalization/`.
+The latest bounded packages are documented in
+[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md), with their exact
+native-flip, physical source, fixed-phase, changing-cell-residual and process
+premises retained. No native-flip equimeasure, physical response asymptotic or
+QIP is supplied. Check actual HEAD and fetch/merge remote updates normally
+before the next integration.
 
 Read first:
 

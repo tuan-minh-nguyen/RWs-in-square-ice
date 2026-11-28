@@ -15,19 +15,19 @@ a theorem retains `A → MissingInput → B` as one of its assumptions.
 
 ## Verified checkpoint
 
-The canonical **1,559-source / 969-audit** run completed. It reported
-**25,468 nonempty permitted-axiom groups** and **371 axiom-free reports**,
+The canonical **1,567-source / 977-audit** run completed. It reported
+**25,541 nonempty permitted-axiom groups** and **371 axiom-free reports**,
 using only `propext`, `Classical.choice` and `Quot.sound`. No Lean error or
 warning was reported. The frozen input digest is
-`64e28c04fe9c90e5c8ad71ec5b03499f32e8f5a8b72c303534ecd3b6dfb9ee81`.
-The build and registry took 2,361 seconds, cache-assisted and not from empty.
+`e585b801de547f77335305aeb0ae028acfea2ac057b373196a60b081999b6c37`.
+The build and registry took 2,379 seconds, cache-assisted and not from empty.
 Inputs are byte-identical before and after the run. Exact records are
-`BUILD_1559_dependency_aware.log`, `verification/run-1559.log`,
-`verification/final-1559-gate.json`, and
-`verification/source-1559-scan.txt`.
+`BUILD_1567_dependency_aware.log`, `verification/run-1567.log`,
+`verification/final-1567-gate.json`, and `verification/source-1567-scan.txt`.
 The scoped result is documented in
-[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md); it retains its
-geometric, cell, bracket and sourced external inputs.
+[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md); it retains explicit
+native-flip, physical-source, fixed-phase, cell-occupation and process-version
+inputs. It is not a changing-cell, physical-response or QIP theorem.
 
 These figures verify source coherence, kernel elaboration and absence of
 custom logical assumptions. They do **not** measure mathematical completion.

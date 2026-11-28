@@ -1033,6 +1033,14 @@ AUDITS = [
     "NativeCelmass2DyadicResponseAudit.lean",
     "MaxEntropyMixtureRigidityAudit.lean",
     "DirectSkewSpectralObstructionAudit.lean",
+    "NativeBoundedComponentLocalityAudit.lean",
+    "PhysicalSourceSkewGapControlAudit.lean",
+    "CorrectedNaturalTiledRealCovariationAudit.lean",
+    "FullPlaneDefectSkewLaplaceAudit.lean",
+    "TiledCorrectorQbrsumResidualProbabilityAudit.lean",
+    "CPSTReflectionObstructionAudit.lean",
+    "CumulativeFixedPhaseCelisoAudit.lean",
+    "PhysicalStoppedIncrementLagBoundAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

@@ -1,0 +1,8 @@
+import SquareIce.Probability.FullPlaneDefectSkewLaplace
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.FullPlaneWalk.fullPlane_scaledLaplace_eq_reversible_dualSkew_gap_trace
+#print axioms SquareIce.FullPlaneWalk.fullPlane_scaledLaplace_eq_reversible_dualSkew_gap_trace
