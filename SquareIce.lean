@@ -113,6 +113,7 @@ import SquareIce.TorusLimit.FiniteExpectation
 import SquareIce.TorusLimit.Symmetry
 import SquareIce.TorusLimit.TorusHeightRepresentatives
 import SquareIce.TorusLimit.TorusHeightFKG
+import SquareIce.TorusLimit.ReflectedHeightCounting
 import SquareIce.TorusLimit.BalancedConditioning
 import SquareIce.TorusLimit.BalancedWeakLimit
 import SquareIce.TorusLimit.CylinderUniquenessTransfer
