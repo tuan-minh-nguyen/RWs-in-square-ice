@@ -24,19 +24,19 @@ and common-carrier requirements.
 ## Verified starting point and source of truth
 
 The published predecessor at this wave's start is
-`f12e75d399cd7e7949c76a17a53f0ca8c62144de`. The final follow-up registry
-checked **1,567 local Lean sources / 977 audits**, with **25,541
-nonempty permitted-axiom groups** and **371 axiom-free reports**, in
-**2,379 seconds** (cache-assisted). The frozen input digest before and after
-was `e585b801de547f77335305aeb0ae028acfea2ac057b373196a60b081999b6c37`.
-The records are `verification/final-1567-gate.json`, `verification/run-1567.log`
-and `verification/source-1567-scan.txt` under `results/formalization/`.
-The latest bounded packages are documented in
-[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md), with their exact
-native-flip, physical source, fixed-phase, changing-cell-residual and process
-premises retained. No native-flip equimeasure, physical response asymptotic or
-QIP is supplied. Check actual HEAD and fetch/merge remote updates normally
-before the next integration.
+`c3e070579c07a7c0031088dcb4043c5cc4410ea2`. The follow-up registry checked **1,575 local Lean sources / 985 audits**,
+with **25,644 nonempty permitted-axiom groups** and **372 axiom-free
+reports**, in **2,363 seconds** (cache-assisted). The frozen input digest
+before and after was `ac97e8d6488a357e4d8920744366ea9e8b47be929c0e1a60d51bda6d650e5894`. The records are
+`verification/final-1575-gate.json`, `verification/run-1575.log` and
+`verification/source-1575-scan.txt` under `results/formalization/`. The new
+packages and exact remaining premises are documented in
+[SMX0LFCC5_INTEGRATION.md](SMX0LFCC5_INTEGRATION.md), with the preceding
+integrations in [SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md).
+The cumulative fair fixed-cutoff bridge and actual qsize/zero-mode/raw-cell
+mechanisms do not prove the base-generator response, full changing-cell
+statistics or QIP. Fetch/check actual HEAD before the next integration, and
+do not infer completion from boards or declaration counts.
 
 Read first:
 

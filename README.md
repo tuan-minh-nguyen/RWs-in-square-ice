@@ -57,25 +57,25 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,567 local Lean modules and 977 registered audits**;
+- **1,575 local Lean modules and 985 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **25,541 permitted axiom groups** and **371
+  declarations, including **25,644 permitted axiom groups** and **372
   axiom-free reports**.
 
-The root build is `BUILD_1567_dependency_aware.log`, and the complete audit log
-is `verification/run-1567.log`, both under `results/formalization/`. These are
-cache-assisted full checks, taking 2,379 seconds, not from-empty rebuilds.
+The root build is `BUILD_1575_dependency_aware.log`, and the complete audit log
+is `verification/run-1575.log`, both under `results/formalization/`. These are
+cache-assisted full checks, taking 2,363 seconds, not from-empty rebuilds.
 Passing them does not prove the intended plane model or any theorem retained
 as a hypothesis. The exact source digest and machine counts are recorded in
-[`verification/final-1567-gate.json`](results/formalization/verification/final-1567-gate.json).
+[`verification/final-1575-gate.json`](results/formalization/verification/final-1575-gate.json).
 
-The latest additions provide native bounded-component flip locality and
-restricted mass convergence, physical-source gap and full-plane trace
-identities, concrete fixed-cutoff real covariation, changing-path cell-residual
-exceptional-probability summability, the CPST reflection/fibre boundary,
-fixed-phase cumulative `hceliso`, and arbitrary stopped lag bounds. The
-precise proofs and retained inputs are recorded in
-[`SMX0JO7MN_INTEGRATION.md`](results/formalization/SMX0JO7MN_INTEGRATION.md).
+The latest additions provide fair cumulative augmented-cell budgets, actual
+corrected-skeleton Freedman estimates, transverse-to-`qsize` normalization,
+native-flip escape correction, clock occupation integrability and mean
+identities, CPST proper-colouring fibres, fixed-period physical source
+zero-mode control and an AE normalized cell-residual limit. Their exact scopes
+and retained statistical inputs are recorded in
+[`SMX0LFCC5_INTEGRATION.md`](results/formalization/SMX0LFCC5_INTEGRATION.md).
 The conditional common-limit's three sourced mathematical premises and their
 scope are separately recorded in
 [`SMX0EMYPP_INTEGRATION.md`](results/formalization/SMX0EMYPP_INTEGRATION.md).

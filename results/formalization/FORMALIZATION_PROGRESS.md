@@ -15,19 +15,18 @@ a theorem retains `A → MissingInput → B` as one of its assumptions.
 
 ## Verified checkpoint
 
-The canonical **1,567-source / 977-audit** run completed. It reported
-**25,541 nonempty permitted-axiom groups** and **371 axiom-free reports**,
+The canonical **1,575-source / 985-audit** run completed. It reported
+**25,644 nonempty permitted-axiom groups** and **372 axiom-free reports**,
 using only `propext`, `Classical.choice` and `Quot.sound`. No Lean error or
 warning was reported. The frozen input digest is
-`e585b801de547f77335305aeb0ae028acfea2ac057b373196a60b081999b6c37`.
-The build and registry took 2,379 seconds, cache-assisted and not from empty.
-Inputs are byte-identical before and after the run. Exact records are
-`BUILD_1567_dependency_aware.log`, `verification/run-1567.log`,
-`verification/final-1567-gate.json`, and `verification/source-1567-scan.txt`.
-The scoped result is documented in
-[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md); it retains explicit
-native-flip, physical-source, fixed-phase, cell-occupation and process-version
-inputs. It is not a changing-cell, physical-response or QIP theorem.
+`ac97e8d6488a357e4d8920744366ea9e8b47be929c0e1a60d51bda6d650e5894`. The build and registry took 2,363 seconds, cache-assisted and
+not from empty; inputs are byte-identical before and after. Exact records are
+`BUILD_1575_dependency_aware.log`, `verification/run-1575.log`,
+`verification/final-1575-gate.json`, and `verification/source-1575-scan.txt`.
+The 104 new declarations are scoped in
+[SMX0LFCC5_INTEGRATION.md](SMX0LFCC5_INTEGRATION.md). Their statistical inputs
+are not discharged by this checkpoint, and the weights below are not
+mechanically increased.
 
 These figures verify source coherence, kernel elaboration and absence of
 custom logical assumptions. They do **not** measure mathematical completion.

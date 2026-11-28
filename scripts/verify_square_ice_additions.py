@@ -1041,6 +1041,14 @@ AUDITS = [
     "CPSTReflectionObstructionAudit.lean",
     "CumulativeFixedPhaseCelisoAudit.lean",
     "PhysicalStoppedIncrementLagBoundAudit.lean",
+    "CorrectedSkeletonRealFreedmanAudit.lean",
+    "PhysicalQsizeBridgeAudit.lean",
+    "NativeTorusFlipDefectAudit.lean",
+    "CPSTColoringFiberAudit.lean",
+    "PhysicalSourceZeroModeAudit.lean",
+    "TiledCorrectorQbrsumResidualAELimitAudit.lean",
+    "TiledQuenchedOccupationClockAudit.lean",
+    "CumulativeFairResidualAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

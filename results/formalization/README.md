@@ -1,19 +1,19 @@
-**Publication status:** the consolidated **1,567-source / 977-audit** registry
-is complete. It adds native flip locality, fixed-mass physical source/response
-and exact Laplace trace identities, concrete tiled-cell real covariation,
-changing-path cell-residual summability, CPST reflection/fibre comparisons,
-fixed-phase cumulative `hceliso`, and stopped lag bounds, all with explicit
-retained inputs. They are scoped in
-[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md). The conditional common
-limit remains documented in [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md),
-with the preceding bounded packages in
-[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md). No pivotal gate or main
-theorem is completed.
-The next proof programme is [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md),
-with the common-limit source record in [HANDOFF_COMMON_TORUS_LIMIT.md](HANDOFF_COMMON_TORUS_LIMIT.md).
-An explicitly weighted estimate is recorded separately in
-[FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md); it is a planning
-judgment, not a proof-completion metric.
+**Publication status:** the consolidated **1,575-source / 985-audit** registry
+is complete. The newest bounded mechanisms include a cumulative fair-phase
+augmented-cell comparison and residual budget, native torus-flip escape
+correction, physical `qsize` and fixed-period zero-mode reductions, an actual
+skeleton Freedman estimate, clock occupation integrability, CPST fibre
+compatibility and an AE normalized cell-residual limit. Their precise retained
+inputs are documented in
+[SMX0LFCC5_INTEGRATION.md](SMX0LFCC5_INTEGRATION.md). Preceding bounded results
+are in [SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md) and
+[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md), with sourced common-limit
+assumptions in [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md).
+No pivotal gate, physical response asymptotic, changing-cell closure or main
+theorem is completed. The next work order is
+[HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md). A weighted planning
+judgment, not a proof-completion percentage, is in
+[FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md).
 
 Latest supplied source: `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
 (the older `main.tex` is retained for comparison).
@@ -175,23 +175,19 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,567 Lean source files** and
-all **977 registered audits**, with **25,541 permitted axiom groups** and **371
+The latest **completed global pipeline** checked **1,575 Lean source files** and
+all **985 registered audits**, with **25,644 permitted axiom groups** and **372
 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound` occur
-in audited declarations. See `BUILD_1567_dependency_aware.log` and
-`verification/run-1567.log`; build plus registry took 2,379 seconds with
-identical frozen inputs. This is cache-assisted, not a from-empty rebuild.
-Machine metrics are in `verification/final-1567-gate.json` and the full
-comment/string-stripped source scan is `verification/source-1567-scan.txt`.
-The new bounded mechanisms retain explicit radius, common-limit, fixed-phase,
-good-occupation, normalization and process-version inputs; they do not supply
-changing-cell asymptotics, a physical small-mass response or QIP. Their exact
-scope is documented in
-[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md), beside the earlier
-[SMX0G4ZWA_INTEGRATION.md](SMX0G4ZWA_INTEGRATION.md) and
-[SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md), and the standing
+in audited declarations. See `BUILD_1575_dependency_aware.log` and
+`verification/run-1575.log`; build plus registry took 2,363 seconds with
+identical frozen inputs, cache-assisted and not from empty. Machine counts are
+in `verification/final-1575-gate.json`; the full comment/string-stripped scan
+is `verification/source-1575-scan.txt`. The new declarations do not prove
+their finiteness/symmetry, N2/N4, changing-cell, native-escape, qgood/tail or
+corrected-process inputs. Scope is recorded in
+[SMX0LFCC5_INTEGRATION.md](SMX0LFCC5_INTEGRATION.md), with earlier work in
+[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md) and the standing
 [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md) work order.
-
 
 The first six follow-up packages added an unconditional diagonal Green lower
 window and conditional reversible/physical response reductions; exact bracket

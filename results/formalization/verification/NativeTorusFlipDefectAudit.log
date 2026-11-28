@@ -1,0 +1,510 @@
+@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} : {α : Type u_1} →
+  (SquareIce.Environment → SquareIce.Environment) → (α → SquareIce.Environment) → α → Prop
+'SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives' does not depend on any axioms
+@SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner.{u_1} : {α : Type u_1} →
+  {T : SquareIce.Environment → SquareIce.Environment} →
+    {L : α → SquareIce.Environment} →
+      (@Subtype.{u_1 + 1} α fun ω => @SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω) → α
+'SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner' depends on axioms: [Classical.choice.{u}]
+@SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner_spec.{u_1} : ∀ {α : Type u_1}
+  {T : SquareIce.Environment → SquareIce.Environment} {L : α → SquareIce.Environment}
+  (ω : @Subtype.{u_1 + 1} α fun ω => @SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω),
+  @Eq.{1} SquareIce.Environment
+    (T
+      (L
+        (@Subtype.val.{u_1 + 1} α (fun ω => @SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω) ω)))
+    (L (@SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner.{u_1} α T L ω))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner_spec' depends on axioms: [Classical.choice.{u}]
+@SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner_unique.{u_1} : ∀ {α : Type u_1}
+  {T : SquareIce.Environment → SquareIce.Environment} {L : α → SquareIce.Environment},
+  @Function.Injective.{u_1 + 1, 1} α SquareIce.Environment L →
+    ∀ (ω : @Subtype.{u_1 + 1} α fun ω => @SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)
+      {η : α},
+      @Eq.{1} SquareIce.Environment
+          (T
+            (L
+              (@Subtype.val.{u_1 + 1} α
+                (fun ω => @SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω) ω)))
+          (L η) →
+        @Eq.{u_1 + 1} α (@SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner.{u_1} α T L ω) η
+'SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner_unique' depends on axioms: [Classical.choice.{u}]
+@SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner_flip.{u_1} : ∀ {α : Type u_1}
+  {T : SquareIce.Environment → SquareIce.Environment} {L : α → SquareIce.Environment},
+  @Function.Involutive.{1} SquareIce.Environment T →
+    ∀ (ω : @Subtype.{u_1 + 1} α fun ω => @SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω),
+      @Eq.{1} SquareIce.Environment
+        (T (L (@SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner.{u_1} α T L ω)))
+        (L
+          (@Subtype.val.{u_1 + 1} α (fun ω => @SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)
+            ω))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner_flip' depends on axioms: [Classical.choice.{u}]
+@SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner_survives.{u_1} : ∀ {α : Type u_1}
+  {T : SquareIce.Environment → SquareIce.Environment} {L : α → SquareIce.Environment},
+  @Function.Involutive.{1} SquareIce.Environment T →
+    ∀ (ω : @Subtype.{u_1 + 1} α fun ω => @SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω),
+      @SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L
+        (@SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner.{u_1} α T L ω)
+'SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipPartner_survives' depends on axioms: [Classical.choice.{u}]
+@SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipEquiv.{u_1} : {α : Type u_1} →
+  {T : SquareIce.Environment → SquareIce.Environment} →
+    {L : α → SquareIce.Environment} →
+      @Function.Involutive.{1} SquareIce.Environment T →
+        @Function.Injective.{u_1 + 1, 1} α SquareIce.Environment L →
+          {B : SquareIce.Environment → Prop} →
+            (∀ (x : SquareIce.Environment), Iff (B (T x)) (B x)) →
+              Equiv.{u_1 + 1, u_1 + 1}
+                (@Subtype.{u_1 + 1} α fun ω =>
+                  And (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω) (B (L ω)))
+                (@Subtype.{u_1 + 1} α fun ω =>
+                  And (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω) (B (L ω)))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.survivingFlipEquiv' depends on axioms: [Classical.choice.{u}]
+@SquareIce.TorusLimit.NativeTorusFlipDefect.sum_surviving_flip_eq.{u_1} : ∀ {α : Type u_1} [inst : Fintype.{u_1} α]
+  [DecidableEq.{u_1 + 1} α] {T : SquareIce.Environment → SquareIce.Environment} {L : α → SquareIce.Environment},
+  @Function.Involutive.{1} SquareIce.Environment T →
+    @Function.Injective.{u_1 + 1, 1} α SquareIce.Environment L →
+      ∀ {B : SquareIce.Environment → Prop},
+        (∀ (x : SquareIce.Environment), Iff (B (T x)) (B x)) →
+          ∀ (C : Set.{0} SquareIce.Environment),
+            @Eq.{1} Real
+              (∑ ω,
+                @ite.{1} Real
+                  (And (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)
+                    (And (B (L ω))
+                      (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                        (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω)))))
+                  (@instDecidableAnd (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)
+                    (And (B (L ω))
+                      (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                        (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω))))
+                    (Classical.propDecidable (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω))
+                    (@instDecidableAnd (B (L ω))
+                      (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                        (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω)))
+                      (Classical.propDecidable (B (L ω)))
+                      (Classical.propDecidable
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω))))))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              (∑ ω,
+                @ite.{1} Real
+                  (And (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)
+                    (And (B (L ω))
+                      (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                        (@Set.instMembership.{0} SquareIce.Environment) C (L ω))))
+                  (@instDecidableAnd (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)
+                    (And (B (L ω))
+                      (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                        (@Set.instMembership.{0} SquareIce.Environment) C (L ω)))
+                    (Classical.propDecidable (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω))
+                    (@instDecidableAnd (B (L ω))
+                      (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                        (@Set.instMembership.{0} SquareIce.Environment) C (L ω))
+                      (Classical.propDecidable (B (L ω)))
+                      (Classical.propDecidable
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (L ω)))))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.sum_surviving_flip_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeTorusFlipDefect.sum_carrier_eq_surviving_add_escaping.{u_1} : ∀ {α : Type u_1}
+  [inst : Fintype.{u_1} α] [DecidableEq.{u_1 + 1} α] {T : SquareIce.Environment → SquareIce.Environment}
+  {L : α → SquareIce.Environment} {B : SquareIce.Environment → Prop} (Q : α → Prop),
+  @Eq.{1} Real
+    (∑ ω,
+      @ite.{1} Real (And (B (L ω)) (Q ω))
+        (@instDecidableAnd (B (L ω)) (Q ω) (Classical.propDecidable (B (L ω))) (Classical.propDecidable (Q ω)))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (∑ ω,
+        @ite.{1} Real
+          (And (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω) (And (B (L ω)) (Q ω)))
+          (@instDecidableAnd (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)
+            (And (B (L ω)) (Q ω))
+            (Classical.propDecidable (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω))
+            (@instDecidableAnd (B (L ω)) (Q ω) (Classical.propDecidable (B (L ω))) (Classical.propDecidable (Q ω))))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+      (∑ ω,
+        @ite.{1} Real
+          (And (Not (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)) (And (B (L ω)) (Q ω)))
+          (@instDecidableAnd (Not (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω))
+            (And (B (L ω)) (Q ω))
+            (@instDecidableNot (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)
+              (Classical.propDecidable (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)))
+            (@instDecidableAnd (B (L ω)) (Q ω) (Classical.propDecidable (B (L ω))) (Classical.propDecidable (Q ω))))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.sum_carrier_eq_surviving_add_escaping' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeTorusFlipDefect.sum_flip_sub_original_eq_escaping_sub_escaping.{u_1} : ∀ {α : Type u_1}
+  [inst : Fintype.{u_1} α] [DecidableEq.{u_1 + 1} α] {T : SquareIce.Environment → SquareIce.Environment}
+  {L : α → SquareIce.Environment},
+  @Function.Involutive.{1} SquareIce.Environment T →
+    @Function.Injective.{u_1 + 1, 1} α SquareIce.Environment L →
+      ∀ {B : SquareIce.Environment → Prop},
+        (∀ (x : SquareIce.Environment), Iff (B (T x)) (B x)) →
+          ∀ (C : Set.{0} SquareIce.Environment),
+            @Eq.{1} Real
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (∑ ω,
+                  @ite.{1} Real
+                    (And (B (L ω))
+                      (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                        (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω))))
+                    (@instDecidableAnd (B (L ω))
+                      (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                        (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω)))
+                      (Classical.propDecidable (B (L ω)))
+                      (Classical.propDecidable
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω)))))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                (∑ ω,
+                  @ite.{1} Real
+                    (And (B (L ω))
+                      (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                        (@Set.instMembership.{0} SquareIce.Environment) C (L ω)))
+                    (@instDecidableAnd (B (L ω))
+                      (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                        (@Set.instMembership.{0} SquareIce.Environment) C (L ω))
+                      (Classical.propDecidable (B (L ω)))
+                      (Classical.propDecidable
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (L ω))))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (∑ ω,
+                  @ite.{1} Real
+                    (And (Not (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω))
+                      (And (B (L ω))
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω)))))
+                    (@instDecidableAnd (Not (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω))
+                      (And (B (L ω))
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω))))
+                      (@instDecidableNot (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)
+                        (Classical.propDecidable
+                          (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)))
+                      (@instDecidableAnd (B (L ω))
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω)))
+                        (Classical.propDecidable (B (L ω)))
+                        (Classical.propDecidable
+                          (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                            (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω))))))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                (∑ ω,
+                  @ite.{1} Real
+                    (And (Not (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω))
+                      (And (B (L ω))
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (L ω))))
+                    (@instDecidableAnd (Not (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω))
+                      (And (B (L ω))
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (L ω)))
+                      (@instDecidableNot (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)
+                        (Classical.propDecidable
+                          (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)))
+                      (@instDecidableAnd (B (L ω))
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (L ω))
+                        (Classical.propDecidable (B (L ω)))
+                        (Classical.propDecidable
+                          (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                            (@Set.instMembership.{0} SquareIce.Environment) C (L ω)))))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.sum_flip_sub_original_eq_escaping_sub_escaping' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeTorusFlipDefect.abs_sum_flip_sub_original_le_escaping.{u_1} : ∀ {α : Type u_1}
+  [inst : Fintype.{u_1} α] [DecidableEq.{u_1 + 1} α] {T : SquareIce.Environment → SquareIce.Environment}
+  {L : α → SquareIce.Environment},
+  @Function.Involutive.{1} SquareIce.Environment T →
+    @Function.Injective.{u_1 + 1, 1} α SquareIce.Environment L →
+      ∀ {B : SquareIce.Environment → Prop},
+        (∀ (x : SquareIce.Environment), Iff (B (T x)) (B x)) →
+          ∀ (C : Set.{0} SquareIce.Environment),
+            @LE.le.{0} Real Real.instLE
+              (@abs.{0} Real Real.lattice Real.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (∑ ω,
+                    @ite.{1} Real
+                      (And (B (L ω))
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω))))
+                      (@instDecidableAnd (B (L ω))
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω)))
+                        (Classical.propDecidable (B (L ω)))
+                        (Classical.propDecidable
+                          (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                            (@Set.instMembership.{0} SquareIce.Environment) C (T (L ω)))))
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                  (∑ ω,
+                    @ite.{1} Real
+                      (And (B (L ω))
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (L ω)))
+                      (@instDecidableAnd (B (L ω))
+                        (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                          (@Set.instMembership.{0} SquareIce.Environment) C (L ω))
+                        (Classical.propDecidable (B (L ω)))
+                        (Classical.propDecidable
+                          (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                            (@Set.instMembership.{0} SquareIce.Environment) C (L ω))))
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))))
+              (∑ ω,
+                @ite.{1} Real (Not (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω))
+                  (@instDecidableNot (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)
+                    (Classical.propDecidable (@SquareIce.TorusLimit.NativeTorusFlipDefect.LiftSurvives.{u_1} α T L ω)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.abs_sum_flip_sub_original_le_escaping' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeTorusFlipDefect.measureReal_zeroWinding_eq_average : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)] {A : Set.{0} SquareIce.Environment},
+  @MeasurableSet.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment A →
+    @Eq.{1} Real
+      (@MeasureTheory.Measure.real.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (@SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n inst inst_1) A)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (∑ ω,
+          @ite.{1} Real
+            (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+              (@Set.instMembership.{0} SquareIce.Environment) A
+              (@SquareIce.TorusLimit.periodicLift n
+                (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+                  (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω) ω)))
+            (Classical.propDecidable
+              (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                (@Set.instMembership.{0} SquareIce.Environment) A
+                (@SquareIce.TorusLimit.periodicLift n
+                  (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+                    (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω) ω))))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+        (@Nat.cast.{0} Real Real.instNatCast
+          (@Fintype.card.{0} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+            (@SquareIce.TorusLimit.zeroWindingFintype n inst))))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.measureReal_zeroWinding_eq_average' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeTorusFlipDefect.abs_measureReal_flip_sub_original_le_escape : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)]
+  {T : SquareIce.Environment → SquareIce.Environment},
+  @Function.Involutive.{1} SquareIce.Environment T →
+    @Measurable.{0, 0} SquareIce.Environment SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        T →
+      ∀ {B : Set.{0} SquareIce.Environment},
+        (∀ (x : SquareIce.Environment),
+            Iff
+              (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                (@Set.instMembership.{0} SquareIce.Environment) B x)
+              (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                (@Set.instMembership.{0} SquareIce.Environment) B (T x))) →
+          @MeasurableSet.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment B →
+            ∀ {C : Set.{0} SquareIce.Environment},
+              @MeasurableSet.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment C →
+                @LE.le.{0} Real Real.instLE
+                  (@abs.{0} Real Real.lattice Real.instAddGroup
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                      (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n inst inst_1)
+                        (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment) B
+                          (@Set.preimage.{0, 0} SquareIce.Environment SquareIce.Environment T C)))
+                      (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n inst inst_1)
+                        (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment) B
+                          C))))
+                  (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n inst inst_1)
+                    (@Compl.compl.{0} (Set.{0} SquareIce.Environment) (@Set.instCompl.{0} SquareIce.Environment)
+                      (@Set.preimage.{0, 0} SquareIce.Environment SquareIce.Environment T
+                        (@Set.range.{0, 1} SquareIce.Environment (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)
+                          fun ω =>
+                          @SquareIce.TorusLimit.periodicLift n
+                            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+                              (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω) ω)))))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.abs_measureReal_flip_sub_original_le_escape' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.NativeTorusFlipDefect.nativeTorusEscapeSet : (n : Nat) →
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] →
+    (seed : SquareIce.InfiniteVolume.Lattice) → SquareIce.OddFace seed → Set.{0} SquareIce.Environment
+'SquareIce.TorusLimit.NativeTorusFlipDefect.nativeTorusEscapeSet' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.NativeTorusFlipDefect.goodSeeds_finite_and_nativeFlip_iff : ∀
+  (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex) (i : SquareIce.ComponentBandBridge.OddFaceIndex)
+  (ω : SquareIce.Environment),
+  Iff
+    (And
+      (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s
+        (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+          (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯ ω))
+      (SquareIce.ComponentBandBridge.FiniteComponentAt
+        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i)
+        (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+          (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯ ω)))
+    (And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+      (SquareIce.ComponentBandBridge.FiniteComponentAt
+        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.goodSeeds_finite_and_nativeFlip_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.NativeTorusFlipDefect.commonLimit_frontier_goodSeeds_finite_original_null : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (A :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model A →
+    ∀ (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex) (i : SquareIce.ComponentBandBridge.OddFaceIndex)
+      {C : Set.{0} SquareIce.Environment},
+      @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+          (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders C →
+        @Eq.{1} ENNReal
+          (@DFunLike.coe.{1, 1, 1}
+            (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment H.law)
+            (@frontier.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+              (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                  (And
+                    (SquareIce.ComponentBandBridge.FiniteComponentAt
+                      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                    (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                      (@Set.instMembership.{0} SquareIce.Environment) C ω)))))
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.commonLimit_frontier_goodSeeds_finite_original_null' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.NativeTorusFlipDefect.commonLimit_tendsto_measureReal_goodSeeds_finite_original : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (A :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model A →
+    ∀ (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex) (i : SquareIce.ComponentBandBridge.OddFaceIndex)
+      {C : Set.{0} SquareIce.Environment},
+      @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+          (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders C →
+        @Filter.Tendsto.{0, 0} Nat Real
+          (fun k =>
+            @MeasureTheory.Measure.real.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment (SquareIce.TorusLimit.zeroWindingProbability k))
+              (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                  (And
+                    (SquareIce.ComponentBandBridge.FiniteComponentAt
+                      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                    (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                      (@Set.instMembership.{0} SquareIce.Environment) C ω))))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment H.law)
+              (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                  (And
+                    (SquareIce.ComponentBandBridge.FiniteComponentAt
+                      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                    (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                      (@Set.instMembership.{0} SquareIce.Environment) C ω)))))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.commonLimit_tendsto_measureReal_goodSeeds_finite_original' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.NativeTorusFlipDefect.commonLimit_goodSeeds_finite_nativeFlip_measureReal_eq_of_escape : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (A :
+    @SquareIce.CrossingArmTails.{0, 0, 0} SquareIce.Environment SquareIce.InfiniteVolume.Lattice
+      SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model.π),
+  SquareIce.TorusLimit.ActualRadiusCircuitInterface
+      (SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate H U).balancedPlaneLimit.model A →
+    ∀ (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex) (i : SquareIce.ComponentBandBridge.OddFaceIndex)
+      {C : Set.{0} SquareIce.Environment},
+      @Membership.mem.{0, 0} (Set.{0} SquareIce.Environment) (Set.{0} (Set.{0} SquareIce.Environment))
+          (@Set.instMembership.{0} (Set.{0} SquareIce.Environment)) SquareIce.TorusLimit.finiteHeightCylinders C →
+        @Filter.Tendsto.{0, 0} Nat Real
+            (fun k =>
+              @MeasureTheory.Measure.real.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (SquareIce.TorusLimit.zeroWindingProbability k))
+                (@SquareIce.TorusLimit.NativeTorusFlipDefect.nativeTorusEscapeSet
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  ⋯ (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯))
+            (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (@nhds.{0} Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) →
+          @Eq.{1} Real
+            (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment H.law)
+              (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                  (And
+                    (SquareIce.ComponentBandBridge.FiniteComponentAt
+                      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                    (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                      (@Set.instMembership.{0} SquareIce.Environment) C
+                      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                        (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ⋯ ω)))))
+            (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment H.law)
+              (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                And (SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                  (And
+                    (SquareIce.ComponentBandBridge.FiniteComponentAt
+                      (@Subtype.val.{1} SquareIce.InfiniteVolume.Lattice (fun x => SquareIce.OddFace x) i) ω)
+                    (@Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+                      (@Set.instMembership.{0} SquareIce.Environment) C ω))))
+'SquareIce.TorusLimit.NativeTorusFlipDefect.commonLimit_goodSeeds_finite_nativeFlip_measureReal_eq_of_escape' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

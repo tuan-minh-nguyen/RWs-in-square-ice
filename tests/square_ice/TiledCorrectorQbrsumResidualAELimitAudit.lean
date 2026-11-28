@@ -1,0 +1,15 @@
+import SquareIce.Probability.TiledCorrectorQbrsumResidualAELimit
+
+/- Full explicit declaration signatures and individual axiom reports. -/
+set_option pp.fullNames true in
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.FullPlaneWalk.TiledCorrectorQbrsumResidualAELimit.ae_tendsto_zero_of_summable_measureReal_exception
+
+set_option pp.fullNames true in
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.FullPlaneWalk.TiledCorrectorQbrsumResidualAELimit.ae_tendsto_tiledQuenchedCellBracketError_div_paperScale_sq
+
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorQbrsumResidualAELimit.ae_tendsto_zero_of_summable_measureReal_exception
+#print axioms SquareIce.FullPlaneWalk.TiledCorrectorQbrsumResidualAELimit.ae_tendsto_tiledQuenchedCellBracketError_div_paperScale_sq

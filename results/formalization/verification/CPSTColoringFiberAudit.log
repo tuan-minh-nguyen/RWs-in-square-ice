@@ -1,0 +1,174 @@
+@SquareIce.TorusLimit.CPST.isHomHeight_of_isHeight_of_even_origin : ∀ {h : Prod.{0, 0} Int Int → Int},
+  SquareIce.IsHeight h →
+    @Even.{0} Int Int.instAdd
+        (h
+          (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+            (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))) →
+      SquareIce.TorusLimit.CPST.IsHomHeight h
+'SquareIce.TorusLimit.CPST.isHomHeight_of_isHeight_of_even_origin' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CPST.existsUnique_homHeight_of_properColoring : ∀ (c : SquareIce.TorusLimit.M7.ProperColoring)
+  (h₀ : Int),
+  @Even.{0} Int Int.instAdd h₀ →
+    @Eq.{1} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (@Int.cast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@AddGroupWithOne.toIntCast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@Ring.toAddGroupWithOne.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@DivisionRing.toRing.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (@Field.toDivisionRing.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                    Nat.fact_prime_three)))))
+          h₀)
+        (@Subtype.val.{1}
+          (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (fun c => SquareIce.IsProperColoring c) c
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))) →
+      @ExistsUnique.{1} SquareIce.TorusLimit.CPST.HomHeight fun f =>
+        And
+          (@Eq.{1} Int
+            (@Subtype.val.{1} (Prod.{0, 0} Int Int → Int) (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f) f
+              (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+                (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+            h₀)
+          (@Eq.{1} SquareIce.TorusLimit.M7.ProperColoring (SquareIce.TorusLimit.CPST.coloring f) c)
+'SquareIce.TorusLimit.CPST.existsUnique_homHeight_of_properColoring' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CPST.exists_even_intCast_anchor : ∀
+  (a : ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))),
+  ∃ h₀,
+    And (@Even.{0} Int Int.instAdd h₀)
+      (@Eq.{1} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (@Int.cast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@AddGroupWithOne.toIntCast.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (@Ring.toAddGroupWithOne.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@DivisionRing.toRing.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (@Field.toDivisionRing.{0} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                    Nat.fact_prime_three)))))
+          h₀)
+        a)
+'SquareIce.TorusLimit.CPST.exists_even_intCast_anchor' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CPST.coloring_surjective : @Function.Surjective.{1, 1} SquareIce.TorusLimit.CPST.HomHeight
+  SquareIce.TorusLimit.M7.ProperColoring SquareIce.TorusLimit.CPST.coloring
+'SquareIce.TorusLimit.CPST.coloring_surjective' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.CPST.coloring_verticalShift_three_mul : ∀ (k : Int) (f : SquareIce.TorusLimit.CPST.HomHeight),
+  @Eq.{1} SquareIce.TorusLimit.M7.ProperColoring
+    (SquareIce.TorusLimit.CPST.coloring
+      (SquareIce.TorusLimit.CPST.verticalShift
+        (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+          (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))) k)
+        f))
+    (SquareIce.TorusLimit.CPST.coloring f)
+'SquareIce.TorusLimit.CPST.coloring_verticalShift_three_mul' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.CPST.coloring_eq_iff_existsUnique_verticalShift_three_mul : ∀
+  {f g : SquareIce.TorusLimit.CPST.HomHeight},
+  Iff
+    (@Eq.{1} SquareIce.TorusLimit.M7.ProperColoring (SquareIce.TorusLimit.CPST.coloring f)
+      (SquareIce.TorusLimit.CPST.coloring g))
+    (@ExistsUnique.{1} Int fun k =>
+      @Eq.{1} SquareIce.TorusLimit.CPST.HomHeight f
+        (SquareIce.TorusLimit.CPST.verticalShift
+          (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+            (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))) k)
+          g))
+'SquareIce.TorusLimit.CPST.coloring_eq_iff_existsUnique_verticalShift_three_mul' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CPST.map_verticalShift_three_ne_self : ∀
+  (μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.CPST.HomHeight
+      (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int) (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+        (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace))),
+  @Ne.{1}
+    (@MeasureTheory.Measure.{0} SquareIce.TorusLimit.CPST.HomHeight
+      (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int) (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+        (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace)))
+    (@MeasureTheory.Measure.map.{0, 0} SquareIce.TorusLimit.CPST.HomHeight SquareIce.TorusLimit.CPST.HomHeight
+      (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int) (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+        (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace))
+      (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int) (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+        (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace))
+      (SquareIce.TorusLimit.CPST.verticalShift (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.TorusLimit.CPST.HomHeight
+        (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int) (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+          (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace))
+        μ))
+    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.TorusLimit.CPST.HomHeight
+      (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int) (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+        (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace))
+      μ)
+'SquareIce.TorusLimit.CPST.map_verticalShift_three_ne_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.CPST.exists_ne_probabilityMeasure_with_same_coloring_law : ∀
+  (μ :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.CPST.HomHeight
+      (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int) (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+        (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace))),
+  ∃ ν,
+    And
+      (@Ne.{1}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.TorusLimit.CPST.HomHeight
+          (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int)
+            (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+            (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace)))
+        ν μ)
+      (@Eq.{1}
+        (@MeasureTheory.Measure.{0} SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+        (@MeasureTheory.Measure.map.{0, 0} SquareIce.TorusLimit.CPST.HomHeight SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int)
+            (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+            (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace))
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          SquareIce.TorusLimit.CPST.coloring
+          (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.TorusLimit.CPST.HomHeight
+            (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int)
+              (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+              (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace))
+            ν))
+        (@MeasureTheory.Measure.map.{0, 0} SquareIce.TorusLimit.CPST.HomHeight SquareIce.TorusLimit.M7.ProperColoring
+          (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int)
+            (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+            (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace))
+          (@Subtype.instMeasurableSpace.{0}
+            (SquareIce.InfiniteVolume.Lattice → ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (fun c => SquareIce.IsProperColoring c)
+            (@MeasurableSpace.pi.{0, 0} SquareIce.InfiniteVolume.Lattice
+              (fun a => ZMod (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) fun a =>
+              ZMod.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          SquareIce.TorusLimit.CPST.coloring
+          (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.TorusLimit.CPST.HomHeight
+            (@Subtype.instMeasurableSpace.{0} (Prod.{0, 0} Int Int → Int)
+              (fun f => SquareIce.TorusLimit.CPST.IsHomHeight f)
+              (@MeasurableSpace.pi.{0, 0} (Prod.{0, 0} Int Int) (fun a => Int) fun a => Int.instMeasurableSpace))
+            μ)))
+'SquareIce.TorusLimit.CPST.exists_ne_probabilityMeasure_with_same_coloring_law' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

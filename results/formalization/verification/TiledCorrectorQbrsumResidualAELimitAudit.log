@@ -1,0 +1,165 @@
+@SquareIce.FullPlaneWalk.TiledCorrectorQbrsumResidualAELimit.ae_tendsto_zero_of_summable_measureReal_exception.{u_1} : ∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] (P : @MeasureTheory.Measure.{u_1} Ω inst)
+  [@MeasureTheory.IsFiniteMeasure.{u_1} Ω inst P] (f : Nat → Ω → Real),
+  (∀ (ε : Real),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε →
+        @Summable.{0, 0} Real Nat Real.instAddCommMonoid
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (fun n =>
+            @MeasureTheory.Measure.real.{u_1} Ω inst P
+              (@Set.ofPred.{u_1} Ω fun z =>
+                @LT.lt.{0} Real Real.instLT ε (@abs.{0} Real Real.lattice Real.instAddGroup (f n z))))
+          (SummationFilter.unconditional.{0} Nat)) →
+    @Filter.Eventually.{u_1} Ω
+      (fun z =>
+        @Filter.Tendsto.{0, 0} Nat Real (fun n => f n z) (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+      (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω inst)
+        (@MeasureTheory.Measure.instFunLike.{u_1} Ω inst) ⋯ P)
+SquareIce.FullPlaneWalk.TiledCorrectorQbrsumResidualAELimit.ae_tendsto_tiledQuenchedCellBracketError_div_paperScale_sq : ∀
+  (G : Nat → SquareIce.InfiniteVolume.StationaryCellTrial.FiniteRangeFaceField) (U : Nat → SquareIce.CellGrid.Rect)
+  (ν : Nat → Real)
+  (hν :
+    ∀ (n : Nat),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (ν n))
+  (S : Nat → SquareIce.FiniteCell.Datum2) (sCell : Nat → Real) (sbar : Real → Real) (ω : SquareIce.Environment)
+  (θ : (n : Nat) → SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset (U n))
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (good : Nat → Set.{0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) (C δ radiusC m Cbad : Real),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C →
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) δ →
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) radiusC →
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m →
+          @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) Cbad →
+            (∀ (n : Nat),
+                @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (sCell n)) →
+              (∀ (n : Nat),
+                  @LT.lt.{0} Real Real.instLT
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    (sbar
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (@OfNat.ofNat.{0} Real (nat_lit 2)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                          n).sqrt)) →
+                @Filter.Tendsto.{0, 0} Nat Real (SquareIce.FullPlaneWalk.paperDyadicNormalizationRatio sCell sbar)
+                    (@Filter.atTop.{0} Nat Nat.instPreorder)
+                    (@nhds.{0} Real
+                      (@UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) →
+                  (∀ (n : Nat),
+                      @LE.le.{0} Real Real.instLE
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) radiusC
+                          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                            (@Nat.cast.{0} Real Real.instNatCast n)
+                            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (sCell n) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+                    (∀ (n : Nat) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace),
+                        @Membership.mem.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+                            (Set.{0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace)
+                            (@Set.instMembership.{0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace)
+                            (good n) z →
+                          SquareIce.FullPlaneWalk.TiledCorrectorQbrsumResidualProbability.TiledQuenchedGoodOccupation
+                            (G n) (U n) (ν n) ⋯ (S n) ω (θ n) start
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                                n)
+                              m)
+                            (sCell n) C δ z) →
+                      (∀ (n : Nat),
+                          @LE.le.{0} Real Real.instLE
+                            (@MeasureTheory.Measure.real.{0}
+                              (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                                (Nat → SquareIce.FullPlaneWalk.Choice))
+                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                                (Nat → SquareIce.FullPlaneWalk.Choice)
+                                (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+                                (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                                    (Fin.instMeasurableSpace
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                    Bool.instMeasurableSpace))
+                              (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+                              (@Compl.compl.{0}
+                                (Set.{0}
+                                  (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                                    (Nat → SquareIce.FullPlaneWalk.Choice)))
+                                (@Set.instCompl.{0}
+                                  (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                                    (Nat → SquareIce.FullPlaneWalk.Choice)))
+                                (good n)))
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) Cbad
+                              (@Inv.inv.{0} Real Real.instInv
+                                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                  (@instHPow.{0, 0} Real Nat
+                                    (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                  (sCell n) (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))))) →
+                        @Filter.Eventually.{0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+                          (fun z =>
+                            @Filter.Tendsto.{0, 0} Nat Real
+                              (fun n =>
+                                @HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (SquareIce.FullPlaneWalk.TiledCorrectorQbrsumResidualProbability.tiledQuenchedCellBracketErrorIntegral
+                                    (G n) (U n) (ν n) ⋯ (S n) ω (θ n) start
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                        (@instHPow.{0, 0} Real Nat
+                                          (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                                        n)
+                                      m)
+                                    z)
+                                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                    (@instHPow.{0, 0} Real Nat
+                                      (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                    (SquareIce.FullPlaneWalk.physicalDyadicSpatialScale sbar n)
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@Filter.atTop.{0} Nat Nat.instPreorder)
+                              (@nhds.{0} Real
+                                (@UniformSpace.toTopologicalSpace.{0} Real
+                                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                          (@MeasureTheory.ae.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace
+                            (@MeasureTheory.Measure.{0}
+                              (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                                (Nat → SquareIce.FullPlaneWalk.Choice))
+                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                                (Nat → SquareIce.FullPlaneWalk.Choice)
+                                (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+                                (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                                    (Fin.instMeasurableSpace
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                    Bool.instMeasurableSpace)))
+                            (@MeasureTheory.Measure.instFunLike.{0}
+                              (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                                (Nat → SquareIce.FullPlaneWalk.Choice))
+                              (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                                (Nat → SquareIce.FullPlaneWalk.Choice)
+                                (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+                                (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                                    (Fin.instMeasurableSpace
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                    Bool.instMeasurableSpace)))
+                            ⋯ (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start))
+'SquareIce.FullPlaneWalk.TiledCorrectorQbrsumResidualAELimit.ae_tendsto_zero_of_summable_measureReal_exception' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareIce.FullPlaneWalk.TiledCorrectorQbrsumResidualAELimit.ae_tendsto_tiledQuenchedCellBracketError_div_paperScale_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

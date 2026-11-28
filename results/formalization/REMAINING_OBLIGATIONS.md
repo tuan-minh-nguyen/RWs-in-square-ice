@@ -9,23 +9,28 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,567 local sources** and **977
-registered audits**, reporting **25,541 nonempty permitted-axiom groups** and
-**371 axiom-free reports**. All 73 new declaration reports are nonempty.
-Only `propext`, `Classical.choice` and `Quot.sound` occur in audited declarations.
-Logs are `BUILD_1567_dependency_aware.log` and `verification/run-1567.log`.
-Build plus audit took 2,379 seconds with unchanged input hashes and a verified
-local cache, not from empty. This verifies bounded native-flip locality,
-physical-source, changing-path residual, CPST, fixed-phase and stopped-increment
-mechanisms. It discharges neither changing-scale celiso, physical small-mass
-response nor QIP. Scope is documented in
-[SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md), while the three sourced
-common-limit premises remain in [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md).
-See [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md) for the remaining work.
-Proof checks do not establish source fidelity of retained statistical premises.
+The latest completed global gate checked **1,575 local sources** and **985
+registered audits**, reporting **25,644 nonempty permitted-axiom groups** and
+**372 axiom-free reports**. The 104 new declarations have full-@/axiom
+coverage. Only `propext`, `Classical.choice` and `Quot.sound` occur. Logs are
+`BUILD_1575_dependency_aware.log` and `verification/run-1575.log`; build plus
+serial registry took 2,363 seconds with unchanged frozen inputs and the
+verified cache, not from empty. Scope is documented in
+[SMX0LFCC5_INTEGRATION.md](SMX0LFCC5_INTEGRATION.md). This does not prove a
+coherent intended realization, changing-cell statistics, physical small-mass
+response or QIP, and it does not establish source fidelity of the retained
+statistical premises.
 
 Latest proof/scope records:
 
+- `SMX0LFCC5_INTEGRATION.md`: fair augmented fixed-cutoff residual statistics
+  with full current and N2/N4 premises retained; raw corrected-skeleton Freedman;
+  transverse/qtnorm to `qsize`; exact native flip escape correction conditional
+  on vanishing escape; clock integrability and mean-only occupation identities;
+  CPST fibre non-uniqueness; finite-period physical source zero-mode exclusion;
+  and an AE normalized cell-residual limit with qgood/tail inputs explicit.
+  None supplies changing-cell asymptotics, physical response, normalized
+  corrected-path convergence or QIP.
 - `SMX0JO7MN_INTEGRATION.md`: native flip measurability and restricted-stratum
   mass convergence without flip equimeasure; fixed-mass physical-source and
   Laplace trace identities; fixed-cutoff tiled-cell reality; normalized
