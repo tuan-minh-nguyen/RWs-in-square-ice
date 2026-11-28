@@ -9,15 +9,19 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,486 local modules** and **935
-registered audits**, reporting **24,375 permitted axiom groups** and **357
-axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
-occur in the audited declarations. Logs are
-`BUILD_1486_dependency_aware.log` and `verification/run-1486.log`. Build plus
-audit took 2327 seconds. The two newest packages below add four local modules
-and 62 independently replayed full-`@` declaration reports. Serial auditing
-was used on the small VM and reused the verified local compilation cache.
-and dependency-aware, not a from-empty rebuild. Proof checks do not establish
+The latest completed global gate checked **1,509 local sources** and **945
+registered audits**, reporting **24,787 nonempty permitted-axiom groups** and
+**360 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound`
+occur in audited declarations. Logs are
+`BUILD_1509_dependency_aware.log` and `verification/run-1509.log`. Build plus
+audit took 2029 seconds. Two boards were independently replayed and then
+coalesced to 23 new source files, 10 new audits and 415 new declaration
+reports. Serial auditing used the verified local compilation cache; this was
+not a from-empty rebuild. The saved module-state map has 1,509 entries, and
+input hashes were unchanged. See
+[SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md) for the exact-drift
+height identity and [FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md)
+for a bounded judgment of overall completion. Proof checks do not establish
 source fidelity of retained statistical premises.
 
 Latest proof/scope records:

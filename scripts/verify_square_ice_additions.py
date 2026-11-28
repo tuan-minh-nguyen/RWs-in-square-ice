@@ -999,6 +999,16 @@ AUDITS = [
     "ObservedPhysicalBracketVariationAudit.lean",
     "NativeAbsoluteBandKhintchineRateAudit.lean",
     "ReversibleZeroModeWindowAudit.lean",
+    "ReversibleHeightResolventAudit.lean",
+    "ReversibleHeightSourceAudit.lean",
+    "RowBandGeometricTimeClientAudit.lean",
+    "ReversibleGeometricTimeAudit.lean",
+    "ReversibleHeightCoefficientClientAudit.lean",
+    "ReversibleGeometricLogAudit.lean",
+    "ReversibleGeometricBridgeAudit.lean",
+    "ReversibleWalkRepresentationAudit.lean",
+    "DualSkewDirectObstructionAudit.lean",
+    "ReversibleStoppedTransportAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

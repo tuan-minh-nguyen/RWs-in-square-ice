@@ -1,0 +1,40 @@
+import SquareIce
+import SquareIce.Analysis.ReversibleWalkRepresentation
+import SquareIce.Analysis.ReversibleWalkRepresentationClient
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.Analysis.ReversibleWalkRepresentation.finFourChoiceEquiv
+#print axioms SquareIce.Analysis.ReversibleWalkRepresentation.finFourChoiceEquiv
+
+#check @SquareIce.Analysis.ReversibleWalkRepresentation.pathEquiv
+#print axioms SquareIce.Analysis.ReversibleWalkRepresentation.pathEquiv
+
+#check @SquareIce.Analysis.ReversibleWalkRepresentation.walkStep_finFourChoiceEquiv
+#print axioms SquareIce.Analysis.ReversibleWalkRepresentation.walkStep_finFourChoiceEquiv
+
+#check @SquareIce.Analysis.ReversibleWalkRepresentation.walkEndpoint_pathEquiv
+#print axioms SquareIce.Analysis.ReversibleWalkRepresentation.walkEndpoint_pathEquiv
+
+#check @SquareIce.Analysis.ReversibleWalkRepresentation.walkSum_eq_finFour_sum
+#print axioms SquareIce.Analysis.ReversibleWalkRepresentation.walkSum_eq_finFour_sum
+
+#check @SquareIce.Analysis.ReversibleWalkRepresentation.walkExpectation_eq_walkExpected
+#print axioms SquareIce.Analysis.ReversibleWalkRepresentation.walkExpectation_eq_walkExpected
+
+#check @SquareIce.Analysis.ReversibleWalkRepresentation.walkVectorAverage_eq_finFour_sum
+#print axioms SquareIce.Analysis.ReversibleWalkRepresentation.walkVectorAverage_eq_finFour_sum
+
+#check @SquareIce.Analysis.ReversibleWalkRepresentation.walkVectorAverage_translate_eq_walkTranslateAverage
+#print axioms SquareIce.Analysis.ReversibleWalkRepresentation.walkVectorAverage_translate_eq_walkTranslateAverage
+
+#check @SquareIce.Analysis.ReversibleWalkRepresentation.latticeAverage_pow_eq_simpleWalkOperator_pow
+#print axioms SquareIce.Analysis.ReversibleWalkRepresentation.latticeAverage_pow_eq_simpleWalkOperator_pow
+
+#check @SquareIce.Analysis.ReversibleWalkRepresentation.Client.actualHeight_walkExpectation_eq_walkExpected
+#print axioms SquareIce.Analysis.ReversibleWalkRepresentation.Client.actualHeight_walkExpectation_eq_walkExpected
+
+#check @SquareIce.Analysis.ReversibleWalkRepresentation.Client.actualHeight_geometric_walkExpectation_eq_walkExpected
+#print axioms SquareIce.Analysis.ReversibleWalkRepresentation.Client.actualHeight_geometric_walkExpectation_eq_walkExpected

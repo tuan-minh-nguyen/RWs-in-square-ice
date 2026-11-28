@@ -1,9 +1,14 @@
 # Square-ice formalization
 
-**Publication status:** the consolidated 1,486-source / 935-audit registry is
-complete. This adds verified finite and conditional mechanisms on `main`; it
-does not prove a pivotal gate or the paper's main theorem. The earlier progress
-record is retained as a historical checkpoint.
+**Publication status:** the consolidated **1,509-source / 945-audit** registry
+is complete. It adds verified finite, conditional and reversible geometric-time
+mechanisms on `main`; it does not prove a pivotal gate or the paper's main
+theorem. Earlier progress records are retained as historical checkpoints.
+The original-drift identity and the geometric stopped-walk bridge are documented
+in [SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md); a bounded, explicitly
+weighted estimation of overall formalisation is recorded separately in
+[FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md). This latter is planning
+judgment, not a proof-completion metric.
 
 Latest supplied source: `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
 (the older `main.tex` is retained for comparison).
@@ -165,17 +170,21 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,486 Lean files** and all
-**935 registered audits**, with **24,375 permitted axiom groups** and **357
-axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
-`Quot.sound` occur in audited declarations. See
-`BUILD_1486_dependency_aware.log` and `verification/run-1486.log`; build plus
-audit took 2327 seconds with identical frozen input
-snapshots. This is incremental and cache-assisted, not a from-empty rebuild.
+The latest **completed global pipeline** checked **1,509 Lean source files** and
+all **945 registered audits**, with **24,787 permitted axiom groups** and **360
+axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound` occur
+in audited declarations. See `BUILD_1509_dependency_aware.log` and
+`verification/run-1509.log`; build plus registry took 2029 seconds with
+identical frozen inputs. This is cache-assisted, not a from-empty rebuild.
+Machine metrics are in `verification/final-1509-gate.json` and the full
+comment/string-stripped source scan is `verification/source-1509-scan.txt`.
+The unique changes are 23 added source files, 10 registered audits and 415
+new declaration reports beyond the 1,486-source baseline.
 The proof boundary and next work order are
+[SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md),
 [SMWZRQHOG_INTEGRATION.md](SMWZRQHOG_INTEGRATION.md),
 [SMWZRQHOG_FIRST_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATION.md),
-[SMWZP5SRS_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATION.md) and
+[SMWZP5SRS_INTEGRATION.md](SMWZP5SRS_INTEGRATION.md) and
 [PIVOTAL_GATES.md](PIVOTAL_GATES.md).
 
 The first six follow-up packages added an unconditional diagonal Green lower
@@ -397,7 +406,7 @@ The script topologically sorts internal imports, uses the installed Lean 4.33.1
 and Mathlib, and writes `.olean` files under `.lake/build/lib/lean`. It does not
 change the installed Mathlib checkout.
 
-Latest completed full pipeline: `Built 1208 local SquareIce/Carleson/JordanPick
+Earlier historical full pipeline: `Built 1208 local SquareIce/Carleson/JordanPick
 modules (using the verified local cache where eligible).`
 All **804** registered audit files passed, with **20,255** permitted axiom groups,
 **313 axiom-free declarations in the run**, and only `propext`, `Classical.choice`, and
