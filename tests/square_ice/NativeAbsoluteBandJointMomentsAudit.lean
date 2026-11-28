@@ -1,0 +1,83 @@
+import SquareIce
+import SquareIce.InfiniteVolume.NativeAbsoluteBandJointMomentsClient
+
+set_option pp.universes true
+set_option pp.explicit true
+set_option pp.fullNames true
+
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments
+open SquareIce.InfiniteVolume.StationaryCellTrial.SuccessorCutoff.BandCoercivity.AbsoluteBandResponse.Conversion.JointMoments.Client
+
+-- Exact root interfaces consumed by the new declarations.
+#check @nativeOldCellData
+#print axioms nativeOldCellData
+#check @nativeNextBandCellData
+#print axioms nativeNextBandCellData
+#check @cumulativeAbsoluteBandSecondMoment
+#print axioms cumulativeAbsoluteBandSecondMoment
+#check @absoluteBandSecondMoment_le_datumFaceMoment
+#print axioms absoluteBandSecondMoment_le_datumFaceMoment
+#check @cumulativeAbsoluteBandSecondMoment_le_datumFaceMoment
+#print axioms cumulativeAbsoluteBandSecondMoment_le_datumFaceMoment
+
+-- Local instances in the core source.
+#check @jointEdgeMeasurableSpace
+#print axioms jointEdgeMeasurableSpace
+#check @jointEdgeBorelSpace
+#print axioms jointEdgeBorelSpace
+#check @jointPairMeasurableSpace
+#print axioms jointPairMeasurableSpace
+#check @jointPairBorelSpace
+#print axioms jointPairBorelSpace
+#check @jointOffsetProbability
+#print axioms jointOffsetProbability
+#check @jointNativeProbability
+#print axioms jointNativeProbability
+
+-- Core global declarations.
+#check @measurable_bandFaceSquareSum_augmentedCellFaceData
+#print axioms measurable_bandFaceSquareSum_augmentedCellFaceData
+#check @bandFaceSquareSum_augmentedCellFaceData_le
+#print axioms bandFaceSquareSum_augmentedCellFaceData_le
+#check @measurable_streamOperator_apply
+#print axioms measurable_streamOperator_apply
+#check @measurable_oldMinimizerEnergySq_augmentedCellFaceData
+#print axioms measurable_oldMinimizerEnergySq_augmentedCellFaceData
+#check @measurable_oldMinimizerDatumFaceBound_augmentedCellFaceData
+#print axioms measurable_oldMinimizerDatumFaceBound_augmentedCellFaceData
+#check @oldMinimizerDatumFaceBound_le_of_faceSquare_le
+#print axioms oldMinimizerDatumFaceBound_le_of_faceSquare_le
+#check @absoluteBandBoundedCap
+#print axioms absoluteBandBoundedCap
+#check @datumFaceMoment_le_absoluteBandBoundedCap
+#print axioms datumFaceMoment_le_absoluteBandBoundedCap
+#check @integrable_datumFaceMoment_augmentedCellFaceData
+#print axioms integrable_datumFaceMoment_augmentedCellFaceData
+#check @integrable_oldMinimizerEnergySq_mul_augmentedCellFaceData
+#print axioms integrable_oldMinimizerEnergySq_mul_augmentedCellFaceData
+#check @absoluteBandSecondMoment_le_absoluteBandBoundedCap
+#print axioms absoluteBandSecondMoment_le_absoluteBandBoundedCap
+#check @nativeNextBandAugmentedField
+#print axioms nativeNextBandAugmentedField
+#check @nativeNextBandCellData_eq_augmentedCellFaceData
+#print axioms nativeNextBandCellData_eq_augmentedCellFaceData
+#check @integrable_native_datumFaceMoment
+#print axioms integrable_native_datumFaceMoment
+#check @integrable_native_absoluteBandMoment
+#print axioms integrable_native_absoluteBandMoment
+#check @cumulativeAbsoluteBandSecondMoment_le_absoluteBandBoundedCap
+#print axioms cumulativeAbsoluteBandSecondMoment_le_absoluteBandBoundedCap
+
+-- Actual-data client declarations.
+#check @charged_actualBand_jointMoment_integrable
+#print axioms charged_actualBand_jointMoment_integrable
+#check @charged_actualBand_jointMoment_eq_one
+#print axioms charged_actualBand_jointMoment_eq_one
+#check @charged_actualBand_jointMoment_le_cap
+#print axioms charged_actualBand_jointMoment_le_cap
+#check @finiteOrbit_native_successor_hA_hC
+#print axioms finiteOrbit_native_successor_hA_hC
+#check @charged_actualBand_jointMoment_client
+#print axioms charged_actualBand_jointMoment_client

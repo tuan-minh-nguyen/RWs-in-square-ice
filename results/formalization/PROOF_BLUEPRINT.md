@@ -16,7 +16,7 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,438 modules and 915 registered audits**, with only
+The current root passes **1,448 modules and 919 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
@@ -1030,6 +1030,23 @@ Then U4-to-second-moment and exact common-scale omitted-stream identities give
 The scalar obstruction shows this is not yet a small mass/current bound or a
 spectral response limit: the complete band forcing and cell/hEnergy response
 must still be estimated on one carrier.
+
+**Joint moments, row-band response, arbitrary-finite compensation and two-row enumeration.**
+Native bounded fields give unconditional finite-cutoff integrability for the
+literal and converted joint moments, including the unscaled old residual. The
+resulting cap is not size-uniform. RowBandSmallMassSpectrum proves exact
+symmetric eigenvectors, source-weight laws and mass-independent finite positive
+response bounds, so nonzero source mass alone does not force a logarithm.
+
+A true arbitrary-finite family of predictable clock/choice coefficients now
+forms a martingale and compensated square on the actual history-conditioned
+kernel. New spatial choices appear at their realized arrival indices, with
+grid bracket sum Fi²/4. This is not cross-n projectivity or a continuum limit.
+
+N×2 balanced states have cardinality 3^N+1 out of total
+3^N+2^(N+1)+1, with exact probability formula and limit one. Balancing the
+other transverse dimension, ordered slices, winding and the intended plane
+law remain independent problems.
 
 **Finite two-period compensation, absolute-face conversion, sharp slices and dyadic bands.**
 Two actual residual periods now form a predictable clock/coefficient martingale

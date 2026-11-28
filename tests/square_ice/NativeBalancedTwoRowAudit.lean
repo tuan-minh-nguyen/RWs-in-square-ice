@@ -1,0 +1,170 @@
+/- Full-root signature and canonical axiom audit for the native two-row enumeration. -/
+import SquareIce
+import SquareIce.TorusLimit.NativeBalancedTwoRowExact
+import SquareIce.TorusLimit.NativeBalancedTwoRowMatrix
+import SquareIce.TorusLimit.NativeBalancedTwoRowUnbalanced
+import SquareIce.TorusLimit.NativeBalancedTwoRowProbability
+
+open SquareIce Environment Environment.Torus
+
+namespace SquareIce.TorusLimit.NativeBalancedTwoRowExact
+
+/- NativeBalancedTwoRowExact.lean: 36 source declarations. -/
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectOfArrowConfig
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectOfArrowConfig
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectToArrowConfig
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectToArrowConfig
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectConfigurationArrowEquiv
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectConfigurationArrowEquiv
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_sub_step_zero
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_sub_step_zero
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_sub_step_one
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_sub_step_one
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_right
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_right
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_above
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_above
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_left
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_left
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_below
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rect_toArrow_below
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectIceAt_iff_toArrowConfig
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectIceAt_iff_toArrowConfig
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectIceEnvironmentArrowEquiv
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectIceEnvironmentArrowEquiv
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.TwoRowEnvironment
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.TwoRowEnvironment
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.TwoRowBalanced
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.TwoRowBalanced
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.decidableTwoRowBalanced
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.decidableTwoRowBalanced
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalanced_two_iff
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalanced_two_iff
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowBalanced_iff
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowBalanced_iff
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.bool_eq_not_of_ne
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.bool_eq_not_of_ne
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.prv_zero_two
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.prv_zero_two
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.prv_one_two
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.prv_one_two
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.BalancedLocal
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.BalancedLocal
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.decidableBalancedLocal
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.decidableBalancedLocal
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.BalancedVertical
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.BalancedVertical
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.fintypeBalancedVertical
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.fintypeBalancedVertical
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balancedVertical
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balancedVertical
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.BalancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.BalancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.configOfBalancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.configOfBalancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.ice_configOfBalancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.ice_configOfBalancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.balanced_configOfBalancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.balanced_configOfBalancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.ofBalancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.ofBalancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.toBalancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.toBalancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.balancedDataEquiv
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.balancedDataEquiv
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_twoRowEnvironment_two
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_twoRowEnvironment_two
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_balancedTwoRowEnvironment_two
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_balancedTwoRowEnvironment_two
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_twoRowEnvironment_three
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_twoRowEnvironment_three
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_balancedTwoRowEnvironment_three
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.kernel_card_balancedTwoRowEnvironment_three
+
+/- NativeBalancedTwoRowMatrix.lean: 10 source declarations. -/
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowTransfer
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowTransfer
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.matrixTotal
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.matrixTotal
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowTransfer_isSymm
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowTransfer_isSymm
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.trace_twoRowTransfer_mul
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.trace_twoRowTransfer_mul
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.matrixTotal_twoRowTransfer_mul
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.matrixTotal_twoRowTransfer_mul
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.matrixTotal_twoRowTransfer_pow
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.matrixTotal_twoRowTransfer_pow
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.trace_twoRowTransfer_pow
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.trace_twoRowTransfer_pow
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.prod_prv_eq_prod_nxt_nat
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.prod_prv_eq_prod_nxt_nat
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balancedData_eq_trace
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balancedData_eq_trace
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balanced_twoRow
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_balanced_twoRow
+
+/- NativeBalancedTwoRowUnbalanced.lean: 19 source declarations. -/
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_local
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_local
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_nxt
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_nxt
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_iter
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_iter
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_all_of_point
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.opposition_all_of_point
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowBalanced_of_exists_ne
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.twoRowBalanced_of_exists_ne
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.horizontal_eq_of_not_twoRowBalanced
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.horizontal_eq_of_not_twoRowBalanced
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.unbalanced_local
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.unbalanced_local
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.unbalanced_vertex_data
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.unbalanced_vertex_data
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.constant_nxt
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.constant_nxt
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.constant_iter
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.constant_iter
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.horizontal_constant_of_not_twoRowBalanced
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.horizontal_constant_of_not_twoRowBalanced
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.configOfUnbalancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.configOfUnbalancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.ice_configOfUnbalancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.ice_configOfUnbalancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.not_balanced_configOfUnbalancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.not_balanced_configOfUnbalancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.ofUnbalancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.ofUnbalancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.toUnbalancedData
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.toUnbalancedData
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.unbalancedDataEquiv
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.unbalancedDataEquiv
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_unbalanced_twoRow
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_unbalanced_twoRow
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_all_twoRow
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_all_twoRow
+
+/- NativeBalancedTwoRowProbability.lean: 10 source declarations. -/
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedEnvironmentArrowEquiv
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedEnvironmentArrowEquiv
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_rectIceEnvironment_twoRow
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_rectIceEnvironment_twoRow
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_rectBalancedEnvironment_twoRow
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.card_rectBalancedEnvironment_twoRow
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_twoRow
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_twoRow
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_twoRow_lower_bound
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_twoRow_lower_bound
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.tendsto_rectBalancedProbability_twoRow
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.tendsto_rectBalancedProbability_twoRow
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_two
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_two
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_three_two
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_three_two
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_four_two
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.rectBalancedProbability_four_two
+#check @SquareIce.TorusLimit.NativeBalancedTwoRowExact.four_two_lower_bound_client
+#print axioms SquareIce.TorusLimit.NativeBalancedTwoRowExact.four_two_lower_bound_client
+
+end SquareIce.TorusLimit.NativeBalancedTwoRowExact

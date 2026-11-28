@@ -159,26 +159,23 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,438 Lean files** and all
-**915 registered audits**, with **23,603 permitted axiom groups** and **349
+The latest **completed global pipeline** checked **1,448 Lean files** and all
+**919 registered audits**, with **23,829 permitted axiom groups** and **354
 axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
 `Quot.sound` occur in audited declarations. See
-`BUILD_1438_dependency_aware.log` and `verification/run-1438.log`; build plus
-audit took 1061 seconds with identical frozen input
+`BUILD_1448_dependency_aware.log` and `verification/run-1448.log`; build plus
+audit took 1140 seconds with identical frozen input
 snapshots. This is incremental and cache-assisted, not a from-empty rebuild.
 The proof boundary and next work order are
-[SMWZJ0CDN_SM_WZKAE7N_INTEGRATION.md](SMWZJ0CDN_SM_WZKAE7N_INTEGRATION.md) and
+[SMWZLU87A_INTEGRATION.md](SMWZLU87A_INTEGRATION.md) and
 [PIVOTAL_GATES.md](PIVOTAL_GATES.md).
 
-A finite two-residual-period construction now has a genuine predictable
-martingale and compensated square on the actual observed clock/choice kernel.
-The old-minimizer absolute-band weight has an explicit datum/absolute-face cap
-including its unscaled residual. Two-torus balanced slices have sharp
-conditional probability 1/3. Periodic physical source resolvents have complete
-low/dyadic mass-weighted estimates and normalized response-amplitude floors.
-None of these supplies an all-arrival normalized process, a size-uniform slice
-family, nonzero small-mass band statistics or the small-mass logarithmic
-response. QIP and the main moment remain open.
+Arithmetic now supplies four bounded mechanisms: unconditional finite-cutoff
+joint-moment integrability, exact periodic row-band response controls, genuine
+arbitrary-finite predictable martingales with spatial histories, and exact
+balanced probabilities along two-row tori. None settles uniform band decay,
+nonperiodic logarithmic response, cross-cutoff continuous-time coherence or an
+intended square-diagonal realization. The main theorem and QIP remain open.
 
 
 Four further reviewed packages supply the exact four-state zero-winding

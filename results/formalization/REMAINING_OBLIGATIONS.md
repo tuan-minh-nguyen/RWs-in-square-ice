@@ -9,17 +9,22 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,438 local modules** and **915
-registered audits**, reporting **23,603 permitted axiom groups** and **349
+The latest completed global gate checked **1,448 local modules** and **919
+registered audits**, reporting **23,829 permitted axiom groups** and **354
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1438_dependency_aware.log` and `verification/run-1438.log`. Build plus
-audit took 1061 seconds. The build was incremental
+`BUILD_1448_dependency_aware.log` and `verification/run-1448.log`. Build plus
+audit took 1140 seconds. The build was incremental
 and dependency-aware, not a from-empty rebuild. Proof checks do not establish
 source fidelity of retained statistical premises.
 
 Latest proof/scope records:
 
+- `SMWZLU87A_INTEGRATION.md`: unconditional finite-cutoff native joint
+  moments; exact period-four source and bounded response; arbitrary-finite
+  observed-arrival process and compensated-square martingales; exact N×2
+  balanced enumeration. No cutoff-uniform rate, nonperiodic response,
+  continuous-time/coherent process or full rectangular realization is claimed.
 - `SMWZJ0CDN_SM_WZKAE7N_INTEGRATION.md`: a finite two-period predictable
   martingale and compensated square on the actual finite observed kernel;
   explicit old-minimizer absolute-face conversion; sharp actual two-torus
@@ -216,6 +221,7 @@ principal target by itself.
 | `NativeAugmentedDirectResidualObstruction`, `BandForcingAbsoluteDatum`, `ChangingScaleEquatorTwoScale`, `CanonicalOrderedWholePathRecursion`, `ObservedFiniteSegmentLaw`, `AugmentedResolventDefect`, `E1BothWindingHeightVariance` | Exact residual-current counterexample and sharp finite-cell forcing estimate; exact equator/current dictionary; arbitrary ordered clock blocks; prefix-conditioned finite observed kernel; two-sided Green resolvent and defect; conditional same-law centred height-variance bounds. Every statistical/equator/DCHLRR/winding premise remains explicit; none of the main theorem or QIP is discharged. |
 | `NewB1A1WeakOneTransference` | Weak-(1,1) row bounds at every positive mass for east/diagonal B1A1 first-corrector kernels on the actual augmented carrier, with finite constants and nonconstant client. No full weak vector, other kernel family, physical response or QIP. |
 | `ChangingScaleActualStrictFlux`, `AESaturatedFairEnergyAssembly`, `ObservedFiniteSegmentMoments` | Exact numerical normalized-cell flux/current mismatch and positive equator; signed polarization, doubled residual and Cauchy energy estimate; finite observable-gap compensated first/second moments. Finite scopes, hfinite/symmetry/bounded-input and positive-stratum premises all retained; no changing-scale asymptotic, full physical response, tightness, E1 or QIP. |
+| `NativeAbsoluteBandJointMoments`, `RowBandSmallMassSpectrum`, `ObservedFiniteSegmentPredictableFinite`, `NativeBalancedTwoRow*` | Finite-cutoff integrability with full old residual; exact period-four source and bounded response; arbitrary-finite martingales with actual spatial histories; exact fixed-transverse balanced probabilities. Cutoff statistics, nonperiodic response and continuous-time coherence remain open. |
 | `ObservedFiniteSegmentPredictableTwoPeriod`, `NativeAbsoluteBandConversion`, `NativeBalancedSliceSharpTwo`, `PhysicalDyadicSourceBand` | Genuine two-period compensated process; explicit absolute-face old-minimizer datum cap; sharp finite two-slice probability 1/3; complete periodic dyadic source estimates. Next-choice/arbitrary-arrival synthesis, joint-band statistical smallness, size-uniform realization and small-mass response remain open. |
 | `NativeAbsoluteBandResponse`, `ChangingScaleActualMixedObstruction`, `NativeRectangularCoherentRealization` | Literal absolute-face second-moment control of the complete old-minimizer source and physical successor responses; nonzero actual mixed-scale finite-orbit inputs; conditional common rectangular law for balanced/zero-winding and centred-height transport. Band smallness, all raw/mixing/radius inputs and main response remain open. |
 | `FullVectorWeakOneOne`, `NativeMassiveBandResponse`, `ObservedFiniteSegmentCappedLag` | Full PiLp 1 weak-(1,1) and actual representative endpoints; successor band massive/residual stability; exact holding-capped/unfinished/mixed compensation. Absolute-band smallness, glued-current statistics, multi-arrival predictable bracket and FCLT remain open. |
