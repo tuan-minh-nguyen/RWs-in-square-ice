@@ -24,18 +24,22 @@ and common-carrier requirements.
 ## Verified starting point and source of truth
 
 The published predecessor at this wave's start is
-`c3e070579c07a7c0031088dcb4043c5cc4410ea2`. The follow-up registry checked **1,575 local Lean sources / 985 audits**,
-with **25,644 nonempty permitted-axiom groups** and **372 axiom-free
-reports**, in **2,363 seconds** (cache-assisted). The frozen input digest
-before and after was `ac97e8d6488a357e4d8920744366ea9e8b47be929c0e1a60d51bda6d650e5894`. The records are
-`verification/final-1575-gate.json`, `verification/run-1575.log` and
-`verification/source-1575-scan.txt` under `results/formalization/`. The new
+`8cc6e70531c32e065d103b17535e9566210fc68b`. The follow-up registry checked **1,583 local Lean sources / 993 audits**,
+with **25,761 nonempty permitted-axiom groups** and **373 axiom-free
+reports**, in **2,383 seconds** (cache-assisted). The frozen input digest
+before and after was `9d3e8eae09b69ee6581425b28eb085ce2121de5586b55dc3ccc00cd938cc6f4b`. The records are
+`verification/final-1583-gate.json`, `verification/run-1583.log` and
+`verification/source-1583-scan.txt` under `results/formalization/`. The new
 packages and exact remaining premises are documented in
-[SMX0LFCC5_INTEGRATION.md](SMX0LFCC5_INTEGRATION.md), with the preceding
+[SMX0N0OJN_INTEGRATION.md](SMX0N0OJN_INTEGRATION.md), with the preceding
 integrations in [SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md).
-The cumulative fair fixed-cutoff bridge and actual qsize/zero-mode/raw-cell
-mechanisms do not prove the base-generator response, full changing-cell
-statistics or QIP. Fetch/check actual HEAD before the next integration, and
+The fair-base and normalization results do not prove the base corrector
+equation or its omitted dual bound, actual `qident` convergence, changing-cell
+statistics, random-count/spatial occupation control, a uniform nonzero spectral
+gap, or an alternative to literal all-time null visibility. The flat-star
+obstruction makes periodized/orbit transport a necessary positive-sector
+alternative, and neither intended DLR statistics nor QIP is established.
+Fetch/check actual HEAD before the next integration, and
 do not infer completion from boards or declaration counts.
 
 Read first:

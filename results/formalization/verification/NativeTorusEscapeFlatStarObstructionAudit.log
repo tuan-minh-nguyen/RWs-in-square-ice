@@ -1,0 +1,90 @@
+@SquareIce.TorusLimit.NativeTorusEscapeFlatStarObstruction.periodicLift_mem_nativeTorusEscapeSet_of_flatStar : ∀
+  {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  {seed : SquareIce.InfiniteVolume.Lattice} (hseed : SquareIce.OddFace seed)
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment n inst),
+  SquareIce.TorusLimit.FlatStar.FlatStarAt
+      (SquareIce.normalizedHeight
+        (@SquareIce.TorusLimit.periodicLift n
+          (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+            (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω) ω)))
+      seed →
+    @Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+      (@Set.instMembership.{0} SquareIce.Environment)
+      (@SquareIce.TorusLimit.NativeTorusFlipDefect.nativeTorusEscapeSet n inst seed hseed)
+      (@SquareIce.TorusLimit.periodicLift n
+        (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment n)
+          (fun ω => @SquareIce.TorusLimit.ZeroWinding n inst ω) ω))
+'SquareIce.TorusLimit.NativeTorusEscapeFlatStarObstruction.periodicLift_mem_nativeTorusEscapeSet_of_flatStar' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeTorusEscapeFlatStarObstruction.measureReal_flatFamily_le_nativeTorusEscape : ∀ {n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n]
+  [inst_1 : Nonempty.{1} (@SquareIce.TorusLimit.ZeroWindingEnvironment n inst)]
+  (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed),
+  @LE.le.{0} Real Real.instLE
+    (@MeasureTheory.Measure.real.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (@SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n inst inst_1)
+      (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{0} Unit fun x => seed))
+    (@MeasureTheory.Measure.real.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      (@SquareIce.TorusLimit.zeroWindingFiniteVolumeMeasure n inst inst_1)
+      (@SquareIce.TorusLimit.NativeTorusFlipDefect.nativeTorusEscapeSet n inst seed hseed))
+'SquareIce.TorusLimit.NativeTorusEscapeFlatStarObstruction.measureReal_flatFamily_le_nativeTorusEscape' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.NativeTorusEscapeFlatStarObstruction.commonLimit_flatFamily_real_eq_zero_of_nativeEscape_tendsto_zero : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed),
+  @Filter.Tendsto.{0, 0} Nat Real
+      (fun k =>
+        @MeasureTheory.Measure.real.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment (SquareIce.TorusLimit.zeroWindingProbability k))
+          (@SquareIce.TorusLimit.NativeTorusFlipDefect.nativeTorusEscapeSet
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯ seed hseed))
+      (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) →
+    @Eq.{1} Real
+      (@MeasureTheory.Measure.real.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment H.law)
+        (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{0} Unit fun x => seed))
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.TorusLimit.NativeTorusEscapeFlatStarObstruction.commonLimit_flatFamily_real_eq_zero_of_nativeEscape_tendsto_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.NativeTorusEscapeFlatStarObstruction.not_tendsto_nativeEscape_zero_of_commonLimit_flatFamily_pos : ∀
+  (H : SquareIce.TorusLimit.RectangularTorusLimitInput)
+  (U : SquareIce.TorusLimit.M7.MaxEntropyColoringUniquenessInput SquareIce.TorusLimit.Entropy.boxTopologicalEntropy)
+  (seed : SquareIce.InfiniteVolume.Lattice) (hseed : SquareIce.OddFace seed),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@MeasureTheory.Measure.real.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment H.law)
+        (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{0} Unit fun x => seed)) →
+    Not
+      (@Filter.Tendsto.{0, 0} Nat Real
+        (fun k =>
+          @MeasureTheory.Measure.real.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment (SquareIce.TorusLimit.zeroWindingProbability k))
+            (@SquareIce.TorusLimit.NativeTorusFlipDefect.nativeTorusEscapeSet
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              ⋯ seed hseed))
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+'SquareIce.TorusLimit.NativeTorusEscapeFlatStarObstruction.not_tendsto_nativeEscape_zero_of_commonLimit_flatFamily_pos' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

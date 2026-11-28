@@ -1,0 +1,1224 @@
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.rateTwoFourthExpProbability : @MeasureTheory.IsProbabilityMeasure.{0}
+  Real Real.measurableSpace
+  (ProbabilityTheory.expMeasure
+    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.rateTwoFourthExpProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integrable_rateTwoCenteredResidual_fourth : @MeasureTheory.Integrable.{0,
+      0}
+  Real (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+  (@SeminormedAddGroup.toContinuousENorm.{0} Real
+    (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+  Real Real.measurableSpace
+  (fun r =>
+    @HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual r)
+      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (ProbabilityTheory.expMeasure
+    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integrable_rateTwoCenteredResidual_fourth' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoCenteredResidual_fourth : @Eq.{1} Real
+  (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+    Real.measurableSpace
+    (ProbabilityTheory.expMeasure
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+    fun r =>
+    @HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual r)
+      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+    (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))
+    (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoCenteredResidual_fourth' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.memLp_rateTwoCenteredResidual_four : @MeasureTheory.MemLp.{0, 0}
+  Real Real Real.measurableSpace
+  (@ContinuousENorm.toENorm.{0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real
+      (@PseudoMetricSpace.toUniformSpace.{0} Real
+        (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+    (@SeminormedAddGroup.toContinuousENorm.{0} Real
+      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+  (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+  SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual
+  (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+      ⋯))
+  (ProbabilityTheory.expMeasure
+    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.memLp_rateTwoCenteredResidual_four' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integrable_pow_of_memLp_four.{u_1} : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst}
+  [@MeasureTheory.IsFiniteMeasure.{u_1} Ω inst μ] {f : Ω → Real},
+  @MeasureTheory.MemLp.{u_1, 0} Ω Real inst
+      (@ContinuousENorm.toENorm.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real
+          (@PseudoMetricSpace.toUniformSpace.{0} Real
+            (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+              (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+          ⋯))
+      μ →
+    ∀ {n : Nat},
+      @LE.le.{0} Nat instLENat n (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+        @MeasureTheory.Integrable.{0, u_1} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@SeminormedAddGroup.toContinuousENorm.{0} Real
+            (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))
+          Ω inst
+          (fun ω =>
+            @HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (f ω) n)
+          μ
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integrable_pow_of_memLp_four' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_add_pow_two_of_indepFun_of_centered.{u_1} : ∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst}
+  [@MeasureTheory.IsProbabilityMeasure.{u_1} Ω inst μ] {X Y : Ω → Real},
+  @ProbabilityTheory.IndepFun.{u_1, 0, 0} Ω Real Real inst Real.measurableSpace Real.measurableSpace X Y μ →
+    @MeasureTheory.MemLp.{u_1, 0} Ω Real inst
+        (@ContinuousENorm.toENorm.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real
+              (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+                (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+          (@SeminormedAddGroup.toContinuousENorm.{0} Real
+            (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        X
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            ⋯))
+        μ →
+      @MeasureTheory.MemLp.{u_1, 0} Ω Real inst
+          (@ContinuousENorm.toENorm.{0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real
+                (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+                  (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                          (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+            (@SeminormedAddGroup.toContinuousENorm.{0} Real
+              (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          Y
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯))
+          μ →
+        @Eq.{1} Real
+            (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              inst μ fun ω => X ω)
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+          @Eq.{1} Real
+              (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun ω => Y ω)
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+            @Eq.{1} Real
+              (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun ω =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (X ω) (Y ω))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                  inst μ fun ω =>
+                  @HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (X ω)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                  inst μ fun ω =>
+                  @HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (Y ω)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_add_pow_two_of_indepFun_of_centered' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_add_pow_four_of_indepFun_of_centered.{u_1} : ∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst}
+  [@MeasureTheory.IsProbabilityMeasure.{u_1} Ω inst μ] {X Y : Ω → Real},
+  @ProbabilityTheory.IndepFun.{u_1, 0, 0} Ω Real Real inst Real.measurableSpace Real.measurableSpace X Y μ →
+    @MeasureTheory.MemLp.{u_1, 0} Ω Real inst
+        (@ContinuousENorm.toENorm.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real
+              (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+                (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+          (@SeminormedAddGroup.toContinuousENorm.{0} Real
+            (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        X
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            ⋯))
+        μ →
+      @MeasureTheory.MemLp.{u_1, 0} Ω Real inst
+          (@ContinuousENorm.toENorm.{0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real
+                (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+                  (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                          (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+            (@SeminormedAddGroup.toContinuousENorm.{0} Real
+              (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          Y
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              ⋯))
+          μ →
+        @Eq.{1} Real
+            (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              inst μ fun ω => X ω)
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+          @Eq.{1} Real
+              (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun ω => Y ω)
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+            @Eq.{1} Real
+              (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun ω =>
+                @HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (X ω) (Y ω))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                    inst μ fun ω =>
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (X ω)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 6) (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast ⋯))
+                      (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                        inst μ fun ω =>
+                        @HPow.hPow.{0, 0, 0} Real Nat Real
+                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                          (X ω) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                      inst μ fun ω =>
+                      @HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (Y ω) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                  inst μ fun ω =>
+                  @HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (Y ω)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_add_pow_four_of_indepFun_of_centered' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.rateTwoWeightedSum : Finset.{0} Nat →
+  (Nat → Real) → SquareIce.FullPlaneWalk.RateTwoClockSpace → Real
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.rateTwoWeightedSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.memLp_rateTwoWeightedCoordinate : ∀ (k : Nat) (b : Real),
+  @MeasureTheory.MemLp.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace Real
+    (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+    (@ContinuousENorm.toENorm.{0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real
+        (@PseudoMetricSpace.toUniformSpace.{0} Real
+          (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+            (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (fun g =>
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual (g k)) b)
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        ⋯))
+    SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.memLp_rateTwoWeightedCoordinate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.memLp_rateTwoWeightedSum_four : ∀ (s : Finset.{0} Nat)
+  (b : Nat → Real),
+  @MeasureTheory.MemLp.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace Real
+    (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+    (@ContinuousENorm.toENorm.{0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real
+        (@PseudoMetricSpace.toUniformSpace.{0} Real
+          (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+            (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.rateTwoWeightedSum s b)
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        ⋯))
+    SquareIce.FullPlaneWalk.rateTwoGapLaw
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.memLp_rateTwoWeightedSum_four' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedCoordinate : ∀ (k : Nat) (b : Real),
+  And
+    (@Eq.{1} Real
+      (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        SquareIce.FullPlaneWalk.rateTwoGapLaw fun g =>
+        @HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual (g k)) b)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (And
+      (@Eq.{1} Real
+        (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          SquareIce.FullPlaneWalk.rateTwoGapLaw fun g =>
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual (g k)) b)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+            (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) b
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+      (@Eq.{1} Real
+        (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          SquareIce.FullPlaneWalk.rateTwoGapLaw fun g =>
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (SquareIce.FullPlaneWalk.ObservedFiniteSegment.Moments.rateTwoCenteredResidual (g k)) b)
+            (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))
+            (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) b
+            (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedCoordinate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedSum : ∀ (s : Finset.{0} Nat)
+  (b : Nat → Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      SquareIce.FullPlaneWalk.rateTwoGapLaw fun g =>
+      SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.rateTwoWeightedSum s b g)
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedSum' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedSum_sq : ∀ (s : Finset.{0} Nat)
+  (b : Nat → Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      SquareIce.FullPlaneWalk.rateTwoGapLaw fun g =>
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.rateTwoWeightedSum s b g)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+      (∑ k ∈ s,
+        @HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (b k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedSum_sq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedSum_fourth : ∀ (s : Finset.{0} Nat)
+  (b : Nat → Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      SquareIce.FullPlaneWalk.rateTwoGapLaw fun g =>
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.rateTwoWeightedSum s b g)
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))
+          (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (∑ k ∈ s,
+            @HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (b k)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))
+          (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+        (∑ k ∈ s,
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (b k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedSum_fourth' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedSum_fourth_le : ∀ (s : Finset.{0} Nat)
+  (b : Nat → Real),
+  @LE.le.{0} Real Real.instLE
+    (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      SquareIce.FullPlaneWalk.rateTwoGapLaw fun g =>
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.rateTwoWeightedSum s b g)
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))
+        (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (∑ k ∈ s,
+          @HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (b k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedSum_fourth_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.measureReal_abs_le_of_fourth_moment_bound.{u_1} : ∀
+  {Ω : Type u_1} [inst : MeasurableSpace.{u_1} Ω] {μ : @MeasureTheory.Measure.{u_1} Ω inst}
+  [@MeasureTheory.IsProbabilityMeasure.{u_1} Ω inst μ] {f : Ω → Real},
+  @MeasureTheory.MemLp.{u_1, 0} Ω Real inst
+      (@ContinuousENorm.toENorm.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real
+          (@PseudoMetricSpace.toUniformSpace.{0} Real
+            (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+              (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+        (@SeminormedAddGroup.toContinuousENorm.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+          ⋯))
+      μ →
+    ∀ {K x : Real},
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+        @LE.le.{0} Real Real.instLE
+            (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              inst μ fun ω =>
+              @HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (f ω)
+                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            K →
+          @LE.le.{0} Real Real.instLE
+            (@MeasureTheory.Measure.real.{u_1} Ω inst μ
+              (@Set.ofPred.{u_1} Ω fun ω =>
+                @LE.le.{0} Real Real.instLE x (@abs.{0} Real Real.lattice Real.instAddGroup (f ω))))
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) K
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) x
+                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.measureReal_abs_le_of_fourth_moment_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.measureReal_rateTwoWeightedSum_abs_le : ∀ (s : Finset.{0} Nat)
+  (b : Nat → Real) {x : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+    @LE.le.{0} Real Real.instLE
+      (@MeasureTheory.Measure.real.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        SquareIce.FullPlaneWalk.rateTwoGapLaw
+        (@Set.ofPred.{0} SquareIce.FullPlaneWalk.RateTwoClockSpace fun g =>
+          @LE.le.{0} Real Real.instLE x
+            (@abs.{0} Real Real.lattice Real.instAddGroup
+              (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.rateTwoWeightedSum s b g))))
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))
+            (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (∑ k ∈ s,
+              @HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (b k)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) x
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.measureReal_rateTwoWeightedSum_abs_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedSum_fourth_le_of_bound : ∀
+  (s : Finset.{0} Nat) (b : Nat → Real) {B : Real},
+  (∀ (k : Nat),
+      @LE.le.{0} Real Real.instLE
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (b k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) B
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+    @LE.le.{0} Real Real.instLE
+      (@MeasureTheory.integral.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        SquareIce.FullPlaneWalk.rateTwoGapLaw fun g =>
+        @HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.rateTwoWeightedSum s b g)
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))
+          (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{0} Nat s))
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) B
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_rateTwoWeightedSum_fourth_le_of_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockCompensated : (U : SquareIce.CellGrid.Rect) →
+  Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+    SquareIce.InfiniteVolume.Lattice →
+      (Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real) →
+        Nat → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → Real
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockCompensated' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockSpatialCompensator : (U : SquareIce.CellGrid.Rect) →
+  Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) →
+    SquareIce.InfiniteVolume.Lattice →
+      (Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real) →
+        Nat → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → Real
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockSpatialCompensator' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_realizedTiledOccupation_eq_compensated_add_spatial_add_unfinished : ∀
+  (U : SquareIce.CellGrid.Rect) (ω : SquareIce.Environment)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (start : SquareIce.InfiniteVolume.Lattice)
+  (Φ : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) {T : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T →
+    SquareIce.FullPlaneWalk.GoodRateTwoGaps
+        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+      @Eq.{1} Real
+        (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace)
+          (@MeasureTheory.Measure.restrict.{0} Real
+            (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace)
+            (@MeasureTheory.MeasureSpace.volume.{0} Real Real.measureSpace)
+            (@Set.Ioc.{0} Real Real.instPreorder
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T))
+          fun u =>
+          Φ
+            (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+              (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω θ)
+              start
+              (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z)
+              ((SquareIce.FullPlaneWalk.realizedJumpClock
+                    (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                      z)).count
+                u)))
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockCompensated U
+              (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω θ)
+              start Φ
+              ((SquareIce.FullPlaneWalk.realizedJumpClock
+                    (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                      z)).count
+                T)
+              z)
+            (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockSpatialCompensator U
+              (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω θ)
+              start Φ
+              ((SquareIce.FullPlaneWalk.realizedJumpClock
+                    (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                      z)).count
+                T)
+              z))
+          (@HSMul.hSMul.{0, 0, 0} Real Real Real (@instHSMul.{0, 0} Real Real (@instSMulOfMul.{0} Real Real.instMul))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) T
+              ((SquareIce.FullPlaneWalk.realizedJumpClock
+                    (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                      z)).holdingStart
+                ((SquareIce.FullPlaneWalk.realizedJumpClock
+                      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                        z)).count
+                  T)))
+            (Φ
+              (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+                (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω θ)
+                start
+                (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z)
+                ((SquareIce.FullPlaneWalk.realizedJumpClock
+                      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                        z)).count
+                  T)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_realizedTiledOccupation_eq_compensated_add_spatial_add_unfinished' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_realizedTiledOccupation_jumpTime_eq_compensated_add_spatial : ∀
+  (U : SquareIce.CellGrid.Rect) (ω : SquareIce.Environment)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (start : SquareIce.InfiniteVolume.Lattice)
+  (Φ : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real)
+  (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace) (n : Nat),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    @Eq.{1} Real
+      (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace)
+        (@MeasureTheory.Measure.restrict.{0} Real
+          (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace)
+          (@MeasureTheory.MeasureSpace.volume.{0} Real Real.measureSpace)
+          (@Set.Ioc.{0} Real Real.instPreorder
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                  (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                    z)).jumpTime
+              n)))
+        fun u =>
+        Φ
+          (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+            (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω θ)
+            start (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z)
+            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                  (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                    z)).count
+              u)))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockCompensated U
+          (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω θ) start
+          Φ
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          z)
+        (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockSpatialCompensator U
+          (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω θ) start
+          Φ
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          z))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_realizedTiledOccupation_jumpTime_eq_compensated_add_spatial' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.memLp_tiledClockCompensated_four : ∀ (U : SquareIce.CellGrid.Rect)
+  (ω : SquareIce.Environment) (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+  (start : SquareIce.InfiniteVolume.Lattice)
+  (Φ : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real),
+  @Measurable.{0, 0} (Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      Real
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))
+      Real.measurableSpace Φ →
+    ∀ {B : Real},
+      (∀ (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+          @LE.le.{0} Real Real.instLE (@Norm.norm.{0} Real Real.norm (Φ a)) B) →
+        ∀ (N : Nat),
+          @MeasureTheory.MemLp.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace Real
+            (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+              (Nat → SquareIce.FullPlaneWalk.Choice)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                  (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  Bool.instMeasurableSpace))
+            (@ContinuousENorm.toENorm.{0} Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real
+                  (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+                    (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+              (@SeminormedAddGroup.toContinuousENorm.{0} Real
+                (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockCompensated U
+              (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω θ)
+              start Φ N)
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                ⋯))
+            (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.memLp_tiledClockCompensated_four' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_tiledClockCompensated_fourth : ∀
+  (U : SquareIce.CellGrid.Rect) (ω : SquareIce.Environment)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (start : SquareIce.InfiniteVolume.Lattice)
+  (Φ : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real),
+  @Measurable.{0, 0} (Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      Real
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))
+      Real.measurableSpace Φ →
+    ∀ {B : Real},
+      (∀ (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+          @LE.le.{0} Real Real.instLE (@Norm.norm.{0} Real Real.norm (Φ a)) B) →
+        ∀ (N : Nat),
+          @Eq.{1} Real
+            (@MeasureTheory.integral.{0, 0}
+              (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Real
+              Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                (Nat → SquareIce.FullPlaneWalk.Choice)
+                (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+                (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                    (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Bool.instMeasurableSpace))
+              (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+              @HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockCompensated U
+                  (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω
+                    θ)
+                  start Φ N z)
+                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (@MeasureTheory.integral.{0, 0} (Nat → SquareIce.FullPlaneWalk.Choice) Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                  (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  Bool.instMeasurableSpace)
+              (SquareIce.FullPlaneWalk.skeletonLaw ω start) fun C =>
+              @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))
+                    (@OfNat.ofNat.{0} Real (nat_lit 16)
+                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (∑ k ∈ Finset.range N,
+                      @HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (Φ
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+                            (@Prod.mk.{0, 0} SquareIce.Environment
+                              (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω θ)
+                            start C k))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))
+                    (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+                  (∑ k ∈ Finset.range N,
+                    @HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (Φ
+                        (SquareIce.InfiniteVolume.StationaryCellTrial.tiledSkeletonState U
+                          (@Prod.mk.{0, 0} SquareIce.Environment
+                            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω θ)
+                          start C k))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_tiledClockCompensated_fourth' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_tiledClockCompensated_fourth_le : ∀
+  (U : SquareIce.CellGrid.Rect) (ω : SquareIce.Environment)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (start : SquareIce.InfiniteVolume.Lattice)
+  (Φ : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real),
+  @Measurable.{0, 0} (Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      Real
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))
+      Real.measurableSpace Φ →
+    ∀ {B : Real},
+      (∀ (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+          @LE.le.{0} Real Real.instLE (@Norm.norm.{0} Real Real.norm (Φ a)) B) →
+        ∀ (N : Nat),
+          @LE.le.{0} Real Real.instLE
+            (@MeasureTheory.integral.{0, 0}
+              (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Real
+              Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+              (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                (Nat → SquareIce.FullPlaneWalk.Choice)
+                (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+                (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                  @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                    (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Bool.instMeasurableSpace))
+              (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+              @HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockCompensated U
+                  (@Prod.mk.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω
+                    θ)
+                  start Φ N z)
+                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))
+                (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@Nat.cast.{0} Real Real.instNatCast N)
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) B
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_tiledClockCompensated_fourth_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.measureReal_tiledClockCompensated_abs_le : ∀
+  (U : SquareIce.CellGrid.Rect) (ω : SquareIce.Environment)
+  (θ : SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) (start : SquareIce.InfiniteVolume.Lattice)
+  (Φ : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) → Real),
+  @Measurable.{0, 0} (Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      Real
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.Environment
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))
+      Real.measurableSpace Φ →
+    ∀ {B : Real},
+      (∀ (a : Prod.{0, 0} SquareIce.Environment (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)),
+          @LE.le.{0} Real Real.instLE (@Norm.norm.{0} Real Real.norm (Φ a)) B) →
+        ∀ (N : Nat) {x : Real},
+          @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+            @LE.le.{0} Real Real.instLE
+              (@MeasureTheory.Measure.real.{0}
+                (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+                (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                  (Nat → SquareIce.FullPlaneWalk.Choice)
+                  (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+                  (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+                    @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+                      (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      Bool.instMeasurableSpace))
+                (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+                (@Set.ofPred.{0}
+                  (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+                  fun z =>
+                  @LE.le.{0} Real Real.instLE x
+                    (@abs.{0} Real Real.lattice Real.instAddGroup
+                      (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.tiledClockCompensated U
+                        (@Prod.mk.{0, 0} SquareIce.Environment
+                          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) ω θ)
+                        start Φ N z))))
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))
+                    (@OfNat.ofNat.{0} Real (nat_lit 16)
+                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@Nat.cast.{0} Real Real.instNatCast N)
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) B
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) x
+                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.measureReal_tiledClockCompensated_abs_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.correctedRealClockCompensated : SquareIce.InfiniteVolume.Axis →
+  SquareIce.FullPlaneWalk.BoundedObservable →
+    SquareIce.Environment →
+      SquareIce.InfiniteVolume.Lattice → Nat → SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace → Real
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.correctedRealClockCompensated' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.memLp_correctedRealClockCompensated_four : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (N : Nat),
+  @MeasureTheory.MemLp.{0, 0} SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace Real
+    (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+      (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+        @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+          (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          Bool.instMeasurableSpace))
+    (@ContinuousENorm.toENorm.{0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real
+        (@PseudoMetricSpace.toUniformSpace.{0} Real
+          (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real
+            (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))
+      (@SeminormedAddGroup.toContinuousENorm.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.correctedRealClockCompensated i F ω start N)
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 4)
+      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 4)
+        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+        ⋯))
+    (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.memLp_correctedRealClockCompensated_four' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_correctedRealClockCompensated_fourth_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (N : Nat),
+  @LE.le.{0} Real Real.instLE
+    (@MeasureTheory.integral.{0, 0}
+      (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)) Real
+      Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+        (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+          @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+            (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            Bool.instMeasurableSpace))
+      (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start) fun z =>
+      @HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.correctedRealClockCompensated i F ω start N z)
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))
+        (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Nat.cast.{0} Real Real.instNatCast N)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+                F.bound))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.integral_correctedRealClockCompensated_fourth_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.measureReal_correctedRealClockCompensated_abs_le : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (N : Nat) {x : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) x →
+    @LE.le.{0} Real Real.instLE
+      (@MeasureTheory.Measure.real.{0}
+        (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+        (@Prod.instMeasurableSpace.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+          (Nat → SquareIce.FullPlaneWalk.Choice)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => Real) fun a => Real.measurableSpace)
+          (@MeasurableSpace.pi.{0, 0} Nat (fun a => SquareIce.FullPlaneWalk.Choice) fun a =>
+            @Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+              (Fin.instMeasurableSpace (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              Bool.instMeasurableSpace))
+        (SquareIce.FullPlaneWalk.independentQuenchedLaw ω start)
+        (@Set.ofPred.{0} (Prod.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice))
+          fun z =>
+          @LE.le.{0} Real Real.instLE x
+            (@abs.{0} Real Real.lattice Real.instAddGroup
+              (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.correctedRealClockCompensated i F ω start N z))))
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@OfNat.ofNat.{0} Real (nat_lit 9) (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast ⋯))
+            (@OfNat.ofNat.{0} Real (nat_lit 16) (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast ⋯)))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@Nat.cast.{0} Real Real.instNatCast N)
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+                    F.bound))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) x
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.measureReal_correctedRealClockCompensated_abs_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.continuousCorrectedProcess_re_eq_skeleton_sub_compensated_sub_unfinished : ∀
+  (i : SquareIce.InfiniteVolume.Axis) (F : SquareIce.FullPlaneWalk.BoundedObservable) (ω : SquareIce.Environment)
+  (start : SquareIce.InfiniteVolume.Lattice) (z : SquareIce.FullPlaneWalk.RealTimeCountDeconditioning.QuenchedSpace)
+  (T : Real),
+  SquareIce.FullPlaneWalk.GoodRateTwoGaps
+      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) →
+    @Eq.{1} Real
+      (SquareIce.FullPlaneWalk.continuousCorrectedProcess
+          (SquareIce.FullPlaneWalk.realizedJumpClock
+            (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z))
+          i F ω start
+          (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z) T).re
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (SquareIce.FullPlaneWalk.CorrectedSkeletonRealFreedman.correctedSkeletonRealCoordinate i F ω start
+            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                  (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                    z)).count
+              T)
+            (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z))
+          (SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.correctedRealClockCompensated i F ω start
+            ((SquareIce.FullPlaneWalk.realizedJumpClock
+                  (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                    z)).count
+              T)
+            z))
+        (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+            (↑(@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) T
+                ((SquareIce.FullPlaneWalk.realizedJumpClock
+                      (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                        z)).holdingStart
+                  ((SquareIce.FullPlaneWalk.realizedJumpClock
+                        (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace
+                          (Nat → SquareIce.FullPlaneWalk.Choice) z)).count
+                    T))))
+            (SquareIce.FullPlaneWalk.continuousCorrectedDrift i F ω start
+              (@Prod.snd.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice) z)
+              ((SquareIce.FullPlaneWalk.realizedJumpClock
+                    (@Prod.fst.{0, 0} SquareIce.FullPlaneWalk.RateTwoClockSpace (Nat → SquareIce.FullPlaneWalk.Choice)
+                      z)).count
+                T))).re)
+'SquareIce.FullPlaneWalk.RealizedClockFourthOccupation.continuousCorrectedProcess_re_eq_skeleton_sub_compensated_sub_unfinished' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

@@ -57,25 +57,26 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,575 local Lean modules and 985 registered audits**;
+- **1,583 local Lean modules and 993 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **25,644 permitted axiom groups** and **372
+  declarations, including **25,761 permitted axiom groups** and **373
   axiom-free reports**.
 
-The root build is `BUILD_1575_dependency_aware.log`, and the complete audit log
-is `verification/run-1575.log`, both under `results/formalization/`. These are
-cache-assisted full checks, taking 2,363 seconds, not from-empty rebuilds.
+The root build is `BUILD_1583_dependency_aware.log`, and the complete audit log
+is `verification/run-1583.log`, both under `results/formalization/`. These are
+cache-assisted full checks, taking 2,383 seconds, not from-empty rebuilds.
 Passing them does not prove the intended plane model or any theorem retained
 as a hypothesis. The exact source digest and machine counts are recorded in
-[`verification/final-1575-gate.json`](results/formalization/verification/final-1575-gate.json).
+[`verification/final-1583-gate.json`](results/formalization/verification/final-1583-gate.json).
 
-The latest additions provide fair cumulative augmented-cell budgets, actual
-corrected-skeleton Freedman estimates, transverse-to-`qsize` normalization,
-native-flip escape correction, clock occupation integrability and mean
-identities, CPST proper-colouring fibres, fixed-period physical source
-zero-mode control and an AE normalized cell-residual limit. Their exact scopes
-and retained statistical inputs are recorded in
-[`SMX0LFCC5_INTEGRATION.md`](results/formalization/SMX0LFCC5_INTEGRATION.md).
+The latest additions provide a fair-base residual transport, harmonic
+fair-scale arithmetic, nearby-cutoff `qident`/`qadd` estimates, exact
+large-period nonzero modes, annealed divergence-current probability estimates
+and fourth-moment clock tails. Two exact interface obstructions are also
+established: the literal all-time null-visibility premise fails, and positive
+flat-star mass precludes vanishing native escape. Every conditional base,
+current, scale and statistical input is retained in
+[`SMX0N0OJN_INTEGRATION.md`](results/formalization/SMX0N0OJN_INTEGRATION.md).
 The conditional common-limit's three sourced mathematical premises and their
 scope are separately recorded in
 [`SMX0EMYPP_INTEGRATION.md`](results/formalization/SMX0EMYPP_INTEGRATION.md).

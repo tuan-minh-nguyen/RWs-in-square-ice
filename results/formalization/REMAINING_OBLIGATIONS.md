@@ -9,14 +9,14 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,575 local sources** and **985
-registered audits**, reporting **25,644 nonempty permitted-axiom groups** and
-**372 axiom-free reports**. The 104 new declarations have full-@/axiom
+The latest completed global gate checked **1,583 local sources** and **993
+registered audits**, reporting **25,761 nonempty permitted-axiom groups** and
+**373 axiom-free reports**. The 118 new declarations have full-@/axiom
 coverage. Only `propext`, `Classical.choice` and `Quot.sound` occur. Logs are
-`BUILD_1575_dependency_aware.log` and `verification/run-1575.log`; build plus
-serial registry took 2,363 seconds with unchanged frozen inputs and the
+`BUILD_1583_dependency_aware.log` and `verification/run-1583.log`; build plus
+serial registry took 2,383 seconds with unchanged frozen inputs and the
 verified cache, not from empty. Scope is documented in
-[SMX0LFCC5_INTEGRATION.md](SMX0LFCC5_INTEGRATION.md). This does not prove a
+[SMX0N0OJN_INTEGRATION.md](SMX0N0OJN_INTEGRATION.md). This does not prove a
 coherent intended realization, changing-cell statistics, physical small-mass
 response or QIP, and it does not establish source fidelity of the retained
 statistical premises.
@@ -31,6 +31,15 @@ Latest proof/scope records:
   and an AE normalized cell-residual limit with qgood/tail inputs explicit.
   None supplies changing-cell asymptotics, physical response, normalized
   corrected-path convergence or QIP.
+- `SMX0N0OJN_INTEGRATION.md`: arrow-only fair marginal and `L²` residual transport
+  with explicit `hdecomp`/`hw`; harmonic fair scales and pointwise `qident`/`qadd`
+  bounds with actual qident/error convergence still missing; terminal
+  divergence-current probability summability with `qcur` as input; exact
+  positive nonzero modes at arbitrarily large periods; fourth-moment completed
+  clock occupation with spatial/unfinished/random-count inputs retained; and
+  two exact obstructions to literal all-time `hnull` and to vanishing native
+  escape on positive flat-star sectors. These are not counterexamples to the
+  paper, proofs of changing-cell/physical-response statistics, or QIP/results.
 - `SMX0JO7MN_INTEGRATION.md`: native flip measurability and restricted-stratum
   mass convergence without flip equimeasure; fixed-mass physical-source and
   Laplace trace identities; fixed-cutoff tiled-cell reality; normalized

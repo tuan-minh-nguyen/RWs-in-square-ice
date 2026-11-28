@@ -1049,6 +1049,14 @@ AUDITS = [
     "TiledCorrectorQbrsumResidualAELimitAudit.lean",
     "TiledQuenchedOccupationClockAudit.lean",
     "CumulativeFairResidualAudit.lean",
+    "CorrectedNaturalInitialNullObstructionAudit.lean",
+    "NativeTorusEscapeFlatStarObstructionAudit.lean",
+    "CumulativeFairPhaseScaleArithmeticAudit.lean",
+    "TiledCorrectorQbrsumDivergenceProbabilityAudit.lean",
+    "PhysicalSourceNonperiodicGapObstructionAudit.lean",
+    "PhysicalFairScaleTransportAudit.lean",
+    "CumulativeFairBaseResponseAudit.lean",
+    "RealizedClockFourthOccupationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

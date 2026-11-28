@@ -1,0 +1,29 @@
+import SquareIce.Analysis.PhysicalSourceNonperiodicGapObstruction
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.Analysis.PeriodicPhysicalSpectral.fundamentalFrequency
+#print axioms SquareIce.Analysis.PeriodicPhysicalSpectral.fundamentalFrequency
+
+#check @SquareIce.Analysis.PeriodicPhysicalSpectral.fundamentalFrequency_ne_zero
+#print axioms SquareIce.Analysis.PeriodicPhysicalSpectral.fundamentalFrequency_ne_zero
+
+#check @SquareIce.Analysis.PeriodicPhysicalSpectral.spectralLambda_fundamentalFrequency
+#print axioms SquareIce.Analysis.PeriodicPhysicalSpectral.spectralLambda_fundamentalFrequency
+
+#check @SquareIce.Analysis.PeriodicPhysicalSpectral.spectralLambda_fundamentalFrequency_le
+#print axioms SquareIce.Analysis.PeriodicPhysicalSpectral.spectralLambda_fundamentalFrequency_le
+
+#check @SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.symmetricPart_modeOperator_fundamentalFrequency
+#print axioms SquareIce.Analysis.PeriodicPhysicalSpectral.TranslationPeriod.symmetricPart_modeOperator_fundamentalFrequency
+
+#check @SquareIce.Analysis.PeriodicPhysicalSpectral.exists_largePeriod_nonzero_spectralLambda_pos_lt
+#print axioms SquareIce.Analysis.PeriodicPhysicalSpectral.exists_largePeriod_nonzero_spectralLambda_pos_lt
+
+#check @SquareIce.Analysis.PeriodicPhysicalSpectral.no_uniform_positive_nonzero_spectralLambda_gap
+#print axioms SquareIce.Analysis.PeriodicPhysicalSpectral.no_uniform_positive_nonzero_spectralLambda_gap
+
+#check @SquareIce.Analysis.PeriodicPhysicalSpectral.exists_largePeriod_lowWindow_erase_zero_nonempty
+#print axioms SquareIce.Analysis.PeriodicPhysicalSpectral.exists_largePeriod_lowWindow_erase_zero_nonempty
