@@ -63,6 +63,11 @@ Raw torus convergence, balanced and zero-winding transport, reversal and
 centred-height dictionaries, and the current same-law logarithmic-height bound
 under the named inputs are available. Closed-form normalized band data and
 local nonzero examples are useful tests, but do not supply a full-plane law.
+`NativeBalancedWidthTwoCharge/Transfer/Obstruction` evaluates the marked
+transfer matrix on width two at arbitrary positive transverse length and proves
+balanced probability at most $1/2$ at every even size at least four. This is not
+an all-rectangle or square-limit result; increasing length at fixed width two
+cannot substitute for two-sided balanced-slice control.
 
 ### What remains hardest here
 
@@ -111,6 +116,14 @@ four-torus response has a genuine numerical q₀ estimate and current mismatch.
 `AESaturatedFairEnergyAssembly` preserves full polarization and doubled
 current/seam/transverse decomposition. `BandForcingAbsoluteDatum` supplies the
 absolute-datum estimate needed because increment-only budgets can vanish.
+`NativeAbsoluteBandResponseRate` expands the old datum into every literal
+normalized level/new pair and turns its quadratic mixed budget into weighted
+complete-source, $B_F$, normalized-residual, local $F-R$ and massive-primal
+summability. The nonperiodic Green/covariance identity and
+`massiveWalkKernel_le_four_mul_log_window` moreover give explicit finite-range
+upper response windows with the physical $2\lambda$ scaling. Neither replaces
+the missing mixed-scale statistics, omitted tails, lower response or
+reversible-minimizer dual-skew estimate.
 
 These are useful contracting mechanisms, but not the missing statistics:
 B/B_F, absolute-band data, omitted-tail budgets, N4/N2, changing-block errors,
@@ -166,12 +179,24 @@ its unfinished remainder and nonzero mixed term, with exact condExp and positive
 normalized east-prefix brackets. These make the interpolation compensation
 explicit instead of hiding it in a definition.
 
+A restriction-stable genuine physical next-choice coefficient is now available.
+`ObservedFiniteSegmentPredictableFinite` and `ObservedFiniteSegmentCoherence`
+give arbitrary-finite compensated processes and exact marginals;
+`ObservedPhysicalCadlag` instantiates that family, subordinates its joint
+normalized profile to literal residual arrivals and proves an almost-everywhere
+càdlàg representation, with its nonzero evaluated client. No unfinished
+arrival is inserted and no spatial choice independence is assumed.
+
 ### Remaining gap
 
-These are single-period/finite-dimensional results, not a common multi-arrival
-martingale, mesh-limit, normalized bracket or Whitt application. Spatial choices
-are history dependent, so independent Exp(2) clock increments must not be
-promoted to spatial independence or optional stopping.
+The new càdlàg candidate is not the complete corrected walk on its corrected
+natural filtration. It supplies neither its compensated-product martingales,
+predictable locally bounded-variation real covariation, deterministic
+normalized-bracket/jump limits, nor bounded-horizon tightness or Whitt/FCLT.
+Every current/holding/unfinished/mixed lag must still be controlled. Spatial
+choices remain history dependent, so independent Exp(2) clocks must not be
+promoted to spatial independence or optional stopping, and fixed-time
+measurability/pathwise càdlàg does not give joint strong path measurability.
 
 ### Unlock
 
@@ -215,17 +240,20 @@ statistical premises remaining after Gate 4 must be called out individually.
 
 1. **Physical realization and field transport:** Gate 1, a shared coherent
    carrier and one genuinely instantiated conditional finite-component/sign
-   dictionary.
-2. **Changing-cell error statistics:** Gate 2, a real mixed-scale error bound or
-   a fully specified physical counterexample that identifies what must be added,
-   rather than another normalized-restating identity.
-3. **Current/band/spectral response:** continue the complete B/B_F and
-   omitted-tail/spectral work to the small-mass log response, keeping signs and
-   normalization. Positivity alone does not finish this direction.
-4. **Continuous compensated process:** extend one-period innovations to the
-   actual natural-time normalized bracket, unfinished-lag control and
-   Whitt/FCLT obligations, rather than stopping at another capped arithmetic
-   evaluation.
+   dictionary. The exact arbitrary-length width-two enumeration shows that
+   transverse growth alone is not a substitute for balanced limiting statistics.
+2. **Changing-cell error statistics:** Gate 2, use the literal mixed-level
+   budgets to bound actual scale error and every physical residual channel,
+   including glued current/seams and omitted tails. Quadratic weighted
+   summability is not contraction, and the aligned mixed-face budget saturates.
+3. **Current/band/spectral response:** continue the new nonperiodic Green and
+   even-lift normalization toward the intended source window, explicitly
+   separating the needed reversible-minimizer dual-skew estimate and the lower
+   response from the already-proved finite-range upper window.
+4. **Continuous compensated process:** instantiate the actual corrected walk
+   and its natural filtration, not merely the observed next-choice subordinator.
+   Prove regular covariation, all unfinished-lag controls and deterministic
+   bracket/jump limits before invoking Whitt, tightness and the J1 transport.
 
 Cross-direction API choices remain here: use the **same** carrier, field tower,
 law and parameter conventions throughout. No member may create its own Gibbs

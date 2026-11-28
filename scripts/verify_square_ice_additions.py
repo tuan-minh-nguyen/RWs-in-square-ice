@@ -987,6 +987,10 @@ AUDITS = [
     "CumulativeNonperiodicCesaroAudit.lean",
     "NativeAbsoluteBandStatisticalRateAudit.lean",
     "NativeBalancedOrderedTwoRowAudit.lean",
+    "NativeAbsoluteBandResponseRateAudit.lean",
+    "ObservedPhysicalCadlagAudit.lean",
+    "NonperiodicResponseAudit.lean",
+    "NativeBalancedWidthTwoAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

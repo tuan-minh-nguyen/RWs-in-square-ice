@@ -16,11 +16,16 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,456 modules and 923 registered audits**, with only
+The current root passes **1,470 modules and 927 registered audits**, with only
 `propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
 certifies local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
-construct the intended full-plane Gibbs law or discharge the QIP.
+construct the intended full-plane Gibbs law or discharge the QIP. The four
+bounded `smwzp5srs` packages add a physical observed càdlàg candidate,
+unequal-scale band budgets with weighted residuals, finite-range upper response
+windows and exact larger-transverse width-two enumeration; they do not remove
+the central realization, lower-response or normalized-convergence inputs. See
+[SMWZP5SRS_INTEGRATION.md](SMWZP5SRS_INTEGRATION.md).
 
 ### 1. The complete dependency chain
 

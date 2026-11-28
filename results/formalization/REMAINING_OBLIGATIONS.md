@@ -9,17 +9,25 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,456 local modules** and **923
-registered audits**, reporting **23,989 permitted axiom groups** and **354
+The latest completed global gate checked **1,470 local modules** and **927
+registered audits**, reporting **24,202 permitted axiom groups** and **355
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
-`BUILD_1456_dependency_aware.log` and `verification/run-1456.log`. Build plus
-audit took 1119 seconds. The build was incremental
+`BUILD_1470_dependency_aware.log` and `verification/run-1470.log`. Build plus
+audit took 1147 seconds. The build was incremental
 and dependency-aware, not a from-empty rebuild. Proof checks do not establish
 source fidelity of retained statistical premises.
 
 Latest proof/scope records:
 
+- `SMWZP5SRS_INTEGRATION.md`: the genuine physical next-choice observable and
+  almost-everywhere càdlàg observed-arrival assembly; explicit unequal-scale
+  band joint budgets and weighted residuals under retained statistics;
+  exact nonperiodic covariance/Green and finite-range upper response windows;
+  exact larger-transverse width-two enumeration with balanced probability
+  uniformly at most $1/2$ on every even size at least four. None of these
+  results discharges the common intended realization, lower-response or
+  dual-skew bounds, corrected-process normalized convergence or QIP.
 - `SMWZNRTNP_INTEGRATION.md`: exact full-kernel projectivity and
   normalized process/bracket law; nonperiodic box-Cesàro zero mode and zero
   invariant observable; native absolute-band quadratic rate and inverse-
@@ -229,6 +237,9 @@ principal target by itself.
 | `ChangingScaleActualStrictFlux`, `AESaturatedFairEnergyAssembly`, `ObservedFiniteSegmentMoments` | Exact numerical normalized-cell flux/current mismatch and positive equator; signed polarization, doubled residual and Cauchy energy estimate; finite observable-gap compensated first/second moments. Finite scopes, hfinite/symmetry/bounded-input and positive-stratum premises all retained; no changing-scale asymptotic, full physical response, tightness, E1 or QIP. |
 | `NativeAbsoluteBandJointMoments`, `RowBandSmallMassSpectrum`, `ObservedFiniteSegmentPredictableFinite`, `NativeBalancedTwoRow*` | Finite-cutoff integrability with full old residual; exact period-four source and bounded response; arbitrary-finite martingales with actual spatial histories; exact fixed-transverse balanced probabilities. Cutoff statistics, nonperiodic response and continuous-time coherence remain open. |
 | `ObservedFiniteSegmentCoherence`, `CumulativeNonperiodicCesaro`, `NativeAbsoluteBandStatisticalRate`, `NativeBalancedOrderedTwoRow` | Exact kernel/coefficient projectivity; nonperiodic zero-mode control; native absolute-band quadratic rate and weighted summability; nonempty two-row ordered slices with floor 1/9. Unified plane statistics, small-mass/Schur inputs and physical continuous-time convergence remain open. |
+| `NativeAbsoluteBandResponseRate` and `ObservedPhysicalCadlag` | Every literal level/new absolute face pair remains explicit, preserving the full old-minimizer datum and physical $2\lambda$ coefficient; weighted residuals follow under retained statistical inputs. A canonical genuine next-choice coefficient yields finite martingales and an AE càdlàg real-time profile, with the actual clock marginal. No unweighted contraction, lower response, full corrected-process adaptation, bracket limit, tightness or QIP. |
+| `NonperiodicWalkEnergy`, `NonperiodicEvenLiftResponse`, `NonperiodicFiniteRange`, `NonperiodicGreenLog`, `NonperiodicResponseLogWindow` | Actual augmented covariance/Green identity, finite $(2R+1)^2$ box and uniform $4(1+\log(1+\mu^{-1}))$ Green cap. Phase-even normalization yields finite-range upper physical response windows, not a lower square-root logarithm, dual-skew bound or scale-uniform rate. |
+| `NativeBalancedWidthTwo*` | Literal marked transfer trace gives exact balanced cardinality for every positive even width-two transverse size and the upper probability bound $1/2$ at every even transverse size at least four. Clients: $10/18=5/9$, $50/114=25/57$, $322/858=161/429$. Not a square/rectangle limit, floor, winding/mixing coefficient or plane realization. |
 | `ObservedFiniteSegmentPredictableTwoPeriod`, `NativeAbsoluteBandConversion`, `NativeBalancedSliceSharpTwo`, `PhysicalDyadicSourceBand` | Genuine two-period compensated process; explicit absolute-face old-minimizer datum cap; sharp finite two-slice probability 1/3; complete periodic dyadic source estimates. Next-choice/arbitrary-arrival synthesis, joint-band statistical smallness, size-uniform realization and small-mass response remain open. |
 | `NativeAbsoluteBandResponse`, `ChangingScaleActualMixedObstruction`, `NativeRectangularCoherentRealization` | Literal absolute-face second-moment control of the complete old-minimizer source and physical successor responses; nonzero actual mixed-scale finite-orbit inputs; conditional common rectangular law for balanced/zero-winding and centred-height transport. Band smallness, all raw/mixing/radius inputs and main response remain open. |
 | `FullVectorWeakOneOne`, `NativeMassiveBandResponse`, `ObservedFiniteSegmentCappedLag` | Full PiLp 1 weak-(1,1) and actual representative endpoints; successor band massive/residual stability; exact holding-capped/unfinished/mixed compensation. Absolute-band smallness, glued-current statistics, multi-arrival predictable bracket and FCLT remain open. |

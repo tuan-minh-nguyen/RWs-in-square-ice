@@ -159,25 +159,35 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,456 Lean files** and all
-**923 registered audits**, with **23,989 permitted axiom groups** and **354
+The latest **completed global pipeline** checked **1,470 Lean files** and all
+**927 registered audits**, with **24,202 permitted axiom groups** and **355
 axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
 `Quot.sound` occur in audited declarations. See
-`BUILD_1456_dependency_aware.log` and `verification/run-1456.log`; build plus
-audit took 1119 seconds with identical frozen input
+`BUILD_1470_dependency_aware.log` and `verification/run-1470.log`; build plus
+audit took 1147 seconds with identical frozen input
 snapshots. This is incremental and cache-assisted, not a from-empty rebuild.
 The proof boundary and next work order are
-[SMWZNRTNP_INTEGRATION.md](SMWZNRTNP_INTEGRATION.md) and
+[SMWZP5SRS_INTEGRATION.md](SMWZP5SRS_INTEGRATION.md) and
 [PIVOTAL_GATES.md](PIVOTAL_GATES.md).
 
-Cross-cutoff projectivity now transports arbitrary finite martingales and
-normalized brackets on the original conditional kernels. Nonperiodic Cesàro
-averages vanish at fixed cutoff, rejecting a nonzero zero-mode component by
-actual covariance range. Native old/new absolute bands have quadratic cutoff
-cap and inverse-fourth-log weighted summability under E3/radius/crossing
-inputs. Ordered native two-row slices have nonempty conditional floor 1/9
-and exact balanced exhaustion. None supplies large-transverse realization,
-response-grade small-mass control or continuous FCLT.
+The physical next-choice observable now gives one restriction-stable coefficient
+family, its actual finite martingales, and an almost-everywhere càdlàg observed
+real-time profile under the genuine rate-two clock marginal. This is not the
+full corrected walk or its FCLT/tightness.
+
+For the actual absolute bands, all unequal-scale level/new terms remain explicit:
+the quadratic mixed budget governs inverse-fourth-log weighted residuals, not
+unweighted contraction. A genuine nonperiodic Green covariance identity and
+logarithmic coefficient cap now yield finite-range **upper** response windows;
+they do not supply the lower response, reversible-minimizer dual-skew estimate,
+or scale-uniform logarithm.
+
+Exact marked-transfer evaluations also give balanced cardinality on every
+width-two rectangle of arbitrary positive even transverse size, with the
+uniform upper bound `rectBalancedProbability(2,2(k+2)) ≤ 1/2`. Clients are
+$5/9$, $25/57$ and $161/429$ at sizes $2,4,6$. This does not supply an arbitrary
+rectangle limit, a slice floor, mixing or an intended full-plane realization.
+See the bounded integration record for the remaining hypotheses.
 
 
 Four further reviewed packages supply the exact four-state zero-winding
