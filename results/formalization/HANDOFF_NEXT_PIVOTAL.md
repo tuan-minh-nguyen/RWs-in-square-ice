@@ -53,11 +53,24 @@ recovery. Reuse this theorem rather than reproving a weaker padded bound.
 The first standalone missing-build-artifact failure was repaired by the normal
 dependency-aware build; it was not a failed mathematical assertion.
 
+The finite entropy step is verified in Lean.
+`card_iceEnvironment_mul_three_le` bounds the torus count, and
+`exists_common_boundary_count` supplies one fixed boundary class for every
+even torus size in the reflection construction. The finite entropy bounds
+are `log_card_torusSector_mul_three_sub_le_box_entropy` and
+`entropy_le_partition_of_marginals_eq`. In `TorusEntropyDensity.lean`,
+the normalized box-colouring counts and each of the three even-square
+torus counts converge to `boxTopologicalEntropy`. The remaining passage from
+these count limits to the law uses the finite box marginals of the native
+shifted colouring and uniqueness of the stationary law of maximal entropy.
+
 The supplied paper source is
 `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`, SHA-256
 `d2bc8369cc79eceb068fb108d4c1b4f0bb8fbd113805d92e4ed8792ba9bfe9cc`.
-The paper uses `a_T = sqrt(T * sbar(sqrt T))`, with the actual cutoff energy.
-Do not silently change this scale or confuse it with a simple torus scale.
+For sufficiently large `T`, the paper uses `a_T = sqrt(T * sbar(sqrt T))`,
+with the actual cutoff energy. For the remaining `T ≥ 2`, it uses
+`a_T = sqrt(T) * (log T)^(1/4)`. Preserve this definition in any assembly of
+the physical-scale result.
 
 ### Work already in progress, not to duplicate unnecessarily
 
@@ -147,11 +160,10 @@ proof obligations with no content or no relevant hypotheses:
   translation invariance, and identify colour rather than arrow laws as its
   conclusion. It must not simply assume the desired common arrow-law limit.
   No Lean proof of that uniqueness is claimed by this handoff.
-- `PositiveLogTorusDCHLRRInput`: the uniform two-sided log height second-moment
-  bound on every sufficiently large zero-winding torus at torus distance at
-  least two. Existing canonical code already handles distance zero and one and
-  eventual agreement of torus and lattice distances. Do not add a new zero- or
-  one-distance hypothesis.
+- `PositiveLogTorusDCHLRRInput` is the uniform two-sided logarithmic bound on
+  the height second moment on every nonempty zero-winding torus, at torus
+  distances at least two. Existing code treats distances zero and one and
+  the eventual agreement of torus and lattice distances.
 
 If a uniqueness/maximal-entropy input is not currently in scope for the solver,
 read the exact primary source and spell out the narrowest faithful proposition
@@ -171,9 +183,9 @@ finite orbit, or periodic example. On the common arrow law:
   both-zero-winding sequences as applicable;
 - apply `zeroWinding_log_height_variance_of_dchlrr_of_cluster` with identity
   subsequence (`strictMono_id`) and the same zero-winding weak convergence;
-- apply the pointwise `StoppedWalkHeightVariance` comparison
-  `r≤m≤2r` and `log(1+r)≤log(1+m)≤2log(1+r)`, or its directly converted
-  balanced-height theorem, to the actual `V E.model z`;
+- apply `log_one_add_stoppedWalkRadius_le_logL1Distance` and
+  `logL1Distance_le_two_log_one_add_stoppedWalkRadius` from
+  `StoppedWalkHeightVariance.lean` to the bound for `V E.model z`;
 - apply `balancedPlane_components_hMinusEnergy_log_growth` on **that same
   `E.model`**, keeping `0 < lambda ≤ 1/2`, positive height constants and
   `72/c ≤ Real.log lambda⁻¹`.
