@@ -1,0 +1,32 @@
+import SquareIce.Components.NativeComponentFourthCovariance
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.ComponentSigns.spin_not
+#print axioms SquareIce.ComponentSigns.spin_not
+
+#check @SquareIce.ComponentSigns.expect_eq_zero_of_toggle_neg
+#print axioms SquareIce.ComponentSigns.expect_eq_zero_of_toggle_neg
+
+#check @SquareIce.ComponentSigns.expect_spin_quad_delta
+#print axioms SquareIce.ComponentSigns.expect_spin_quad_delta
+
+#check @SquareIce.ComponentSigns.expect_band_pow_four
+#print axioms SquareIce.ComponentSigns.expect_band_pow_four
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.NativeFourthCovariance.expect_conditionalNormalizedBand_pow_four
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.NativeFourthCovariance.expect_conditionalNormalizedBand_pow_four
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.NativeFourthCovariance.nativeFourthCovariance
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.NativeFourthCovariance.nativeFourthCovariance
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.NativeFourthCovariance.conditionalBandFourthObservable
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.NativeFourthCovariance.conditionalBandFourthObservable
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.NativeFourthCovariance.integral_conditionalBandFourth_of_goodSeeds_native_flips
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.NativeFourthCovariance.integral_conditionalBandFourth_of_goodSeeds_native_flips
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.NativeFourthCovariance.integral_originalFourthMoment_of_goodSeeds_native_flips
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.NativeFourthCovariance.integral_originalFourthMoment_of_goodSeeds_native_flips

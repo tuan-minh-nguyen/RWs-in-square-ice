@@ -1,18 +1,15 @@
-**Publication status:** the consolidated **1,598-source / 1008-audit** registry
-is complete. Its newest mechanisms give trial-skew/residual response comparisons,
-fair omitted-tail convergence, exact finite-DLR mixed-shear parity, a two-cell
-massive-primal bound, completed regular covariation under reconstruction, and
-projected bracket transport under an explicit defect. A persistent occupation
-countermodel excludes bounded-density shortcuts to qcur. None establishes the
-intended realization, changing-cell statistics, actual qcur, physical small-mass
-response or QIP. See [SMX0S4RGD_INTEGRATION.md](SMX0S4RGD_INTEGRATION.md).
-Preceding corrector/omitted-dual and covariation work is in
-[SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md), with sourced common-limit
-assumptions in [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md).
-The next work order is [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md). A
-weighted planning judgment, not a proof-completion percentage, is in
-[FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md).
-
+**Publication status:** the consolidated **1,606-source / 1016-audit** registry
+is complete. Its additions establish conditional physical-component mixed-shear
+cancellation, an explicit residual covariance defect, qfb terminal algebra and
+bracket bounds, normalized trial-skew and changing-trial estimates, a regular
+covariation-to-bracket bridge, and exact finite-DLR fourth moments. They leave
+`qip`, `MainMomentStatement`, `thm:main`, intended realization, physical response,
+actual qcur, changing-cell contraction and projected bracket limits open.
+The complete descriptions and input boundaries are in
+[SMX0T361C_INTEGRATION.md](SMX0T361C_INTEGRATION.md). Preceding bounded packages
+are in [SMX0S4RGD_INTEGRATION.md](SMX0S4RGD_INTEGRATION.md) and
+[SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md). The next obligations are
+in [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
 Latest supplied source: `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
 (the older `main.tex` is retained for comparison).
 Targets: the exact `thm:main` moment statement (both Laplace and time bounds)
@@ -173,17 +170,17 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,598 Lean source files** and
-all **1,008 registered audits**, with **26,007 permitted axiom groups** and **373
-axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound` occur
-in audited declarations. See `BUILD_1598_dependency_aware.log` and
-`verification/run-1598.log`; build plus registry took 2,540 seconds with
-identical frozen inputs, cache-assisted and not from empty. Machine counts are
-in `verification/final-1598-gate.json`; the full comment/string-stripped scan
-is `verification/source-1598-scan.txt`. The seven packages do not prove their
-statistical or realization inputs, actual qcur, normalized bracket limit or main
-theorem. Scope is recorded in [SMX0S4RGD_INTEGRATION.md](SMX0S4RGD_INTEGRATION.md),
-with the standing [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md) work order.
+The latest **completed global pipeline** checked **1,606 Lean source files** and
+all **1,016 registered audits**, with **26,136 permitted axiom groups** and
+**373 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound`
+occur in audited declarations. See `BUILD_1606_dependency_aware.log` and
+`verification/run-1606.log`; build plus registry took 2,506 seconds with
+byte-identical frozen inputs and the verified cache, not from empty. Counts are
+in `verification/final-1606-gate.json`; the forbidden construct scan is
+`verification/source-1606-scan.txt`. None of the remaining statistical inputs
+or main conclusions is implied. Scope is in
+[SMX0T361C_INTEGRATION.md](SMX0T361C_INTEGRATION.md) and the continuing work
+order [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
 
 The first six follow-up packages added an unconditional diagonal Green lower
 window and conditional reversible/physical response reductions; exact bracket

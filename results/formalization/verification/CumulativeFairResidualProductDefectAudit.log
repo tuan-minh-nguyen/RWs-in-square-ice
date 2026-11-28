@@ -1,0 +1,434 @@
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectNeZeroM : ∀ (U : SquareIce.CellGrid.Rect),
+  @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) U.m
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectNeZeroM' depends on axioms: [propext]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectNeZeroN : ∀ (U : SquareIce.CellGrid.Rect),
+  @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) U.n
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectNeZeroN' depends on axioms: [propext]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectOffsetProbability : ∀
+  (U : SquareIce.CellGrid.Rect),
+  @MeasureTheory.IsProbabilityMeasure.{0} (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+    (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+      (ZMod.instMeasurableSpace U.n))
+    (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U)
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectOffsetProbability' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect.{u_1} : {ι : Type u_1} →
+  [inst : MeasurableSpace.{u_1} ι] → @MeasureTheory.Measure.{u_1} ι inst → (ι → Real) → (ι → Real) → Real
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect_eq_centered_covariance.{u_1} : ∀
+  {ι : Type u_1} [inst : MeasurableSpace.{u_1} ι] [@MeasurableSingletonClass.{u_1} ι inst] [Finite.{u_1 + 1} ι]
+  (μ : @MeasureTheory.Measure.{u_1} ι inst) [@MeasureTheory.IsProbabilityMeasure.{u_1} ι inst μ] (f g : ι → Real),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect.{u_1} ι inst μ f g)
+    (@MeasureTheory.integral.{u_1, 0} ι Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      inst μ fun a =>
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f a)
+          (@MeasureTheory.integral.{u_1, 0} ι Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            inst μ fun b => f b))
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (g a)
+          (@MeasureTheory.integral.{u_1, 0} ι Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            inst μ fun b => g b)))
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect_eq_centered_covariance' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.integral_rawDiagonalStream_eq_marginal_add_defects.{u_1} : ∀
+  {ι : Type u_1} [inst : MeasurableSpace.{u_1} ι] [@MeasurableSingletonClass.{u_1} ι inst] [Finite.{u_1 + 1} ι]
+  (μ : @MeasureTheory.Measure.{u_1} ι inst) [@MeasureTheory.IsFiniteMeasure.{u_1} ι inst μ]
+  (H u : ι → SquareIce.InfiniteVolume.Lattice → Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{u_1, 0} ι Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      inst μ fun a => SquareIce.InfiniteVolume.StationaryCellTrial.rawDiagonalStream (H a) (u a))
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (SquareIce.InfiniteVolume.StationaryCellTrial.rawDiagonalStream
+              (fun x =>
+                @MeasureTheory.integral.{u_1, 0} ι Real Real.normedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                  inst μ fun a => H a x)
+              fun x =>
+              @MeasureTheory.integral.{u_1, 0} ι Real Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                inst μ fun a => u a x)
+            (@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect.{u_1} ι inst μ
+              (fun a =>
+                H a
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+              fun a =>
+              @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (u a
+                  (SquareIce.InfiniteVolume.step
+                    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))))
+                (u a
+                  (SquareIce.InfiniteVolume.step
+                    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))))))
+          (@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect.{u_1} ι inst μ
+            (fun a =>
+              H a
+                (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice
+                  (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+                  (SquareIce.InfiniteVolume.step
+                    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))))
+            fun a =>
+            @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (u a
+                (SquareIce.InfiniteVolume.step
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))))
+              (u a
+                (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice
+                  (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+                  (SquareIce.InfiniteVolume.step
+                    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))))))
+        (@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect.{u_1} ι inst μ
+          (fun a =>
+            H a
+              (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+                (SquareIce.InfiniteVolume.step
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))))
+          fun a =>
+          @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (u a
+              (SquareIce.InfiniteVolume.step
+                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))))
+            (u a
+              (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+                (SquareIce.InfiniteVolume.step
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))))))
+      (@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect.{u_1} ι inst μ
+        (fun a =>
+          H a
+            (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+              SquareIce.InfiniteVolume.Lattice
+              (@instHSub.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub))
+              (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+                (SquareIce.InfiniteVolume.step
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))))
+              (SquareIce.InfiniteVolume.step
+                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))))
+        fun a =>
+        @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (u a
+            (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+              (SquareIce.InfiniteVolume.step
+                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))))
+          (u a
+            (@Neg.neg.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instNeg.{0, 0} Int Int Int.instNegInt Int.instNegInt)
+              (SquareIce.InfiniteVolume.step
+                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))))))
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.integral_rawDiagonalStream_eq_marginal_add_defects' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.integral_rawHeightForcing_eq_marginal.{u_1} : ∀
+  {ι : Type u_1} [inst : MeasurableSpace.{u_1} ι] [@MeasurableSingletonClass.{u_1} ι inst] [Finite.{u_1 + 1} ι]
+  (μ : @MeasureTheory.Measure.{u_1} ι inst) [@MeasureTheory.IsFiniteMeasure.{u_1} ι inst μ]
+  (H : ι → SquareIce.InfiniteVolume.Lattice → Real) (xi : SquareIce.InfiniteVolume.Axis → Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{u_1, 0} ι Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      inst μ fun a => SquareIce.InfiniteVolume.StationaryCellTrial.rawHeightForcing (H a) xi)
+    (SquareIce.InfiniteVolume.StationaryCellTrial.rawHeightForcing
+      (fun x =>
+        @MeasureTheory.integral.{u_1, 0} ι Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          inst μ fun a => H a x)
+      xi)
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.integral_rawHeightForcing_eq_marginal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.integral_phaseLaw_eq_two_average : ∀
+  (f : SquareIce.InfiniteVolume.PhaseAugmented.Phase → Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw
+      fun σ => f σ)
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (f
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+              (@MulZeroClass.toZero.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                (@instMulZeroClassOfSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  (@DivisionSemiring.toSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    (@Semifield.toDivisionSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                      (@Field.toSemifield.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                          Nat.fact_prime_two)))))))))
+        (f
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase (nat_lit 1)
+            (@One.toOfNat1.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+              (@AddMonoidWithOne.toOne.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                (@AddGroupWithOne.toAddMonoidWithOne.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  (@Ring.toAddGroupWithOne.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    (@DivisionRing.toRing.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                      (@Field.toDivisionRing.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                          Nat.fact_prime_two))))))))))
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.integral_phaseLaw_eq_two_average' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect_phase_eq_quarter : ∀
+  (f g : SquareIce.InfiniteVolume.PhaseAugmented.Phase → Real),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect.{0}
+      SquareIce.InfiniteVolume.PhaseAugmented.Phase SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+      SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw f g)
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (f
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                (@MulZeroClass.toZero.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  (@instMulZeroClassOfSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    (@DivisionSemiring.toSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                      (@Semifield.toDivisionSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        (@Field.toSemifield.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                            Nat.fact_prime_two)))))))))
+          (f
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase (nat_lit 1)
+              (@One.toOfNat1.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                (@AddMonoidWithOne.toOne.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    (@Ring.toAddGroupWithOne.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                      (@DivisionRing.toRing.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        (@Field.toDivisionRing.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                            Nat.fact_prime_two))))))))))
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (g
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                (@MulZeroClass.toZero.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  (@instMulZeroClassOfSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    (@DivisionSemiring.toSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                      (@Semifield.toDivisionSemiring.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        (@Field.toSemifield.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                            Nat.fact_prime_two)))))))))
+          (g
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase (nat_lit 1)
+              (@One.toOfNat1.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                (@AddMonoidWithOne.toOne.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                  (@AddGroupWithOne.toAddMonoidWithOne.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                    (@Ring.toAddGroupWithOne.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                      (@DivisionRing.toRing.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                        (@Field.toDivisionRing.{0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+                          (@ZMod.instField (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                            Nat.fact_prime_two)))))))))))
+      (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect_phase_eq_quarter' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect_prod_left.{u_1,
+    u_2} : ∀ {α : Type u_1} {β : Type u_2} [inst : MeasurableSpace.{u_1} α] [@MeasurableSingletonClass.{u_1} α inst]
+  [Finite.{u_1 + 1} α] [inst_3 : MeasurableSpace.{u_2} β] [@MeasurableSingletonClass.{u_2} β inst_3]
+  [Finite.{u_2 + 1} β] (μ : @MeasureTheory.Measure.{u_1} α inst) [@MeasureTheory.IsFiniteMeasure.{u_1} α inst μ]
+  (ν : @MeasureTheory.Measure.{u_2} β inst_3) [@MeasureTheory.IsProbabilityMeasure.{u_2} β inst_3 ν] (f g : α → Real),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect.{max u_1 u_2}
+      (Prod.{u_1, u_2} α β) (@Prod.instMeasurableSpace.{u_1, u_2} α β inst inst_3)
+      (@MeasureTheory.Measure.prod.{u_1, u_2} α β inst inst_3 μ ν) (fun a => f (@Prod.fst.{u_1, u_2} α β a)) fun a =>
+      g (@Prod.fst.{u_1, u_2} α β a))
+    (@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect.{u_1} α inst μ f g)
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect_prod_left' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterSign : SquareIce.InfiniteVolume.PhaseAugmented.Phase →
+  Real
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterSign' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterHeight : SquareIce.InfiniteVolume.Lattice →
+  Real
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterHeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterPotential : SquareIce.InfiniteVolume.Lattice →
+  Real
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterPotential' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect_defectCounterSign_self : @Eq.{1}
+  Real
+  (@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect.{0}
+    SquareIce.InfiniteVolume.PhaseAugmented.Phase SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+    SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw
+    SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterSign
+    SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterSign)
+  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect_defectCounterSign_self' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fairPhase_rawDiagonalStream_counterexample : And
+  (@Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw
+      fun σ => SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterSign σ)
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+  (And
+    (@Eq.{1} Real
+      (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+        SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw fun σ =>
+        SquareIce.InfiniteVolume.StationaryCellTrial.rawDiagonalStream
+          (fun x =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterHeight x)
+              (SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterSign σ))
+          fun x =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterPotential x)
+            (SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterSign σ))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+    (@Eq.{1} Real
+      (SquareIce.InfiniteVolume.StationaryCellTrial.rawDiagonalStream
+        (fun x =>
+          @MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+            SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw fun σ =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterHeight x)
+              (SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterSign σ))
+        fun x =>
+        @MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+          SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw fun σ =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterPotential x)
+            (SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterSign σ))
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fairPhase_rawDiagonalStream_counterexample' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect_defectCounterSign_phaseOffset : ∀
+  (U : SquareIce.CellGrid.Rect),
+  @Eq.{1} Real
+    (@SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect.{0}
+      (Prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U))
+      (@Prod.instMeasurableSpace.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n)))
+      (@MeasureTheory.Measure.prod.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+        (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U)
+        SquareIce.InfiniteVolume.PhaseAugmented.instMeasurableSpacePhase
+        (@Prod.instMeasurableSpace.{0, 0} (ZMod U.m) (ZMod U.n) (ZMod.instMeasurableSpace U.m)
+          (ZMod.instMeasurableSpace U.n))
+        SquareIce.InfiniteVolume.PhaseAugmented.phaseLaw (SquareIce.InfiniteVolume.StationaryCellTrial.offsetLaw U))
+      (fun a =>
+        SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterSign
+          (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+            (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) a))
+      fun a =>
+      SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.defectCounterSign
+        (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.PhaseAugmented.Phase
+          (SquareIce.InfiniteVolume.StationaryCellTrial.GridOffset U) a))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fiberProductDefect_defectCounterSign_phaseOffset' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fairResidualCutoffDefect : SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField →
+  (D : SquareIce.InfiniteVolume.StationaryModel) →
+    SquareIce.CellGrid.Rect →
+      (ν : Real) →
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν →
+          SquareIce.FiniteCell.Datum2 → (SquareIce.InfiniteVolume.Axis → Real) → ↥D.H
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fairResidualCutoffDefect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fairActualMinusCutoffResidual_eq_fairOmittedResidual_add_defect : ∀
+  (G :
+    SquareIce.InfiniteVolume.StationaryCellTrial.NativeCelmass2N2xi.AugmentedCarrier.AugmentedBoundedCovariantFaceField)
+  (D : SquareIce.InfiniteVolume.StationaryModel) (U : SquareIce.CellGrid.Rect) (ν : Real)
+  (hν : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ν)
+  (P : SquareIce.FiniteCell.Datum2) (xi : SquareIce.InfiniteVolume.Axis → Real),
+  @Eq.{1} (↥D.H)
+    (SquareIce.ComponentBandBridge.CumulativeFairBaseCorrector.fairActualMinusCutoffResidual G D U ν hν P xi)
+    (@HAdd.hAdd.{0, 0, 0} (↥D.H) (↥D.H) (↥D.H)
+      (@instHAdd.{0} (↥D.H)
+        (@AddSubgroup.add.{0}
+          (@MeasureTheory.AEEqFun.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@UniformSpace.toTopologicalSpace.{0} Complex
+              (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+            D.π)
+          (@MeasureTheory.AEEqFun.instAddGroup.{0, 0} SquareIce.Environment Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment D.π
+            (@UniformSpace.toTopologicalSpace.{0} Complex
+              (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+            (@AddCommGroup.toAddGroup.{0} Complex
+              (@NormedAddCommGroup.toAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))
+            ⋯)
+          D.H))
+      (SquareIce.ComponentBandBridge.CumulativeFairOmittedDual.fairOmittedResidual G D U ν hν P xi)
+      (SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fairResidualCutoffDefect G D U ν hν P xi))
+'SquareIce.ComponentBandBridge.CumulativeFairResidualProductDefect.fairActualMinusCutoffResidual_eq_fairOmittedResidual_add_defect' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

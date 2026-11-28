@@ -15,18 +15,17 @@ a theorem retains `A → MissingInput → B` as one of its assumptions.
 
 ## Verified checkpoint
 
-The canonical **1,598-source / 1008-audit** run completed. It reported
-**26,007 nonempty permitted-axiom groups** and **373 axiom-free reports**,
-using only `propext`, `Classical.choice` and `Quot.sound`. No Lean error or
-warning was reported. The frozen input digest is
-`41865b36b9e672f996c60acbe1aa43c008d5c17e18633b21d8372352c483a849`. The build and registry took 2,540 seconds, cache-assisted and
-not from empty; inputs are byte-identical before and after. Exact records are
-`BUILD_1598_dependency_aware.log`, `verification/run-1598.log`,
-`verification/final-1598-gate.json`, and `verification/source-1598-scan.txt`.
-The 83 new declarations are scoped in
-[SMX0S4RGD_INTEGRATION.md](SMX0S4RGD_INTEGRATION.md). Their statistical inputs
-are not discharged by this checkpoint, and the weights below are not
-mechanically increased.
+The canonical **1,606-source / 1016-audit** run completed. It reported
+**26,136 nonempty permitted-axiom groups** and **373 axiom-free reports**,
+using only `propext`, `Classical.choice` and `Quot.sound`, with no Lean warnings
+or errors. Frozen input digest: `9a3197de1180766bb18cc6bcdcf622bae7e892eaeb9d89ef5a06b66e8aae5600`. Build and registry took 2,506
+seconds, cache-assisted and not from empty. Records are
+`BUILD_1606_dependency_aware.log`, `verification/run-1606.log`,
+`verification/final-1606-gate.json`, and `verification/source-1606-scan.txt`.
+The 129 new declarations are scoped in
+[SMX0T361C_INTEGRATION.md](SMX0T361C_INTEGRATION.md). No statistical input was
+discharged merely by this checkpoint, and the subjective weights below were
+not increased automatically.
 
 These figures verify source coherence, kernel elaboration and absence of
 custom logical assumptions. They do **not** measure mathematical completion.

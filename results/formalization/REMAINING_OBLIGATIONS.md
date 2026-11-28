@@ -9,17 +9,16 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,598 local sources** and **1,008
-registered audits**, reporting **26,007 nonempty permitted-axiom groups** and
-**373 axiom-free reports**. The 83 new declarations have full-@/axiom
+The latest completed global gate checked **1,606 local sources** and **1,016
+registered audits**, reporting **26,136 nonempty permitted-axiom groups** and
+**373 axiom-free reports**. The 129 new declarations have full-@/axiom
 coverage. Only `propext`, `Classical.choice` and `Quot.sound` occur. Logs are
-`BUILD_1598_dependency_aware.log` and `verification/run-1598.log`; build plus
-serial registry took 2,540 seconds with unchanged frozen inputs and the
+`BUILD_1606_dependency_aware.log` and `verification/run-1606.log`; build plus
+serial registry took 2,506 seconds with unchanged frozen inputs and the
 verified cache, not from empty. Scope is documented in
-[SMX0S4RGD_INTEGRATION.md](SMX0S4RGD_INTEGRATION.md). This does not prove a
-coherent intended realization, changing-cell statistics, actual qcur, physical
-small-mass response or QIP, and it does not discharge the remaining statistical
-premises.
+[SMX0T361C_INTEGRATION.md](SMX0T361C_INTEGRATION.md). This does not establish
+intended realization, changing-cell statistics, actual qcur, physical response
+or QIP, and it does not discharge retained assumptions.
 
 Latest proof/scope records:
 
@@ -48,6 +47,10 @@ Latest proof/scope records:
   spatial/unfinished occupation tails without qgood; restricted flat-family
   flips without global invariance/positive-mass assumptions; and AE-completed
   projected covariation without a common predictable path or bracket limit.
+- `SMX0T361C_INTEGRATION.md`: exact added-sign linear shear cancellation under E3,
+  residual covariance defect, qfb terminal/bracket algebra, normalized trial control,
+  regular/project bracket bridge and fourth covariance. E3 realization, residual
+  matching, changing-cell tail/contraction, qcur and projected limits remain open.
 - `SMX0S4RGD_INTEGRATION.md`: trial-skew/residual comparison, persistent qcur
   obstruction, exact global-reversal barrier for mixed shear, two-cutoff massive
   estimate, changing-cell-free omitted tail convergence, completed regular

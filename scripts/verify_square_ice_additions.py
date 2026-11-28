@@ -1072,6 +1072,14 @@ AUDITS = [
     "CorrectedNaturalCompletedRegularCovariationAudit.lean",
     "CumulativeFairOmittedConvergenceAudit.lean",
     "CorrectedNaturalCompletedProjectedBracketAudit.lean",
+    "CumulativeFairTrialSkewControlAudit.lean",
+    "CorrectedNaturalDiagonalArrowCompletedRegularClientAudit.lean",
+    "CorrectedNaturalCompletedRegularProjectedBridgeAudit.lean",
+    "CumulativeFairChangingTrialConvergenceAudit.lean",
+    "CumulativeFairResidualProductDefectAudit.lean",
+    "NativeComponentFourthCovarianceAudit.lean",
+    "TiledCorrectorForwardBackwardCurrentAudit.lean",
+    "CumulativeChangingCellAddedSignResamplingAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

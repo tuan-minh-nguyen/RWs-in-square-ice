@@ -1,75 +1,50 @@
-# Next proof work after the 1,598/1008 checkpoint
+# Next proof work after the 1,606/1016 checkpoint
 
-## Authoritative state
+## Authoritative checkpoint
 
-The predecessor is `c3408089c69425bde2a473bde004b7e1413928e2`. This
-integration verifies **1,598 local Lean modules and 1,008 audits**, **26,007
-permitted axiom groups** and **373 axiom-free declarations** in 2,540
-seconds, cache-assisted and not from empty. Frozen input digest:
-`41865b36b9e672f996c60acbe1aa43c008d5c17e18633b21d8372352c483a849`.
-Records are `results/formalization/BUILD_1598_dependency_aware.log`,
-`verification/run-1598.log`, `verification/final-1598-gate.json`, and
-`verification/source-1598-scan.txt`. Mathematical scope is in
-[SMX0S4RGD_INTEGRATION.md](SMX0S4RGD_INTEGRATION.md). Fetch/check actual HEAD
-before another integration, including any later accepted submissions waiting in
-`.ultramath/` and `.scratch/`; no board or declaration count proves completion.
+The predecessor is `b7d01e8a6c40af5f31961d96b2b88380ac298de7`. This
+integration verifies **1,606 local Lean modules / 1,016 audits**, **26,136
+permitted axiom groups** and **373 axiom-free declarations** in 2,506
+seconds (cache-assisted, not from empty). Frozen input digest `9a3197de1180766bb18cc6bcdcf622bae7e892eaeb9d89ef5a06b66e8aae5600`.
+Read [SMX0T361C_INTEGRATION.md](SMX0T361C_INTEGRATION.md) for exact scopes.
+Fetch/check HEAD before installing later private submissions. `qip`,
+`MainMomentStatement`, `thm:main`, physical response, qcur, changing-cell
+statistics and normalized bracket limits remain open.
 
-The seven new packages are individually reproduced, then passed through the
-root dependency-aware build and serial axiom registry. Each new declaration has
-its own full-`@` signature and axiom report. Only `propext`, `Classical.choice`,
-`Quot.sound` occur. Do not promote conditional declarations into a completed
-paper.
+## Mathematical frontiers
 
-## Exact missing links now
+1. **Changing cells:** linear shear cancels by added physical-component sign
+   resampling, conditional on E3 and all-odd finiteness. Quadratic terms,
+   protective tails, normalization and full Moser/scale contraction remain.
+   E3 and the intended coherent realization are not constructed.
+2. **Residuals:** actual = omitted + explicit conditional product defect.
+   Bounded two-phase examples block a generic average-product factorization,
+   not special-model cancellation. Control that defect before instantiating
+   `hw`; never substitute omitted-tail convergence for that identity.
+3. **Normalized trial:** the trial-skew control is fixed-mass. Uniform
+   corrector/scale bounds omit no `hN4`, `hN2`, `hw` or defect condition.
+4. **qcur:** terminal qfb and bracket estimates exist. Still required are
+   forward/reversed real-time martingale identification, intermediate left
+   limits, unfinished/random-count corrections and Doob/hcur assembly.
+5. **Brackets:** fixed-time AE equality discharges the projected/literal
+   defect. The almost-sure projected `h0`, `h1`, `hplus` and qbrsum inputs
+   remain. Generic all-time R is refuted on the diagonal lost-gap model.
+6. **Realization:** fourth covariance is a finite-sector E3 result. E3,
+   nonperiodicity and simultaneous geometry/radius interfaces remain to be
+   established on the intended nonperiodic law, not a finite orbit proxy.
 
-1. **Residual mismatch:** omitted-tail convergence is genuine but fixed-trial.
-   It is not an identity of `fairActualMinusCutoffResidual` with
-   `fairOmittedResidual`, and the changing trial needs uniform scale/corrector
-   bounds. Common-scale `hw` must not be assumed away.
-2. **Trial-skew and changing cells:** the response comparison retains the
-   actual trial's skew energy and omitted residual. Global reversal cannot
-   cancel the mixed `-2*c*old_qp` term. Protective-event signs, old/current
-   geometry, normalization and moment/tail regimes must be distinguished.
-3. **Current dynamics:** a persistent stationary occupation refutes generic
-   linear-horizon bounds from bounded density or spatial covariance. The real
-   forward/reversed compensated jump path and brackets must be used; terminal
-   integrability alone is not qcur.
-4. **Regular covariation:** AE completion makes literal regular covariation
-   available under the original reconstruction. Its literal/projected defect
-   and three projected `t,t,2t` limits remain separate in the admitted bridge.
-   No all-time representative equality or normalized bracket limit is inferred.
-5. **Coherent intended realization:** E3, parent/external geometry, radius/
-   crossing inputs, phase/offset carriers and finite-component witness must
-   live on the same nonperiodic law. Fixed finite orbit/Gaussian replacements
-   do not discharge them.
+## Contracts for later work
 
-The mathematical targets `qip`, `MainMomentStatement`, `thm:main`, physical
-`SmallMassMassiveResponseLogBounds`, changing-cell statistics, genuine qcur
-and normalized bracket limits remain **unproved**. Any later cancellation or
-obstruction must still be checked against the actual intended definitions.
+Keep Lean 4.33.1/compiler 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 and
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Members use private overlays;
+the coordinator alone integrates. Every declaration, including local/private
+instances, gets a full-@ signature with full names/universes/explicit and its
+own axiom report. Only propext, Classical.choice and Quot.sound. No sorry,
+admit, custom axiom, native_decide, unsafe, opaque, proof_wanted or
+unqualified choice. Do not reuse withdrawn weighted-resolvent shortcuts,
+generic global reversal, product factorization or finite substitute models.
 
-## Verification and publication discipline
-
-Keep Lean **4.33.1**, compiler `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`,
-and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Do not upgrade,
-perform Lake root commands, or run competing builds/registries. Member work is
-private under `.ultramath/<swarm>/<member>/`; coordinator alone integrates.
-Reproduce each member source/audit afresh before judging it, including every
-local/private instance's full-`@` signature and individual axiom report.
-No `sorry`, `admit`, custom axiom, `native_decide`, `unsafe`, `opaque`,
-`proof_wanted`, declaration-level `constant`, or bare unqualified `choice` is
-allowed. Check import/name collisions rather than assuming an overlay proves
-integration. Preserve unrelated untracked historical files and source/config
-freeze manifests.
-
-After installation run `python3 scripts/build_square_ice.py --incremental` then
-`python3 scripts/verify_square_ice_additions.py --jobs 1`; compare frozen inputs,
-logs and staged hashes before committing only the explicit intended file set.
-Review `git diff --cached --check`, push, then fetch/readback. Never report a
-cache-assisted gate as from-empty or use conditional results as proof of qip
-or the main theorem.
-
-Prior substantive constraints and named external inputs are in
-[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md),
-[SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md), and
-[HANDOFF_COMMON_TORUS_LIMIT.md](HANDOFF_COMMON_TORUS_LIMIT.md).
+Run the incremental dependency-aware build and serial registry, compare
+frozen input hashes and source bytes, review explicit staged files and
+`git diff --cached --check`, then commit, push and fetch/readback. Counts,
+closed boards and conditional conclusions are never proof of the paper.

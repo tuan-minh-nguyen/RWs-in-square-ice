@@ -57,27 +57,24 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,598 local Lean modules and 1008 registered audits**;
-- only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **26,007 permitted axiom groups** and **373
-  axiom-free reports**.
+- **1,606 local Lean modules and 1016 registered audits**;
+- only `propext`, `Classical.choice` and `Quot.sound` in the audited declarations,
+  including **26,136 permitted axiom groups** and **373 axiom-free reports**.
 
-The root build is `BUILD_1598_dependency_aware.log`, and the complete audit log
-is `verification/run-1598.log`, both under `results/formalization/`. These are
-cache-assisted full checks, taking 2,540 seconds, not from-empty rebuilds.
-Passing them does not prove the intended plane model or any theorem retained
-as a hypothesis. The exact source digest and machine counts are recorded in
-[`verification/final-1598-gate.json`](results/formalization/verification/final-1598-gate.json).
+The root build is `BUILD_1606_dependency_aware.log`, and the complete registry is
+`verification/run-1606.log`, both under `results/formalization/`. Total elapsed
+time was 2,506 seconds with the verified cache, not a from-empty rebuild.
+The input digest and exact counts are in
+[`verification/final-1606-gate.json`](results/formalization/verification/final-1606-gate.json).
 
-The latest additions prove a fixed-mass response comparison with exact trial
-skew and residual errors, fair omitted-tail and fixed-trial convergence, an
-exact two-cutoff massive-primal comparison, and a literal completed regular
-covariation under reconstruction. A projected-to-literal bracket bridge retains
-its three projected scalar limits and literal/projected defect. The two
-obstructions are explicit: persistent occupation defeats bounded-density qcur
-shortcuts, and global reversal cannot cancel the mixed shear coefficient.
-Full scopes are recorded in
-[`SMX0S4RGD_INTEGRATION.md`](results/formalization/SMX0S4RGD_INTEGRATION.md).
+The new packages prove added-sign mixed-shear cancellation under E3, an exact
+residual covariance defect, terminal qfb/bracket decompositions, fixed-mass
+skew control, changing-trial omitted convergence, and exact finite-DLR fourth
+covariance. The projected/literal bracket defect is discharged from fixed-time
+AE equality, while all projected limits remain inputs. The diagonal
+reconstruction obstruction and covariance counterexample are bounded diagnostics,
+not intended-model impossibility results. See
+[`SMX0T361C_INTEGRATION.md`](results/formalization/SMX0T361C_INTEGRATION.md).
 The conditional common-limit's three sourced mathematical premises and their
 scope are separately recorded in
 [`SMX0EMYPP_INTEGRATION.md`](results/formalization/SMX0EMYPP_INTEGRATION.md).
