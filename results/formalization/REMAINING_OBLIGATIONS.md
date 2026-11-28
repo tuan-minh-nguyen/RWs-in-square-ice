@@ -9,23 +9,33 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,516 local sources** and **949
-registered audits**, reporting **24,907 nonempty permitted-axiom groups** and
+The latest completed global gate checked **1,518 local sources** and **950
+registered audits**, reporting **24,917 nonempty permitted-axiom groups** and
 **364 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in audited declarations. Logs are
-`BUILD_1516_dependency_aware.log` and `verification/run-1516.log`. Build plus
-audit took 2,213 seconds. The `smx06or8n` integration adds seven source files,
-four audits and 120 nonempty permitted-axiom groups beyond the completed
-1,509-source checkpoint. Serial auditing used the verified local compilation
-cache; this was not a from-empty rebuild. Input hashes were unchanged. See
-[SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md) for exact square-axis
-transport,
-[SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md) for the exact-drift
-height identity and [FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md)
-for a bounded judgment of overall completion. Proof checks do not establish
+`BUILD_1518_dependency_aware.log` and `verification/run-1518.log`. Build plus
+audit took 2,271 seconds. The `smx08tmg1` integration adds two source files,
+one audit and ten permitted-axiom groups beyond the completed 1,516-source
+checkpoint. Serial auditing used the verified local compilation cache; this
+was not a from-empty rebuild. Input hashes were unchanged. See
+[SMX08TMG1_INTEGRATION.md](SMX08TMG1_INTEGRATION.md) for the conditional
+stopped-walk-radius height transfer and
+[SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md) for the independently
+verified shortage in a proposed winding shortcut. Proof checks do not establish
 source fidelity of retained statistical premises.
 
 Latest proof/scope records:
+
+- `SMX08TMG1_INTEGRATION.md`: the actual stopped-walk-radius conversion and four
+  conditional both-axis `hMinusEnergy`/`reversibleEnergy` clients, with the
+  original balanced-plane/DCHLRR/mass-window premises intact. The independently
+  reproduced counterexample rules out a constant-one metric shortcut. This is
+  not a construction of the height law or physical small-mass response.
+- `SMX0991ZQ_WINDING_AUDIT.md`: a balanced nonmaximal-complement witness at
+  every larger even torus, preventing reuse of the sharp two-torus striped
+  exhaustion; exact cardinal identities and an independent source/finite-count
+  scope audit. Neither requested probability-one limit nor a nonzero-density/
+  mixing premise is established, and finite counts are not extrapolated.
 
 - `SMX06OR8N_INTEGRATION.md`: exact square-axis environment, normalized-height
   and unsigned physical-drift transport; an actual measure-preserving $L^2$

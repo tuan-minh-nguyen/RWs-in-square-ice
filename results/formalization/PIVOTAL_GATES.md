@@ -265,6 +265,25 @@ response, changing-cell statistics, the intended common realization and the
 process/QIP gates therefore remain open; see
 [SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md).
 
+## Conditional radius transfer and the winding gap
+
+The completed 1,518-source / 950-audit registry adds the exact conversion of
+the same-law lattice-Manhattan logarithmic height estimate to the stopped-walk
+radius for supplied `E`, `hp`, and `PositiveLogTorusDCHLRRInput`. It feeds the
+already established balanced axis transport to obtain conditional two-axis
+reversible-energy windows, but it does not prove the physical response
+hypothesis in `FullPlaneTauberianAssembly.lean`.
+
+`smx0991zq` independently rules out extending the two-torus striped exhaustion
+to any larger even torus: an actual balanced complementary configuration with
+nonmaximal vertical winding exists at every such size. The probability/carrier
+identities `j_k=q_k*p_k`, `q_k=B_k/A_k`, `j_k=J_k/A_k`, `p_k=J_k/B_k` show that
+the existing inequalities alone do not close the high-probability gate. DKKLM's
+local finite-edge/cylinder limits cannot be substituted for a uniform changing
+noncontractible-winding ratio. The positive-density/mixing alternative remains
+open too. Read [SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md) and do
+not count a finite count trend or a scoped obstruction as an asymptotic proof.
+
 ## Next four owned directions
 
 1. **Physical realization and field transport:** Gate 1, a shared coherent

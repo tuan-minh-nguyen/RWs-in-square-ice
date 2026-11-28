@@ -1657,3 +1657,5 @@ import SquareIce.Analysis.AxisInterchangeClient
 import SquareIce.Analysis.ReversibleTransposeSourceClient
 import SquareIce.Analysis.StationaryModelUnitaryTransport
 import SquareIce.Analysis.BalancedPlaneReversibleTranspose
+
+import SquareIce.TorusLimit.StoppedWalkHeightVarianceClient

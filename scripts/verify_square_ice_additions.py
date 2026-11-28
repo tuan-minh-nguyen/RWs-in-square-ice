@@ -1013,6 +1013,7 @@ AUDITS = [
     "ReversibleTransposeSourceAudit.lean",
     "UnitaryTransportAudit.lean",
     "BalancedPlaneReversibleTransposeAudit.lean",
+    "StoppedWalkHeightVarianceAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

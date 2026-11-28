@@ -15,16 +15,16 @@ a theorem retains `A → MissingInput → B` as one of its assumptions.
 
 ## Verified checkpoint
 
-The canonical **1,516-source / 949-audit** run completed. It reported
-**24,907 nonempty permitted-axiom groups** and **364 axiom-free reports**,
+The canonical **1,518-source / 950-audit** run completed. It reported
+**24,917 nonempty permitted-axiom groups** and **364 axiom-free reports**,
 using only `propext`, `Classical.choice` and `Quot.sound`. No Lean error or
 warning was reported. The frozen input digest is
-`f7469f0c687e001c01737c460eb7a8db7c5f196dce52a826bd8cc49e4f3f420a`.
-The build and registry took 2,213 seconds, cache-assisted and not from empty.
+`c8455c5986ef5689fd2d505a82d54f268037e5bf486ed43c1e60d585254769ea`.
+The build and registry took 2,271 seconds, cache-assisted and not from empty.
 Inputs are byte-identical before and after the run. Exact records are
-`BUILD_1516_dependency_aware.log`, `verification/run-1516.log`,
-`verification/final-1516-gate.json`, and
-`verification/source-1516-scan.txt`.
+`BUILD_1518_dependency_aware.log`, `verification/run-1518.log`,
+`verification/final-1518-gate.json`, and
+`verification/source-1518-scan.txt`.
 
 These figures verify source coherence, kernel elaboration and absence of
 custom logical assumptions. They do **not** measure mathematical completion.
@@ -59,6 +59,20 @@ retain the full-plane height bounds, `0 < lambda ≤ 1/2` and
 work to one component after its statistics are supplied; they discharge neither
 those statistics nor the changing-cell/direct-skew estimates. The headline
 20–30% planning range is not recomputed mechanically from this addition.
+
+## Later radius and winding evidence
+
+`smx08tmg1` converted the already conditional same-law torus/DCHLRR estimate
+to the actual stopped-walk radius with one existing source constant `K>0`
+and slack witnesses `K⁻¹, 2K`, keeping both constants outside the lattice
+and mass quantifiers. Its four component corollaries consume the proved
+balanced transpose layer. `smx0991zq` then showed that a proposed striped-sector
+shortcut omits genuine nonmaximal configurations at every larger torus. It
+documented the missing uniform global-winding statistics; the finite exact
+counts and weak-limit source review provide no asymptotic bound.
+
+As before, these verified components and rejected shortcuts do not justify
+mechanically increasing the rough planning percentage.
 
 ## What the new boards actually completed
 
@@ -119,5 +133,8 @@ while attempting to keep the hardest open dependencies visible.
 
 See [PIVOTAL_GATES.md](PIVOTAL_GATES.md) for the actual completion contracts,
 [DEPENDENCIES.md](DEPENDENCIES.md) for retained inputs, and
-[SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md) plus
-[SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md) for these verified updates.
+[SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md),
+[SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md),
+[SMX08TMG1_INTEGRATION.md](SMX08TMG1_INTEGRATION.md), and
+[SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md) for the verified updates
+and surviving open gaps.
