@@ -258,8 +258,9 @@ It uses fixed-colour fibre bounds for actual mapped uniform sources, corrected
 sector entropy densities, maximal-colouring recovery and the supplied
 stationary maximal-entropy uniqueness input. From `commonLimitCertificate H U`,
 `balancedPlaneLimit` constructs an `E1.BalancedPlaneLimit` using the balanced tendency and
-raw-torus transposition. The final application is staged for the next
-canonical gate; old rejected probability-one winding shortcuts and the
+raw-torus transposition. The final application is integrated in the completed
+1,550-source / 961-audit gate;
+old rejected probability-one winding shortcuts and the
 uncompiled singular `LocalFiber` helper are not part of it. Under
 `PositiveLogTorusDCHLRRInput`, the same model has the per-axis reversible
 `hMinusEnergy` logarithmic bounds with the original $K^{-1}$ lower and $2K$
@@ -277,9 +278,11 @@ covariation, normalized-bracket limit, Whitt/FCLT step or QIP. Separately, the
 compact-window theorem still assumes the actual pointwise bracket convergence,
 zero initialization and monotonicity.
 
-For this checkpoint, see `HANDOFF_NEXT_PIVOTAL.md` and
-`verification/final-1542-gate.json`; the later canonical common-limit gate
-must be completed before those eight application modules are called integrated.
+For the completed 1,550-source / 961-audit checkpoint, see
+[SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md),
+[HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md) and
+`verification/final-1550-gate.json`. The remaining geometry, changing-cell,
+physical-response and correct-process contracts below are still open.
 
 ## Verified symmetry record: `smx06or8n`
 

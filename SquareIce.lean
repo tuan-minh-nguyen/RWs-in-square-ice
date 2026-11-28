@@ -1669,3 +1669,4 @@ import SquareIce.TorusLimit.Entropy.TorusEntropy
 import SquareIce.TorusLimit.Entropy.LocalFibers
 import SquareIce.TorusLimit.CommonLimit.RawColoringRecovery
 import SquareIce.TorusLimit.CommonTorusLimitReversible
+import SquareIce.TorusLimit.Bridge.CommonLimitReversibleClient

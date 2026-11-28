@@ -1021,6 +1021,10 @@ AUDITS = [
     "CommonTorusLimitReversibleAudit.lean",
     "RawPreStoppingHermitianCompensatorAudit.lean",
     "CommonLimitEntropyAudit.lean",
+    "ConditionalFiberAudit.lean",
+    "ConditionedEquivarianceAudit.lean",
+    "EntropyRigidityAudit.lean",
+    "CommonLimitApplicationAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

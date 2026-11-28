@@ -23,21 +23,18 @@ and common-carrier requirements.
 
 ## Verified starting point and source of truth
 
-At the 1,542-source checkpoint `main` is
-`da54ff63f0dfd750975ffd224c82af64112559c4` plus the selected local
-integration described here. The completed global gate checked **1,542 local
-Lean sources / 957 audits**, with **25,278 nonempty permitted-axiom groups**
-and **371 axiom-free reports**, in **2,422 seconds** (cache-assisted). The
-frozen input digest before and after was
-`53e9613c1f417b5c7de39aa1116587275a1eba97ce32a037d23aafa9c13c3f87`.
-The records are `verification/final-1542-gate.json`, `verification/run-1542.log`
-and `verification/source-1542-scan.txt` under `results/formalization/`.
-It contains the reflected-box counting, finite-entropy, reversible-skeleton
-and raw-pre-stopping covariance constructions. The final common-limit client
-was accepted in `.ultramath/smx0emypp/m4/` and staged in
-`.scratch/common-delivery/`; check the current canonical tree and later
-registry before treating its integration as complete. Remote updates must be
-fetched and merged normally.
+The published 1,542-source predecessor is
+`b30af84b067c4dd1b05b228824148fc8aba3922d`, based on
+`da54ff63f0dfd750975ffd224c82af64112559c4`. The completed final common-limit
+gate checked **1,550 local Lean sources / 961 audits**, with **25,346
+nonempty permitted-axiom groups** and **371 axiom-free reports**, in
+**2,194 seconds** (cache-assisted). The frozen input digest before and after
+was `b827d6eb19ad8bf82910e78dff2c78e211dbf8fb60667063d48cb09f1ff9f7f3`.
+The records are `verification/final-1550-gate.json`, `verification/run-1550.log`
+and `verification/source-1550-scan.txt` under `results/formalization/`.
+The bounded theorem and its three sourced premises are documented in
+[SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md). Check the actual current
+HEAD and fetch/merge remote updates normally before the next integration.
 
 Read first:
 
@@ -84,14 +81,11 @@ the physical-scale result.
 ### Accepted work, its canonical state and bounded review
 
 The earlier entropy/common-limit campaign has concluded. Its accepted primary
-application is `.ultramath/smx0emypp/m4/`, prepared for canonical deployment
-in `.scratch/common-delivery/`. It contains eight library modules and four
-registered-audit modules, with the rigidity client used by the audit layer.
-The 1,542-source checkpoint contains the finite-entropy predecessors and
-`CommonTorusLimitReversible`, but **not** those final eight application
-modules; the next canonical registry must check them in-place. Do not discard
-the original private-source helpers that solve the same job unless their exact
-replacements have compiled at the canonical paths.
+application is `.ultramath/smx0emypp/m4/`; its eight library modules and four
+audits are now integrated in the completed 1,550-source / 961-audit canonical
+registry. One formerly mid-file duplicate import was removed during integration
+without changing a declaration. The complete registry was rerun afterward.
+See [SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md) for the exact scope.
 
 Four independent accepted reviews checked the conditional-fibre construction,
 the three-colouring recovery alternative, client and source-premise fidelity,

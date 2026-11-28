@@ -1,0 +1,22 @@
+import SquareIce
+import SquareIce.TorusLimit.ConditionalFiber
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.TorusLimit.ConditionalFiber.card_subtype_val_fiber_le
+#check @SquareIce.TorusLimit.ConditionalFiber.map_prod_uniform_of_eq_map
+#check @SquareIce.TorusLimit.ConditionalFiber.measureReal_map_uniform_prod_apply_singleton
+#check @SquareIce.TorusLimit.ConditionalFiber.measureReal_map_uniform_prod_le_of_card_fiber_le
+#check @SquareIce.TorusLimit.ConditionalFiber.measureMass_le_of_uniform_prod_map
+#check @SquareIce.TorusLimit.ConditionalFiber.log_card_sub_log_le_probabilityEntropy_of_uniform_prod_map
+#check @SquareIce.TorusLimit.ConditionalFiber.log_card_sub_two_mul_log_two_le_probabilityEntropy_of_uniform_prod_map
+
+#print axioms SquareIce.TorusLimit.ConditionalFiber.card_subtype_val_fiber_le
+#print axioms SquareIce.TorusLimit.ConditionalFiber.map_prod_uniform_of_eq_map
+#print axioms SquareIce.TorusLimit.ConditionalFiber.measureReal_map_uniform_prod_apply_singleton
+#print axioms SquareIce.TorusLimit.ConditionalFiber.measureReal_map_uniform_prod_le_of_card_fiber_le
+#print axioms SquareIce.TorusLimit.ConditionalFiber.measureMass_le_of_uniform_prod_map
+#print axioms SquareIce.TorusLimit.ConditionalFiber.log_card_sub_log_le_probabilityEntropy_of_uniform_prod_map
+#print axioms SquareIce.TorusLimit.ConditionalFiber.log_card_sub_two_mul_log_two_le_probabilityEntropy_of_uniform_prod_map

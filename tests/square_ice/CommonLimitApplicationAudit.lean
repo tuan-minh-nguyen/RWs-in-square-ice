@@ -1,0 +1,95 @@
+import SquareIce
+import SquareIce.TorusLimit.Bridge.CommonLimitReversibleClient
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.rawShiftedBox
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.measurable_rawShiftedBox
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.boxLaw_shifted_torus_eq_uniform_prod_map
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.card_rawShiftedBox_fixed_fiber_le
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.measureMass_shifted_torus_box_le
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.log_card_torus_sub_two_mul_le_probabilityEntropy
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.evenBoxIndex_add_one
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.iceEntropyLower
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.balancedEntropyLower
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.zeroWindingEntropyLower
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_sub_two_mul_log_two_div_sq
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_iceEntropyLower_div
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_balancedEntropyLower_div
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_zeroWindingEntropyLower_div
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.iceEntropyLower_le_probabilityEntropy
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.measurePreserving_translate_torusProbability
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.measurePreserving_translate_balancedProbability
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.measurePreserving_translate_zeroWindingProbability
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.isMaxEntropyColoringLaw_shifted_rectangularLimit
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.native_tendsto_of_entropy
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.balanced_native_tendsto
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.zeroWinding_native_tendsto
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate_of_finite_bounds
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate_of_finite_bounds_law
+#check @SquareIce.TorusLimit.CommonLimitConstruction.sectorShiftedBoxMap
+#check @SquareIce.TorusLimit.CommonLimitConstruction.sectorShiftedBoxMap_eq_boxRestriction
+#check @SquareIce.TorusLimit.CommonLimitConstruction.card_sectorShiftedBoxMap_fiber_le
+#check @SquareIce.TorusLimit.CommonLimitConstruction.boxLaw_shifted_eq_map_uniform_of_source
+#check @SquareIce.TorusLimit.CommonLimitConstruction.boxLaw_shifted_balancedProbability
+#check @SquareIce.TorusLimit.CommonLimitConstruction.boxLaw_shifted_zeroWindingProbability
+#check @SquareIce.TorusLimit.CommonLimitConstruction.measureMass_boxLaw_shifted_balancedProbability_le
+#check @SquareIce.TorusLimit.CommonLimitConstruction.measureMass_boxLaw_shifted_zeroWindingProbability_le
+#check @SquareIce.TorusLimit.CommonLimitConstruction.log_card_sub_boundary_le_balancedBoxEntropy
+#check @SquareIce.TorusLimit.CommonLimitConstruction.log_card_sub_boundary_le_zeroWindingBoxEntropy
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.balancedEntropyLower_le_probabilityEntropy
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.zeroWindingEntropyLower_le_probabilityEntropy
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate_law
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.balancedProbability_tendsto
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.zeroWindingProbability_tendsto
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.commonProbabilityLimit
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.log_heightVariance_on_stoppedWalkRadius
+#check @SquareIce.TorusLimit.CommonLimit.Bridge.components_hMinusEnergy_log_growth
+
+-- Individual axiom reports for every new declaration.
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.rawShiftedBox
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.measurable_rawShiftedBox
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.boxLaw_shifted_torus_eq_uniform_prod_map
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.card_rawShiftedBox_fixed_fiber_le
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.measureMass_shifted_torus_box_le
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.log_card_torus_sub_two_mul_le_probabilityEntropy
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.evenBoxIndex_add_one
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.iceEntropyLower
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.balancedEntropyLower
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.zeroWindingEntropyLower
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_sub_two_mul_log_two_div_sq
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_iceEntropyLower_div
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_balancedEntropyLower_div
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.tendsto_zeroWindingEntropyLower_div
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.iceEntropyLower_le_probabilityEntropy
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.measurePreserving_translate_torusProbability
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.measurePreserving_translate_balancedProbability
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.measurePreserving_translate_zeroWindingProbability
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.isMaxEntropyColoringLaw_shifted_rectangularLimit
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.native_tendsto_of_entropy
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.balanced_native_tendsto
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.zeroWinding_native_tendsto
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate_of_finite_bounds
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate_of_finite_bounds_law
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.sectorShiftedBoxMap
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.sectorShiftedBoxMap_eq_boxRestriction
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.card_sectorShiftedBoxMap_fiber_le
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.boxLaw_shifted_eq_map_uniform_of_source
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.boxLaw_shifted_balancedProbability
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.boxLaw_shifted_zeroWindingProbability
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.measureMass_boxLaw_shifted_balancedProbability_le
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.measureMass_boxLaw_shifted_zeroWindingProbability_le
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.log_card_sub_boundary_le_balancedBoxEntropy
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.log_card_sub_boundary_le_zeroWindingBoxEntropy
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.balancedEntropyLower_le_probabilityEntropy
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.zeroWindingEntropyLower_le_probabilityEntropy
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.commonLimitCertificate_law
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.balancedProbability_tendsto
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.zeroWindingProbability_tendsto
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.commonProbabilityLimit
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.log_heightVariance_on_stoppedWalkRadius
+#print axioms SquareIce.TorusLimit.CommonLimit.Bridge.components_hMinusEnergy_log_growth

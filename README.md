@@ -57,25 +57,28 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,542 local Lean modules and 957 registered audits**;
+- **1,550 local Lean modules and 961 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited
-  declarations, including **25,278 permitted axiom groups** and **371
+  declarations, including **25,346 permitted axiom groups** and **371
   axiom-free reports**.
 
-The root build is `BUILD_1542_dependency_aware.log`, and the complete audit log
-is `verification/run-1542.log`, both under `results/formalization/`. These are
-cache-assisted full checks, taking 2,422 seconds, not from-empty rebuilds.
+The root build is `BUILD_1550_dependency_aware.log`, and the complete audit log
+is `verification/run-1550.log`, both under `results/formalization/`. These are
+cache-assisted full checks, taking 2,194 seconds, not from-empty rebuilds.
 Passing them does not prove the intended plane model or any theorem retained
 as a hypothesis. The exact source digest and machine counts are recorded in
-[`verification/final-1542-gate.json`](results/formalization/verification/final-1542-gate.json).
+[`verification/final-1550-gate.json`](results/formalization/verification/final-1550-gate.json).
 
-The latest verified additions provide finite-box entropy and
-maximal-colouring infrastructure, a conditional common-limit reversible
-certificate, raw pre-stopping covariance, reflected-height counting and
-monotone compact-window bracket transport. They do not prove the physical
-response, changing-cell statistics, actual corrected-process convergence or
-QIP. The entropy proof programme and its three sourced mathematical inputs
-are stated in [`HANDOFF_NEXT_PIVOTAL.md`](results/formalization/HANDOFF_NEXT_PIVOTAL.md).
+The latest verified additions identify the raw, balanced and both-zero-winding
+positive-even-square torus limits on one actual environment law, using finite
+sector entropy and maximal-colouring recovery. On that law, reversible
+radius/log-energy bounds are derived under their sourced inputs. These remain
+exactly three explicit premises: arbitrary-rectangle convergence,
+maximal-colouring entropy uniqueness and positive-log DCHLRR. The proof and
+scope record is [`SMX0EMYPP_INTEGRATION.md`](results/formalization/SMX0EMYPP_INTEGRATION.md).
+Physical response, changing-cell statistics, actual corrected-process
+convergence and QIP remain open. The next proof programme is stated in
+[`HANDOFF_NEXT_PIVOTAL.md`](results/formalization/HANDOFF_NEXT_PIVOTAL.md).
 The mathematical proof blueprint is
 [`PROOF_BLUEPRINT.md`](results/formalization/PROOF_BLUEPRINT.md); it separates
 cited quantities, native proof arguments and unproved inputs in detail.
@@ -117,9 +120,9 @@ The detailed, checked work order is
 [`REMAINING_OBLIGATIONS.md`](results/formalization/REMAINING_OBLIGATIONS.md).
 The largest gaps are:
 
-1. the intended full-sequence E1 model, a full both-zero-winding bridge for
-   DCHLRR, and simultaneous corrected coherent-sign, radius/circuit and
-   changing-field laws on that model;
+1. the sourced rectangular-limit, maximal-entropy-uniqueness and positive-log
+   DCHLRR inputs themselves, and simultaneous corrected coherent-sign,
+   radius/circuit and changing-field laws on the conditional common-limit model;
 2. a genuine AE/local mean-cell carrier and full changing-cell
    `celshort/celwide/celall/celiso` statistics;
 3. the covariance/dual-residual dictionary that lets the phase N2/N4

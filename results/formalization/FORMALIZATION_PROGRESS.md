@@ -15,16 +15,18 @@ a theorem retains `A → MissingInput → B` as one of its assumptions.
 
 ## Verified checkpoint
 
-The canonical **1,542-source / 957-audit** run completed. It reported
-**25,278 nonempty permitted-axiom groups** and **371 axiom-free reports**,
+The canonical **1,550-source / 961-audit** run completed. It reported
+**25,346 nonempty permitted-axiom groups** and **371 axiom-free reports**,
 using only `propext`, `Classical.choice` and `Quot.sound`. No Lean error or
 warning was reported. The frozen input digest is
-`53e9613c1f417b5c7de39aa1116587275a1eba97ce32a037d23aafa9c13c3f87`.
-The build and registry took 2,422 seconds, cache-assisted and not from empty.
+`b827d6eb19ad8bf82910e78dff2c78e211dbf8fb60667063d48cb09f1ff9f7f3`.
+The build and registry took 2,194 seconds, cache-assisted and not from empty.
 Inputs are byte-identical before and after the run. Exact records are
-`BUILD_1542_dependency_aware.log`, `verification/run-1542.log`,
-`verification/final-1542-gate.json`, and
-`verification/source-1542-scan.txt`.
+`BUILD_1550_dependency_aware.log`, `verification/run-1550.log`,
+`verification/final-1550-gate.json`, and
+`verification/source-1550-scan.txt`.
+The bounded result and its three sourced premises are documented in
+[SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md).
 
 These figures verify source coherence, kernel elaboration and absence of
 custom logical assumptions. They do **not** measure mathematical completion.

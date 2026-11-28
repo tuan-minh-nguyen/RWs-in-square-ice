@@ -9,23 +9,33 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,542 local sources** and **957
-registered audits**, reporting **25,278 nonempty permitted-axiom groups** and
+The latest completed global gate checked **1,550 local sources** and **961
+registered audits**, reporting **25,346 nonempty permitted-axiom groups** and
 **371 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in audited declarations. Logs are
-`BUILD_1542_dependency_aware.log` and `verification/run-1542.log`. Build plus
-audit took 2,422 seconds. This adds finite-box entropy, maximal-colouring
-infrastructure, a conditional reversible certificate and raw pre-stopping
-covariance to the reflected-height and compact-window results. Serial auditing
-used the verified local compilation cache; this was not a from-empty rebuild.
-Input hashes were unchanged. See [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md)
-for the accepted common-limit application and the remaining work order, and
+`BUILD_1550_dependency_aware.log` and `verification/run-1550.log`. Build plus
+audit took 2,194 seconds. This verifies the conditional common torus-limit
+identification and its same-model reversible radius/energy application in
+addition to the preceding entropy, covariance and counting infrastructure.
+Serial auditing used the verified local compilation cache; this was not a
+from-empty rebuild. Input hashes were unchanged. The three retained sourced
+premises and the full scope boundary are in
+[SMX0EMYPP_INTEGRATION.md](SMX0EMYPP_INTEGRATION.md). See
+[HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md) for the remaining work,
+and
 [SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md) for the abandoned
 striped-winding shortcut. Proof checks do not establish source fidelity of
 retained statistical premises.
 
 Latest proof/scope records:
 
+- `SMX0EMYPP_INTEGRATION.md`: actual finite-sector uniform-source identities,
+  per-atom and Shannon-entropy bounds, maximal-colouring recovery, the common
+  environment law and its balanced/both-zero-winding full convergence, one
+  balanced-plane model, and the DCHLRR-to-radius and both-axis `hMinusEnergy`
+  reduction. `RectangularTorusLimitInput`, maximal-entropy uniqueness and
+  positive-log DCHLRR remain the three explicit sourced inputs. This closes no
+  coherent-component, changing-cell, physical-response, process or QIP gate.
 - `SMX0ARC3O_PHASE1_INTEGRATION.md`: compact-window convergence in probability
   for monotone diagonal bracket paths via a deterministic-limit/closed-set
   argument and exact grid error. It requires the actual pointwise bracket
