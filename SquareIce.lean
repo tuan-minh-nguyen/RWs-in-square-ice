@@ -1652,3 +1652,8 @@ import SquareIce.Analysis.ReversibleGeometricBridgeClient
 import SquareIce.Analysis.ReversibleWalkRepresentationClient
 import SquareIce.Analysis.DualSkewDirectObstructionClient
 import SquareIce.Analysis.ReversibleStoppedTransportClient
+
+import SquareIce.Analysis.AxisInterchangeClient
+import SquareIce.Analysis.ReversibleTransposeSourceClient
+import SquareIce.Analysis.StationaryModelUnitaryTransport
+import SquareIce.Analysis.BalancedPlaneReversibleTranspose

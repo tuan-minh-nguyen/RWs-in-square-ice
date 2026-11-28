@@ -1,0 +1,794 @@
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.drift_transposeEnvironment : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (ω : SquareIce.Environment),
+  @Eq.{1} Complex (SquareIce.InfiniteVolume.StationaryModel.drift i (SquareIce.TorusLimit.transposeEnvironment ω))
+    (SquareIce.InfiniteVolume.StationaryModel.drift (SquareIce.TorusLimit.axisSwap i) ω)
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.drift_transposeEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.translate_transposeEnvironment : ∀
+  (z : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  @Eq.{1} SquareIce.Environment (SquareIce.translate z (SquareIce.TorusLimit.transposeEnvironment ω))
+    (SquareIce.TorusLimit.transposeEnvironment (SquareIce.translate (SquareIce.TorusLimit.swapPoint z) ω))
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.translate_transposeEnvironment' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.inner_phi_translate_transpose : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (i : SquareIce.InfiniteVolume.Axis)
+  (z : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Complex
+    (@Inner.inner.{0, 0} Complex (↥E.model.H)
+      (@MeasureTheory.L2.instInnerSubtypeAEEqFunMemAddSubgroupLpOfNatENNReal.{0, 0, 0} SquareIce.Environment Complex
+        Complex Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π
+        Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+      (E.model.phi i)
+      (@DFunLike.coe.{1, 1, 1}
+        (@ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+          (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) (↥E.model.H)
+          (@UniformSpace.toTopologicalSpace.{0} (↥E.model.H)
+            (@PseudoMetricSpace.toUniformSpace.{0} (↥E.model.H)
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥E.model.H)
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥E.model.H)
+                  (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+          (@AddCommGroup.toAddCommMonoid.{0} (↥E.model.H)
+            (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+              E.model.π Complex.instNormedAddCommGroup))
+          (↥E.model.H)
+          (@UniformSpace.toTopologicalSpace.{0} (↥E.model.H)
+            (@PseudoMetricSpace.toUniformSpace.{0} (↥E.model.H)
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥E.model.H)
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥E.model.H)
+                  (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+          (@AddCommGroup.toAddCommMonoid.{0} (↥E.model.H)
+            (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+              E.model.π Complex.instNormedAddCommGroup))
+          (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+            E.model.π Complex.instNormedAddCommGroup
+            (@CStarAlgebra.toNormedRing.{0} Complex
+              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+            (@Semiring.toModule.{0} Complex
+              (@Ring.toSemiring.{0} Complex
+                (@NormedRing.toRing.{0} Complex
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+            ⋯)
+          (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+            E.model.π Complex.instNormedAddCommGroup
+            (@CStarAlgebra.toNormedRing.{0} Complex
+              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+            (@Semiring.toModule.{0} Complex
+              (@Ring.toSemiring.{0} Complex
+                (@NormedRing.toRing.{0} Complex
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+            ⋯))
+        (↥E.model.H) (fun x => ↥E.model.H)
+        (@ContinuousLinearMap.funLike.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+          (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) (↥E.model.H)
+          (@UniformSpace.toTopologicalSpace.{0} (↥E.model.H)
+            (@PseudoMetricSpace.toUniformSpace.{0} (↥E.model.H)
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥E.model.H)
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥E.model.H)
+                  (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+          (@AddCommGroup.toAddCommMonoid.{0} (↥E.model.H)
+            (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+              E.model.π Complex.instNormedAddCommGroup))
+          (↥E.model.H)
+          (@UniformSpace.toTopologicalSpace.{0} (↥E.model.H)
+            (@PseudoMetricSpace.toUniformSpace.{0} (↥E.model.H)
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥E.model.H)
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥E.model.H)
+                  (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+          (@AddCommGroup.toAddCommMonoid.{0} (↥E.model.H)
+            (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+              E.model.π Complex.instNormedAddCommGroup))
+          (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+            E.model.π Complex.instNormedAddCommGroup
+            (@CStarAlgebra.toNormedRing.{0} Complex
+              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+            (@Semiring.toModule.{0} Complex
+              (@Ring.toSemiring.{0} Complex
+                (@NormedRing.toRing.{0} Complex
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+            ⋯)
+          (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+            E.model.π Complex.instNormedAddCommGroup
+            (@CStarAlgebra.toNormedRing.{0} Complex
+              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+            (@Semiring.toModule.{0} Complex
+              (@Ring.toSemiring.{0} Complex
+                (@NormedRing.toRing.{0} Complex
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+            ⋯))
+        (E.model.translateL z) (E.model.phi i)))
+    (@Inner.inner.{0, 0} Complex (↥E.model.H)
+      (@MeasureTheory.L2.instInnerSubtypeAEEqFunMemAddSubgroupLpOfNatENNReal.{0, 0, 0} SquareIce.Environment Complex
+        Complex Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π
+        Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+      (E.model.phi (SquareIce.TorusLimit.axisSwap i))
+      (@DFunLike.coe.{1, 1, 1}
+        (@ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+          (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) (↥E.model.H)
+          (@UniformSpace.toTopologicalSpace.{0} (↥E.model.H)
+            (@PseudoMetricSpace.toUniformSpace.{0} (↥E.model.H)
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥E.model.H)
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥E.model.H)
+                  (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+          (@AddCommGroup.toAddCommMonoid.{0} (↥E.model.H)
+            (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+              E.model.π Complex.instNormedAddCommGroup))
+          (↥E.model.H)
+          (@UniformSpace.toTopologicalSpace.{0} (↥E.model.H)
+            (@PseudoMetricSpace.toUniformSpace.{0} (↥E.model.H)
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥E.model.H)
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥E.model.H)
+                  (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+          (@AddCommGroup.toAddCommMonoid.{0} (↥E.model.H)
+            (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+              E.model.π Complex.instNormedAddCommGroup))
+          (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+            E.model.π Complex.instNormedAddCommGroup
+            (@CStarAlgebra.toNormedRing.{0} Complex
+              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+            (@Semiring.toModule.{0} Complex
+              (@Ring.toSemiring.{0} Complex
+                (@NormedRing.toRing.{0} Complex
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+            ⋯)
+          (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+            E.model.π Complex.instNormedAddCommGroup
+            (@CStarAlgebra.toNormedRing.{0} Complex
+              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+            (@Semiring.toModule.{0} Complex
+              (@Ring.toSemiring.{0} Complex
+                (@NormedRing.toRing.{0} Complex
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+            ⋯))
+        (↥E.model.H) (fun x => ↥E.model.H)
+        (@ContinuousLinearMap.funLike.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+          (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) (↥E.model.H)
+          (@UniformSpace.toTopologicalSpace.{0} (↥E.model.H)
+            (@PseudoMetricSpace.toUniformSpace.{0} (↥E.model.H)
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥E.model.H)
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥E.model.H)
+                  (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+          (@AddCommGroup.toAddCommMonoid.{0} (↥E.model.H)
+            (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+              E.model.π Complex.instNormedAddCommGroup))
+          (↥E.model.H)
+          (@UniformSpace.toTopologicalSpace.{0} (↥E.model.H)
+            (@PseudoMetricSpace.toUniformSpace.{0} (↥E.model.H)
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} (↥E.model.H)
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (↥E.model.H)
+                  (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                    E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)))))
+          (@AddCommGroup.toAddCommMonoid.{0} (↥E.model.H)
+            (@MeasureTheory.Lp.instAddCommGroup.{0, 0} SquareIce.Environment Complex
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+              E.model.π Complex.instNormedAddCommGroup))
+          (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+            E.model.π Complex.instNormedAddCommGroup
+            (@CStarAlgebra.toNormedRing.{0} Complex
+              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+            (@Semiring.toModule.{0} Complex
+              (@Ring.toSemiring.{0} Complex
+                (@NormedRing.toRing.{0} Complex
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+            ⋯)
+          (@MeasureTheory.Lp.instModule.{0, 0, 0} SquareIce.Environment Complex Complex
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+            E.model.π Complex.instNormedAddCommGroup
+            (@CStarAlgebra.toNormedRing.{0} Complex
+              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+            (@Semiring.toModule.{0} Complex
+              (@Ring.toSemiring.{0} Complex
+                (@NormedRing.toRing.{0} Complex
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+            ⋯))
+        (E.model.translateL (SquareIce.TorusLimit.swapPoint z)) (E.model.phi (SquareIce.TorusLimit.axisSwap i))))
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.inner_phi_translate_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.massiveWalkKernel_swapPoint : ∀ (μ : Real)
+  (z : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Real (SquareIce.MassiveHeat.massiveWalkKernel μ (SquareIce.TorusLimit.swapPoint z))
+    (SquareIce.MassiveHeat.massiveWalkKernel μ z)
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.massiveWalkKernel_swapPoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.realCovarianceTerm_transpose : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (μ : Real) (i : SquareIce.InfiniteVolume.Axis)
+  (z : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Real (SquareIce.Analysis.ReversibleHeightIdentity.realCovarianceTerm E.model μ (E.model.phi i) z)
+    (SquareIce.Analysis.ReversibleHeightIdentity.realCovarianceTerm E.model μ
+      (E.model.phi (SquareIce.TorusLimit.axisSwap i)) (SquareIce.TorusLimit.swapPoint z))
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.realCovarianceTerm_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_reversibleEnergy_transpose : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (i : SquareIce.InfiniteVolume.Axis) {lambda : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) lambda →
+    @Eq.{1} Real (SquareIce.Analysis.ReversibleHeightIdentity.reversibleEnergy E.model i lambda)
+      (SquareIce.Analysis.ReversibleHeightIdentity.reversibleEnergy E.model (SquareIce.TorusLimit.axisSwap i) lambda)
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_reversibleEnergy_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_reversibleEnergy_zero_eq_one : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) {lambda : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) lambda →
+    @Eq.{1} Real
+      (SquareIce.Analysis.ReversibleHeightIdentity.reversibleEnergy E.model
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+        lambda)
+      (SquareIce.Analysis.ReversibleHeightIdentity.reversibleEnergy E.model
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+        lambda)
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_reversibleEnergy_zero_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_dualEnergyAtMass_zero_eq_one : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) {lambda : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) lambda →
+    @Eq.{1} Real
+      (@SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{0} (↥E.model.H)
+        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+          E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+        (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex Complex.instRCLike
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π Complex.instNormedAddCommGroup
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+        ⋯ E.model.dissipativeSkewPair
+        (E.model.phi
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+        lambda)
+      (@SquareIce.Analysis.DissipativeSkewPair.dualEnergyAtMass.{0} (↥E.model.H)
+        (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+          E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+        (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex Complex.instRCLike
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π Complex.instNormedAddCommGroup
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+        ⋯ E.model.dissipativeSkewPair
+        (E.model.phi
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))
+        lambda)
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_dualEnergyAtMass_zero_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_hMinusEnergy_phi_zero_eq_one : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) {lambda : Real}
+  (hlambda :
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) lambda),
+  @Eq.{1} Real
+    (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥E.model.H)
+      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+        E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+      (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex Complex.instRCLike
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π Complex.instNormedAddCommGroup
+        (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+      ⋯ E.model.dissipativeSkewPair lambda hlambda
+      (E.model.phi
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))))
+    (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥E.model.H)
+      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+        E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+      (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex Complex.instRCLike
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π Complex.instNormedAddCommGroup
+        (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+      ⋯ E.model.dissipativeSkewPair lambda hlambda
+      (E.model.phi
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))))
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_hMinusEnergy_phi_zero_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.heightSecondFunction_transpose : ∀
+  (x y : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  @Eq.{1} Real (SquareIce.TorusLimit.heightSecondFunction x y (SquareIce.TorusLimit.transposeEnvironment ω))
+    (SquareIce.TorusLimit.heightSecondFunction (SquareIce.TorusLimit.swapPoint x) (SquareIce.TorusLimit.swapPoint y) ω)
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.heightSecondFunction_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_heightSecondMoment_transpose : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (x y : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Real (SquareIce.TorusLimit.heightSecondMoment E.model.π x y)
+    (SquareIce.TorusLimit.heightSecondMoment E.model.π (SquareIce.TorusLimit.swapPoint x)
+      (SquareIce.TorusLimit.swapPoint y))
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_heightSecondMoment_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_V_swapPoint : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (z : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Real (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model z)
+    (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model (SquareIce.TorusLimit.swapPoint z))
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_V_swapPoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.heightDifferenceFunction_transpose : ∀
+  (x y : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  @Eq.{1} Real (SquareIce.TorusLimit.heightDifferenceFunction x y (SquareIce.TorusLimit.transposeEnvironment ω))
+    (@Neg.neg.{0} Real Real.instNeg
+      (SquareIce.TorusLimit.heightDifferenceFunction (SquareIce.TorusLimit.swapPoint x)
+        (SquareIce.TorusLimit.swapPoint y) ω))
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.heightDifferenceFunction_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.heightDifferenceFunction_eq_zero_of_transpose_without_sign : ∀
+  (x y : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  @Eq.{1} Real (SquareIce.TorusLimit.heightDifferenceFunction x y (SquareIce.TorusLimit.transposeEnvironment ω))
+      (SquareIce.TorusLimit.heightDifferenceFunction (SquareIce.TorusLimit.swapPoint x)
+        (SquareIce.TorusLimit.swapPoint y) ω) →
+    @Eq.{1} Real
+      (SquareIce.TorusLimit.heightDifferenceFunction (SquareIce.TorusLimit.swapPoint x)
+        (SquareIce.TorusLimit.swapPoint y) ω)
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.heightDifferenceFunction_eq_zero_of_transpose_without_sign' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.heightDifferenceFunction_transpose_without_sign_ne_of_ne_zero : ∀
+  (x y : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  @Ne.{1} Real
+      (SquareIce.TorusLimit.heightDifferenceFunction (SquareIce.TorusLimit.swapPoint x)
+        (SquareIce.TorusLimit.swapPoint y) ω)
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+    @Ne.{1} Real (SquareIce.TorusLimit.heightDifferenceFunction x y (SquareIce.TorusLimit.transposeEnvironment ω))
+      (SquareIce.TorusLimit.heightDifferenceFunction (SquareIce.TorusLimit.swapPoint x)
+        (SquareIce.TorusLimit.swapPoint y) ω)
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.heightDifferenceFunction_transpose_without_sign_ne_of_ne_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_components_hMinusEnergy_log_bounds : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) {lambda c C : Real}
+  (hlambda :
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) lambda),
+  @LE.le.{0} Real Real.instLE lambda (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C →
+        (∀ (z : SquareIce.InfiniteVolume.Lattice),
+            @LE.le.{0} Real Real.instLE
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c
+                (Real.log
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (SquareIce.Analysis.ReversibleGeometricLog.stoppedWalkRadius z))))
+              (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model z)) →
+          (∀ (z : SquareIce.InfiniteVolume.Lattice),
+              @LE.le.{0} Real Real.instLE (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model z)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                  (Real.log
+                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      (SquareIce.Analysis.ReversibleGeometricLog.stoppedWalkRadius z))))) →
+            And
+              (And
+                (@LE.le.{0} Real Real.instLE
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) c
+                          (@OfNat.ofNat.{0} Real (nat_lit 18)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯)))
+                        (Real.log
+                          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                            (@Inv.inv.{0} Real Real.instInv lambda).sqrt)))
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                  (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥E.model.H)
+                    (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                      E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                    (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                      Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π
+                      Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                    ⋯ E.model.dissipativeSkewPair lambda hlambda
+                    (E.model.phi
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))))
+                (@LE.le.{0} Real Real.instLE
+                  (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥E.model.H)
+                    (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                      E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                    (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                      Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π
+                      Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                    ⋯ E.model.dissipativeSkewPair lambda hlambda
+                    (E.model.phi
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))))
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                      (Real.log
+                        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                              lambda).sqrt)))
+                    (@OfNat.ofNat.{0} Real (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))))
+              (And
+                (@LE.le.{0} Real Real.instLE
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) c
+                          (@OfNat.ofNat.{0} Real (nat_lit 18)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 18) Real.instNatCast ⋯)))
+                        (Real.log
+                          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                            (@Inv.inv.{0} Real Real.instInv lambda).sqrt)))
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                  (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥E.model.H)
+                    (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                      E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                    (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                      Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π
+                      Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                    ⋯ E.model.dissipativeSkewPair lambda hlambda
+                    (E.model.phi
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))))
+                (@LE.le.{0} Real Real.instLE
+                  (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥E.model.H)
+                    (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                      E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                    (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                      Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π
+                      Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                    ⋯ E.model.dissipativeSkewPair lambda hlambda
+                    (E.model.phi
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))))
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                      (Real.log
+                        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                              lambda).sqrt)))
+                    (@OfNat.ofNat.{0} Real (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))))
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_components_hMinusEnergy_log_bounds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_components_hMinusEnergy_log_growth : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) {lambda c C : Real}
+  (hlambda :
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) lambda),
+  @LE.le.{0} Real Real.instLE lambda
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))) →
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C →
+        @LE.le.{0} Real Real.instLE
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 72) (@instOfNatAtLeastTwo.{0} Real (nat_lit 72) Real.instNatCast ⋯)) c)
+            (Real.log (@Inv.inv.{0} Real Real.instInv lambda)) →
+          (∀ (z : SquareIce.InfiniteVolume.Lattice),
+              @LE.le.{0} Real Real.instLE
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c
+                  (Real.log
+                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      (SquareIce.Analysis.ReversibleGeometricLog.stoppedWalkRadius z))))
+                (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model z)) →
+            (∀ (z : SquareIce.InfiniteVolume.Lattice),
+                @LE.le.{0} Real Real.instLE (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model z)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                    (Real.log
+                      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                        (SquareIce.Analysis.ReversibleGeometricLog.stoppedWalkRadius z))))) →
+              And
+                (And
+                  (@LE.le.{0} Real Real.instLE
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) c
+                        (@OfNat.ofNat.{0} Real (nat_lit 144)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 144) Real.instNatCast ⋯)))
+                      (Real.log (@Inv.inv.{0} Real Real.instInv lambda)))
+                    (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥E.model.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                      (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                        Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π
+                        Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                      ⋯ E.model.dissipativeSkewPair lambda hlambda
+                      (E.model.phi
+                        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+                            (nat_lit 0))))))
+                  (@LE.le.{0} Real Real.instLE
+                    (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥E.model.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                      (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                        Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π
+                        Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                      ⋯ E.model.dissipativeSkewPair lambda hlambda
+                      (E.model.phi
+                        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+                            (nat_lit 0)))))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                      (Real.log (@Inv.inv.{0} Real Real.instInv lambda)))))
+                (And
+                  (@LE.le.{0} Real Real.instLE
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) c
+                        (@OfNat.ofNat.{0} Real (nat_lit 144)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 144) Real.instNatCast ⋯)))
+                      (Real.log (@Inv.inv.{0} Real Real.instInv lambda)))
+                    (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥E.model.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                      (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                        Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π
+                        Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                      ⋯ E.model.dissipativeSkewPair lambda hlambda
+                      (E.model.phi
+                        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+                            (nat_lit 1))))))
+                  (@LE.le.{0} Real Real.instLE
+                    (@SquareIce.Analysis.DissipativeSkewPair.hMinusEnergy.{0} (↥E.model.H)
+                      (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0} SquareIce.Environment Complex
+                        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            SquareIce.InfiniteVolume.StationaryModel.H._proof_1))
+                        E.model.π Complex.instNormedAddCommGroup fact_one_le_two_ennreal)
+                      (@MeasureTheory.L2.innerProductSpace.{0, 0, 0} SquareIce.Environment Complex Complex
+                        Complex.instRCLike SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment E.model.π
+                        Complex.instNormedAddCommGroup (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+                      ⋯ E.model.dissipativeSkewPair lambda hlambda
+                      (E.model.phi
+                        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+                            (nat_lit 1)))))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                      (Real.log (@Inv.inv.{0} Real Real.instInv lambda)))))
+'SquareIce.Analysis.BalancedPlaneReversibleTranspose.balancedPlane_components_hMinusEnergy_log_growth' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

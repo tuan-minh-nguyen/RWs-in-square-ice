@@ -1,0 +1,348 @@
+SquareIce.Analysis.ReversibleTransposeSource.swapPoint_swapPoint : ∀ (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} (Prod.{0, 0} Int Int) (SquareIce.TorusLimit.swapPoint (SquareIce.TorusLimit.swapPoint x)) x
+'SquareIce.Analysis.ReversibleTransposeSource.swapPoint_swapPoint' does not depend on any axioms
+SquareIce.Analysis.ReversibleTransposeSource.step_axisSwap : ∀ (i : SquareIce.InfiniteVolume.Axis),
+  @Eq.{1} SquareIce.InfiniteVolume.Lattice (SquareIce.InfiniteVolume.step (SquareIce.TorusLimit.axisSwap i))
+    (SquareIce.TorusLimit.swapPoint (SquareIce.InfiniteVolume.step i))
+'SquareIce.Analysis.ReversibleTransposeSource.step_axisSwap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.arrow_transposeSource : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (ω : SquareIce.Environment) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int (SquareIce.InfiniteVolume.arrow i (SquareIce.TorusLimit.transposeEnvironment ω) x)
+    (SquareIce.InfiniteVolume.arrow (SquareIce.TorusLimit.axisSwap i) ω (SquareIce.TorusLimit.swapPoint x))
+'SquareIce.Analysis.ReversibleTransposeSource.arrow_transposeSource' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.transposeEnvironment_translate : ∀ (z : SquareIce.InfiniteVolume.Lattice)
+  (ω : SquareIce.Environment),
+  @Eq.{1} SquareIce.Environment (SquareIce.TorusLimit.transposeEnvironment (SquareIce.translate z ω))
+    (SquareIce.translate (SquareIce.TorusLimit.swapPoint z) (SquareIce.TorusLimit.transposeEnvironment ω))
+'SquareIce.Analysis.ReversibleTransposeSource.transposeEnvironment_translate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.drift_transposeSource : ∀ (i : SquareIce.InfiniteVolume.Axis)
+  (ω : SquareIce.Environment),
+  @Eq.{1} Complex (SquareIce.InfiniteVolume.StationaryModel.drift i (SquareIce.TorusLimit.transposeEnvironment ω))
+    (SquareIce.InfiniteVolume.StationaryModel.drift (SquareIce.TorusLimit.axisSwap i) ω)
+'SquareIce.Analysis.ReversibleTransposeSource.drift_transposeSource' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.heightDifferenceFunction_transposeSource : ∀
+  (x y : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  @Eq.{1} Real (SquareIce.TorusLimit.heightDifferenceFunction x y (SquareIce.TorusLimit.transposeEnvironment ω))
+    (@Neg.neg.{0} Real Real.instNeg
+      (SquareIce.TorusLimit.heightDifferenceFunction (SquareIce.TorusLimit.swapPoint x)
+        (SquareIce.TorusLimit.swapPoint y) ω))
+'SquareIce.Analysis.ReversibleTransposeSource.heightDifferenceFunction_transposeSource' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.heightSecondFunction_transposeSource : ∀
+  (x y : SquareIce.InfiniteVolume.Lattice) (ω : SquareIce.Environment),
+  @Eq.{1} Real (SquareIce.TorusLimit.heightSecondFunction x y (SquareIce.TorusLimit.transposeEnvironment ω))
+    (SquareIce.TorusLimit.heightSecondFunction (SquareIce.TorusLimit.swapPoint x) (SquareIce.TorusLimit.swapPoint y) ω)
+'SquareIce.Analysis.ReversibleTransposeSource.heightSecondFunction_transposeSource' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.backwardHeightIncrement_transposeSource : ∀
+  (j : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment),
+  @Eq.{1} Complex
+    (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.backwardHeightIncrement j
+      (SquareIce.TorusLimit.transposeEnvironment ω))
+    (@Neg.neg.{0} Complex Complex.instNeg
+      (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.backwardHeightIncrement
+        (SquareIce.TorusLimit.axisSwap j) ω))
+'SquareIce.Analysis.ReversibleTransposeSource.backwardHeightIncrement_transposeSource' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.backwardHeightIncrement_axisSwap_transposeSource : ∀
+  (j : SquareIce.InfiniteVolume.Axis) (ω : SquareIce.Environment),
+  @Eq.{1} Complex
+    (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.backwardHeightIncrement (SquareIce.TorusLimit.axisSwap j)
+      (SquareIce.TorusLimit.transposeEnvironment ω))
+    (@Neg.neg.{0} Complex Complex.instNeg
+      (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.backwardHeightIncrement j ω))
+'SquareIce.Analysis.ReversibleTransposeSource.backwardHeightIncrement_axisSwap_transposeSource' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.Analysis.ReversibleTransposeSource.heightSecondMoment_transposeSource : ∀
+  {μ : @MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment},
+  @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.TorusLimit.transposeEnvironment μ μ →
+    ∀ (x y : SquareIce.InfiniteVolume.Lattice),
+      @Eq.{1} Real (SquareIce.TorusLimit.heightSecondMoment μ x y)
+        (SquareIce.TorusLimit.heightSecondMoment μ (SquareIce.TorusLimit.swapPoint x)
+          (SquareIce.TorusLimit.swapPoint y))
+'SquareIce.Analysis.ReversibleTransposeSource.heightSecondMoment_transposeSource' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.V_transposeSource : ∀ (D : SquareIce.InfiniteVolume.StationaryModel),
+  @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+      SquareIce.TorusLimit.transposeEnvironment D.π D.π →
+    ∀ (z : SquareIce.InfiniteVolume.Lattice),
+      @Eq.{1} Real (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V D z)
+        (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V D (SquareIce.TorusLimit.swapPoint z))
+'SquareIce.Analysis.ReversibleTransposeSource.V_transposeSource' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.directionSwap : Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool →
+  Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+'SquareIce.Analysis.ReversibleTransposeSource.directionSwap' depends on axioms: [propext]
+SquareIce.Analysis.ReversibleTransposeSource.directionSwap_directionSwap : ∀
+  (d : Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool),
+  @Eq.{1} (Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool)
+    (SquareIce.Analysis.ReversibleTransposeSource.directionSwap
+      (SquareIce.Analysis.ReversibleTransposeSource.directionSwap d))
+    d
+'SquareIce.Analysis.ReversibleTransposeSource.directionSwap_directionSwap' depends on axioms: [propext]
+SquareIce.Analysis.ReversibleTransposeSource.directionSwapEquiv : Equiv.{1, 1}
+  (Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool) (Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool)
+'SquareIce.Analysis.ReversibleTransposeSource.directionSwapEquiv' depends on axioms: [propext]
+@SquareIce.Analysis.ReversibleTransposeSource.pathSwap : {n : Nat} →
+  (Fin n → Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool) → Fin n → Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool
+'SquareIce.Analysis.ReversibleTransposeSource.pathSwap' depends on axioms: [propext]
+@SquareIce.Analysis.ReversibleTransposeSource.pathSwap_pathSwap : ∀ {n : Nat}
+  (p : Fin n → Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool),
+  @Eq.{1} (Fin n → Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool)
+    (@SquareIce.Analysis.ReversibleTransposeSource.pathSwap n
+      (@SquareIce.Analysis.ReversibleTransposeSource.pathSwap n p))
+    p
+'SquareIce.Analysis.ReversibleTransposeSource.pathSwap_pathSwap' depends on axioms: [propext, Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.pathSwapEquiv : (n : Nat) →
+  Equiv.{1, 1} (Fin n → Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool)
+    (Fin n → Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool)
+'SquareIce.Analysis.ReversibleTransposeSource.pathSwapEquiv' depends on axioms: [propext, Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.walkStep_directionSwap : ∀
+  (d : Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool),
+  @Eq.{1} SquareIce.InfiniteVolume.Lattice
+    (SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.walkStep
+      (SquareIce.Analysis.ReversibleTransposeSource.directionSwap d))
+    (SquareIce.TorusLimit.swapPoint (SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.walkStep d))
+'SquareIce.Analysis.ReversibleTransposeSource.walkStep_directionSwap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.swapPointAddEquiv : @AddEquiv.{0, 0} SquareIce.InfiniteVolume.Lattice
+  SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)
+  (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)
+'SquareIce.Analysis.ReversibleTransposeSource.swapPointAddEquiv' does not depend on any axioms
+@SquareIce.Analysis.ReversibleTransposeSource.walkEndpoint_pathSwap : ∀ {n : Nat}
+  (p : Fin n → Prod.{0, 0} SquareIce.InfiniteVolume.Axis Bool),
+  @Eq.{1} SquareIce.InfiniteVolume.Lattice
+    (@SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.walkEndpoint n
+      (@SquareIce.Analysis.ReversibleTransposeSource.pathSwap n p))
+    (SquareIce.TorusLimit.swapPoint (@SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.walkEndpoint n p))
+'SquareIce.Analysis.ReversibleTransposeSource.walkEndpoint_pathSwap' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.Analysis.ReversibleTransposeSource.walkSum_transposeSource.{u_1} : ∀ {A : Type u_1}
+  [inst : AddCommGroup.{u_1} A] (F : SquareIce.InfiniteVolume.Lattice → A) (n : Nat),
+  @Eq.{u_1 + 1} A
+    (@SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.walkSum.{u_1} A inst
+      (fun z => F (SquareIce.TorusLimit.swapPoint z)) n)
+    (@SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.walkSum.{u_1} A inst F n)
+'SquareIce.Analysis.ReversibleTransposeSource.walkSum_transposeSource' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.walkExpectation_transposeSource : ∀
+  (F : SquareIce.InfiniteVolume.Lattice → Real) (n : Nat),
+  @Eq.{1} Real
+    (SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.walkExpectation
+      (fun z => F (SquareIce.TorusLimit.swapPoint z)) n)
+    (SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.walkExpectation F n)
+'SquareIce.Analysis.ReversibleTransposeSource.walkExpectation_transposeSource' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.sqNorm_swapPoint : ∀ (z : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Real (SquareIce.sqNorm (SquareIce.TorusLimit.swapPoint z)) (SquareIce.sqNorm z)
+'SquareIce.Analysis.ReversibleTransposeSource.sqNorm_swapPoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.norm_V_swapPoint_le_two_one_add_sqNorm : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (z : SquareIce.InfiniteVolume.Lattice),
+  @LE.le.{0} Real Real.instLE
+    (@Norm.norm.{0} Real Real.norm
+      (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V D (SquareIce.TorusLimit.swapPoint z)))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) (SquareIce.sqNorm z)))
+'SquareIce.Analysis.ReversibleTransposeSource.norm_V_swapPoint_le_two_one_add_sqNorm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.integral_simpleWalkLaw_V_swapPoint : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (n : Nat),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.Lattice Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+      (@PMF.toMeasure.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+        (SquareIce.Analysis.ReversibleGeometricLog.simpleWalkLaw n))
+      fun z => SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V D (SquareIce.TorusLimit.swapPoint z))
+    (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.Lattice Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+      (@PMF.toMeasure.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+        (SquareIce.Analysis.ReversibleGeometricLog.simpleWalkLaw n))
+      fun z => SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V D z)
+'SquareIce.Analysis.ReversibleTransposeSource.integral_simpleWalkLaw_V_swapPoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.geometric_walkExpectation_V_swapPoint : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) (lambda : Real),
+  @Eq.{1} Real
+    (@tsum.{0, 0} Real Nat Real.instAddCommMonoid
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (fun n =>
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (SquareIce.Analysis.ReversibleHeightResolvent.geometricRatio lambda) n)
+          (SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.walkExpectation
+            (fun z => SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V D (SquareIce.TorusLimit.swapPoint z))
+            n))
+      (SummationFilter.unconditional.{0} Nat))
+    (@tsum.{0, 0} Real Nat Real.instAddCommMonoid
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (fun n =>
+        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (SquareIce.Analysis.ReversibleHeightResolvent.geometricRatio lambda) n)
+          (SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.walkExpectation
+            (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V D) n))
+      (SummationFilter.unconditional.{0} Nat))
+'SquareIce.Analysis.ReversibleTransposeSource.geometric_walkExpectation_V_swapPoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.integral_geometricStoppedWalkMeasure_V_swapPoint : ∀
+  (D : SquareIce.InfiniteVolume.StationaryModel) {lambda : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) lambda →
+    @Eq.{1} Real
+      (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.Lattice Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+        (SquareIce.Analysis.ReversibleGeometricLog.geometricStoppedWalkMeasure lambda) fun z =>
+        SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V D (SquareIce.TorusLimit.swapPoint z))
+      (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.Lattice Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+        (SquareIce.Analysis.ReversibleGeometricLog.geometricStoppedWalkMeasure lambda) fun z =>
+        SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V D z)
+'SquareIce.Analysis.ReversibleTransposeSource.integral_geometricStoppedWalkMeasure_V_swapPoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.Client.balancedPlane_V_transpose : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (z : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Real (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model z)
+    (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model (SquareIce.TorusLimit.swapPoint z))
+'SquareIce.Analysis.ReversibleTransposeSource.Client.balancedPlane_V_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.Client.balancedPlane_V_step_zero_one : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit),
+  @Eq.{1} Real
+    (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model
+      (SquareIce.InfiniteVolume.step
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))))
+    (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model
+      (SquareIce.InfiniteVolume.step
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))))
+'SquareIce.Analysis.ReversibleTransposeSource.Client.balancedPlane_V_step_zero_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.Client.balancedPlane_integral_simpleWalkLaw_V_transpose : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) (n : Nat),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.Lattice Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+      (@PMF.toMeasure.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+        (SquareIce.Analysis.ReversibleGeometricLog.simpleWalkLaw n))
+      fun z => SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model (SquareIce.TorusLimit.swapPoint z))
+    (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.Lattice Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+      (@PMF.toMeasure.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+        (SquareIce.Analysis.ReversibleGeometricLog.simpleWalkLaw n))
+      fun z => SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model z)
+'SquareIce.Analysis.ReversibleTransposeSource.Client.balancedPlane_integral_simpleWalkLaw_V_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.Client.balancedPlane_integral_geometricStoppedWalkMeasure_V_transpose : ∀
+  (E : SquareIce.TorusLimit.E1.BalancedPlaneLimit) {lambda : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) lambda →
+    @Eq.{1} Real
+      (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.Lattice Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+        (SquareIce.Analysis.ReversibleGeometricLog.geometricStoppedWalkMeasure lambda) fun z =>
+        SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model (SquareIce.TorusLimit.swapPoint z))
+      (@MeasureTheory.integral.{0, 0} SquareIce.InfiniteVolume.Lattice Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        (@Prod.instMeasurableSpace.{0, 0} Int Int Int.instMeasurableSpace Int.instMeasurableSpace)
+        (SquareIce.Analysis.ReversibleGeometricLog.geometricStoppedWalkMeasure lambda) fun z =>
+        SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.V E.model z)
+'SquareIce.Analysis.ReversibleTransposeSource.Client.balancedPlane_integral_geometricStoppedWalkMeasure_V_transpose' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.Analysis.ReversibleTransposeSource.Client.diagonalClient_transpose_orientation : And
+  (@Eq.{1} Complex
+    (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.backwardHeightIncrement
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+      (SquareIce.TorusLimit.transposeEnvironment
+        SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.diagonalClientEnvironment))
+    (@Neg.neg.{0} Complex Complex.instNeg
+      (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne))))
+  (And
+    (@Eq.{1} Complex
+      (SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.backwardHeightIncrement
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+        (SquareIce.TorusLimit.transposeEnvironment
+          SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.diagonalClientEnvironment))
+      (@Neg.neg.{0} Complex Complex.instNeg
+        (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne))))
+    (And
+      (@Eq.{1} Complex
+        (SquareIce.InfiniteVolume.StationaryModel.drift
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+          (SquareIce.TorusLimit.transposeEnvironment
+            SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.diagonalClientEnvironment))
+        (@Neg.neg.{0} Complex Complex.instNeg
+          (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne))))
+      (@Eq.{1} Complex
+        (SquareIce.InfiniteVolume.StationaryModel.drift
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Axis (nat_lit 1)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+          (SquareIce.TorusLimit.transposeEnvironment
+            SquareIce.InfiniteVolume.StationaryModel.ReversibleHeight.diagonalClientEnvironment))
+        (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne)))))
+'SquareIce.Analysis.ReversibleTransposeSource.Client.diagonalClient_transpose_orientation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

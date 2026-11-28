@@ -1,13 +1,15 @@
 # Square-ice formalization
 
-**Publication status:** the consolidated **1,509-source / 945-audit** registry
-is complete. It adds verified finite, conditional and reversible geometric-time
-mechanisms on `main`; it does not prove a pivotal gate or the paper's main
-theorem. Earlier progress records are retained as historical checkpoints.
-The original-drift identity and the geometric stopped-walk bridge are documented
-in [SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md); a bounded, explicitly
+**Publication status:** the consolidated **1,516-source / 949-audit** registry
+is complete. It adds verified finite, conditional, reversible geometric-time
+and exact square-axis transport mechanisms on `main`; it does not prove a
+pivotal gate or the paper's main theorem. Earlier progress records are retained
+as historical checkpoints. The geometric-time package is documented in
+[SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md), and the signed
+height/unsigned drift transposition and unitary transport in
+[SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md). A bounded, explicitly
 weighted estimation of overall formalisation is recorded separately in
-[FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md). This latter is planning
+[FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md); that is planning
 judgment, not a proof-completion metric.
 
 Latest supplied source: `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
@@ -170,17 +172,21 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,509 Lean source files** and
-all **945 registered audits**, with **24,787 permitted axiom groups** and **360
+The latest **completed global pipeline** checked **1,516 Lean source files** and
+all **949 registered audits**, with **24,907 permitted axiom groups** and **364
 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound` occur
-in audited declarations. See `BUILD_1509_dependency_aware.log` and
-`verification/run-1509.log`; build plus registry took 2029 seconds with
+in audited declarations. See `BUILD_1516_dependency_aware.log` and
+`verification/run-1516.log`; build plus registry took 2,213 seconds with
 identical frozen inputs. This is cache-assisted, not a from-empty rebuild.
-Machine metrics are in `verification/final-1509-gate.json` and the full
-comment/string-stripped source scan is `verification/source-1509-scan.txt`.
-The unique changes are 23 added source files, 10 registered audits and 415
-new declaration reports beyond the 1,486-source baseline.
+Machine metrics are in `verification/final-1516-gate.json` and the full
+comment/string-stripped source scan is `verification/source-1516-scan.txt`.
+The `smx06or8n` additions beyond the 1,509-source checkpoint are seven source
+files, four registered audits, 120 nonempty permitted-axiom groups and four
+axiom-free reports. The actual two axis components have equal reversible
+energies and fixed-mass responses on each supplied balanced-plane model; the
+logarithmic statistics and physical response bounds remain conditional.
 The proof boundary and next work order are
+[SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md),
 [SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md),
 [SMWZRQHOG_INTEGRATION.md](SMWZRQHOG_INTEGRATION.md),
 [SMWZRQHOG_FIRST_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATION.md),

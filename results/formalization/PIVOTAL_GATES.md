@@ -247,6 +247,24 @@ This is the intended main theorem and covariance conclusion, not just a
 conditional Laplace-bound or an unproved `qip` predicate. All named external
 statistical premises remaining after Gate 4 must be called out individually.
 
+## Verified symmetry record: `smx06or8n`
+
+The 1,516-source / 949-audit registry includes exact square-axis and unitary
+transport. For every supplied `BalancedPlaneLimit`, its existing transpose
+invariance now gives unsigned raw-drift axis interchange, signed normalized-height
+transport, an actual $L^2$ transpose unitary, reversible and separately full
+nonreversible resolvent covariance, and equality of the two axis energies at
+each positive mass. Generic results explicitly retain measure-preserving,
+symmetric-part or full-generator intertwining and source-identification
+assumptions as applicable.
+
+No `BalancedPlaneLimit`, torus log-height statistic, DCHLRR input or small-mass
+asymptotic is constructed here. Conditional component logarithmic corollaries
+retain the two genuine height bounds and mass-window hypotheses. Full physical
+response, changing-cell statistics, the intended common realization and the
+process/QIP gates therefore remain open; see
+[SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md).
+
 ## Next four owned directions
 
 1. **Physical realization and field transport:** Gate 1, a shared coherent

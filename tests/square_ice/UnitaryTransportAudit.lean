@@ -1,0 +1,103 @@
+import SquareIce
+import SquareIce.Analysis.StationaryModelUnitaryTransport
+
+/- Full signatures and individual axiom audits for every declaration introduced
+by the two private transport modules. -/
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_H
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_H
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_hInverse
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_hInverse
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_dualResolvent
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_dualResolvent
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_hEnergy
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_hEnergy
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_hMinusEnergy
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_hMinusEnergy
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_dualEnergyAtMass
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_dualEnergyAtMass
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_hMinusEnergy_eq
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_hMinusEnergy_eq
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_dualEnergyAtMass_eq
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_dualEnergyAtMass_eq
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_minus
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_minus
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_minusInverse
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_minusInverse
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_resolventQuadratic
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_resolventQuadratic
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_resolventQuadratic_eq
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_resolventQuadratic_eq
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_pow
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_pow
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_re_inner_pow
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_re_inner_pow
+
+#check @SquareIce.Analysis.DissipativeSkewPair.unitary_tsum_geometric_covariance
+#print axioms SquareIce.Analysis.DissipativeSkewPair.unitary_tsum_geometric_covariance
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.symmetricPart_covariant_of_latticeAverage
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.symmetricPart_covariant_of_latticeAverage
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.hInverse_covariant_of_latticeAverage
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.hInverse_covariant_of_latticeAverage
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.dualResolvent_covariant_of_latticeAverage
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.dualResolvent_covariant_of_latticeAverage
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.hMinusEnergy_covariant_of_latticeAverage
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.hMinusEnergy_covariant_of_latticeAverage
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.hMinusEnergy_phi_zero_eq_phi_one_of_latticeAverage
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.hMinusEnergy_phi_zero_eq_phi_one_of_latticeAverage
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.dualEnergyAtMass_phi_zero_eq_phi_one_of_latticeAverage
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.dualEnergyAtMass_phi_zero_eq_phi_one_of_latticeAverage
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.reversibleEnergy_zero_eq_one_of_latticeAverage
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.reversibleEnergy_zero_eq_one_of_latticeAverage
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.re_inner_latticeAverage_pow_covariant
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.re_inner_latticeAverage_pow_covariant
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.tsum_geometric_latticeAverage_covariant
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.tsum_geometric_latticeAverage_covariant
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.resolventEquiv_covariant
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.resolventEquiv_covariant
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.massiveResponse_covariant
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.massiveResponse_covariant
+
+#check @SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.massiveResponse_phi_zero_eq_phi_one
+#print axioms SquareIce.InfiniteVolume.StationaryModel.UnitaryTransport.massiveResponse_phi_zero_eq_phi_one
+
+/- Canonical full-root inputs used by the new layer. -/
+#check @SquareIce.TorusLimit.E1.BalancedPlaneLimit.measurePreserving_transpose
+#print axioms SquareIce.TorusLimit.E1.BalancedPlaneLimit.measurePreserving_transpose
+
+#check @SquareIce.Analysis.ReversibleHeightResolvent.stationaryModel_hMinusEnergy_eq_geometric_covariance
+#print axioms SquareIce.Analysis.ReversibleHeightResolvent.stationaryModel_hMinusEnergy_eq_geometric_covariance
+
+#check @SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.sum_phi_hMinusEnergy_eq_walkExpectation_sub_corrections
+#print axioms SquareIce.Analysis.ReversibleHeightResolvent.SimpleWalk.sum_phi_hMinusEnergy_eq_walkExpectation_sub_corrections
+
+#check @SquareIce.Analysis.ReversibleHeightIdentity.reversibleEnergy_eq_hMinusEnergy
+#print axioms SquareIce.Analysis.ReversibleHeightIdentity.reversibleEnergy_eq_hMinusEnergy

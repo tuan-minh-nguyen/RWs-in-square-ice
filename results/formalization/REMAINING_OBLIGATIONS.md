@@ -9,22 +9,30 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,509 local sources** and **945
-registered audits**, reporting **24,787 nonempty permitted-axiom groups** and
-**360 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound`
+The latest completed global gate checked **1,516 local sources** and **949
+registered audits**, reporting **24,907 nonempty permitted-axiom groups** and
+**364 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in audited declarations. Logs are
-`BUILD_1509_dependency_aware.log` and `verification/run-1509.log`. Build plus
-audit took 2029 seconds. Two boards were independently replayed and then
-coalesced to 23 new source files, 10 new audits and 415 new declaration
-reports. Serial auditing used the verified local compilation cache; this was
-not a from-empty rebuild. The saved module-state map has 1,509 entries, and
-input hashes were unchanged. See
+`BUILD_1516_dependency_aware.log` and `verification/run-1516.log`. Build plus
+audit took 2,213 seconds. The `smx06or8n` integration adds seven source files,
+four audits and 120 nonempty permitted-axiom groups beyond the completed
+1,509-source checkpoint. Serial auditing used the verified local compilation
+cache; this was not a from-empty rebuild. Input hashes were unchanged. See
+[SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md) for exact square-axis
+transport,
 [SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md) for the exact-drift
 height identity and [FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md)
 for a bounded judgment of overall completion. Proof checks do not establish
 source fidelity of retained statistical premises.
 
 Latest proof/scope records:
+
+- `SMX06OR8N_INTEGRATION.md`: exact square-axis environment, normalized-height
+  and unsigned physical-drift transport; an actual measure-preserving $L^2$
+  transpose unitary; reversible/full-resolvent transport under their respective
+  generator hypotheses; and conditional both-component reversible logarithmic
+  windows on a supplied balanced-plane model. Full-plane log-height statistics,
+  DCHLRR inputs, physical small-mass response, changing cells and QIP remain open.
 
 - `SMWZRQHOG_INTEGRATION.md`: grouped physical-component cumulative fourth
   moments and linear complete old/new absolute-band bound with inverse-third-

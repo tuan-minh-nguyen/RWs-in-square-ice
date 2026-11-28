@@ -2,7 +2,7 @@
 
 ## Bottom line
 
-After integrating the two reversible geometry boards, a defensible engineering
+After the reversible geometry and square-axis transport integrations, a defensible engineering
 estimate is **about one quarter of the full paper formalization**, with a broad
 **20–30%** range. This is a judgment of useful mathematical coverage under an
 explicit weighting, not a computable percentage of a theorem, a probability of
@@ -15,17 +15,16 @@ a theorem retains `A → MissingInput → B` as one of its assumptions.
 
 ## Verified checkpoint
 
-The canonical **1,509-source / 945-audit** run completed. It reported
-**24,787 nonempty permitted-axiom groups** and **360 axiom-free reports**,
+The canonical **1,516-source / 949-audit** run completed. It reported
+**24,907 nonempty permitted-axiom groups** and **364 axiom-free reports**,
 using only `propext`, `Classical.choice` and `Quot.sound`. No Lean error or
 warning was reported. The frozen input digest is
-`75f2961655a40127c9a94181b20e83e1f938052454775d73628b3168fe39bced`.
-The build and registry took 2,029 seconds, cache-assisted and not from empty.
-Inputs are byte-identical before and after the run. The complete build state
-has 1,509 recorded modules. Exact records are
-`BUILD_1509_dependency_aware.log`, `verification/run-1509.log`,
-`verification/final-1509-gate.json`, and
-`verification/source-1509-scan.txt`.
+`f7469f0c687e001c01737c460eb7a8db7c5f196dce52a826bd8cc49e4f3f420a`.
+The build and registry took 2,213 seconds, cache-assisted and not from empty.
+Inputs are byte-identical before and after the run. Exact records are
+`BUILD_1516_dependency_aware.log`, `verification/run-1516.log`,
+`verification/final-1516-gate.json`, and
+`verification/source-1516-scan.txt`.
 
 These figures verify source coherence, kernel elaboration and absence of
 custom logical assumptions. They do **not** measure mathematical completion.
@@ -47,6 +46,20 @@ interval acknowledges that assigning partial credit to genuinely useful, but
 conditional, mechanisms is judgmental. Unknown downstream obligations and
 interactions make the estimate necessarily coarse.
 
+## Symmetry follow-up
+
+`smx06or8n` subsequently proved the intended square-axis covariance for a
+supplied `BalancedPlaneLimit`, using its already existing transpose invariance.
+Raw drift interchanges without a sign; normalized height increments interchange
+with a minus sign. A genuine $L^2$ unitary and separate reversible/full-generator
+resolvent transport give equal two-axis reversible energies and fixed-mass
+responses at every positive mass. Conditional component logarithmic windows
+retain the full-plane height bounds, `0 < lambda ≤ 1/2` and
+`72/c ≤ log lambda⁻¹` as applicable. These results reduce the remaining response
+work to one component after its statistics are supplied; they discharge neither
+those statistics nor the changing-cell/direct-skew estimates. The headline
+20–30% planning range is not recomputed mechanically from this addition.
+
 ## What the new boards actually completed
 
 `smx01insp` and `smx02psv3` added the normalized-height source layer, reversible
@@ -67,8 +80,9 @@ $$\sum_i a_i(\lambda)
 This is important reusable mathematics. It is not a construction of the
 intended model, a proof of its log-height law, an intended direct skew-source
 estimate, an upper physical response, a covariation limit, or a moment/QIP
-assembly. `prop:height.variance` and the intended-law axis interchange remain
-separate named obligations.
+assembly. `prop:height.variance` remains a separate named statistical
+obligation; the follow-up `smx06or8n` layer proves actual axis interchange for
+each supplied balanced-plane limit, but does not supply that height law.
 
 ## Strict completion status for the user's actual targets
 
@@ -105,4 +119,5 @@ while attempting to keep the hardest open dependencies visible.
 
 See [PIVOTAL_GATES.md](PIVOTAL_GATES.md) for the actual completion contracts,
 [DEPENDENCIES.md](DEPENDENCIES.md) for retained inputs, and
-[SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md) for this verified update.
+[SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md) plus
+[SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md) for these verified updates.
