@@ -29,9 +29,12 @@ statistics and normalized bracket limits remain open.
 5. **Brackets:** fixed-time AE equality discharges the projected/literal
    defect. The almost-sure projected `h0`, `h1`, `hplus` and qbrsum inputs
    remain. Generic all-time R is refuted on the diagonal lost-gap model.
-6. **Realization:** fourth covariance is a finite-sector E3 result. E3,
-   nonperiodicity and simultaneous geometry/radius interfaces remain to be
-   established on the intended nonperiodic law, not a finite orbit proxy.
+6. **Realization:** the exact common law and its checkerboard-phase extension
+   have no nonzero translation periods almost surely. See
+   [HANDOFF_APERIODICITY.md](HANDOFF_APERIODICITY.md) for the Lean declarations
+   and the next restricted-flip proof. Fourth covariance is a finite-sector
+   E3 result. The restricted-flip identity, E3 and the simultaneous
+   geometry/radius interfaces on the common law remain open.
 
 ## Contracts for later work
 
