@@ -997,6 +997,8 @@ AUDITS = [
     "ObservedArrivalCountStoppingObstructionAudit.lean",
     "NonperiodicGreenLowerWindowAudit.lean",
     "ObservedPhysicalBracketVariationAudit.lean",
+    "NativeAbsoluteBandKhintchineRateAudit.lean",
+    "ReversibleZeroModeWindowAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

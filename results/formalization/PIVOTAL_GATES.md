@@ -102,7 +102,14 @@ their algebraic forms:
   `2 + Σ_i D.massiveResponse hlambda (D.phi i)` of the stated
   $C^{-1}\sqrt{\log(1/\lambda)}$ and $C\sqrt{\log(1/\lambda)}$ form.
 
-The source must not be weakened to fixed cells, unit rate, finite finite-orbit
+`NativeAbsoluteBandKhintchineRate` now gives the quadratic cumulative fourth-
+moment rate and, after the real old-minimizer conversion, a linear complete
+absolute-band bound on the actual augmented/offset carrier. It retains every
+E3/radius/crossing and integrability premise. This yields inverse-third-log
+weighted sums rather than unweighted smallness. `ReversibleZeroModeWindow`
+proves exact scalar zero-mode formulas, shows failure of the unprojected
+derivative-window sufficient input, and retains the projected window and
+operator premise on the actual current. The source must not be weakened to
 symmetry or asserted `d≤1`. Raw saturated bands and normalized one-copy bands
 must remain distinct when components have multiplicity.
 
@@ -250,7 +257,12 @@ statistical premises remaining after Gate 4 must be called out individually.
    budgets to bound actual scale error and every physical residual channel,
    including glued current/seams and omitted tails. Quadratic weighted
    summability is not contraction, and the aligned mixed-face budget saturates.
-3. **Current/band/spectral response:** continue the new nonperiodic Green and
+3. **Current/band/spectral response:** use the exact component/grouped
+   Khintchine rate and the reversible projection layer to attack the actual
+   centered current's projected window, not just constant-kernel computations.
+   Keep nonnegative source covariance, dual-skew and lower response separate.
+   A finite left-mass increment may replace an unproved differentiable full
+   spectral measure. Continue the physical $2\lambda$ normalization and
    even-lift normalization toward the intended source window, explicitly
    separating the needed reversible-minimizer dual-skew estimate and the lower
    response from the already-proved finite-range upper window.

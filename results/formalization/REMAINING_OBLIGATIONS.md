@@ -9,18 +9,25 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,482 local modules** and **933
+The last completed global gate checked **1,482 local modules** and **933
 registered audits**, reporting **24,313 permitted axiom groups** and **357
 axiom-free declarations**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the audited declarations. Logs are
 `BUILD_1482_dependency_aware.log` and `verification/run-1482.log`. Build plus
-audit took 2135 seconds. The build was incremental
+audit took 2135 seconds. The two newest packages below add four local modules
+and 62 independently replayed full-`@` declaration reports, but their
+consolidated registry is still being checked. The build was incremental
 and dependency-aware, not a from-empty rebuild. Proof checks do not establish
 source fidelity of retained statistical premises.
 
 Latest proof/scope records:
 
-- `SMWZRQHOG_FIRST_INTEGRATION.md`: unconditional diagonal Green lower window;
+- `SMWZRQHOG_INTEGRATION.md`: grouped physical-component cumulative fourth
+  moments and linear complete old/new absolute-band bound with inverse-third-
+  log weighted summability, and exact reversible zero-mode/projections with
+  an explicit failure of the unprojected derivative-window shortcut. All
+  physical-response, projected-current and changing-scale premises remain.
+- `SMWZRQHOG_FIRST_INTEGRATION.md`: unconditional diagonal Green lower window;: unconditional diagonal Green lower window;
   conditional reversible/physical response reductions retaining covariance and
   dual-skew gaps; exact observed bracket-BV/mixed-lag identities; exact
   width-two probabilities and growth; volume-changing conditioning separation;
@@ -246,6 +253,9 @@ principal target by itself.
 | `NativeAbsoluteBandResponseRate` and `ObservedPhysicalCadlag` | Every literal level/new absolute face pair remains explicit, preserving the full old-minimizer datum and physical $2\lambda$ coefficient; weighted residuals follow under retained statistical inputs. A canonical genuine next-choice coefficient yields finite martingales and an AE càdlàg real-time profile, with the actual clock marginal. No unweighted contraction, lower response, full corrected-process adaptation, bracket limit, tightness or QIP. |
 | `NonperiodicWalkEnergy`, `NonperiodicEvenLiftResponse`, `NonperiodicFiniteRange`, `NonperiodicGreenLog`, `NonperiodicResponseLogWindow` | Actual augmented covariance/Green identity, finite $(2R+1)^2$ box and uniform $4(1+\log(1+\mu^{-1}))$ Green cap. Phase-even normalization yields finite-range upper physical response windows, not a lower square-root logarithm, dual-skew bound or scale-uniform rate. |
 | `NativeBalancedWidthTwo*` | Literal marked transfer trace gives exact balanced cardinality for every positive even width-two transverse size and the upper probability bound $1/2$ at every even transverse size at least four. Clients: $10/18=5/9$, $50/114=25/57$, $322/858=161/429$. Not a square/rectangle limit, floor, winding/mixing coefficient or plane realization. |
+| `NativeAbsoluteBandKhintchineRate` | Exact $(1,2^N]$/native-level dictionary plus physical-component Khintchine gives cumulative fourth moments $O((N+1)^2)$, then linear complete absolute-band growth and inverse-third-log weighted sums. The full old-minimizer, mixed terms, physical $2\lambda$, E3/radius/crossing and channel integrability hypotheses are preserved. No unweighted smallness, response or actual intended realization. |
+| `ReversibleZeroModeWindow` | Exact scalar kernel formulas, unprojected-window failure at $(K\|V\|+1)^{-2}$, and projection off the unit joint $S,A$ kernel with projected window/operator estimates retained. The evaluated constant-mode failure is not a `D.phi` window or a small-mass response. |
+| `NonperiodicGreenLowerWindow` | The diagonal Green lower log window is unconditional; physical reversible/response corollaries retain nonnegative covariance, reversible energy and dual-skew control. Checkerboard negative covariance must not be discarded. |
 | `ObservedFiniteSegmentPredictableTwoPeriod`, `NativeAbsoluteBandConversion`, `NativeBalancedSliceSharpTwo`, `PhysicalDyadicSourceBand` | Genuine two-period compensated process; explicit absolute-face old-minimizer datum cap; sharp finite two-slice probability 1/3; complete periodic dyadic source estimates. Next-choice/arbitrary-arrival synthesis, joint-band statistical smallness, size-uniform realization and small-mass response remain open. |
 | `NativeAbsoluteBandResponse`, `ChangingScaleActualMixedObstruction`, `NativeRectangularCoherentRealization` | Literal absolute-face second-moment control of the complete old-minimizer source and physical successor responses; nonzero actual mixed-scale finite-orbit inputs; conditional common rectangular law for balanced/zero-winding and centred-height transport. Band smallness, all raw/mixing/radius inputs and main response remain open. |
 | `FullVectorWeakOneOne`, `NativeMassiveBandResponse`, `ObservedFiniteSegmentCappedLag` | Full PiLp 1 weak-(1,1) and actual representative endpoints; successor band massive/residual stability; exact holding-capped/unfinished/mixed compensation. Absolute-band smallness, glued-current statistics, multi-arrival predictable bracket and FCLT remain open. |
@@ -811,11 +821,14 @@ or merely move the desired conclusion into a new hypothesis.
 
 ### Start here
 
-Read the three current integration records listed above, then the declarations
+Read the current integration records listed above, then the declarations
 named in this file and their actual clients in `SquareIce/` and
-`SquareIce/Probability/`. Consult the attached
-`attachments/autoformalise-the-lean-code-rnuv/main.tex` for the precise
-manuscript argument before claiming a native theorem covers it. Use
+`SquareIce/Probability/`. The newest supplied manuscript is
+`attachments/autoformalise-the-lean-code-rnuv/main-4.tex`; consult it before
+claiming a native theorem covers the paper. The older `main.tex` is retained
+for comparison. In particular, do not rely on its now-absent `qresp` label.
+For the next bounded task assigned to another agent, see also
+[HANDOFF_ONE_HOUR.md](HANDOFF_ONE_HOUR.md). Use
 `PUBLIC_REUSE_PLAYBOOK.md` only for previously reviewed source mechanisms; a
 search result or repository completion label is never proof that its native
 premises are available here.

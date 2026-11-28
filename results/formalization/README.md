@@ -1,6 +1,13 @@
 # Square-ice formalization
 
-Source paper: `attachments/autoformalise-the-lean-code-rnuv/main.tex`.
+**Publication status:** this is a progress checkpoint on `main`. The newly added
+band-rate and reversible-zero-mode packages have
+independent source/client and declaration axiom replays, but the consolidated
+1,486-source / 935-audit registry is still being checked. The last completed
+full-root registry before these two packages is **1,482 sources / 933 audits**.
+
+Latest supplied source: `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
+(the older `main.tex` is retained for comparison).
 Targets: the exact `thm:main` moment statement (both Laplace and time bounds)
 and its stronger parent, the quenched invariance principle `qip`. Both remain
 unproved.
@@ -159,7 +166,7 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,482 Lean files** and all
+The last **completed global pipeline** checked **1,482 Lean files** and all
 **933 registered audits**, with **24,313 permitted axiom groups** and **357
 axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
 `Quot.sound` occur in audited declarations. See
@@ -167,8 +174,9 @@ axiom-free declarations in the run**. Only `propext`, `Classical.choice` and
 audit took 2135 seconds with identical frozen input
 snapshots. This is incremental and cache-assisted, not a from-empty rebuild.
 The proof boundary and next work order are
+[SMWZRQHOG_INTEGRATION.md](SMWZRQHOG_INTEGRATION.md),
 [SMWZRQHOG_FIRST_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATION.md),
-[SMWZP5SRS_INTEGRATION.md](SMWZP5SRS_INTEGRATION.md) and
+[SMWZP5SRS_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATION.md) and
 [PIVOTAL_GATES.md](PIVOTAL_GATES.md).
 
 The first six follow-up packages added an unconditional diagonal Green lower
@@ -178,8 +186,9 @@ width-two balanced probability and growth-radius estimates; a finite-volume
 conditioning separation; and a native non-stopping-time counterexample. These
 close none of the pivotal gates. In particular the physical response estimates
 still require covariance and dual-skew inputs, and the observed bracket bridge
-is not a corrected-process FCLT. M8's further accepted band rate remains a separate
-integration package.
+is not a corrected-process FCLT. M8's band-rate and m5's projected reversible-zero-mode package are included
+on `main` pending the consolidated registry; neither claims
+completion of the small-mass response.
 
 The physical next-choice observable now gives one restriction-stable coefficient
 family, its actual finite martingales, and an almost-everywhere càdlàg observed

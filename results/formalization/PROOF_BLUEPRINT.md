@@ -8,17 +8,22 @@ mathematical input. It records the dependencies, formulas, normalization
 conventions and null-set/measure-theoretic distinctions that are easiest to lose
 when writing Lean.
 
-The source is `attachments/autoformalise-the-lean-code-rnuv/main.tex`. The main
+The latest source is `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
+(see the handoff note below about the older file). The main
 references inside it are `qip`, its Steps 1--8, and `celiso`, `celdec`,
 `celshort`, `celwide`, `celall`, `celmass2`, `qlocal`, `qoccup`, `qnorm`,
-`qheight`, `qrate` and `qresp`. Use the exact source text whenever refining a
+`qheight`, `qrate`, `qhcomp`, `qscale`, and `qcov`, together
+with the new local-mixing and augmented conditional-sign identities.
+Use the exact source text whenever refining a
 statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current root passes **1,482 modules and 933 registered audits**, with only
-`propext`, `Classical.choice` and `Quot.sound` in audited declarations. This
-certifies local proof fragments, not the paper. Finite orbit clients, weak-
+The last completed root passed **1,482 modules and 933 registered audits**,
+with only `propext`, `Classical.choice` and `Quot.sound` in audited declarations.
+The pending consolidated candidate has 1,486 sources and 935 audit files; its
+full registry is not yet reported complete. These checks certify local proof
+fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
 construct the intended full-plane Gibbs law or discharge the QIP. The four
 bounded `smwzp5srs` packages add a physical observed càdlàg candidate,
@@ -28,9 +33,21 @@ the central realization, lower-response or normalized-convergence inputs. See
 [SMWZP5SRS_INTEGRATION.md](SMWZP5SRS_INTEGRATION.md). The next six independently
 replayed packages add the lower diagonal Green estimate, exact physical
 bracket-variation/mixed-lag identities and exact finite two-sided probabilities,
-growth and stopping obstructions. They leave the common intended realization,
-dual-skew lower response and normalized process convergence open; see
-[SMWZRQHOG_FIRST_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATION.md).
+growth and stopping obstructions. The further grouped-band linear absolute-face
+rate and reversible kernel/projection package improve bounds but preserve the
+actual current's projected window, changing-cell and response inputs. They
+leave the common intended realization, lower response and normalized process
+convergence open; see [SMWZRQHOG_FIRST_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATION.md)
+and [SMWZRQHOG_INTEGRATION.md](SMWZRQHOG_INTEGRATION.md).
+
+**New manuscript for this handoff.** The latest supplied source is
+`attachments/autoformalise-the-lean-code-rnuv/main-4.tex`, not the older
+`main.tex`. It adds a separated augmented conditional component-sign identity
+and local-mixing argument, plus separate deterministic-normalization and
+quenched-convergence labels. The physical bridge stated there still reduces to
+next-step physical small-mass and changing-scale inputs, already exposed here.
+The one-hour, narrow next-agent work order is [HANDOFF_ONE_HOUR.md](HANDOFF_ONE_HOUR.md).
+It is not an assertion that a pivotal gate can be completed in that hour.
 
 ### 1. The complete dependency chain
 
