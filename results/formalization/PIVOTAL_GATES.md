@@ -284,6 +284,16 @@ noncontractible-winding ratio. The positive-density/mixing alternative remains
 open too. Read [SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md) and do
 not count a finite count trend or a scoped obstruction as an asymptotic proof.
 
+## Compact bracket-window transport
+
+`SMX0ARC3O_PHASE1_INTEGRATION.md` records the completed monotone diagonal
+compact-window upgrade on the raw clock/choice space. Deterministic weak limits
+become convergence in probability via closed-set Portmanteau, and grid errors
+bound the whole window. The literal supremum formulation needs no attainment.
+This still assumes actual pointwise bracket convergence, zero initialization
+and monotonicity, and supplies no predictable bracket, off-diagonal coverage,
+summable qbrsum rate, fourth-jump bound, tightness/FCLT or QIP.
+
 ## Next four owned directions
 
 1. **Physical realization and field transport:** Gate 1, a shared coherent

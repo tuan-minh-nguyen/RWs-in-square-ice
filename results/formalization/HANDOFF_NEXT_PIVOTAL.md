@@ -73,9 +73,10 @@ natural predictable covariation. Its accepted compact-window contribution is
 in `smx0arc3o/m2/WhittCompactBracketWindow.lean`: existing diagonal pointwise
 weak convergence plus zero initialization and monotonicity gives compact-window
 convergence in probability. It was independently replayed with a full-root
-audit, but **is not yet integrated into `main`**. It assumes the actual
-square-ice pointwise bracket convergence, monotonicity, and zero; none is
-constructed by that proof.
+audit and **is now integrated into `main`**. It assumes the actual square-ice
+pointwise bracket convergence, monotonicity, and zero; none is constructed by
+that proof. The globally checked 1,521-source / 952-audit registry records the
+verified integration, not those missing statistical hypotheses.
 
 If working as a subsequent model, first inspect the new main and the active
 boards/files. Integrate finished work instead of starting a competing copy.

@@ -1660,3 +1660,5 @@ import SquareIce.Analysis.StationaryModelUnitaryTransport
 import SquareIce.Analysis.BalancedPlaneReversibleTranspose
 
 import SquareIce.TorusLimit.StoppedWalkHeightVarianceClient
+
+import SquareIce.Probability.WhittCompactBracketWindow

@@ -15,16 +15,16 @@ a theorem retains `A → MissingInput → B` as one of its assumptions.
 
 ## Verified checkpoint
 
-The canonical **1,518-source / 950-audit** run completed. It reported
-**24,917 nonempty permitted-axiom groups** and **364 axiom-free reports**,
+The canonical **1,521-source / 952-audit** run completed. It reported
+**24,932 nonempty permitted-axiom groups** and **364 axiom-free reports**,
 using only `propext`, `Classical.choice` and `Quot.sound`. No Lean error or
 warning was reported. The frozen input digest is
-`c8455c5986ef5689fd2d505a82d54f268037e5bf486ed43c1e60d585254769ea`.
-The build and registry took 2,271 seconds, cache-assisted and not from empty.
+`e93b5427fabcc5b3ed4f4fac0e543683ef562b296f103e9a9e622f169589c45e`.
+The build and registry took 2,361 seconds, cache-assisted and not from empty.
 Inputs are byte-identical before and after the run. Exact records are
-`BUILD_1518_dependency_aware.log`, `verification/run-1518.log`,
-`verification/final-1518-gate.json`, and
-`verification/source-1518-scan.txt`.
+`BUILD_1521_dependency_aware.log`, `verification/run-1521.log`,
+`verification/final-1521-gate.json`, and
+`verification/source-1521-scan.txt`.
 
 These figures verify source coherence, kernel elaboration and absence of
 custom logical assumptions. They do **not** measure mathematical completion.

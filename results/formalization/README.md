@@ -1,16 +1,16 @@
 # Square-ice formalization
 
-**Publication status:** the consolidated **1,518-source / 950-audit** registry
-is complete. It adds verified finite, conditional, reversible geometric-time,
-exact square-axis transport and stopped-radius height-transfer mechanisms on
-`main`; it does not prove a pivotal gate or the paper's main theorem. Earlier
-progress records are retained as historical checkpoints. The square-axis
-transport and its conditional stopped-radius consumption are documented in
+**Publication status:** the consolidated **1,521-source / 952-audit** registry
+is complete. It adds the reflected-height counting source, reversible transfers,
+and compact monotone-window transport on `main`, but no pivotal gate or main
+theorem. The square-axis and stopped-radius work is documented in
 [SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md) and
-[SMX08TMG1_INTEGRATION.md](SMX08TMG1_INTEGRATION.md). A separate audited failure
-of a striped-winding shortcut is in [SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md).
-A bounded, explicitly weighted estimation of overall formalisation is recorded
-separately in [FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md); that is planning
+[SMX08TMG1_INTEGRATION.md](SMX08TMG1_INTEGRATION.md); the separate winding
+shortcut audit is [SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md).
+The next proof programme is [HANDOFF_COMMON_TORUS_LIMIT.md](HANDOFF_COMMON_TORUS_LIMIT.md),
+with a reviewable handoff in [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
+An explicitly weighted estimation of overall formalisation is recorded separately in
+[FORMALIZATION_PROGRESS.md](FORMALIZATION_PROGRESS.md); that is planning
 judgment, not a proof-completion metric.
 
 Latest supplied source: `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
@@ -173,21 +173,22 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,518 Lean source files** and
-all **950 registered audits**, with **24,917 permitted axiom groups** and **364
+The latest **completed global pipeline** checked **1,521 Lean source files** and
+all **952 registered audits**, with **24,932 permitted axiom groups** and **364
 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound` occur
-in audited declarations. See `BUILD_1518_dependency_aware.log` and
-`verification/run-1518.log`; build plus registry took 2,271 seconds with
+in audited declarations. See `BUILD_1521_dependency_aware.log` and
+`verification/run-1521.log`; build plus registry took 2,361 seconds with
 identical frozen inputs. This is cache-assisted, not a from-empty rebuild.
-Machine metrics are in `verification/final-1518-gate.json` and the full
-comment/string-stripped source scan is `verification/source-1518-scan.txt`.
-The `smx08tmg1` additions beyond the 1,516-source checkpoint are two source
-files, one registered audit and ten permitted-axiom groups. They convert the
-same-law torus/DCHLRR estimate to the actual stopped-walk radius with witnesses
-`c=K⁻¹`, `C=2K`, and feed the already proved axis interchange. The surviving
-height, mass-window, high-probability/DCHLRR and physical-response premises stay
-explicit. The proof boundary and next work order are
-[SMX08TMG1_INTEGRATION.md](SMX08TMG1_INTEGRATION.md),
+Machine metrics are in `verification/final-1521-gate.json` and the full
+comment/string-stripped source scan is `verification/source-1521-scan.txt`.
+This includes the reflected-height counting source at synchronized commit
+`9c184ebe` and the monotone compact-window Whitt transport. That transport
+upgrades existing diagonal pointwise weak bracket convergence to compact-window
+convergence in probability, assuming zero initialization and monotonicity. It
+does not construct the actual covariation, statistical convergence or normalized
+QIP. The proof boundary and next work order are
+[HANDOFF_COMMON_TORUS_LIMIT.md](HANDOFF_COMMON_TORUS_LIMIT.md),
+[SMX0ARC3O_PHASE1_INTEGRATION.md](SMX0ARC3O_PHASE1_INTEGRATION.md),
 [SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md),
 [SMX06OR8N_INTEGRATION.md](SMX06OR8N_INTEGRATION.md),
 [SMX01INSP_INTEGRATION.md](SMX01INSP_INTEGRATION.md),

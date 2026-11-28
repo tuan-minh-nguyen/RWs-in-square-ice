@@ -9,22 +9,30 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,518 local sources** and **950
-registered audits**, reporting **24,917 nonempty permitted-axiom groups** and
+The latest completed global gate checked **1,521 local sources** and **952
+registered audits**, reporting **24,932 nonempty permitted-axiom groups** and
 **364 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in audited declarations. Logs are
-`BUILD_1518_dependency_aware.log` and `verification/run-1518.log`. Build plus
-audit took 2,271 seconds. The `smx08tmg1` integration adds two source files,
-one audit and ten permitted-axiom groups beyond the completed 1,516-source
-checkpoint. Serial auditing used the verified local compilation cache; this
-was not a from-empty rebuild. Input hashes were unchanged. See
-[SMX08TMG1_INTEGRATION.md](SMX08TMG1_INTEGRATION.md) for the conditional
-stopped-walk-radius height transfer and
-[SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md) for the independently
-verified shortage in a proposed winding shortcut. Proof checks do not establish
-source fidelity of retained statistical premises.
+`BUILD_1521_dependency_aware.log` and `verification/run-1521.log`. Build plus
+audit took 2,361 seconds. This includes the already published reflected-height
+counting source and the new diagonal compact-window transport. Serial auditing
+used the verified local compilation cache; this was not a from-empty rebuild.
+Input hashes were unchanged. See [HANDOFF_COMMON_TORUS_LIMIT.md](HANDOFF_COMMON_TORUS_LIMIT.md)
+for the current entropy/reversible work order and
+[SMX0991ZQ_WINDING_AUDIT.md](SMX0991ZQ_WINDING_AUDIT.md) for the abandoned
+striped-winding shortcut. Proof checks do not establish source fidelity of
+retained statistical premises.
 
 Latest proof/scope records:
+
+- `SMX0ARC3O_PHASE1_INTEGRATION.md`: compact-window convergence in probability
+  for monotone diagonal bracket paths via a deterministic-limit/closed-set
+  argument and exact grid error. It requires the actual pointwise bracket
+  convergence and creates neither rates nor raw/corrected covariation.
+- `HANDOFF_COMMON_TORUS_LIMIT.md`: exact reflected-counting, entropy and
+  common-limit/reversible work order; explicit ray-Spinka uniqueness and DCHLRR
+  inputs are retained. This work is not yet proof of the common limit or main
+  theorem.
 
 - `SMX08TMG1_INTEGRATION.md`: the actual stopped-walk-radius conversion and four
   conditional both-axis `hMinusEnergy`/`reversibleEnergy` clients, with the
