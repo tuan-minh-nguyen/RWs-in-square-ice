@@ -1016,6 +1016,7 @@ AUDITS = [
     "StoppedWalkHeightVarianceAudit.lean",
     "ReflectedHeightCountingAudit.lean",
     "WhittCompactBracketWindowAudit.lean",
+    "TorusEntropyDensityAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
