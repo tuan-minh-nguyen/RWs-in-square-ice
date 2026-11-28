@@ -1057,6 +1057,14 @@ AUDITS = [
     "PhysicalFairScaleTransportAudit.lean",
     "CumulativeFairBaseResponseAudit.lean",
     "RealizedClockFourthOccupationAudit.lean",
+    "PhysicalFairScaleConvergenceAudit.lean",
+    "CumulativeChangingCellGaugeAudit.lean",
+    "TiledCorrectorQbrsumDivergenceTerminalIntegrabilityAudit.lean",
+    "RealizedClockRandomCountOccupationAudit.lean",
+    "NativeFlatFamilyGoodSeedsFlipAudit.lean",
+    "CumulativeFairBaseCorrectorAudit.lean",
+    "CorrectedNaturalNullCompletedCovariationAudit.lean",
+    "CumulativeFairOmittedDualAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

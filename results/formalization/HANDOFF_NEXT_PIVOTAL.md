@@ -24,21 +24,20 @@ and common-carrier requirements.
 ## Verified starting point and source of truth
 
 The published predecessor at this wave's start is
-`8cc6e70531c32e065d103b17535e9566210fc68b`. The follow-up registry checked **1,583 local Lean sources / 993 audits**,
-with **25,761 nonempty permitted-axiom groups** and **373 axiom-free
-reports**, in **2,383 seconds** (cache-assisted). The frozen input digest
-before and after was `9d3e8eae09b69ee6581425b28eb085ce2121de5586b55dc3ccc00cd938cc6f4b`. The records are
-`verification/final-1583-gate.json`, `verification/run-1583.log` and
-`verification/source-1583-scan.txt` under `results/formalization/`. The new
+`577e3c76350747c59da4b7aca8610f1e524bdffc`. The follow-up registry checked **1,591 local Lean sources / 1001 audits**,
+with **25,924 nonempty permitted-axiom groups** and **373 axiom-free
+reports**, in **2,342 seconds** (cache-assisted). The frozen input digest
+before and after was `ce502c693599007501ec2061132c007ba529db796f960337c4e7c609e3edf665`. The records are
+`verification/final-1591-gate.json`, `verification/run-1591.log` and
+`verification/source-1591-scan.txt` under `results/formalization/`. The new
 packages and exact remaining premises are documented in
-[SMX0N0OJN_INTEGRATION.md](SMX0N0OJN_INTEGRATION.md), with the preceding
+[SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md), with the preceding
 integrations in [SMX0JO7MN_INTEGRATION.md](SMX0JO7MN_INTEGRATION.md).
-The fair-base and normalization results do not prove the base corrector
-equation or its omitted dual bound, actual `qident` convergence, changing-cell
-statistics, random-count/spatial occupation control, a uniform nonzero spectral
-gap, or an alternative to literal all-time null visibility. The flat-star
-obstruction makes periodized/orbit transport a necessary positive-sector
-alternative, and neither intended DLR statistics nor QIP is established.
+The new corrector and omitted dual identities do not by themselves establish that
+their residual equals the one in the common-scale response client, nor do they
+supply N2/N4 smallness, changing-cell contraction, global flip invariance, a
+common predictable bracket or physical response. Full-minus-cutoff and
+orthogonal stream/forcing signs are explicit and must be matched at source.
 Fetch/check actual HEAD before the next integration, and
 do not infer completion from boards or declaration counts.
 

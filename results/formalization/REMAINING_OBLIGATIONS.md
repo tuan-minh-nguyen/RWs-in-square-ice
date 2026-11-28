@@ -9,14 +9,14 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,583 local sources** and **993
-registered audits**, reporting **25,761 nonempty permitted-axiom groups** and
-**373 axiom-free reports**. The 118 new declarations have full-@/axiom
+The latest completed global gate checked **1,591 local sources** and **1001
+registered audits**, reporting **25,924 nonempty permitted-axiom groups** and
+**373 axiom-free reports**. The 163 new declarations have full-@/axiom
 coverage. Only `propext`, `Classical.choice` and `Quot.sound` occur. Logs are
-`BUILD_1583_dependency_aware.log` and `verification/run-1583.log`; build plus
-serial registry took 2,383 seconds with unchanged frozen inputs and the
+`BUILD_1591_dependency_aware.log` and `verification/run-1591.log`; build plus
+serial registry took 2,342 seconds with unchanged frozen inputs and the
 verified cache, not from empty. Scope is documented in
-[SMX0N0OJN_INTEGRATION.md](SMX0N0OJN_INTEGRATION.md). This does not prove a
+[SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md). This does not prove a
 coherent intended realization, changing-cell statistics, physical small-mass
 response or QIP, and it does not establish source fidelity of the retained
 statistical premises.
@@ -40,6 +40,14 @@ Latest proof/scope records:
   two exact obstructions to literal all-time `hnull` and to vanishing native
   escape on positive flat-star sectors. These are not counterexamples to the
   paper, proofs of changing-cell/physical-response statistics, or QIP/results.
+- `SMX0OQWBB_INTEGRATION.md`: actual base corrector and omitted-dual operator bound,
+  with residual identification, N4/N2 and changing-cell statistics open;
+  conditional dyadic normalization convergence with explicit qadd/qident/log
+  inputs; two-cutoff cell gauge without probability or centred-sign inputs;
+  terminal current integrability without the linear qcur estimate; exact Poisson
+  spatial/unfinished occupation tails without qgood; restricted flat-family
+  flips without global invariance/positive-mass assumptions; and AE-completed
+  projected covariation without a common predictable path or bracket limit.
 - `SMX0JO7MN_INTEGRATION.md`: native flip measurability and restricted-stratum
   mass convergence without flip equimeasure; fixed-mass physical-source and
   Laplace trace identities; fixed-cutoff tiled-cell reality; normalized

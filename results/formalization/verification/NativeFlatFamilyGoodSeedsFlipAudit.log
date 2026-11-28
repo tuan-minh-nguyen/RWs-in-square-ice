@@ -1,0 +1,357 @@
+@SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measurePreserving_nativeFlip_restrict_flatFamily_of_zeroWinding_cluster.{u_1} : ∀
+  {ι : Type u_1} [Fintype.{u_1} ι] [DecidableEq.{u_1 + 1} ι]
+  {π :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment}
+  {φ : Nat → Nat},
+  @Filter.Tendsto.{0, 0} Nat Nat φ (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder) →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          SquareIce.TorusLimit.zeroWindingProbability φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0}
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π) →
+      ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+        @Function.Injective.{u_1 + 1, 1} ι SquareIce.InfiniteVolume.Lattice seeds →
+          ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)),
+            @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i)
+                hseed)
+              (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds))
+              (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds))
+'SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measurePreserving_nativeFlip_restrict_flatFamily_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.nativeFlip_preimage_goodSeeds : ∀
+  (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex) (seed : SquareIce.InfiniteVolume.Lattice)
+  (hseed : SquareIce.OddFace seed),
+  @Eq.{1} (Set.{0} SquareIce.Environment)
+    (@Set.preimage.{0, 0} SquareIce.Environment SquareIce.Environment
+      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip seed hseed)
+      (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω))
+    (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+'SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.nativeFlip_preimage_goodSeeds' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measurePreserving_nativeFlip_restrict_flatFamily_goodSeeds_of_zeroWinding_cluster.{u_1} : ∀
+  {ι : Type u_1} [Fintype.{u_1} ι] [DecidableEq.{u_1 + 1} ι]
+  {π :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment}
+  {φ : Nat → Nat},
+  @Filter.Tendsto.{0, 0} Nat Nat φ (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder) →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          SquareIce.TorusLimit.zeroWindingProbability φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0}
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π) →
+      ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+        @Function.Injective.{u_1 + 1, 1} ι SquareIce.InfiniteVolume.Lattice seeds →
+          ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)) (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex),
+            @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i)
+                hseed)
+              (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                  (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds))
+                (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω))
+              (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                  (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds))
+                (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω))
+'SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measurePreserving_nativeFlip_restrict_flatFamily_goodSeeds_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measurePreserving_nativeFlip_restrict_goodSeeds_inter_flatFamily_of_zeroWinding_cluster.{u_1} : ∀
+  {ι : Type u_1} [Fintype.{u_1} ι] [DecidableEq.{u_1 + 1} ι]
+  {π :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment}
+  {φ : Nat → Nat},
+  @Filter.Tendsto.{0, 0} Nat Nat φ (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder) →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          SquareIce.TorusLimit.zeroWindingProbability φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0}
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π) →
+      ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+        @Function.Injective.{u_1 + 1, 1} ι SquareIce.InfiniteVolume.Lattice seeds →
+          ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)) (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex),
+            @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i)
+                hseed)
+              (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                  (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                  (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds)))
+              (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                  (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                    SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                  (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds)))
+'SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measurePreserving_nativeFlip_restrict_goodSeeds_inter_flatFamily_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.finiteComponentAt_of_mem_flatFamily.{u_1} : ∀ {ι : Type u_1}
+  (seeds : ι → SquareIce.InfiniteVolume.Lattice) (i : ι) {ω : SquareIce.Environment},
+  @Membership.mem.{0, 0} SquareIce.Environment (Set.{0} SquareIce.Environment)
+      (@Set.instMembership.{0} SquareIce.Environment) (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds) ω →
+    SquareIce.ComponentBandBridge.FiniteComponentAt (seeds i) ω
+'SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.finiteComponentAt_of_mem_flatFamily' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measureReal_nativeFlip_restrict_goodSeeds_inter_flatFamily_of_zeroWinding_cluster.{u_1} : ∀
+  {ι : Type u_1} [Fintype.{u_1} ι] [DecidableEq.{u_1 + 1} ι]
+  {π :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment}
+  {φ : Nat → Nat},
+  @Filter.Tendsto.{0, 0} Nat Nat φ (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder) →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          SquareIce.TorusLimit.zeroWindingProbability φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0}
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π) →
+      ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+        @Function.Injective.{u_1 + 1, 1} ι SquareIce.InfiniteVolume.Lattice seeds →
+          ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)) (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+            {C : Set.{0} SquareIce.Environment},
+            @MeasurableSet.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment C →
+              @Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                    (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                      (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                      (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds)))
+                  (@Set.preimage.{0, 0} SquareIce.Environment SquareIce.Environment
+                    (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i)
+                      hseed)
+                    C))
+                (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                    (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                    (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                      (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                      (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds)))
+                  C)
+'SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measureReal_nativeFlip_restrict_goodSeeds_inter_flatFamily_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measureReal_nativeFlip_preimage_inter_goodSeeds_flatFamily_of_zeroWinding_cluster.{u_1} : ∀
+  {ι : Type u_1} [Fintype.{u_1} ι] [DecidableEq.{u_1 + 1} ι]
+  {π :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment}
+  {φ : Nat → Nat},
+  @Filter.Tendsto.{0, 0} Nat Nat φ (@Filter.atTop.{0} Nat Nat.instPreorder) (@Filter.atTop.{0} Nat Nat.instPreorder) →
+    @Filter.Tendsto.{0, 0} Nat
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@Function.comp.{1, 1, 1} Nat Nat
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          SquareIce.TorusLimit.zeroWindingProbability φ)
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0}
+          (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+          π) →
+      ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+        @Function.Injective.{u_1 + 1, 1} ι SquareIce.InfiniteVolume.Lattice seeds →
+          ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)) (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+            {C : Set.{0} SquareIce.Environment},
+            @MeasurableSet.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment C →
+              @Eq.{1} Real
+                (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                  (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                    (@Set.preimage.{0, 0} SquareIce.Environment SquareIce.Environment
+                      (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip
+                        (seeds i) hseed)
+                      C)
+                    (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                      (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                      (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds))))
+                (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                  (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                    SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                  (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment) C
+                    (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                      (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                        SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                      (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds))))
+'SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measureReal_nativeFlip_preimage_inter_goodSeeds_flatFamily_of_zeroWinding_cluster' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measurePreserving_nativeFlip_restrict_goodSeeds_inter_flatFamily_of_zeroWinding_limit.{u_1} : ∀
+  {ι : Type u_1} [Fintype.{u_1} ι] [DecidableEq.{u_1 + 1} ι]
+  {π :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment},
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      SquareIce.TorusLimit.zeroWindingProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π) →
+    ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+      @Function.Injective.{u_1 + 1, 1} ι SquareIce.InfiniteVolume.Lattice seeds →
+        ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)) (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex),
+          @MeasureTheory.MeasurePreserving.{0, 0} SquareIce.Environment SquareIce.Environment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+            (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i) hseed)
+            (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+              (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds)))
+            (@MeasureTheory.Measure.restrict.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+              (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+              (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                  SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds)))
+'SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measurePreserving_nativeFlip_restrict_goodSeeds_inter_flatFamily_of_zeroWinding_limit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measureReal_nativeFlip_preimage_inter_goodSeeds_flatFamily_of_zeroWinding_limit.{u_1} : ∀
+  {ι : Type u_1} [Fintype.{u_1} ι] [DecidableEq.{u_1 + 1} ι]
+  {π :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment},
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      SquareIce.TorusLimit.zeroWindingProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π) →
+    ∀ (seeds : ι → SquareIce.InfiniteVolume.Lattice),
+      @Function.Injective.{u_1 + 1, 1} ι SquareIce.InfiniteVolume.Lattice seeds →
+        ∀ (i : ι) (hseed : SquareIce.OddFace (seeds i)) (s : Finset.{0} SquareIce.ComponentBandBridge.OddFaceIndex)
+          {C : Set.{0} SquareIce.Environment},
+          @MeasurableSet.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment C →
+            @Eq.{1} Real
+              (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                  (@Set.preimage.{0, 0} SquareIce.Environment SquareIce.Environment
+                    (SquareIce.ComponentBandBridge.CompatibleO1.NativeBoundedComponentDLR.boundedComponentFlip (seeds i)
+                      hseed)
+                    C)
+                  (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                    (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                    (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds))))
+              (@MeasureTheory.Measure.real.{0} SquareIce.Environment
+                SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+                (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+                (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment) C
+                  (@Inter.inter.{0} (Set.{0} SquareIce.Environment) (@Set.instInter.{0} SquareIce.Environment)
+                    (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                      SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality.GoodSeeds s ω)
+                    (@SquareIce.TorusLimit.FlatStar.FlatFamilyEvent.{u_1} ι seeds))))
+'SquareIce.TorusLimit.NativeFlatFamilyGoodSeedsFlip.measureReal_nativeFlip_preimage_inter_goodSeeds_flatFamily_of_zeroWinding_limit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

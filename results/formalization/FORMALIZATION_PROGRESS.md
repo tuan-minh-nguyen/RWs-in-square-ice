@@ -15,16 +15,16 @@ a theorem retains `A → MissingInput → B` as one of its assumptions.
 
 ## Verified checkpoint
 
-The canonical **1,583-source / 993-audit** run completed. It reported
-**25,761 nonempty permitted-axiom groups** and **373 axiom-free reports**,
+The canonical **1,591-source / 1001-audit** run completed. It reported
+**25,924 nonempty permitted-axiom groups** and **373 axiom-free reports**,
 using only `propext`, `Classical.choice` and `Quot.sound`. No Lean error or
 warning was reported. The frozen input digest is
-`9d3e8eae09b69ee6581425b28eb085ce2121de5586b55dc3ccc00cd938cc6f4b`. The build and registry took 2,383 seconds, cache-assisted and
+`ce502c693599007501ec2061132c007ba529db796f960337c4e7c609e3edf665`. The build and registry took 2,342 seconds, cache-assisted and
 not from empty; inputs are byte-identical before and after. Exact records are
-`BUILD_1583_dependency_aware.log`, `verification/run-1583.log`,
-`verification/final-1583-gate.json`, and `verification/source-1583-scan.txt`.
-The 118 new declarations are scoped in
-[SMX0N0OJN_INTEGRATION.md](SMX0N0OJN_INTEGRATION.md). Their statistical inputs
+`BUILD_1591_dependency_aware.log`, `verification/run-1591.log`,
+`verification/final-1591-gate.json`, and `verification/source-1591-scan.txt`.
+The 163 new declarations are scoped in
+[SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md). Their statistical inputs
 are not discharged by this checkpoint, and the weights below are not
 mechanically increased.
 

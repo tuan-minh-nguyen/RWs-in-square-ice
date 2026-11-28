@@ -1,0 +1,8 @@
+import SquareIce.Probability.PhysicalFairScaleConvergence
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.FullPlaneWalk.PhysicalFairScaleConvergence.paperDyadicNormalizationRatio_tendsto_one_of_qident_qadd_of_log_scale
+#print axioms SquareIce.FullPlaneWalk.PhysicalFairScaleConvergence.paperDyadicNormalizationRatio_tendsto_one_of_qident_qadd_of_log_scale

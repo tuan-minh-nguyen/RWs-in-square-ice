@@ -1,0 +1,45 @@
+/-
+Copyright (c) 2026 Square Ice formalisation contributors.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import SquareIce.Components.CumulativeChangingCellGauge
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+set_option autoImplicit false
+
+/- Full-@ signatures and individual axiom reports for every source declaration. -/
+
+#check @SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.PhaseShellConstantBetween
+#print axioms SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.PhaseShellConstantBetween
+
+#check @SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.measurableSet_phaseShellConstantBetween
+#print axioms SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.measurableSet_phaseShellConstantBetween
+
+#check @SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.normalizedPhaseValue_eq_of_phaseShellConstantBetween
+#print axioms SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.normalizedPhaseValue_eq_of_phaseShellConstantBetween
+
+#check @SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.cumulativeIntervalPhaseValue
+#print axioms SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.cumulativeIntervalPhaseValue
+
+#check @SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.CumulativeCellConstantBetween
+#print axioms SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.CumulativeCellConstantBetween
+
+#check @SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.measurableSet_cumulativeCellConstantBetween
+#print axioms SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.measurableSet_cumulativeCellConstantBetween
+
+#check @SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.cellFaceData_cumulativeNormalized_twoCutoffs_of_cellConstant
+#print axioms SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.cellFaceData_cumulativeNormalized_twoCutoffs_of_cellConstant
+
+#check @SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.potentialShearDatum
+#print axioms SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.potentialShearDatum
+
+#check @SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.shearDatum_eq_sub_smul_potentialShearDatum
+#print axioms SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.shearDatum_eq_sub_smul_potentialShearDatum
+
+#check @SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.observableCoarse_shearDatum_quadratic
+#print axioms SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.observableCoarse_shearDatum_quadratic
+
+#check @SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.cumulativeNormalized_observableCoarse_twoCutoffs_of_cellConstant
+#print axioms SquareIce.ComponentBandBridge.CumulativeChangingCellGauge.cumulativeNormalized_observableCoarse_twoCutoffs_of_cellConstant
