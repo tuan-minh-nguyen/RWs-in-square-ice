@@ -1127,6 +1127,14 @@ AUDITS = [
     "DKKLMSignedEdgeLawsAudit.lean",
     "FrozenFibreObstructionAudit.lean",
     "WindingNonMeasurabilityAudit.lean",
+    "ProjectedSignedLawAudit.lean",
+    "HomogeneousCircuitMarkovAudit.lean",
+    "BothZeroCircuitObstructionAudit.lean",
+    "PartialCircuitExploredObstructionAudit.lean",
+    "ChargedFrozenFibreAudit.lean",
+    "DKKLMLemma18_5TransportAudit.lean",
+    "DKKLMLemma18_5TransportAxiomScan.lean",
+    "ZeroWindingProjectionObstructionAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

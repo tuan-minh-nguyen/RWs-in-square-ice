@@ -1807,6 +1807,13 @@ import SquareIce.TorusLimit.DKKLMPartialCircuitComparison
 import SquareIce.TorusLimit.DKKLMSignedEdgeLaws
 import SquareIce.TorusLimit.FrozenFibreObstruction
 import SquareIce.TorusLimit.WindingNonMeasurability
+import SquareIce.TorusLimit.ProjectedSignedLaw
+import SquareIce.TorusLimit.HomogeneousCircuitMarkov
+import SquareIce.TorusLimit.BothZeroCircuitObstruction
+import SquareIce.TorusLimit.PartialCircuitExploredObstruction
+import SquareIce.TorusLimit.ChargedFrozenFibre
+import SquareIce.TorusLimit.DKKLMLemma18_5Transport
+import SquareIce.TorusLimit.ZeroWindingProjectionObstruction
 import SquareIce.Probability.ActualCutArmDyadic
 import SquareIce.Probability.ActualCutArmAngularObstruction
 import SquareIce.Components.ZeroWindingFibreFiniteEnergy
