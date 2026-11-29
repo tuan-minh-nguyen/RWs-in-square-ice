@@ -61,15 +61,21 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,626 local Lean modules and 1026 registered audits**;
+- **1,652 local Lean modules and 1,038 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited declarations,
-  including **26,462 permitted axiom groups** and **374 axiom-free reports**.
+  including **27,017 permitted axiom groups** and **376 axiom-free reports**.
 
-The root build is `BUILD_1626_dependency_aware.log`, and the complete registry is
-`verification/run-1626.log`, both under `results/formalization/`. Total elapsed
-time was 3,015 seconds with the verified cache, not a from-empty rebuild.
+The root build is `BUILD_1652_dependency_aware.log`, and the complete registry is
+`verification/run-1652.log`, both under `results/formalization/`. Total elapsed
+time was 2,484 seconds with the verified cache, not a from-empty rebuild.
 The input digest and exact counts are in
-[`verification/final-1626-gate.json`](results/formalization/verification/final-1626-gate.json).
+[`verification/final-1652-gate.json`](results/formalization/verification/final-1652-gate.json).
+
+This includes Gate A's fixed-time backward residual/bracket comparison and the
+ordered rectangle-crossing event, periodic embedding and bounded-width packing
+bound. The uniform successive-pair decrement, quadratic arm law, entire
+crossing-tail record and main theorem remain open; see
+[`HANDOFF_ORDERED_CROSSINGS.md`](results/formalization/HANDOFF_ORDERED_CROSSINGS.md).
 
 The new packages prove forward completed-jump compensation, changing-cell quadratic moments, an exact
 residual covariance defect, forward completed-jump martingales and terminal hcur decompositions, fixed-mass

@@ -28,15 +28,16 @@ name changes that fact.
 
 ## Baseline versus private work
 
-The last **published** complete Lean registry before this handout was
-**1,626 modules / 1,026 audits**, not the paper's main theorem. Gate A later
-fixed-time backward residual/bracket comparison has a recorded 1,650-module /
-1,037-audit passing registry, with 26,980 permitted nonempty axiom groups and
-376 axiom-free reports. Its source, tests and publication rerun are still in
-the coordinator's workspace at the time of writing. Check the current GitHub
-root and `GATE_A_BACKWARD_COMPARISON.md` before deciding whether any of it is
-available to you. **Do not assume a private module is imported on public
-`main`, and do not duplicate Gate A.**
+The **published combined checkpoint** is now **1,652 modules / 1,038 audits**,
+with 27,017 permitted nonempty axiom groups and 376 axiom-free reports. It
+contains Gate A's exact fixed-time backward comparison and the ordered
+rectangle-crossing event, torus embedding, common-limit convergence and
+bounded-width packing bound. See `GATE_A_BACKWARD_COMPARISON.md` and
+[HANDOFF_ORDERED_CROSSINGS.md](HANDOFF_ORDERED_CROSSINGS.md). The successive
+ordered-pair decrement, its uniform finite-volume law and the complete tail
+records remain open. **Do not duplicate Gate A or the ordered geometric
+threshold embedding, and do not assume another private module is imported on
+public `main`.**
 
 The recent first-pair/crossing/radius geometry packages listed below were
 independently read and replayed, but are private accepted fragments during

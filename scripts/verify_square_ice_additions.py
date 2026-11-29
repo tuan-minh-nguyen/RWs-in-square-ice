@@ -1101,6 +1101,7 @@ AUDITS = [
     "TiledCorrectorForwardBackwardResidualIntegrabilityAudit.lean",
     "TiledCorrectorForwardRealTimeDefectAudit.lean",
     "TiledCorrectorForwardResidualAudit.lean",
+    "OrderedRectangleCrossingsAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

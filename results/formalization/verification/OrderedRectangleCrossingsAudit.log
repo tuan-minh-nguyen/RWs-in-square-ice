@@ -1,0 +1,613 @@
+SquareIce.OrderedRectangleCrossings.crossingProgress : Fin
+    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+  Prod.{0, 0} Int Int → Int
+'SquareIce.OrderedRectangleCrossings.crossingProgress' depends on axioms: [propext]
+SquareIce.OrderedRectangleCrossings.crossingOrder : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+  Prod.{0, 0} Int Int → Int
+'SquareIce.OrderedRectangleCrossings.crossingOrder' depends on axioms: [propext]
+SquareIce.OrderedRectangleCrossings.crossingStart : Nat →
+  Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int
+'SquareIce.OrderedRectangleCrossings.crossingStart' depends on axioms: [propext]
+@SquareIce.OrderedRectangleCrossings.mem_crossingRectangle_iff : ∀ {x z : Prod.{0, 0} Int Int} {n : Nat}
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+  Iff
+    (@Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+      (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+      (SquareIce.Components.integerToPlane z))
+    (And
+      (And
+        (@LE.le.{0} Int Int.instLEInt (SquareIce.OrderedRectangleCrossings.crossingStart n d)
+          (SquareIce.OrderedRectangleCrossings.crossingProgress d
+            (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+              (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) z x)))
+        (@LE.le.{0} Int Int.instLEInt
+          (SquareIce.OrderedRectangleCrossings.crossingProgress d
+            (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+              (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) z x))
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+            (SquareIce.OrderedRectangleCrossings.crossingStart n d) (@Nat.cast.{0} Int instNatCastInt n))))
+      (And
+        (@LE.le.{0} Int Int.instLEInt
+          (@Neg.neg.{0} Int Int.instNegInt
+            (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+              (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24))) (@Nat.cast.{0} Int instNatCastInt n)))
+          (SquareIce.OrderedRectangleCrossings.crossingOrder d
+            (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+              (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) z x)))
+        (@LE.le.{0} Int Int.instLEInt
+          (SquareIce.OrderedRectangleCrossings.crossingOrder d
+            (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int) (Prod.{0, 0} Int Int)
+              (@instHSub.{0} (Prod.{0, 0} Int Int) (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) z x))
+          (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+            (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24))) (@Nat.cast.{0} Int instNatCastInt n)))))
+'SquareIce.OrderedRectangleCrossings.mem_crossingRectangle_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.CrossesFrom : (Int → List.{0} (Prod.{0, 0} Int Int) → Prop) →
+  Prod.{0, 0} Int Int →
+    Nat → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → Prod.{0, 0} Int Int → Prop
+'SquareIce.OrderedRectangleCrossings.CrossesFrom' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.HasOrderedCrossingsOn : (Int → List.{0} (Prod.{0, 0} Int Int) → Prop) →
+  Prod.{0, 0} Int Int → Nat → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → Nat → Prop
+'SquareIce.OrderedRectangleCrossings.HasOrderedCrossingsOn' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.hasOrderedCrossingsOn_congr : ∀ {p q : Int → List.{0} (Prod.{0, 0} Int Int) → Prop}
+  {x : Prod.{0, 0} Int Int} {n m : Nat} {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))}
+  {sign : Int},
+  (∀ (s : Int) (path : List.{0} (Prod.{0, 0} Int Int)),
+      (∀ (v : Prod.{0, 0} Int Int),
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+              (@List.instMembership.{0} (Prod.{0, 0} Int Int)) path v →
+            @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+              (SquareIce.Components.integerToPlane v)) →
+        Iff (p s path) (q s path)) →
+    Iff (SquareIce.OrderedRectangleCrossings.HasOrderedCrossingsOn p x n d sign m)
+      (SquareIce.OrderedRectangleCrossings.HasOrderedCrossingsOn q x n d sign m)
+'SquareIce.OrderedRectangleCrossings.hasOrderedCrossingsOn_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.HasOrderedCrossings : (Prod.{0, 0} Int Int → Int) →
+  Prod.{0, 0} Int Int → Nat → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → Nat → Prop
+'SquareIce.OrderedRectangleCrossings.HasOrderedCrossings' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.HasOrderedCrossings.prefix : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {x : Prod.{0, 0} Int Int} {n : Nat} {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))}
+  {sign : Int} {a b : Nat},
+  @LE.le.{0} Nat instLENat a b →
+    SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign b →
+      SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign a
+'SquareIce.OrderedRectangleCrossings.HasOrderedCrossings.prefix' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.HasOrderedCrossings.dropFirst : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {x : Prod.{0, 0} Int Int} {n : Nat} {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))}
+  {sign : Int} {m : Nat},
+  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d (@Neg.neg.{0} Int Int.instNegInt sign) m
+'SquareIce.OrderedRectangleCrossings.HasOrderedCrossings.dropFirst' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.HasOrderedCrossings.length_le : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {x : Prod.{0, 0} Int Int} {n : Nat} {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))}
+  {sign : Int} {m : Nat},
+  SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign m →
+    @LE.le.{0} Nat instLENat m
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 48) (instOfNatNat (nat_lit 48))) n)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+'SquareIce.OrderedRectangleCrossings.HasOrderedCrossings.length_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.orderedCrossingCount : (Prod.{0, 0} Int Int → Int) →
+  Prod.{0, 0} Int Int → Nat → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Nat
+'SquareIce.OrderedRectangleCrossings.orderedCrossingCount' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.le_orderedCrossingCount_iff : ∀ (h : Prod.{0, 0} Int Int → Int)
+  (x : Prod.{0, 0} Int Int) (n : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (j : Nat),
+  Iff
+    (@LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+      (SquareIce.OrderedRectangleCrossings.orderedCrossingCount h x n d))
+    (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j))
+'SquareIce.OrderedRectangleCrossings.le_orderedCrossingCount_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.le_two_add_orderedCrossingCount : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {x : Prod.{0, 0} Int Int} {n m : Nat} {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))}
+  {sign : Int},
+  Or (@Eq.{1} Int sign (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      (@Eq.{1} Int sign (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+    SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign m →
+      @LE.le.{0} Nat instLENat m
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (SquareIce.OrderedRectangleCrossings.orderedCrossingCount h x n d))
+'SquareIce.OrderedRectangleCrossings.le_two_add_orderedCrossingCount' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ : SquareIce.Environment →
+  Prod.{0, 0} Int Int → Real → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Nat
+'SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.le_actualOrderedCrossingZ_iff : ∀ (ω : SquareIce.Environment)
+  (x : Prod.{0, 0} Int Int) (t : Real) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (j : Nat),
+  Iff
+    (@LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+      (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d))
+    (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings (SquareIce.normalizedHeight ω) x (SquareIce.crossingN t) d
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j))
+'SquareIce.OrderedRectangleCrossings.le_actualOrderedCrossingZ_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.mem_centeredFaceBox_of_mem_crossingRectangle : ∀ {x z : Prod.{0, 0} Int Int}
+  {n : Nat} {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))},
+  @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+      (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+      (SquareIce.Components.integerToPlane z) →
+    @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (Finset.{0} (Prod.{0, 0} Int Int))
+      (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} Int Int)) (Prod.{0, 0} Int Int)
+        (@Finset.instSetLike.{0} (Prod.{0, 0} Int Int)))
+      (SquareIce.centeredFaceBox x
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 24) (instOfNatNat (nat_lit 24))) n))
+      z
+'SquareIce.OrderedRectangleCrossings.mem_centeredFaceBox_of_mem_crossingRectangle' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.signedAgreementPath_congr✝ : ∀ {h g : Prod.{0, 0} Int Int → Int} {sign : Int}
+  {p : List.{0} (Prod.{0, 0} Int Int)},
+  (∀ (v : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+          (@List.instMembership.{0} (Prod.{0, 0} Int Int)) p v →
+        @Eq.{1} Int (h v) (g v)) →
+    SquareIce.SignedAgreementPath h sign p → SquareIce.SignedAgreementPath g sign p
+'_private.SquareIce.Components.OrderedRectangleCrossings.0.SquareIce.OrderedRectangleCrossings.signedAgreementPath_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_congr : ∀ {h g : Prod.{0, 0} Int Int → Int}
+  {x : Prod.{0, 0} Int Int} {n m : Nat} {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))}
+  {sign : Int},
+  (∀ (v : Prod.{0, 0} Int Int),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+          (SquareIce.Components.integerToPlane v) →
+        @Eq.{1} Int (h v) (g v)) →
+    Iff (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d sign m)
+      (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings g x n d sign m)
+'SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.evenSpin_height_add_two✝ : ∀ (h : Prod.{0, 0} Int Int → Int)
+  (z : Prod.{0, 0} Int Int),
+  @Eq.{1} Int
+    (SquareIce.evenSpin
+      (fun v =>
+        @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h v)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      z)
+    (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin h z))
+'_private.SquareIce.Components.OrderedRectangleCrossings.0.SquareIce.OrderedRectangleCrossings.evenSpin_height_add_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.signedAgreementPath_height_add_two✝ : ∀ (h : Prod.{0, 0} Int Int → Int) (s : Int)
+  (path : List.{0} (Prod.{0, 0} Int Int)),
+  Iff
+    (SquareIce.SignedAgreementPath
+      (fun z =>
+        @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      s path)
+    (SquareIce.SignedAgreementPath h (@Neg.neg.{0} Int Int.instNegInt s) path)
+'_private.SquareIce.Components.OrderedRectangleCrossings.0.SquareIce.OrderedRectangleCrossings.signedAgreementPath_height_add_two' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_height_add_two_iff : ∀ (h : Prod.{0, 0} Int Int → Int)
+  (x : Prod.{0, 0} Int Int) (n : Nat) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (sign : Int) (m : Nat),
+  Iff
+    (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+      (fun z =>
+        @HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (h z)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      x n d sign m)
+    (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings h x n d (@Neg.neg.{0} Int Int.instNegInt sign) m)
+'SquareIce.OrderedRectangleCrossings.hasOrderedCrossings_height_add_two_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.TorusDiagonalAdjacent : (L : Nat) →
+  SquareIce.Environment.Torus.Vertex L → SquareIce.Environment.Torus.Vertex L → Prop
+'SquareIce.TorusLimit.TorusDiagonalAdjacent' depends on axioms: [propext, Quot.sound.{u}]
+@SquareIce.TorusLimit.eq_of_cast_eq_of_abs_sub_lt✝ : ∀ {L : Nat} {a b : Int},
+  @Eq.{1} (ZMod L)
+      (@Int.cast.{0} (ZMod L)
+        (@AddGroupWithOne.toIntCast.{0} (ZMod L)
+          (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L))))
+        a)
+      (@Int.cast.{0} (ZMod L)
+        (@AddGroupWithOne.toIntCast.{0} (ZMod L)
+          (@Ring.toAddGroupWithOne.{0} (ZMod L) (@CommRing.toRing.{0} (ZMod L) (ZMod.commRing L))))
+        b) →
+    @LT.lt.{0} Int Int.instLTInt
+        (@abs.{0} Int instLatticeInt Int.instAddGroup
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) b a))
+        (@Nat.cast.{0} Int instNatCastInt L) →
+      @Eq.{1} Int a b
+'_private.SquareIce.TorusLimit.OrderedRectangleCrossings.0.SquareIce.TorusLimit.eq_of_cast_eq_of_abs_sub_lt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.abs_sub_le_of_mem_crossingRectangle✝ : ∀ {x u v : SquareIce.InfiniteVolume.Lattice} {n : Nat}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))},
+  @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+      (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+      (SquareIce.Components.integerToPlane u) →
+    @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+        (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+        (SquareIce.Components.integerToPlane v) →
+      And
+        (@LE.le.{0} Int Int.instLEInt
+          (@abs.{0} Int instLatticeInt Int.instAddGroup
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.fst.{0, 0} Int Int v)
+              (@Prod.fst.{0, 0} Int Int u)))
+          (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+            (@OfNat.ofNat.{0} Int (nat_lit 48) (@instOfNat (nat_lit 48))) (@Nat.cast.{0} Int instNatCastInt n)))
+        (@LE.le.{0} Int Int.instLEInt
+          (@abs.{0} Int instLatticeInt Int.instAddGroup
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Prod.snd.{0, 0} Int Int v)
+              (@Prod.snd.{0, 0} Int Int u)))
+          (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+            (@OfNat.ofNat.{0} Int (nat_lit 48) (@instOfNat (nat_lit 48))) (@Nat.cast.{0} Int instNatCastInt n)))
+'_private.SquareIce.TorusLimit.OrderedRectangleCrossings.0.SquareIce.TorusLimit.abs_sub_le_of_mem_crossingRectangle' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.injOn_vertexMod_crossingRectangle : ∀ {L n : Nat} {x : SquareIce.InfiniteVolume.Lattice}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))},
+  @LT.lt.{0} Nat instLTNat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 48) (instOfNatNat (nat_lit 48))) n)
+      L →
+    @Set.InjOn.{0, 0} (Prod.{0, 0} Int Int) (SquareIce.Environment.Torus.Vertex L) (SquareIce.TorusLimit.vertexMod L)
+      (@Set.ofPred.{0} (Prod.{0, 0} Int Int) fun z =>
+        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+          (SquareIce.Components.integerToPlane z))
+'SquareIce.TorusLimit.injOn_vertexMod_crossingRectangle' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.diagonalAdjacent_sub_iff✝ : ∀ (u v : SquareIce.InfiniteVolume.Lattice),
+  Iff
+    (SquareIce.DiagonalAdjacent
+      (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+        (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@HSub.hSub.{0, 0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        SquareIce.InfiniteVolume.Lattice
+        (@instHSub.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instSub.{0, 0} Int Int Int.instSub Int.instSub)) v u))
+    (SquareIce.DiagonalAdjacent u v)
+'_private.SquareIce.TorusLimit.OrderedRectangleCrossings.0.SquareIce.TorusLimit.diagonalAdjacent_sub_iff' depends on axioms: [propext,
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.torusDiagonalAdjacent_iff_of_mem_crossingRectangle : ∀ {L n : Nat}
+  {x u v : SquareIce.InfiniteVolume.Lattice} {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))},
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 48) (instOfNatNat (nat_lit 48))) n)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      L →
+    @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+        (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+        (SquareIce.Components.integerToPlane u) →
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+          (SquareIce.Components.integerToPlane v) →
+        Iff
+          (SquareIce.TorusLimit.TorusDiagonalAdjacent L (SquareIce.TorusLimit.vertexMod L u)
+            (SquareIce.TorusLimit.vertexMod L v))
+          (SquareIce.DiagonalAdjacent u v)
+'SquareIce.TorusLimit.torusDiagonalAdjacent_iff_of_mem_crossingRectangle' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.TorusSignedAgreementPath : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    @SquareIce.TorusLimit.ZeroWindingEnvironment L inst → Int → List.{0} SquareIce.InfiniteVolume.Lattice → Prop
+'SquareIce.TorusLimit.TorusSignedAgreementPath' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.torusSignedAgreementPath_iff : ∀ {L n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst) {x : SquareIce.InfiniteVolume.Lattice}
+  {d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))} {sign : Int}
+  {path : List.{0} SquareIce.InfiniteVolume.Lattice},
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 48) (instOfNatNat (nat_lit 48))) n)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      L →
+    (∀ (z : SquareIce.InfiniteVolume.Lattice),
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+            (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) path z →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real)) (SquareIce.crossingRectangle x n d)
+            (SquareIce.Components.integerToPlane z)) →
+      Iff (@SquareIce.TorusLimit.TorusSignedAgreementPath L inst ω sign path)
+        (SquareIce.SignedAgreementPath
+          (SquareIce.normalizedHeight
+            (@SquareIce.TorusLimit.periodicLift L
+              (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                (fun ω => @SquareIce.TorusLimit.ZeroWinding L inst ω) ω)))
+          sign path)
+'SquareIce.TorusLimit.torusSignedAgreementPath_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.torusHasOrderedCrossings_iff : ∀ {L n : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst) (x : SquareIce.InfiniteVolume.Lattice)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 48) (instOfNatNat (nat_lit 48))) n)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      L →
+    Iff
+      (SquareIce.OrderedRectangleCrossings.HasOrderedCrossingsOn
+        (@SquareIce.TorusLimit.TorusSignedAgreementPath L inst ω) x n d sign m)
+      (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+        (SquareIce.normalizedHeight
+          (@SquareIce.TorusLimit.periodicLift L
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω => @SquareIce.TorusLimit.ZeroWinding L inst ω) ω)))
+        x n d sign m)
+'SquareIce.TorusLimit.torusHasOrderedCrossings_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@SquareIce.TorusLimit.le_actualOrderedCrossingZ_periodicLift_iff : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (ω : @SquareIce.TorusLimit.ZeroWindingEnvironment L inst) (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (j : Nat),
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 48) (instOfNatNat (nat_lit 48))) (SquareIce.crossingN t))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      L →
+    Iff
+      (@LE.le.{0} Nat instLENat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+        (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ
+          (@SquareIce.TorusLimit.periodicLift L
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω => @SquareIce.TorusLimit.ZeroWinding L inst ω) ω))
+          x t d))
+      (SquareIce.OrderedRectangleCrossings.HasOrderedCrossingsOn
+        (@SquareIce.TorusLimit.TorusSignedAgreementPath L inst ω) x (SquareIce.crossingN t) d
+        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j))
+'SquareIce.TorusLimit.le_actualOrderedCrossingZ_periodicLift_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.orderedCrossingEvent : SquareIce.InfiniteVolume.Lattice →
+  Real → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Int → Nat → Set.{0} SquareIce.Environment
+'SquareIce.TorusLimit.orderedCrossingEvent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.isClopen_orderedCrossingEvent : ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @IsClopen.{0} SquareIce.Environment SquareIce.EnvironmentCompact.environmentTopologicalSpace
+    (SquareIce.TorusLimit.orderedCrossingEvent x t d sign m)
+'SquareIce.TorusLimit.isClopen_orderedCrossingEvent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+SquareIce.TorusLimit.zeroWindingProbability_orderedCrossingEvent : ∀ (k : Nat) (x : SquareIce.InfiniteVolume.Lattice)
+  (t : Real) (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 48) (instOfNatNat (nat_lit 48))) (SquareIce.crossingN t))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+    @Eq.{1} ENNReal
+      (@DFunLike.coe.{1, 1, 1}
+        (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+        (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment (SquareIce.TorusLimit.zeroWindingProbability k))
+        (SquareIce.TorusLimit.orderedCrossingEvent x t d sign m))
+      (@DFunLike.coe.{1, 1, 1}
+        (@MeasureTheory.Measure.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯))
+        (Set.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯))
+        (fun x => ENNReal)
+        (@MeasureTheory.Measure.instFunLike.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯))
+        (@SquareIce.TorusLimit.zeroWindingMeasure
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          ⋯ ⋯)
+        (@Set.ofPred.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            ⋯)
+          fun ω =>
+          SquareIce.OrderedRectangleCrossings.HasOrderedCrossingsOn
+            (@SquareIce.TorusLimit.TorusSignedAgreementPath
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              ⋯ ω)
+            x (SquareIce.crossingN t) d sign m))
+'SquareIce.TorusLimit.zeroWindingProbability_orderedCrossingEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.tendsto_zeroWinding_orderedCrossingEvent : ∀
+  {π :
+    @MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+      SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment},
+  @Filter.Tendsto.{0, 0} Nat
+      (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+        SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+      SquareIce.TorusLimit.zeroWindingProbability (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (@nhds.{0}
+        (@MeasureTheory.ProbabilityMeasure.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+        (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{0} SquareIce.Environment
+          SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment
+          SquareIce.EnvironmentCompact.environmentTopologicalSpace ⋯)
+        π) →
+    ∀ (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+      (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (sign : Int) (m : Nat),
+      @Filter.Tendsto.{0, 0} Nat ENNReal
+        (fun k =>
+          @DFunLike.coe.{1, 1, 1}
+            (@MeasureTheory.Measure.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                ⋯)
+              (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                ⋯))
+            (Set.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                ⋯))
+            (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                ⋯)
+              (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                ⋯))
+            (@SquareIce.TorusLimit.zeroWindingMeasure
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              ⋯ ⋯)
+            (@Set.ofPred.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                ⋯)
+              fun ω =>
+              SquareIce.OrderedRectangleCrossings.HasOrderedCrossingsOn
+                (@SquareIce.TorusLimit.TorusSignedAgreementPath
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  ⋯ ω)
+                x (SquareIce.crossingN t) d sign m))
+        (@Filter.atTop.{0} Nat Nat.instPreorder)
+        (@nhds.{0} ENNReal ENNReal.instTopologicalSpace
+          (@DFunLike.coe.{1, 1, 1}
+            (@MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+            (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+            (@MeasureTheory.ProbabilityMeasure.toMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment π)
+            (SquareIce.TorusLimit.orderedCrossingEvent x t d sign m)))
+'SquareIce.TorusLimit.tendsto_zeroWinding_orderedCrossingEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.exists_orderedCrossing_tail_of_bounded_width : ∀ (N : Nat),
+  ∃ q,
+    And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+      (And (@LT.lt.{0} Real Real.instLT q (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (∀
+          (μ : @MeasureTheory.Measure.{0} SquareIce.Environment SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+          [@MeasureTheory.IsProbabilityMeasure.{0} SquareIce.Environment
+              SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment μ]
+          (x : SquareIce.InfiniteVolume.Lattice) (t : Real)
+          (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (j : Nat),
+          @LE.le.{0} Nat instLENat (SquareIce.crossingN t) N →
+            @LE.le.{0} ENNReal ENNReal.instLE
+              (@DFunLike.coe.{1, 1, 1}
+                (@MeasureTheory.Measure.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                (Set.{0} SquareIce.Environment) (fun x => ENNReal)
+                (@MeasureTheory.Measure.instFunLike.{0} SquareIce.Environment
+                  SquareIce.InfiniteVolume.instMeasurableSpaceEnvironment)
+                μ
+                (@Set.ofPred.{0} SquareIce.Environment fun ω =>
+                  @LE.le.{0} Nat instLENat
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+                    (SquareIce.OrderedRectangleCrossings.actualOrderedCrossingZ ω x t d)))
+              (ENNReal.ofReal
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) q
+                    j)))))
+'SquareIce.TorusLimit.exists_orderedCrossing_tail_of_bounded_width' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

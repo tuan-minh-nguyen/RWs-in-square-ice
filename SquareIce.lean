@@ -1773,3 +1773,5 @@ import SquareIce.Probability.TiledCorrectorForwardResidualAnnealed
 import SquareIce.Probability.TiledCorrectorForwardResidualHcur
 import SquareIce.Probability.TiledCorrectorForwardResidualOccupation
 import SquareIce.Probability.TiledCorrectorForwardStraddleDefect
+import SquareIce.Components.OrderedRectangleCrossings
+import SquareIce.TorusLimit.OrderedRectangleCrossings

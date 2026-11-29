@@ -1,7 +1,12 @@
-**Publication status:** the consolidated **1,650-source / 1,037-audit** registry
+**Publication status:** the consolidated **1,652-source / 1,038-audit** registry
 is complete. It includes the exact fixed-time backward residual/bracket comparison
 and its two hcur corollaries. They are proved from actual adjoint finite histories,
 not by assuming the backward comparison or a target-law reversal invariance.
+It also includes the exact ordered rectangle event, its zero-winding torus
+embedding, common-law clopen convergence and bounded-width packing estimate;
+see [HANDOFF_ORDERED_CROSSINGS.md](HANDOFF_ORDERED_CROSSINGS.md). The uniform
+successive-pair decrement and complete quadratic/rectangle crossing laws remain
+open on common `D`.
 The restricted bounded-component flip, aperiodicity and the established bounded
 third-wave packages remain available. `qip`, `MainMomentStatement`, `thm:main`,
 the coherent intended realization, physical response, full qcur, changing-cell
@@ -174,18 +179,20 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,650 Lean source files** and
-all **1,037 registered audits**, with **26,980 permitted nonempty axiom groups** and
+The latest **completed global pipeline** checked **1,652 Lean source files** and
+all **1,038 registered audits**, with **27,017 permitted nonempty axiom groups** and
 **376 axiom-free reports**. Only `propext`, `Classical.choice`, and `Quot.sound`
-occur in the audited declarations. See `BUILD_1650_dependency_aware.log` and
-`verification/run-1650.log`; build plus registry took 2,877 seconds using the
+occur in the audited declarations. See `BUILD_1652_dependency_aware.log` and
+`verification/run-1652.log`; build plus registry took 2,484 seconds using the
 verified cache, not an empty rebuild. Frozen inputs were unchanged. Machine
-counts are in `verification/final-1650-gate.json`; the production scan is
-`verification/source-1650-scan.txt`. The new package alone checks 520
-declarations (518 permitted groups and two axiom-free). Its exact boundaries
-are in [GATE_A_BACKWARD_COMPARISON.md](GATE_A_BACKWARD_COMPARISON.md): general
-optional sampling, Doob, full qcur, normalized brackets, tightness/J1, QIP,
-coherent realization and small-mass response are not implied.
+counts are in `verification/final-1652-gate.json`; the production scan is
+`verification/source-1650-scan.txt` for Gate A's 24 production files. The Gate A
+package alone checks 520 declarations (518 permitted groups and two axiom-free).
+Its exact boundaries are in [GATE_A_BACKWARD_COMPARISON.md](GATE_A_BACKWARD_COMPARISON.md):
+general optional sampling, Doob, full qcur, normalized brackets, tightness/J1, QIP,
+coherent realization and small-mass response are not implied. The added ordered
+crossing package has 37 further audits but does not supply its volume-uniform
+successive-pair decrement or a full `CrossingArmTails` value.
 
 The main theorem remains **unproved**. Finite and conditional mechanisms should
 not be mistaken for its model-level hypotheses, and a complete build does not
