@@ -32,7 +32,7 @@ def qip (D : StationaryModel) (sbar : ℝ → ℝ) : Prop :=
     NormalizedIdentityCovariance D sbar 0
 ```
 
-### Its second-moment consequence: `thm:main`
+### Mean squared displacement
 
 For a suitable positive constant $C$ and all sufficiently large $t$, the
 associated second-moment consequence is
