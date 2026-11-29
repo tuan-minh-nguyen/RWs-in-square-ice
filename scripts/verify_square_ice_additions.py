@@ -1111,6 +1111,12 @@ AUDITS = [
     "ActualCutArmAngularObstructionAudit.lean",
     "ZeroWindingFibreFiniteEnergyAudit.lean",
     "DKKLMSpinLawAudit.lean",
+    "AdaptiveOrderedPairDecrementAudit.lean",
+    "DKKLMModEightForwardAudit.lean",
+    "E8ModEightInverseAudit.lean",
+    "DKKLMCompletionNormalizationAudit.lean",
+    "DKKLMRevealAudit.lean",
+    "E8OddSpinCompletionAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
