@@ -3,7 +3,7 @@
 This project formalises parts of Tuan-Minh Nguyen's *Superdiffusive invariance
 principle for random walks in square ice*.
 
-## Main theorem: Superdiffusive quenched invariance principle
+## Main result: Superdiffusive quenched invariance principle
 
 For the intended translation-invariant zero-slope square-ice law, the
 continuous-time walk starts at the origin and crosses each outgoing arrow at
