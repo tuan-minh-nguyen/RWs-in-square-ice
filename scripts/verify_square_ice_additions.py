@@ -1090,6 +1090,17 @@ AUDITS = [
     "TiledCorrectorForwardJumpCompensationAudit.lean",
     "CumulativeFairResidualDefectHodgeAudit.lean",
     "RawNativeFlipAudit.lean",
+    "RealizedClockFixedTimeReversalAudit.lean",
+    "TiledCorrectorBackwardFiniteReversalAudit.lean",
+    "TiledCorrectorBackwardFixedTimePathAudit.lean",
+    "TiledCorrectorBackwardGlobalAssemblyAudit.lean",
+    "TiledCorrectorBackwardProcessAudit.lean",
+    "TiledCorrectorBackwardRealTimeReversalAudit.lean",
+    "TiledCorrectorBackwardResidualAdjointAudit.lean",
+    "TiledCorrectorBackwardResidualProjectionAudit.lean",
+    "TiledCorrectorForwardBackwardResidualIntegrabilityAudit.lean",
+    "TiledCorrectorForwardRealTimeDefectAudit.lean",
+    "TiledCorrectorForwardResidualAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

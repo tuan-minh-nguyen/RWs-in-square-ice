@@ -1,12 +1,19 @@
 # Next handoff for ChatGPT: the remaining pivotal gates
 
+The latest manuscript is `paper/main.tex`, byte-identical to the supplied
+`main-5.tex`, with `paper/main.pdf`. Every later update must synchronize both
+tracked files as required by `paper/README.md`. Sections 3 and 5 changed
+substantively; see [PAPER_SOURCE_MAIN5.md](PAPER_SOURCE_MAIN5.md) for their
+exact delta and the native obligations to recheck. No older statement is
+silently treated as current, and no theorem is promoted by the update.
+
 ## Assignment
 
-Continue the square-ice Lean formalization. Do one of the four hard gates below, rather than adding another family of bounded corollaries. The most immediate is the backward residual/bracket comparison; the small-mass response is the central analysis problem. Keep all unrelated working files and older diagnostics intact.
+Continue the square-ice Lean formalization. The fixed-time backward residual/bracket comparison and its two hcur consequences are now canonically proved. Work on Gates B–D below rather than reproving that comparison; the small-mass response and coherent realization remain central. Keep all unrelated working files and older diagnostics intact.
 
-Repository: <https://github.com/tuan-minh-nguyen/RWs-in-square-ice>. Branch: `main`. Fetch and verify the published tip before editing. At the last coordinator fetch it was `97416b047e46276c08aed97e2c99b809efeb04ad` (common-law aperiodicity). It is not necessarily the local HEAD.
+Repository: <https://github.com/tuan-minh-nguyen/RWs-in-square-ice>. Branch: `main`. Fetch and verify the published tip before editing. The formal Lean base for this Gate A integration was `022957b340d5efb21f2eb1c6fc874d32da00dc20` (restricted native flips). Independent root-README-only history through `675e54e3fe96b721573de72ea4da43eb5a335076` was merged before publication; it does not change the Lean dependencies. Always check the current remote rather than inferring it from this older base.
 
-This workspace may contain newer private work. It is not automatically on `main`: local `HEAD` was `5d91328ea98ddc1ee7fd3808db08f471e9cf54e6`, with the remote aperiodicity changes merged but awaiting a complete combined registry. Later accepted packages are also not automatically canonical. Check `git log`, `git status`, `.ultramath/`, and the actual imports before reusing them.
+This workspace may contain newer private work beyond the completed Gate A integration. It is not automatically on `main`: later accepted packages are not automatically canonical. Check `git log`, `git status`, `.ultramath/`, and the actual imports before reusing them.
 
 ## Verified starting point, not an assignment to reprove it
 
@@ -14,41 +21,77 @@ Lean 4.33.1, compiler `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Mathlib `0df44
 
 The common law of `D := (commonLimitCertificate H U).balancedPlaneLimit.model` is definitionally `H.law`. Published `CommonLimitAperiodicity` proves `ae_no_translation_period_rectangularLimit H` and `ae_no_augmented_translation_period_rectangularLimit H`, including on this model and its checkerboard extension.
 
-The following newer results have fresh, independently reviewed private replays. They are **not claims that they are already imported on main**:
+The following results are now installed canonically, except the explicitly private projected almost-sure package below. Gate A's proof was checked in three independently written implementations before the primary installation and full root gate:
 
 - The exact restricted flip hypothesis is now proved with only `H,U`: `SquareIce/TorusLimit/RawNativeWitnessAssembly.lean` contains `commonLimit_boundedComponentFlips_restrict_goodSeeds_raw` and `commonLimit_coherentE3Input_raw`. The five production modules have 156 full signatures and permitted-axiom reports. The proof exchanges finite arrow patterns on raw uniform tori and exhausts bounded components by clopen local boxes. It uses neither periodic-range survival nor vanishing escape, and no additional winding, continuity, all-odd finiteness, flip or crossing/radius premise. Reuse this proof rather than starting the flip argument again. Its simultaneous sign derivative still needs actual same-model crossing/radius data.
-- `.ultramath/smx0xyl8a/m4/SquareIce/Probability/TiledCorrectorForwardResidualAnnealed.lean` proves `integral_qfbForwardResidual_sq_tiled_eq_bracketOccupation`: the forward residual square is the real fixed-time annealed forward-bracket occupation. `TiledCorrectorForwardResidualOccupation.lean` contains the centered-holding martingale and its optional stopping; `TiledCorrectorForwardResidualHcur.lean` retains only the genuine backward comparison in the 8T and changing-square hcur bounds. The eight-source replay and 41 declarations were checked.
-- `.ultramath/smx0xyl8a/m2/SquareIce/Probability/TiledCorrectorBackwardFiniteReversal.lean` proves annealed finite-choice-prefix and finite-state-path reversal between the original and adjoint skeleton laws, with 65 declarations (one axiom-free). This is not clock-gap, deterministic-time, unfinished-endpoint, left-limit or optional-sampling reversal.
+- `SquareIce/Probability/TiledCorrectorForwardResidualAnnealed.lean` proves `integral_qfbForwardResidual_sq_tiled_eq_bracketOccupation`, the forward fixed-time residual-square/bracket equality. `TiledCorrectorForwardResidualOccupation.lean` contains the centered-holding martingale and its optional stopping; `TiledCorrectorForwardResidualHcur.lean` supplies the two terminal hcur interfaces used by Gate A. The eight-source replay and 41 declarations are now canonical.
+- `SquareIce/Probability/TiledCorrectorBackwardFiniteReversal.lean` proves annealed finite-choice-prefix and finite-state-path reversal between original and adjoint skeleton laws, with 65 declarations (one axiom-free). Actual clock reversal, choice-labelled real-time transport and the adjoint finite-history marginal are supplied separately; see Gate A below.
 - `.ultramath/smx0vr7mh/m7/overlay/SquareIce/Probability/CorrectedNaturalProjectedAlmostSure.lean` and `.ultramath/smx0xyl8a/m5/overlay/SquareIce/Probability/CorrectedNaturalProjectedDiagonalSumAlmostSure.lean` give almost-sure projected scalar/diagonal reductions. The latter has 16 new declarations and still requires the underlying four-entry physical occupation-mean limit.
 
-Other accepted packages still need canonical integration: the backward adjoint chain, residual integrability with the four coordinator compatibility aliases, scale-error protected quadratic reduction, finite Moser trajectory and reversible-secant defect bounds, plus the finite-pattern/raw-transport/conditional-sign packages. Inspect them rather than declaring their premises proved. In particular, preserve the aliases used by `.scratch/integrate-smx0vr7mh/compat-m3/`.
+Other, distinct accepted packages still need canonical integration: scale-error protected quadratic reduction, finite Moser trajectory and reversible-secant defect bounds, plus finite-pattern/raw-transport/conditional-sign packages. The Gate A backward chain and residual integrability are installed, with the four coordinator compatibility aliases preserved. Inspect other packages rather than declaring their premises proved.
 
-A completed third-wave gate reached 1,615 modules / 1,024 audits, followed by an EOF-only audit formatting cleanup. Its original full-gate frozen-input digest is retained; after removing exactly one newline, the digest is `bbb9ae8c1c9406487d02425111630665247b788ccb3fc945f4581b53bf30ddfb`. The combined 1,621-module / 1,025-audit registry has now passed, with 26,306 permitted nonempty axiom groups and 374 axiom-free reports, in 2,585 seconds (cache-assisted). Check `.scratch/integrate-aperiodicity-merge/gate-success.json`, `results/formalization/verification/run-1621.log` and `results/formalization/verification/final-1621-gate.json`. The restricted-flip package is now integrated and has passed its own 1,626-module / 1,026-audit registry, with 26,462 permitted nonempty axiom groups and 374 axiom-free reports. Its exact raw flip and CoherentE3Input declarations are available canonically. Gate A below remains separate and does not need that proof redone. See `results/formalization/RAW_NATIVE_FLIP_INTEGRATION.md`.
+The established checkpoints are the earlier **1,626-module / 1,026-audit** restricted-flip gate and then this Gate A **1,650-module / 1,037-audit** gate. Its frozen-input digest is
+`b6e25182e013920c4cbd8992940b0d1fa5e3500a641f997ba522786f9c8714e0`.
+See `BUILD_1650_dependency_aware.log`, `verification/run-1650.log`,
+`verification/final-1650-gate.json` and `GATE_A_BACKWARD_COMPARISON.md`.
 
-## Gate A — Backward real-time residual/bracket comparison
+## Gate A — COMPLETED fixed-time backward residual/bracket comparison
 
-### Highest continuous-time priority
+### Canonical result and exact scope
 
-For the literal tiled current, prove the genuine backward comparison at every required fixed time and changing square cell:
+`SquareIce/Probability/TiledCorrectorBackwardGlobalAssembly.lean` now proves, for
+every nonnegative real `T`, arbitrary `start`, a stationary model and the stated
+measurable/current/bracket bounds:
 
-$$\int \mathcal B_T^2 \le \operatorname{Re}\bigl(\operatorname{tiledAnnealedOccupation}(qfbBackwardBracketDensity)\bigr).$$
+$$\int \mathcal B_T^2 =
+  \operatorname{Re}\bigl(tiledAnnealedOccupation(qfbBackwardBracketDensity)\bigr),$$
+where $\mathcal B_T=qfbBackwardResidual$ on the original augmented law. The main
+declaration is `integral_qfbBackwardResidual_sq_eq_annealedOccupation`; its literal
+current specialization is
+`integral_qfbBackwardResidual_sq_tiled_eq_annealedOccupation` and needs no
+backward-comparison premise. This is an exact equality, stronger than the old
+requested inequality.
 
-Here $\mathcal B_T=qfbBackwardResidual$ on the original augmented law; $qfbBackwardBracketDensity$ uses the actual outgoing/backward dictionary, not a renamed forward density. The already-proved forward equality supplies no symmetry for free. Both residual-square integrability inputs already exist, but the backward bracket law remains open.
+The two terminal declarations are fully discharged:
+- `integral_tiledDivergenceCurrent_sq_le_eight_backwardExact`, with `8*T`;
+- `dyadic_tiledDivergenceCurrent_hcur_coordinateDatum_backwardExact`, retaining
+  arbitrary `start`, real `squareRect (N n) (hN n)`, `coordinateDatum`, the
+  horizon `2^n*m`, and the exact `N_n^2*sCell_n^8` normalization.
 
-Required next steps:
+### How it is proved
 
-1. Use `TiledCorrectorBackwardAdjointKernel`, `...BackwardCompletedProcess`, `...BackwardTrajectory`, and the accepted `TiledCorrectorBackwardFiniteReversal`. Check every choice/rate, translation, flip and prefix anchor. The finite-state pushforward is supported by translation invariance and independently derived adjoint kernels, not by assuming the target law.
-2. Extend that finite-choice law to real time: include clock gaps, first-arrival and `(T-t)-` left limits, fixed-time strata, random completed count, initial and terminal unfinished holding. Identify which original trajectory/law is compared with which adjoint trajectory/law. Do not silently identify an independently fresh adjoint clock with the original gaps.
-3. Construct the actual backward compensated-holding/bracket argument with its summable-tail optional stopping and all initial/terminal boundary terms. The forward `qfbHoldingBracketDefect*` proof is a model, but require the exact backward density, filtration and unfinished-age version.
-4. Apply `integral_tiledDivergenceCurrent_sq_le_eight_of_backwardResidualBracket` and `dyadic_tiledDivergenceCurrent_hcur_coordinateDatum_of_backwardResidualBracket`, retaining arbitrary start, all $T\ge0$, $2^n m$, literal `squareRect (N n) (hN n)` and the exact $N_n^2 sCell_n^8$ normalization.
+The actual count-restricted adjoint finite clock/state/choice marginal is
+constructed from the adjoint skeleton's explicit finite-history weights and
+restricted product maps; it is not a target product law declared under a new name.
+Finite paths retain choices, terminal anchoring and clipped clock endpoints.
+Only finite translation stationarity is used, not invariance of the initial law
+under global arrow reversal.
 
-Completion test: the backward comparison is proved, not assumed by a structure. Then full terminal and changing-square hcur follow from existing interfaces. Forward/backward endpoint densities, boundedness or finite-choice reversal alone are not hcur. Naive Freedman on unbounded exponential gaps is invalid, and crude count-fourth budgets do not supply bracket control or a Doob supremum bound.
+The no-jump stratum is transported in common start-zero coordinates, separately
+for residual square and bracket occupation. Count strata are reunited before the
+global adjoint optional-stopping identity is used, so no false stratumwise
+residual/bracket identity is assumed. Integrability and nonnegative
+`ENNReal.ofReal` conversion are proved explicitly. The annealed occupation
+identity is then instantiated with the literal backward bracket density.
+
+The completed root gate is **1,650 modules / 1,037 audits**, with **26,980 permitted
+nonempty axiom groups and 376 axiom-free reports**, in **2,877 seconds**. It is
+cache-assisted, not from empty. The 24-module/11-audit package covers 520 new
+declarations (518 permitted groups and two axiom-free). All sources and audits
+passed with warnings fatal and permitted axioms only. The canonical real-time
+endpoint helper is `qfbBackwardResidual_zero_of_realizedClock`, resolving the
+separate fixed-time `qfbBackwardResidual_zero` duplicate without changing proofs.
+
+**Do not redo this gate.** It does not supply arbitrary real-time optional
+sampling, Doob supremum bounds, full `qcur`, normalized-bracket limits, tightness,
+J1/QIP convergence, the coherent geometric realization, or a small-mass response.
+Continue instead with the following remaining gates.
 
 ## Gate B — A same-model geometric realization and simultaneous sign law
 
 ### Remaining statistical inputs, not another flip proof
 
-The restricted flip and `CoherentE3Input D` are now available in the private raw package, and aperiodicity is available on `main`. Still open are the actual, simultaneous geometric statistics on the same common model. Nothing in `H,U` constructs them automatically.
+The restricted flip and `CoherentE3Input D` are now available canonically, and aperiodicity is available on `main`. Still open are the actual, simultaneous geometric statistics on the same common model. Nothing in `H,U` constructs them automatically.
 
 Produce, on one exact `D`:
 
@@ -102,7 +145,7 @@ Prove this actual physical occupation-mean law and the separate axis (`h0`, `h1`
 Then continue, in dependency order:
 
 1. full normalized projected and/or predictable brackets, their deterministic limits, changing cells and centred divergence/incident corrections;
-2. remaining backward hcur (Gate A), divergence-current/supremum bounds and qbrsum/qjump budgets at the physical scale;
+2. divergence-current/supremum bounds and qbrsum/qjump budgets at the physical scale, using the completed fixed-time Gate A hcur interface without promoting it to Doob or qcur;
 3. a common corrected-natural representative or completed occupation version with the required continuity/predictability and product martingales. Generic all-time prefix reconstruction is false on the native diagonal-arrow lost-gap model, so do not assume it;
 4. tightness, Whitt/corrector removal and actual bounded-horizon Skorokhod J1 convergence;
 5. the three clauses of `qip` in `SquareIce/Probability/QuenchedJ1Statement.lean`: AE quenched J1, annealed J1, and `NormalizedIdentityCovariance`, on one standard planar Brownian model.
@@ -112,7 +155,7 @@ Completion test: real pathwise and law-level convergence, not expectation conver
 ## Working protocol and acceptance
 
 1. Read `results/formalization/PIVOTAL_GATES.md`, `REMAINING_OBLIGATIONS.md`, the exact modules relevant to your chosen gate, and their audit outputs. Separate what compiles from what has the intended source meaning.
-2. If working in this same workspace, check existing live runs with `ultramath_status`; do not duplicate them. Published `main` alone lacks the newer private proofs above. Do not start a parallel root build while another root registry is active. The 1,621-source predecessor registry is complete; a later restricted-flip gate may still be active.
+2. If working in this same workspace, check existing live runs with `ultramath_status`; do not duplicate them. Published `main` includes the flips and then this Gate A package; other private packages are not automatically canonical. Do not start a parallel root build while another root registry is active. The Gate A 1,650-module / 1,037-audit registry is complete; subsequent separate packages are independent future gates.
 3. Keep new work in a private canonical-layout overlay unless you are the integration coordinator. Use Lean directly with `LEAN_PATH`; do not run unconfigured Lake imports or bare member-module compilation. The complete root gate is `python3 scripts/build_square_ice.py --incremental` then `python3 scripts/verify_square_ice_additions.py --jobs 1`, after your focused builds. Do not run competing roots, delete caches, run `lake clean`, or alter unrelated untracked files.
 4. Every new declaration, including private/local instances, needs full-`@` #check under `pp.fullNames`, `pp.universes`, and `pp.explicit`, and individual `#print axioms`. Only `propext`, `Classical.choice`, and `Quot.sound` may occur. Source and audits use `-DwarningAsError=true`.
 5. No `sorry`, `admit`, custom axioms, `native_decide`, `unsafe`, `opaque`, `proof_wanted`, declaration-level `constant`, unqualified `choice`, or trust bypasses such as `debug.skipKernelTC`. Use the repository comment/string-stripped scanner. Check hidden project-owned structures as well as theorem signatures.

@@ -1,0 +1,96 @@
+import SquareIce.Probability.RealizedClockFixedTimeReversal
+import Lean
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+open Lean Elab Command
+
+-- Inspect private mathematical declarations under the same printing options.
+elab "audit_private_decl " mod:ident decl:ident : command => do
+  let id := mkIdent (mkPrivateNameCore mod.getId decl.getId)
+  elabCommand (← `(#check @$id))
+  elabCommand (← `(#print axioms $id))
+
+#check @SquareIce.PoissonRestart.ClockPrefix
+#print axioms SquareIce.PoissonRestart.ClockPrefix
+#check @SquareIce.PoissonRestart.reverseClockPrefix
+#print axioms SquareIce.PoissonRestart.reverseClockPrefix
+#check @SquareIce.PoissonRestart.reverseClockPrefix_first
+#print axioms SquareIce.PoissonRestart.reverseClockPrefix_first
+#check @SquareIce.PoissonRestart.reverseClockPrefix_middle
+#print axioms SquareIce.PoissonRestart.reverseClockPrefix_middle
+#check @SquareIce.PoissonRestart.reverseClockPrefix_next
+#print axioms SquareIce.PoissonRestart.reverseClockPrefix_next
+#check @SquareIce.PoissonRestart.sum_reverseClockPrefix_completed
+#print axioms SquareIce.PoissonRestart.sum_reverseClockPrefix_completed
+#check @SquareIce.PoissonRestart.reverseClockPrefix_total
+#print axioms SquareIce.PoissonRestart.reverseClockPrefix_total
+#check @SquareIce.PoissonRestart.reverseClockPrefix_involutive
+#print axioms SquareIce.PoissonRestart.reverseClockPrefix_involutive
+#check @SquareIce.PoissonRestart.clippedHoldingTimes
+#print axioms SquareIce.PoissonRestart.clippedHoldingTimes
+#check @SquareIce.PoissonRestart.sum_clippedHoldingTimes
+#print axioms SquareIce.PoissonRestart.sum_clippedHoldingTimes
+#check @SquareIce.PoissonRestart.clippedHoldingTimes_reverse
+#print axioms SquareIce.PoissonRestart.clippedHoldingTimes_reverse
+#check @SquareIce.PoissonRestart.sum_clippedHoldingTimes_reverse_mul
+#print axioms SquareIce.PoissonRestart.sum_clippedHoldingTimes_reverse_mul
+#check @SquareIce.PoissonRestart.mem_reversedHoldingInterval_iff
+#print axioms SquareIce.PoissonRestart.mem_reversedHoldingInterval_iff
+#check @SquareIce.PoissonRestart.continuous_reverseClockPrefix
+#print axioms SquareIce.PoissonRestart.continuous_reverseClockPrefix
+#check @SquareIce.PoissonRestart.clockPrefixStraddle
+#print axioms SquareIce.PoissonRestart.clockPrefixStraddle
+#check @SquareIce.PoissonRestart.measurableSet_clockPrefixStraddle
+#print axioms SquareIce.PoissonRestart.measurableSet_clockPrefixStraddle
+audit_private_decl SquareIce.Probability.FixedTimeClockReversal
+  SquareIce.PoissonRestart.reverseClockPrefix_mem_straddle
+#check @SquareIce.PoissonRestart.reverseClockPrefix_preimage_straddle
+#print axioms SquareIce.PoissonRestart.reverseClockPrefix_preimage_straddle
+audit_private_decl SquareIce.Probability.FixedTimeClockReversal
+  SquareIce.PoissonRestart.reverseClockLinear
+audit_private_decl SquareIce.Probability.FixedTimeClockReversal
+  SquareIce.PoissonRestart.reverseClockPrefix_eq_linear_add
+#check @SquareIce.PoissonRestart.measurePreserving_reverseClockPrefix_volume
+#print axioms SquareIce.PoissonRestart.measurePreserving_reverseClockPrefix_volume
+#check @SquareIce.PoissonRestart.exponentialClockPrefix
+#print axioms SquareIce.PoissonRestart.exponentialClockPrefix
+audit_private_decl SquareIce.Probability.FixedTimeClockReversal
+  SquareIce.PoissonRestart.lintegral_fin_prod
+audit_private_decl SquareIce.Probability.FixedTimeClockReversal
+  SquareIce.PoissonRestart.pi_expMeasure_eq_withDensity
+audit_private_decl SquareIce.Probability.FixedTimeClockReversal
+  SquareIce.PoissonRestart.clockPrefixDensity
+audit_private_decl SquareIce.Probability.FixedTimeClockReversal
+  SquareIce.PoissonRestart.measurable_clockPrefixDensity
+audit_private_decl SquareIce.Probability.FixedTimeClockReversal
+  SquareIce.PoissonRestart.exponentialClockPrefix_eq_withDensity
+audit_private_decl SquareIce.Probability.FixedTimeClockReversal
+  SquareIce.PoissonRestart.clockPrefixDensity_eq
+audit_private_decl SquareIce.Probability.FixedTimeClockReversal
+  SquareIce.PoissonRestart.clockPrefixDensity_reverse
+#check @SquareIce.PoissonRestart.measurePreserving_reverseClockPrefix_exponential
+#print axioms SquareIce.PoissonRestart.measurePreserving_reverseClockPrefix_exponential
+
+#check @SquareIce.FullPlaneWalk.rateTwoClockPrefix
+#print axioms SquareIce.FullPlaneWalk.rateTwoClockPrefix
+#check @SquareIce.FullPlaneWalk.measurable_rateTwoClockPrefix
+#print axioms SquareIce.FullPlaneWalk.measurable_rateTwoClockPrefix
+#check @SquareIce.FullPlaneWalk.hasLaw_rateTwoClockPrefix
+#print axioms SquareIce.FullPlaneWalk.hasLaw_rateTwoClockPrefix
+#check @SquareIce.FullPlaneWalk.sum_rateTwoClockPrefix
+#print axioms SquareIce.FullPlaneWalk.sum_rateTwoClockPrefix
+#check @SquareIce.FullPlaneWalk.ae_arrivalTime_ne
+#print axioms SquareIce.FullPlaneWalk.ae_arrivalTime_ne
+#check @SquareIce.FullPlaneWalk.ae_rateTwoClockPrefix_straddle_iff_count
+#print axioms SquareIce.FullPlaneWalk.ae_rateTwoClockPrefix_straddle_iff_count
+#check @SquareIce.FullPlaneWalk.map_rateTwoClockPrefix_restrict_count
+#print axioms SquareIce.FullPlaneWalk.map_rateTwoClockPrefix_restrict_count
+#check @SquareIce.FullPlaneWalk.measurePreserving_reverseRateTwoClockPrefix_count
+#print axioms SquareIce.FullPlaneWalk.measurePreserving_reverseRateTwoClockPrefix_count
+#check @SquareIce.FullPlaneWalk.map_reversedRateTwoClockPrefix_prod_restrict_count
+#print axioms SquareIce.FullPlaneWalk.map_reversedRateTwoClockPrefix_prod_restrict_count
+#check @SquareIce.FullPlaneWalk.reverseRateTwoClockPrefix_first_holdingAge
+#print axioms SquareIce.FullPlaneWalk.reverseRateTwoClockPrefix_first_holdingAge

@@ -1,17 +1,21 @@
-**Publication status:** the consolidated **1,615-source / 1024-audit** registry
-is complete. Its additions establish conditional physical-component mixed-shear
-cancellation, an explicit residual covariance defect, qfb terminal algebra and
-bracket bounds, normalized trial-skew and changing-trial estimates, a regular
-covariation-to-bracket bridge, and exact finite-DLR fourth moments. They leave
-`qip`, `MainMomentStatement`, `thm:main`, intended realization, physical response,
-actual qcur, changing-cell contraction and projected bracket limits open.
-The complete descriptions and input boundaries are in
-[SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md). Preceding bounded packages
-are in [SMX0S4RGD_INTEGRATION.md](SMX0S4RGD_INTEGRATION.md) and
-[SMX0OQWBB_INTEGRATION.md](SMX0OQWBB_INTEGRATION.md). The next obligations are
-in [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
-Latest supplied source: `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
-(the older `main.tex` is retained for comparison).
+**Publication status:** the consolidated **1,650-source / 1,037-audit** registry
+is complete. It includes the exact fixed-time backward residual/bracket comparison
+and its two hcur corollaries. They are proved from actual adjoint finite histories,
+not by assuming the backward comparison or a target-law reversal invariance.
+The restricted bounded-component flip, aperiodicity and the established bounded
+third-wave packages remain available. `qip`, `MainMomentStatement`, `thm:main`,
+the coherent intended realization, physical response, full qcur, changing-cell
+statistics and projected bracket limits remain open. The exact scope and machine
+records are in [GATE_A_BACKWARD_COMPARISON.md](GATE_A_BACKWARD_COMPARISON.md);
+earlier bounded packages are in [SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md)
+and [RAW_NATIVE_FLIP_INTEGRATION.md](RAW_NATIVE_FLIP_INTEGRATION.md).
+The next obligations are in [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
+Latest supplied source: `paper/main.tex`, byte-identical to attachment
+`main-5.tex`, with compiled `paper/main.pdf`. Older `main-4.tex` and `main.tex`
+versions are retained for comparison. Sections 3 and 5 have substantive
+changes; see [PAPER_SOURCE_MAIN5.md](PAPER_SOURCE_MAIN5.md) for the
+source-fidelity delta. Every later LaTeX update must synchronize both tracked
+files to GitHub, as specified in `paper/README.md`.
 Targets: the exact `thm:main` moment statement (both Laplace and time bounds)
 and its stronger parent, the quenched invariance principle `qip`. Both remain
 unproved.
@@ -170,17 +174,22 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,615 Lean source files** and
-all **1,024 registered audits**, with **26,271 permitted axiom groups** and
-**373 axiom-free reports**. Only `propext`, `Classical.choice` and `Quot.sound`
-occur in audited declarations. See `BUILD_1615_dependency_aware.log` and
-`verification/run-1615.log`; build plus registry took 2,488 seconds with
-byte-identical frozen inputs and the verified cache, not from empty. Counts are
-in `verification/final-1615-gate.json`; the forbidden construct scan is
-`verification/source-1615-scan.txt`. None of the remaining statistical inputs
-or main conclusions is implied. Scope is in
-[SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md) and the continuing work
-order [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
+The latest **completed global pipeline** checked **1,650 Lean source files** and
+all **1,037 registered audits**, with **26,980 permitted nonempty axiom groups** and
+**376 axiom-free reports**. Only `propext`, `Classical.choice`, and `Quot.sound`
+occur in the audited declarations. See `BUILD_1650_dependency_aware.log` and
+`verification/run-1650.log`; build plus registry took 2,877 seconds using the
+verified cache, not an empty rebuild. Frozen inputs were unchanged. Machine
+counts are in `verification/final-1650-gate.json`; the production scan is
+`verification/source-1650-scan.txt`. The new package alone checks 520
+declarations (518 permitted groups and two axiom-free). Its exact boundaries
+are in [GATE_A_BACKWARD_COMPARISON.md](GATE_A_BACKWARD_COMPARISON.md): general
+optional sampling, Doob, full qcur, normalized brackets, tightness/J1, QIP,
+coherent realization and small-mass response are not implied.
+
+The main theorem remains **unproved**. Finite and conditional mechanisms should
+not be mistaken for its model-level hypotheses, and a complete build does not
+establish coherence or small-mass statistics.
 
 The first six follow-up packages added an unconditional diagonal Green lower
 window and conditional reversible/physical response reductions; exact bracket
