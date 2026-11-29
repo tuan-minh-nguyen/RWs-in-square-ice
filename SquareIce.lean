@@ -1746,3 +1746,5 @@ import SquareIce.TorusLimit.Bridge.CommonFinitePatternExchange
 import SquareIce.TorusLimit.RawNativePatternExchange
 import SquareIce.Components.NativeBoundedComponentWitness
 import SquareIce.TorusLimit.RawNativeWitnessAssembly
+import SquareIce.Components.OrderedRectangleCrossings
+import SquareIce.TorusLimit.OrderedRectangleCrossings
