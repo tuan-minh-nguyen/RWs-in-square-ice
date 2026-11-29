@@ -123,6 +123,12 @@ physical response logarithm, a common normalized bracket, or a QIP.
 
 ## Main remaining work
 
+Start with the current bottleneck handout:
+[`HANDOFF_BOTTLENECK_MAIN5.md`](results/formalization/HANDOFF_BOTTLENECK_MAIN5.md).
+It prioritizes the actual finite-volume crossing/arm probability law and
+contains the latest source-fidelity updates, remaining inputs, verification
+contract and GitHub synchronization rules.
+
 The detailed, checked work order is
 [`REMAINING_OBLIGATIONS.md`](results/formalization/REMAINING_OBLIGATIONS.md).
 The largest gaps are:
