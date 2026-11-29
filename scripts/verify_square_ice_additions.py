@@ -1118,6 +1118,15 @@ AUDITS = [
     "DKKLMRevealAudit.lean",
     "E8OddSpinCompletionAudit.lean",
     "DKKLMPolarAndIsingAudit.lean",
+    "ProjectedFactorizationAudit.lean",
+    "PolarGeometryAudit.lean",
+    "DKKLMConditionalTowerAudit.lean",
+    "DKKLMConditionalTowerAxiomScan.lean",
+    "DKKLMIsingPositivityAudit.lean",
+    "DKKLMPartialCircuitComparisonAudit.lean",
+    "DKKLMSignedEdgeLawsAudit.lean",
+    "FrozenFibreObstructionAudit.lean",
+    "WindingNonMeasurabilityAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

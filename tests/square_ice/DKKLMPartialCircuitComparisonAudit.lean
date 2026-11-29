@@ -1,0 +1,21 @@
+import SquareIce.TorusLimit.DKKLMPartialCircuitComparison
+
+open SquareIce.TorusLimit.DKKLMAuxiliary
+
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.conditional_inter_le_of_conditional_association
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.measureReal_conditional_inter_le_of_conditional_association
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_step_329
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_step_330
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_steps_329_330
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_fibre_steps_329_330
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_measureReal_polar_fibre_steps_329_330
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF_polar_steps_329_330_bothZero
+
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.conditional_inter_le_of_conditional_association
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.measureReal_conditional_inter_le_of_conditional_association
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_step_329
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_step_330
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_steps_329_330
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_polar_fibre_steps_329_330
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_measureReal_polar_fibre_steps_329_330
+#print axioms SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF_polar_steps_329_330_bothZero

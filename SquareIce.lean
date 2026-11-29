@@ -1799,6 +1799,14 @@ import SquareIce.TorusLimit.DKKLMPolarWeight
 import SquareIce.TorusLimit.DKKLMPolarMarkov
 import SquareIce.TorusLimit.DKKLMIsingLattice
 import SquareIce.TorusLimit.DKKLMTorusIsingFactors
+import SquareIce.TorusLimit.ProjectedFactorization
+import SquareIce.TorusLimit.PolarGeometry
+import SquareIce.TorusLimit.DKKLMConditionalTower
+import SquareIce.TorusLimit.DKKLMIsingPositivity
+import SquareIce.TorusLimit.DKKLMPartialCircuitComparison
+import SquareIce.TorusLimit.DKKLMSignedEdgeLaws
+import SquareIce.TorusLimit.FrozenFibreObstruction
+import SquareIce.TorusLimit.WindingNonMeasurability
 import SquareIce.Probability.ActualCutArmDyadic
 import SquareIce.Probability.ActualCutArmAngularObstruction
 import SquareIce.Components.ZeroWindingFibreFiniteEnergy

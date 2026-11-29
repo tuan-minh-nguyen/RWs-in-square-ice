@@ -1,0 +1,1836 @@
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.ConstantZModFields.{u_1,
+    u_2} : {V : Type u_1} → {E : Type u_2} → (E → V) → (E → V) → (E → Bool) → Type u_1
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.ConstantZModFields' does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph.{u_1,
+    u_2} : {V : Type u_1} → {E : Type u_2} → (E → V) → (E → V) → (E → Bool) → SimpleGraph.{u_1} V
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph' depends on axioms: [propext, Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoToBool : ZMod
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
+  Bool
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoToBool' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo : Bool →
+  ZMod (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo_zmodTwoToBool : ∀
+  (x : ZMod (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))),
+  @Eq.{1} (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    (SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo
+      (SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoToBool x))
+    x
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo_zmodTwoToBool' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoToBool_boolToZmodTwo : ∀ (b : Bool),
+  @Eq.{1} Bool
+    (SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoToBool
+      (SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo b))
+    b
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoToBool_boolToZmodTwo' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoBoolEquiv : Equiv.{1, 1}
+  (ZMod (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Bool
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoBoolEquiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns.{u_1,
+    u_2} : {V : Type u_1} →
+  {E : Type u_2} →
+    (u v : E → V) →
+      (b : E → Bool) →
+        Equiv.{u_1 + 1, u_1 + 1}
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.ConstantZModFields.{u_1, u_2} V E u v b)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.ComponentSigns.{u_1} V
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph.{u_1, u_2} V E u v b))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantSpinCount_eq_card_componentSigns.{u_1,
+    u_2} : ∀ {V : Type u_1} {E : Type u_2} [Fintype.{u_2} E] (u v : E → V) (b : E → Bool),
+  @Eq.{1} Nat (@SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount.{u_1, u_2} V E u v b)
+    (Nat.card.{u_1}
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.ComponentSigns.{u_1} V
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph.{u_1, u_2} V E u v b)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantSpinCount_eq_card_componentSigns' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantSpinCount_eq_two_pow_components.{u_1,
+    u_2} : ∀ {V : Type u_1} {E : Type u_2} [Fintype.{u_2} E] [Finite.{u_1 + 1} V] (u v : E → V) (b : E → Bool),
+  @Eq.{1} Nat (@SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount.{u_1, u_2} V E u v b)
+    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (Nat.card.{u_1}
+        (@SimpleGraph.ConnectedComponent.{u_1} V
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph.{u_1, u_2} V E u v b))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantSpinCount_eq_two_pow_components' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState : {L : Nat} →
+  Finset.{0} (SquareIce.Environment.Torus.Vertex L) → SquareIce.Environment.Torus.Vertex L → Bool
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusOddDiagonal_fst_val : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (x : SquareIce.Environment.Torus.Vertex L),
+  @Eq.{1} (SquareIce.Environment.Torus.Vertex L)
+    (@Subtype.val.{1} (SquareIce.Environment.Torus.Vertex L)
+      (fun x => SquareIce.OddFace (SquareIce.TorusLimit.vertexRep L x))
+      (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x)))
+    (SquareIce.TorusLimit.vertexMod L
+      (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusOddDiagonal_fst_val' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusOddDiagonal_snd_val : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (x : SquareIce.Environment.Torus.Vertex L),
+  @Eq.{1} (SquareIce.Environment.Torus.Vertex L)
+    (@Subtype.val.{1} (SquareIce.Environment.Torus.Vertex L)
+      (fun x => SquareIce.OddFace (SquareIce.TorusLimit.vertexRep L x))
+      (@Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x)))
+    (SquareIce.TorusLimit.vertexMod L
+      (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+        (SquareIce.TorusLimit.DKKLMAuxiliary.oddDiagonal (SquareIce.TorusLimit.vertexRep L x))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusOddDiagonal_snd_val' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph_torusOddDiagonal : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+  @Eq.{1} (SimpleGraph.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph.{0, 0}
+      (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+      (fun x =>
+        @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+          (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+      (fun x =>
+        @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+          (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L B))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.oddOpenGraph L B)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph_torusOddDiagonal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantSpinCount_torusOddDiagonal : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+  @Eq.{1} Nat
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+      (SquareIce.Environment.Torus.Vertex L)
+      (fun x =>
+        @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+          (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+      (fun x =>
+        @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+          (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L B))
+    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (Nat.card.{0}
+        (@SimpleGraph.ConnectedComponent.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.OddVertex L)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.oddOpenGraph L B))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantSpinCount_torusOddDiagonal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.oddSpinCompletionCount_congr : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {σ τ : SquareIce.Environment.Torus.Vertex L → Bool},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.SameEvenSpins L σ τ →
+    ∀ (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+      @Eq.{1} Nat (@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount L inst σ B)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount L inst τ B)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.oddSpinCompletionCount_congr' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.componentSpinState_valid_of_subset : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+  {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+  @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+      (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+      B
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+        (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+          (fun ω =>
+            SquareIce.TorusLimit.HasEightPeriodGains L
+              (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+          (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+    ∀
+      (sp :
+        @SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.ComponentSigns.{0}
+          (SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.OddVertex L)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.oddPlusGraph L
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B)))
+      (sm :
+        @SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.ComponentSigns.{0}
+          (SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.OddVertex L)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.oddMinusGraph L
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B))),
+      And
+        (@Membership.mem.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+          (Set.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (@Set.instMembership.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) B)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.componentSpinState L inst hL a B sp sm))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.ValidOddSpinCompletion L inst
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.componentSpinState L inst hL a B sp sm))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.componentSpinState_valid_of_subset' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.oddSpinCompletionCount_of_subset : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+          B
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+        @Eq.{1} Nat
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount L inst
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) B)
+          (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+            (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (Nat.card.{0}
+                  (@SimpleGraph.ConnectedComponent.{0}
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.OddVertex L)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.oddPlusGraph L
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B))))
+                (Nat.card.{0}
+                  (@SimpleGraph.ConnectedComponent.{0}
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.OddVertex L)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.OddSpinCompletion.oddMinusGraph L
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B)))))
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.oddSpinCompletionCount_of_subset' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.two_mul_oddSpinCompletionCount : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+  {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+  @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+      (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+      B
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+        (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+          (fun ω =>
+            SquareIce.TorusLimit.HasEightPeriodGains L
+              (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+          (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+    @Eq.{1} Nat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount L inst
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) B))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount.{0, 0}
+          (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+          (fun x =>
+            @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+              (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+          (fun x =>
+            @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+              (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B)))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.constantSpinCount.{0, 0}
+          (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+          (fun x =>
+            @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+              (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+          (fun x =>
+            @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+              (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.two_mul_oddSpinCompletionCount' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusSignedCoupling_empty : ∀ {L : Nat} (s : Bool) (r : Real)
+  (σ : SquareIce.Environment.Torus.Vertex L → Bool) (x : SquareIce.Environment.Torus.Vertex L),
+  @Eq.{1} Real
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L s
+      (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+      (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+        (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+      r σ x)
+    (@ite.{1} Real
+      (And
+        (@Eq.{1} Bool
+          (σ
+            (SquareIce.TorusLimit.vertexMod L
+              (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+          s)
+        (@Eq.{1} Bool
+          (σ
+            (SquareIce.TorusLimit.vertexMod L
+              (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+          s))
+      (@instDecidableAnd
+        (@Eq.{1} Bool
+          (σ
+            (SquareIce.TorusLimit.vertexMod L
+              (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+          s)
+        (@Eq.{1} Bool
+          (σ
+            (SquareIce.TorusLimit.vertexMod L
+              (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+          s)
+        (instDecidableEqBool
+          (σ
+            (SquareIce.TorusLimit.vertexMod L
+              (@Prod.fst.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+          s)
+        (instDecidableEqBool
+          (σ
+            (SquareIce.TorusLimit.vertexMod L
+              (@Prod.snd.{0, 0} SquareIce.InfiniteVolume.Lattice SquareIce.InfiniteVolume.Lattice
+                (SquareIce.TorusLimit.DKKLMAuxiliary.evenDiagonal (SquareIce.TorusLimit.vertexRep L x)))))
+          s))
+      r (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusSignedCoupling_empty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.signedEdgeFactorPair_empty : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+          B
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+        ∀ (r : Real) (x : SquareIce.Environment.Torus.Vertex L),
+          @Eq.{1} Real
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.true
+                  (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  r (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) x)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B) x))
+              (SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.false
+                  (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  r (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) x)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B) x)))
+            (@ite.{1} Real
+              (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (SquareIce.Environment.Torus.Vertex L)
+                  (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                B x)
+              (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                x B)
+              r
+              (@ite.{1} Real
+                (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                  (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (SquareIce.Environment.Torus.Vertex L)
+                    (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                    (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                      (fun ω =>
+                        SquareIce.TorusLimit.HasEightPeriodGains L
+                          (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                      (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+                  x)
+                (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                  (fun a b =>
+                    @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                  x
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                    (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                      (fun ω =>
+                        SquareIce.TorusLimit.HasEightPeriodGains L
+                          (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                      (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))))
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) r)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.signedEdgeFactorPair_empty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.prod_open_closed_factor.{u_1} : ∀ {α : Type u_1}
+  [inst : Fintype.{u_1} α] [inst_1 : DecidableEq.{u_1 + 1} α] (B A : Finset.{u_1} α) (r : Real),
+  @Eq.{1} Real
+    (∏ x,
+      @ite.{1} Real
+        (@Membership.mem.{u_1, u_1} α (Finset.{u_1} α)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α)) B x)
+        (@Finset.decidableMem.{u_1} α inst_1 x B) r
+        (@ite.{1} Real
+          (@Membership.mem.{u_1, u_1} α (Finset.{u_1} α)
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α)) A x)
+          (@Finset.decidableMem.{u_1} α inst_1 x A)
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) r)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) r
+        (@Finset.card.{u_1} α B))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) r)
+        (@Finset.card.{u_1} α (@SDiff.sdiff.{u_1} (Finset.{u_1} α) (@Finset.instSDiff.{u_1} α inst_1) A B))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.prod_open_closed_factor' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.signedEdgeProduct_empty : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+          B
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+        ∀ (r : Real),
+          @Eq.{1} Real
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (∏ x,
+                SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.true
+                    (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                    (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                    r (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) x)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B) x))
+              (∏ x,
+                SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.false
+                    (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                    (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                    r (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) x)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B) x)))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) r
+                (@Finset.card.{0} (SquareIce.Environment.Torus.Vertex L) B))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) r)
+                (@Finset.card.{0} (SquareIce.Environment.Torus.Vertex L)
+                  (@SDiff.sdiff.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (@Finset.instSDiff.{0} (SquareIce.Environment.Torus.Vertex L) fun a b =>
+                      @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                      (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                        (fun ω =>
+                          SquareIce.TorusLimit.HasEightPeriodGains L
+                            (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                        (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+                    B))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.signedEdgeProduct_empty' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_evenSpinOpenWeight : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (c : NNReal),
+  @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c →
+    ∀ (τ : SquareIce.Environment.Torus.Vertex L → Bool) (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+      @Eq.{1} Real (↑(@SquareIce.TorusLimit.DKKLMAuxiliary.evenSpinOpenWeight L inst c τ B))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (↑c)
+              (@Finset.card.{0} (SquareIce.Environment.Torus.Vertex L)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.spinEvenAgreements L inst τ)))
+            (@HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+              (@Inv.inv.{0} Real Real.instInv ↑c) (@Finset.card.{0} (SquareIce.Environment.Torus.Vertex L) B)))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+              (@Inv.inv.{0} Real Real.instInv ↑c))
+            (@Finset.card.{0} (SquareIce.Environment.Torus.Vertex L)
+              (@SDiff.sdiff.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@Finset.instSDiff.{0} (SquareIce.Environment.Torus.Vertex L) fun a b =>
+                  @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.spinEvenAgreements L inst τ) B))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_evenSpinOpenWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_fixedEvenSpin_eq_dualIsingWeight : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (c : NNReal),
+  @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+          B
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+        @Eq.{1} Real
+          (↑(@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+              (@instFintypeProd.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool)
+                (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@Pi.instFintype.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool)
+                  (fun a b =>
+                    @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                  (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst)) fun a =>
+                  Bool.fintype)
+                (@Finset.fintype.{0} (SquareIce.Environment.Torus.Vertex L)
+                  (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight L inst c)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) B)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@Inv.inv.{0} Real Real.instInv
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (↑c)
+                  (@Finset.card.{0} (SquareIce.Environment.Torus.Vertex L)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                      (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                        (fun ω =>
+                          SquareIce.TorusLimit.HasEightPeriodGains L
+                            (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                        (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))))))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                (fun x =>
+                  @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                (fun x =>
+                  @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.true
+                  (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  (@Inv.inv.{0} Real Real.instInv ↑c) (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B))))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+              (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+              (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+              (fun x =>
+                @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+              (fun x =>
+                @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.false
+                (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+                (@Inv.inv.{0} Real Real.instInv ↑c) (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_fixedEvenSpin_eq_dualIsingWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.positiveEdges_subset_openPlusEdges_of_reveal : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (R : @SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal L inst)
+      (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+          B
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+        (∀ (x : SquareIce.Environment.Torus.Vertex L),
+            @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (SquareIce.Environment.Torus.Vertex L)
+                  (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinSupport L inst R) x →
+              @Eq.{1} Bool (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a x)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinValue L inst R x)) →
+          (∀ (q : SquareIce.Environment.Torus.Vertex L),
+              @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                  (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (SquareIce.Environment.Torus.Vertex L)
+                    (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R) q →
+                @Eq.{1} Bool
+                  (@Decidable.decide
+                    (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                      (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                        (SquareIce.Environment.Torus.Vertex L)
+                        (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                      B q)
+                    (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                      (fun a b =>
+                        @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                      q B))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeValue L inst R q)) →
+            @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.positiveEdges L inst R)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.positiveEdges_subset_openPlusEdges_of_reveal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.negativeEdges_subset_openMinusEdges_of_reveal : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (R : @SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal L inst)
+      (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+          B
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+        (∀ (x : SquareIce.Environment.Torus.Vertex L),
+            @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (SquareIce.Environment.Torus.Vertex L)
+                  (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinSupport L inst R) x →
+              @Eq.{1} Bool (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a x)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinValue L inst R x)) →
+          (∀ (q : SquareIce.Environment.Torus.Vertex L),
+              @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                  (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (SquareIce.Environment.Torus.Vertex L)
+                    (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R) q →
+                @Eq.{1} Bool
+                  (@Decidable.decide
+                    (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                      (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                        (SquareIce.Environment.Torus.Vertex L)
+                        (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                      B q)
+                    (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                      (fun a b =>
+                        @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                      q B))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeValue L inst R q)) →
+            @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.negativeEdges L inst R)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.negativeEdges_subset_openMinusEdges_of_reveal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.notMem_of_mem_closedEdges_of_reveal : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (R : @SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal L inst)
+  {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+  (∀ (q : SquareIce.Environment.Torus.Vertex L),
+      @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R) q →
+        @Eq.{1} Bool
+          (@Decidable.decide
+            (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+              (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+              B q)
+            (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+              (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b) q
+              B))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeValue L inst R q)) →
+    ∀ {q : SquareIce.Environment.Torus.Vertex L},
+      @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.closedEdges L inst R) q →
+        q ∉ B
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.notMem_of_mem_closedEdges_of_reveal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusSignedCoupling_of_notMem : ∀ {L : Nat} (s : Bool)
+  (Q Qs : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) (r : Real)
+  (σ : SquareIce.Environment.Torus.Vertex L → Bool) {x : SquareIce.Environment.Torus.Vertex L},
+  x ∉ Q →
+    x ∉ Qs →
+      @Eq.{1} Real (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L s Q Qs r σ x)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L s
+          (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+          (@EmptyCollection.emptyCollection.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@Finset.instEmptyCollection.{0} (SquareIce.Environment.Torus.Vertex L)))
+          r σ x)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusSignedCoupling_of_notMem' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.signedEdgeFactorPair_reveal : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (R : @SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal L inst)
+      (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+          B
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+        (∀ (x : SquareIce.Environment.Torus.Vertex L),
+            @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (SquareIce.Environment.Torus.Vertex L)
+                  (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinSupport L inst R) x →
+              @Eq.{1} Bool (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a x)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinValue L inst R x)) →
+          (∀ (q : SquareIce.Environment.Torus.Vertex L),
+              @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                  (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (SquareIce.Environment.Torus.Vertex L)
+                    (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R) q →
+                @Eq.{1} Bool
+                  (@Decidable.decide
+                    (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                      (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                        (SquareIce.Environment.Torus.Vertex L)
+                        (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                      B q)
+                    (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                      (fun a b =>
+                        @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                      q B))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeValue L inst R q)) →
+            ∀ (r : Real) (x : SquareIce.Environment.Torus.Vertex L),
+              @Eq.{1} Real
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.true
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.positiveEdges L inst R) r
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) x)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B) x))
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.false
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.negativeEdges L inst R) r
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) x)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B) x)))
+                (@ite.{1} Real
+                  (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                    (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (SquareIce.Environment.Torus.Vertex L)
+                      (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R) x)
+                  (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                    (fun a b =>
+                      @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                    x (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@ite.{1} Real
+                    (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                      (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                        (SquareIce.Environment.Torus.Vertex L)
+                        (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                      B x)
+                    (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                      (fun a b =>
+                        @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                      x B)
+                    r
+                    (@ite.{1} Real
+                      (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                        (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                          (SquareIce.Environment.Torus.Vertex L)
+                          (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                          (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                            (fun ω =>
+                              SquareIce.TorusLimit.HasEightPeriodGains L
+                                (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                            (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+                        x)
+                      (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                        (fun a b =>
+                          @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                        x
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                          (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                            (fun ω =>
+                              SquareIce.TorusLimit.HasEightPeriodGains L
+                                (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                            (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))))
+                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) r)
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.signedEdgeFactorPair_reveal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal L inst →
+      Finset.{0} (SquareIce.Environment.Torus.Vertex L) → Real → Real
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.prod_revealSourceEdgeFactor : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (R : @SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal L inst)
+  (A : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) (r : Real),
+  @Eq.{1} Real
+    (∏ x,
+      @ite.{1} Real
+        (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+          (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+          (@Union.union.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@Finset.instUnion.{0} (SquareIce.Environment.Torus.Vertex L) fun a b =>
+              @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.positiveEdges L inst R)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.negativeEdges L inst R))
+          x)
+        (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+          (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b) x
+          (@Union.union.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@Finset.instUnion.{0} (SquareIce.Environment.Torus.Vertex L) fun a b =>
+              @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.positiveEdges L inst R)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.negativeEdges L inst R)))
+        r
+        (@ite.{1} Real
+          (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+            (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+            (@Inter.inter.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instInter.{0} (SquareIce.Environment.Torus.Vertex L) fun a b =>
+                @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.closedEdges L inst R) A)
+            x)
+          (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+            (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b) x
+            (@Inter.inter.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instInter.{0} (SquareIce.Environment.Torus.Vertex L) fun a b =>
+                @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.closedEdges L inst R) A))
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) r)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar L inst R A r)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.prod_revealSourceEdgeFactor' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar_mul_signedEdgeProduct : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L],
+  @Even.{0} Nat instAddNat L →
+    ∀ (R : @SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal L inst)
+      (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+          B
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+        (∀ (x : SquareIce.Environment.Torus.Vertex L),
+            @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (SquareIce.Environment.Torus.Vertex L)
+                  (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinSupport L inst R) x →
+              @Eq.{1} Bool (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a x)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinValue L inst R x)) →
+          (∀ (q : SquareIce.Environment.Torus.Vertex L),
+              @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                  (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (SquareIce.Environment.Torus.Vertex L)
+                    (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R) q →
+                @Eq.{1} Bool
+                  (@Decidable.decide
+                    (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                      (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                        (SquareIce.Environment.Torus.Vertex L)
+                        (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                      B q)
+                    (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                      (fun a b =>
+                        @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                      q B))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeValue L inst R q)) →
+            ∀ (r : Real),
+              @Eq.{1} Real
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar L inst R
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                      (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                        (fun ω =>
+                          SquareIce.TorusLimit.HasEightPeriodGains L
+                            (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                        (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+                    r)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (∏ x,
+                      SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.true
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.positiveEdges L inst R) r
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) x)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B) x))
+                    (∏ x,
+                      SquareIce.TorusLimit.DKKLMAuxiliary.isingEdgeFactor
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.false
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.negativeEdges L inst R) r
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) x)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B) x))))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) r
+                    (@Finset.card.{0} (SquareIce.Environment.Torus.Vertex L) B))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) r)
+                    (@Finset.card.{0} (SquareIce.Environment.Torus.Vertex L)
+                      (@SDiff.sdiff.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                        (@Finset.instSDiff.{0} (SquareIce.Environment.Torus.Vertex L) fun a b =>
+                          @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                          (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                            (fun ω =>
+                              SquareIce.TorusLimit.HasEightPeriodGains L
+                                (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                            (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+                        B))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar_mul_signedEdgeProduct' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.finEventWeight_revealWeight_fixedEvenSpinEvent : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (R : @SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal L inst) (c : NNReal)
+  (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+  (B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)),
+  (∀ (x : SquareIce.Environment.Torus.Vertex L),
+      @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L) (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinSupport L inst R) x →
+        @Eq.{1} Bool (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a x)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinValue L inst R x)) →
+    (∀ (q : SquareIce.Environment.Torus.Vertex L),
+        @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+            (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (SquareIce.Environment.Torus.Vertex L) (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R) q →
+          @Eq.{1} Bool
+            (@Decidable.decide
+              (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (SquareIce.Environment.Torus.Vertex L)
+                  (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                B q)
+              (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                q B))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeValue L inst R q)) →
+      @Eq.{1} NNReal
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+          (@instFintypeProd.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool)
+            (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@Pi.instFintype.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool)
+              (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+              (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst)) fun a =>
+              Bool.fintype)
+            (@Finset.fintype.{0} (SquareIce.Environment.Torus.Vertex L)
+              (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.revealWeight L inst c R)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) B))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{0} (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+          (@instFintypeProd.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool)
+            (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@Pi.instFintype.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool)
+              (fun a b => @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+              (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst)) fun a =>
+              Bool.fintype)
+            (@Finset.fintype.{0} (SquareIce.Environment.Torus.Vertex L)
+              (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.spinStateWeight L inst c)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) B))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.finEventWeight_revealWeight_fixedEvenSpinEvent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_eq_dualIsingWeight : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (hL : @Even.{0} Nat instAddNat L) (R : @SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal L inst) (c : NNReal),
+  @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c →
+    ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+      {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+      @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+          (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+          B
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+              (fun ω =>
+                SquareIce.TorusLimit.HasEightPeriodGains L
+                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+        (∀ (x : SquareIce.Environment.Torus.Vertex L),
+            @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (SquareIce.Environment.Torus.Vertex L)
+                  (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinSupport L inst R) x →
+              @Eq.{1} Bool (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a x)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinValue L inst R x)) →
+          (∀ (q : SquareIce.Environment.Torus.Vertex L),
+              @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                  (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (SquareIce.Environment.Torus.Vertex L)
+                    (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R) q →
+                @Eq.{1} Bool
+                  (@Decidable.decide
+                    (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                      (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                        (SquareIce.Environment.Torus.Vertex L)
+                        (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                      B q)
+                    (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                      (fun a b =>
+                        @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                      q B))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeValue L inst R q)) →
+            @Eq.{1} Real
+              (↑(@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{0}
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+                  (@instFintypeProd.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool)
+                    (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (@Pi.instFintype.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool)
+                      (fun a b =>
+                        @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                      (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst)) fun a =>
+                      Bool.fintype)
+                    (@Finset.fintype.{0} (SquareIce.Environment.Torus.Vertex L)
+                      (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.revealWeight L inst c R)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) B)))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@Inv.inv.{0} Real Real.instInv
+                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (↑c)
+                        (@Finset.card.{0} (SquareIce.Environment.Torus.Vertex L)
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                            (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                              (fun ω =>
+                                SquareIce.TorusLimit.HasEightPeriodGains L
+                                  (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                              (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))))))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar L inst R
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                        (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                          (fun ω =>
+                            SquareIce.TorusLimit.HasEightPeriodGains L
+                              (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                          (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+                      (@Inv.inv.{0} Real Real.instInv ↑c)))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                    (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                    (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                    (fun x =>
+                      @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                    (fun x =>
+                      @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.true
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.positiveEdges L inst R)
+                      (@Inv.inv.{0} Real Real.instInv ↑c) (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B))))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                  (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                  (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                  (fun x =>
+                    @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                      (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                  (fun x =>
+                    @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                      (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.false
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.negativeEdges L inst R)
+                    (@Inv.inv.{0} Real Real.instInv ↑c) (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_eq_dualIsingWeight' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.sum_dualIsingWeight_torus : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (s : Bool) (Q Qs : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) (r : Real)
+  (σ : SquareIce.Environment.Torus.Vertex L → Bool),
+  @Eq.{1} Real
+    (∑ b,
+      @SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+        (SquareIce.Environment.Torus.Vertex L)
+        (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+        (fun x =>
+          @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+        (fun x =>
+          @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L s Q Qs r σ) b)
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition L inst hL s Q Qs r σ)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.sum_dualIsingWeight_torus' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusSignedDualWeight_fkg : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (s : Bool) (Q Qs : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) {r : Real},
+  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+      (@Set.Icc.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      r →
+    ∀ (σ : SquareIce.Environment.Torus.Vertex L → Bool) {f g : (SquareIce.Environment.Torus.Vertex L → Bool) → Real},
+      @LE.le.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real)
+          (@Pi.hasLe.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) (fun a => Real) fun i => Real.instLE)
+          (@OfNat.ofNat.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real) (nat_lit 0)
+            (@Zero.toOfNat0.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real)
+              (@Pi.instZero.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) (fun a => Real) fun i =>
+                Real.instZero)))
+          f →
+        @LE.le.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real)
+            (@Pi.hasLe.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) (fun a => Real) fun i => Real.instLE)
+            (@OfNat.ofNat.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real) (nat_lit 0)
+              (@Zero.toOfNat0.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real)
+                (@Pi.instZero.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) (fun a => Real) fun i =>
+                  Real.instZero)))
+            g →
+          @Monotone.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) Real
+              (@Pi.preorder.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool) fun i =>
+                @PartialOrder.toPreorder.{0} Bool Bool.instPartialOrder)
+              Real.instPreorder f →
+            @Monotone.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) Real
+                (@Pi.preorder.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool) fun i =>
+                  @PartialOrder.toPreorder.{0} Bool Bool.instPartialOrder)
+                Real.instPreorder g →
+              @LE.le.{0} Real Real.instLE
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (∑ b,
+                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                        (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                        (fun x =>
+                          @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (fun x =>
+                          @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L s Q Qs r σ) b)
+                      (f b))
+                  (∑ b,
+                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                        (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                        (fun x =>
+                          @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (fun x =>
+                          @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L s Q Qs r σ) b)
+                      (g b)))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition L inst hL s Q Qs r σ)
+                  (∑ b,
+                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                        (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                        (fun x =>
+                          @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (fun x =>
+                          @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L s Q Qs r σ) b)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (f b) (g b))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusSignedDualWeight_fkg' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusPlusCoupling_monotone : ∀ {L : Nat}
+  (Q Qs : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) {r : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    @Monotone.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) (SquareIce.Environment.Torus.Vertex L → Real)
+      (@Pi.preorder.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool) fun i =>
+        @PartialOrder.toPreorder.{0} Bool Bool.instPartialOrder)
+      (@Pi.preorder.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun x => Real) fun i => Real.instPreorder)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.true Q Qs r)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusPlusCoupling_monotone' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusMinusCoupling_antitone : ∀ {L : Nat}
+  (Q Qs : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) {r : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    @Antitone.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) (SquareIce.Environment.Torus.Vertex L → Real)
+      (@Pi.preorder.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool) fun i =>
+        @PartialOrder.toPreorder.{0} Bool Bool.instPartialOrder)
+      (@Pi.preorder.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun x => Real) fun i => Real.instPreorder)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.false Q Qs r)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusMinusCoupling_antitone' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusPlus_dualIsingExpectation_le : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (Q Qs : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) {r : Real},
+  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+      (@Set.Icc.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      r →
+    ∀ {σ τ : SquareIce.Environment.Torus.Vertex L → Bool},
+      @LE.le.{0} (SquareIce.Environment.Torus.Vertex L → Bool)
+          (@Pi.hasLe.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool) fun i => Bool.instLE) σ τ →
+        ∀ {f : (SquareIce.Environment.Torus.Vertex L → Bool) → Real},
+          @LE.le.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real)
+              (@Pi.hasLe.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) (fun a => Real) fun i => Real.instLE)
+              (@OfNat.ofNat.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real) (nat_lit 0)
+                (@Zero.toOfNat0.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real)
+                  (@Pi.instZero.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) (fun a => Real) fun i =>
+                    Real.instZero)))
+              f →
+            @Monotone.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) Real
+                (@Pi.preorder.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool) fun i =>
+                  @PartialOrder.toPreorder.{0} Bool Bool.instPartialOrder)
+                Real.instPreorder f →
+              @LE.le.{0} Real Real.instLE
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (∑ b,
+                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                        (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                        (fun x =>
+                          @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (fun x =>
+                          @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.true Q Qs r σ) b)
+                      (f b))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition L inst hL Bool.true Q Qs r σ))
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (∑ b,
+                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                        (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                        (fun x =>
+                          @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (fun x =>
+                          @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.true Q Qs r τ) b)
+                      (f b))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition L inst hL Bool.true Q Qs r τ))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusPlus_dualIsingExpectation_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusMinus_dualIsingExpectation_le_reversed : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (Q Qs : Finset.{0} (SquareIce.Environment.Torus.Vertex L)) {r : Real},
+  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+      (@Set.Icc.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      r →
+    ∀ {σ τ : SquareIce.Environment.Torus.Vertex L → Bool},
+      @LE.le.{0} (SquareIce.Environment.Torus.Vertex L → Bool)
+          (@Pi.hasLe.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool) fun i => Bool.instLE) σ τ →
+        ∀ {f : (SquareIce.Environment.Torus.Vertex L → Bool) → Real},
+          @LE.le.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real)
+              (@Pi.hasLe.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) (fun a => Real) fun i => Real.instLE)
+              (@OfNat.ofNat.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real) (nat_lit 0)
+                (@Zero.toOfNat0.{0} ((SquareIce.Environment.Torus.Vertex L → Bool) → Real)
+                  (@Pi.instZero.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) (fun a => Real) fun i =>
+                    Real.instZero)))
+              f →
+            @Monotone.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool) Real
+                (@Pi.preorder.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool) fun i =>
+                  @PartialOrder.toPreorder.{0} Bool Bool.instPartialOrder)
+                Real.instPreorder f →
+              @LE.le.{0} Real Real.instLE
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (∑ b,
+                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                        (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                        (fun x =>
+                          @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (fun x =>
+                          @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.false Q Qs r τ) b)
+                      (f b))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition L inst hL Bool.false Q Qs r τ))
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (∑ b,
+                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                        (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                        (fun x =>
+                          @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (fun x =>
+                          @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.false Q Qs r σ) b)
+                      (f b))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition L inst hL Bool.false Q Qs r σ))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusMinus_dualIsingExpectation_le_reversed' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_div : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] (hL : @Even.{0} Nat instAddNat L)
+  (R : @SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal L inst) (c : NNReal),
+  @LE.le.{0} NNReal (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))
+      (@OfNat.ofNat.{0} NNReal (nat_lit 1) (@One.toOfNat1.{0} NNReal NNReal.instOne)) c →
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ↑c →
+      ∀ (a : Prod.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool)
+        {B : Finset.{0} (SquareIce.Environment.Torus.Vertex L)},
+        @LE.le.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+            (@Preorder.toLE.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+              (@PartialOrder.toPreorder.{0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                (@Finset.instPartialOrder.{0} (SquareIce.Environment.Torus.Vertex L))))
+            B
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+              (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                (fun ω =>
+                  SquareIce.TorusLimit.HasEightPeriodGains L
+                    (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))) →
+          (∀ (x : SquareIce.Environment.Torus.Vertex L),
+              @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                  (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (SquareIce.Environment.Torus.Vertex L)
+                    (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinSupport L inst R) x →
+                @Eq.{1} Bool (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a x)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.spinValue L inst R x)) →
+            (∀ (q : SquareIce.Environment.Torus.Vertex L),
+                @Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                    (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                      (SquareIce.Environment.Torus.Vertex L)
+                      (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R) q →
+                  @Eq.{1} Bool
+                    (@Decidable.decide
+                      (@Membership.mem.{0, 0} (SquareIce.Environment.Torus.Vertex L)
+                        (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                          (SquareIce.Environment.Torus.Vertex L)
+                          (@Finset.instSetLike.{0} (SquareIce.Environment.Torus.Vertex L)))
+                        B q)
+                      (@Finset.decidableMem.{0} (SquareIce.Environment.Torus.Vertex L)
+                        (fun a b =>
+                          @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a b)
+                        q B))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeValue L inst R q)) →
+              @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar L inst R
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                      (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                        (fun ω =>
+                          SquareIce.TorusLimit.HasEightPeriodGains L
+                            (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                        (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+                    (@Inv.inv.{0} Real Real.instInv ↑c)) →
+                @Eq.{1} Real
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (↑(@SquareIce.TorusLimit.DKKLMAuxiliary.finEventWeight.{0}
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.SpinState L)
+                        (@instFintypeProd.{0, 0} (SquareIce.Environment.Torus.Vertex L → Bool)
+                          (Finset.{0} (SquareIce.Environment.Torus.Vertex L))
+                          (@Pi.instFintype.{0, 0} (SquareIce.Environment.Torus.Vertex L) (fun a => Bool)
+                            (fun a b =>
+                              @instDecidableEqProd.{0, 0} (ZMod L) (ZMod L) (ZMod.decidableEq L) (ZMod.decidableEq L) a
+                                b)
+                            (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                            fun a => Bool.fintype)
+                          (@Finset.fintype.{0} (SquareIce.Environment.Torus.Vertex L)
+                            (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.revealWeight L inst c R)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.FixedEvenSpinEvent L
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a) B)))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@Inv.inv.{0} Real Real.instInv
+                              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (↑c)
+                              (@Finset.card.{0} (SquareIce.Environment.Torus.Vertex L)
+                                (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                                  (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                                    (fun ω =>
+                                      SquareIce.TorusLimit.HasEightPeriodGains L
+                                        (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                                    (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a))))))
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar L inst R
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.evenAgreements L inst
+                              (@Subtype.val.{1} (SquareIce.Environment.Torus.IceEnvironment L)
+                                (fun ω =>
+                                  SquareIce.TorusLimit.HasEightPeriodGains L
+                                    (SquareIce.normalizedHeight (@SquareIce.TorusLimit.periodicLift L ω)))
+                                (@Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.E8Environment L) Bool a)))
+                            (@Inv.inv.{0} Real Real.instInv ↑c)))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition L inst hL Bool.true
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.positiveEdges L inst R)
+                          (@Inv.inv.{0} Real Real.instInv ↑c)
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a)))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition L inst hL Bool.false
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.negativeEdges L inst R)
+                        (@Inv.inv.{0} Real Real.instInv ↑c) (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a))))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                        (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                        (fun x =>
+                          @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (fun x =>
+                          @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.true
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.positiveEdges L inst R)
+                          (@Inv.inv.{0} Real Real.instInv ↑c) (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.openPlusEdges L inst a B)))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition L inst hL Bool.true
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.positiveEdges L inst R)
+                        (@Inv.inv.{0} Real Real.instInv ↑c) (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a)))
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.dualIsingWeight.{0, 0}
+                        (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L) (SquareIce.Environment.Torus.Vertex L)
+                        (@instFintypeProd.{0, 0} (ZMod L) (ZMod L) (@ZMod.fintype L inst) (@ZMod.fintype L inst))
+                        (fun x =>
+                          @Prod.fst.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (fun x =>
+                          @Prod.snd.{0, 0} (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (SquareIce.TorusLimit.DKKLMAuxiliary.OddTorusFace L)
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal L inst hL x))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedCoupling L Bool.false
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.negativeEdges L inst R)
+                          (@Inv.inv.{0} Real Real.instInv ↑c) (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a))
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState L
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.openMinusEdges L inst a B)))
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition L inst hL Bool.false
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.edgeSupport L inst R)
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.EvenSpinReveal.negativeEdges L inst R)
+                        (@Inv.inv.{0} Real Real.instInv ↑c) (@SquareIce.TorusLimit.DKKLMAuxiliary.torusSpin L inst a))))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_div' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.ConstantZModFields axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo._boxed axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo._closed_0 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo._closed_1 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo.match_1 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.boolToZmodTwo_zmodTwoToBool axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_evenSpinOpenWeight axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_fixedEvenSpin_eq_dualIsingWeight axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_div axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_div._simp_1_3 axioms [propext]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_div._simp_1_4 axioms [propext]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_div._simp_1_5 axioms [propext]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_div._simp_1_6 axioms [propext]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_div._simp_1_7 axioms [propext]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_div._simp_1_8 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_div._simp_1_9 axioms [propext]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.coe_finEventWeight_reveal_fixedEvenSpin_eq_dualIsingWeight axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.componentSpinState_valid_of_subset axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.componentSpinState_valid_of_subset._simp_1_1 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.componentSpinState_valid_of_subset._simp_1_2 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantSpinCount_eq_card_componentSigns axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantSpinCount_eq_two_pow_components axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantSpinCount_torusOddDiagonal axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._boxed axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._closed_0 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._closed_1 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._closed_2 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._lam_0 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._lam_0._boxed axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._lam_1 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._proof_1 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._proof_2 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._proof_3 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._proof_4 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._proof_5 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.constantZModFieldsEquivComponentSigns._proof_6 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph axioms [propext, Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph._boxed axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph.eq_1 axioms [propext,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph_torusOddDiagonal axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph_torusOddDiagonal._simp_1_2 axioms [propext,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph_torusOddDiagonal._simp_1_3 axioms [propext]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.dualConstraintGraph_torusOddDiagonal._simp_1_4 axioms [propext]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState._boxed axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState._lam_0 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState._lam_0._boxed axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.edgeState.eq_1 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.finEventWeight_revealWeight_fixedEvenSpinEvent axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.negativeEdges_subset_openMinusEdges_of_reveal axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.notMem_of_mem_closedEdges_of_reveal axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.oddSpinCompletionCount_congr axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.oddSpinCompletionCount_of_subset axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.positiveEdges_subset_openPlusEdges_of_reveal axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.prod_open_closed_factor axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.prod_revealSourceEdgeFactor axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar.eq_1 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.revealSourceScalar_mul_signedEdgeProduct axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.signedEdgeFactorPair_empty axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.signedEdgeFactorPair_empty._simp_1_2 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.signedEdgeFactorPair_reveal axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.signedEdgeProduct_empty axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.sum_dualIsingWeight_torus axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusMinusCoupling_antitone axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusMinus_dualIsingExpectation_le_reversed axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusOddDiagonal_fst_val axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusOddDiagonal_snd_val axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusPlusCoupling_monotone axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusPlus_dualIsingExpectation_le axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusSignedCoupling_empty axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusSignedCoupling_of_notMem axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.torusSignedDualWeight_fkg axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.two_mul_oddSpinCompletionCount axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.two_mul_oddSpinCompletionCount._proof_1_1 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.two_mul_oddSpinCompletionCount._proof_1_2 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoBoolEquiv axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoBoolEquiv._closed_0 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoBoolEquiv._closed_1 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoBoolEquiv._closed_2 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoToBool axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoToBool._boxed axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoToBool._closed_0 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoToBool._closed_1 axioms []
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.SignedEdgeLaws.zmodTwoToBool_boolToZmodTwo axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.oddSpinCompletionCount.congr_simp axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.torusOddDiagonal.congr_simp axioms [propext,
+ Classical.choice,
+ Quot.sound]
+module declaration SquareIce.TorusLimit.DKKLMAuxiliary.torusSignedIsingPartition.eq_1 axioms [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 90 declarations in SquareIce.TorusLimit.DKKLMSignedEdgeLaws
