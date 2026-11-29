@@ -1,4 +1,4 @@
-# Random walks in square ice — Lean formalisation
+# Random walks in square ice
 
 This project formalises parts of Tuan-Minh Nguyen's *Superdiffusive invariance
 principle for random walks in square ice*. The main theorem is `qip`; `thm:main` is its second-moment consequence
