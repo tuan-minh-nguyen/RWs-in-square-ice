@@ -1,0 +1,191 @@
+import SquareIce.TorusLimit.ExposedStartFibreObstruction
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.evenFace_exposedStart
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.evenFace_exposedStart
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.vertexMod_zero_ne_exposedStart
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.vertexMod_zero_ne_exposedStart
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedSpin
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedSpin
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_add_horizontal
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_add_horizontal
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_add_vertical
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_add_vertical
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_zero
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_zero
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTorusHeight
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTorusHeight
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_eq_flatOdd_of_mod_ne
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_eq_flatOdd_of_mod_ne
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.evenSpin_exposedHeight_exposedStart
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.evenSpin_exposedHeight_exposedStart
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.not_hasCrossingAtStartIndex_zero
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.not_hasCrossingAtStartIndex_zero
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.flatOddTopPath_exposedHeight
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.flatOddTopPath_exposedHeight
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTopPath_signed
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTopPath_signed
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTopPath_hasPathCrossingAtStartIndex
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTopPath_hasPathCrossingAtStartIndex
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_hasPositiveCrossingAtStartIndex_one
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_hasPositiveCrossingAtStartIndex_one
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.vertexMod_eq_exposedStart_of_evenSpin_neg
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.vertexMod_eq_exposedStart_of_evenSpin_neg
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.not_exposedHeight_hasNegativeCrossingAtStartIndex
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.not_exposedHeight_hasNegativeCrossingAtStartIndex
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_highestStartPrefix_singleton
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_highestStartPrefix_singleton
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_noStartAfterPrefix_singleton
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_noStartAfterPrefix_singleton
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_highestStartObservation
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_highestStartObservation
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_hasOrderedCrossings_one
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_hasOrderedCrossings_one
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.not_exposedHeight_hasOrderedCrossings_two
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.not_exposedHeight_hasOrderedCrossings_two
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.not_adaptiveStartSideBlockData_zero_of_one_and_negative_three
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.not_adaptiveStartSideBlockData_zero_of_one_and_negative_three
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.normalizedHeight_exposedState
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.normalizedHeight_exposedState
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain_nonempty
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain_nonempty
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart_not_mem_exposedDomain
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart_not_mem_exposedDomain
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.flatOddTopPath_not_mem_exposedDomain
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.flatOddTopPath_not_mem_exposedDomain
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState_mem_odd
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState_mem_odd
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState_not_mem_next
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState_not_mem_next
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.not_mem_exposedBlock_of_sameExterior
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.not_mem_exposedBlock_of_sameExterior
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.delta_nonpos_of_exposedDomain_startSideBlock
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.delta_nonpos_of_exposedDomain_startSideBlock
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.delta_nonpos_of_adaptive_exposedDomain_startSideBlock
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.delta_nonpos_of_adaptive_exposedDomain_startSideBlock
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.no_positive_exposedDomain_startSideBlock_fiberwise
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.no_positive_exposedDomain_startSideBlock_fiberwise
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.ExposedStartFibreObstruction.no_positive_adaptive_exposedDomain_startSideBlock_fiberwise
+#print axioms SquareIce.TorusLimit.ExposedStartFibreObstruction.no_positive_adaptive_exposedDomain_startSideBlock_fiberwise

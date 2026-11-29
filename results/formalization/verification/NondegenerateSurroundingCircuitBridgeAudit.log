@@ -1,0 +1,233 @@
+@SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.surroundingNegativeAnnularCircuitEvent : {L : ℕ} →
+  [inst : NeZero L] →
+    SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L →
+      SquareIce.InfiniteVolume.Lattice → ℕ → ℕ → Set (SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.surroundingNegativeAnnularCircuitEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.surroundingNegativeAnnularCircuitEvent_subset : ∀ {L : ℕ}
+  [inst : NeZero L] (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) (seed : SquareIce.InfiniteVolume.Lattice)
+  (r R : ℕ),
+  SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.surroundingNegativeAnnularCircuitEvent D seed r R ⊆
+    SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent D seed r R
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.surroundingNegativeAnnularCircuitEvent_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.isPolarInteriorEvent_surroundingNegativeAnnularCircuitEvent : ∀
+  {L : ℕ} [inst : NeZero L] (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (seed : SquareIce.InfiniteVolume.Lattice) (r R : ℕ),
+  SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarInteriorEvent D
+    (SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.surroundingNegativeAnnularCircuitEvent D seed r R)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.isPolarInteriorEvent_surroundingNegativeAnnularCircuitEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.circuitSeparates_of_mem_surroundingNegativeAnnularCircuitEvent : ∀
+  {L : ℕ} [inst : NeZero L] {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  {a : SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L} {seed : SquareIce.InfiniteVolume.Lattice} {r R : ℕ},
+  a ∈ SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.surroundingNegativeAnnularCircuitEvent D seed r R →
+    ∃ γ,
+      ∃ (_ : SquareIce.SignedAgreementCircuit (SquareIce.TorusLimit.twoGaugeHeight a.1) (-1) γ),
+        SquareIce.CircuitSeparates (SquareIce.TorusLimit.twoGaugeHeight a.1) seed γ R
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.circuitSeparates_of_mem_surroundingNegativeAnnularCircuitEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.signedAgreementCircuit_add_two_neg : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → ℤ} {γ : List SquareIce.InfiniteVolume.Lattice},
+  SquareIce.SignedAgreementCircuit h 1 γ → SquareIce.SignedAgreementCircuit (fun z => h z + 2) (-1) γ
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.signedAgreementCircuit_add_two_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit : List
+  SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit' does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.oddFace_nondegenerateCircuitSeed : SquareIce.OddFace (7, 6)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.oddFace_nondegenerateCircuitSeed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_flatOdd : SquareIce.SignedAgreementCircuit
+  SquareIce.TorusLimit.flatOddHeight 1 SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_flatOdd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_length : 5 ≤
+  SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit.length
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_length' depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_mem_window : ∀
+  w ∈ SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit,
+  1 ≤ w.1 ∧ w.1 ≤ 32 - 2 ∧ 1 ≤ w.2 ∧ w.2 ≤ 32 - 2
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_mem_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_annulus : SquareIce.CircuitInAnnulus 0
+  4 8 SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_annulus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateInterior : SquareIce.Environment.Torus.Vertex
+    32 →
+  Prop
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateInterior' depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.not_nondegenerateInterior_zero : ¬SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateInterior
+    (SquareIce.TorusLimit.vertexMod 32 0)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.not_nondegenerateInterior_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.not_nondegenerateInterior_twoTwo : ¬SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateInterior
+    (SquareIce.TorusLimit.vertexMod 32 (2, 2))
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.not_nondegenerateInterior_twoTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateBoundarySign : SquareIce.Environment.Torus.Vertex
+    32 →
+  Option Bool
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateBoundarySign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain
+  32
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_inside : ∀
+  z ∈ SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit,
+  SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain.Inside z
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_inside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateInterior_nonempty : ∃ u,
+  u ∈ SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain.interior
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateInterior_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateEnvironmentNonempty : Nonempty
+  (SquareIce.TorusLimit.ZeroWindingEnvironment 32)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateEnvironmentNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState : SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+  32
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.twoGaugeHeight_nondegenerateNegativeState : SquareIce.TorusLimit.twoGaugeHeight
+    SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState.1 =
+  fun z => SquareIce.TorusLimit.flatOddHeight z + 2
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.twoGaugeHeight_nondegenerateNegativeState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState_circuit : SquareIce.SignedAgreementCircuit
+  (SquareIce.TorusLimit.twoGaugeHeight
+    SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState.1)
+  (-1) SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState_circuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState_mem_support : SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState ∈
+  (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 32 1 ⋯).support
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState_mem_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.origin_not_mem_nondegenerateCircuitInterior : Pick.toReal
+    0 ∉
+  SquareIce.boundedComplementInterior
+    (SquareIce.PartialCircuitBlocking.signedCircuitPolygon
+      SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit
+      SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_length)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.origin_not_mem_nondegenerateCircuitInterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerate_scale : 4 ≤ 4 ∧ 4 < 32 / 4
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerate_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegeneratePositiveState : SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+  32
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegeneratePositiveState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.twoGaugeHeight_nondegeneratePositiveState : SquareIce.TorusLimit.twoGaugeHeight
+    SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegeneratePositiveState.1 =
+  SquareIce.TorusLimit.flatOddHeight
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.twoGaugeHeight_nondegeneratePositiveState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegeneratePositiveState_mem_support : SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegeneratePositiveState ∈
+  (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 32 1 ⋯).support
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegeneratePositiveState_mem_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegeneratePositiveState_boundaryHeight : SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight
+  SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain
+  (SquareIce.TorusLimit.twoGaugeHeight
+    SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegeneratePositiveState.1)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegeneratePositiveState_boundaryHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.boundary_nondegeneratePositiveState : SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.Boundary
+  SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain
+  SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegeneratePositiveState
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.boundary_nondegeneratePositiveState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.zeroWindingPMF_nondegenerateBoundary_pos : 0 <
+  (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 32 1 ⋯).toOuterMeasure
+    {a |
+      SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.Boundary
+        SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain a}
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.zeroWindingPMF_nondegenerateBoundary_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState_mem_supportOnlyEvent : SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState ∈
+  SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent
+    SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain 0 4 8
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState_mem_supportOnlyEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.zeroWindingPMF_nondegenerateSupportOnlyEvent_pos : 0 <
+  (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 32 1 ⋯).toOuterMeasure
+    (SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent
+      SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain 0 4 8)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.zeroWindingPMF_nondegenerateSupportOnlyEvent_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_coord_bounds : ∀
+  {w : SquareIce.InfiniteVolume.Lattice},
+  w ∈ SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit →
+    6 ≤ w.1 ∧ w.1 ≤ 8 ∧ 5 ≤ w.2 ∧ w.2 ≤ 7
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_coord_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_mem_fundamentalWindow_of_annulus_and_inside : ∀
+  {z : SquareIce.InfiniteVolume.Lattice},
+  z ∈ SquareIce.centeredFaceBox 0 8 →
+    SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain.Inside z →
+      SquareIce.EvenFace z → 1 ≤ z.1 ∧ z.1 ≤ 32 - 2 ∧ 1 ≤ z.2 ∧ z.2 ≤ 32 - 2
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_mem_fundamentalWindow_of_annulus_and_inside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState_not_mem_surroundingEvent : SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState ∉
+  SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.surroundingNegativeAnnularCircuitEvent
+    SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain 0 4 8
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState_not_mem_surroundingEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateSupportOnlyEvent_ne_surroundingEvent : SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent
+    SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain 0 4 8 ≠
+  SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.surroundingNegativeAnnularCircuitEvent
+    SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain 0 4 8
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateSupportOnlyEvent_ne_surroundingEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState_nonSurrounding_witness : SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState ∈
+    (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 32 1 ⋯).support ∧
+  SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState ∈
+      SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent
+        SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateDomain 0 4 8 ∧
+    Pick.toReal 0 ∉
+      SquareIce.boundedComplementInterior
+        (SquareIce.PartialCircuitBlocking.signedCircuitPolygon
+          SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit
+          SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateCircuit_length)
+'SquareIce.TorusLimit.DKKLMAuxiliary.SurroundingCircuitBridge.nondegenerateNegativeState_nonSurrounding_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

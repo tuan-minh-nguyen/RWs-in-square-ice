@@ -1142,6 +1142,9 @@ AUDITS = [
     "DKKLMCircuitBoundReductionAudit.lean",
     "AdaptiveProtectiveCriterionAudit.lean",
     "FiniteModelConditionalAssociationObstructionAudit.lean",
+    "NondegenerateSurroundingCircuitBridgeAudit.lean",
+    "ExposedStartFibreObstructionAudit.lean",
+    "ExposedStartFibreObstructionAxiomScan.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

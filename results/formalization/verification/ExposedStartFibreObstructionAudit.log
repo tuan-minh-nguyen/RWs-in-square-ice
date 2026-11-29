@@ -1,0 +1,741 @@
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart : SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart' depends on axioms: [propext]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.evenFace_exposedStart : SquareIce.EvenFace
+  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.evenFace_exposedStart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.vertexMod_zero_ne_exposedStart : @Ne.{1}
+  (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))))
+  (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+  (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+    SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart)
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.vertexMod_zero_ne_exposedStart' depends on axioms: [propext,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedSpin : SquareIce.Environment.Torus.Vertex
+    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) →
+  Bool
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedSpin' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight : SquareIce.InfiniteVolume.Lattice → Int
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_add_horizontal : ∀
+  (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+      (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice (Prod.{0, 0} Int Int) SquareIce.InfiniteVolume.Lattice
+        (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x
+        (@Prod.mk.{0, 0} Int Int
+          (@Nat.cast.{0} Int instNatCastInt (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))))
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))))
+    (SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight x)
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_add_horizontal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_add_vertical : ∀ (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+      (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice (Prod.{0, 0} Int Int) SquareIce.InfiniteVolume.Lattice
+        (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) x
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+          (@Nat.cast.{0} Int instNatCastInt (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))))))
+    (SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight x)
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_add_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_zero : @Eq.{1} Int
+  (SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTorusHeight : SquareIce.TorusLimit.TorusHeight
+  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTorusHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_eq_flatOdd_of_mod_ne : ∀
+  {z : SquareIce.InfiniteVolume.Lattice},
+  @Ne.{1} (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))))
+      (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) z)
+      (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart) →
+    @Eq.{1} Int (SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight z)
+      (SquareIce.TorusLimit.flatOddHeight z)
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_eq_flatOdd_of_mod_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.evenSpin_exposedHeight_exposedStart : @Eq.{1} Int
+  (SquareIce.evenSpin SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+    SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart)
+  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.evenSpin_exposedHeight_exposedStart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.not_hasCrossingAtStartIndex_zero : ∀
+  (h : SquareIce.InfiniteVolume.Lattice → Int) (sign : Int),
+  Not
+    (SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex h
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+      sign (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.not_hasCrossingAtStartIndex_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.flatOddTopPath_exposedHeight : ∀
+  (v : SquareIce.InfiniteVolume.Lattice),
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath
+      v →
+    @Eq.{1} Int (SquareIce.TorusLimit.flatOddHeight v)
+      (SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight v)
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.flatOddTopPath_exposedHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTopPath_signed : SquareIce.SignedAgreementPath
+  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTopPath_signed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTopPath_hasPathCrossingAtStartIndex : SquareIce.OrderedRectangleCrossings.HasPathCrossingAtStartIndex
+  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+      (@Prod.instZero.{0, 0} Int Int
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedTopPath_hasPathCrossingAtStartIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_hasPositiveCrossingAtStartIndex_one : SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex
+  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+      (@Prod.instZero.{0, 0} Int Int
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_hasPositiveCrossingAtStartIndex_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.ExposedStartFibreObstruction.vertexMod_eq_exposedStart_of_evenSpin_neg : ∀
+  {z : SquareIce.InfiniteVolume.Lattice},
+  @Eq.{1} Int (SquareIce.evenSpin SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight z)
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+    @Eq.{1} (SquareIce.Environment.Torus.Vertex (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))))
+      (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) z)
+      (SquareIce.TorusLimit.vertexMod (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+        SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart)
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.vertexMod_eq_exposedStart_of_evenSpin_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.not_exposedHeight_hasNegativeCrossingAtStartIndex : ∀ (j : Nat),
+  Not
+    (SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex
+      SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) j)
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.not_exposedHeight_hasNegativeCrossingAtStartIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_highestStartPrefix_singleton : SquareIce.OrderedRectangleCrossings.HighestStartPrefixFrom
+  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+      (@Prod.instZero.{0, 0} Int Int
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+  (@List.cons.{0} Nat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@List.nil.{0} Nat))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_highestStartPrefix_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_noStartAfterPrefix_singleton : SquareIce.OrderedRectangleCrossings.NoStartAfterPrefix
+  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+      (@Prod.instZero.{0, 0} Int Int
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+  (@List.cons.{0} Nat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@List.nil.{0} Nat))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_noStartAfterPrefix_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_highestStartObservation : @Eq.{1} (List.{0} Nat)
+  (SquareIce.OrderedRectangleCrossings.highestStartObservation
+    SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+  (@List.cons.{0} Nat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@List.nil.{0} Nat))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_highestStartObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_hasOrderedCrossings_one : SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+  (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+    (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+      (@Prod.instZero.{0, 0} Int Int
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight_hasOrderedCrossings_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.not_exposedHeight_hasOrderedCrossings_two : Not
+  (SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+    SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+    (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+      (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.not_exposedHeight_hasOrderedCrossings_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.ExposedStartFibreObstruction.not_adaptiveStartSideBlockData_zero_of_one_and_negative_three : ∀
+  {h : SquareIce.InfiniteVolume.Lattice → Int},
+  SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex h
+      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+          (@Prod.instZero.{0, 0} Int Int
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) →
+    @Eq.{1} Int
+        (SquareIce.evenSpin h
+          (SquareIce.TorusLimit.AdaptiveStartSideBlocking.rectangleStartVertex
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+            (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+        (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) →
+      Not
+        (SquareIce.TorusLimit.AdaptiveStartSideBlocking.adaptiveStartSideBlockData h
+          (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+            (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+              (@Prod.instZero.{0, 0} Int Int
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.not_adaptiveStartSideBlockData_zero_of_one_and_negative_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState : @SquareIce.TorusLimit.ZeroWindingEnvironment
+  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty : Nonempty.{1}
+  (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.normalizedHeight_exposedState : @Eq.{1} (Prod.{0, 0} Int Int → Int)
+  (SquareIce.normalizedHeight
+    (@SquareIce.TorusLimit.periodicLift (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+      (@Subtype.val.{1}
+        (SquareIce.Environment.Torus.IceEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))))
+        (fun ω => @SquareIce.TorusLimit.ZeroWinding (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ ω)
+        SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState)))
+  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedHeight
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.normalizedHeight_exposedState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain : Set.{0} SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain_nonempty : @Set.Nonempty.{0}
+  SquareIce.InfiniteVolume.Lattice SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart_not_mem_exposedDomain : SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart ∉
+  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart_not_mem_exposedDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.ExposedStartFibreObstruction.flatOddTopPath_not_mem_exposedDomain : ∀
+  {v : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+      (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath
+      v →
+    v ∉ SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.flatOddTopPath_not_mem_exposedDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState_mem_odd : @Membership.mem.{0, 0}
+  (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+  (Set.{0}
+    (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+  (@Set.instMembership.{0}
+    (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+  (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent
+    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+    SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (SquareIce.crossingN
+      (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState_mem_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState_not_mem_next : SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState ∉
+  @SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent
+    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+    SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+        (@Prod.instZero.{0, 0} Int Int
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+    (SquareIce.crossingN
+      (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+    (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState_not_mem_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.ExposedStartFibreObstruction.not_mem_exposedBlock_of_sameExterior : ∀
+  {η : @SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯},
+  @SquareIce.TorusLimit.SameZeroWindingExterior (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+      SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain η
+      SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState →
+    η ∉
+      @SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock
+        (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+        SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+        (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+          (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+        (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.not_mem_exposedBlock_of_sameExterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.delta_nonpos_of_exposedDomain_startSideBlock : ∀ (δ : Real),
+  @LE.le.{0} Real Real.instLE
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) δ
+        (@MeasureTheory.Measure.real.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+            (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+          (@PMF.toMeasure.{0}
+            (@SquareIce.TorusLimit.ZeroWindingEnvironment
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+            (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+            (@SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+              SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain
+              SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState))
+          (@Inter.inter.{0}
+            (Set.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+            (@Set.instInter.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+            (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+              SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (SquareIce.crossingN
+                (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+              (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+                (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@Set.univ.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)))))
+      (@MeasureTheory.Measure.real.{0}
+        (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+          (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+        (@PMF.toMeasure.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+            (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+          (@SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw
+            (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+            SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain
+            SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState))
+        (@Inter.inter.{0}
+          (Set.{0}
+            (@SquareIce.TorusLimit.ZeroWindingEnvironment
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+          (@Set.instInter.{0}
+            (@SquareIce.TorusLimit.ZeroWindingEnvironment
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+          (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock
+            (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+            SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+            (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+              (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                (@Prod.instZero.{0, 0} Int Int
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                  (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+            (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+            (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          (@Set.univ.{0}
+            (@SquareIce.TorusLimit.ZeroWindingEnvironment
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)))) →
+    @LE.le.{0} Real Real.instLE δ (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.delta_nonpos_of_exposedDomain_startSideBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.ExposedStartFibreObstruction.delta_nonpos_of_adaptive_exposedDomain_startSideBlock.{u_1} : ∀
+  {ι : Type u_1}
+  (summary :
+    @SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ → ι)
+  (domain : ι → Set.{0} SquareIce.InfiniteVolume.Lattice) (δ : Real),
+  @LE.le.{0} (Set.{0} SquareIce.InfiniteVolume.Lattice) (@Set.instLE.{0} SquareIce.InfiniteVolume.Lattice)
+      (domain (summary SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState))
+      SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain →
+    @LE.le.{0} Real Real.instLE
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) δ
+          (@MeasureTheory.Measure.real.{0}
+            (@SquareIce.TorusLimit.ZeroWindingEnvironment
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+            (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+            (@PMF.toMeasure.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+              (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+              (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1}
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ ι summary domain
+                SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState))
+            (@Inter.inter.{0}
+              (Set.{0}
+                (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+              (@Set.instInter.{0}
+                (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+              (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+                SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                (SquareIce.crossingN
+                  (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+                (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Set.univ.{0}
+                (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)))))
+        (@MeasureTheory.Measure.real.{0}
+          (@SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯)
+          (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+            (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+          (@PMF.toMeasure.{0}
+            (@SquareIce.TorusLimit.ZeroWindingEnvironment
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+            (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+            (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1}
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ ι summary domain
+              SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState))
+          (@Inter.inter.{0}
+            (Set.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+            (@Set.instInter.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+            (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+              SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+              (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                  (@Prod.instZero.{0, 0} Int Int
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                    (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+              (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+              (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+                (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+            (@Set.univ.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)))) →
+      @LE.le.{0} Real Real.instLE δ (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.delta_nonpos_of_adaptive_exposedDomain_startSideBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedStartFibreObstruction.no_positive_exposedDomain_startSideBlock_fiberwise : Not
+  (∃ δ,
+    And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) δ)
+      (∀
+        (ω :
+          @SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64)))
+            ⋯),
+        @LE.le.{0} Real Real.instLE
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) δ
+            (@MeasureTheory.Measure.real.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+              (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+              (@PMF.toMeasure.{0}
+                (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+                (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+                (@SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+                  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain ω))
+              (@Inter.inter.{0}
+                (Set.{0}
+                  (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+                (@Set.instInter.{0}
+                  (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+                (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+                  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+                  (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                    (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                      (@Prod.instZero.{0, 0} Int Int
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                        (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                  (SquareIce.crossingN
+                    (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+                  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+                    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+                  (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@Set.univ.{0}
+                  (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)))))
+          (@MeasureTheory.Measure.real.{0}
+            (@SquareIce.TorusLimit.ZeroWindingEnvironment
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+            (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+              (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+            (@PMF.toMeasure.{0}
+              (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+              (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+              (@SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+                SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain ω))
+            (@Inter.inter.{0}
+              (Set.{0}
+                (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+              (@Set.instInter.{0}
+                (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+              (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+                SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+                (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                  (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                    (@Prod.instZero.{0, 0} Int Int
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                      (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+                (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+              (@Set.univ.{0}
+                (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))))))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.no_positive_exposedDomain_startSideBlock_fiberwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.ExposedStartFibreObstruction.no_positive_adaptive_exposedDomain_startSideBlock_fiberwise.{u_1} : ∀
+  {ι : Type u_1}
+  (summary :
+    @SquareIce.TorusLimit.ZeroWindingEnvironment (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ → ι)
+  (domain : ι → Set.{0} SquareIce.InfiniteVolume.Lattice),
+  @LE.le.{0} (Set.{0} SquareIce.InfiniteVolume.Lattice) (@Set.instLE.{0} SquareIce.InfiniteVolume.Lattice)
+      (domain (summary SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedState))
+      SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedDomain →
+    Not
+      (∃ δ,
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) δ)
+          (∀
+            (ω :
+              @SquareIce.TorusLimit.ZeroWindingEnvironment
+                (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯),
+            @LE.le.{0} Real Real.instLE
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) δ
+                (@MeasureTheory.Measure.real.{0}
+                  (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+                  (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+                    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+                  (@PMF.toMeasure.{0}
+                    (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                      (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+                    (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+                      (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+                    (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1}
+                      (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ ι summary domain ω))
+                  (@Inter.inter.{0}
+                    (Set.{0}
+                      (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                        (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+                    (@Set.instInter.{0}
+                      (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                        (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+                    (@SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent
+                      (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+                      SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+                      (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                        (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                          (@Prod.instZero.{0, 0} Int Int
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                      (SquareIce.crossingN
+                        (@OfNat.ofNat.{0} Real (nat_lit 8)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+                      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+                        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@Set.univ.{0}
+                      (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                        (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)))))
+              (@MeasureTheory.Measure.real.{0}
+                (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+                (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+                  (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+                (@PMF.toMeasure.{0}
+                  (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+                  (@SquareIce.TorusLimit.zeroWindingMeasurableSpace
+                    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯)
+                  (@SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw.{u_1}
+                    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯ ι summary domain ω))
+                (@Inter.inter.{0}
+                  (Set.{0}
+                    (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                      (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+                  (@Set.instInter.{0}
+                    (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                      (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))
+                  (@SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock
+                    (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯
+                    SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedNonempty
+                    (@OfNat.ofNat.{0} SquareIce.InfiniteVolume.Lattice (nat_lit 0)
+                      (@Zero.toOfNat0.{0} SquareIce.InfiniteVolume.Lattice
+                        (@Prod.instZero.{0, 0} Int Int
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+                          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring)))))
+                    (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+                    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+                  (@Set.univ.{0}
+                    (@SquareIce.TorusLimit.ZeroWindingEnvironment
+                      (@OfNat.ofNat.{0} Nat (nat_lit 64) (instOfNatNat (nat_lit 64))) ⋯))))))
+'SquareIce.TorusLimit.ExposedStartFibreObstruction.no_positive_adaptive_exposedDomain_startSideBlock_fiberwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

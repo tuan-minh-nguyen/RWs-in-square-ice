@@ -325,6 +325,7 @@ def main():
     process_count = 0
     fallbacks = 0
     reference_replays = 0
+    reference_comparisons = 0
     with ThreadPoolExecutor(max_workers=args.jobs) as workers:
         # Submit all work but consume in registry order for a deterministic log.
         ordered_results = {}
@@ -345,12 +346,17 @@ def main():
             # is supplied, never accept that silently: replay just this file
             # independently and require equality after the replay as well.
             if reference is not None:
-                other = (reference / log_name(name)).read_bytes()
-                if stdout.encode() != other:
+                reference_path = reference / log_name(name)
+                # Integrating a new module has no prior reference log. It is
+                # still fully elaborated and axiom-checked, but comparison is
+                # mandatory only for entries covered by the reference set.
+                if reference_path.exists():
+                    reference_comparisons += 1
+                if reference_path.exists() and stdout.encode() != reference_path.read_bytes():
                     returncode, stdout = invoke(audit_path(name), env)
                     process_count += 1
                     reference_replays += 1
-                    if not returncode and stdout.encode() != other:
+                    if not returncode and stdout.encode() != reference_path.read_bytes():
                         raise SystemExit(
                             f"Output mismatch after independent replay for {name}")
             (logs / log_name(name)).write_text(stdout)
@@ -385,8 +391,10 @@ def main():
           f"{len(complex_audits)} audits ran independently; {fallbacks} bundles replayed.")
     print(f"Lean invocations including any fallback and reference replays: {process_count}.")
     if reference is not None:
+        print(f"Reference-covered logs compared: {reference_comparisons}; "
+              f"new audits without references: {len(audits) - reference_comparisons}.")
         print(f"Reference mismatches repaired by independent replay: {reference_replays}.")
-        print(f"PASS: every recovered audit log is byte-identical to {reference}.")
+        print(f"PASS: every reference-covered recovered audit log is byte-identical to {reference}.")
 
 
 if __name__ == "__main__":
