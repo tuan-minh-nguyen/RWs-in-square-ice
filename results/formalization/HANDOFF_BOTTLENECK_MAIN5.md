@@ -46,6 +46,19 @@ nonclaims are essential. Read their source and `PROOF.md`/`SCOPE.md` if those
 workspaces are available; otherwise do not invent local `.ultramath` paths on
 a fresh clone.
 
+## Required semantic warning for the arm-tail route
+
+The current fixed-`Complex.arg` representation of alternating arms is not the
+published cyclic-order relation compatible with the dyadic reduction. A
+reviewed actual square-ice environment violates that proposed monotonicity:
+its counter at `(16,4)` is at least two and at `(16,8)` at most one. Read
+[ACTUAL_CUT_ARM_OBSTRUCTION.md](ACTUAL_CUT_ARM_OBSTRUCTION.md) before using
+Lemma 19.5/19.7. The auxiliary arm-dyadic decomposition remains conditional on
+an explicit restriction now proved unavailable generally; do not drop that
+premise. This blocks one formal representation, not DKKLM's original theorem.
+Repair/bridge circular order or an angular cut first, without changing the
+rectangle obligations below.
+
 ## The bottleneck in one sentence
 
 All downstream packages need a **single intended plane law** with the actual

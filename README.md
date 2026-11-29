@@ -135,6 +135,12 @@ It prioritizes the actual finite-volume crossing/arm probability law and
 contains the latest source-fidelity updates, remaining inputs, verification
 contract and GitHub synchronization rules.
 
+Before the arm-tail route, also read
+[`ACTUAL_CUT_ARM_OBSTRUCTION.md`](results/formalization/ACTUAL_CUT_ARM_OBSTRUCTION.md):
+the repository's fixed-`Complex.arg` dyadic arm comparison has a deterministic
+counterexample. Repair its angular convention before using DKKLM's cyclic
+reduction; this does not refute DKKLM itself.
+
 The detailed, checked work order is
 [`REMAINING_OBLIGATIONS.md`](results/formalization/REMAINING_OBLIGATIONS.md).
 The largest gaps are:

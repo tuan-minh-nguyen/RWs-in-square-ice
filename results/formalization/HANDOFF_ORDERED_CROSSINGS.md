@@ -123,11 +123,19 @@ for the partially explored circuit events still requires a separate proof
 under the stated conditioning on even spins and edges.
 [DKKLM, Lemma 18.4](https://arxiv.org/html/2603.06268v1#S18.SS2).
 
-For the arm estimate retain `actualCutArmK`, including the cut by the
-outermost-plus circuit event and the circular alternation of the arms.
-Prove its finite-volume comparison with Theorem 19.7, with conditioning
-outside $\operatorname{Ball}_R(x)$, for every $4\leq r\leq R/2$. Then
-construct the two deterministic interfaces with the literal counters.
+For the arm estimate do **not** apply the source cyclic-order reduction to the
+repository's fixed-`Complex.arg` event without repairing the convention. A
+kernel-checked explicit environment proves
+$2\le\texttt{actualCutArmK environment seed 16 4}$ while
+$\texttt{actualCutArmK environment seed 16 8}\leq1$, so the proposed literal
+dyadic comparison is false. This is an obstruction to our current formal event,
+not to DKKLM's original cyclic theorem. Use genuine circular order or an
+angular cut/gauge throughout `alternatingArmNumber` and `actualCutArmK`; see
+[ACTUAL_CUT_ARM_OBSTRUCTION.md](ACTUAL_CUT_ARM_OBSTRUCTION.md).
+
+After that repair or an exact bridge, retain the outermost-plus-circuit cut and
+literal arm data, and prove the finite-volume comparison with Theorem 19.7 for
+every $4\leq r\leq R/2$ before constructing the radius/count interfaces.
 The rectangle decrement, quadratic arm estimate, and same-scale circuit
 ordering remain open. [DKKLM, Section 19.2](https://arxiv.org/html/2603.06268v1#S19.SS2).
 
