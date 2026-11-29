@@ -2,7 +2,12 @@
 Genuine second derivatives of finite-dimensional resolvents, with a view to
 Green--Kubo formulas.  All results are proved in the installed Mathlib.
 -/
-import Mathlib
+import Mathlib.RingTheory.Perfection
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Normed.Operator.Banach
 
 open scoped BigOperators
 open Filter Topology

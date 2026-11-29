@@ -6,7 +6,10 @@ This file formalizes the algebraic part of Nguyen, Section 2.2:
 (S.energy), and the quadratic-form part of (eq:resolvent.energy).
 No probability normalization is needed for the algebraic identities.
 -/
-import Mathlib
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Group.Translate
+import Mathlib.Algebra.Order.Star.Real
 
 set_option linter.unusedSectionVars false
 

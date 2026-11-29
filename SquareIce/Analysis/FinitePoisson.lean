@@ -9,7 +9,6 @@ actual oriented jumps of a finite square-ice environment process.
 The Poisson mixture is a statement about the jump skeleton, not just a moment
 bound.  No infinite-volume claim is made here.
 -/
-import Mathlib
 import SquareIce.Environment.Finite
 import SquareIce.Analysis.OperatorSemigroup
 import SquareIce.Analysis.OperatorBounds

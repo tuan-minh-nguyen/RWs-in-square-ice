@@ -6,6 +6,8 @@ finite-volume; no infinite-volume statement is implied.
 -/
 import SquareIce.Environment.Finite
 import SquareIce.Analysis.FiniteResolvent
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.RingTheory.PicardGroup
 
 noncomputable section
 

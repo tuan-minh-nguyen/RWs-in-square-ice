@@ -6,6 +6,10 @@ periodic lift.
 -/
 import SquareIce.Environment.Finite
 import SquareIce.Probability.PoissonClock
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Probability.ProbabilityMassFunction.Constructions
+import Mathlib.Probability.Distributions.Poisson.Basic
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 
 open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory
 open scoped BigOperators ENNReal NNReal

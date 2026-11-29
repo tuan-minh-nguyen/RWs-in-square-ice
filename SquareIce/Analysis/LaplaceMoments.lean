@@ -4,6 +4,8 @@ The two actual coordinate derivatives are computed from the explicit walk, and
 then tied to the resolvent Green--Kubo characteristic.  Finite volume only.
 -/
 import SquareIce.Analysis.PathCalculus
+import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Probability.Moments.IntegrableExpMul
 
 noncomputable section
 

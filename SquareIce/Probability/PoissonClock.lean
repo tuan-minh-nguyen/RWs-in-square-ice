@@ -15,7 +15,9 @@ The paper's total jump rate is two.  Consequently its Green--Kubo proof uses
 constructing the actual quenched path law and applying Tonelli are separate
 probabilistic dependencies and are not asserted in this file.
 -/
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Normed.Lp.ProdLp
 
 open scoped BigOperators
 

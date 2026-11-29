@@ -6,6 +6,8 @@ SixVertex/Defs.lean at commit 435fb57856860eda7a65c8fec9e5fb29eff2b46b.
 This is an independent Lean 4.33.1 proof, not an import of that project.
 -/
 import SquareIce.Environment.Finite
+import Mathlib.Logic.Equiv.Fin.Rotate
+import Mathlib.Tactic.FinCases
 
 namespace SquareIce.Environment.Torus.SixVertexBridge
 

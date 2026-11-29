@@ -1,0 +1,71 @@
+{
+  "final_audit": {
+    "aggregate_per_audit_output_sha256": "f539f09c57f9ac50654b0d86448a1eb31d7b853465351e06fe639a768150bb8e",
+    "audits": 1078,
+    "bundle_replays": 0,
+    "bundles": 32,
+    "independent_audits": 71,
+    "lean_invocations_including_replays": 108,
+    "output_mismatches": [],
+    "reference_replays": 5,
+    "references_compared": 1078,
+    "safe_bundle_audits": 1007,
+    "timing": {
+      "cpu_percent": "212%",
+      "exit_status": 0,
+      "maximum_rss_kib": 7851280,
+      "system_seconds": 95.19,
+      "user_seconds": 285.99,
+      "wall_seconds": "2:59.46"
+    }
+  },
+  "format": 1,
+  "nonclaims": [
+    "No new mathematical theorem was proved by performance work.",
+    "The parallel build durations are not a matched serial/HLFET A/B claim.",
+    "The original cache-free reference and all source re-elaboration were required before accepting the optimized audit.",
+    "qip and thm:main remain unproved."
+  ],
+  "parallel_build": {
+    "caveat": "1008 real done markers span the failed first invocation plus successful resume; they are not one controlled A/B sample.",
+    "final_cached_dry_run": "All 1700 modules are already valid for this exact cache key.",
+    "final_success_line": "Built 1700 local SquareIce/Carleson/PicksTheorem modules (838 freshly elaborated, HLFET with 2 workers).",
+    "final_successful_invocation_seconds": 1903.48,
+    "local_modules_after_success": 1700,
+    "real_fresh_done_markers": 1008
+  },
+  "profile_smoke": {
+    "canonical_outputs_changed": false,
+    "maximum_rss_kib": 2721964,
+    "profile_error": null,
+    "returncode": 0,
+    "target": "SquareIce/Probability/PoissonClock.lean",
+    "wall_seconds": 1.12
+  },
+  "reference_commit": "e968fb70a0145e00001a221053fdf3717ad12c09",
+  "source_scan": {
+    "change_kind": "imports only",
+    "changed_lean_sources": 10,
+    "local_modules": 1700,
+    "local_sources": 1700
+  },
+  "tests": {
+    "dag_and_priority_unit": "8 passed",
+    "expanded_audit_policy_unit": "13 passed",
+    "profiler_unit": "16 passed",
+    "scheduler_unit": "18 passed"
+  },
+  "validated_full_cache_replay": {
+    "audits": 1078,
+    "cached_validations": 1078,
+    "exit_status": 0,
+    "fresh_elaborations": 0,
+    "log": "results/formalization/verification/PERFORMANCE_CACHE_REPLAY.log",
+    "maximum_rss_kib": 136168,
+    "seed_basis": "Every admitted current-fingerprint log had just been independently compared with the final build, and the aggregate per-file output hash matched the reference.",
+    "system_seconds": 0.18,
+    "user_seconds": 3.63,
+    "wall_seconds": 3.71
+  },
+  "verification_command": "python3 scripts/verify_square_ice_additions_batched.py --jobs 2 --batch-size 32 --logs <new-private-logs> --work-dir <new-private-bundles> --reference-dir results/formalization/verification"
+}

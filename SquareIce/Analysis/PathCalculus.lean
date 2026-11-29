@@ -4,6 +4,7 @@ characteristic.  The dominants below are deterministic path-length bounds;
 no monotonicity or main-theorem estimate is used.
 -/
 import SquareIce.Analysis.FiniteVolumeBridge
+import Mathlib.Analysis.Calculus.SmoothSeries
 
 noncomputable section
 
