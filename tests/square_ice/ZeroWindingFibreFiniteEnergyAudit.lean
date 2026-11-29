@@ -1,0 +1,143 @@
+import SquareIce.Components.ZeroWindingFibreFiniteEnergy
+
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.RemoteEvenSpinRelation
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.RemoteEvenSpinRelation
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinRelation_refl
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinRelation_refl
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinRelation_symm
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinRelation_symm
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinRelation_trans
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinRelation_trans
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteFibre
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteFibre
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_remoteFibre
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_remoteFibre
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remotePlus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remotePlus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteMinus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteMinus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteLegal
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteLegal
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteFrozen
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteFrozen
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteLegalPlus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteLegalPlus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteLegalMinus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteLegalMinus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteFrozenPlus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteFrozenPlus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteFrozenMinus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteFrozenMinus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_remoteLegalPlus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_remoteLegalPlus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_remoteLegalMinus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_remoteLegalMinus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_remoteFrozenPlus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_remoteFrozenPlus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_remoteFrozenMinus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_remoteFrozenMinus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.legalFlip_mem_remoteFibre
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.legalFlip_mem_remoteFibre
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.legalFlip_mem_remoteLegalPlus_of_remoteLegalMinus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.legalFlip_mem_remoteLegalPlus_of_remoteLegalMinus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.legalFlip_mem_remoteLegalMinus_of_remoteLegalPlus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.legalFlip_mem_remoteLegalMinus_of_remoteLegalPlus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteLegalMinus_eq_remoteLegalPlus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteLegalMinus_eq_remoteLegalPlus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteLegalPlus_add_remoteLegalMinus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteLegalPlus_add_remoteLegalMinus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteFrozenPlus_add_remoteFrozenMinus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteFrozenPlus_add_remoteFrozenMinus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remotePlus_add_remoteMinus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remotePlus_add_remoteMinus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteLegal_add_remoteFrozen
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteLegal_add_remoteFrozen
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteLegalPlus_add_remoteFrozenPlus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteLegalPlus_add_remoteFrozenPlus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteFibre_add_remoteFrozenPlus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteFibre_add_remoteFrozenPlus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteFibre_le_mul_remotePlus
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteFibre_le_mul_remotePlus
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.OffOrbitEvent
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.OffOrbitEvent
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.offOrbitEvent_legalFlip_invariant
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.offOrbitEvent_legalFlip_invariant
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinConditionalLaw
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinConditionalLaw
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.actualTorusHeightLaw
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.actualTorusHeightLaw
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.torusHeightNonemptyOfZeroWinding
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.torusHeightNonemptyOfZeroWinding
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.actualTorusHeightLaw_eq_uniform
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.actualTorusHeightLaw_eq_uniform
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinResamplingLaw
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinResamplingLaw
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinResamplingLaw_eq_actual
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinResamplingLaw_eq_actual
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteEvenSpinRelationFiber
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.card_remoteEvenSpinRelationFiber
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinConditionalLaw_apply_of_mem
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteEvenSpinConditionalLaw_apply_of_mem
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remotePlusProbability
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remotePlusProbability
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteTotalProbability
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteTotalProbability
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteFibre_nonempty
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteFibre_nonempty
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_event_of_mem_remoteFibre
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.mem_event_of_mem_remoteFibre
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remotePlusProbability_eq_div
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remotePlusProbability_eq_div
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteTotalProbability_eq_one
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.remoteTotalProbability_eq_one
+
+#check @SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.inv_succ_le_remotePlusProbability
+#print axioms SquareIce.CrossingFirstMoment.OrbitFiniteEnergy.inv_succ_le_remotePlusProbability

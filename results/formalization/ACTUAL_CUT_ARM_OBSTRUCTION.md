@@ -55,13 +55,11 @@ claim.
 
 ## Native files and review evidence
 
-Private accepted modules (not yet canonical integrations):
+Canonical modules:
 
-- `.ultramath/smx1kf1ad/m2/overlay/SquareIce/Probability/ActualCutArmAngularObstruction.lean` —
-  34 declarations;
-- `.ultramath/smx1kf1ad/m2/overlay/SquareIce/Probability/ActualCutArmDyadic.lean` —
-  17 declarations;
-- `.ultramath/smx1kf1ad/m2/PROOF.md` and `SCOPE.md`.
+- `SquareIce/Probability/ActualCutArmAngularObstruction.lean` — 34 declarations;
+- `SquareIce/Probability/ActualCutArmDyadic.lean` — 17 declarations.
+The original reviewed `PROOF.md` and `SCOPE.md` are preserved in the m2 private project directory.
 
 The coordinator independently reran the member's `reproduce.sh`: four serial
 warning-fatal direct Lean elaborations, all **51 full-`@` declarations and
@@ -69,9 +67,10 @@ individual axiom reports** (47 permitted nonempty groups and four axiom-free
 reports), stripped scans and canonical before/after hash checks passed. The
 canonical baseline for this replay was
 `ee0a3de5fcc25b2d5d524beac4125d56b5d16687`. This is a mathematical
-counterexample to a proposed reduction, not a claim that the existing root
-contains a false unconditional dyadic theorem, and not integration of these
-private files.
+counterexample to a proposed reduction, not a claim that the earlier root contained a false unconditional dyadic theorem.
+The modules have since been integrated and covered by the 1,660-module /
+1,046-audit registry; see
+[ORDERED_PROBABILITY_INTEGRATION.md](ORDERED_PROBABILITY_INTEGRATION.md).
 
 The source comparison is DKKLM arXiv:2603.06268v1, equation (341), physically
 checked in `.scratch/public-review/ordered-probability/dkklm.pdf`, whose hash

@@ -61,21 +61,24 @@ the target is not proving it.
 
 The current source checkpoint has:
 
-- **1,652 local Lean modules and 1,038 registered audits**;
+- **1,660 local Lean modules and 1,046 registered audits**;
 - only `propext`, `Classical.choice` and `Quot.sound` in the audited declarations,
-  including **27,017 permitted axiom groups** and **376 axiom-free reports**.
+  including **27,267 permitted axiom groups** and **385 axiom-free reports**.
 
-The root build is `BUILD_1652_dependency_aware.log`, and the complete registry is
-`verification/run-1652.log`, both under `results/formalization/`. Total elapsed
-time was 2,484 seconds with the verified cache, not a from-empty rebuild.
-The input digest and exact counts are in
-[`verification/final-1652-gate.json`](results/formalization/verification/final-1652-gate.json).
+The root build is `BUILD_1660_dependency_aware.log`, and the complete registry is
+`verification/run-1660.log`, both under `results/formalization/`. The new/changed
+production build took about 31 seconds, and the cache-assisted registry took
+2,349 seconds, not from empty. The input digest and exact counts are in
+[`verification/final-1660-gate.json`](results/formalization/verification/final-1660-gate.json).
 
-This includes Gate A's fixed-time backward residual/bracket comparison and the
-ordered rectangle-crossing event, periodic embedding and bounded-width packing
-bound. The uniform successive-pair decrement, quadratic arm law, entire
-crossing-tail record and main theorem remain open; see
-[`HANDOFF_ORDERED_CROSSINGS.md`](results/formalization/HANDOFF_ORDERED_CROSSINGS.md).
+This includes Gate A's backward residual/bracket comparison, the ordered
+rectangle-crossing geometry, and eight further conditional/geometric bridge
+modules, with 259 newly audited declarations. A deterministic counterexample now
+makes the fixed-`Complex.arg` arm-tail semantic problem explicit. The uniform
+successive-pair decrement, complete quadratic/rectangle laws and main theorem
+remain open; see
+[`ORDERED_PROBABILITY_INTEGRATION.md`](results/formalization/ORDERED_PROBABILITY_INTEGRATION.md)
+and [`ACTUAL_CUT_ARM_OBSTRUCTION.md`](results/formalization/ACTUAL_CUT_ARM_OBSTRUCTION.md).
 
 The new packages prove forward completed-jump compensation, changing-cell quadratic moments, an exact
 residual covariance defect, forward completed-jump martingales and terminal hcur decompositions, fixed-mass

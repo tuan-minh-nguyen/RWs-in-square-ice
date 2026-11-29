@@ -1,0 +1,84 @@
+import SquareIce.TorusLimit.ZeroWindingAdaptiveExteriorDLR
+
+/-! Full explicit checks and individual axiom reports for every new declaration. -/
+
+#check @SquareIce.TorusLimit.adaptiveZeroWindingPropDecidable
+#print axioms SquareIce.TorusLimit.adaptiveZeroWindingPropDecidable
+
+#check @SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule
+#print axioms SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule
+
+#check @SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior
+#print axioms SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior
+
+#check @SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_refl
+#print axioms SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_refl
+
+#check @SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_symm
+#print axioms SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_symm
+
+#check @SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_trans
+#print axioms SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_trans
+
+#check @SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_iff
+#print axioms SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_iff
+
+#check @SquareIce.TorusLimit.AdaptiveZeroWindingExteriorFiber
+#print axioms SquareIce.TorusLimit.AdaptiveZeroWindingExteriorFiber
+
+#check @SquareIce.TorusLimit.adaptiveZeroWindingExteriorFiberEquiv
+#print axioms SquareIce.TorusLimit.adaptiveZeroWindingExteriorFiberEquiv
+
+#check @SquareIce.TorusLimit.card_adaptiveZeroWindingExteriorFiber
+#print axioms SquareIce.TorusLimit.card_adaptiveZeroWindingExteriorFiber
+
+#check @SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw
+#print axioms SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw
+
+#check @SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_eq
+#print axioms SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_eq
+
+#check @SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_apply
+#print axioms SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_apply
+
+#check @SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_of_mem_support
+#print axioms SquareIce.TorusLimit.sameAdaptiveZeroWindingExterior_of_mem_support
+
+#check @SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_pos
+#print axioms SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_pos
+
+#check @SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_eq_of_related
+#print axioms SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_eq_of_related
+
+#check @SquareIce.TorusLimit.zeroWindingMeasure_bind_adaptiveExteriorConditionalLaw
+#print axioms SquareIce.TorusLimit.zeroWindingMeasure_bind_adaptiveExteriorConditionalLaw
+
+#check @SquareIce.TorusLimit.zeroWindingMeasure_adaptiveExteriorDLR
+#print axioms SquareIce.TorusLimit.zeroWindingMeasure_adaptiveExteriorDLR
+
+#check @SquareIce.TorusLimit.ZeroWindingExteriorStable
+#print axioms SquareIce.TorusLimit.ZeroWindingExteriorStable
+
+#check @SquareIce.TorusLimit.mem_boundary_of_mem_adaptiveConditionalSupport
+#print axioms SquareIce.TorusLimit.mem_boundary_of_mem_adaptiveConditionalSupport
+
+#check @SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_toMeasure_boundary
+#print axioms SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw_toMeasure_boundary
+
+#check @SquareIce.TorusLimit.ZeroWindingExteriorBoundaryFiber
+#print axioms SquareIce.TorusLimit.ZeroWindingExteriorBoundaryFiber
+
+#check @SquareIce.TorusLimit.card_zeroWindingExteriorBoundaryFiber_of_stable
+#print axioms SquareIce.TorusLimit.card_zeroWindingExteriorBoundaryFiber_of_stable
+
+#check @SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingMeasure
+#print axioms SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingMeasure
+
+#check @SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingMeasure_eq
+#print axioms SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingMeasure_eq
+
+#check @SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingProbability
+#print axioms SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingProbability
+
+#check @SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingProbability_eq
+#print axioms SquareIce.TorusLimit.zeroWindingAdaptiveExteriorResamplingProbability_eq

@@ -1102,6 +1102,14 @@ AUDITS = [
     "TiledCorrectorForwardRealTimeDefectAudit.lean",
     "TiledCorrectorForwardResidualAudit.lean",
     "OrderedRectangleCrossingsAudit.lean",
+    "HighestOrderedExplorationAudit.lean",
+    "PartialCircuitBlockingAudit.lean",
+    "OrderedPairDecrementAudit.lean",
+    "ZeroWindingTwoGaugeAudit.lean",
+    "ZeroWindingAdaptiveExteriorDLRAudit.lean",
+    "ActualCutArmDyadicAudit.lean",
+    "ActualCutArmAngularObstructionAudit.lean",
+    "ZeroWindingFibreFiniteEnergyAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

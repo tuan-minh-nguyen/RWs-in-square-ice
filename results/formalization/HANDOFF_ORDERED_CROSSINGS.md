@@ -71,6 +71,14 @@ $q_N\uparrow1$ as $N\to\infty$.
 
 ## Next probability estimate
 
+Eight bridge modules are now canonical: highest-start exploration, Jordan/sign
+blocking, exterior-fibre ordered-pair reduction, two-gauge law, stable adaptive
+exterior DLR, conditional finite energy, conditional dyadic bookkeeping and the
+fixed-angle obstruction. Read [ORDERED_PROBABILITY_INTEGRATION.md](ORDERED_PROBABILITY_INTEGRATION.md)
+for their exact declarations and premises. Do not repeat these sixty-plus
+conditional wrappers or mistake the angular counterexample for a refutation of
+DKKLM. The positive adaptive/local estimate is still the central missing step.
+
 For each embedded rectangle and every $j\geq0$, let $F_{k,m}$ be the event
 of an alternating family of length $m$ starting with plus in the unpinned
 spin law on the zero-winding torus. Write $\mu_k$ for this law. For a

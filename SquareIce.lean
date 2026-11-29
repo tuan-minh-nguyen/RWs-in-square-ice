@@ -1775,3 +1775,11 @@ import SquareIce.Probability.TiledCorrectorForwardResidualOccupation
 import SquareIce.Probability.TiledCorrectorForwardStraddleDefect
 import SquareIce.Components.OrderedRectangleCrossings
 import SquareIce.TorusLimit.OrderedRectangleCrossings
+import SquareIce.TorusLimit.HighestOrderedExploration
+import SquareIce.TorusLimit.PartialCircuitBlocking
+import SquareIce.TorusLimit.OrderedPairDecrement
+import SquareIce.TorusLimit.ZeroWindingTwoGauge
+import SquareIce.TorusLimit.ZeroWindingAdaptiveExteriorDLR
+import SquareIce.Probability.ActualCutArmDyadic
+import SquareIce.Probability.ActualCutArmAngularObstruction
+import SquareIce.Components.ZeroWindingFibreFiniteEnergy

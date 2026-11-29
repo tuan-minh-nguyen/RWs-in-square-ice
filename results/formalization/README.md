@@ -1,5 +1,8 @@
-**Publication status:** the consolidated **1,652-source / 1,038-audit** registry
-is complete. It includes the exact fixed-time backward residual/bracket comparison
+**Publication status:** the consolidated **1,660-source / 1,046-audit** registry
+is complete. The latest eight-module/259-declaration bridge integration is
+recorded in [ORDERED_PROBABILITY_INTEGRATION.md](ORDERED_PROBABILITY_INTEGRATION.md),
+including the checked fixed-angle obstruction to the proposed arm-dyadic
+reduction. It includes the exact fixed-time backward residual/bracket comparison
 and its two hcur corollaries. They are proved from actual adjoint finite histories,
 not by assuming the backward comparison or a target-law reversal invariance.
 It also includes the exact ordered rectangle event, its zero-winding torus
@@ -179,20 +182,22 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,652 Lean source files** and
-all **1,038 registered audits**, with **27,017 permitted nonempty axiom groups** and
-**376 axiom-free reports**. Only `propext`, `Classical.choice`, and `Quot.sound`
-occur in the audited declarations. See `BUILD_1652_dependency_aware.log` and
-`verification/run-1652.log`; build plus registry took 2,484 seconds using the
-verified cache, not an empty rebuild. Frozen inputs were unchanged. Machine
-counts are in `verification/final-1652-gate.json`; the production scan is
-`verification/source-1650-scan.txt` for Gate A's 24 production files. The Gate A
-package alone checks 520 declarations (518 permitted groups and two axiom-free).
+The latest **completed global pipeline** checked **1,660 Lean source files** and
+all **1,046 registered audits**, with **27,267 permitted nonempty axiom groups** and
+**385 axiom-free reports**. Only `propext`, `Classical.choice`, and `Quot.sound`
+occur in the audited declarations. See `BUILD_1660_dependency_aware.log` and
+`verification/run-1660.log`; build took about 31 seconds and the registry took
+2,349 seconds with the verified cache, not an empty rebuild. Frozen inputs were
+unchanged. Machine counts are in `verification/final-1660-gate.json`; the Gate A
+production scan is `verification/source-1650-scan.txt`. Gate A's 24 production
+files alone check 520 declarations (518 permitted groups and two axiom-free).
 Its exact boundaries are in [GATE_A_BACKWARD_COMPARISON.md](GATE_A_BACKWARD_COMPARISON.md):
 general optional sampling, Doob, full qcur, normalized brackets, tightness/J1, QIP,
-coherent realization and small-mass response are not implied. The added ordered
-crossing package has 37 further audits but does not supply its volume-uniform
-successive-pair decrement or a full `CrossingArmTails` value.
+coherent realization and small-mass response are not implied. The 37 ordered
+crossing audits and the newest 259 bridge declarations do not supply a
+volume-uniform decrement, full E8/FKG circuit estimate, complete
+`CrossingArmTails`, or `thm:main`. The angular-obstruction file is a finite
+counterexample to a formal dyadic reduction, not a refutation of DKKLM.
 
 The main theorem remains **unproved**. Finite and conditional mechanisms should
 not be mistaken for its model-level hypotheses, and a complete build does not
