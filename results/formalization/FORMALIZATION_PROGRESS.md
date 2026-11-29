@@ -111,9 +111,10 @@ each supplied balanced-plane limit, but does not supply that height law.
 - `SmallMassMassiveResponseLogBounds` remains an explicit hypothesis in the
   final reduction interfaces, not a discharged small-mass theorem.
 
-The latest supplied `main-4.tex` specifications of `thm:main` and QIP are being
-tracked, not silently replaced by older source versions. Changes of interest
-in this manuscript require an updated source-fidelity audit; module completion
+The latest supplied `main-5.tex` specifications of `thm:main` and QIP are being
+tracked, not silently replaced by older source versions. Sections 3 and 5 have
+substantive changes requiring source-fidelity review; their explicit delta is
+recorded in [PAPER_SOURCE_MAIN5.md](PAPER_SOURCE_MAIN5.md). Module completion
 alone does not track those additions.
 
 A solved specialist board is therefore not a paper percentage by itself.

@@ -914,10 +914,12 @@ or merely move the desired conclusion into a new hypothesis.
 
 Read the current integration records listed above, then the declarations
 named in this file and their actual clients in `SquareIce/` and
-`SquareIce/Probability/`. The newest supplied manuscript is
-`attachments/autoformalise-the-lean-code-rnuv/main-4.tex`; consult it before
-claiming a native theorem covers the paper. The older `main.tex` is retained
-for comparison. In particular, do not rely on its now-absent `qresp` label.
+`SquareIce/Probability/`. The newest supplied manuscript is `paper/main.tex`,
+byte-identical to the supplied `main-5.tex`; consult it before
+claiming a native theorem covers the paper. Sections 3 and 5 contain substantive
+changes, audited in [PAPER_SOURCE_MAIN5.md](PAPER_SOURCE_MAIN5.md). The older
+`main-4.tex` and `main.tex` are retained for comparison. In particular, do not
+rely on the old file's absent `qresp` label.
 For the next bounded task assigned to another agent, see also
 [HANDOFF_ONE_HOUR.md](HANDOFF_ONE_HOUR.md). Use
 `PUBLIC_REUSE_PLAYBOOK.md` only for previously reviewed source mechanisms; a

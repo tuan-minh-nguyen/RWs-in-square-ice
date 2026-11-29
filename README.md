@@ -44,7 +44,12 @@ The Laplace formulation is only an intermediate step in its proof.
 It is a consequence of QIP through the same normalization and the moment and
 Tauberian arguments, not an independent replacement for QIP. It also needs
 terminal-product uniform integrability or a separate moment argument. The
-walk and moment source is [`main.tex`](attachments/autoformalise-the-lean-code-rnuv/main.tex).
+walk and moment source is [`paper/main.tex`](paper/main.tex), with its compiled
+[`paper/main.pdf`](paper/main.pdf). Older attachments are retained for
+comparison. Substantive changes in Sections 3 and 5 are tracked in
+[`PAPER_SOURCE_MAIN5.md`](results/formalization/PAPER_SOURCE_MAIN5.md).
+Every new paper version must update both GitHub files and regenerate the PDF
+from the exact tracked source; see [`paper/README.md`](paper/README.md).
 The moment interface is [`MainMomentStatement.lean`](SquareIce/MainMomentStatement.lean).
 
 **`qip`, full O1, `MainMomentStatement` and `thm:main` are not proved.**

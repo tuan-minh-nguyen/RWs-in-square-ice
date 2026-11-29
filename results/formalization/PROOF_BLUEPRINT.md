@@ -8,8 +8,8 @@ mathematical input. It records the dependencies, formulas, normalization
 conventions and null-set/measure-theoretic distinctions that are easiest to lose
 when writing Lean.
 
-The latest source is `attachments/autoformalise-the-lean-code-rnuv/main-4.tex`
-(see the handoff note below about the older file). The main
+The latest source is `paper/main.tex` (byte-identical to the supplied
+`main-5.tex`; see the handoff note below about the older files). The main
 references inside it are `qip`, its Steps 1--8, and `celiso`, `celdec`,
 `celshort`, `celwide`, `celall`, `celmass2`, `qlocal`, `qoccup`, `qnorm`,
 `qheight`, `qrate`, `qhcomp`, `qscale`, and `qcov`, together
@@ -38,12 +38,15 @@ leave the common intended realization, lower response and normalized process
 convergence open; see [SMWZRQHOG_FIRST_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATION.md)
 and [SMWZRQHOG_INTEGRATION.md](SMWZRQHOG_INTEGRATION.md).
 
-**New manuscript for this handoff.** The latest supplied source is
-`attachments/autoformalise-the-lean-code-rnuv/main-4.tex`, not the older
-`main.tex`. It adds a separated augmented conditional component-sign identity
-and local-mixing argument, plus separate deterministic-normalization and
-quenched-convergence labels. The physical bridge stated there still reduces to
-next-step physical small-mass and changing-scale inputs, already exposed here.
+**Updated manuscript.** The latest supplied source is
+`attachments/autoformalise-the-lean-code-rnuv/main-5.tex`, not the older
+`main-4.tex` or `main.tex`. Sections 3 and 5 changed materially: the
+augmented-phase and local-mixing arguments were expanded, and the finite-cell
+duality and fixed-cutoff contraction arguments were rewritten. The exact source
+delta and its consequences for the native gap ledger are recorded in
+[PAPER_SOURCE_MAIN5.md](PAPER_SOURCE_MAIN5.md). No Lean declaration is promoted
+by this source update. The physical bridge still reduces to next-step physical
+small-mass and changing-scale inputs, already exposed here.
 The one-hour, narrow next-agent work order is [HANDOFF_ONE_HOUR.md](HANDOFF_ONE_HOUR.md).
 It is not an assertion that a pivotal gate can be completed in that hour.
 
