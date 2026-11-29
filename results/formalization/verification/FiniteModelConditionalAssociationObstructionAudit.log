@@ -1,0 +1,229 @@
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.eastValue : SquareIce.TorusLimit.TorusHeight 2 → ℤ
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.eastValue' depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.northValue : SquareIce.TorusLimit.TorusHeight 2 → ℤ
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.northValue' depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.positiveOrEvent : Set (SquareIce.TorusLimit.TorusHeight 2)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.positiveOrEvent' depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.negativeEastEvent : Set (SquareIce.TorusLimit.TorusHeight 2)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.negativeEastEvent' depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.negativeNorthEvent : Set (SquareIce.TorusLimit.TorusHeight 2)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.negativeNorthEvent' depends on axioms: [propext]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.eastValue_pm : ∀ (h : SquareIce.TorusLimit.TorusHeight 2),
+  SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.eastValue h = 1 ∨
+    SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.eastValue h = -1
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.eastValue_pm' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.northValue_pm : ∀ (h : SquareIce.TorusLimit.TorusHeight 2),
+  SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.northValue h = 1 ∨
+    SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.northValue h = -1
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.northValue_pm' depends on axioms: [propext, Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.mem_positiveOr_of_le : ∀
+  {h k : SquareIce.TorusLimit.TorusHeight 2},
+  h ≤ k →
+    h ∈ SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.positiveOrEvent →
+      k ∈ SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.positiveOrEvent
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.mem_positiveOr_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.mem_negativeEast_of_le : ∀
+  {h k : SquareIce.TorusLimit.TorusHeight 2},
+  h ≤ k →
+    k ∈ SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.negativeEastEvent →
+      h ∈ SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.negativeEastEvent
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.mem_negativeEast_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.mem_negativeNorth_of_le : ∀
+  {h k : SquareIce.TorusLimit.TorusHeight 2},
+  h ≤ k →
+    k ∈ SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.negativeNorthEvent →
+      h ∈ SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.negativeNorthEvent
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.mem_negativeNorth_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualPositiveOr : Set
+  (SquareIce.TorusLimit.ZeroWindingEnvironment 2)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualPositiveOr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeEast : Set
+  (SquareIce.TorusLimit.ZeroWindingEnvironment 2)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeEast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeNorth : Set
+  (SquareIce.TorusLimit.ZeroWindingEnvironment 2)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeNorth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.measureReal_actualPositiveOr : (SquareIce.TorusLimit.zeroWindingMeasure
+        2).real
+    SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualPositiveOr =
+  2 / 3
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.measureReal_actualPositiveOr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.measureReal_positiveAndNegativeEast : (SquareIce.TorusLimit.zeroWindingMeasure
+        2).real
+    (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualPositiveOr ∩
+      SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeEast) =
+  1 / 6
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.measureReal_positiveAndNegativeEast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.measureReal_positiveAndNegativeNorth : (SquareIce.TorusLimit.zeroWindingMeasure
+        2).real
+    (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualPositiveOr ∩
+      SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeNorth) =
+  1 / 6
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.measureReal_positiveAndNegativeNorth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.positiveAndNegativeEastAndNorth_eq_empty : SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualPositiveOr ∩
+    (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeEast ∩
+      SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeNorth) =
+  ∅
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.positiveAndNegativeEastAndNorth_eq_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.measureReal_positiveAndNegativeEastAndNorth : (SquareIce.TorusLimit.zeroWindingMeasure
+        2).real
+    (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualPositiveOr ∩
+      (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeEast ∩
+        SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeNorth)) =
+  0
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.measureReal_positiveAndNegativeEastAndNorth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actual_conditional_decreasing_association_fails : ¬(SquareIce.TorusLimit.zeroWindingMeasure
+            2).real
+        (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualPositiveOr ∩
+          SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeEast) *
+      (SquareIce.TorusLimit.zeroWindingMeasure 2).real
+        (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualPositiveOr ∩
+          SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeNorth) ≤
+    (SquareIce.TorusLimit.zeroWindingMeasure 2).real
+        SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualPositiveOr *
+      (SquareIce.TorusLimit.zeroWindingMeasure 2).real
+        (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualPositiveOr ∩
+          (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeEast ∩
+            SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actualNegativeNorth))
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.actual_conditional_decreasing_association_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateProjection : SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState
+    2 →
+  SquareIce.TorusLimit.ZeroWindingEnvironment 2
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr : Set
+  (SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState 2)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeEast : Set
+  (SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState 2)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeEast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeNorth : Set
+  (SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState 2)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeNorth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.map_zeroWindingPMF_stateProjection : MeasureTheory.Measure.map
+    SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateProjection
+    (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toMeasure =
+  SquareIce.TorusLimit.zeroWindingMeasure 2
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.map_zeroWindingPMF_stateProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.toReal_zeroWindingPMF_preimage : ∀
+  (T : Set (SquareIce.TorusLimit.ZeroWindingEnvironment 2)),
+  ((SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+        (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateProjection ⁻¹' T)).toReal =
+    (SquareIce.TorusLimit.zeroWindingMeasure 2).real T
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.toReal_zeroWindingPMF_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.outerMeasure_ne_top_of_pmf : ∀ {α : Type u_1} (p : PMF α)
+  (S : Set α), p.toOuterMeasure S ≠ ⊤
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.outerMeasure_ne_top_of_pmf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.zeroWindingPMF_conditional_decreasing_association_fails : ¬(SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF
+            2 1 ⋯).toOuterMeasure
+        (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr ∩
+          SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeEast) *
+      (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+        (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr ∩
+          SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeNorth) ≤
+    (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+        SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr *
+      (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+        (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr ∩
+          (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeEast ∩
+            SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeNorth))
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.zeroWindingPMF_conditional_decreasing_association_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.zeroWindingPMF_preimage_eq_ofReal : ∀
+  (T : Set (SquareIce.TorusLimit.ZeroWindingEnvironment 2)),
+  (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+      (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateProjection ⁻¹' T) =
+    ENNReal.ofReal ((SquareIce.TorusLimit.zeroWindingMeasure 2).real T)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.zeroWindingPMF_preimage_eq_ofReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.outer_statePositiveOr : (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF
+        2 1 ⋯).toOuterMeasure
+    SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr =
+  ENNReal.ofReal (2 / 3)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.outer_statePositiveOr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.outer_statePositiveAndNegativeEast : (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF
+        2 1 ⋯).toOuterMeasure
+    (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr ∩
+      SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeEast) =
+  ENNReal.ofReal (1 / 6)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.outer_statePositiveAndNegativeEast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.outer_statePositiveAndNegativeNorth : (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF
+        2 1 ⋯).toOuterMeasure
+    (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr ∩
+      SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeNorth) =
+  ENNReal.ofReal (1 / 6)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.outer_statePositiveAndNegativeNorth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.outer_statePositiveAndNegativeEastAndNorth : (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF
+        2 1 ⋯).toOuterMeasure
+    (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr ∩
+      (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeEast ∩
+        SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeNorth)) =
+  ENNReal.ofReal 0
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.outer_statePositiveAndNegativeEastAndNorth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.zeroWindingPMF_statePositiveOr_pos : 0 <
+  (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+    SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.zeroWindingPMF_statePositiveOr_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.zeroWindingPMF_statePositiveAndNegativeNorth_pos : 0 <
+  (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+    (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr ∩
+      SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeNorth)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.zeroWindingPMF_statePositiveAndNegativeNorth_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.zeroWindingPMF_statePositiveAndNegativeEast_pos : 0 <
+  (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+    (SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.statePositiveOr ∩
+      SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.stateNegativeEast)
+'SquareIce.TorusLimit.DKKLMAuxiliary.FiniteModelObstruction.zeroWindingPMF_statePositiveAndNegativeEast_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

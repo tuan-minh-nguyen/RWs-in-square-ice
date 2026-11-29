@@ -1135,6 +1135,13 @@ AUDITS = [
     "DKKLMLemma18_5TransportAudit.lean",
     "DKKLMLemma18_5TransportAxiomScan.lean",
     "ZeroWindingProjectionObstructionAudit.lean",
+    "ProjectedSignedAssociationAudit.lean",
+    "ProjectedSignedAssociationAxiomScan.lean",
+    "ScarFreeHomogeneousPolarAudit.lean",
+    "HomogeneousCircuitEstimateObstructionAudit.lean",
+    "DKKLMCircuitBoundReductionAudit.lean",
+    "AdaptiveProtectiveCriterionAudit.lean",
+    "FiniteModelConditionalAssociationObstructionAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

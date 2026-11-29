@@ -1,0 +1,51 @@
+import SquareIce.TorusLimit.AdaptiveProtectiveCriterion
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.AdaptiveProtectiveCriterion.delta_nonpos_of_pmf_support_odd_and_disjoint_block
+#print axioms SquareIce.TorusLimit.AdaptiveProtectiveCriterion.delta_nonpos_of_pmf_support_odd_and_disjoint_block
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.AdaptiveProtectiveCriterion.exists_support_mem_block_of_pmf_block_of_pos
+#print axioms SquareIce.TorusLimit.AdaptiveProtectiveCriterion.exists_support_mem_block_of_pmf_block_of_pos
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.AdaptiveProtectiveCriterion.uniformRelationFiberLaw_toOuterMeasure_apply
+#print axioms SquareIce.TorusLimit.AdaptiveProtectiveCriterion.uniformRelationFiberLaw_toOuterMeasure_apply
+
+set_option pp.explicit true in
+set_option pp.universes true in
+#check @SquareIce.TorusLimit.AdaptiveProtectiveCriterion.uniformRelationFiberLaw_measureReal_apply
+#print axioms SquareIce.TorusLimit.AdaptiveProtectiveCriterion.uniformRelationFiberLaw_measureReal_apply
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.AdaptiveProtectiveCriterion.uniformRelationFiberLaw_blocking_iff_count
+#print axioms SquareIce.TorusLimit.AdaptiveProtectiveCriterion.uniformRelationFiberLaw_blocking_iff_count
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.AdaptiveProtectiveCriterion.delta_nonpos_of_exterior_support_odd_and_no_block
+#print axioms SquareIce.TorusLimit.AdaptiveProtectiveCriterion.delta_nonpos_of_exterior_support_odd_and_no_block
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.AdaptiveProtectiveCriterion.delta_nonpos_of_adaptive_support_odd_and_no_block
+#print axioms SquareIce.TorusLimit.AdaptiveProtectiveCriterion.delta_nonpos_of_adaptive_support_odd_and_no_block
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.AdaptiveProtectiveCriterion.exists_related_block_of_adaptive_block_of_pos
+#print axioms SquareIce.TorusLimit.AdaptiveProtectiveCriterion.exists_related_block_of_adaptive_block_of_pos
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.AdaptiveProtectiveCriterion.adaptiveExterior_blocking_iff_count
+#print axioms SquareIce.TorusLimit.AdaptiveProtectiveCriterion.adaptiveExterior_blocking_iff_count
+
+set_option pp.universes true in
+set_option pp.explicit true in
+#check @SquareIce.TorusLimit.AdaptiveProtectiveCriterion.startSideBlock_fiberwise_blocking_iff_count
+#print axioms SquareIce.TorusLimit.AdaptiveProtectiveCriterion.startSideBlock_fiberwise_blocking_iff_count

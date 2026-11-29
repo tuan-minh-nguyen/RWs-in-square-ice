@@ -1,0 +1,113 @@
+import SquareIce.TorusLimit.ScarFreeHomogeneousPolar
+
+set_option pp.universes true
+set_option pp.explicit true
+set_option pp.fullNames true
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.geometricPolarDomainOfCircuitWindow
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.geometricPolarDomainOfCircuitWindow
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.not_inside_geometricPolarDomainOfCircuitWindow_of_mem
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.not_inside_geometricPolarDomainOfCircuitWindow_of_mem
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.isPolarExteriorEvent_fixedSignedAgreementCircuit_geometricWindow
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.isPolarExteriorEvent_fixedSignedAgreementCircuit_geometricWindow
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.boundaryHeight_geometricPolarDomainOfPositiveCircuitWindow
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.boundaryHeight_geometricPolarDomainOfPositiveCircuitWindow
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.geometricPolarDomainOfCircuitWindow_eq_signedCircuitWindow
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.geometricPolarDomainOfCircuitWindow_eq_signedCircuitWindow
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.circuitDiagonal_evenDiagonal_of_geometricWindowCrossingSquare
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.circuitDiagonal_evenDiagonal_of_geometricWindowCrossingSquare
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.polarBoundaryEdges_of_geometricWindowCircuitOpens
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.polarBoundaryEdges_of_geometricWindowCircuitOpens
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.scarFreePlusLabels
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.scarFreePlusLabels
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeMinusLabels
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeMinusLabels
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.scarFreePlusLabels_subset
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.scarFreePlusLabels_subset
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeMinusLabels_subset
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeMinusLabels_subset
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeLabels_cover
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeLabels_cover
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.scarFreePlusLabel_mem
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.scarFreePlusLabel_mem
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeMinusLabel_mem
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeMinusLabel_mem
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeMinusLabel_not_plus
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeMinusLabel_not_plus
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeHomogeneousDomain
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeHomogeneousDomain
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.boundaryHeight_scarFreeHomogeneousDomain
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.boundaryHeight_scarFreeHomogeneousDomain
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.isPolarExteriorEvent_scarFreeHomogeneousCircuit
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.isPolarExteriorEvent_scarFreeHomogeneousCircuit
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState_pmf_one_ne_zero
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState_pmf_one_ne_zero
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.boundary_scarFreeHomogeneousDomain_auxState
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.boundary_scarFreeHomogeneousDomain_auxState
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.zeroWindingPMF_scarFreeHomogeneousBoundary_pos
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.zeroWindingPMF_scarFreeHomogeneousBoundary_pos
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopLowPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopLowPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_signed
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_signed
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopLowPath_signed
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopLowPath_signed
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_crossesFromOnPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_crossesFromOnPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopLowPath_crossesFromOnPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopLowPath_crossesFromOnPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_hasPathCrossingAtStartIndex
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_hasPathCrossingAtStartIndex
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopLowPath_hasPathCrossingAtStartIndex
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopLowPath_hasPathCrossingAtStartIndex
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.hasCrossingAtStartIndex_of_hasPathCrossingAtStartIndex
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.hasCrossingAtStartIndex_of_hasPathCrossingAtStartIndex
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_not_hasNegativeCrossingAtStartIndex
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_not_hasNegativeCrossingAtStartIndex
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_not_hasPositiveCrossingAtStartIndex_zero
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_not_hasPositiveCrossingAtStartIndex_zero
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_highestStartPrefix_singleton
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_highestStartPrefix_singleton
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_noStartAfterPrefix_singleton
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_noStartAfterPrefix_singleton
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_highestStartObservation
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_highestStartObservation
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_canonical_start_index_has_two_geometric_paths
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_canonical_start_index_has_two_geometric_paths

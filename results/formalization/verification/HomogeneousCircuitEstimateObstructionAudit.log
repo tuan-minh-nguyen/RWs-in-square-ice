@@ -1,0 +1,82 @@
+SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.obstructionZeroWindingNonempty : Nonempty
+  (SquareIce.TorusLimit.ZeroWindingEnvironment 2)
+'SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.obstructionZeroWindingNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent : {L : ℕ} →
+  [inst : NeZero L] →
+    SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L →
+      SquareIce.InfiniteVolume.Lattice → ℕ → ℕ → Set (SquareIce.TorusLimit.DKKLMAuxiliary.ZeroWindingState L)
+'SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.isPolarInteriorEvent_interiorNegativeAnnularCircuitEvent : ∀
+  {L : ℕ} [inst : NeZero L] (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (seed : SquareIce.InfiniteVolume.Lattice) (r R : ℕ),
+  SquareIce.TorusLimit.DKKLMAuxiliary.IsPolarInteriorEvent D
+    (SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent D seed r R)
+'SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.isPolarInteriorEvent_interiorNegativeAnnularCircuitEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent_eq_empty_of_forall_not_inside : ∀
+  {L : ℕ} [inst : NeZero L] (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (seed : SquareIce.InfiniteVolume.Lattice) (r R : ℕ),
+  (∀ (z : SquareIce.InfiniteVolume.Lattice), ¬D.Inside z) →
+    SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent D seed r R = ∅
+'SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent_eq_empty_of_forall_not_inside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.zeroWindingPMF_toyInteriorNegativeAnnularCircuit_ratio : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (r R : ℕ),
+  (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+        ({a |
+            SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.Boundary
+              SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.toyDomain a} ∩
+          SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent
+            SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.toyDomain seed r R) /
+      (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+        {a |
+          SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.Boundary
+            SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.toyDomain a} =
+    0
+'SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.zeroWindingPMF_toyInteriorNegativeAnnularCircuit_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.zeroWindingPMF_toyBoundary_pos_and_interiorNegativeAnnularCircuit_ratio : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice) (r R : ℕ),
+  0 <
+      (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+        {a |
+          SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.Boundary
+            SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.toyDomain a} ∧
+    (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+          ({a |
+              SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.Boundary
+                SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.toyDomain a} ∩
+            SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent
+              SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.toyDomain seed r R) /
+        (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+          {a |
+            SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.Boundary
+              SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.toyDomain a} =
+      0
+'SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.zeroWindingPMF_toyBoundary_pos_and_interiorNegativeAnnularCircuit_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.no_positive_uniformTwoTorusHomogeneousCircuitBound : ¬∃
+    δ,
+    0 < δ ∧
+      ∀ (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain 2) (seed : SquareIce.InfiniteVolume.Lattice) (r R : ℕ),
+        0 <
+            (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+              {a | SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.Boundary D a} →
+          δ ≤
+            (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+                ({a | SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.Boundary D a} ∩
+                  SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.interiorNegativeAnnularCircuitEvent
+                    D seed r R) /
+              (SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF 2 1 ⋯).toOuterMeasure
+                {a | SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.Boundary D a}
+'SquareIce.TorusLimit.DKKLMAuxiliary.HomogeneousCircuitObstruction.no_positive_uniformTwoTorusHomogeneousCircuitBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
