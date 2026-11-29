@@ -1110,6 +1110,7 @@ AUDITS = [
     "ActualCutArmDyadicAudit.lean",
     "ActualCutArmAngularObstructionAudit.lean",
     "ZeroWindingFibreFiniteEnergyAudit.lean",
+    "DKKLMSpinLawAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
