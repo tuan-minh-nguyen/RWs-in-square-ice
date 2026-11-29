@@ -17,7 +17,9 @@ statistics and projected bracket limits remain open. The exact scope and machine
 records are in [GATE_A_BACKWARD_COMPARISON.md](GATE_A_BACKWARD_COMPARISON.md);
 earlier bounded packages are in [SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md)
 and [RAW_NATIVE_FLIP_INTEGRATION.md](RAW_NATIVE_FLIP_INTEGRATION.md).
-The next obligations are in [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
+The immediate four pivotal gates and their completion contracts are in
+[HANDOFF_PIVOTAL_GATES.md](HANDOFF_PIVOTAL_GATES.md).
+The broader next obligations are in [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
 Latest supplied source: `paper/main.tex`, byte-identical to attachment
 `main-5.tex`, with compiled `paper/main.pdf`. Older `main-4.tex` and `main.tex`
 versions are retained for comparison. Sections 3 and 5 have substantive

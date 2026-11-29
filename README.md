@@ -144,6 +144,11 @@ the repository's fixed-`Complex.arg` dyadic arm comparison has a deterministic
 counterexample. Repair its angular convention before using DKKLM's cyclic
 reduction; this does not refute DKKLM itself.
 
+For the next probabilistic milestone, see the focused
+[`HANDOFF_PIVOTAL_GATES.md`](results/formalization/HANDOFF_PIVOTAL_GATES.md):
+four exact gate targets, canonical reuse points, explicit completion tests and
+rejected shortcuts, rather than further conditional corollaries.
+
 The detailed, checked work order is
 [`REMAINING_OBLIGATIONS.md`](results/formalization/REMAINING_OBLIGATIONS.md).
 The largest gaps are:
