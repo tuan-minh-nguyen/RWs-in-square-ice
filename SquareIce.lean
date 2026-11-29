@@ -1794,6 +1794,11 @@ import SquareIce.TorusLimit.DKKLMReveal
 import SquareIce.TorusLimit.E8ComponentSignCount
 import SquareIce.TorusLimit.DKKLMOddGraphs
 import SquareIce.TorusLimit.DKKLMOddSpinCompletionCount
+import SquareIce.TorusLimit.DKKLMPolarDomain
+import SquareIce.TorusLimit.DKKLMPolarWeight
+import SquareIce.TorusLimit.DKKLMPolarMarkov
+import SquareIce.TorusLimit.DKKLMIsingLattice
+import SquareIce.TorusLimit.DKKLMTorusIsingFactors
 import SquareIce.Probability.ActualCutArmDyadic
 import SquareIce.Probability.ActualCutArmAngularObstruction
 import SquareIce.Components.ZeroWindingFibreFiniteEnergy

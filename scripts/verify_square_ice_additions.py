@@ -1117,6 +1117,7 @@ AUDITS = [
     "DKKLMCompletionNormalizationAudit.lean",
     "DKKLMRevealAudit.lean",
     "E8OddSpinCompletionAudit.lean",
+    "DKKLMPolarAndIsingAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
