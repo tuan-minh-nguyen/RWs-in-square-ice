@@ -189,21 +189,32 @@ theorem squareOuterEvenFaces_adjacent_unique (a m : ℤ) {v u w : Lattice}
   simp only [ColoringAdjacent, east, north, Prod.mk.injEq] at hvu hvw
   apply Prod.ext <;> omega
 
+/-- An ordinary simple circuit supported in the enlarged square stays in
+the inner square, also when the ambient graph extends beyond the square. -/
+theorem square_cycle_support_subset_innerSquare (a m : ℤ)
+    {V : Set Lattice} {v : V} {p : (planarGraph V).Walk v v} (hp : p.IsCycle)
+    (hE : ∀ u ∈ p.support, u.1 ∈ squareEvenDomainFaces a m) {u : V} (hu : u ∈ p.support) :
+    u.1 ∈ squareFaces a m := by
+  by_contra h
+  have hu' : u.1 ∈ squareOuterEvenFaces a m := (hE u hu).resolve_left h
+  let q := p.rotate u hu
+  have hq : q.IsCycle := hp.rotate hu
+  have hs := hE q.snd ((p.mem_support_rotate_iff u hu).mp
+    (List.mem_of_mem_tail (q.snd_mem_tail_support hq.not_nil)))
+  have ht := hE q.penultimate ((p.mem_support_rotate_iff u hu).mp
+    (List.mem_of_mem_dropLast (q.penultimate_mem_dropLast_support hq.not_nil)))
+  have he := squareOuterEvenFaces_adjacent_unique a m hu' hs ht
+    (q.adj_snd hq.not_nil) (q.adj_penultimate hq.not_nil).symm
+  exact hq.snd_ne_penultimate (Subtype.ext he)
+
 /-- All vertices of an ordinary simple circuit in the enlarged square
 belong to the inner square. -/
 theorem squareEvenDomain_cycle_support_subset_innerSquare (a m : ℤ)
     {v : squareEvenDomainFaces a m}
     {p : (planarGraph (squareEvenDomainFaces a m)).Walk v v} (hp : p.IsCycle)
     {u : squareEvenDomainFaces a m} (hu : u ∈ p.support) :
-    u.1 ∈ squareFaces a m := by
-  by_contra h
-  have hu' : u.1 ∈ squareOuterEvenFaces a m := u.2.resolve_left h
-  let q := p.rotate u hu
-  have hq : q.IsCycle := hp.rotate hu
-  have h₁ := q.adj_snd hq.not_nil
-  have h₂ := (q.adj_penultimate hq.not_nil).symm
-  have he := squareOuterEvenFaces_adjacent_unique a m hu' q.snd.2 q.penultimate.2 h₁ h₂
-  exact hq.snd_ne_penultimate (Subtype.ext he)
+    u.1 ∈ squareFaces a m :=
+  square_cycle_support_subset_innerSquare a m hp (fun w _ => w.2) hu
 
 /-- The inner perimeter separates the inner square from the added outer
 faces in the ordinary nearest-neighbor graph. -/
@@ -259,7 +270,7 @@ def squareEvenZeroBoundary (a m : ℤ) : NonnegativeExactBoundary (squareEvenDom
   ξ _ := 0
   nonneg _ _ := le_rfl
 
-private lemma squarePerimeter_abs_le_one (a m : ℤ)
+theorem squarePerimeter_abs_le_one (a m : ℤ)
     (g : SignedHom (squareEvenZeroBoundary a m).data)
     (v : squareEvenDomainFaces a m) (hv : v.1 ∈ squarePerimeter a m) : |g.1.1 v| ≤ 1 := by
   apply abs_le_one_on_boundary_or_adjacent (squareEvenZeroBoundary a m) (fun _ _ => rfl)
@@ -268,6 +279,14 @@ private lemma squarePerimeter_abs_le_one (a m : ℤ)
   rcases squarePerimeter_mem_evenBoundary_or_adjacent a m hu with h | ⟨w, hw, hadj⟩
   · exact Or.inl h
   · exact Or.inr ⟨⟨w, squareEvenBoundary_subset_squareEvenDomainFaces a m hw⟩, hw, hadj⟩
+
+/-- The parity-compatible height with values zero and one is an outer sample. -/
+def squareEvenZeroReference (a m : ℤ) : SignedHom (squareEvenZeroBoundary a m).data := by
+  refine ⟨levelFloor 0, ?_⟩
+  apply ((squareEvenZeroBoundary a m).signedCondition_data_iff _).mpr
+  intro v hv
+  have he : EvenVertex v.1 := hv.elim (fun h => h.1) (fun h => h.2)
+  simp [squareEvenZeroBoundary, levelFloorValue, he]
 
 private lemma abs_height_le_innerSquare_rightDistance (a m : ℤ)
     (g : SignedHom (squareEvenZeroBoundary a m).data) (i : ℕ)
@@ -326,12 +345,7 @@ theorem squareEvenZeroBoundary_admissible (a m : ℤ) (hm : 0 ≤ m) :
     apply Subtype.ext
     funext v
     exact congrArg (fun F => (F v).1) he
-  nonempty := by
-    refine ⟨⟨levelFloor 0, ?_⟩⟩
-    apply ((squareEvenZeroBoundary a m).signedCondition_data_iff _).mpr
-    intro v hv
-    have he : EvenVertex v.1 := hv.elim (fun h => h.1) (fun h => h.2)
-    simp [squareEvenZeroBoundary, levelFloorValue, he]
+  nonempty := ⟨squareEvenZeroReference a m⟩
 
 /-- The probability-one trace bound on the explicit square perimeter of
 the finite uniform law. -/

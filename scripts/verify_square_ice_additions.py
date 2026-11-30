@@ -441,6 +441,7 @@ AUDITS = [
     "SuccessiveRenewalDecompositionAudit.lean",
     "CanonicalPrefixIndependenceAudit.lean",
     "SixVertexRowTraceAudit.lean",
+    "SixVertexSectorTraceAudit.lean",
     "ActualTiledCorrectorJumpConditionAudit.lean",
     "CanonicalArbitraryIntervalLawAudit.lean",
     "ReversibleFiniteMassDefectAudit.lean",
@@ -1185,6 +1186,7 @@ AUDITS = [
     "DKKLMSquareTraceAudit.lean",
     "DKKLMSquareRegionAudit.lean",
     "DKKLMSquareEnclosureAudit.lean",
+    "DKKLMSquareCircuitLawAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

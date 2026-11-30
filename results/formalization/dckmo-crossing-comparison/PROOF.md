@@ -200,3 +200,68 @@ the regions allowed by the outer square.
 [DKKLM Definition 14.2 and Lemma 16.5](https://arxiv.org/html/2603.06268v1)
 
 [Duminil-Copin, Karrila, Manolescu and Oulamara, Propositions 2.1 and 2.6](https://doi.org/10.4171/jems/1436)
+
+## The conditional circuit comparison on the square
+
+Let $D$ be the inner face set and $E$ the enlarged even domain.
+For each of these face sets, the event at height $k$ is the
+existence of an ordinary simple circuit whose face centres lie in
+the specified annulus, whose bounded complementary region contains
+the inner square, and whose vertices all have height at least $k$.
+Every such circuit in $E$ stays in $D$, because each added face
+has at most one ordinary neighbour. Restriction therefore preserves
+the event with the same embedded circuit.
+
+Write $\mu_E$ for the outer uniform law with zero even boundary.
+Let $T$ be a realized perimeter trace and $A_k$ the circuit event in
+$E$. On the perimeter we have $|T|\leq 1$.
+After adding two to the height, the boundary values $T+2$ dominate
+the exact flat values $0$ on even faces and $1$ on odd faces. Adding
+two also raises the circuit threshold by two and preserves the
+height parity. The exact spatial Markov law and signed boundary
+monotonicity give
+$$
+\mathbb P_D^{0,1}(A_{k+2})\leq
+\frac{\mu_E(A_k\cap\{h|_{\partial D}=T\})}
+     {\mu_E(h|_{\partial D}=T)}.
+$$
+Here the event inside $\mathbb P_D^{0,1}$ is the same circuit
+event with support in $D$. The denominator is positive for each
+realized trace. Summing with the trace probabilities gives
+$\mathbb P_D^{0,1}(A_{k+2})\leq\mu_E(A_k)$.
+
+[DKKLM Lemma 16.5](https://arxiv.org/html/2603.06268v1) ·
+[DCKMO Proposition 2.1 and Section 4.3](https://doi.org/10.4171/jems/1436)
+
+## The cylinder partition function at fixed width
+
+At an ice-rule vertex, the change between the lower and upper
+vertical arrows is the difference between the incoming and outgoing
+horizontal arrow variables. Summing around a row cancels the
+horizontal differences, so the number of up arrows is the same
+on every row. Using the existing row decomposition with the
+indicator of this count gives the trace of the restricted transfer
+matrix.
+
+Let $N$ be the width, $M$ the positive periodic length and $j$
+the prescribed up-arrow count. Let $V$ be that block, $d$ its
+dimension and $\rho$ its largest absolute eigenvalue. The matrix
+is real symmetric, entrywise nonnegative and has diagonal entries
+equal to two. The spectral theorem gives
+$$
+2\rho^{M-1}\leq\operatorname{tr}(V^M)\leq d\rho^M.
+$$
+For even $M$, one eigenvalue contributes $\rho^M$, and
+$\operatorname{tr}(V)=2d$ gives $\rho\geq 2$. For odd $M$,
+we retain the terms with equal row states in the multiplication
+$V^{M-1}V$, giving $\operatorname{tr}(V^M)\geq
+2\operatorname{tr}(V^{M-1})$. Taking logarithms and dividing by
+$NM$ gives the limit $N^{-1}\log\rho$ as $M\to\infty$. Subtracting
+two such limits gives the normalized log ratio. The largest eigenvalue
+is positive since the trace is positive. The lower bound for odd powers
+forces it to equal the largest absolute eigenvalue. If it were smaller,
+the odd trace would be bounded by $d$ times its odd power, which
+contradicts the lower bound as $M$ grows.
+
+[DCKMO Theorem 1.6](https://doi.org/10.4171/jems/1436) ·
+[On the six-vertex model's free energy](https://arxiv.org/abs/2012.11675)

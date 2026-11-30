@@ -81,17 +81,29 @@ result to the radii in DKKLM Lemma 16.5. The upper inclusion for every
 competing even diagonal cycle then identifies the largest face set
 and hence its induced ordinary graph.
 
-The finite uniform trace and averaging identities apply to
-(295)–(296). The scale-uniform high-height lower bound from DCKMO
-Theorem 1.4, equation (331), the uniform protective fraction,
-the ordered-pair decrement, the quenched invariance principle and
-the main theorem remain open.
-[DKKLM Sections 16 and 19](https://arxiv.org/html/2603.06268v1)
+[DKKLMSquareCircuitLaw.lean](../../../SquareIce/Probability/DKKLMSquareCircuitLaw.lean)
+compares the actual conditional and averaged circuit probabilities to
+the flat inner law with threshold raised by two. The event includes
+the annular support and surrounding condition, and restriction
+preserves its circuit in the same embedding.
+
+[SixVertexSectorTrace.lean](../../../SquareIce/SixVertexSectorTrace.lean)
+identifies each fixed-count partition function with a matrix trace
+and proves the fixed-width limits as the periodic length grows.
+The width limit and quadratic free-energy estimate in DCKMO Theorem
+1.6 remain open, as does the probability comparison in Theorem 1.7.
+The resulting scale-uniform high-height lower bound needed for
+(295)–(296) is still unavailable. Equation (331), the uniform protective
+fraction, the ordered-pair decrement, the quenched invariance principle
+and the main theorem remain open.
+
+[DKKLM Sections 16 and 19](https://arxiv.org/html/2603.06268v1) ·
+[DCKMO Theorems 1.6 and 1.7](https://doi.org/10.4171/jems/1436)
 
 The focused build used Lean 4.33.1 and Mathlib
-`0df444a360eaa60ab8c11dca51a86af692955474`. The square region
-and enclosure audits checked 38 and 141 declarations, respectively,
-with warnings fatal. The audits found only `propext`,
-`Classical.choice`, and `Quot.sound`.
+`0df444a360eaa60ab8c11dca51a86af692955474`. The declaration
+audits checked 24 declarations in the square circuit comparison and
+32 in the fixed-count trace module, with warnings fatal.
+Only `propext`, `Classical.choice`, and `Quot.sound` occurred.
 
 [Proposition 2.6 and Corollary 2.7](https://doi.org/10.4171/jems/1436)

@@ -71,13 +71,30 @@ every competing circuit, this identifies the largest enclosed face set
 in the square of radius `2*n + 2`. This is the face set of the induced
 ordinary graph used for the zero-boundary perimeter trace.
 
-DKKLM Lemma 16.5 uses the geometric trace bound (294), then the
-high-height circuit bound (295) citing DCKMO Theorem 1.4, then
-averaging in (296). We have the enclosed face set, the finite uniform
-trace and averaging identities, and the probability-one bound on
-the ordinary perimeter. The scale-uniform high-height bound remains
-open. Theorem 16.4 and Corollary 16.6 are still needed for (331).
-[DKKLM Sections 16 and 19](https://arxiv.org/html/2603.06268v1)
+`DKKLMSquareCircuitLaw.lean` defines the ordinary circuit event with
+annular support and the inner square in the bounded complementary
+region. Restriction to the inner face set preserves this event.
+For every realized perimeter trace of the outer zero even boundary
+law, the conditional probability at height $k$ is at least the
+probability at height $k+2$ for the exact flat boundary on the inner
+square. The same comparison holds after averaging over the traces.
+For (295)–(296), the remaining estimate is a scale-uniform positive
+lower bound at height $102$ for the flat law.
+
+`SixVertexSectorTrace.lean` identifies the actual partition function
+at a fixed first-row up-arrow count with the trace of the corresponding
+block of the transfer matrix. The normalized log partition function
+and normalized log partition ratios now have limits as the length
+tends to infinity at fixed width. At width $N$, the log partition limit is $N^{-1}\log\rho$,
+where $\rho$ is the largest eigenvalue of the block.
+DCKMO Theorem 1.6 still requires
+the width limit and its quadratic estimate in the up-arrow density.
+Theorem 1.7 still requires the probabilistic comparison from the
+cylinder to the flat square. Theorem 16.4 and Corollary 16.6 of DKKLM
+remain open for (331).
+
+[DKKLM Sections 16 and 19](https://arxiv.org/html/2603.06268v1) ·
+[DCKMO Theorems 1.6 and 1.7 and Section 4.3](https://doi.org/10.4171/jems/1436)
 
 ### Current checkpoint: level-raised minima, obstructions, and highest-path fragments
 

@@ -507,6 +507,7 @@ import SquareIce.Probability.DeterministicTimeUnfinishedJump
 import SquareIce.Probability.SuccessiveRenewalDecomposition
 import SquareIce.Probability.CanonicalPrefixIndependence
 import SquareIce.SixVertexRowTrace
+import SquareIce.SixVertexSectorTrace
 import SquareIce.Probability.ActualTiledCorrectorJumpCondition
 import SquareIce.Probability.CanonicalArbitraryIntervalLaw
 import SquareIce.Analysis.ReversibleFiniteMassDefect
@@ -1871,3 +1872,4 @@ import SquareIce.Probability.DCKMOBoundaryTraceLaw
 import SquareIce.Probability.DKKLMSquareTrace
 import SquareIce.Probability.DKKLMSquareRegion
 import SquareIce.Probability.DKKLMSquareEnclosure
+import SquareIce.Probability.DKKLMSquareCircuitLaw
