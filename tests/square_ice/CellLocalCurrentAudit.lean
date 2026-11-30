@@ -139,3 +139,9 @@ end SquareIce.CellGrid.Rect
 
 #check @SquareIce.CellGrid.Rect.cellProductDensity_normalized_sq_le
 #print axioms SquareIce.CellGrid.Rect.cellProductDensity_normalized_sq_le
+
+#check @SquareIce.CellGrid.Rect.cellProductDensity_mean_eq_inner
+#print axioms SquareIce.CellGrid.Rect.cellProductDensity_mean_eq_inner
+
+#check @SquareIce.CellGrid.Rect.sum_weighted_cellGradientAdjoint_eq_zero
+#print axioms SquareIce.CellGrid.Rect.sum_weighted_cellGradientAdjoint_eq_zero
