@@ -33,11 +33,16 @@ elab "audit_module_axioms " mod:ident : command => do
 #check @SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF_window_zeroWinding_conditional_inter
 #check @SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF_openBoundary_zeroWinding_markov
 #check @SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF_openBoundary_zeroWinding_conditional_inter
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.isE8WindowExteriorEvent_zeroWindingEvent
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF_openBoundary_exterior_markov
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.e8PMF_openBoundary_exterior_conditional_inter
 #check @SquareIce.TorusLimit.DKKLMAuxiliary.e8WindowBoundary_iff_homogeneousWindowReveal
 #check @SquareIce.TorusLimit.DKKLMAuxiliary.IsHomogeneousOpenReveal.event_iff_of_even
 #check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_apply_preimage
 #check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_window_conditional_eq_e8
 #check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_openBoundary_conditional_eq_e8
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.preimage_e8WindowExteriorFibre
+#check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_openBoundary_exterior_conditional_inter
 #check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_window_decreasing_comparison
 #check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_openBoundary_decreasing_comparison
 #check @SquareIce.TorusLimit.DKKLMAuxiliary.zeroWindingPMF_window_negativeOpenFamily_comparison

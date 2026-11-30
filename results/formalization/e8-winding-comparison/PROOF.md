@@ -57,3 +57,19 @@ $$
 $$
 
 Suppose the prescribed edges connect every marked face to the distinguished boundary face and include the even diagonals of the crossing squares. Suppose also that each prescribed edge has both endpoints marked and that the endpoints in its planar unit square equal their torus representatives. On the support of $\mu_8$, the reveal that fixes positive spins at all marked faces and opens $K$ is exactly $Q_K$. Equality of the heights propagates along $K$. The positive spin at the distinguished face makes the common level a multiple of four. For even $L$ the same event identity holds throughout the E8 state space, since equality of the two even spins of a diagonal is equivalent to equality of the endpoint heights. The comparison for two decreasing interior events follows as for $Q$. The exact declarations are `e8PMF_openBoundary_zeroWinding_markov`, `IsHomogeneousOpenReveal.event_iff_of_even`, and `zeroWindingPMF_openBoundary_decreasing_comparison`.
+
+## Conditioning on the full exterior
+
+Let $E$ be determined by the gauged heights outside $D$ and the open edges of squares that are outside or crossing. The exchange keeps these heights and edges from the exterior state. For each interior event $U$ the same finite product calculation gives
+
+$$
+\mu_8(Q_K\cap U)\mu_8(Q_K\cap E)=\mu_8(Q_K)\mu_8(Q_K\cap U\cap E).
+$$
+
+The origin and its translates by the two torus periods are outside $D$. Their height differences give the two integer period gains, so $E\cap W$ is also an exterior event. Let $B$ be an interior event, and suppose $\mu_0(Q_K\cap B\cap E)>0$. Applying the product identity to $B$ and $U\cap B$, first with $E\cap W$ and then with $W$, we obtain
+
+$$
+\mu_0(U\mid Q_K\cap B\cap E)=\mu_0(U\mid Q_K\cap B).
+$$
+
+The conditioning events on the both-zero carrier are preimages under `includeZeroWinding`. In particular, the preimage of the E8 exterior fibre of an included reference state is exactly `polarExteriorFibre` of that state. The declarations are `e8PMF_openBoundary_exterior_markov`, `zeroWindingPMF_openBoundary_exterior_conditional_inter`, and `preimage_e8WindowExteriorFibre`. This is the homogeneous-boundary Markov identity for the type of exterior conditioning in (329). [DKKLM, Lemma 19.4](https://arxiv.org/html/2603.06268v1)

@@ -251,6 +251,39 @@ theorem zeroWindingPMF_window_conditional_eq_e8 [Nonempty (ZeroWindingEnvironmen
       p (includeZeroWinding ⁻¹' (P ∩ U)) / p (includeZeroWinding ⁻¹' P) = μ (P ∩ U) / μ P := by
   simpa only [e8OpenBoundaryEvent_empty] using zeroWindingPMF_openBoundary_conditional_eq_e8 hL hD c hc ∅ hU
 
+/-- The full exterior observation on the E8 carrier restricts to the
+existing polar exterior fibre on the both-zero carrier. -/
+theorem preimage_e8WindowExteriorFibre (D : PolarDomain L) (a : ZeroWindingState L) :
+    includeZeroWinding ⁻¹' e8WindowExteriorFibre D (includeZeroWinding a) = polarExteriorFibre D a := rfl
+
+/-- Remove a positive-mass exterior observation after imposing the specified
+open boundary, an interior event, and the literal winding event. -/
+theorem zeroWindingPMF_openBoundary_exterior_conditional_inter [Nonempty (ZeroWindingEnvironment L)]
+    {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
+    (c : ℝ≥0) (hc : 1 ≤ c) (K : Set (Vertex L)) {U B V : Set (State L)}
+    (hU : IsE8WindowInteriorEvent D U) (hB : IsE8WindowInteriorEvent D B)
+    (hV : IsE8WindowExteriorEvent D V) :
+    let p := (zeroWindingPMF L c hc).toOuterMeasure
+    let P := e8OpenBoundaryEvent D K
+    0 < p (includeZeroWinding ⁻¹' (P ∩ (B ∩ V))) →
+      p (includeZeroWinding ⁻¹' (P ∩ ((U ∩ B) ∩ V))) / p (includeZeroWinding ⁻¹' (P ∩ (B ∩ V))) =
+        p (includeZeroWinding ⁻¹' (P ∩ (U ∩ B))) / p (includeZeroWinding ⁻¹' (P ∩ B)) := by
+  dsimp only
+  intro hpos
+  rw [zeroWindingPMF_apply_preimage] at hpos
+  have hPVW := pos_iff_ne_zero.mpr (ENNReal.div_ne_zero.mp hpos.ne').1
+  let P := e8OpenBoundaryEvent D K
+  let W := zeroWindingEvent L
+  have hsub : (P ∩ (B ∩ V)) ∩ W ⊆ (P ∩ B) ∩ W :=
+    fun _ h => ⟨⟨h.1.1, h.1.2.1⟩, h.2⟩
+  have hPBW := hPVW.trans_le (measure_mono hsub)
+  have hext := e8PMF_openBoundary_exterior_conditional_inter hL hD c hc K hU hB
+    (hV.inter (isE8WindowExteriorEvent_zeroWindingEvent D)) (by simpa only [Set.inter_assoc] using hPVW)
+  have hw := e8PMF_openBoundary_zeroWinding_conditional_inter hL hD c hc K hU hB
+    (by simpa only [Set.inter_assoc] using hPBW)
+  simp only [zeroWindingPMF_preimage_conditional, Set.inter_assoc]
+  simpa only [Set.inter_assoc] using hext.trans hw.symm
+
 /-- The decreasing comparison on the actual both-zero law with the full
 set of prescribed open edges of the homogeneous reveal. -/
 theorem zeroWindingPMF_openBoundary_decreasing_comparison [Nonempty (ZeroWindingEnvironment L)]

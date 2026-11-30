@@ -6,6 +6,8 @@ The main comparison is `zeroWindingPMF_window_negativeOpenFamily_comparison`. Th
 
 For a specified positive open contour, use `zeroWindingPMF_openBoundary_decreasing_comparison` and `IsHomogeneousOpenReveal`. Prescribe every contour edge open. It suffices that each crossing square indexes one of these edges. The exchange also preserves any remaining prescribed open edges. The exact change of law with these edges retained is `zeroWindingPMF_openBoundary_conditional_eq_e8`.
 
+For exterior conditioning, use `zeroWindingPMF_openBoundary_exterior_conditional_inter`. It removes an exterior event of positive joint mass while retaining the prescribed boundary and an additional interior event. `preimage_e8WindowExteriorFibre` identifies the full exterior observation with the existing `polarExteriorFibre` on the both-zero carrier. The two winding conditions are retained through `isE8WindowExteriorEvent_zeroWindingEvent`.
+
 1. Instantiate the full open reveal for the parent positive contour and the events from `GeometricPartialCircuitEvents.lean`. Verify the representative and connectivity conditions for the reveal and the interior support of the circuit and negative boundary edges. Identify the actual explored region and full exterior observation in (329).
 2. Prove the nondegenerate homogeneous-boundary circuit estimate (331). Transport the matching E8 probability to the literal both-zero-winding law through `zeroWindingPMF_openBoundary_conditional_eq_e8`.
 3. Prove the protective inclusion, disjointness and volume-uniform fibre inequality for the geometrically highest crossing. Supply that inequality to the adaptive ordered-pair decrement.
