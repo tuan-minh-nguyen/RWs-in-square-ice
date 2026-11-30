@@ -150,4 +150,30 @@ $(1/2,1/2)$ to obtain face centres. The outer face centres lie
 in the square of radius $2n+2$, and the rectangle of the ordinary
 perimeter contains the square of radius $2n$ strictly inside.
 
+## Faces in the region of a diagonal circuit
+
+We realize the enumerated even boundary as a simple cycle in the graph
+of diagonal unit steps on the boundary faces. We embed each edge as the
+closed line segment between its face centres. A unit diagonal segment
+contains no face centre strictly between its endpoints because its first
+coordinate ranges between consecutive half-integers. The face centres
+on the embedded canonical cycle are therefore exactly the even boundary.
+
+Consider any even diagonal simple cycle contained in the outer square.
+If a face is outside the proposed domain, it is absent from the walk
+and is on or beyond at least one of the four outer sides. In the
+corresponding outward direction, the face centre has projection at
+least as large as the projection of every endpoint of every edge.
+Every interior point of an edge has projection strictly below the
+larger endpoint projection because the edge changes both coordinates.
+Consequently the outward ray from the face centre misses the trace.
+This ray lies in a single unbounded complementary component. Since
+the trace is closed, an open ball about the face centre is also in that
+component, so the face centre is outside the closure of the bounded
+complementary region. We obtain the upper inclusion for the physical
+square in Lemma 16.5 by converting the half-integer centre bounds to
+integer face-index bounds.
+
+[DKKLM Definition 14.2 and Lemma 16.5](https://arxiv.org/html/2603.06268v1)
+
 [Duminil-Copin, Karrila, Manolescu and Oulamara, Propositions 2.1 and 2.6](https://doi.org/10.4171/jems/1436)

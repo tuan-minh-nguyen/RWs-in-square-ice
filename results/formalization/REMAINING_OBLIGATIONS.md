@@ -57,12 +57,20 @@ bounded by one in absolute value with probability one. The
 half-integer face-centre coordinates match the squares in Lemma 16.5
 with radii `2*n` and `2*n + 2`.
 
+`DKKLMSquareRegion.lean` realizes the diagonal boundary as a simple
+cycle in the graph of even boundary faces and identifies the face
+centres lying on its embedded trace. For every even diagonal simple
+cycle in the physical square of radius `2*n + 2`, every face in the
+closure of the bounded complementary region belongs to the proposed
+domain.
+
 DKKLM Lemma 16.5 uses the geometric trace bound (294), then the
 high-height circuit bound (295) citing DCKMO Theorem 1.4, then
 averaging in (296). We have the trace law, the finite averaging, and
-an explicit square model with the required trace bound. The
-identification of the enclosed face set with the paper's maximal
-even domain and the scale-uniform high-height bound remain open.
+an explicit square model with the required trace bound. To identify
+it with the paper's maximal even domain, we still need to prove that
+the canonical diagonal cycle encloses every inner square face.
+The scale-uniform high-height bound remains open.
 Theorem 16.4 and Corollary 16.6 are still needed for (331).
 [DKKLM Sections 16 and 19](https://arxiv.org/html/2603.06268v1)
 

@@ -1183,6 +1183,7 @@ AUDITS = [
     "DCKMOPrimalDomainsAudit.lean",
     "DCKMOBoundaryTraceLawAudit.lean",
     "DKKLMSquareTraceAudit.lean",
+    "DKKLMSquareRegionAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
