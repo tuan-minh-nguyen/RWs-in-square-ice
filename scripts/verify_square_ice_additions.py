@@ -1168,6 +1168,13 @@ AUDITS = [
     "SmallScaleCircuitWitnessesAudit.lean",
     "AdaptiveGeometricConditioningAudit.lean",
     "PlanarLowHeightFiniteEnergyAudit.lean",
+    "DCKMOHighHeightCombinatoricsAudit.lean",
+    "AdaptiveHighestPathGeometryAudit.lean",
+    "AdaptivePolarFibreSupportObstructionAudit.lean",
+    "DiagonalFirstContactSpliceAudit.lean",
+    "DiagonalFirstContactSpliceClientAudit.lean",
+    "SignedLowHeightObstructionAudit.lean",
+    "DCKMOLevelRaisedMinimumAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
