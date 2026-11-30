@@ -296,6 +296,196 @@ theorem selectedFieldCoherent_conditionalRegularized
   rw [selectedFieldCoherent_conditionalNormalizedBand (dyadicScale j) u (x - a)
     hω hζ hgeom ε]
 
+/-- The original normalized, regularized finite interval at one face. -/
+def originalRegularizedValue (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
+    (x : Lattice) (ω : Environment) : ℝ :=
+  ∑ j ∈ I, ∑ a ∈ s j, η j a *
+    AEActualBandData.normalizedValue (AEActualBandData.dyadicBand D hfinite j) (x - a) ω
+
+/-- A deterministic bound on the weighted conditional field; normalized
+weights avoid any dependence on the cardinality of the averaging supports. -/
+lemma abs_conditionalRegularized_le
+    (u : Finset OddFaceIndex) {ω : Environment} (hu : GoodSeeds u ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
+    (x : Lattice) (ε : physicalComponents u hu → Bool)
+    (hη : ∀ j ∈ I, ∀ a ∈ s j, 0 ≤ η j a)
+    (hsum : ∀ j ∈ I, ∑ a ∈ s j, η j a = 1) :
+    |conditionalRegularized u hu I s η x ε| ≤
+      ∑ j ∈ I, (u.card : ℝ) * (2 * |dyadicScale j|) := by
+  unfold conditionalRegularized
+  apply (Finset.abs_sum_le_sum_abs _ _).trans
+  apply Finset.sum_le_sum
+  intro j hj
+  calc
+    _ ≤ ∑ a ∈ s j, |η j a *
+        conditionalNormalizedBand (dyadicScale j) u hu (x - a) ε| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ a ∈ s j, η j a * ((u.card : ℝ) * (2 * |dyadicScale j|)) := by
+      apply Finset.sum_le_sum
+      intro a ha
+      rw [abs_mul, abs_of_nonneg (hη j hj a ha)]
+      exact mul_le_mul_of_nonneg_left
+        (E3PhysicalComponentSignInput.abs_conditionalNormalizedBand_le
+          (dyadicScale j) u hu (x - a) ε) (hη j hj a ha)
+    _ = _ := by rw [← Finset.sum_mul, hsum j hj, one_mul]
+
+/-- The integrated higher-moment estimate for the actual regularized
+interval. Only positive native levels n >= 2 are used, as in celcorep.
+The uniform source-energy estimate is taken on the same stationary law. -/
+theorem integral_originalRegularizedValue_even_le
+    (D : StationaryModel) (S : CoherentE3Input D)
+    (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
+    (x : Lattice) (q : ℕ) (hI : ∀ j ∈ I, 2 ≤ j)
+    (hη : ∀ j ∈ I, ∀ a ∈ s j, 0 ≤ η j a)
+    (hsum : ∀ j ∈ I, ∑ a ∈ s j, η j a = 1)
+    (K : ℝ) (hK : ∀ (y : Lattice) (j : ℕ),
+      (∫ ω, (sourceDyadicEnergy (normalizedHeight ω) y j) ^ (q + 1) ∂D.π) ≤ K) :
+    (∫ ω, originalRegularizedValue D hfinite I s η x ω ^ (2 * (q + 1)) ∂D.π) ≤
+      (ComponentSigns.oddDF (q + 1) : ℝ) * (I.card : ℝ) ^ (q + 1) * K := by
+  classical
+  let u := regularizedCandidates D hfinite I s x
+  let C : ℝ := ∑ j ∈ I, (u.card : ℝ) * (2 * |dyadicScale j|)
+  let k : ℕ := 2 * (q + 1)
+  let f := originalRegularizedValue D hfinite I s η x
+  let F : SelectedSignObservable u (C ^ k) :=
+    { apply := fun hu ε => conditionalRegularized u hu I s η x ε ^ k
+      bounded := by
+        intro ω hu ε
+        rw [abs_pow]
+        exact pow_le_pow_left₀ (abs_nonneg _)
+          (abs_conditionalRegularized_le u hu I s η x ε hη hsum) k
+      coherent := selectedFieldCoherent_conditionalRegularized u I s η x k }
+  have hgood := ae_goodSeeds D hfinite u
+  have hleft : (fun ω => if hu : GoodSeeds u ω then
+      F.apply hu (actualComponentSigns hu) else 0) =ᵐ[D.π] fun ω => f ω ^ k := by
+    filter_upwards [hgood] with ω hu
+    rw [dif_pos hu]
+    change conditionalRegularized u hu I s η x (actualComponentSigns hu) ^ k = f ω ^ k
+    rw [conditionalRegularized_actual D hfinite I s η x hu]
+    rfl
+  have hf : Measurable f := by
+    unfold f originalRegularizedValue
+    apply Finset.measurable_sum
+    intro j hj
+    apply Finset.measurable_sum
+    intro a ha
+    exact measurable_const.mul
+      (AEActualBandData.measurable_normalizedValue (AEActualBandData.dyadicBand D hfinite j) (x - a))
+  have hint : Integrable (fun ω => f ω ^ k) D.π := by
+    apply Integrable.of_bound (hf.pow_const k).aestronglyMeasurable (C ^ k)
+    filter_upwards [hgood, hleft] with ω hu he
+    rw [Real.norm_eq_abs, ← he, dif_pos hu]
+    exact F.bounded hu (actualComponentSigns hu)
+  have hfair := S.fair_sign_observable u (C ^ k) F Set.univ
+    MeasurableSet.univ (by simpa only [Measure.restrict_univ] using hint.congr hleft.symm)
+  rw [Measure.restrict_univ] at hfair
+  let G : Environment → ℝ := fun ω =>
+    ∑ j ∈ I, ∑ a ∈ s j, η j a *
+      (sourceDyadicEnergy (normalizedHeight ω) (x - a) (j - 1)) ^ (q + 1)
+  let A : ℝ := (ComponentSigns.oddDF (q + 1) : ℝ) * (I.card : ℝ) ^ q
+  have hA : 0 ≤ A := by dsimp [A]; positivity
+  have hG_nonneg (ω : Environment) : 0 ≤ G ω := by
+    unfold G
+    apply Finset.sum_nonneg
+    intro j hj
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (hη j hj a ha) (pow_nonneg (sourceDyadicEnergy_nonneg _ _ _) _)
+  have hgterm (j : ℕ) (a : Lattice) :
+      Integrable (fun ω => η j a *
+        (sourceDyadicEnergy (normalizedHeight ω) (x - a) (j - 1)) ^ (q + 1)) D.π :=
+    (integrable_sourceDyadicEnergy_pow D E hcross (x - a) (j - 1) (q + 1)).const_mul _
+  have hg : Integrable G D.π := by
+    unfold G
+    exact integrable_finsetSum I (fun j hj =>
+      integrable_finsetSum (s j) (fun a ha => hgterm j a))
+  have hright_nonneg (ω : Environment) :
+      0 ≤ (if hu : GoodSeeds u ω then
+        (𝔼 ε : physicalComponents u hu → Bool, F.apply hu ε) else 0) := by
+    by_cases hu : GoodSeeds u ω
+    · rw [dif_pos hu]
+      apply Finset.expect_nonneg
+      intro ε hε
+      change 0 ≤ conditionalRegularized u hu I s η x ε ^ (2 * (q + 1))
+      exact Even.pow_nonneg ⟨q + 1, by omega⟩ _
+    · rw [dif_neg hu]
+  have hright_le (ω : Environment) :
+      (if hu : GoodSeeds u ω then
+        (𝔼 ε : physicalComponents u hu → Bool, F.apply hu ε) else 0) ≤ A * G ω := by
+    by_cases hu : GoodSeeds u ω
+    · rw [dif_pos hu]
+      change (𝔼 ε : physicalComponents u hu → Bool,
+        conditionalRegularized u hu I s η x ε ^ (2 * (q + 1))) ≤ A * G ω
+      apply (expect_conditionalRegularized_pow_le u hu I s η x q hη hsum).trans_eq
+      change A * (∑ j ∈ I, ∑ a ∈ s j, η j a *
+        componentMoment (dyadicScale j) u hu (x - a) (x - a) ^ (q + 1)) = A * G ω
+      congr 1
+      apply Finset.sum_congr rfl
+      intro j hj
+      obtain ⟨n, rfl⟩ : ∃ n : ℕ, j = n + 2 := ⟨j - 2, by have := hI j hj; omega⟩
+      apply Finset.sum_congr rfl
+      intro a ha
+      rw [componentMoment_regularizedCandidates_eq_source D hfinite I s x hj ha hu,
+        show n + 2 - 1 = n + 1 by omega]
+    · rw [dif_neg hu]
+      exact mul_nonneg hA (hG_nonneg ω)
+  have hGint : (∫ ω, G ω ∂D.π) ≤ (I.card : ℝ) * K := by
+    unfold G
+    rw [integral_finsetSum I (fun j hj => integrable_finsetSum (s j) (fun a ha => hgterm j a))]
+    calc
+      _ ≤ ∑ j ∈ I, K := by
+        apply Finset.sum_le_sum
+        intro j hj
+        rw [integral_finsetSum (s j) (fun a ha => hgterm j a)]
+        calc
+          _ ≤ ∑ a ∈ s j, η j a * K := by
+            apply Finset.sum_le_sum
+            intro a ha
+            rw [integral_const_mul]
+            exact mul_le_mul_of_nonneg_left (hK (x - a) (j - 1)) (hη j hj a ha)
+          _ = K := by rw [← Finset.sum_mul, hsum j hj, one_mul]
+      _ = _ := by simp [nsmul_eq_mul]
+  change (∫ ω, f ω ^ k ∂D.π) ≤ _
+  calc
+    _ = ∫ ω, (if hu : GoodSeeds u ω then F.apply hu (actualComponentSigns hu) else 0) ∂D.π :=
+      integral_congr_ae hleft.symm
+    _ = ∫ ω, (if hu : GoodSeeds u ω then
+        (𝔼 ε : physicalComponents u hu → Bool, F.apply hu ε) else 0) ∂D.π := hfair
+    _ ≤ ∫ ω, A * G ω ∂D.π :=
+      integral_mono_of_nonneg (ae_of_all _ hright_nonneg) (hg.const_mul A)
+        (ae_of_all _ hright_le)
+    _ = A * (∫ ω, G ω ∂D.π) := integral_const_mul _ _
+    _ ≤ A * ((I.card : ℝ) * K) := mul_le_mul_of_nonneg_left hGint hA
+    _ = _ := by unfold A; rw [pow_succ]; ring
+
+/-- Uniform higher moments of the actual regularized interval; the constant
+does not depend on the number of bands, the averaging radii or the face. -/
+theorem exists_originalRegularizedValue_even_bound
+    (D : StationaryModel) (S : CoherentE3Input D)
+    (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (q : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (I : Finset ℕ) (s : ℕ → Finset Lattice)
+      (η : ℕ → Lattice → ℝ) (x : Lattice),
+      (∀ j ∈ I, 2 ≤ j) →
+      (∀ j ∈ I, ∀ a ∈ s j, 0 ≤ η j a) →
+      (∀ j ∈ I, ∑ a ∈ s j, η j a = 1) →
+      (∫ ω, originalRegularizedValue D hfinite I s η x ω ^ (2 * (q + 1)) ∂D.π) ≤
+        C * (I.card : ℝ) ^ (q + 1) := by
+  obtain ⟨K, hK, hbound⟩ := exists_uniform_sourceDyadicEnergy_momentBound D E hcross (q + 1)
+  refine ⟨(ComponentSigns.oddDF (q + 1) : ℝ) * K,
+    mul_pos (by exact_mod_cast ComponentSigns.oddDF_pos (q + 1)) hK, ?_⟩
+  intro I s η x hI hη hsum
+  apply (integral_originalRegularizedValue_even_le D S E hcross hfinite I s η x q
+    hI hη hsum K hbound).trans_eq
+  ring
+
 end
 
 end SquareIce.Analysis.O2RegularizedHigherMoments
