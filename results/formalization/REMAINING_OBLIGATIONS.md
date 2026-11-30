@@ -763,6 +763,11 @@ claimed. `CellJoinedInhomogeneousSobolev.lean` subsequently submits the exact
 two-copy fourth-moment and energy identities, the joined Sobolev bound, and
 its shifted-power specialization. Physical generator/source identification,
 the uniform iteration and changing-field estimates remain obligations.
+`CellJoinedMoserDoubling.lean` submits the defect-retaining source/Sobolev
+successor inequality and the normalized exponent-doubling estimate for the
+general finite generator under its explicit source and bond hypotheses.
+All three modules require Lean elaboration and registered audits. The
+physical generator, maximum bound and probabilistic estimates remain open.
 
 **Status:** strong finite-cell algebra; incomplete physical source and Moser/
 statistical iteration. Square-cell hU4 is already checked, but this is one

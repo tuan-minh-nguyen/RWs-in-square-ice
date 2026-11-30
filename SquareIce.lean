@@ -1875,3 +1875,4 @@ import SquareIce.Probability.DKKLMSquareEnclosure
 import SquareIce.Probability.DKKLMSquareCircuitLaw
 import SquareIce.Analysis.CellInhomogeneousSobolev
 import SquareIce.Analysis.CellJoinedInhomogeneousSobolev
+import SquareIce.Analysis.CellJoinedMoserDoubling

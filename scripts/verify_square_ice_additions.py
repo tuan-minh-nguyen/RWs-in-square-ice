@@ -1086,6 +1086,7 @@ AUDITS = [
     "CellJoinedMoserBaseEstimateAudit.lean",
     "CellInhomogeneousSobolevAudit.lean",
     "CellJoinedInhomogeneousSobolevAudit.lean",
+    "CellJoinedMoserDoublingAudit.lean",
     "TiledCorrectorForwardBackwardCurrentHcurAudit.lean",
     "CumulativeFairTrialNormalizedControlAudit.lean",
     "NativeComponentFourthCrossCovarianceAudit.lean",
