@@ -839,10 +839,40 @@ and 288 exact-rational current tests (rectangular sizes 1 through 6)
 passed, as did another 288 exact-rational density contraction tests.
 These checks are not Lean certification. The new 14 declarations
 have individual declaration and axiom audits, not yet confirmed.
-The next gaps are the actual datum comparison and base-density
-assembly, mean-zero Poincare for the centred residual, local
-cell-moment estimates on the common law, the normalized stationary
-extension, and the use of the rate theorem for the first line of qmom.
+The next batch addresses the datum comparison, mean-zero Poincare,
+and the normalized local energy moment transfer, as described below.
+
+Two new modules submit the remaining deterministic Poincare and
+energy-moment inputs. `CellMeanZeroPoincare.lean` applies the previously
+verified natural-number left-path inequality to a shifted chain,
+then decomposes the rectangular variance into row variance and the
+variance of the row averages. Its squared bound is the actual
+directional energy with coefficients m² and n², and on a square of
+side r it is r² times the normalized gradient energy. It imposes
+no zero boundary condition. `CellLocalEnergyMoments.lean` proves the
+constant-datum stream bound with the normalized face mean square,
+the full constant-competitor energy estimate for both minimizing
+fields, orthogonality of the primal datum and its Dirichlet
+correction, and the sum of the two potential second moments for
+any centred residual representative. In particular this avoids
+using the maximum height, which would lose the required powers of
+the normalization. The all-order finite face Jensen inequality
+and `integral_localCellEnergy_pow_le_of_faceMoments` transport
+the even height-moment estimates to the minimizing energy on a
+single probability measure and one finite-range local face map.
+The face-moment premise is explicit and is not asserted for the
+actual cutoff law yet.
+
+The two new modules have 15 public declarations with registered
+audits. Independent exact-rational checks in the current session:
+512 rectangular Poincare and variance-decomposition tests,
+512 constant-datum stream norm tests, and 3,072 normalized face-power
+tests at orders one through six, all on rectangles of side lengths
+one through eight. All passed; no Lean certification is inferred.
+The actual common-law cutoff moment inputs, measurable centred
+residual and maximum estimates, base-density assembly, weighted
+stationary extension, and the use of the rate theorem for the first
+line of qmom remain obligations. O3 remains open.
 
 Needed:
 
