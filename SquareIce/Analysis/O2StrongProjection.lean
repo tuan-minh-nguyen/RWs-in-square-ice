@@ -57,7 +57,8 @@ theorem normalEquation_error_le (A : H →L[ℂ] V)
     (h : A† (A u) + (μ : ℂ) • u = A† b) :
     ‖A u - b‖ ^ 2 ≤ ‖A v - b‖ ^ 2 + μ * ‖v‖ ^ 2 := by
   rw [normalEquation_energy_identity A μ u v b h]
-  positivity
+  linarith only [mul_nonneg hμ (sq_nonneg ‖u‖), sq_nonneg ‖A (v - u)‖,
+    mul_nonneg hμ (sq_nonneg ‖v - u‖)]
 
 /-- Strong convergence to a point in the closure of the range, under the
 actual normal equations along any positive sequence of masses tending to zero. -/
