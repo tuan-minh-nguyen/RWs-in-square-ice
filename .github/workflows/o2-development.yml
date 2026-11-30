@@ -1,0 +1,78 @@
+name: O2 independent development verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'development/o2/**'
+      - '.github/workflows/o2-development.yml'
+      - 'lean-toolchain'
+      - 'lakefile.lean'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: o2-development-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Fetch and check pinned Lake dependencies
+        run: |
+          lake env true
+          git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json
+          python3 scripts/check_pinned_dependencies.py
+      - name: Record the exact O2 dependency closure
+        id: inventory
+        run: |
+          mkdir -p "$RUNNER_TEMP/o2-verification"
+          python3 development/o2/verify.py --plan | tee "$RUNNER_TEMP/o2-verification/plan.log"
+          python3 development/o2/verify.py --mathlib-imports > "$RUNNER_TEMP/o2-verification/mathlib-imports.txt"
+          digest="$(sha256sum "$RUNNER_TEMP/o2-verification/mathlib-imports.txt" | cut -d' ' -f1)"
+          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+      - name: Restore pinned Mathlib artifacts
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: .lake/packages/*/.lake/build
+          key: square-ice-deps-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ steps.inventory.outputs.digest }}
+          restore-keys: |
+            square-ice-deps-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-
+      - name: Verify every required Mathlib import
+        timeout-minutes: 150
+        run: |
+          set -euo pipefail
+          mapfile -t modules < "$RUNNER_TEMP/o2-verification/mathlib-imports.txt"
+          test "${#modules[@]}" -gt 0
+          probe="$RUNNER_TEMP/O2MathlibProbe.lean"
+          printf 'import %s\n' "${modules[@]}" > "$probe"
+          if ! lake env lean "$probe"; then
+            if ! timeout 30m lake exe cache get "${modules[@]}" || ! lake env lean "$probe"; then
+              targets=()
+              for module in "${modules[@]}"; do targets+=("+$module"); done
+              timeout 100m lake build "${targets[@]}"
+            fi
+          fi
+          lake env lean "$probe"
+      - name: Compile O2 and audit all its declarations
+        run: |
+          set -o pipefail
+          lake env python3 development/o2/verify.py 2>&1 | tee "$RUNNER_TEMP/o2-verification/lean.log"
+      - name: Preserve O2 verification diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: o2-development-diagnostics-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/o2-verification/
+          if-no-files-found: warn
+          retention-days: 14
