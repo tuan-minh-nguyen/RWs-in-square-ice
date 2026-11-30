@@ -41,3 +41,30 @@ set_option pp.explicit true
 
 #check @SquareIce.CellGrid.Rect.joinedStreamGenerator_pairing_eq
 #print axioms SquareIce.CellGrid.Rect.joinedStreamGenerator_pairing_eq
+
+#check @SquareIce.CellGrid.Rect.cellEdgeCirculation
+#print axioms SquareIce.CellGrid.Rect.cellEdgeCirculation
+
+#check @SquareIce.CellGrid.Rect.joinedBondSkew
+#print axioms SquareIce.CellGrid.Rect.joinedBondSkew
+
+#check @SquareIce.CellGrid.Rect.joinedStreamRate_eq_sum_edgeCirculation
+#print axioms SquareIce.CellGrid.Rect.joinedStreamRate_eq_sum_edgeCirculation
+
+#check @SquareIce.CellGrid.Rect.cellEdgeCirculation_horizontal
+#print axioms SquareIce.CellGrid.Rect.cellEdgeCirculation_horizontal
+
+#check @SquareIce.CellGrid.Rect.cellEdgeCirculation_vertical
+#print axioms SquareIce.CellGrid.Rect.cellEdgeCirculation_vertical
+
+#check @SquareIce.CellGrid.Rect.joinedBondSkew_zero_of_boundary
+#print axioms SquareIce.CellGrid.Rect.joinedBondSkew_zero_of_boundary
+
+#check @SquareIce.CellGrid.Rect.cellEdgeCirculation_abs_le_of_adjacent_faces
+#print axioms SquareIce.CellGrid.Rect.cellEdgeCirculation_abs_le_of_adjacent_faces
+
+#check @SquareIce.CellGrid.Rect.joinedStreamRate_abs_le_of_adjacent_faces
+#print axioms SquareIce.CellGrid.Rect.joinedStreamRate_abs_le_of_adjacent_faces
+
+#check @SquareIce.CellGrid.Rect.joinedStreamGenerator_offDiag_nonneg_of_adjacent_faces
+#print axioms SquareIce.CellGrid.Rect.joinedStreamGenerator_offDiag_nonneg_of_adjacent_faces
