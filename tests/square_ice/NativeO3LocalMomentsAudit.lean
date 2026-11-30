@@ -1,0 +1,22 @@
+import SquareIce.InfiniteVolume.NativeO3LocalMoments
+
+set_option pp.fullNames true
+set_option pp.explicit true
+
+#check @SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_cumulativeOriginalNormalizedValue_even_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_cumulativeOriginalNormalizedValue_even_bound
+
+#check @SquareIce.InfiniteVolume.NativeO3LocalMoments.integral_cumulativePhase_even_eq_original
+#print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.integral_cumulativePhase_even_eq_original
+
+#check @SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_nativeCellFace_even_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_nativeCellFace_even_bound
+
+#check @SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_nativeLocalEnergy_even_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_nativeLocalEnergy_even_bound
+
+#check @SquareIce.InfiniteVolume.NativeO3LocalMoments.ae_cumulativePhase_adjacent_abs_le_one
+#print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.ae_cumulativePhase_adjacent_abs_le_one
+
+#check @SquareIce.InfiniteVolume.NativeO3LocalMoments.ae_nativeCellFace_adjacent_abs_le_one
+#print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.ae_nativeCellFace_adjacent_abs_le_one
