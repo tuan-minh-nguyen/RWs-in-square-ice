@@ -48,4 +48,37 @@ extended function has unit increments across these edges. The two
 operations are inverse, and the same equivalence transports both the
 event count and the total count.
 
+For nested domains we choose the exterior data from the outer raised
+minimum shifted up by two. The enlarged boundary consists of the
+exterior and the image of the inner boundary. The outer boundary
+condition is included by the shared-boundary hypothesis. A path in
+the image of the inner domain has a path in the inner domain with the
+same successive faces, endpoints, and height inequalities. The
+restriction equivalence therefore transports the crossing probability
+at level `k + 2` exactly.
+
+For the comparison with the least admissible inner boundary, restrict
+the unshifted raised minimum to the inner domain and take its
+pointwise maximum with the parity-compatible floor taking values zero
+and one. At shared faces the prescribed outer values are nonnegative
+and have the correct parity, so the maximum preserves them. The
+resulting height is nonnegative and bounds the least inner boundary
+from above. It lies below the shifted trace because the unshifted
+minimum is at least minus one and the floor is at most one. Signed
+boundary monotonicity now compares the inner crossing at level
+`k + 2` with the shifted trace at that level. The same-domain estimate
+then compares it with the original outer crossing at level `k`.
+
+For the source face sets, adjacent squares share a primal corner.
+If all corners of an inner square belong to the generating set, a
+neighboring square sharing one of them also belongs to the generated
+domain. This proves the separator property. Inclusion of the
+generating sets gives the shared-boundary property. A square that has
+a generating corner also has a neighbor across an edge incident to
+that corner, giving the opposite parity. If an induced edge is
+absent from the source graph, its two shared corners are absent
+from the generating set, so both incident squares are boundary
+faces. On those omitted edges the increment is determined by the
+prescribed boundary values.
+
 [Duminil-Copin, Karrila, Manolescu and Oulamara, Proposition 2.6](https://doi.org/10.4171/jems/1436)

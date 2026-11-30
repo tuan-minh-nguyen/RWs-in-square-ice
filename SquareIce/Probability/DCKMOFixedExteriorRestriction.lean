@@ -39,7 +39,8 @@ def fixedExteriorBoundary (hDE : D ⊆ E) (B : Set D)
   ξ := H.1
   nonneg v _ := hH v
 
-private def planarHeightRestrict (hDE : D ⊆ E) (h : PlanarHeight E) : PlanarHeight D where
+/-- Restrict a planar height to an induced subdomain. -/
+def planarHeightRestrict (hDE : D ⊆ E) (h : PlanarHeight E) : PlanarHeight D where
   val := RaySpinkaGeneralHeight.restrictToSubset hDE h.1
   property := ⟨RaySpinkaGeneralHeight.isHeightOn_restrict hDE h.2.1,
     fun _ hv => h.2.2 _ hv⟩
@@ -122,6 +123,20 @@ theorem restrictedExactBoundary_admissible (hDE : D ⊆ E) (B : Set D)
   finite := Finite.of_equiv _ (fixedExteriorRestrictEquiv hDE B hB H hH)
   nonempty := Nonempty.map (fixedExteriorRestrictEquiv hDE B hB H hH) inferInstance
 
+/-- An equivalence of signed supports transports normalized uniform
+probabilities between the corresponding planar laws. -/
+theorem planarSignedUniformMeasure_real_preimage_equiv {D E : Set Lattice}
+    [Fintype D] [Fintype E] {C : PlanarBoundaryData D} {C' : PlanarBoundaryData E}
+    [Admissible C] [Admissible C'] (e : SignedHom C ≃ SignedHom C')
+    (A : Set (SignedHom C')) :
+    (planarSignedUniformMeasure C).real (e ⁻¹' A) =
+      (planarSignedUniformMeasure C').real A := by
+  rw [planarSignedUniformMeasure_real, planarSignedUniformMeasure_real]
+  simp only [eventIndicator_preimage]
+  rw [Fintype.card_congr e]
+  congr 1
+  exact Equiv.sum_comp e (eventIndicator A)
+
 /-- Exact normalized law of the restriction, stated on every event of the
 actual admissible signed heights on the subdomain. -/
 theorem fixedExterior_real_preimage (hDE : D ⊆ E) [Fintype D] [Fintype E] (B : Set D)
@@ -134,14 +149,9 @@ theorem fixedExterior_real_preimage (hDE : D ⊆ E) [Fintype D] [Fintype E] (B :
     (planarSignedUniformMeasure (fixedExteriorBoundary hDE B H hH).data).real
       ((fixedExteriorRestrictEquiv hDE B hB H hH) ⁻¹' A) =
         (planarSignedUniformMeasure (restrictedExactBoundary hDE B H hH).data).real A := by
-  classical
   let _ := restrictedExactBoundary_admissible hDE B hB H hH
-  let e := fixedExteriorRestrictEquiv hDE B hB H hH
-  rw [planarSignedUniformMeasure_real, planarSignedUniformMeasure_real]
-  simp only [eventIndicator_preimage]
-  rw [Fintype.card_congr e]
-  congr 1
-  exact Equiv.sum_comp e (eventIndicator A)
+  exact planarSignedUniformMeasure_real_preimage_equiv
+    (fixedExteriorRestrictEquiv hDE B hB H hH) A
 
 end
 
