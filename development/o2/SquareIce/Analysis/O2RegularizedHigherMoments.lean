@@ -1,4 +1,4 @@
-import SquareIce.Analysis.O2CoherentBandMoments
+import SquareIce.Analysis.O2RegularizedCutoff
 import SquareIce.Components.ActualNormalizedArbitraryBandMoments
 import Mathlib.Analysis.MeanInequalitiesPow
 
@@ -20,6 +20,11 @@ namespace SquareIce.Analysis.O2RegularizedHigherMoments
 open SquareIce SquareIce.Components SquareIce.InfiniteVolume SquareIce.TorusLimit
 open SquareIce.ComponentBandBridge
 open SquareIce.ComponentBandBridge.ComponentNormalized
+open SquareIce.InfiniteVolume.PhaseAugmented
+open SquareIce.Analysis.AugmentedCutoffSpectral
+open SquareIce.Analysis.CumulativeNonperiodicSpectral
+open SquareIce.Analysis.CumulativePhysicalOrthogonality
+open SquareIce.Analysis.O2RegularizedCutoff
 open SquareIce.ComponentBandBridge.ComponentConditionalOrthogonality
 open SquareIce.ComponentBandBridge.PhysicalComponentConditionalMoments
 open SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments
@@ -485,6 +490,226 @@ theorem exists_originalRegularizedValue_even_bound
   apply (integral_originalRegularizedValue_even_le D S E hcross hfinite I s η x q
     hI hη hsum K hbound).trans_eq
   ring
+
+/-- Evaluation of the regularized normalized field on the actual augmented
+law, retaining the phase anchor and the same averaging weights. -/
+def phaseRegularizedValue (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
+    (a : Ω) : ℝ :=
+  ∑ j ∈ I, ∑ z ∈ s j, η j z *
+    normalizedPhaseValue (AEActualBandData.dyadicBand D hfinite j) a.2 (-z) a.1
+
+theorem phaseRegularizedValue_eq_original
+    (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
+    (ω : Environment) (σ : Phase) :
+    phaseRegularizedValue D hfinite I s η (ω, σ) =
+      originalRegularizedValue D hfinite I s η (-phaseAnchor σ)
+        (translate (phaseAnchor σ) ω) := by
+  unfold phaseRegularizedValue originalRegularizedValue
+  apply Finset.sum_congr rfl
+  intro j hj
+  apply Finset.sum_congr rfl
+  intro z hz
+  simp only [normalizedPhaseValue]
+  rw [show -z - phaseAnchor σ = -phaseAnchor σ - z by abel]
+
+/-- The existing L2 cutoff and the physical field just estimated have the
+same representative, including the negative spatial averaging shift. -/
+theorem coeFn_regularizedCutoff
+    (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ) :
+    (regularizedCutoff D hfinite I s η : Ω → ℂ) =ᵐ[law D]
+      fun a => (phaseRegularizedValue D hfinite I s η a : ℂ) := by
+  have hband (j : ℕ) :
+      (regularizedBand D hfinite s η j : Ω → ℂ) =ᵐ[law D]
+        fun a => ((∑ z ∈ s j, η j z *
+          normalizedPhaseValue (AEActualBandData.dyadicBand D hfinite j) a.2 (-z) a.1 : ℝ) : ℂ) := by
+    unfold regularizedBand averageObservable
+    have hrow (z : Lattice) :
+        ( (η j z : ℂ) • translateLp D 2 (-z) (dyadicObservable D hfinite j) :
+          Lp ℂ 2 (law D)) =ᵐ[law D] fun a =>
+          (η j z : ℂ) *
+            (normalizedPhaseValue (AEActualBandData.dyadicBand D hfinite j) a.2 (-z) a.1 : ℂ) := by
+      filter_upwards [Lp.coeFn_smul (η j z : ℂ)
+        (translateLp D 2 (-z) (dyadicObservable D hfinite j)),
+        translateLp_fieldObservable D (dyadicNormalizedPhaseField D hfinite j) (-z)]
+        with a hs ht
+      rw [hs]
+      change (η j z : ℂ) * _ = _
+      change (translateLp D 2 (-z) (dyadicObservable D hfinite j)) a = _ at ht
+      rw [ht]
+    filter_upwards [Lp.coeFn_fun_finsetSum (s j) (fun z =>
+        (η j z : ℂ) • translateLp D 2 (-z) (dyadicObservable D hfinite j)),
+      ae_all_iff.mpr hrow] with a hsum hrows
+    rw [hsum]
+    push_cast
+    exact Finset.sum_congr rfl (fun z hz => hrows z)
+  unfold regularizedCutoff
+  filter_upwards [Lp.coeFn_fun_finsetSum I (fun j => regularizedBand D hfinite s η j),
+    ae_all_iff.mpr hband] with a hsum hrows
+  rw [hsum]
+  unfold phaseRegularizedValue
+  push_cast
+  exact Finset.sum_congr rfl (fun j hj => hrows j)
+
+private lemma measurable_phaseRegularizedValue
+    (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ) :
+    Measurable (phaseRegularizedValue D hfinite I s η) := by
+  unfold phaseRegularizedValue
+  apply Finset.measurable_sum
+  intro j hj
+  apply Finset.measurable_sum
+  intro z hz
+  apply measurable_const.mul
+  let B := AEActualBandData.dyadicBand D hfinite j
+  have he : (fun a : Ω => normalizedPhaseValue B a.2 (-z) a.1) =
+      fun a : Ω => if a.2 = 0 then B.normalizedValue (-z) a.1
+        else B.normalizedValue (-z - phaseOneAnchor) (translate phaseOneAnchor a.1) := by
+    funext a
+    rcases phase_anchor_eq_zero_or_one a.2 with h | h
+    · simp [h, normalizedPhaseValue_zero]
+    · simp [h, normalizedPhaseValue_one]
+  change Measurable (fun a : Ω => normalizedPhaseValue B a.2 (-z) a.1)
+  rw [he]
+  exact Measurable.ite (measurableSet_eq_fun measurable_snd measurable_const)
+    ((AEActualBandData.measurable_normalizedValue B (-z)).comp measurable_fst)
+    ((AEActualBandData.measurable_normalizedValue B (-z - phaseOneAnchor)).comp
+      ((SquareIce.InfiniteVolume.measurable_translate phaseOneAnchor).comp measurable_fst))
+
+private lemma abs_phaseRegularizedValue_le
+    (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ) (a : Ω) :
+    |phaseRegularizedValue D hfinite I s η a| ≤
+      ∑ j ∈ I, ∑ z ∈ s j, |η j z| *
+        (AEActualBandData.dyadicBand D hfinite j).sameScaleValueBound := by
+  unfold phaseRegularizedValue
+  apply (Finset.abs_sum_le_sum_abs _ _).trans
+  apply Finset.sum_le_sum
+  intro j hj
+  apply (Finset.abs_sum_le_sum_abs _ _).trans
+  apply Finset.sum_le_sum
+  intro z hz
+  rw [abs_mul]
+  apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+  rw [← Real.norm_eq_abs]
+  exact norm_normalizedPhaseValue_le _ _ _ _
+
+/-- Membership at every exponent of the actual L2 regularized cutoff. -/
+theorem memLp_regularizedCutoff (D : StationaryModel)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
+    (p : ℝ≥0∞) :
+    MemLp (regularizedCutoff D hfinite I s η) p (law D) := by
+  apply MemLp.of_bound (Lp.aestronglyMeasurable _)
+    (∑ j ∈ I, ∑ z ∈ s j, |η j z| *
+      (AEActualBandData.dyadicBand D hfinite j).sameScaleValueBound)
+  filter_upwards [coeFn_regularizedCutoff D hfinite I s η] with a ha
+  rw [ha, Complex.norm_real, Real.norm_eq_abs]
+  exact abs_phaseRegularizedValue_le D hfinite I s η a
+
+/-- Transfer the sharp original even moment to the actual augmented L2
+representative; no new measure or independence assumption is used. -/
+theorem exists_regularizedCutoff_augmented_even_bound
+    (D : StationaryModel) (S : CoherentE3Input D)
+    (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (q : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (I : Finset ℕ) (s : ℕ → Finset Lattice)
+      (η : ℕ → Lattice → ℝ),
+      (∀ j ∈ I, 2 ≤ j) →
+      (∀ j ∈ I, ∀ z ∈ s j, 0 ≤ η j z) →
+      (∀ j ∈ I, ∑ z ∈ s j, η j z = 1) →
+      (∫ a, ‖regularizedCutoff D hfinite I s η a‖ ^ (2 * (q + 1)) ∂law D) ≤
+        C * (I.card : ℝ) ^ (q + 1) := by
+  obtain ⟨C, hC, hbound⟩ := exists_originalRegularizedValue_even_bound D S E hcross hfinite q
+  refine ⟨C, hC, ?_⟩
+  intro I s η hI hη hsum
+  let f := phaseRegularizedValue D hfinite I s η
+  have hint : Integrable (fun a => f a ^ (2 * (q + 1))) (law D) := by
+    apply Integrable.of_bound ((measurable_phaseRegularizedValue D hfinite I s η).pow_const
+      (2 * (q + 1))).aestronglyMeasurable
+      ((∑ j ∈ I, ∑ z ∈ s j, |η j z| *
+        (AEActualBandData.dyadicBand D hfinite j).sameScaleValueBound) ^ (2 * (q + 1)))
+    exact ae_of_all _ fun a => by
+      rw [Real.norm_eq_abs, abs_pow]
+      exact pow_le_pow_left₀ (abs_nonneg _) (abs_phaseRegularizedValue_le D hfinite I s η a) _
+  have he : (fun a => ‖regularizedCutoff D hfinite I s η a‖ ^ (2 * (q + 1))) =ᵐ[law D]
+      fun a => f a ^ (2 * (q + 1)) := by
+    filter_upwards [coeFn_regularizedCutoff D hfinite I s η] with a ha
+    rw [ha, Complex.norm_real, Real.norm_eq_abs, BandMoments.abs_pow_two_mul]
+  rw [integral_congr_ae he, integral_prod_symm _ hint]
+  have hphase (σ : Phase) :
+      (∫ ω, f (ω, σ) ^ (2 * (q + 1)) ∂D.π) ≤ C * (I.card : ℝ) ^ (q + 1) := by
+    simp only [f, phaseRegularizedValue_eq_original]
+    rw [MeasurePreserving.integral_comp' (f := translateEquiv (phaseAnchor σ))
+      (D.stationary (phaseAnchor σ))]
+    exact hbound I s η (-phaseAnchor σ) hI hη hsum
+  rw [phaseLaw, PMF.integral_eq_sum,
+    show (Finset.univ : Finset (ZMod 2)) = {0, 1} by decide]
+  have h0 := hphase 0
+  have h1 := hphase 1
+  simp [PMF.uniformOfFintype_apply, Finset.sum_insert, Finset.mem_singleton]
+  linarith
+
+/-- The even-exponent norm formula for the literal augmented cutoff.
+Together with exponent monotonicity this gives celcorep at every finite
+exponent, not just the even integers. -/
+theorem exists_regularizedCutoff_eLpNorm_bound
+    (D : StationaryModel) (S : CoherentE3Input D)
+    (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
+    (q : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (I : Finset ℕ) (s : ℕ → Finset Lattice)
+      (η : ℕ → Lattice → ℝ) (p : ℝ≥0∞),
+      p ≤ ((2 * (q + 1) : ℕ) : ℝ≥0∞) →
+      (∀ j ∈ I, 2 ≤ j) →
+      (∀ j ∈ I, ∀ z ∈ s j, 0 ≤ η j z) →
+      (∀ j ∈ I, ∑ z ∈ s j, η j z = 1) →
+      (eLpNorm (regularizedCutoff D hfinite I s η) p (law D)).toReal ≤
+        C * Real.sqrt (I.card : ℝ) := by
+  obtain ⟨K, hK, hbound⟩ := exists_regularizedCutoff_augmented_even_bound D S E hcross hfinite q
+  let n : ℕ := 2 * (q + 1)
+  let c : ℝ := (n : ℝ)⁻¹
+  have hn : 0 < n := by dsimp [n]; omega
+  have hc : 0 < c := by dsimp [c]; positivity
+  refine ⟨K ^ c, Real.rpow_pos_of_pos hK _, ?_⟩
+  intro I s η p hp hI hη hsum
+  let u := regularizedCutoff D hfinite I s η
+  have hu := memLp_regularizedCutoff D hfinite I s η (n : ℝ≥0∞)
+  have hnorm := eLpNorm_le_eLpNorm_of_exponent_le hp (Lp.aestronglyMeasurable u)
+  have he := hu.eLpNorm_eq_integral_rpow_norm
+    (show (n : ℝ≥0∞) ≠ 0 by exact_mod_cast hn.ne') (by simp)
+  have hnonneg : 0 ≤ ∫ a, ‖u a‖ ^ n ∂law D :=
+    integral_nonneg (fun _ => pow_nonneg (norm_nonneg _) _)
+  have hnorm' : (eLpNorm u (n : ℝ≥0∞) (law D)).toReal =
+      (∫ a, ‖u a‖ ^ n ∂law D) ^ c := by
+    rw [he]
+    simp only [ENNReal.toReal_natCast, Real.rpow_natCast, c,
+      ENNReal.toReal_ofReal (Real.rpow_nonneg hnonneg _)]
+  calc
+    _ ≤ (eLpNorm u (n : ℝ≥0∞) (law D)).toReal :=
+      ENNReal.toReal_mono hu.eLpNorm_ne_top hnorm
+    _ = _ := hnorm'
+    _ ≤ (K * (I.card : ℝ) ^ (q + 1)) ^ c :=
+      Real.rpow_le_rpow hnonneg (hbound I s η hI hη hsum) hc.le
+    _ = K ^ c * Real.sqrt (I.card : ℝ) := by
+      rw [Real.mul_rpow hK.le (by positivity)]
+      congr 1
+      rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity), Real.sqrt_eq_rpow]
+      congr 1
+      dsimp [c, n]
+      push_cast
+      field_simp
+
 
 end
 
