@@ -104,8 +104,7 @@ theorem memLp_faceLength (D : StationaryModel) (p : ℝ≥0∞) [Fact (1 ≤ p)]
     funext x
     unfold faceLength
     have hsq : (∑ k : Fin 4, ‖v k x‖ ^ 2) = ‖P x‖ ^ 2 := by
-      rw [PiLp.norm_sq_eq_of_L2]
-  rfl
+      rw [PiLp.norm_sq_eq_of_L2]; rfl
     rw [hsq, Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg _)]
   refine ⟨?_, eLpNorm_faceLength_lt_top D p v⟩
   rw [hlen]
