@@ -622,6 +622,53 @@ theorem exists_centered_cellMaximum_of_adjacent_faces
   change |u x| + |ψ y| ≤ (2 : ℝ) ^ 10 * (t + a + c)
   linarith only [hu, hψ]
 
+
+/-- Restriction to the actual offset cell preserves the unit difference
+bound of the full-plane field. The two incident faces are represented by
+their translated lattice positions, with no periodic wrap. -/
+theorem cellFaceData_adjacent_bound (U : Rect) (θ : GridOffset U)
+    (x : SquareIce.InfiniteVolume.Lattice) (H : SquareIce.InfiniteVolume.Lattice → ℝ)
+    (hH : ∀ v w, SquareIce.Adjacent v w → |H w - H v| ≤ 1)
+    (z w : Face U)
+    (h : (z.1 = w.1 ∧ z.2.val + 1 = w.2.val) ∨
+      (z.2 = w.2 ∧ z.1.val + 1 = w.1.val)) :
+    |cellFaceData U θ x H w - cellFaceData U θ x H z| ≤ 1 := by
+  let o := cellAnchor U θ x
+  change |H (o + ((w.1.val : ℤ), (w.2.val : ℤ))) -
+    H (o + ((z.1.val : ℤ), (z.2.val : ℤ)))| ≤ 1
+  apply hH
+  rcases h with ⟨h₁,h₂⟩ | ⟨h₂,h₁⟩
+  · refine Or.inr (Or.inr (Or.inl ?_))
+    have hh : (w.2.val : ℤ) = (z.2.val : ℤ) + 1 := by exact_mod_cast h₂.symm
+    apply Prod.ext
+    · change o.1 + (w.1.val : ℤ) = o.1 + (z.1.val : ℤ) + 0
+      rw [h₁]
+      ring
+    · change o.2 + (w.2.val : ℤ) = o.2 + (z.2.val : ℤ) + 1
+      rw [hh]
+      ring
+  · refine Or.inl ?_
+    have hh : (w.1.val : ℤ) = (z.1.val : ℤ) + 1 := by exact_mod_cast h₁.symm
+    apply Prod.ext
+    · change o.1 + (w.1.val : ℤ) = o.1 + (z.1.val : ℤ) + 1
+      rw [hh]
+      ring
+    · change o.2 + (w.2.val : ℤ) = o.2 + (z.2.val : ℤ) + 0
+      rw [h₂]
+      ring
+
+/-- The same restriction applies to the finite-range field in the stationary
+cell construction, at its actual environment and grid offset. -/
+theorem fieldCellFaceData_adjacent_bound (G : FiniteRangeFaceField) (U : Rect)
+    (a : Environment × GridOffset U) (x : SquareIce.InfiniteVolume.Lattice)
+    (hG : ∀ v w, SquareIce.Adjacent v w →
+      |G.data.toFun a.1 w - G.data.toFun a.1 v| ≤ 1)
+    (z w : Face U)
+    (h : (z.1 = w.1 ∧ z.2.val + 1 = w.2.val) ∨
+      (z.2 = w.2 ∧ z.1.val + 1 = w.1.val)) :
+    |fieldCellFaceData G U a x w - fieldCellFaceData G U a x z| ≤ 1 :=
+  cellFaceData_adjacent_bound U a.2 x (G.data.toFun a.1) hG z w h
+
 end
 
 end SquareIce.CellGrid.Rect
