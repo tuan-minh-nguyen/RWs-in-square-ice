@@ -58,14 +58,23 @@ jobs:
             df -h . "$RUNNER_TEMP"
           } 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/resources.log"
 
+      - name: Record external import inventory
+        id: import-inventory
+        run: |
+          python3 scripts/mathlib_imports.py > "$RUNNER_TEMP/square-ice-ci/mathlib-imports.txt"
+          digest="$(sha256sum "$RUNNER_TEMP/square-ice-ci/mathlib-imports.txt" | cut -d' ' -f1)"
+          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+
       - name: Restore compiled pinned dependencies
         id: dependency-cache
         uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
         with:
           path: |
             .lake/packages/*/.lake/build
-          key: square-ice-deps-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}
-      
+          key: square-ice-deps-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ steps.import-inventory.outputs.digest }}
+          restore-keys: |
+            square-ice-deps-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-
+
       - name: Download and verify the required Mathlib artifacts
         env:
           MATHLIB_CACHE_DIR: ${{ runner.temp }}/square-ice-mathlib-cache
@@ -81,13 +90,14 @@ jobs:
             .lake/packages/*/.lake/build
           key: ${{ steps.dependency-cache.outputs.cache-primary-key }}
 
-      - name: Cache local Lean compilation
-        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+      - name: Restore local Lean compilation
+        id: local-build-cache
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
         with:
           path: .lake/build/lib/lean
-          key: square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py') }}-${{ github.sha }}
+          key: square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py', 'scripts/build_square_ice_parallel.py', 'scripts/square_ice_build_executor.py') }}-${{ github.sha }}
           restore-keys: |
-            square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py') }}-
+            square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py', 'scripts/build_square_ice_parallel.py', 'scripts/square_ice_build_executor.py') }}-
 
       - name: Compile the local Lean sources
         run: |
@@ -100,6 +110,13 @@ jobs:
           else
             lake env python3 scripts/build_square_ice.py --incremental 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/build.log"
           fi
+
+      - name: Save successfully compiled local sources
+        if: steps.local-build-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: .lake/build/lib/lean
+          key: ${{ steps.local-build-cache.outputs.cache-primary-key }}
 
       - name: Check the new E8 modules and audits with warnings fatal
         run: |
