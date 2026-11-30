@@ -226,12 +226,123 @@ theorem cellEnergyCurrent_weak (U : Rect) (g : Face U → ℝ)
       inner ℝ (cellAverageMul U η R) (q - K p) =
         inner ℝ (cellAverageMul U η R) (J - q) -
           inner ℝ (cellAverageMul U η R) (K F - K p) := by
-    rw [← inner_sub_right, hB, hK, inner_sub_right]
+    calc
+      _ = inner ℝ (cellAverageMul U η R) (R - (q - K p)) := by
+        rw [inner_sub_right]
+      _ = _ := by rw [hB, hK, inner_sub_right]
   rw [hd]
   simp only [cellAverageMul_sub, inner_sub_left, inner_add_right] at hu
   simp only [inner_sub_right] at hpol hpolp ⊢
-  simp only [inner_sub_right] at hJ
+  dsimp only [K] at *
   linarith only [hu, hJ, hpol, hpolp, hconst]
+
+
+/-- The mixed gradient/residual identity used in the second part of qdens. -/
+theorem cellGradientResidual_weak (U : Rect) (g : Face U → ℝ)
+    (p F J R : EdgeField U) (u η : Vertex U → ℝ)
+    (hF : F = p + gradient U u)
+    (hR : R = J - streamOperator U g F)
+    (hJ : inner ℝ (gradient U (fun x => η x * u x)) J = 0) :
+    inner ℝ (cellAverageMul U η F) R =
+      inner ℝ (cellAverageMul U η p) J +
+        inner ℝ (gradient U η) (-cellAverageMul U u J - cellSkewCurrent U g F) := by
+  have hgu : gradient U u = F - p := by rw [hF]; abel
+  rw [gradient_product_eq_cellAverageMul, hgu, cellAverageMul_sub,
+    inner_add_left, inner_sub_left] at hJ
+  have hc := cellSkewCurrent_commutator U g F η
+  rw [hR, inner_sub_right]
+  simp only [inner_sub_right, inner_neg_right]
+  linarith only [hJ, hc]
+
+/-- The second identity of qdens before multiplication by sbar inverse.
+All factors of two are retained in the actual residual current. -/
+theorem cellResidualCurrent_weak (U : Rect) (g : Face U → ℝ)
+    (p q F J R : EdgeField U) (u ψ η : Vertex U → ℝ)
+    (hF : F = p + gradient U u)
+    (hR : R = J - streamOperator U g F)
+    (hψ : gradient U ψ = R)
+    (hp : cellSkewCurrent U g p = 0)
+    (hu : inner ℝ (gradient U (fun x => η x * u x))
+      (F + streamOperator U g R) = 0)
+    (hJ : inner ℝ (gradient U (fun x => η x * ψ x)) (J - q) = 0)
+    (hJu : inner ℝ (gradient U (fun x => η x * u x)) J = 0) :
+    inner ℝ (cellAverageMul U η (F - R)) (F - R) -
+      (inner ℝ (cellAverageMul U η p) F +
+        inner ℝ (cellAverageMul U η (q - streamOperator U g p)) R -
+        2 * inner ℝ (cellAverageMul U η p) J) =
+      inner ℝ (gradient U η) (cellResidualCurrent U g p q F J R u ψ) := by
+  have hd := cellEnergyCurrent_weak U g p q F J R u ψ η hF hR hψ hp hu hJ
+  have hc := cellGradientResidual_weak U g p F J R u η hF hR hJu
+  have hs := cellAverageMul_inner_swap U η R F
+  unfold cellResidualCurrent
+  simp only [cellAverageMul_sub, inner_sub_left, inner_sub_right,
+    inner_add_right, real_inner_smul_right, inner_neg_right]
+  simp only [inner_sub_right, inner_neg_right] at hc
+  linarith only [hd, hc, hs]
+
+open FiniteCell FiniteCell.Grid
+open SquareIce.InfiniteVolume.StationaryCellTrial
+
+/-- Actual finite-cell energy and residual current identities for the
+coefficient-one minimizer. One centred residual potential works for all
+vertex tests. No stochastic estimate, source-equation assumption or
+zero-boundary condition on that residual is introduced. -/
+theorem exists_centered_localCurrent_weak (U : Rect) (g : Face U → ℝ)
+    (P : Datum2) :
+    let p := datumConstant U (WithLp.fst P)
+    let q := datumConstant U (WithLp.snd P)
+    let F := WithLp.fst (localPrimalMinimizer U 1 one_pos g P)
+    let J := localFlux U 1 one_pos g P
+    let R := FiniteCell.residual 1 (streamOperator U g)
+      (localPrimalMinimizer U 1 one_pos g P)
+    let u := (localPotential U 1 one_pos g P).1
+    ∃ ψ : Vertex U → ℝ, vertexMean U ψ = 0 ∧ gradient U ψ = R ∧
+      ∀ η : Vertex U → ℝ,
+        (inner ℝ (cellAverageMul U η F) F +
+          inner ℝ (cellAverageMul U η R) R -
+          inner ℝ (cellAverageMul U η p) F -
+          inner ℝ (cellAverageMul U η (q - streamOperator U g p)) R =
+            inner ℝ (gradient U η) (cellEnergyCurrent U g p q F J R u ψ)) ∧
+        (inner ℝ (cellAverageMul U η (F - R)) (F - R) -
+          (inner ℝ (cellAverageMul U η p) F +
+            inner ℝ (cellAverageMul U η (q - streamOperator U g p)) R -
+            2 * inner ℝ (cellAverageMul U η p) J) =
+              inner ℝ (gradient U η) (cellResidualCurrent U g p q F J R u ψ)) := by
+  dsimp only
+  let p := datumConstant U (WithLp.fst P)
+  let q := datumConstant U (WithLp.snd P)
+  let F := WithLp.fst (localPrimalMinimizer U 1 one_pos g P)
+  let J := localFlux U 1 one_pos g P
+  let R := FiniteCell.residual 1 (streamOperator U g)
+      (localPrimalMinimizer U 1 one_pos g P)
+  let u := (localPotential U 1 one_pos g P).1
+  obtain ⟨ψ, hmean, hψ, _⟩ := qjoin_at_one_centered_forall_tests U g P
+  refine ⟨ψ, hmean, hψ, ?_⟩
+  intro η
+  let w : dirichlet U := ⟨fun x => η x * u x, by
+    intro x hx
+    have hu : u x = 0 := (localPotential U 1 one_pos g P).2 x hx
+    simp [hu]⟩
+  have hF : F = p + gradient U u := gradient_localPotential U 1 one_pos g P
+  have hR : R = J - streamOperator U g F := by
+    simp only [R, J, F, FiniteCell.residual, inv_one, one_smul, localFlux]
+  have hp : cellSkewCurrent U g p = 0 :=
+    cellSkewCurrent_constant U g (WithLp.fst P).ofLp
+  have hu : inner ℝ (gradient U (fun x => η x * u x))
+      (F + streamOperator U g R) = 0 :=
+    localEuler_potential_at_one U g P w
+  have hj : J - q ∈ solZero U := localFlux_sub_datum_mem_solZero_at_one U g P
+  have hJ : inner ℝ (gradient U (fun x => η x * ψ x)) (J - q) = 0 :=
+    hj _ ⟨_, rfl⟩
+  have hjw : inner ℝ (gradient U (fun x => η x * u x)) (J - q) = 0 :=
+    hj _ ⟨_, rfl⟩
+  have hqw : inner ℝ (gradient U (fun x => η x * u x)) q = 0 :=
+    datum_constant_sol U (WithLp.snd P) _ ⟨w, rfl⟩
+  have hJu : inner ℝ (gradient U (fun x => η x * u x)) J = 0 := by
+    rw [inner_sub_right] at hjw
+    linarith only [hjw, hqw]
+  exact ⟨cellEnergyCurrent_weak U g p q F J R u ψ η hF hR hψ hp hu hJ,
+    cellResidualCurrent_weak U g p q F J R u ψ η hF hR hψ hp hu hJ hJu⟩
 
 end
 
