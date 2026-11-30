@@ -804,7 +804,7 @@ pointwise counterparts via the weighted finite-cell gradient adjoint.
 The second current and density are stated before multiplication by
 `sbar⁻¹`. The same centred residual is chosen before all vertex tests.
 The module imports `CellJoinedQjoin` directly, independently of the new
-Moser modules. Its 25 public declarations and a unit-cell client are
+Moser modules. Its 39 public declarations and a unit-cell client are
 registered in `CellLocalCurrentAudit.lean`; elaboration and audit remain
 unconfirmed. The plaquette formula was checked by symbolic expansion
 and the 84,000 exact rational rate comparisons were reproduced separately.
@@ -817,9 +817,32 @@ SMWYAACAG_INTEGRATION.md), and
 integrability (see SMX0JO7MN_INTEGRATION.md). The last result is on its
 bounded augmented carrier, not a changing-scale statement for the
 actual full-plane cutoff. Use only the verified O2 results at their
-literal hypotheses; no O2 completion is assumed. The scaled second
-density identity, global weighted extension, quantitative current
-norms and moment estimates, and changing-scale comparisons remain open.
+literal hypotheses; no O2 completion is assumed. The scaled second density identity, global weighted extension,
+probabilistic moment estimates and changing-scale comparisons remain open.
+
+Quantitative deterministic estimates are now submitted in
+`CellLocalCurrent.lean`:
+`sum_cellFaceEdgeSq` retains the exact twice-weighted face-energy sum;
+`cellSkewCurrent_norm_le` bounds the actual plaquette current by
+`4 * H * M * ‖A‖` under the pointwise bounds on g and A;
+`cellAverageMul_norm_le` and `cellPrimalResidualFourth_le` control
+bounded vertex multiplication and the fourth edge moments.
+`cellEnergyResidualCurrent_norm_le` assembles both physical current
+bounds with constant 160 and the term 4*s*V, using the native
+`streamOperator_norm_apply_le`. It explicitly requires the primal
+datum norm comparison and q norm bound, and uses the original
+normalization s >= 1. The exact boundary incidence identity
+`sum_weighted_cellEdgeAverage` and
+`cellProductDensity_normalized_sq_le` establish the density averaging
+bound with squared-norm factor 2. The symbolic commutator expansion
+and 288 exact-rational current tests (rectangular sizes 1 through 6)
+passed, as did another 288 exact-rational density contraction tests.
+These checks are not Lean certification. The new 14 declarations
+have individual declaration and axiom audits, not yet confirmed.
+The next gaps are the actual datum comparison and base-density
+assembly, mean-zero Poincare for the centred residual, local
+cell-moment estimates on the common law, the normalized stationary
+extension, and the use of the rate theorem for the first line of qmom.
 
 Needed:
 
