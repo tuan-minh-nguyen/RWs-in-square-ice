@@ -195,6 +195,86 @@ theorem qjoin_at_one (U : Rect) (g : Face U → ℝ) (P : Datum2)
     (localPotential U 1 one_pos g P) w v ψ hF hR rfl hψ hE hJ
   simpa only [hvp, hvm] using h
 
+
+/-- One centred residual potential works for every boundary-compatible test.
+This quantifier order is needed when the test is a function of that potential. -/
+theorem qjoin_at_one_centered_forall_tests (U : Rect) (g : Face U → ℝ) (P : Datum2) :
+    ∃ ψ : Vertex U → ℝ, vertexMean U ψ = 0 ∧
+      gradient U ψ = FiniteCell.residual 1 (streamOperator U g)
+        (localPrimalMinimizer U 1 one_pos g P) ∧
+      ∀ vplus vminus : Vertex U → ℝ, BoundaryAgree U vminus vplus →
+      (1 / 2 : ℝ) *
+          (inner ℝ (gradient U vplus)
+            (gradient U (ψ + (localPotential U 1 one_pos g P).1) +
+              streamOperator U g
+                (gradient U (ψ + (localPotential U 1 one_pos g P).1))) +
+           inner ℝ (gradient U vminus)
+            (gradient U (ψ - (localPotential U 1 one_pos g P).1) -
+              streamOperator U g
+                (gradient U (ψ - (localPotential U 1 one_pos g P).1)))) =
+        (1 / 2 : ℝ) *
+          (inner ℝ (gradient U vplus)
+            (datumConstant U (WithLp.snd P) -
+              streamOperator U g (datumConstant U (WithLp.fst P))) +
+           inner ℝ (gradient U vminus)
+            (datumConstant U (WithLp.snd P) -
+              streamOperator U g (datumConstant U (WithLp.fst P)))) := by
+  obtain ⟨ψ₀, hψ₀⟩ := exists_gradient_localResidual_at_one U g P
+  let ψ : Vertex U → ℝ := fun x => ψ₀ x - vertexMean U ψ₀
+  have hψ : gradient U ψ =
+      FiniteCell.residual 1 (streamOperator U g)
+        (localPrimalMinimizer U 1 one_pos g P) := by
+    rw [← hψ₀]
+    funext e
+    cases e with
+    | inl e =>
+      simp only [gradient_h, ψ]
+      ring
+    | inr e =>
+      simp only [gradient_v, ψ]
+      ring
+  have hmean : vertexMean U ψ = 0 := by
+    unfold vertexMean vertexInner
+    simp only [ψ, mul_one, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul,
+      total_vertexWeight]
+    have he : (area U)⁻¹ * (area U * vertexMean U ψ₀) = vertexMean U ψ₀ := by
+      rw [← mul_assoc, inv_mul_cancel₀ (area_ne_zero U), one_mul]
+    rw [mul_sub, he]
+    change vertexMean U ψ₀ - vertexMean U ψ₀ = 0
+    exact sub_self _
+  refine ⟨ψ, hmean, hψ, ?_⟩
+  intro vplus vminus hvb
+  let v : Vertex U → ℝ := fun x => (vplus x + vminus x) / 2
+  let w : dirichlet U := ⟨fun x => (vplus x - vminus x) / 2, by
+    intro x hx
+    dsimp
+    rw [hvb x hx]
+    ring⟩
+  have hvp : v + w.1 = vplus := by
+    funext x
+    dsimp [v, w]
+    ring
+  have hvm : v - w.1 = vminus := by
+    funext x
+    dsimp [v, w]
+    ring
+  have hF := gradient_localPotential U 1 one_pos g P
+  have hR : FiniteCell.residual 1 (streamOperator U g)
+      (localPrimalMinimizer U 1 one_pos g P) =
+      localFlux U 1 one_pos g P - streamOperator U g
+        (WithLp.fst (localPrimalMinimizer U 1 one_pos g P)) := by
+    simp only [FiniteCell.residual, inv_one, one_smul, localFlux]
+  have hE := localEuler_potential_at_one U g P w
+  have hJ := localFlux_sub_datum_mem_solZero_at_one U g P
+  have h := qjoin_vw_at_one U g (WithLp.fst P) (WithLp.snd P)
+    (WithLp.fst (localPrimalMinimizer U 1 one_pos g P))
+    (localFlux U 1 one_pos g P)
+    (FiniteCell.residual 1 (streamOperator U g)
+      (localPrimalMinimizer U 1 one_pos g P))
+    (datumConstant U (WithLp.snd P) -
+      streamOperator U g (datumConstant U (WithLp.fst P)))
+    (localPotential U 1 one_pos g P) w v ψ hF hR rfl hψ hE hJ
+  simpa only [hvp, hvm] using h
 end
 
 end SquareIce.CellGrid.Rect

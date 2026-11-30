@@ -767,7 +767,13 @@ the uniform iteration and changing-field estimates remain obligations.
 successor inequality and the normalized exponent-doubling estimate for the
 general finite generator under its explicit source and bond hypotheses.
 All three modules require Lean elaboration and registered audits. The
-physical generator, maximum bound and probabilistic estimates remain open.
+physical generator and probabilistic estimates remain open.
+`CellJoinedMoserIteration.lean` submits the complete dyadic iteration of the
+conditional doubling inequality to a pointwise bound independent of vertex
+mass. `CellJoinedQjoin.lean` adds a centred residual representative chosen
+before all tests. Both require elaboration and audits; the actual signed
+stream generator, source bound, negative-field application and physical
+`qmax` remain to be connected. O3 is not closed.
 
 **Status:** strong finite-cell algebra; incomplete physical source and Moser/
 statistical iteration. Square-cell hU4 is already checked, but this is one
