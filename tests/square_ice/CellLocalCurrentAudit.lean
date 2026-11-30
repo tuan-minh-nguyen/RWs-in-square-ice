@@ -130,3 +130,12 @@ end SquareIce.CellGrid.Rect
 
 #check @SquareIce.CellGrid.Rect.cellEnergyResidualCurrent_norm_le
 #print axioms SquareIce.CellGrid.Rect.cellEnergyResidualCurrent_norm_le
+
+#check @SquareIce.CellGrid.Rect.sum_weighted_cellEdgeAverage
+#print axioms SquareIce.CellGrid.Rect.sum_weighted_cellEdgeAverage
+
+#check @SquareIce.CellGrid.Rect.cellProductDensity_vertexSq_le
+#print axioms SquareIce.CellGrid.Rect.cellProductDensity_vertexSq_le
+
+#check @SquareIce.CellGrid.Rect.cellProductDensity_normalized_sq_le
+#print axioms SquareIce.CellGrid.Rect.cellProductDensity_normalized_sq_le
