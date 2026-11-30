@@ -71,30 +71,37 @@ private lemma exists_periodicLift_eq_of_eight_dvd {L : ℕ} [NeZero L]
     rw [hc]
     exact hstable 1 (vertexMod_vertexRep _ _)
 
+/-- Recover the torus arrows and gauge from a lift with unit steps,
+origin value zero or two, and every period gain in `8ℤ`. -/
+theorem exists_gaugeHeight_eq_of_e8_lift {L : ℕ} [NeZero L]
+    (h : Lattice → ℤ) (hh : OneLipschitz h) (h0 : h 0 = 0 ∨ h 0 = 2)
+    (he : ∀ x y, vertexMod L x = vertexMod L y → (8 : ℤ) ∣ h y - h x) :
+    ∃ a : E8Environment L × Bool, gaugeHeight a = h := by
+  obtain ⟨ω, hω⟩ := exists_periodicLift_eq_of_eight_dvd h hh he
+  have hnorm : normalizedHeight (periodicLift ω) = fun z => h z - h 0 := by
+    symm
+    apply normalizedHeight_unique (by simp)
+    intro x
+    rw [hω]
+    simpa only [add_sub_add_right_eq_sub, sub_sub_sub_cancel_right] using arrowOfHeight_rep h hh x
+  have h8 : HasEightPeriodGains L (normalizedHeight (periodicLift ω)) := by
+    apply (hasEightPeriodGains_iff_same_residue ω).mpr
+    intro x y hxy
+    simpa only [hnorm, sub_sub_sub_cancel_right] using he x y hxy
+  let g := decide (h 0 = 2)
+  have hg : twoGaugeOffset g = h 0 := by rcases h0 with h0 | h0 <;> simp [g, twoGaugeOffset, h0]
+  refine ⟨(⟨ω, h8⟩, g), ?_⟩
+  funext x
+  change normalizedHeight (periodicLift ω) x + twoGaugeOffset g = h x
+  rw [hnorm, hg, sub_add_cancel]
+
 /-- Every spin field with the source E8 height lift is represented by
-exactly the arrows and gauge used in this construction. -/
+the arrows and gauge used in this construction. -/
 theorem isE8SpinField_iff_exists_torusSpin {L : ℕ} [NeZero L] (hL : Even L)
     (σ : Vertex L → Bool) : IsE8SpinField L σ ↔ ∃ a : E8Environment L × Bool, torusSpin a = σ := by
   constructor
   · rintro ⟨h, hh, h0, he, hspin⟩
-    obtain ⟨ω, hω⟩ := exists_periodicLift_eq_of_eight_dvd h hh he
-    have hnorm : normalizedHeight (periodicLift ω) = fun z => h z - h 0 := by
-      symm
-      apply normalizedHeight_unique (by simp)
-      intro x
-      rw [hω]
-      simpa only [add_sub_add_right_eq_sub, sub_sub_sub_cancel_right] using arrowOfHeight_rep h hh x
-    have h8 : HasEightPeriodGains L (normalizedHeight (periodicLift ω)) := by
-      apply (hasEightPeriodGains_iff_same_residue ω).mpr
-      intro x y hxy
-      simpa only [hnorm, sub_sub_sub_cancel_right] using he x y hxy
-    let g := decide (h 0 = 2)
-    have hg : twoGaugeOffset g = h 0 := by rcases h0 with h0 | h0 <;> simp [g, twoGaugeOffset, h0]
-    let a : E8Environment L × Bool := (⟨ω, h8⟩, g)
-    have ha : gaugeHeight a = h := by
-      funext x
-      change normalizedHeight (periodicLift ω) x + twoGaugeOffset g = h x
-      rw [hnorm, hg, sub_add_cancel]
+    obtain ⟨a, ha⟩ := exists_gaugeHeight_eq_of_e8_lift h hh h0 he
     refine ⟨a, ?_⟩
     funext v
     have hread := hspin (vertexRep L v)

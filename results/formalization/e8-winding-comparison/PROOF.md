@@ -1,0 +1,49 @@
+# Decreasing-event comparison with both windings zero
+
+Let $L$ be even and positive, and let $c\geq1$. We write $\mu_8$ for the weighted E8 law on the square torus and $W$ for the event that both windings vanish. We write $\mu_0$ for the normalized restriction to $W$. The comparison uses the signed auxiliary open edges of DKKLM Definition 14.5, Proposition 15.4 and Lemma 18.5. [DKKLM, arXiv:2603.06268v1](https://arxiv.org/abs/2603.06268v1)
+
+## Interior exchange
+
+Let $D$ be a polar domain whose interior representatives lie strictly between the first and last rows and columns of the fundamental square. Write $D^\circ$ for the periodic lift of its interior and $\bar x$ for the representative of $x$ in the fundamental square. We call a unit square crossing if exactly one of its odd faces is interior. Let $Q$ be the event that the marked boundary representatives have a common height in $4\mathbb Z$ and that the even diagonal of each crossing square is open.
+
+For states $a,b\in Q$, write $h_a,h_b$ for the gauged heights and $\ell_a,\ell_b$ for their boundary levels. We insert the interior of $b$ into $a$ with height
+
+$$
+h_{a,b}(x)=h_a(x)+
+\mathbf 1_{\{x\in D^\circ\}}
+\bigl(h_b(\bar x)-h_a(\bar x)+\ell_a-\ell_b\bigr).
+$$
+
+For a nearest-neighbour step from the interior, both endpoints lie in the same translate of the fundamental square. The boundary height alignment makes the correction in parentheses zero at a marked endpoint. Hence the new increment for a step meeting the interior equals the corresponding increment of $h_b$. The other increments are those of $h_a$. The correction is periodic and vanishes at the origin. We obtain an actual E8 state by reconstructing the torus arrows and the gauge. Every integer period gain of $h_{a,b}$ agrees with that of $h_a$.
+
+We exchange the auxiliary edges of squares with both odd faces inside. Their weight factors are taken from the inserted state. If both odd faces are outside, the even faces are outside as well, since a boundary face adjacent to the interior must be even. Such a square keeps its original factor. In a crossing square, its even diagonal is open with equal endpoint heights. Its factor is one for either value of the odd agreement indicator. The two simultaneous exchanges preserve the product of the weights and preserve both windings of each exterior.
+
+## The conditional identity and comparison
+
+The simultaneous exchange is an involution of $Q\times Q$. Let $U$ depend on even spins in the interior and on the marked boundary and on the open status of interior and crossing squares. Its value after exchange is the value in the inserted state, since the height alignment is a translation by a multiple of four. Applying the exchange in the finite product sum, we obtain
+
+$$
+\mu_8(Q\cap U)\mu_8(Q\cap W)=\mu_8(Q)\mu_8(Q\cap U\cap W).
+$$
+
+For another such event $V$ with $\mu_0(Q\cap V)>0$, the identities for $U$, $V$ and $U\cap V$ give
+
+$$
+\mu_0(U\mid Q)=\mu_8(U\mid Q),
+\quad
+\mu_0(U\mid Q\cap V)=\mu_8(U\mid Q\cap V).
+$$
+
+The first equality only requires $\mu_0(Q)>0$. We read each E8 event on both-zero states by taking its preimage under `includeZeroWinding`.
+
+The even endpoints of crossing squares are marked boundary faces and their planar positions in those squares equal their torus representatives. We assume that crossing even diagonals connect every marked face to the distinguished boundary face. On the support of $\mu_8$, an open even diagonal equates its endpoint heights. Thus the reveal that fixes all marked spins positive and all crossing even diagonals open is exactly $Q$ on this support.
+
+For two decreasing signed events $U,V$ as above, their negative indicators are increasing in the signed order. Using the verified E8 covariance inequality and $\mu_0(Q\cap V)>0$, we obtain $\mu_8(U\mid Q)\leq\mu_8(U\mid Q\cap V)$. Using the conditional identities, we obtain the same comparison under $\mu_0$. [DKKLM, Lemmas 18.5 and 19.4](https://arxiv.org/html/2603.06268v1)
+
+Let $F$ be a family of candidate edge sets, $J$ a set of prescribed explored edges and $H$ a set of forced negative open edges. Define $U$ by requiring some member of $F$ to consist of negative open edges, define $V$ by allowing edges in $J$ in the same family, and let $B=\{H\subset\omega^-\}$. The squares indexing the edges in $F$ and $H$ must be interior or crossing. Their even endpoints are interior or marked. Thus the negative open status of these edges is determined by the specified interior observations. The events $U$ and $B$ are decreasing, and $U\subseteq V$. For $\mu_0(Q\cap B)>0$ we obtain
+
+$$
+\mu_0(U\mid Q)\leq\mu_0(V\mid Q\cap B).
+$$
+
+The main declarations are `stateWeight_mul_windowSpliceState`, `e8PMF_window_zeroWinding_markov`, `zeroWindingPMF_window_conditional_eq_e8`, `zeroWindingPMF_window_decreasing_comparison` and `zeroWindingPMF_window_negativeOpenFamily_comparison`.

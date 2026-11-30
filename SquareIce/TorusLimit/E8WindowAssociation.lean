@@ -1,0 +1,249 @@
+import SquareIce.TorusLimit.E8WindowMarkov
+import SquareIce.TorusLimit.E8WindowReveal
+import SquareIce.TorusLimit.DKKLMPolarMarkov
+import SquareIce.TorusLimit.ProjectedSignedAssociation
+
+/-!
+# The revealed E8 comparison with both windings zero
+
+For decreasing signed interior events, the FKG inequality on the
+revealed E8 law passes through the exact homogeneous-boundary identity.
+-/
+
+open scoped BigOperators ENNReal NNReal
+open SquareIce Environment.Torus MeasureTheory
+
+namespace SquareIce.TorusLimit.DKKLMAuxiliary
+
+open ProjectedSignedLaw Lemma18_5Transport
+
+variable {L : ℕ} [NeZero L]
+
+/-- Pull back a signed event to the actual E8 states. -/
+noncomputable def e8SignedEvent (A : Set (TorusSignedState L)) : Set (State L) :=
+  (projectedSignedStateInclusion ∘ toProjectedSignedState ∘ toSpinState) ⁻¹' A
+
+private theorem pmf_mass_filter {α : Type*} (p : PMF α) (S T : Set α)
+    (h : ∃ x ∈ T, x ∈ p.support) :
+    (p.filter T h).toOuterMeasure S = p.toOuterMeasure (S ∩ T) / p.toOuterMeasure T := by
+  classical
+  rw [PMF.toOuterMeasure_apply]
+  calc
+    _ = ∑' x, (S ∩ T).indicator p x * (∑' y, T.indicator p y)⁻¹ := by
+      apply tsum_congr
+      intro x
+      by_cases hs : x ∈ S <;> by_cases ht : x ∈ T <;> simp [hs, ht]
+    _ = _ := by rw [ENNReal.tsum_mul_right, ← PMF.toOuterMeasure_apply, ← PMF.toOuterMeasure_apply, div_eq_mul_inv]
+
+private theorem pmfExpectation_event {α : Type*} [Fintype α] (p : PMF α) (A : Set α) :
+    pmfExpectation p (A.indicator fun _ => (1 : ℝ)) = (p.toOuterMeasure A).toReal := by
+  classical
+  have hf (x : α) (_ : x ∈ Finset.univ) : A.indicator p x ≠ ∞ := by
+    by_cases hx : x ∈ A <;> simp [hx, p.apply_ne_top x]
+  rw [pmfExpectation, PMF.toOuterMeasure_apply_fintype, ENNReal.toReal_sum hf]
+  apply Finset.sum_congr rfl
+  intro x _
+  by_cases hx : x ∈ A <;> simp [hx]
+
+private theorem pmfExpectation_neg_event {α : Type*} [Fintype α] (p : PMF α) (A : Set α) :
+    pmfExpectation p (fun x => -A.indicator (fun _ => (1 : ℝ)) x) = -(p.toOuterMeasure A).toReal := by
+  rw [← pmfExpectation_event p A]
+  simp only [pmfExpectation, mul_neg, Finset.sum_neg_distrib]
+
+omit [NeZero L] in
+private theorem evenSignedMonotone_neg_indicator (A : Set (TorusSignedState L))
+    (hA : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ A → s ∈ A) :
+    EvenSignedMonotone (fun x => -A.indicator (fun _ => (1 : ℝ)) x) := by
+  classical
+  intro s t h
+  by_cases ht : t ∈ A
+  · simp [ht, hA h ht]
+  · by_cases hs : s ∈ A <;> simp [ht, hs]
+
+private theorem pmf_mass_ne_top {α : Type*} (p : PMF α) (S : Set α) : p.toOuterMeasure S ≠ ∞ := by
+  rw [PMF.toOuterMeasure_apply]
+  exact p.tsum_coe_indicator_ne_top S
+
+private theorem projected_decreasing_event_comparison [Nonempty (ZeroWindingEnvironment L)]
+    (hL : Even L) (c : ℝ≥0) (hc : 1 ≤ c) (R : EvenSpinReveal L)
+    (h : ∃ s ∈ R.event, s ∈ (spinPMF L c hc).support) {A B : Set (TorusSignedState L)}
+    (hA : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ A → s ∈ A)
+    (hB : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ B → s ∈ B) :
+    let p := ((spinPMF L c hc).filter R.event h).map toProjectedSignedState
+    let a := projectedSignedStateInclusion ⁻¹' A
+    let b := projectedSignedStateInclusion ⁻¹' B
+    p.toOuterMeasure a * p.toOuterMeasure b ≤ p.toOuterMeasure (a ∩ b) := by
+  classical
+  let p := ((spinPMF L c hc).filter R.event h).map toProjectedSignedState
+  let a := projectedSignedStateInclusion ⁻¹' A
+  let b := projectedSignedStateInclusion ⁻¹' B
+  let f (z : TorusSignedState L) : ℝ := -A.indicator (fun _ => 1) z
+  let g (z : TorusSignedState L) : ℝ := -B.indicator (fun _ => 1) z
+  have hfg := map_filter_reveal_pmfExpectation_mul_le_of_evenSignedMonotone L hL c hc R h f g
+    (evenSignedMonotone_neg_indicator A hA) (evenSignedMonotone_neg_indicator B hB)
+  change pmfExpectation p (fun z => -a.indicator (fun _ => 1) z) *
+      pmfExpectation p (fun z => -b.indicator (fun _ => 1) z) ≤
+    pmfExpectation p (fun z => (-a.indicator (fun _ => 1) z) * (-b.indicator (fun _ => 1) z)) at hfg
+  have hprod : (fun z => (-a.indicator (fun _ => (1 : ℝ)) z) * (-b.indicator (fun _ => (1 : ℝ)) z)) =
+      (a ∩ b).indicator (fun _ => 1) := by
+    funext z
+    by_cases ha : z ∈ a <;> by_cases hb : z ∈ b <;> simp [ha, hb]
+  rw [hprod, pmfExpectation_neg_event, pmfExpectation_neg_event, pmfExpectation_event, neg_mul_neg] at hfg
+  change p.toOuterMeasure a * p.toOuterMeasure b ≤ p.toOuterMeasure (a ∩ b)
+  apply (ENNReal.toReal_le_toReal (ENNReal.mul_ne_top (pmf_mass_ne_top _ _) (pmf_mass_ne_top _ _))
+    (pmf_mass_ne_top _ _)).mp
+  rwa [ENNReal.toReal_mul]
+
+private theorem e8PMF_reveal_projected_mass [Nonempty (ZeroWindingEnvironment L)]
+    (c : ℝ≥0) (hc : 1 ≤ c) (R : EvenSpinReveal L)
+    (h : ∃ s ∈ R.event, s ∈ (spinPMF L c hc).support) {P : Set (State L)}
+    (hP : ∀ a ∈ (e8PMF L c hc).support, (a ∈ P ↔ toSpinState a ∈ R.event)) (A : Set (TorusSignedState L)) :
+    (((spinPMF L c hc).filter R.event h).map toProjectedSignedState).toOuterMeasure
+      (projectedSignedStateInclusion ⁻¹' A) =
+    (e8PMF L c hc).toOuterMeasure (P ∩ e8SignedEvent A) / (e8PMF L c hc).toOuterMeasure P := by
+  let p := e8PMF L c hc
+  let T := toSpinState ⁻¹' R.event
+  have heq (S : Set (State L)) : p.toOuterMeasure (S ∩ T) = p.toOuterMeasure (P ∩ S) := by
+    apply p.toOuterMeasure_apply_eq_of_inter_support_eq
+    ext a
+    constructor
+    · rintro ⟨⟨hs, ht⟩, ha⟩
+      exact ⟨⟨(hP a ha).mpr ht, hs⟩, ha⟩
+    · rintro ⟨⟨hp, hs⟩, ha⟩
+      exact ⟨⟨hs, (hP a ha).mp hp⟩, ha⟩
+  have hd : p.toOuterMeasure T = p.toOuterMeasure P := by
+    simpa only [Set.univ_inter, Set.inter_univ] using heq Set.univ
+  rw [PMF.toOuterMeasure_map_apply, pmf_mass_filter _ _ _ h]
+  simp only [spinPMF, PMF.toOuterMeasure_map_apply, Set.preimage_inter]
+  change p.toOuterMeasure (e8SignedEvent A ∩ T) / p.toOuterMeasure T = _
+  rw [heq, hd]
+
+/-- The E8 association comparison with the literal both-zero-winding
+event retained in each conditioning event. -/
+theorem e8PMF_window_zeroWinding_decreasing_comparison [Nonempty (ZeroWindingEnvironment L)]
+    {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D) (hC : CrossingBoundaryConnected D)
+    (c : ℝ≥0) (hc : 1 ≤ c) {A B : Set (TorusSignedState L)}
+    (hA : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ A → s ∈ A)
+    (hB : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ B → s ∈ B)
+    (hU : IsE8WindowInteriorEvent D (e8SignedEvent A)) (hV : IsE8WindowInteriorEvent D (e8SignedEvent B)) :
+    let P : Set (State L) := {a | E8WindowBoundary D a}
+    let μ := (e8PMF L c hc).toOuterMeasure
+    let U := e8SignedEvent A
+    let V := e8SignedEvent B
+    let W := zeroWindingEvent L
+    0 < μ (P ∩ (V ∩ W)) →
+      μ (P ∩ (U ∩ W)) / μ (P ∩ W) ≤ μ (P ∩ ((U ∩ V) ∩ W)) / μ (P ∩ (V ∩ W)) := by
+  classical
+  let P : Set (State L) := {a | E8WindowBoundary D a}
+  let p := e8PMF L c hc
+  let μ := p.toOuterMeasure
+  let U := e8SignedEvent A
+  let V := e8SignedEvent B
+  let W := zeroWindingEvent L
+  let R := homogeneousWindowReveal D
+  change 0 < μ (P ∩ (V ∩ W)) →
+    μ (P ∩ (U ∩ W)) / μ (P ∩ W) ≤ μ (P ∩ ((U ∩ V) ∩ W)) / μ (P ∩ (V ∩ W))
+  intro hWV
+  have hPV : 0 < μ (P ∩ V) := hWV.trans_le (measure_mono (fun _ h => ⟨h.1, h.2.1⟩))
+  have hW : 0 < μ (P ∩ W) := hWV.trans_le (measure_mono (fun _ h => ⟨h.1, h.2.2⟩))
+  have hP : 0 < μ P := hPV.trans_le (measure_mono Set.inter_subset_left)
+  have hR : ∀ a ∈ p.support, a ∈ P ↔ toSpinState a ∈ R.event :=
+    fun _ ha => e8WindowBoundary_iff_homogeneousWindowReveal hD hC c hc ha
+  obtain ⟨a, ha, has⟩ : ∃ a ∈ P, a ∈ p.support := by
+    by_contra! h
+    exact hP.ne' ((PMF.toOuterMeasure_apply_eq_zero_iff p P).mpr
+      (Set.disjoint_left.mpr fun x hs hp => h x hp hs))
+  have h : ∃ s ∈ R.event, s ∈ (spinPMF L c hc).support :=
+    ⟨toSpinState a, (hR a has).mp ha, (PMF.mem_support_map_iff toSpinState p (toSpinState a)).mpr ⟨a, has, rfl⟩⟩
+  have hAssoc := projected_decreasing_event_comparison hL c hc R h hA hB
+  dsimp only at hAssoc
+  rw [← Set.preimage_inter, e8PMF_reveal_projected_mass c hc R h hR,
+    e8PMF_reveal_projected_mass c hc R h hR, e8PMF_reveal_projected_mass c hc R h hR] at hAssoc
+  change μ (P ∩ U) / μ P * (μ (P ∩ V) / μ P) ≤ μ (P ∩ (U ∩ V)) / μ P at hAssoc
+  rw [e8PMF_window_zeroWinding_conditional hL hD c hc hU hW,
+    e8PMF_window_zeroWinding_conditional_inter hL hD c hc hU hV hWV]
+  have hY0 : μ (P ∩ V) / μ P ≠ 0 := ENNReal.div_ne_zero.mpr ⟨hPV.ne', pmf_mass_ne_top _ _⟩
+  have hYt : μ (P ∩ V) / μ P ≠ ∞ := ENNReal.div_ne_top (pmf_mass_ne_top _ _) hP.ne'
+  have hcomp := (ENNReal.le_div_iff_mul_le (Or.inl hY0) (Or.inl hYt)).mpr hAssoc
+  rw [div_eq_mul_inv (μ (P ∩ (U ∩ V))) (μ P), div_eq_mul_inv (μ (P ∩ V)) (μ P),
+    ENNReal.mul_div_mul_right _ _ (ENNReal.inv_ne_zero.mpr (pmf_mass_ne_top _ _))
+      (ENNReal.inv_ne_top.mpr hP.ne')] at hcomp
+  exact hcomp
+
+/-- A preimage in the actual both-zero state law has its original E8
+probability conditional on the literal winding event. -/
+theorem zeroWindingPMF_apply_preimage [Nonempty (ZeroWindingEnvironment L)]
+    (c : ℝ≥0) (hc : 1 ≤ c) (S : Set (State L)) :
+    (zeroWindingPMF L c hc).toOuterMeasure (includeZeroWinding ⁻¹' S) =
+      (e8PMF L c hc).toOuterMeasure (S ∩ zeroWindingEvent L) /
+        (e8PMF L c hc).toOuterMeasure (zeroWindingEvent L) := by
+  have himage : includeZeroWinding '' (includeZeroWinding ⁻¹' S) = S ∩ zeroWindingEvent L := by
+    ext a
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨hx, x.1.1.2⟩
+    · rintro ⟨ha, hw⟩
+      let x : ZeroWindingState L := ((⟨a.1.1.1, hw⟩, a.1.2), a.2)
+      exact ⟨x, ha, rfl⟩
+  rw [← e8PMF_filter_zeroWindingEvent_image c hc, himage, pmf_mass_filter]
+  simp only [Set.inter_assoc, Set.inter_self]
+
+private theorem zeroWindingPMF_preimage_conditional [Nonempty (ZeroWindingEnvironment L)]
+    (c : ℝ≥0) (hc : 1 ≤ c) (S T : Set (State L)) :
+    let p := (zeroWindingPMF L c hc).toOuterMeasure
+    let μ := (e8PMF L c hc).toOuterMeasure
+    p (includeZeroWinding ⁻¹' S) / p (includeZeroWinding ⁻¹' T) =
+      μ (S ∩ zeroWindingEvent L) / μ (T ∩ zeroWindingEvent L) := by
+  let μ := (e8PMF L c hc).toOuterMeasure
+  let W := zeroWindingEvent L
+  have h0 : μ W ≠ 0 := by
+    intro h
+    obtain ⟨a, ha, hsa⟩ := zeroWindingEvent_meets_support L c hc
+    exact Set.disjoint_left.mp ((PMF.toOuterMeasure_apply_eq_zero_iff _ _).mp h) hsa ha
+  have ht : μ W ≠ ∞ := pmf_mass_ne_top _ _
+  dsimp only
+  rw [zeroWindingPMF_apply_preimage, zeroWindingPMF_apply_preimage]
+  change (μ (S ∩ W) / μ W) / (μ (T ∩ W) / μ W) = μ (S ∩ W) / μ (T ∩ W)
+  rw [div_eq_mul_inv (μ (S ∩ W)) (μ W), div_eq_mul_inv (μ (T ∩ W)) (μ W)]
+  exact ENNReal.mul_div_mul_right _ _ (ENNReal.inv_ne_zero.mpr ht) (ENNReal.inv_ne_top.mpr h0)
+
+/-- The homogeneous interior probability in the two actual normalized
+laws agrees when the boundary has positive mass with both windings zero. -/
+theorem zeroWindingPMF_window_conditional_eq_e8 [Nonempty (ZeroWindingEnvironment L)]
+    {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
+    (c : ℝ≥0) (hc : 1 ≤ c) {U : Set (State L)} (hU : IsE8WindowInteriorEvent D U) :
+    let p := (zeroWindingPMF L c hc).toOuterMeasure
+    let μ := (e8PMF L c hc).toOuterMeasure
+    let P : Set (State L) := {a | E8WindowBoundary D a}
+    0 < p (includeZeroWinding ⁻¹' P) →
+      p (includeZeroWinding ⁻¹' (P ∩ U)) / p (includeZeroWinding ⁻¹' P) = μ (P ∩ U) / μ P := by
+  dsimp only
+  intro hP
+  rw [zeroWindingPMF_apply_preimage] at hP
+  have hW := pos_iff_ne_zero.mpr (ENNReal.div_ne_zero.mp hP.ne').1
+  rw [zeroWindingPMF_preimage_conditional, Set.inter_assoc]
+  exact e8PMF_window_zeroWinding_conditional hL hD c hc hU hW
+
+/-- The decreasing-event comparison under the actual both-zero law. -/
+theorem zeroWindingPMF_window_decreasing_comparison [Nonempty (ZeroWindingEnvironment L)]
+    {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
+    (hC : CrossingBoundaryConnected D) (c : ℝ≥0) (hc : 1 ≤ c)
+    {A B : Set (TorusSignedState L)}
+    (hA : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ A → s ∈ A)
+    (hB : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ B → s ∈ B)
+    (hU : IsE8WindowInteriorEvent D (e8SignedEvent A)) (hV : IsE8WindowInteriorEvent D (e8SignedEvent B)) :
+    let p := (zeroWindingPMF L c hc).toOuterMeasure
+    let P : Set (ZeroWindingState L) := includeZeroWinding ⁻¹' {a | E8WindowBoundary D a}
+    let U := includeZeroWinding ⁻¹' e8SignedEvent A
+    let V := includeZeroWinding ⁻¹' e8SignedEvent B
+    0 < p (P ∩ V) → p (P ∩ U) / p P ≤ p (P ∩ (U ∩ V)) / p (P ∩ V) := by
+  dsimp only
+  simp only [← Set.preimage_inter, zeroWindingPMF_preimage_conditional]
+  intro hpos
+  rw [zeroWindingPMF_apply_preimage] at hpos
+  have hp := (ENNReal.div_ne_zero.mp hpos.ne').1
+  have h := e8PMF_window_zeroWinding_decreasing_comparison hL hD hC c hc hA hB hU hV
+  simp only [Set.inter_assoc] at hp h ⊢
+  exact h (pos_iff_ne_zero.mpr hp)
+
+end SquareIce.TorusLimit.DKKLMAuxiliary
