@@ -32,7 +32,11 @@ open SquareIce.ComponentBandBridge.CumulativeFixedPhaseCeliso
 open SquareIce.ComponentBandBridge.CumulativeFairResidual
 open SquareIce.CelisoReflection.AEObservableResponse
 open CellGrid FiniteCell FiniteCell.Grid FiniteCell.Response
-open FiniteCell.Perturbation FiniteCell.ConstantStreamResponse
+open FiniteCell.Perturbation FiniteCell.ConstantStreamResponse FiniteCell.CellIsotropy
+open SquareIce.ComponentBandBridge.RawCumulativeMeanCellCorrection
+open SquareIce.ComponentBandBridge.RawCumulativePhysicalComparison
+open SquareIce.ComponentBandBridge.ActualNormalizedSourceEnergy
+open SquareIce.ComponentBandBridge.ActualNormalizedArbitraryBandMoments
 
 noncomputable section
 
