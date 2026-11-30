@@ -1,4 +1,4 @@
-import SquareIce.Analysis.O2ProjectionErrors
+import SquareIce.Analysis.O2RegularizedCutoff
 import SquareIce.Analysis.O2LowFrequency
 import SquareIce.Analysis.O2RealProjection
 import Lean
@@ -52,3 +52,5 @@ audit_o2_module_axioms SquareIce.Analysis.O2QuantitativeMass
 audit_o2_module_axioms SquareIce.Analysis.O2RealProjection
 
 audit_o2_module_axioms SquareIce.Analysis.O2ProjectionErrors
+
+audit_o2_module_axioms SquareIce.Analysis.O2RegularizedCutoff
