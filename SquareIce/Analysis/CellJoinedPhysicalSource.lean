@@ -291,6 +291,159 @@ theorem joinedPhysicalSource_abs_le (U : Rect) (g : Face U → ℝ)
         (abs_add_le (constantField U q z.2) (-(streamOperator U g (constantField U p) z.2)))
     _ ≤ _ := add_le_add hq' hK
 
+
+/-- The all-test equation for a field also determines the source for its
+negative. The generator and the two-copy masses remain unchanged. -/
+theorem joinedSource_negative_power (U : Rect) (g : Face U → ℝ)
+    (f : JoinedVertex U → ℝ) (B : Bool × Edge U → ℝ)
+    (h : ∀ v : JoinedVertex U → ℝ,
+      -(∑ x, joinedWeight U x * v x *
+        generatorIncrement (joinedStreamGenerator U g) f x) =
+      ∑ z : Bool × Edge U, edgeWeight U z.2 *
+        (v (copyVertex U z.1 (rightEndpoint U z.2)) -
+          v (copyVertex U z.1 (leftEndpoint U z.2))) * B z)
+    (n : ℕ) (b : ℝ) :
+    -(∑ x, joinedWeight U x * phiDeriv n b (-f x) *
+      generatorIncrement (joinedStreamGenerator U g) (fun x => -f x) x) =
+      bondDerivativeSource U n b (fun x => -f x) (fun z => -B z) := by
+  have hinc (x : JoinedVertex U) :
+      generatorIncrement (joinedStreamGenerator U g) (fun y => -f y) x =
+        -generatorIncrement (joinedStreamGenerator U g) f x := by
+    unfold generatorIncrement
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro y _
+    ring
+  have he := h (fun x => phiDeriv n b (-f x))
+  unfold bondDerivativeSource
+  simp only [hinc, mul_neg, Finset.sum_neg_distrib, neg_neg]
+  linarith only [he]
+
+private lemma joinedShiftPowerMoment_two_le_abs (U : Rect) (b : ℝ)
+    (hb : 0 < b) (f : JoinedVertex U → ℝ) :
+    joinedShiftPowerMoment U 2 b f ≤
+      2 * (∑ x, joinedWeight U x * f x ^ 2) + 4 * area U * b ^ 2 := by
+  have hpoint (x : JoinedVertex U) :
+      shift b (f x) ^ 2 ≤ 2 * f x ^ 2 + 2 * b ^ 2 := by
+    have hmax : max (f x) 0 ≤ |f x| :=
+      max_le (le_abs_self _) (abs_nonneg _)
+    have hle : shift b (f x) ≤ |f x| + b := by
+      unfold shift
+      linarith
+    have hs := (sq_le_sq₀ (shift_nonneg hb _) (by positivity)).mpr hle
+    nlinarith only [hs, sq_nonneg (|f x| - b), sq_abs (f x)]
+  unfold joinedShiftPowerMoment
+  calc
+    _ ≤ ∑ x, joinedWeight U x * (2 * f x ^ 2 + 2 * b ^ 2) :=
+      Finset.sum_le_sum (fun x _ =>
+        mul_le_mul_of_nonneg_left (hpoint x) (joinedWeight_pos U x).le)
+    _ = 2 * (∑ x, joinedWeight U x * f x ^ 2) +
+        4 * area U * b ^ 2 := by
+      simp_rw [mul_add, show ∀ a c : ℝ, a * (2 * c) = 2 * (a * c) by
+        intro a c; ring]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+      have he : (∑ x : JoinedVertex U, 2 * (joinedWeight U x * b ^ 2)) =
+          4 * area U * b ^ 2 := by
+        rw [← Finset.mul_sum, ← Finset.sum_mul, total_joinedWeight]
+        ring
+      rw [he]
+
+/-- Two-sided maximum estimate on the actual joined stream graph, conditional
+only on the geometric rate bound and the stated all-test source equation.
+The same generator and field are used at every exponent and for both signs. -/
+theorem joinedMoser_abs_sq_le_of_stream_source
+    (U : Rect) (hU : U.m = U.n) (g : Face U → ℝ)
+    (hrate : ∀ x y, x ≠ y →
+      |joinedStreamRate U g x y| ≤ joinedConductance U x y)
+    {b β : ℝ} (hb : 0 < b) (hβ : 0 ≤ β)
+    (hshift : (U.m : ℝ) * β ≤ b)
+    (f : JoinedVertex U → ℝ) (B : Bool × Edge U → ℝ)
+    (hB : ∀ z, |B z| ≤ β)
+    (h : ∀ v : JoinedVertex U → ℝ,
+      -(∑ x, joinedWeight U x * v x *
+        generatorIncrement (joinedStreamGenerator U g) f x) =
+      ∑ z : Bool × Edge U, edgeWeight U z.2 *
+        (v (copyVertex U z.1 (rightEndpoint U z.2)) -
+          v (copyVertex U z.1 (leftEndpoint U z.2))) * B z)
+    (x : JoinedVertex U) :
+    f x ^ 2 ≤ (2 : ℝ) ^ 17 *
+      ((2 * area U)⁻¹ * (∑ z, joinedWeight U z * f z ^ 2) + b ^ 2) := by
+  have hplus := joinedMoser_shift_sq_le_of_generator U hU hb hβ hshift
+    (joinedStreamGenerator U g)
+    (joinedStreamGenerator_offDiag_nonneg_of_bound U g hrate)
+    (joinedStreamGenerator_row U g) (joinedStreamGenerator_col U g)
+    f B hB (fun n =>
+      weightedHalfPowerSum_joinedStream_eq_two_bondHalfPowerSum U g (n + 1) b f)
+    (fun n => h (fun z => phiDeriv (n + 1) b (f z))) x
+  have hnegB (z : Bool × Edge U) : |(-B z)| ≤ β := by
+    simpa only [abs_neg] using hB z
+  have hminus := joinedMoser_shift_sq_le_of_generator U hU hb hβ hshift
+    (joinedStreamGenerator U g)
+    (joinedStreamGenerator_offDiag_nonneg_of_bound U g hrate)
+    (joinedStreamGenerator_row U g) (joinedStreamGenerator_col U g)
+    (fun z => -f z) (fun z => -B z) hnegB (fun n =>
+      weightedHalfPowerSum_joinedStream_eq_two_bondHalfPowerSum U g
+        (n + 1) b (fun z => -f z))
+    (fun n => joinedSource_negative_power U g f B h (n + 1) b) x
+  have hnormalize (F : JoinedVertex U → ℝ) :
+      (2 : ℝ) ^ 16 * ((2 * area U)⁻¹ * joinedShiftPowerMoment U 2 b F) ≤
+        (2 : ℝ) ^ 17 *
+          ((2 * area U)⁻¹ * (∑ z, joinedWeight U z * F z ^ 2) + b ^ 2) := by
+    have hm := joinedShiftPowerMoment_two_le_abs U b hb F
+    have hi : 0 ≤ (2 * area U)⁻¹ := by
+      exact inv_nonneg.mpr (mul_nonneg (by norm_num) (area_pos U).le)
+    have hp := mul_le_mul_of_nonneg_left hm
+      (show 0 ≤ (2 : ℝ) ^ 16 * (2 * area U)⁻¹ by positivity)
+    calc
+      _ ≤ (2 : ℝ) ^ 16 * (2 * area U)⁻¹ *
+          (2 * (∑ z, joinedWeight U z * F z ^ 2) + 4 * area U * b ^ 2) := by
+        simpa only [mul_assoc] using hp
+      _ = _ := by
+        field_simp [area_ne_zero U] <;> ring
+  by_cases hx : 0 ≤ f x
+  · have hle : f x ≤ shift b (f x) := by
+      unfold shift
+      rw [max_eq_left hx]
+      linarith
+    exact ((sq_le_sq₀ hx (shift_nonneg hb _)).mpr hle).trans
+      (hplus.trans (hnormalize f))
+  · have hnx : 0 ≤ -f x := by linarith
+    have hle : -f x ≤ shift b (-f x) := by
+      unfold shift
+      rw [max_eq_left hnx]
+      linarith
+    have he := ((sq_le_sq₀ hnx (shift_nonneg hb _)).mpr hle).trans
+      (hminus.trans (hnormalize (fun z => -f z)))
+    simpa only [neg_sq] using he
+
+/-- The physical centred residual and Dirichlet potential satisfy the
+two-sided joined maximum estimate once the masked rate bound is proved.
+The shift may be any positive number above the stated source bound times
+the side length. -/
+theorem exists_centered_joinedPhysicalMaximum_of_rate_bound
+    (U : Rect) (hU : U.m = U.n) (g : Face U → ℝ) (P : Datum2)
+    (hrate : ∀ x y, x ≠ y →
+      |joinedStreamRate U g x y| ≤ joinedConductance U x y)
+    {H M N b : ℝ} (hH : 0 ≤ H) (hM : 0 ≤ M) (hN : 0 ≤ N)
+    (hg : ∀ z, |g z| ≤ H)
+    (hp : ∀ j, |(WithLp.fst P).ofLp j| ≤ M)
+    (hq : ∀ j, |(WithLp.snd P).ofLp j| ≤ N)
+    (hb : 0 < b) (hshift : (U.m : ℝ) * (N + 2 * H * M) ≤ b) :
+    ∃ ψ : Vertex U → ℝ, vertexMean U ψ = 0 ∧
+      gradient U ψ = FiniteCell.residual 1 (streamOperator U g)
+        (localPrimalMinimizer U 1 one_pos g P) ∧
+      ∀ x : JoinedVertex U,
+        joinedPhysicalPotential U g P ψ x ^ 2 ≤ (2 : ℝ) ^ 17 *
+          ((2 * area U)⁻¹ *
+            (∑ z, joinedWeight U z * joinedPhysicalPotential U g P ψ z ^ 2) + b ^ 2) := by
+  obtain ⟨ψ, hm, hgψ, ht⟩ := exists_centered_joinedPhysicalSource U g P
+  refine ⟨ψ, hm, hgψ, ?_⟩
+  intro x
+  exact joinedMoser_abs_sq_le_of_stream_source U hU g hrate hb
+    (by positivity : 0 ≤ N + 2 * H * M) hshift
+    (joinedPhysicalPotential U g P ψ) (joinedPhysicalSource U g P)
+    (joinedPhysicalSource_abs_le U g P hH hM hg hp hq) ht x
+
 end
 
 end SquareIce.CellGrid.Rect
