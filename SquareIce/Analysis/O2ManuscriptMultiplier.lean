@@ -134,9 +134,7 @@ inequality that would be vacuous if the extended norm were infinite. -/
 theorem memLp_of_ae_eq {E : Type*} [NormedAddCommGroup E]
     (D : StationaryModel) (p : ℝ≥0∞) {f g : Ω → E}
     (h : f =ᵐ[law D] g) (hg : MemLp g p (law D)) : MemLp f p (law D) := by
-  refine ⟨hg.aestronglyMeasurable.congr h.symm, ?_⟩
-  rw [eLpNorm_congr_ae h]
-  exact hg.2
+  exact (memLp_congr_ae h).2 hg
 
 /-- Actual scalar L2-defined correctors belong to Lp on the intersection. -/
 theorem memLp_streamCorrectorOne_onL2 (D : StationaryModel)
@@ -172,6 +170,47 @@ theorem memLp_faceLengthTwo_onL2 (D : StationaryModel)
     (streamFaceTwo_ae_eq_of_input_ae_eq D 2 p hμ _ _
       (hf2.coeFn_toLp.trans hfp.coeFn_toLp.symm)))
   exact memLp_faceLength D p _
+
+/-- Each translated Euclidean gradient length of the L2-defined first
+corrector belongs to the requested Lp space. -/
+theorem memLp_faceDifferenceOne_onL2 (D : StationaryModel)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ) (a : Lattice)
+    (f : Ω → ℂ) (hf2 : MemLp f 2 (law D)) (hfp : MemLp f p (law D)) :
+    MemLp (faceLength D 2 (phaseFaceDifferenceLp D 2 a
+      (phaseFaceMapLp D 2 (streamCorrectorOne D 2 μ (hf2.toLp f))))) p (law D) := by
+  apply memLp_of_ae_eq D p (faceDifferenceLength_ae_eq_of_rows D 2 p a _ _
+    (streamFaceOne_ae_eq_of_input_ae_eq D 2 p hμ _ _
+      (hf2.coeFn_toLp.trans hfp.coeFn_toLp.symm)))
+  exact memLp_faceLength D p _
+
+/-- The same integrability result for the second corrector. -/
+theorem memLp_faceDifferenceTwo_onL2 (D : StationaryModel)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ) (a : Lattice)
+    (f : Ω → ℂ) (hf2 : MemLp f 2 (law D)) (hfp : MemLp f p (law D)) :
+    MemLp (faceLength D 2 (phaseFaceDifferenceLp D 2 a
+      (phaseFaceMapLp D 2 (streamCorrectorTwo D 2 μ (hf2.toLp f))))) p (law D) := by
+  apply memLp_of_ae_eq D p (faceDifferenceLength_ae_eq_of_rows D 2 p a _ _
+    (streamFaceTwo_ae_eq_of_input_ae_eq D 2 p hμ _ _
+      (hf2.coeFn_toLp.trans hfp.coeFn_toLp.symm)))
+  exact memLp_faceLength D p _
+
+/-- The input differences in the right side of eq:mul3 also have finite norms. -/
+theorem memLp_inputDifference (D : StationaryModel)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] (a : Lattice)
+    (f : Ω → ℂ) (hfp : MemLp f p (law D)) :
+    MemLp (fun x => f (augTranslate a x) - f x) p (law D) := by
+  have ht : (fun x => hfp.toLp f (augTranslate a x)) =ᵐ[law D]
+      (fun x => f (augTranslate a x)) := by
+    simpa only [Function.comp_def] using
+      (measurePreserving_augTranslate D a).quasiMeasurePreserving.ae_eq_comp
+        hfp.coeFn_toLp
+  have he : ((translateLp D p a (hfp.toLp f) - hfp.toLp f :
+      Lp ℂ p (law D)) : Ω → ℂ) =ᵐ[law D]
+      (fun x => f (augTranslate a x) - f x) := by
+    filter_upwards [translateDifference_ae D p a (hfp.toLp f),
+      hfp.coeFn_toLp, ht] with x hx hf htx
+    rw [hx, hf, htx]
+  exact (memLp_congr_ae he).1 (Lp.memLp _)
 
 /-- The first `eq:mul1`, measured at exponent p on the L2-defined corrector. -/
 theorem eqMul1One_onL2 (D : StationaryModel) (p : ℝ≥0)
