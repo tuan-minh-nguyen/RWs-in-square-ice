@@ -32,3 +32,18 @@ set_option pp.explicit true
 
 #check @SquareIce.CellGrid.Rect.exists_centered_joinedPhysicalMaximum_of_rate_bound
 #print axioms SquareIce.CellGrid.Rect.exists_centered_joinedPhysicalMaximum_of_rate_bound
+
+#check @SquareIce.CellGrid.Rect.joinedPhysicalPotential_normalized_sq
+#print axioms SquareIce.CellGrid.Rect.joinedPhysicalPotential_normalized_sq
+
+#check @SquareIce.CellGrid.Rect.exists_centered_cellMaximum_sq_of_adjacent_faces
+#print axioms SquareIce.CellGrid.Rect.exists_centered_cellMaximum_sq_of_adjacent_faces
+
+#check @SquareIce.CellGrid.Rect.exists_centered_cellMaximum_of_adjacent_faces
+#print axioms SquareIce.CellGrid.Rect.exists_centered_cellMaximum_of_adjacent_faces
+
+#check @SquareIce.CellGrid.Rect.cellFaceData_adjacent_bound
+#print axioms SquareIce.CellGrid.Rect.cellFaceData_adjacent_bound
+
+#check @SquareIce.CellGrid.Rect.fieldCellFaceData_adjacent_bound
+#print axioms SquareIce.CellGrid.Rect.fieldCellFaceData_adjacent_bound
