@@ -1,0 +1,98 @@
+name: Lean and manuscript checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lean:
+    name: Lean build and axiom audits
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up pinned Lean and Mathlib
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+
+      - name: Cache local Lean compilation
+        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: .lake/build/lib/lean
+          key: square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py') }}-${{ github.sha }}
+          restore-keys: |
+            square-ice-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/build_square_ice.py') }}-
+
+      - name: Compile the local Lean sources
+        run: |
+          lake env lean --version
+          lake env python3 scripts/build_square_ice.py --incremental
+
+      - name: Check the new E8 modules and audits with warnings fatal
+        run: |
+          for file in \
+            SquareIce/TorusLimit/E8GeometricCircuitComparison.lean \
+            SquareIce/TorusLimit/E8PlanarHeightFibre.lean \
+            tests/square_ice/E8GeometricCircuitComparisonAudit.lean \
+            tests/square_ice/E8PlanarHeightFibreAudit.lean
+          do
+            lake env lean -DwarningAsError=true "$file"
+          done
+
+      - name: Run the full registered audit suite
+        run: |
+          lake env python3 scripts/verify_square_ice_additions_batched.py \
+            --jobs 1 --batch-size 16 \
+            --logs "$RUNNER_TEMP/square-ice-audits" \
+            --work-dir "$RUNNER_TEMP/square-ice-audit-bundles"
+
+  manuscript:
+    name: Manuscript hashes and LaTeX
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Verify the tracked manuscript hashes
+        run: |
+          manifest="$(find results/formalization -maxdepth 1 -type f -name 'PAPER_SOURCE_MAIN*.sha256' | sort -V | tail -n 1)"
+          test -n "$manifest"
+          sha256sum --check --strict "$manifest"
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk texlive-fonts-recommended texlive-latex-extra texlive-pictures texlive-publishers
+
+      - name: Compile the exact tracked LaTeX source
+        working-directory: paper
+        run: |
+          build_dir="$RUNNER_TEMP/square-ice-paper"
+          mkdir -p "$build_dir"
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+            -outdir="$build_dir" main.tex
+          test -s "$build_dir/main.pdf"
+          if grep -E 'LaTeX Warning: There were (undefined (references|citations)|multiply-defined labels)' "$build_dir/main.log"; then
+            exit 1
+          fi
