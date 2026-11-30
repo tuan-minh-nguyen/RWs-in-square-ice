@@ -376,7 +376,7 @@ theorem cellProductDensity_indicator (U : Rect) (A B : EdgeField U)
     intro e _
     ring
   rw [hsum]
-  field_simp [(vertexWeight_pos U x).ne'] <;> ring
+  field_simp [(vertexWeight_pos U x).ne', area_ne_zero U] <;> ring
 
 theorem cellGradientAdjoint_indicator (U : Rect) (V : EdgeField U)
     (x : Vertex U) :
@@ -384,7 +384,7 @@ theorem cellGradientAdjoint_indicator (U : Rect) (V : EdgeField U)
       ((area U)⁻¹ * vertexWeight U x) * cellGradientAdjoint U V x := by
   rw [inner_eq_edgeInner]
   unfold edgeInner cellGradientAdjoint
-  field_simp [(vertexWeight_pos U x).ne'] <;> ring
+  field_simp [(vertexWeight_pos U x).ne', area_ne_zero U] <;> ring
 
 /-- The pointwise first local density equation, by a genuine single-vertex
 test. No boundary condition on the test is imposed. -/
@@ -405,7 +405,7 @@ theorem cellEnergyCurrent_pointwise (U : Rect) (g : Face U → ℝ)
   simp only [cellProductDensity_indicator, cellGradientAdjoint_indicator] at he
   have hc : (area U)⁻¹ * vertexWeight U x ≠ 0 :=
     mul_ne_zero (inv_ne_zero (area_ne_zero U)) (vertexWeight_pos U x).ne'
-  apply (mul_right_inj' hc).mp
+  apply mul_left_cancel₀ hc
   linarith only [he]
 
 /-- The unscaled second local density equation. Multiplication by the
@@ -428,8 +428,41 @@ theorem cellResidualCurrent_pointwise (U : Rect) (g : Face U → ℝ)
   simp only [cellProductDensity_indicator, cellGradientAdjoint_indicator] at he
   have hc : (area U)⁻¹ * vertexWeight U x ≠ 0 :=
     mul_ne_zero (inv_ne_zero (area_ne_zero U)) (vertexWeight_pos U x).ne'
-  apply (mul_right_inj' hc).mp
+  apply mul_left_cancel₀ hc
   linarith only [he]
+
+
+/-- Both pointwise local density identities for one and the same centred
+residual potential of the actual coefficient-one cell minimizer. -/
+theorem exists_centered_localCurrent_pointwise (U : Rect) (g : Face U → ℝ)
+    (P : Datum2) :
+    let p := datumConstant U (WithLp.fst P)
+    let q := datumConstant U (WithLp.snd P)
+    let F := WithLp.fst (localPrimalMinimizer U 1 one_pos g P)
+    let J := localFlux U 1 one_pos g P
+    let R := FiniteCell.residual 1 (streamOperator U g)
+      (localPrimalMinimizer U 1 one_pos g P)
+    let u := (localPotential U 1 one_pos g P).1
+    ∃ ψ : Vertex U → ℝ, vertexMean U ψ = 0 ∧ gradient U ψ = R ∧
+      ∀ x : Vertex U,
+        (cellProductDensity U F F x + cellProductDensity U R R x =
+          cellProductDensity U p F x +
+          cellProductDensity U (q - streamOperator U g p) R x +
+          cellGradientAdjoint U (cellEnergyCurrent U g p q F J R u ψ) x) ∧
+        (cellProductDensity U (F - R) (F - R) x =
+          cellProductDensity U p F x +
+          cellProductDensity U (q - streamOperator U g p) R x -
+          2 * cellProductDensity U p J x +
+          cellGradientAdjoint U (cellResidualCurrent U g p q F J R u ψ) x) := by
+  dsimp only
+  obtain ⟨ψ, hm, hg, h⟩ := exists_centered_localCurrent_weak U g P
+  refine ⟨ψ, hm, hg, ?_⟩
+  intro x
+  constructor
+  · exact cellEnergyCurrent_pointwise U g _ _ _ _ _ _ ψ
+      (fun η => (h η).1) x
+  · exact cellResidualCurrent_pointwise U g _ _ _ _ _ _ ψ
+      (fun η => (h η).2) x
 
 end
 
