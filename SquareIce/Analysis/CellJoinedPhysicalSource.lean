@@ -339,14 +339,14 @@ private lemma joinedShiftPowerMoment_two_le_abs (U : Rect) (b : ℝ)
         mul_le_mul_of_nonneg_left (hpoint x) (joinedWeight_pos U x).le)
     _ = 2 * (∑ x, joinedWeight U x * f x ^ 2) +
         4 * area U * b ^ 2 := by
-      simp_rw [mul_add, show ∀ a c : ℝ, a * (2 * c) = 2 * (a * c) by
-        intro a c; ring]
-      rw [Finset.sum_add_distrib, ← Finset.mul_sum]
-      have he : (∑ x : JoinedVertex U, 2 * (joinedWeight U x * b ^ 2)) =
-          4 * area U * b ^ 2 := by
-        rw [← Finset.mul_sum, ← Finset.sum_mul, total_joinedWeight]
+      have he (x : JoinedVertex U) :
+          joinedWeight U x * (2 * f x ^ 2 + 2 * b ^ 2) =
+            2 * (joinedWeight U x * f x ^ 2) + (2 * b ^ 2) * joinedWeight U x := by
         ring
-      rw [he]
+      simp_rw [he]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+        total_joinedWeight]
+      ring
 
 /-- Two-sided maximum estimate on the actual joined stream graph, conditional
 only on the geometric rate bound and the stated all-test source equation.
@@ -642,20 +642,16 @@ theorem cellFaceData_adjacent_bound (U : Rect) (θ : GridOffset U)
     have hh : (w.2.val : ℤ) = (z.2.val : ℤ) + 1 := by exact_mod_cast h₂.symm
     apply Prod.ext
     · change o.1 + (w.1.val : ℤ) = o.1 + (z.1.val : ℤ) + 0
-      rw [h₁]
-      ring
+      rw [h₁] <;> ring
     · change o.2 + (w.2.val : ℤ) = o.2 + (z.2.val : ℤ) + 1
-      rw [hh]
-      ring
+      rw [hh] <;> ring
   · refine Or.inl ?_
     have hh : (w.1.val : ℤ) = (z.1.val : ℤ) + 1 := by exact_mod_cast h₁.symm
     apply Prod.ext
     · change o.1 + (w.1.val : ℤ) = o.1 + (z.1.val : ℤ) + 1
-      rw [hh]
-      ring
+      rw [hh] <;> ring
     · change o.2 + (w.2.val : ℤ) = o.2 + (z.2.val : ℤ) + 0
-      rw [h₂]
-      ring
+      rw [h₂] <;> ring
 
 /-- The same restriction applies to the finite-range field in the stationary
 cell construction, at its actual environment and grid offset. -/
