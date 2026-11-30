@@ -636,7 +636,7 @@ theorem abs_cellSkewCurrent_pairing_le_scaled (U : Rect) (g : Face U → ℝ)
           (t * cellFaceEdgeSq U A z + t⁻¹ * cellFaceEdgeSq U B z)) =
           H * M * (t * (∑ z : Face U, cellFaceEdgeSq U A z) +
             t⁻¹ * ∑ z : Face U, cellFaceEdgeSq U B z) := by
-        simp only [Finset.mul_sum, Finset.sum_add_distrib]
+        simp only [mul_add, Finset.mul_sum, Finset.sum_add_distrib]
       rw [hs, sum_cellFaceEdgeSq, sum_cellFaceEdgeSq,
         norm_sq_eq_unnormalizedEnergy, norm_sq_eq_unnormalizedEnergy]
       ring
@@ -671,6 +671,96 @@ theorem cellSkewCurrent_norm_le (U : Rect) (g : Face U → ℝ)
   change ‖W‖ ≤ _
   apply le_of_mul_le_mul_left _ hw
   nlinarith only [h]
+
+
+/-- The edge average inherits the uniform bound on the vertex potential. -/
+theorem abs_cellEdgeAverage_le (U : Rect) (v : Vertex U → ℝ) {M : ℝ}
+    (hv : ∀ x, |v x| ≤ M) (e : Edge U) :
+    |cellEdgeAverage U v e| ≤ M := by
+  unfold cellEdgeAverage
+  rw [abs_div, show |(2 : ℝ)| = 2 by norm_num]
+  apply (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).mpr
+  have h := (abs_add_le (v (leftEndpoint U e)) (v (rightEndpoint U e))).trans
+    (add_le_add (hv _) (hv _))
+  linarith only [h]
+
+/-- Multiplication by the edge average is bounded in the original weighted
+edge norm, with no cell-size factor. -/
+theorem cellAverageMul_norm_le (U : Rect) (v : Vertex U → ℝ)
+    (A : EdgeField U) {M : ℝ} (hM : 0 ≤ M) (hv : ∀ x, |v x| ≤ M) :
+    ‖cellAverageMul U v A‖ ≤ M * ‖A‖ := by
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg hM (norm_nonneg _))).mp
+  rw [mul_pow, norm_sq_eq_sum U (cellAverageMul U v A), norm_sq_eq_sum U A]
+  have hpoint (e : Edge U) :
+      edgeWeight U e * cellAverageMul U v A e * cellAverageMul U v A e ≤
+        M ^ 2 * (edgeWeight U e * A e * A e) := by
+    have hsq : cellEdgeAverage U v e ^ 2 ≤ M ^ 2 := by
+      rw [← sq_abs (cellEdgeAverage U v e)]
+      exact (sq_le_sq₀ (abs_nonneg _) hM).mpr (abs_cellEdgeAverage_le U v hv e)
+    have hp := mul_le_mul_of_nonneg_right hsq
+      (mul_nonneg (edgeWeight_pos U e).le (sq_nonneg (A e)))
+    unfold cellAverageMul
+    nlinarith only [hp]
+  have hs := Finset.sum_le_sum (fun e (_ : e ∈ (Finset.univ : Finset (Edge U))) => hpoint e)
+  rw [← Finset.mul_sum] at hs
+  calc
+    _ ≤ (area U)⁻¹ * (M ^ 2 * ∑ e : Edge U, edgeWeight U e * A e * A e) :=
+      mul_le_mul_of_nonneg_left hs (inv_nonneg.mpr (area_pos U).le)
+    _ = _ := by ring
+
+/-- The gradient of a bounded potential has the required pointwise bound. -/
+theorem abs_gradient_le_two_of_bound (U : Rect) (v : Vertex U → ℝ) {M : ℝ}
+    (hv : ∀ x, |v x| ≤ M) (e : Edge U) :
+    |gradient U v e| ≤ 2 * M := by
+  rw [gradient_eq_endpoints]
+  have h := (abs_sub (v (rightEndpoint U e)) (v (leftEndpoint U e))).trans
+    (add_le_add (hv _) (hv _))
+  linarith only [h]
+
+/-- The normalized fourth edge moment bound used in qmom. The cell
+area and edge weights are exactly those of the energy norm. -/
+theorem normalized_edgeFourth_le (U : Rect) (A : EdgeField U)
+    {M : ℝ} (hM : 0 ≤ M) (hA : ∀ e, |A e| ≤ M) :
+    (area U)⁻¹ * (∑ e : Edge U, edgeWeight U e * A e ^ 4) ≤
+      M ^ 2 * ‖A‖ ^ 2 := by
+  rw [norm_sq_eq_sum]
+  have hpoint (e : Edge U) :
+      edgeWeight U e * A e ^ 4 ≤ M ^ 2 * (edgeWeight U e * A e * A e) := by
+    have hs : A e ^ 2 ≤ M ^ 2 := by
+      rw [← sq_abs (A e)]
+      exact (sq_le_sq₀ (abs_nonneg _) hM).mpr (hA e)
+    have hp := mul_le_mul_of_nonneg_right hs
+      (mul_nonneg (edgeWeight_pos U e).le (sq_nonneg (A e)))
+    nlinarith only [hp]
+  have hs := Finset.sum_le_sum (fun e (_ : e ∈ (Finset.univ : Finset (Edge U))) => hpoint e)
+  rw [← Finset.mul_sum] at hs
+  calc
+    _ ≤ (area U)⁻¹ * (M ^ 2 * ∑ e : Edge U, edgeWeight U e * A e * A e) :=
+      mul_le_mul_of_nonneg_left hs (inv_nonneg.mpr (area_pos U).le)
+    _ = _ := by ring
+
+/-- The deterministic fourth-moment estimate for the primal field and
+residual of the local cell. The subsequent expectation uses the maximum
+estimate and local energy moments, not independence of the two fields. -/
+theorem cellPrimalResidualFourth_le (U : Rect) (F R p : EdgeField U)
+    (u ψ : Vertex U → ℝ) {P V : ℝ} (hP : 0 ≤ P) (hV : 0 ≤ V)
+    (hp : ∀ e, |p e| ≤ P) (hu : ∀ x, |u x| ≤ V)
+    (hψ : ∀ x, |ψ x| ≤ V) (hF : F = p + gradient U u)
+    (hR : R = gradient U ψ) :
+    (area U)⁻¹ * (∑ e : Edge U, edgeWeight U e * (F e ^ 4 + R e ^ 4)) ≤
+      (P + 2 * V) ^ 2 * (‖F‖ ^ 2 + ‖R‖ ^ 2) := by
+  have hMF (e : Edge U) : |F e| ≤ P + 2 * V := by
+    rw [hF, edgeField_add_apply]
+    exact (abs_add_le _ _).trans
+      (add_le_add (hp e) (abs_gradient_le_two_of_bound U u hu e))
+  have hMR (e : Edge U) : |R e| ≤ P + 2 * V := by
+    rw [hR]
+    have h := abs_gradient_le_two_of_bound U ψ hψ e
+    linarith only [h, hP]
+  have h1 := normalized_edgeFourth_le U F (show 0 ≤ P + 2 * V by positivity) hMF
+  have h2 := normalized_edgeFourth_le U R (show 0 ≤ P + 2 * V by positivity) hMR
+  simp only [mul_add, Finset.sum_add_distrib]
+  linarith only [h1,h2]
 
 end
 
