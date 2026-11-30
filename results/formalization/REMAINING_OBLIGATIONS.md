@@ -780,9 +780,10 @@ two-cell bilinear form, retaining the signs and all edge weights. The
 conductance bound from masked height increments still requires a proof.
 `CellJoinedPhysicalSource.lean` submits the all-test identity with the actual
 centred residual and common bond source, including every shifted power.
-These additions are not yet verified. The masked-rate bound, pointwise
-source bound, both-sign maximum estimate, and changing-field statistics
-remain open. O3 is not closed.
+The same module submits the uniform pointwise source estimate using a
+single-edge test and the exact sums of the two plaquette averages. These
+additions are not yet verified. The masked-rate bound, both-sign maximum
+estimate and changing-field statistics remain open. O3 is not closed.
 
 **Status:** strong finite-cell algebra; incomplete physical source and Moser/
 statistical iteration. Square-cell hU4 is already checked, but this is one

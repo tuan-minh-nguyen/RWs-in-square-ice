@@ -73,12 +73,10 @@ theorem joinedPhysicalSource_pairing (U : Rect) (g : Face U → ℝ)
   apply congrArg₂ (· + ·)
   · apply Finset.sum_congr rfl
     intro e _
-    rw [gradient_eq_endpoints]
-    simp only [joinedPhysicalSource]
+    simp only [gradient_eq_endpoints, joinedPhysicalSource]
   · apply Finset.sum_congr rfl
     intro e _
-    rw [gradient_eq_endpoints]
-    rfl
+    simp only [gradient_eq_endpoints, joinedPhysicalSource]
 
 /-- There is one centred physical potential satisfying the joined source
 equation for every test, not a separate choice for each exponent. -/
@@ -149,6 +147,117 @@ theorem exists_centered_joinedPhysicalSource_all_powers
   refine ⟨ψ, hm, hg, ?_⟩
   intro n b
   exact h (fun x => phiDeriv n b (joinedPhysicalPotential U g P ψ x))
+
+/-- Testing against one positive edge avoids a factor depending on the
+number of faces. The sum of its two plaquette averages is its exact
+edge weight, including boundary half-weights. -/
+theorem streamOperator_constantField_abs_le (U : Rect)
+    (g : Face U → ℝ) (p : Fin 2 → ℝ) {H M : ℝ}
+    (hH : 0 ≤ H) (hM : 0 ≤ M)
+    (hg : ∀ z, |g z| ≤ H) (hp : ∀ j, |p j| ≤ M)
+    (e : Edge U) :
+    |streamOperator U g (constantField U p) e| ≤ 2 * H * M := by
+  classical
+  let F : EdgeField U := fun z => if z = e then 1 else 0
+  let K := streamOperator U g (constantField U p)
+  have hf (z : Edge U) : 0 ≤ F z := by
+    dsimp [F]
+    split <;> norm_num
+  have ha (z : Face U) : 0 ≤ faceA U F z := by
+    unfold faceA
+    exact div_nonneg (add_nonneg (hf _) (hf _)) (by norm_num)
+  have hb (z : Face U) : 0 ≤ faceB U F z := by
+    unfold faceB
+    exact div_nonneg (add_nonneg (hf _) (hf _)) (by norm_num)
+  have hsum :
+      (∑ z : Face U, (faceA U F z + faceB U F z)) = edgeWeight U e := by
+    rw [Finset.sum_add_distrib, sum_faceA, sum_faceB]
+    cases e <;> simp [F, edgeWeight]
+  have hconstA (z : Face U) : faceA U (constantField U p) z = p 0 := by
+    simp only [faceA, constantField_h]
+    ring
+  have hconstB (z : Face U) : faceB U (constantField U p) z = p 1 := by
+    simp only [faceB, constantField_v]
+    ring
+  have hinner : inner ℝ F K =
+      (area U)⁻¹ * (edgeWeight U e * K e) := by
+    rw [inner_eq_edgeInner]
+    unfold edgeInner
+    congr 1
+    simp [F]
+  have hpair : area U * streamForm U g F (constantField U p) =
+      edgeWeight U e * K e := by
+    have he : streamForm U g F (constantField U p) =
+        (area U)⁻¹ * (edgeWeight U e * K e) := by
+      rw [← streamOperator_inner]
+      exact hinner
+    rw [he]
+    field_simp [area_ne_zero U]
+  have ht (z : Face U) :
+      |g z * (faceA U F z * p 1 - faceB U F z * p 0)| ≤
+        H * M * (faceA U F z + faceB U F z) := by
+    have hd : |faceA U F z * p 1 - faceB U F z * p 0| ≤
+        M * (faceA U F z + faceB U F z) := by
+      calc
+        _ ≤ |faceA U F z * p 1| + |faceB U F z * p 0| := by
+          simpa only [sub_eq_add_neg, abs_neg] using
+            (abs_add_le (faceA U F z * p 1) (-(faceB U F z * p 0)))
+        _ = faceA U F z * |p 1| + faceB U F z * |p 0| := by
+          rw [abs_mul, abs_mul, abs_of_nonneg (ha z), abs_of_nonneg (hb z)]
+        _ ≤ faceA U F z * M + faceB U F z * M :=
+          add_le_add (mul_le_mul_of_nonneg_left (hp 1) (ha z))
+            (mul_le_mul_of_nonneg_left (hp 0) (hb z))
+        _ = _ := by ring
+    rw [abs_mul]
+    exact mul_le_mul (hg z) hd (abs_nonneg _) hH
+  have hsumabs :
+      |∑ z : Face U, g z * (faceA U F z * p 1 - faceB U F z * p 0)| ≤
+        H * M * edgeWeight U e := by
+    calc
+      _ ≤ ∑ z : Face U, |g z * (faceA U F z * p 1 - faceB U F z * p 0)| :=
+        Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ z : Face U, H * M * (faceA U F z + faceB U F z) :=
+        Finset.sum_le_sum (fun z _ => ht z)
+      _ = _ := by rw [← Finset.mul_sum, hsum]
+  have hcoeff : area U * (-(2 / area U)) = -2 := by
+    field_simp [area_ne_zero U]
+  have hval : edgeWeight U e * K e =
+      -2 * ∑ z : Face U, g z * (faceA U F z * p 1 - faceB U F z * p 0) := by
+    rw [← hpair]
+    unfold streamForm
+    rw [← mul_assoc, hcoeff]
+    simp only [hconstA, hconstB]
+  have hbound := congrArg abs hval
+  simp only [abs_mul, abs_of_nonneg (edgeWeight_pos U e).le, show |(-2 : ℝ)| = 2 by norm_num] at hbound
+  apply (mul_le_mul_left (edgeWeight_pos U e)).mp
+  change edgeWeight U e * |K e| ≤ _
+  rw [hbound]
+  have hm := mul_le_mul_of_nonneg_left hsumabs (by norm_num : (0 : ℝ) ≤ 2)
+  nlinarith only [hm]
+
+/-- The actual source on either copy has a uniform edge bound. No geometric
+assumption on the gradient of the stream is needed for this estimate. -/
+theorem joinedPhysicalSource_abs_le (U : Rect) (g : Face U → ℝ)
+    (P : Datum2) {H M N : ℝ} (hH : 0 ≤ H) (hM : 0 ≤ M)
+    (hg : ∀ z, |g z| ≤ H)
+    (hp : ∀ j, |(WithLp.fst P).ofLp j| ≤ M)
+    (hq : ∀ j, |(WithLp.snd P).ofLp j| ≤ N)
+    (z : Bool × Edge U) :
+    |joinedPhysicalSource U g P z| ≤ N + 2 * H * M := by
+  let p := (WithLp.fst P).ofLp
+  let q := (WithLp.snd P).ofLp
+  have hK := streamOperator_constantField_abs_le U g p hH hM hg hp z.2
+  have hq' : |constantField U q z.2| ≤ N := by
+    rcases z with ⟨s, e⟩
+    cases e with
+    | inl e => exact hq 0
+    | inr e => exact hq 1
+  change |constantField U q z.2 - streamOperator U g (constantField U p) z.2| ≤ _
+  calc
+    _ ≤ |constantField U q z.2| + |streamOperator U g (constantField U p) z.2| := by
+      simpa only [sub_eq_add_neg, abs_neg] using
+        (abs_add_le (constantField U q z.2) (-(streamOperator U g (constantField U p) z.2)))
+    _ ≤ _ := add_le_add hq' hK
 
 end
 
