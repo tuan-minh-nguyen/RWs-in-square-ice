@@ -1063,6 +1063,68 @@ theorem cellProductDensity_normalized_sq_le (U : Rect) (A B : EdgeField U)
         (inv_nonneg.mpr (area_pos U).le)
     _ = _ := by rw [norm_sq_eq_unnormalizedEnergy]; ring
 
+
+/-- The normalized vertex density has exactly the original edge pairing
+as its mean, with no boundary loss. -/
+theorem cellProductDensity_mean_eq_inner (U : Rect) (A B : EdgeField U) :
+    (area U)⁻¹ * (∑ x : Vertex U, vertexWeight U x *
+      cellProductDensity U A B x) = inner ℝ A B := by
+  classical
+  rw [inner_eq_edgeInner]
+  unfold edgeInner
+  congr 1
+  have hp (x : Vertex U) :
+      vertexWeight U x * cellProductDensity U A B x =
+        ∑ e : Edge U, edgeWeight U e *
+          cellEdgeAverage U (cellVertexIndicator U x) e * A e * B e := by
+    unfold cellProductDensity
+    rw [← mul_assoc, mul_inv_cancel₀ (vertexWeight_pos U x).ne', one_mul]
+  simp_rw [hp]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro e _
+  calc
+    _ = (edgeWeight U e * A e * B e) *
+        ∑ x : Vertex U, cellEdgeAverage U (cellVertexIndicator U x) e := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro x _
+      ring
+    _ = _ := by rw [cellEdgeAverage_indicator_sum, mul_one]
+
+/-- The weighted finite-cell divergence has exactly zero total mass.
+This includes every boundary vertex. -/
+theorem sum_weighted_cellGradientAdjoint_eq_zero (U : Rect) (V : EdgeField U) :
+    (∑ x : Vertex U, vertexWeight U x * cellGradientAdjoint U V x) = 0 := by
+  classical
+  have hp (x : Vertex U) :
+      vertexWeight U x * cellGradientAdjoint U V x =
+        ∑ e : Edge U, edgeWeight U e *
+          gradient U (cellVertexIndicator U x) e * V e := by
+    unfold cellGradientAdjoint
+    rw [← mul_assoc, mul_inv_cancel₀ (vertexWeight_pos U x).ne', one_mul]
+  simp_rw [hp]
+  rw [Finset.sum_comm]
+  apply Finset.sum_eq_zero
+  intro e _
+  calc
+    _ = (edgeWeight U e * V e) *
+        ∑ x : Vertex U, gradient U (cellVertexIndicator U x) e := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro x _
+      ring
+    _ = 0 := by
+      have h : (∑ x : Vertex U, gradient U (cellVertexIndicator U x) e) = 0 := by
+        cases e with
+        | inl e =>
+          simp only [gradient_h, Finset.sum_sub_distrib,
+            cellVertexIndicator_sum, sub_self]
+        | inr e =>
+          simp only [gradient_v, Finset.sum_sub_distrib,
+            cellVertexIndicator_sum, sub_self]
+      rw [h, mul_zero]
+
 end
 
 end SquareIce.CellGrid.Rect
