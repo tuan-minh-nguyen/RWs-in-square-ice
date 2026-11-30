@@ -56,6 +56,32 @@ theorem adjoint_curlGradient (D : StationaryModel)
   rw [← h1, ← h0]
   simp only [ContinuousLinearMap.adjoint_inner_right]
 
+/-- The first constant-vector current has the exact centred curl source. -/
+theorem adjoint_curlGradient_streamCurrentOne (D : StationaryModel) (ψ : phaseH D) :
+    (curlGradient D)† (streamCurrentOne D ψ) =
+      phaseTranslate D (step 0) ψ - phaseTranslate D (-step 0) ψ := by
+  rw [adjoint_curlGradient]
+  simp only [streamCurrentOne_zero, streamCurrentOne_one, map_zero, neg_zero,
+    zero_add, phaseDifference, sub_apply, ContinuousLinearMap.id_apply, map_add]
+  have h : phaseTranslate D (step 0) (phaseTranslate D (-step 0) ψ) = ψ := by
+    rw [← ContinuousLinearMap.comp_apply, phaseTranslate_comp, add_neg_cancel,
+      phaseTranslate_zero_operator, ContinuousLinearMap.id_apply]
+  rw [h]
+  abel
+
+/-- The second constant-vector current has the exact centred curl source. -/
+theorem adjoint_curlGradient_streamCurrentTwo (D : StationaryModel) (ψ : phaseH D) :
+    (curlGradient D)† (streamCurrentTwo D ψ) =
+      phaseTranslate D (step 1) ψ - phaseTranslate D (-step 1) ψ := by
+  rw [adjoint_curlGradient]
+  simp only [streamCurrentTwo_zero, streamCurrentTwo_one, map_zero, add_zero,
+    phaseDifference, sub_apply, ContinuousLinearMap.id_apply, map_sub, map_neg]
+  have h : phaseTranslate D (step 1) (phaseTranslate D (-step 1) ψ) = ψ := by
+    rw [← ContinuousLinearMap.comp_apply, phaseTranslate_comp, add_neg_cancel,
+      phaseTranslate_zero_operator, ContinuousLinearMap.id_apply]
+  rw [h]
+  abel
+
 /-- The original augmented translations commute, hence so do all differences. -/
 lemma phaseDifference_comp_comm (D : StationaryModel) (a b : Lattice) :
     (phaseDifference D a).comp (phaseDifference D b) =
