@@ -15,6 +15,7 @@ open MeasureTheory Filter
 namespace SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2GeneralVectorProjection
 
 open SquareIce InfiniteVolume InfiniteVolume.PhaseAugmented
+open InfiniteVolume.PhaseAugmented.StreamResolvent
 open InfiniteVolume.PhaseAugmented.StreamResolvent.O2ForwardProjection
 open InfiniteVolume.PhaseAugmented.StreamResolvent.O2CellProjectionLp
 
@@ -49,8 +50,8 @@ theorem forwardField_add_ae (D : StationaryModel)
   have h (k : Fin 2) : ((Y k + Z k : phaseH D) : Ω → ℂ) =ᵐ[law D]
       ((Y k : Ω → ℂ) + (Z k : Ω → ℂ)) := Lp.coeFn_add _ _
   filter_upwards [ae_all_iff.mpr h] with ω hω
-  apply (WithLp.ext_iff 2).mpr
-  funext k
+  apply PiLp.ext
+  intro k
   simpa only [forwardField_apply, Pi.add_apply, PiLp.add_apply] using hω k
 
 /-- Scalar multiplication has the corresponding almost-everywhere identity. -/
@@ -60,8 +61,8 @@ theorem forwardField_smul_ae (D : StationaryModel)
   have h (k : Fin 2) : ((c • Y k : phaseH D) : Ω → ℂ) =ᵐ[law D]
       c • (Y k : Ω → ℂ) := Lp.coeFn_smul _ _
   filter_upwards [ae_all_iff.mpr h] with ω hω
-  apply (WithLp.ext_iff 2).mpr
-  funext k
+  apply PiLp.ext
+  intro k
   simpa only [forwardField_apply, Pi.smul_apply, PiLp.smul_apply] using hω k
 
 /-- Minkowski and homogeneity in the original physical norm. -/
