@@ -32,3 +32,12 @@ set_option pp.explicit true
 
 #check @SquareIce.CellGrid.Rect.weightedHalfPowerSum_joinedStream_eq_two_bondHalfPowerSum
 #print axioms SquareIce.CellGrid.Rect.weightedHalfPowerSum_joinedStream_eq_two_bondHalfPowerSum
+
+#check @SquareIce.CellGrid.Rect.joinedStreamRate_pairing
+#print axioms SquareIce.CellGrid.Rect.joinedStreamRate_pairing
+
+#check @SquareIce.CellGrid.Rect.joinedGenerator_pairing_eq
+#print axioms SquareIce.CellGrid.Rect.joinedGenerator_pairing_eq
+
+#check @SquareIce.CellGrid.Rect.joinedStreamGenerator_pairing_eq
+#print axioms SquareIce.CellGrid.Rect.joinedStreamGenerator_pairing_eq

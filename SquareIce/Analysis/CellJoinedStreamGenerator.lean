@@ -83,7 +83,8 @@ theorem joinedStreamRate_skew (U : Rect) (g : Face U → ℝ)
   rw [← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro z _
-  simp only [joinedPlaquetteRate, cycleRate_skew]
+  unfold joinedPlaquetteRate
+  rw [cycleRate_skew _ _ _ _ x y, cycleRate_skew _ _ _ _ x y]
   ring
 
 theorem joinedStreamRate_row (U : Rect) (g : Face U → ℝ)
@@ -200,6 +201,185 @@ theorem weightedHalfPowerSum_joinedStream_eq_two_bondHalfPowerSum
   unfold weightedHalfPowerSum
   simp_rw [hterm, Finset.sum_add_distrib]
   rw [joinedStreamRate_halfPower_cancel, add_zero]
+
+/-- Exact unnormalized skew pairing of a single oriented plaquette. -/
+private lemma cycleRate_pairing {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (a b c d : ι) (v f : ι → ℝ) :
+    (∑ x, ∑ y, cycleRate a b c d x y * (v x * f y)) =
+      v a * f b - v b * f a + (v b * f c - v c * f b) +
+      (v c * f d - v d * f c) + (v d * f a - v a * f d) := by
+  simp only [cycleRate, add_mul, sub_mul, Finset.sum_add_distrib,
+    Finset.sum_sub_distrib, sum_orderedBondIndicator_mul]
+
+/-- The skew part contributes exactly the difference of the two stream forms,
+with the cell area restored. -/
+theorem joinedStreamRate_pairing (U : Rect) (g : Face U → ℝ)
+    (v f : JoinedVertex U → ℝ) :
+    -(∑ x, ∑ y, joinedStreamRate U g x y * (v x * f y)) =
+      area U * (streamForm U g
+        (gradient U (fun x => v (copyVertex U true x)))
+        (gradient U (fun x => f (copyVertex U true x))) -
+      streamForm U g
+        (gradient U (fun x => v (copyVertex U false x)))
+        (gradient U (fun x => f (copyVertex U false x)))) := by
+  classical
+  have hsum : (∑ x, ∑ y, joinedStreamRate U g x y * (v x * f y)) =
+      ∑ z : Face U, g z *
+        ((∑ x, ∑ y, joinedPlaquetteRate U true z x y * (v x * f y)) -
+         ∑ x, ∑ y, joinedPlaquetteRate U false z x y * (v x * f y)) := by
+    unfold joinedStreamRate
+    simp_rw [Finset.sum_mul]
+    calc
+      _ = ∑ x, ∑ z : Face U, ∑ y,
+          (g z * (joinedPlaquetteRate U true z x y -
+            joinedPlaquetteRate U false z x y)) * (v x * f y) := by
+        apply Finset.sum_congr rfl
+        intro x _
+        exact Finset.sum_comm
+      _ = ∑ z : Face U, ∑ x, ∑ y,
+          (g z * (joinedPlaquetteRate U true z x y -
+            joinedPlaquetteRate U false z x y)) * (v x * f y) :=
+        Finset.sum_comm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro z _
+        simp_rw [mul_assoc, sub_mul, ← Finset.mul_sum,
+          Finset.sum_sub_distrib]
+  rw [hsum]
+  have ha : area U ≠ 0 := area_ne_zero U
+  unfold streamForm
+  rw [mul_sub]
+  have hcoeff : area U * (-(2 / area U)) = -2 := by
+    field_simp [ha]
+  rw [← mul_assoc, ← mul_assoc, hcoeff, hcoeff]
+  rw [← Finset.sum_neg_distrib, Finset.mul_sum, Finset.mul_sum,
+    ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro z _
+  simp only [joinedPlaquetteRate, cycleRate_pairing, faceA, faceB,
+    gradient_h, gradient_v]
+  ring
+
+private lemma joinedGenerator_pairing_term (U : Rect)
+    (v f : JoinedVertex U → ℝ) (x y : JoinedVertex U) :
+    joinedWeight U x * v x * (joinedGenerator U x y * (f y - f x)) =
+      joinedConductance U x y * (v x * (f y - f x)) := by
+  by_cases hxy : x = y
+  · subst y
+    simp
+  · have h : joinedWeight U x * joinedGenerator U x y =
+        joinedConductance U x y := by
+      unfold joinedGenerator
+      rw [mass_mul_conductanceGenerator _ _ (joinedWeight_ne_zero U)]
+      simp [massConductance, hxy]
+    calc
+      _ = (joinedWeight U x * joinedGenerator U x y) *
+          (v x * (f y - f x)) := by ring
+      _ = _ := by rw [h]
+
+/-- The symmetric generator pairing is the weighted sum of both cell
+gradient pairings. The common boundary is not constrained to zero. -/
+theorem joinedGenerator_pairing_eq (U : Rect)
+    (v f : JoinedVertex U → ℝ) :
+    -(∑ x, joinedWeight U x * v x *
+        generatorIncrement (joinedGenerator U) f x) =
+      area U * (edgeInner U
+        (gradient U (fun x => v (copyVertex U true x)))
+        (gradient U (fun x => f (copyVertex U true x))) +
+      edgeInner U
+        (gradient U (fun x => v (copyVertex U false x)))
+        (gradient U (fun x => f (copyVertex U false x)))) := by
+  classical
+  unfold generatorIncrement
+  simp_rw [Finset.mul_sum, joinedGenerator_pairing_term]
+  unfold joinedConductance
+  simp_rw [Finset.sum_mul]
+  have hs :
+      (∑ x, ∑ y, ∑ z : Bool × Edge U,
+        (edgeWeight U z.2 *
+          bondIndicator (copyVertex U z.1 (leftEndpoint U z.2))
+            (copyVertex U z.1 (rightEndpoint U z.2)) x y) *
+              (v x * (f y - f x))) =
+      ∑ z : Bool × Edge U, edgeWeight U z.2 *
+        (v (copyVertex U z.1 (leftEndpoint U z.2)) *
+          (f (copyVertex U z.1 (rightEndpoint U z.2)) -
+            f (copyVertex U z.1 (leftEndpoint U z.2))) +
+         v (copyVertex U z.1 (rightEndpoint U z.2)) *
+          (f (copyVertex U z.1 (leftEndpoint U z.2)) -
+            f (copyVertex U z.1 (rightEndpoint U z.2)))) := by
+    calc
+      _ = ∑ x, ∑ z : Bool × Edge U, ∑ y,
+          (edgeWeight U z.2 *
+            bondIndicator (copyVertex U z.1 (leftEndpoint U z.2))
+              (copyVertex U z.1 (rightEndpoint U z.2)) x y) *
+                (v x * (f y - f x)) := by
+        apply Finset.sum_congr rfl
+        intro x _
+        exact Finset.sum_comm
+      _ = ∑ z : Bool × Edge U, ∑ x, ∑ y,
+          (edgeWeight U z.2 *
+            bondIndicator (copyVertex U z.1 (leftEndpoint U z.2))
+              (copyVertex U z.1 (rightEndpoint U z.2)) x y) *
+                (v x * (f y - f x)) := Finset.sum_comm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro z _
+        simp_rw [mul_assoc, ← Finset.mul_sum]
+        rw [sum_bondIndicator_mul _ _ (fun x y => v x * (f y - f x))
+          (fun x => by simp)]
+  rw [hs, ← Finset.sum_neg_distrib, Fintype.sum_prod_type, Fintype.sum_bool]
+  unfold edgeInner
+  rw [mul_add, ← mul_assoc, ← mul_assoc,
+    mul_inv_cancel₀ (area_ne_zero U), one_mul, one_mul, add_comm]
+  apply congrArg₂ (· + ·)
+  · apply Finset.sum_congr rfl
+    intro e _
+    simp only [gradient_eq_endpoints]
+    ring
+  · apply Finset.sum_congr rfl
+    intro e _
+    simp only [gradient_eq_endpoints]
+    ring
+
+/-- The full nonzero-stream matrix realizes the exact two-copy bilinear
+form of the manuscript, with the minus and plus signs on the correct copies. -/
+theorem joinedStreamGenerator_pairing_eq (U : Rect) (g : Face U → ℝ)
+    (v f : JoinedVertex U → ℝ) :
+    -(∑ x, joinedWeight U x * v x *
+        generatorIncrement (joinedStreamGenerator U g) f x) =
+      area U *
+        (edgeInner U (gradient U (fun x => v (copyVertex U true x)))
+          (gradient U (fun x => f (copyVertex U true x))) +
+         streamForm U g (gradient U (fun x => v (copyVertex U true x)))
+          (gradient U (fun x => f (copyVertex U true x))) +
+         (edgeInner U (gradient U (fun x => v (copyVertex U false x)))
+          (gradient U (fun x => f (copyVertex U false x))) -
+          streamForm U g (gradient U (fun x => v (copyVertex U false x)))
+          (gradient U (fun x => f (copyVertex U false x))))) := by
+  have hterm (x y : JoinedVertex U) :
+      joinedWeight U x * v x *
+        (joinedStreamGenerator U g x y * (f y - f x)) =
+      joinedWeight U x * v x * (joinedGenerator U x y * (f y - f x)) +
+      joinedStreamRate U g x y * (v x * f y) -
+      joinedStreamRate U g x y * (v x * f x) := by
+    calc
+      _ = (joinedWeight U x * joinedStreamGenerator U g x y) *
+          (v x * (f y - f x)) := by ring
+      _ = _ := by rw [mass_mul_joinedStreamGenerator]; ring
+  have hzero (x : JoinedVertex U) :
+      (∑ y, joinedStreamRate U g x y * (v x * f x)) = 0 := by
+    rw [← Finset.sum_mul, joinedStreamRate_row, zero_mul]
+  have he :
+      (∑ x, joinedWeight U x * v x *
+          generatorIncrement (joinedStreamGenerator U g) f x) =
+        (∑ x, joinedWeight U x * v x *
+          generatorIncrement (joinedGenerator U) f x) +
+        ∑ x, ∑ y, joinedStreamRate U g x y * (v x * f y) := by
+    unfold generatorIncrement
+    simp_rw [Finset.mul_sum, hterm, Finset.sum_sub_distrib,
+      Finset.sum_add_distrib, hzero, sub_zero]
+  rw [he, neg_add, joinedGenerator_pairing_eq, joinedStreamRate_pairing]
+  ring
 
 end
 
