@@ -1084,6 +1084,7 @@ AUDITS = [
     "CumulativeChangingCellAddedSignResamplingAudit.lean",
     "CumulativeChangingCellQuadraticShearMomentAudit.lean",
     "CellJoinedMoserBaseEstimateAudit.lean",
+    "CellInhomogeneousSobolevAudit.lean",
     "TiledCorrectorForwardBackwardCurrentHcurAudit.lean",
     "CumulativeFairTrialNormalizedControlAudit.lean",
     "NativeComponentFourthCrossCovarianceAudit.lean",

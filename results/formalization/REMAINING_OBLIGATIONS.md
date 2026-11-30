@@ -756,6 +756,12 @@ replacement for the transfer.
 
 ### O3 — Finite cells, source equations and changing-cell Moser control
 
+Submitted for elaboration: `CellInhomogeneousSobolev.lean` extends the
+weighted chain variation and fourth-moment estimate to arbitrary boundary
+values on the square. The audit is registered; no verified completion is
+claimed. The joined-graph lifting, physical generator/source identification,
+exponent doubling and changing-field estimates remain obligations.
+
 **Status:** strong finite-cell algebra; incomplete physical source and Moser/
 statistical iteration. Square-cell hU4 is already checked, but this is one
 side of the cell programme, not cell scalarity or changing-field statistics.

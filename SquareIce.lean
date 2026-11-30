@@ -1873,3 +1873,4 @@ import SquareIce.Probability.DKKLMSquareTrace
 import SquareIce.Probability.DKKLMSquareRegion
 import SquareIce.Probability.DKKLMSquareEnclosure
 import SquareIce.Probability.DKKLMSquareCircuitLaw
+import SquareIce.Analysis.CellInhomogeneousSobolev
