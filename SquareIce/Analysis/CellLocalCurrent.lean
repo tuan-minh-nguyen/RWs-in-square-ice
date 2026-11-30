@@ -762,6 +762,130 @@ theorem cellPrimalResidualFourth_le (U : Rect) (F R p : EdgeField U)
   simp only [mul_add, Finset.sum_add_distrib]
   linarith only [h1,h2]
 
+
+/-- Uniform current bounds on the actual weighted edge space. The norm of
+the constant datum p is bounded by the norm of the primal field (as follows
+from orthogonality to the Dirichlet gradient). No probabilistic independence
+is required for the later integration of these products. -/
+theorem cellEnergyResidualCurrent_norm_le (U : Rect) (g : Face U → ℝ)
+    (p q F J R : EdgeField U) (u ψ : Vertex U → ℝ)
+    {H V s : ℝ} (hH : 0 ≤ H) (hV : 0 ≤ V) (hs : 1 ≤ s)
+    (hg : ∀ z, |g z| ≤ H) (hp : ∀ e, |p e| ≤ 2)
+    (hpn : ‖p‖ ≤ ‖F‖) (hqn : ‖q‖ ≤ 2 * s)
+    (hu : ∀ x, |u x| ≤ V) (hψ : ∀ x, |ψ x| ≤ V)
+    (hF : F = p + gradient U u) (hR : R = gradient U ψ)
+    (hJ : J = R + streamOperator U g F) :
+    ‖cellEnergyCurrent U g p q F J R u ψ‖ +
+      ‖s⁻¹ • cellResidualCurrent U g p q F J R u ψ‖ ≤
+      160 * (1 + H) * (1 + V) * (‖F‖ + ‖R‖) + 4 * s * V := by
+  let E := ‖F‖ + ‖R‖
+  let K := streamOperator U g
+  let D := cellEnergyCurrent U g p q F J R u ψ
+  let G := cellResidualCurrent U g p q F J R u ψ
+  have hE : 0 ≤ E := by dsimp [E]; positivity
+  have hK (A : EdgeField U) : ‖K A‖ ≤ 2 * H * ‖A‖ :=
+    streamOperator_norm_apply_le U g A hg
+  have hJE : ‖J‖ ≤ (1 + 2 * H) * E := by
+    rw [hJ]
+    have h := (norm_add_le R (K F)).trans (add_le_add_left (hK F) _)
+    change ‖R + K F‖ ≤ _
+    dsimp [E]
+    nlinarith only [h, mul_nonneg hH (norm_nonneg R), norm_nonneg F]
+  have hFE : ‖F + K R‖ ≤ (1 + 2 * H) * E := by
+    have h := (norm_add_le F (K R)).trans (add_le_add_left (hK R) _)
+    dsimp [E]
+    nlinarith only [h, mul_nonneg hH (norm_nonneg F), norm_nonneg R]
+  have hJq : ‖J - q‖ ≤ (1 + 2 * H) * E + 2 * s :=
+    (norm_sub_le J q).trans (add_le_add hJE hqn)
+  have hMF (e : Edge U) : |F e| ≤ 2 + 2 * V := by
+    rw [hF, edgeField_add_apply]
+    exact (abs_add_le _ _).trans
+      (add_le_add (hp e) (abs_gradient_le_two_of_bound U u hu e))
+  have hMR (e : Edge U) : |R e| ≤ 2 * V := by
+    rw [hR]
+    exact abs_gradient_le_two_of_bound U ψ hψ e
+  have hMFR (e : Edge U) : |(F + R) e| ≤ 2 + 4 * V := by
+    rw [edgeField_add_apply]
+    have h := (abs_add_le (F e) (R e)).trans (add_le_add (hMF e) (hMR e))
+    linarith only [h]
+  have hMpR (e : Edge U) : |(p + R) e| ≤ 2 + 4 * V := by
+    rw [edgeField_add_apply]
+    have h := (abs_add_le (p e) (R e)).trans (add_le_add (hp e) (hMR e))
+    linarith only [h,hV]
+  have hMF' (e : Edge U) : |F e| ≤ 2 + 4 * V := by
+    linarith only [hMF e,hV]
+  have hM : 0 ≤ 2 + 4 * V := by positivity
+  have hc : 0 ≤ 4 * H * (2 + 4 * V) := by positivity
+  let L := 4 * H * (2 + 4 * V) * E
+  have hWF : ‖cellSkewCurrent U g F‖ ≤ L :=
+    (cellSkewCurrent_norm_le U g F hH hM hg hMF').trans
+      (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (norm_nonneg R)) hc)
+  have hWFR : ‖cellSkewCurrent U g (F + R)‖ ≤ L :=
+    (cellSkewCurrent_norm_le U g (F + R) hH hM hg hMFR).trans
+      (mul_le_mul_of_nonneg_left (norm_add_le F R) hc)
+  have hWpR : ‖cellSkewCurrent U g (p + R)‖ ≤ L :=
+    (cellSkewCurrent_norm_le U g (p + R) hH hM hg hMpR).trans
+      (mul_le_mul_of_nonneg_left ((norm_add_le p R).trans
+        (add_le_add_right hpn _)) hc)
+  let A := cellAverageMul U u (F + K R)
+  let B := cellAverageMul U ψ (J - q)
+  have hA : ‖A‖ ≤ V * ((1 + 2 * H) * E) :=
+    (cellAverageMul_norm_le U u (F + K R) hV hu).trans
+      (mul_le_mul_of_nonneg_left hFE hV)
+  have hB : ‖B‖ ≤ V * ((1 + 2 * H) * E + 2 * s) :=
+    (cellAverageMul_norm_le U ψ (J - q) hV hψ).trans
+      (mul_le_mul_of_nonneg_left hJq hV)
+  have hD : ‖D‖ ≤ ‖A‖ + ‖B‖ + ‖cellSkewCurrent U g (F + R)‖ +
+      ‖cellSkewCurrent U g F‖ + ‖cellSkewCurrent U g (p + R)‖ := by
+    change ‖-A - B - cellSkewCurrent U g (F + R) +
+        cellSkewCurrent U g F + cellSkewCurrent U g (p + R)‖ ≤ _
+    calc
+      _ ≤ ‖-A - B - cellSkewCurrent U g (F + R) +
+        cellSkewCurrent U g F‖ + ‖cellSkewCurrent U g (p + R)‖ :=
+          norm_add_le _ _
+      _ ≤ ‖-A - B - cellSkewCurrent U g (F + R)‖ +
+        ‖cellSkewCurrent U g F‖ + ‖cellSkewCurrent U g (p + R)‖ :=
+          add_le_add_right (norm_add_le _ _) _
+      _ ≤ ‖-A - B‖ + ‖cellSkewCurrent U g (F + R)‖ +
+        ‖cellSkewCurrent U g F‖ + ‖cellSkewCurrent U g (p + R)‖ :=
+          add_le_add_right (add_le_add_right (norm_sub_le _ _) _) _
+      _ ≤ _ := by
+        rw [← norm_neg A]
+        exact add_le_add_right (add_le_add_right (add_le_add_right
+          (norm_sub_le (-A) B) _) _) _
+  have hG : ‖G‖ ≤ ‖D‖ + 2 * ‖cellAverageMul U u J‖ +
+      2 * ‖cellSkewCurrent U g F‖ := by
+    change ‖D + (2 : ℝ) • cellAverageMul U u J +
+      (2 : ℝ) • cellSkewCurrent U g F‖ ≤ _
+    calc
+      _ ≤ ‖D + (2 : ℝ) • cellAverageMul U u J‖ +
+        ‖(2 : ℝ) • cellSkewCurrent U g F‖ := norm_add_le _ _
+      _ ≤ ‖D‖ + ‖(2 : ℝ) • cellAverageMul U u J‖ +
+        ‖(2 : ℝ) • cellSkewCurrent U g F‖ :=
+          add_le_add_right (norm_add_le _ _) _
+      _ = _ := by simp [norm_smul, Real.norm_eq_abs]
+  have hUj : ‖cellAverageMul U u J‖ ≤ V * ((1 + 2 * H) * E) :=
+    (cellAverageMul_norm_le U u J hV hu).trans
+      (mul_le_mul_of_nonneg_left hJE hV)
+  have hsinv : s⁻¹ ≤ 1 := by
+    have hsp : 0 < s := lt_of_lt_of_le zero_lt_one hs
+    rw [inv_le_iff₀ hsp]
+    simpa using hs
+  have hscale : ‖s⁻¹ • G‖ ≤ ‖G‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (by linarith : 0 ≤ s))]
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hsinv (norm_nonneg G)
+  change ‖D‖ + ‖s⁻¹ • G‖ ≤ _
+  have htotal : ‖D‖ + ‖s⁻¹ • G‖ ≤
+      6 * V * ((1 + 2 * H) * E) + 8 * L + 4 * s * V := by
+    linarith only [hD,hG,hscale,hA,hB,hWF,hWFR,hWpR,hUj]
+  apply htotal.trans
+  dsimp [L]
+  change 6 * V * ((1 + 2 * H) * E) +
+      8 * (4 * H * (2 + 4 * V) * E) + 4 * s * V ≤
+      160 * (1 + H) * (1 + V) * E + 4 * s * V
+  nlinarith only [hE, mul_nonneg hV hE, mul_nonneg hH hE,
+    mul_nonneg (mul_nonneg hH hV) hE]
+
 end
 
 end SquareIce.CellGrid.Rect
