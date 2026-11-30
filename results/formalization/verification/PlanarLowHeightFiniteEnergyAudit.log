@@ -1,0 +1,1730 @@
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_mul_natCard_le_natCard_inter.{u_1} : ∀
+  {α : Type u_1} [inst : Fintype.{u_1} α] [inst_1 : DistribLattice.{u_1} α] (U V : Set.{u_1} α),
+  @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.DecreasingEvent.{u_1} α
+      (@PartialOrder.toPreorder.{u_1} α
+        (@SemilatticeInf.toPartialOrder.{u_1} α
+          (@Lattice.toSemilatticeInf.{u_1} α (@DistribLattice.toLattice.{u_1} α inst_1))))
+      U →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.DecreasingEvent.{u_1} α
+        (@PartialOrder.toPreorder.{u_1} α
+          (@SemilatticeInf.toPartialOrder.{u_1} α
+            (@Lattice.toSemilatticeInf.{u_1} α (@DistribLattice.toLattice.{u_1} α inst_1))))
+        V →
+      @LE.le.{0} Nat instLENat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) (Nat.card.{u_1} (@Set.Elem.{u_1} α U))
+          (Nat.card.{u_1} (@Set.Elem.{u_1} α V)))
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) (@Fintype.card.{u_1} α inst)
+          (Nat.card.{u_1} (@Set.Elem.{u_1} α (@Inter.inter.{u_1} (Set.{u_1} α) (@Set.instInter.{u_1} α) U V))))
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) →
+      (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) →
+        DistribLattice.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflectionEquiv : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L} →
+      @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+        {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool} →
+          @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+              (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+            Equiv.{1, 1} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.evenSpin_planarReflection : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  (hD : @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D)
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  (ha :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D (@SquareIce.TorusLimit.twoGaugeHeight L inst a))
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) {x : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x →
+    SquareIce.EvenFace x →
+      @Eq.{1} Int
+        (SquareIce.evenSpin
+          (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+            (fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection L inst D hD a ha f))
+          x)
+        (SquareIce.evenSpin
+          (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+            (fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+            f)
+          x)
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_le_two_pow_natCard_lowHeightFamily : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+        ∀ (s : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+          (∀ (x : SquareIce.InfiniteVolume.Lattice),
+              @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                    SquareIce.InfiniteVolume.Lattice (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice))
+                  s x →
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x) →
+            @LE.le.{0} Nat instLENat (Nat.card.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@Finset.card.{0} SquareIce.InfiniteVolume.Lattice s))
+                (Nat.card.{0}
+                  (@Set.Elem.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily L inst D a s
+                      (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D))))))
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.inv_two_pow_le_natCard_lowHeightFamily_div : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+        ∀ (s : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+          (∀ (x : SquareIce.InfiniteVolume.Lattice),
+              @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                    SquareIce.InfiniteVolume.Lattice (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice))
+                  s x →
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x) →
+            @LE.le.{0} Real Real.instLE
+              (@Inv.inv.{0} Real Real.instInv
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@Finset.card.{0} SquareIce.InfiniteVolume.Lattice s)))
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@Nat.cast.{0} Real Real.instNatCast
+                  (Nat.card.{0}
+                    (@Set.Elem.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily L inst D a s
+                        (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D))))))
+                (@Nat.cast.{0} Real Real.instNatCast
+                  (Nat.card.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))))
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_le_two_pow_natCard_lowHeightAdjacentCircuit : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+        ∀ {γ : List.{0} SquareIce.InfiniteVolume.Lattice},
+          SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.AdjacentCircuitShape γ →
+            (∀ (x : SquareIce.InfiniteVolume.Lattice),
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ x →
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x) →
+              @LE.le.{0} Nat instLENat
+                (Nat.card.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                    (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                    (@Finset.card.{0} SquareIce.InfiniteVolume.Lattice
+                      (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+                        (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                        γ)))
+                  (Nat.card.{0}
+                    (@Set.Elem.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                      (@Set.ofPred.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) fun f =>
+                        SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.LowHeightAdjacentCircuit
+                          (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+                            (fun f =>
+                              And (SquareIce.OneLipschitz f)
+                                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                            f)
+                          (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D))
+                          γ))))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.adjacentCircuitShape_unitAdjacentLoop : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.AdjacentCircuitShape
+    (SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.unitAdjacentLoop seed)
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.AdjacentCircuitShape : List.{0}
+    SquareIce.InfiniteVolume.Lattice →
+  Prop
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.AdjacentCircuitShape does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.AdjacentCircuitShape.eq_1 : ∀
+  (γ : List.{0} SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Prop (SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.AdjacentCircuitShape γ)
+    (And (@List.IsChain.{0} (Prod.{0, 0} Int Int) SquareIce.Adjacent γ)
+      (And
+        (@Eq.{1} (Option.{0} SquareIce.InfiniteVolume.Lattice) (@List.head?.{0} SquareIce.InfiniteVolume.Lattice γ)
+          (@List.getLast?.{0} SquareIce.InfiniteVolume.Lattice γ))
+        (And (@List.Nodup.{0} SquareIce.InfiniteVolume.Lattice (@List.dropLast.{0} SquareIce.InfiniteVolume.Lattice γ))
+          (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+            (@List.length.{0} SquareIce.InfiniteVolume.Lattice γ)))))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.AdjacentCircuitShape.eq_1 does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.LowHeightAdjacentCircuit : (SquareIce.InfiniteVolume.Lattice →
+    Int) →
+  Int → List.{0} SquareIce.InfiniteVolume.Lattice → Prop
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.LowHeightAdjacentCircuit depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.adjacentCircuitShape_unitAdjacentLoop : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.AdjacentCircuitShape
+    (SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.unitAdjacentLoop seed)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.adjacentCircuitShape_unitAdjacentLoop depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.adjacentCircuitShape_unitAdjacentLoop._simp_1_3 : ∀
+  {α : Type u} {β : Type v} {x y : Prod.{u, v} α β},
+  @Eq.{1} Prop (@Eq.{max (u + 1) (v + 1)} (Prod.{u, v} α β) x y)
+    (And (@Eq.{u + 1} α (@Prod.fst.{u, v} α β x) (@Prod.fst.{u, v} α β y))
+      (@Eq.{v + 1} β (@Prod.snd.{u, v} α β x) (@Prod.snd.{u, v} α β y)))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.adjacentCircuitShape_unitAdjacentLoop._simp_1_3 depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.decreasing_lowHeightEvent : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) (x : SquareIce.InfiniteVolume.Lattice)
+  (k : Int),
+  @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.DecreasingEvent.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+    (@Subtype.preorder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+      (@Pi.preorder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+        @PartialOrder.toPreorder.{0} Int
+          (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+            (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+              (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                  Int.instConditionallyCompleteLinearOrder)))))
+      fun f =>
+      And (SquareIce.OneLipschitz f)
+        (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+          @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightEvent L inst D a x k)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.decreasing_lowHeightEvent depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.decreasing_lowHeightFamily : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (s : Finset.{0} SquareIce.InfiniteVolume.Lattice) (k : Int),
+  @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.DecreasingEvent.{0}
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+    (@Subtype.preorder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+      (@Pi.preorder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+        @PartialOrder.toPreorder.{0} Int
+          (@ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+            (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+              (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                  Int.instConditionallyCompleteLinearOrder)))))
+      fun f =>
+      And (SquareIce.OneLipschitz f)
+        (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+          @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily L inst D a s k)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.decreasing_lowHeightFamily depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.evenSpin_planarReflection : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  (hD : @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D)
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  (ha :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D (@SquareIce.TorusLimit.twoGaugeHeight L inst a))
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) {x : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x →
+    SquareIce.EvenFace x →
+      @Eq.{1} Int
+        (SquareIce.evenSpin
+          (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+            (fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection L inst D hD a ha f))
+          x)
+        (SquareIce.evenSpin
+          (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+            (fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+            f)
+          x)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.evenSpin_planarReflection depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.evenSpin_planarReflection._proof_1_1 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) {x : SquareIce.InfiniteVolume.Lattice}
+  (t : Int),
+  @Eq.{1} Int
+      (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+        (@SquareIce.TorusLimit.twoGaugeHeight L inst a x) (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) →
+    @Eq.{1} Int
+        (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+          (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+            (fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+            f x)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))) →
+      Not
+          (@Eq.{1} Int
+            (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod)
+              (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+                (fun f =>
+                  And (SquareIce.OneLipschitz f)
+                    (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                      @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                f x)
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+            (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))) →
+        False
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.evenSpin_planarReflection._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.evenSpin_planarReflection._proof_1_2 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) {x : SquareIce.InfiniteVolume.Lattice}
+  (t : Int),
+  @Eq.{1} Int
+      (@SquareIce.TorusLimit.twoGaugeHeight L inst a (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D))
+      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+        (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4))) t) →
+    ∀ (m : Int),
+      @Eq.{1} Int
+          (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+            (fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+            f x)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) m m) →
+        Not
+            (@Eq.{1} Int
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                  (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                    (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D)))
+                  (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+                    (fun f =>
+                      And (SquareIce.OneLipschitz f)
+                        (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                          @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                    f x))
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                  (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4))) t)
+                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                  (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+                    (fun f =>
+                      And (SquareIce.OneLipschitz f)
+                        (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                          @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                    f x)
+                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))) →
+          False
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.evenSpin_planarReflection._proof_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.evenSpin_planarReflection._proof_1_3 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) {x : SquareIce.InfiniteVolume.Lattice}
+  (t u : Int),
+  @Eq.{1} Int
+      (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+        (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+          (fun f =>
+            And (SquareIce.OneLipschitz f)
+              (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+          f x)
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) u u) →
+    Not
+        (@Eq.{1} Int
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+              (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4))) t)
+            (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+              (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+                (fun f =>
+                  And (SquareIce.OneLipschitz f)
+                    (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                      @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                f x)
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) t)
+              u)
+            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) t)
+              u))) →
+      False
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.evenSpin_planarReflection._proof_1_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.evenSpin_planarReflection._proof_1_4 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) {x : SquareIce.InfiniteVolume.Lattice}
+  (t u : Int),
+  @Eq.{1} Int
+      (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+        (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+          (fun f =>
+            And (SquareIce.OneLipschitz f)
+              (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+          f x)
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int
+        (@instHAdd.{0} Int (@Distrib.toAdd.{0} Int (@instDistribOfSemiring.{0} Int Int.instSemiring)))
+        (@HMul.hMul.{0, 0, 0} Int Int Int
+          (@instHMul.{0} Int (@Distrib.toMul.{0} Int (@instDistribOfSemiring.{0} Int Int.instSemiring)))
+          (@OfNat.ofNat.{0} Int (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} Int (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} Int
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} Int
+                  (@NonAssocSemiring.toAddCommMonoidWithOne.{0} Int
+                    (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring))))
+              Odd._proof_1))
+          u)
+        (@OfNat.ofNat.{0} Int (nat_lit 1)
+          (@One.toOfNat1.{0} Int
+            (@AddMonoidWithOne.toOne.{0} Int
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} Int
+                (@NonAssocSemiring.toAddCommMonoidWithOne.{0} Int
+                  (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring))))))) →
+    Not
+        (@Eq.{1} Int
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+              (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4))) t)
+            (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+              (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+                (fun f =>
+                  And (SquareIce.OneLipschitz f)
+                    (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                      @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                f x)
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int
+            (@instHAdd.{0} Int (@Distrib.toAdd.{0} Int (@instDistribOfSemiring.{0} Int Int.instSemiring)))
+            (@HMul.hMul.{0, 0, 0} Int Int Int
+              (@instHMul.{0} Int (@Distrib.toMul.{0} Int (@instDistribOfSemiring.{0} Int Int.instSemiring)))
+              (@OfNat.ofNat.{0} Int (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} Int (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} Int
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} Int
+                      (@NonAssocSemiring.toAddCommMonoidWithOne.{0} Int
+                        (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring))))
+                  Odd._proof_1))
+              (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                  (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) t)
+                  u)
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+            (@OfNat.ofNat.{0} Int (nat_lit 1)
+              (@One.toOfNat1.{0} Int
+                (@AddMonoidWithOne.toOne.{0} Int
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} Int
+                    (@NonAssocSemiring.toAddCommMonoidWithOne.{0} Int
+                      (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring)))))))) →
+      False
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.evenSpin_planarReflection._proof_1_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.inv_two_pow_le_natCard_lowHeightFamily_div : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+        ∀ (s : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+          (∀ (x : SquareIce.InfiniteVolume.Lattice),
+              @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                    SquareIce.InfiniteVolume.Lattice (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice))
+                  s x →
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x) →
+            @LE.le.{0} Real Real.instLE
+              (@Inv.inv.{0} Real Real.instInv
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@Finset.card.{0} SquareIce.InfiniteVolume.Lattice s)))
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@Nat.cast.{0} Real Real.instNatCast
+                  (Nat.card.{0}
+                    (@Set.Elem.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                      (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily L inst D a s
+                        (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+                          (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D))))))
+                (@Nat.cast.{0} Real Real.instNatCast
+                  (Nat.card.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.inv_two_pow_le_natCard_lowHeightFamily_div depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightEvent : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) →
+      (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) →
+        SquareIce.InfiniteVolume.Lattice →
+          Int → Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightEvent depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightEvent.eq_1 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) (x : SquareIce.InfiniteVolume.Lattice)
+  (k : Int),
+  @Eq.{1} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightEvent L inst D a x k)
+    (@Set.ofPred.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) fun f =>
+      @LE.le.{0} Int Int.instLEInt
+        (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+          (fun f =>
+            And (SquareIce.OneLipschitz f)
+              (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+          f x)
+        k)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightEvent.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) →
+      (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) →
+        Finset.{0} SquareIce.InfiniteVolume.Lattice →
+          Int → Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily.eq_1 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (s : Finset.{0} SquareIce.InfiniteVolume.Lattice) (k : Int),
+  @Eq.{1} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily L inst D a s k)
+    (@Set.ofPred.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) fun f =>
+      ∀ (x : SquareIce.InfiniteVolume.Lattice),
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+              SquareIce.InfiniteVolume.Lattice (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice))
+            s x →
+          @LE.le.{0} Int Int.instLEInt
+            (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+              (fun f =>
+                And (SquareIce.OneLipschitz f)
+                  (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                    @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+              f x)
+            k)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily_empty : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) (k : Int),
+  @Eq.{1} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily L inst D a
+      (@EmptyCollection.emptyCollection.{0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+        (@Finset.instEmptyCollection.{0} SquareIce.InfiniteVolume.Lattice))
+      k)
+    (@Set.univ.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily_empty depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily_insert : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  {s : Finset.{0} SquareIce.InfiniteVolume.Lattice} {x : SquareIce.InfiniteVolume.Lattice},
+  x ∉ s →
+    ∀ (k : Int),
+      @Eq.{1} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily L inst D a
+          (@Insert.insert.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+            (@Finset.instInsert.{0} SquareIce.InfiniteVolume.Lattice fun a b =>
+              @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+            x s)
+          k)
+        (@Inter.inter.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+          (@Set.instInter.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily L inst D a s k)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightEvent L inst D a x k))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily_insert depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily_insert._simp_1_3 : ∀ {α : Type u}
+  (x : α) (a b : Set.{u} α),
+  @Eq.{1} Prop
+    (@Membership.mem.{u, u} α (Set.{u} α) (@Set.instMembership.{u} α)
+      (@Inter.inter.{u} (Set.{u} α) (@Set.instInter.{u} α) a b) x)
+    (And (@Membership.mem.{u, u} α (Set.{u} α) (@Set.instMembership.{u} α) a x)
+      (@Membership.mem.{u, u} α (Set.{u} α) (@Set.instMembership.{u} α) b x))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily_insert._simp_1_3 depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily_insert._simp_1_4 : ∀ {α : Type u_1}
+  [inst : DecidableEq.{u_1 + 1} α] {s : Finset.{u_1} α} {a b : α},
+  @Eq.{1} Prop
+    (@Membership.mem.{u_1, u_1} α (Finset.{u_1} α)
+      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α))
+      (@Insert.insert.{u_1, u_1} α (Finset.{u_1} α) (@Finset.instInsert.{u_1} α inst) b s) a)
+    (Or (@Eq.{u_1 + 1} α a b)
+      (@Membership.mem.{u_1, u_1} α (Finset.{u_1} α)
+        (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} α) α (@Finset.instSetLike.{u_1} α)) s a))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily_insert._simp_1_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily_subset_lowHeightAdjacentCircuit : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  {γ : List.{0} SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.AdjacentCircuitShape γ →
+    ∀ (k : Int),
+      @LE.le.{0} (Set.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+        (@Set.instLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily L inst D a
+          (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+            (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b) γ)
+          k)
+        (@Set.ofPred.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) fun f =>
+          SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.LowHeightAdjacentCircuit
+            (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+              (fun f =>
+                And (SquareIce.OneLipschitz f)
+                  (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                    @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+              f)
+            k γ)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily_subset_lowHeightAdjacentCircuit depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_le_two_mul_natCard_lowHeightEvent : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+        ∀ (x : SquareIce.InfiniteVolume.Lattice),
+          @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+              (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x →
+            @LE.le.{0} Nat instLENat (Nat.card.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (Nat.card.{0}
+                  (@Set.Elem.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightEvent L inst D a x
+                      (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D))))))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_le_two_mul_natCard_lowHeightEvent depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_le_two_mul_natCard_lowHeightEvent._proof_1_1 : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool} (x : SquareIce.InfiniteVolume.Lattice)
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  Not
+      (@LE.le.{0} Int Int.instLEInt
+        (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+          (fun f =>
+            And (SquareIce.OneLipschitz f)
+              (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+          f x)
+        (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D))) →
+    Not
+        (@LE.le.{0} Int Int.instLEInt
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+              (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D)))
+            (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+              (fun f =>
+                And (SquareIce.OneLipschitz f)
+                  (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                    @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+              f x))
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D))) →
+      False
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_le_two_mul_natCard_lowHeightEvent._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_le_two_pow_natCard_lowHeightAdjacentCircuit : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+        ∀ {γ : List.{0} SquareIce.InfiniteVolume.Lattice},
+          SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.AdjacentCircuitShape γ →
+            (∀ (x : SquareIce.InfiniteVolume.Lattice),
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (List.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@List.instMembership.{0} SquareIce.InfiniteVolume.Lattice) γ x →
+                  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x) →
+              @LE.le.{0} Nat instLENat
+                (Nat.card.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                    (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                    (@Finset.card.{0} SquareIce.InfiniteVolume.Lattice
+                      (@List.toFinset.{0} SquareIce.InfiniteVolume.Lattice
+                        (fun a b => @instDecidableEqProd.{0, 0} Int Int Int.instDecidableEq Int.instDecidableEq a b)
+                        γ)))
+                  (Nat.card.{0}
+                    (@Set.Elem.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                      (@Set.ofPred.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) fun f =>
+                        SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.LowHeightAdjacentCircuit
+                          (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+                            (fun f =>
+                              And (SquareIce.OneLipschitz f)
+                                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                            f)
+                          (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+                            (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D))
+                          γ))))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_le_two_pow_natCard_lowHeightAdjacentCircuit depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_le_two_pow_natCard_lowHeightFamily : ∀
+  {L : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+        ∀ (s : Finset.{0} SquareIce.InfiniteVolume.Lattice),
+          (∀ (x : SquareIce.InfiniteVolume.Lattice),
+              @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} SquareIce.InfiniteVolume.Lattice)
+                    SquareIce.InfiniteVolume.Lattice (@Finset.instSetLike.{0} SquareIce.InfiniteVolume.Lattice))
+                  s x →
+                @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x) →
+            @LE.le.{0} Nat instLENat (Nat.card.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@Finset.card.{0} SquareIce.InfiniteVolume.Lattice s))
+                (Nat.card.{0}
+                  (@Set.Elem.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.lowHeightFamily L inst D a s
+                      (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+                        (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D))))))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_le_two_pow_natCard_lowHeightFamily depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_mul_natCard_le_natCard_inter : ∀ {α : Type u_1}
+  [inst : Fintype.{u_1} α] [inst_1 : DistribLattice.{u_1} α] (U V : Set.{u_1} α),
+  @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.DecreasingEvent.{u_1} α
+      (@PartialOrder.toPreorder.{u_1} α
+        (@SemilatticeInf.toPartialOrder.{u_1} α
+          (@Lattice.toSemilatticeInf.{u_1} α (@DistribLattice.toLattice.{u_1} α inst_1))))
+      U →
+    @SquareIce.TorusLimit.DKKLMAuxiliary.GeometricPartialCircuit.DecreasingEvent.{u_1} α
+        (@PartialOrder.toPreorder.{u_1} α
+          (@SemilatticeInf.toPartialOrder.{u_1} α
+            (@Lattice.toSemilatticeInf.{u_1} α (@DistribLattice.toLattice.{u_1} α inst_1))))
+        V →
+      @LE.le.{0} Nat instLENat
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) (Nat.card.{u_1} (@Set.Elem.{u_1} α U))
+          (Nat.card.{u_1} (@Set.Elem.{u_1} α V)))
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) (@Fintype.card.{u_1} α inst)
+          (Nat.card.{u_1} (@Set.Elem.{u_1} α (@Inter.inter.{u_1} (Set.{u_1} α) (@Set.instInter.{u_1} α) U V))))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.natCard_mul_natCard_le_natCard_inter depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.not_inside_of_adjacent_planarInterior : ∀ {L : Nat}
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ {x y : SquareIce.InfiniteVolume.Lattice},
+      SquareIce.Adjacent x y →
+        @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+            (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x →
+          y ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D →
+            Not (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.Inside L D y)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.not_inside_of_adjacent_planarInterior depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.oneLipschitz_reflectPlanarHeight : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+        ∀ (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+          SquareIce.OneLipschitz
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight L inst D a f)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.oneLipschitz_reflectPlanarHeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) →
+      (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) →
+        DistribLattice.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1 : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) →
+      (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) →
+        @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a →
+          @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a →
+            @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1._boxed does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1._redArg does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1._redArg._lam_0 does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6 : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) →
+      (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) →
+        @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a →
+          @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a →
+            @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6._boxed does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6._redArg does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6._redArg._lam_0 does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_10 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (a_1 b c : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  @LE.le.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+      (@Preorder.toLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@PartialOrder.toPreorder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@SemilatticeSup.toPartialOrder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                  @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                    (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                      (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                        (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                          Int.instConditionallyCompleteLinearOrder))))
+                fun f =>
+                And (SquareIce.OneLipschitz f)
+                  (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                    @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1 L
+                inst D a)
+              ⋯ ⋯ ⋯))))
+      a_1 b →
+    @LE.le.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@Preorder.toLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@PartialOrder.toPreorder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@SemilatticeSup.toPartialOrder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                    @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                      (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                        (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                          (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                            Int.instConditionallyCompleteLinearOrder))))
+                  fun f =>
+                  And (SquareIce.OneLipschitz f)
+                    (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                      @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1
+                  L inst D a)
+                ⋯ ⋯ ⋯))))
+        a_1 c →
+      @LE.le.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@Preorder.toLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@PartialOrder.toPreorder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@SemilatticeSup.toPartialOrder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                    @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                      (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                        (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                          (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                            Int.instConditionallyCompleteLinearOrder))))
+                  fun f =>
+                  And (SquareIce.OneLipschitz f)
+                    (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                      @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1
+                  L inst D a)
+                ⋯ ⋯ ⋯))))
+        a_1
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6 L inst
+          D a b c)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_10 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_11 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (x y z : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  @LE.le.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+    (@Preorder.toLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+      (@PartialOrder.toPreorder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@SemilatticeSup.toPartialOrder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@Lattice.toSemilatticeSup.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@Lattice.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                    @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                      (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                        (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                          (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                            Int.instConditionallyCompleteLinearOrder))))
+                  fun f =>
+                  And (SquareIce.OneLipschitz f)
+                    (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                      @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1
+                  L inst D a)
+                ⋯ ⋯ ⋯)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6 L
+                inst D a)
+              ⋯ ⋯ ⋯)))))
+    (@Min.min.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+      (@SemilatticeInf.toMin.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@SemilatticeInf.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@SemilatticeSup.toPartialOrder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@Lattice.toSemilatticeSup.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@Lattice.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                  (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                    (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                      @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                        (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                          (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                            (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                              Int.instConditionallyCompleteLinearOrder))))
+                    fun f =>
+                    And (SquareIce.OneLipschitz f)
+                      (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                        @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1
+                    L inst D a)
+                  ⋯ ⋯ ⋯)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6
+                  L inst D a)
+                ⋯ ⋯ ⋯)))
+          (@Lattice.inf.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@Lattice.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                    @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                      (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                        (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                          (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                            Int.instConditionallyCompleteLinearOrder))))
+                  fun f =>
+                  And (SquareIce.OneLipschitz f)
+                    (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                      @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1
+                  L inst D a)
+                ⋯ ⋯ ⋯)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6 L
+                inst D a)
+              ⋯ ⋯ ⋯))
+          ⋯ ⋯ ⋯))
+      (@Max.max.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@SemilatticeSup.toMax.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@Lattice.toSemilatticeSup.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@Lattice.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                    @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                      (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                        (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                          (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                            Int.instConditionallyCompleteLinearOrder))))
+                  fun f =>
+                  And (SquareIce.OneLipschitz f)
+                    (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                      @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1
+                  L inst D a)
+                ⋯ ⋯ ⋯)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6 L
+                inst D a)
+              ⋯ ⋯ ⋯)))
+        x y)
+      (@Max.max.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@SemilatticeSup.toMax.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@Lattice.toSemilatticeSup.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@Lattice.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                    @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                      (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                        (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                          (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                            Int.instConditionallyCompleteLinearOrder))))
+                  fun f =>
+                  And (SquareIce.OneLipschitz f)
+                    (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                      @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1
+                  L inst D a)
+                ⋯ ⋯ ⋯)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6 L
+                inst D a)
+              ⋯ ⋯ ⋯)))
+        x z))
+    (@Max.max.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+      (@SemilatticeSup.toMax.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@Lattice.toSemilatticeSup.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@Lattice.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                  @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                    (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                      (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                        (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                          Int.instConditionallyCompleteLinearOrder))))
+                fun f =>
+                And (SquareIce.OneLipschitz f)
+                  (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                    @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1 L
+                inst D a)
+              ⋯ ⋯ ⋯)
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6 L
+              inst D a)
+            ⋯ ⋯ ⋯)))
+      x
+      (@Min.min.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@SemilatticeInf.toMin.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@SemilatticeInf.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@SemilatticeSup.toPartialOrder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@Lattice.toSemilatticeSup.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                (@Lattice.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                  (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                    (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                      (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                        @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                          (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                            (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                              (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                                Int.instConditionallyCompleteLinearOrder))))
+                      fun f =>
+                      And (SquareIce.OneLipschitz f)
+                        (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                          @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1
+                      L inst D a)
+                    ⋯ ⋯ ⋯)
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6
+                    L inst D a)
+                  ⋯ ⋯ ⋯)))
+            (@Lattice.inf.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@Lattice.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+                  (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                    (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                      @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                        (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                          (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                            (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                              Int.instConditionallyCompleteLinearOrder))))
+                    fun f =>
+                    And (SquareIce.OneLipschitz f)
+                      (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                        @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+                  (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1
+                    L inst D a)
+                  ⋯ ⋯ ⋯)
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6
+                  L inst D a)
+                ⋯ ⋯ ⋯))
+            ⋯ ⋯ ⋯))
+        y z))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_11 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_3 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (a_1 b : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  @LE.le.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+    (@Preorder.toLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+      (@PartialOrder.toPreorder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+          (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+            @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+              (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                  (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                    Int.instConditionallyCompleteLinearOrder))))
+          fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))))
+    a_1
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1 L inst D a
+      a_1 b)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_4 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (a_1 b : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  @LE.le.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+    (@Preorder.toLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+      (@PartialOrder.toPreorder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+          (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+            @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+              (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                  (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                    Int.instConditionallyCompleteLinearOrder))))
+          fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))))
+    b
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1 L inst D a
+      a_1 b)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_5 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (a_1 b c : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  @LE.le.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+      (@Preorder.toLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@PartialOrder.toPreorder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+            (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+              @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                      Int.instConditionallyCompleteLinearOrder))))
+            fun f =>
+            And (SquareIce.OneLipschitz f)
+              (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))))
+      a_1 c →
+    @LE.le.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@Preorder.toLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@PartialOrder.toPreorder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+              (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                  (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                    (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                      (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                        Int.instConditionallyCompleteLinearOrder))))
+              fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))))
+        b c →
+      @LE.le.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@Preorder.toLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@PartialOrder.toPreorder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+              (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                  (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                    (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                      (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                        Int.instConditionallyCompleteLinearOrder))))
+              fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1 L inst
+          D a a_1 b)
+        c
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_5 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_8 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (a_1 b : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  @LE.le.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+    (@Preorder.toLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+      (@PartialOrder.toPreorder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@SemilatticeSup.toPartialOrder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+              (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                  (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                    (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                      (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                        Int.instConditionallyCompleteLinearOrder))))
+              fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1 L
+              inst D a)
+            ⋯ ⋯ ⋯))))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6 L inst D a
+      a_1 b)
+    a_1
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_8 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_9 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (a_1 b : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  @LE.le.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+    (@Preorder.toLE.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+      (@PartialOrder.toPreorder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@SemilatticeSup.toPartialOrder.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@SemilatticeSup.mk.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@Subtype.partialOrder.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+              (@Pi.partialOrder.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i =>
+                @ConditionallyCompletePartialOrderSup.toPartialOrder.{0} Int
+                  (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} Int
+                    (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} Int
+                      (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} Int
+                        Int.instConditionallyCompleteLinearOrder))))
+              fun f =>
+              And (SquareIce.OneLipschitz f)
+                (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                  @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_1 L
+              inst D a)
+            ⋯ ⋯ ⋯))))
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._aux_6 L inst D a
+      a_1 b)
+    b
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice._proof_9 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreSublattice : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L →
+      Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool →
+        @Sublattice.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+          (@Pi.instLattice.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i => instLatticeInt)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreSublattice depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreSublattice._boxed does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreSublattice._proof_1 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  ⦃f : SquareIce.InfiniteVolume.Lattice → Int⦄,
+  @Membership.mem.{0, 0} (SquareIce.InfiniteVolume.Lattice → Int) (Set.{0} (SquareIce.InfiniteVolume.Lattice → Int))
+      (@Set.instMembership.{0} (SquareIce.InfiniteVolume.Lattice → Int))
+      (@Set.ofPred.{0} (SquareIce.InfiniteVolume.Lattice → Int) fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+            @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+      f →
+    ∀ ⦃g : SquareIce.InfiniteVolume.Lattice → Int⦄,
+      @Membership.mem.{0, 0} (SquareIce.InfiniteVolume.Lattice → Int) (Set.{0} (SquareIce.InfiniteVolume.Lattice → Int))
+          (@Set.instMembership.{0} (SquareIce.InfiniteVolume.Lattice → Int))
+          (@Set.ofPred.{0} (SquareIce.InfiniteVolume.Lattice → Int) fun f =>
+            And (SquareIce.OneLipschitz f)
+              (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+          g →
+        And
+          (SquareIce.OneLipschitz
+            (@Max.max.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+              (@SemilatticeSup.toMax.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                (@Lattice.toSemilatticeSup.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (@Pi.instLattice.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i => instLatticeInt)))
+              f g))
+          (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+            @Eq.{1} Int
+              (@Max.max.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                (@SemilatticeSup.toMax.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (@Lattice.toSemilatticeSup.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                    (@Pi.instLattice.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i => instLatticeInt)))
+                f g x)
+              (@SquareIce.TorusLimit.twoGaugeHeight L inst a x))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreSublattice._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreSublattice._proof_2 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  ⦃f : SquareIce.InfiniteVolume.Lattice → Int⦄,
+  @Membership.mem.{0, 0} (SquareIce.InfiniteVolume.Lattice → Int) (Set.{0} (SquareIce.InfiniteVolume.Lattice → Int))
+      (@Set.instMembership.{0} (SquareIce.InfiniteVolume.Lattice → Int))
+      (@Set.ofPred.{0} (SquareIce.InfiniteVolume.Lattice → Int) fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+            @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+      f →
+    ∀ ⦃g : SquareIce.InfiniteVolume.Lattice → Int⦄,
+      @Membership.mem.{0, 0} (SquareIce.InfiniteVolume.Lattice → Int) (Set.{0} (SquareIce.InfiniteVolume.Lattice → Int))
+          (@Set.instMembership.{0} (SquareIce.InfiniteVolume.Lattice → Int))
+          (@Set.ofPred.{0} (SquareIce.InfiniteVolume.Lattice → Int) fun f =>
+            And (SquareIce.OneLipschitz f)
+              (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+          g →
+        And
+          (SquareIce.OneLipschitz
+            (@Min.min.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+              (@SemilatticeInf.toMin.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                (@Lattice.toSemilatticeInf.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (@Pi.instLattice.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i => instLatticeInt)))
+              f g))
+          (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+            @Eq.{1} Int
+              (@Min.min.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                (@SemilatticeInf.toMin.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                  (@Lattice.toSemilatticeInf.{0} (SquareIce.InfiniteVolume.Lattice → Int)
+                    (@Pi.instLattice.{0, 0} SquareIce.InfiniteVolume.Lattice (fun a => Int) fun i => instLatticeInt)))
+                f g x)
+              (@SquareIce.TorusLimit.twoGaugeHeight L inst a x))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreSublattice._proof_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibre_inf_apply : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (f g : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+            @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+      (@Min.min.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@SemilatticeInf.toMin.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@Lattice.toSemilatticeInf.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@DistribLattice.toLattice.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice L inst D
+                a))))
+        f g)
+      x)
+    (@Min.min.{0} Int Int.instMin
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+        f x)
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+        g x))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibre_inf_apply depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibre_modEq_two : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (f g : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) (x : SquareIce.InfiniteVolume.Lattice),
+  Int.ModEq (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+            @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+      f x)
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+            @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+      g x)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibre_modEq_two depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibre_sup_apply : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (f g : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int
+    (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+      (fun f =>
+        And (SquareIce.OneLipschitz f)
+          (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+            @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+      (@Max.max.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+        (@SemilatticeSup.toMax.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+          (@Lattice.toSemilatticeSup.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+            (@DistribLattice.toLattice.{0} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibreDistribLattice L inst D
+                a))))
+        f g)
+      x)
+    (@Max.max.{0} Int Int.instMax
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+        f x)
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+        g x))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarHeightFibre_sup_apply depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L} →
+      @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+        {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool} →
+          @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+              (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+            @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a →
+              @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection._proof_1 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L},
+  @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+    ∀ {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool},
+      @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+        ∀ (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+          And
+            (SquareIce.OneLipschitz
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight L inst D a f))
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int
+                (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight L inst D a f x)
+                (@SquareIce.TorusLimit.twoGaugeHeight L inst a x))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection.congr_simp : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  (hD : @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D)
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  (ha :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D (@SquareIce.TorusLimit.twoGaugeHeight L inst a))
+  (f f_1 : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  @Eq.{1} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) f f_1 →
+    @Eq.{1} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection L inst D hD a ha f)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection L inst D hD a ha f_1)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflectionEquiv : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L} →
+      @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D →
+        {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool} →
+          @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D
+              (@SquareIce.TorusLimit.twoGaugeHeight L inst a) →
+            Equiv.{1, 1} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+              (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflectionEquiv depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection_apply_inside : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  (hD : @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D)
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  (ha :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D (@SquareIce.TorusLimit.twoGaugeHeight L inst a))
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) {x : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x →
+    @Eq.{1} Int
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection L inst D hD a ha f) x)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+        (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D)))
+        (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+          (fun f =>
+            And (SquareIce.OneLipschitz f)
+              (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+          f x))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection_apply_inside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection_apply_outside : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  (hD : @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D)
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  (ha :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D (@SquareIce.TorusLimit.twoGaugeHeight L inst a))
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) {x : SquareIce.InfiniteVolume.Lattice},
+  x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D →
+    @Eq.{1} Int
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection L inst D hD a ha f) x)
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+        f x)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection_apply_outside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection_involution : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  (hD : @SquareIce.TorusLimit.DKKLMAuxiliary.InteriorInFundamentalSquare L D)
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  (ha :
+    @SquareIce.TorusLimit.DKKLMAuxiliary.Homogeneous.BoundaryHeight L D (@SquareIce.TorusLimit.twoGaugeHeight L inst a))
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a),
+  @Eq.{1} (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a)
+    (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection L inst D hD a ha
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection L inst D hD a ha f))
+    f
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.planarReflection_involution depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.referencePlanarHeightFibre : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) →
+      (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) →
+        @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.referencePlanarHeightFibre depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.referencePlanarHeightFibre._boxed does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.referencePlanarHeightFibre._proof_1 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool),
+  And (SquareIce.OneLipschitz (@SquareIce.TorusLimit.twoGaugeHeight L inst a))
+    (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+      @Eq.{1} Int (@SquareIce.TorusLimit.twoGaugeHeight L inst a x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.referencePlanarHeightFibre._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.referencePlanarHeightFibre._redArg does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight : {L : Nat} →
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L] →
+    (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L) →
+      (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool) →
+        @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a → SquareIce.InfiniteVolume.Lattice → Int
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight.eq_1 : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  (D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L)
+  (a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool)
+  (f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a) (x : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} Int (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight L inst D a f x)
+    (@ite.{1} Int
+      (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+        (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+        (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x)
+      (Classical.propDecidable
+        (@Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+          (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+          (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x))
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+        (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D)))
+        (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+          (fun f =>
+            And (SquareIce.OneLipschitz f)
+              (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+          f x))
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+        f x))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight_inside : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  {f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a} {x : SquareIce.InfiniteVolume.Lattice},
+  @Membership.mem.{0, 0} SquareIce.InfiniteVolume.Lattice (Set.{0} SquareIce.InfiniteVolume.Lattice)
+      (@Set.instMembership.{0} SquareIce.InfiniteVolume.Lattice)
+      (@SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D) x →
+    @Eq.{1} Int (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight L inst D a f x)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+        (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+          (@SquareIce.TorusLimit.twoGaugeHeight L inst a
+            (@SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain.plusFace L D)))
+        (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+          (fun f =>
+            And (SquareIce.OneLipschitz f)
+              (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+                @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+          f x))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight_inside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight_outside : ∀ {L : Nat}
+  [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) L]
+  {D : SquareIce.TorusLimit.DKKLMAuxiliary.PolarDomain L}
+  {a : Prod.{0, 0} (@SquareIce.TorusLimit.ZeroWindingEnvironment L inst) Bool}
+  {f : @SquareIce.TorusLimit.DKKLMAuxiliary.PlanarHeightFibre L inst D a} {x : SquareIce.InfiniteVolume.Lattice},
+  x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D →
+    @Eq.{1} Int (@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight L inst D a f x)
+      (@Subtype.val.{1} (SquareIce.InfiniteVolume.Lattice → Int)
+        (fun f =>
+          And (SquareIce.OneLipschitz f)
+            (∀ x ∉ @SquareIce.TorusLimit.DKKLMAuxiliary.planarInterior L D,
+              @Eq.{1} Int (f x) (@SquareIce.TorusLimit.twoGaugeHeight L inst a x)))
+        f x)
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.reflectPlanarHeight_outside depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.unitAdjacentLoop : SquareIce.InfiniteVolume.Lattice →
+  List.{0} SquareIce.InfiniteVolume.Lattice
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.unitAdjacentLoop does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.unitAdjacentLoop._closed_0 does not depend on any axioms
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.unitAdjacentLoop._closed_1 does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.unitAdjacentLoop.eq_1 : ∀
+  (seed : SquareIce.InfiniteVolume.Lattice),
+  @Eq.{1} (List.{0} SquareIce.InfiniteVolume.Lattice)
+    (SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.unitAdjacentLoop seed)
+    (@List.cons.{0} SquareIce.InfiniteVolume.Lattice
+      (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice (Prod.{0, 0} Int Int) SquareIce.InfiniteVolume.Lattice
+        (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) seed
+        (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+          (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+      (@List.cons.{0} SquareIce.InfiniteVolume.Lattice
+        (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice (Prod.{0, 0} Int Int) SquareIce.InfiniteVolume.Lattice
+          (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) seed
+          (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+            (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+        (@List.cons.{0} SquareIce.InfiniteVolume.Lattice
+          (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice (Prod.{0, 0} Int Int) SquareIce.InfiniteVolume.Lattice
+            (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd)) seed
+            (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+          (@List.cons.{0} SquareIce.InfiniteVolume.Lattice
+            (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice (Prod.{0, 0} Int Int)
+              SquareIce.InfiniteVolume.Lattice
+              (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd))
+              seed
+              (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+            (@List.cons.{0} SquareIce.InfiniteVolume.Lattice
+              (@HAdd.hAdd.{0, 0, 0} SquareIce.InfiniteVolume.Lattice (Prod.{0, 0} Int Int)
+                SquareIce.InfiniteVolume.Lattice
+                (@instHAdd.{0} SquareIce.InfiniteVolume.Lattice (@Prod.instAdd.{0, 0} Int Int Int.instAdd Int.instAdd))
+                seed
+                (@Prod.mk.{0, 0} Int Int (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+                  (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+              (@List.nil.{0} SquareIce.InfiniteVolume.Lattice))))))
+SquareIce.TorusLimit.DKKLMAuxiliary.PlanarLowHeightFiniteEnergy.unitAdjacentLoop.eq_1 does not depend on any axioms
+Audited 71 declarations in SquareIce.TorusLimit.PlanarLowHeightFiniteEnergy

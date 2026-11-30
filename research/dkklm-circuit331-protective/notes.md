@@ -55,3 +55,24 @@ envelope, its adaptive exterior edges/support, the uniform positive local
 fibre count and consequent adaptive decrement remain open. The new conditional
 results are useful functional interfaces for these future proofs, not evidence
 that these premises can be waived.
+
+## 7. Four additional conditional infrastructure packages
+
+The previously unintegrated first-round polar/adaptive bridge (28), fixed-path
+exterior support (25), canonical negative-circuit planar transport (14), and
+quantitative scaling (15) were read and rechecked against current inputs. Their
+five-module build and a full 1,723-source/1,095-audit serial registry passed.
+They remain conditional on highest-path geometry, uniform circuit statistics,
+and positive local protective mass, not completed QIP inputs.
+
+## 8. Bounded geometric and finite-probabilistic ingredients
+
+Eight submissions in the next round were read, reproduced, and accepted with
+bounded scopes. They add radial four-cell geometry, nested intermediate-level
+structure, a progress-monotone envelope with a sharp backtracking obstruction,
+uniform small-scale diamond geometry, adaptive exterior conditioning, a
+nondegenerate period-32 finite circuit count, low-height homogeneous finite
+energy, and exact nonnegative-boundary factor-two pushing with least signed
+extension. The final 1,733-source/1,104-audit serial registry passed. These do
+not construct the complete high-height/intermediate-level estimate or a general
+highest crossing with a uniform protective decrement.

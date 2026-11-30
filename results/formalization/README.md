@@ -1,12 +1,11 @@
-**Publication status:** the consolidated **1,719-source / 1,091-audit** gate is
-complete. It integrates the two supplied E8 geometric/planar audits and two
-accepted bounded conditional packages for planar probability transport and
-protective disjointness. See [SMX2S7U2N_INTEGRATION.md](SMX2S7U2N_INTEGRATION.md)
-for the exact results and [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md)
-for current limitations. DKKLM (331), the canonical highest crossing, the
-uniform positive fibre count, the adaptive decrement, `qip` and `thm:main`
-remain open. The earlier 1,715/1,087 main-6 checkpoint is retained below as
-historical provenance.
+**Publication status:** the consolidated **1,733-source / 1,104-audit** gate is
+complete. It integrates the two supplied E8 audits and the bounded transport,
+protective, adaptive, finite-energy and plane-geometry mechanisms. See
+[SMX2W2I95_INTEGRATION.md](SMX2W2I95_INTEGRATION.md) for the latest exact results
+and [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md) for the open obligations.
+DKKLM (331), the canonical highest crossing, the uniform positive fibre count,
+the adaptive decrement, `qip` and `thm:main` remain open. Earlier module/audit
+checkpoints are retained below as historical provenance.
 The earlier eight-module/259-declaration bridge integration is
 recorded in [ORDERED_PROBABILITY_INTEGRATION.md](ORDERED_PROBABILITY_INTEGRATION.md),
 including the checked fixed-angle obstruction to the proposed arm-dyadic

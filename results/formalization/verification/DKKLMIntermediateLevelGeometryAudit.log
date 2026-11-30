@@ -1,0 +1,1042 @@
+SquareIce.DKKLMIntermediateLevelGeometry.isPreconnected_boundedComplementInterior : ∀ (P : Pick.LatticePolygon),
+  P.IsSimple →
+    @IsPreconnected.{0} (Prod.{0, 0} Real Real)
+      (@instTopologicalSpaceProd.{0, 0} Real Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+      (SquareIce.boundedComplementInterior P)
+@SquareIce.DKKLMIntermediateLevelGeometry.exists_exactLevelAgreementCircuit : ∀ {h : Prod.{0, 0} Int Int → Int},
+  @Eq.{1} Int
+      (h
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) →
+    SquareIce.OneLipschitz h →
+      ∀ {κ : Int} {γ : List.{0} (Prod.{0, 0} Int Int)},
+        SquareIce.SignedAgreementCircuit h κ γ →
+          ∃ k,
+            And (@Even.{0} Int Int.instAdd k)
+              (SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ)
+@SquareIce.DKKLMIntermediateLevelGeometry.disjoint_pathTrace_exactLevelAgreementCircuit_of_ne : ∀
+  {h : Prod.{0, 0} Int Int → Int} {k l : Int} {γ δ : List.{0} (Prod.{0, 0} Int Int)},
+  @Ne.{1} Int k l →
+    SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ →
+      SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h l δ →
+        @Disjoint.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompletePartialOrder.toPartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                  (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+          (@CompletePartialOrder.toOrderBot.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                  (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+          (SquareIce.RaySpinka.PlanarDuality.PathTrace γ) (SquareIce.RaySpinka.PlanarDuality.PathTrace δ)
+@SquareIce.DKKLMIntermediateLevelGeometry.disjoint_agreementCircuitPolygon_boundary_of_ne : ∀
+  {h : Prod.{0, 0} Int Int → Int} {k l : Int} {γ δ : List.{0} (Prod.{0, 0} Int Int)},
+  @Ne.{1} Int k l →
+    ∀ (C : SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ)
+      (D : SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h l δ),
+      @Disjoint.{0} (Set.{0} (Prod.{0, 0} Real Real))
+        (@CompletePartialOrder.toPartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+        (@CompletePartialOrder.toOrderBot.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+        (@SquareIce.agreementCircuitPolygon h
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) k
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            γ ⋯).boundary
+        (@SquareIce.agreementCircuitPolygon h
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) l
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            δ ⋯).boundary
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.negative_of_odd_index : ∀
+  {h : Prod.{0, 0} Int Int → Int} {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (F : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) {j : Nat},
+  @Eq.{1} Nat (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    SquareIce.SignedAgreementCircuit h
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F i)
+@SquareIce.DKKLMIntermediateLevelGeometry.boundedComplementInterior_subset_of_outer_vertex : ∀
+  {h : Prod.{0, 0} Int Int → Int} {κ ι : Int} {γ δ : List.{0} (Prod.{0, 0} Int Int)}
+  (C : SquareIce.SignedAgreementCircuit h κ γ) (D : SquareIce.SignedAgreementCircuit h ι δ),
+  @Disjoint.{0} (Set.{0} (Prod.{0, 0} Real Real))
+      (@CompletePartialOrder.toPartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+        (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+      (@CompletePartialOrder.toOrderBot.{0} (Set.{0} (Prod.{0, 0} Real Real))
+        (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+      (SquareIce.RaySpinka.PlanarDuality.PathTrace γ) (SquareIce.RaySpinka.PlanarDuality.PathTrace δ) →
+    ∀ {s : Prod.{0, 0} Real Real},
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C)) s →
+        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+            (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h ι δ D)) s →
+          ∀ {z : Prod.{0, 0} Int Int},
+            @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+                (@List.instMembership.{0} (Prod.{0, 0} Int Int)) δ z →
+              Pick.toReal z ∉ SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C) →
+                @LE.le.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instLE.{0} (Prod.{0, 0} Real Real))
+                  (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C))
+                  (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h ι δ D))
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.nested_of_outer_vertex : ∀
+  {h : Prod.{0, 0} Int Int → Int} {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (F : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+  {i j : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))},
+  @Ne.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) i j →
+    ∀ {z : Prod.{0, 0} Int Int},
+      @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+          (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+          (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F j) z →
+        Pick.toReal z ∉
+            SquareIce.boundedComplementInterior
+              (@SquareIce.agreementCircuitPolygon h
+                (SquareIce.signPow
+                  (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                    (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F i) ⋯) →
+          @LE.le.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instLE.{0} (Prod.{0, 0} Real Real))
+            (SquareIce.boundedComplementInterior
+              (@SquareIce.agreementCircuitPolygon h
+                (SquareIce.signPow
+                  (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                    (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F i) ⋯))
+            (SquareIce.boundedComplementInterior
+              (@SquareIce.agreementCircuitPolygon h
+                (SquareIce.signPow
+                  (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                    (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel j)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F j) ⋯))
+@SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit : (Prod.{0, 0} Int Int → Int) →
+  Int → List.{0} (Prod.{0, 0} Int Int) → Prop
+SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit depends on axioms: [propext]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily : (Prod.{0, 0} Int Int → Int) →
+  Prod.{0, 0} Int Int → Nat → Nat → Type
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily does not depend on any axioms
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily._sizeOf_1 : {h : Prod.{0, 0} Int Int → Int} →
+  {seed : Prod.{0, 0} Int Int} →
+    {r R : Nat} → SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R → Nat
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily._sizeOf_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily._sizeOf_inst : (h :
+    Prod.{0, 0} Int Int → Int) →
+  (seed : Prod.{0, 0} Int Int) →
+    (r R : Nat) → SizeOf.{1} (SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily._sizeOf_inst depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.annulus : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (self : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  SquareIce.CircuitInAnnulus seed r R
+    (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R self i)
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.annulus depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.casesOn : {h : Prod.{0, 0} Int Int → Int} →
+  {seed : Prod.{0, 0} Int Int} →
+    {r R : Nat} →
+      {motive : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R → Sort u} →
+        (t : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R) →
+          ((circuit :
+                Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int)) →
+              (exactLevel :
+                  ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                    SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+                      (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit i)) →
+                (annulus :
+                    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                      SquareIce.CircuitInAnnulus seed r R (circuit i)) →
+                  (surrounds :
+                      ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                          (SquareIce.boundedComplementInterior
+                            (@SquareIce.agreementCircuitPolygon h
+                              (SquareIce.signPow
+                                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                                  (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                              (circuit i) ⋯))
+                          (Pick.toReal seed)) →
+                    motive
+                      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk h seed r R circuit
+                        exactLevel annulus surrounds)) →
+            motive t
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.casesOn depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit : {h : Prod.{0, 0} Int Int → Int} →
+  {seed : Prod.{0, 0} Int Int} →
+    {r R : Nat} →
+      SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R →
+        Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int)
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit does not depend on any axioms
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.ctorIdx : {h : Prod.{0, 0} Int Int → Int} →
+  {seed : Prod.{0, 0} Int Int} →
+    {r R : Nat} → SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R → Nat
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.ctorIdx does not depend on any axioms
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.disjoint_pathTrace : ∀
+  {h : Prod.{0, 0} Int Int → Int} {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (F : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+  {i j : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))},
+  @Ne.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) i j →
+    @Disjoint.{0} (Set.{0} (Prod.{0, 0} Real Real))
+      (@CompletePartialOrder.toPartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+        (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+      (@CompletePartialOrder.toOrderBot.{0} (Set.{0} (Prod.{0, 0} Real Real))
+        (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+      (SquareIce.RaySpinka.PlanarDuality.PathTrace
+        (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F i))
+      (SquareIce.RaySpinka.PlanarDuality.PathTrace
+        (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F j))
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.disjoint_pathTrace depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.exactLevel : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (self : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+    (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+    (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R self i)
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.exactLevel depends on axioms: [propext]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk : {h : Prod.{0, 0} Int Int → Int} →
+  {seed : Prod.{0, 0} Int Int} →
+    {r R : Nat} →
+      (circuit : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int)) →
+        (exactLevel :
+            ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+              SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+                (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit i)) →
+          (∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+              SquareIce.CircuitInAnnulus seed r R (circuit i)) →
+            (∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                  (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                  (SquareIce.boundedComplementInterior
+                    (@SquareIce.agreementCircuitPolygon h
+                      (SquareIce.signPow
+                        (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                          (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                      (circuit i) ⋯))
+                  (Pick.toReal seed)) →
+              SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk._flat_ctor : {h :
+    Prod.{0, 0} Int Int → Int} →
+  {seed : Prod.{0, 0} Int Int} →
+    {r R : Nat} →
+      (circuit : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int)) →
+        (exactLevel :
+            ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+              SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+                (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit i)) →
+          (∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+              SquareIce.CircuitInAnnulus seed r R (circuit i)) →
+            (∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                  (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                  (SquareIce.boundedComplementInterior
+                    (@SquareIce.agreementCircuitPolygon h
+                      (SquareIce.signPow
+                        (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                          (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                      (circuit i) ⋯))
+                  (Pick.toReal seed)) →
+              SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk._flat_ctor depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk.inj : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  {circuit : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int)}
+  {exactLevel :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+        (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit i)}
+  {annulus :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.CircuitInAnnulus seed r R (circuit i)}
+  {surrounds :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+        (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+        (SquareIce.boundedComplementInterior
+          (@SquareIce.agreementCircuitPolygon h
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            (circuit i) ⋯))
+        (Pick.toReal seed)}
+  {circuit_1 : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int)}
+  {exactLevel_1 :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+        (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit_1 i)}
+  {annulus_1 :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.CircuitInAnnulus seed r R (circuit_1 i)}
+  {surrounds_1 :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+        (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+        (SquareIce.boundedComplementInterior
+          (@SquareIce.agreementCircuitPolygon h
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            (circuit_1 i) ⋯))
+        (Pick.toReal seed)},
+  @Eq.{1} (SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk h seed r R circuit exactLevel annulus
+        surrounds)
+      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk h seed r R circuit_1 exactLevel_1
+        annulus_1 surrounds_1) →
+    @Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int))
+      circuit circuit_1
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk.inj depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk.injEq : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (circuit : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int))
+  (exactLevel :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+        (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit i))
+  (annulus :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.CircuitInAnnulus seed r R (circuit i))
+  (surrounds :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+        (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+        (SquareIce.boundedComplementInterior
+          (@SquareIce.agreementCircuitPolygon h
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            (circuit i) ⋯))
+        (Pick.toReal seed))
+  (circuit_1 : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int))
+  (exactLevel_1 :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+        (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit_1 i))
+  (annulus_1 :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.CircuitInAnnulus seed r R (circuit_1 i))
+  (surrounds_1 :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+        (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+        (SquareIce.boundedComplementInterior
+          (@SquareIce.agreementCircuitPolygon h
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            (circuit_1 i) ⋯))
+        (Pick.toReal seed)),
+  @Eq.{1} Prop
+    (@Eq.{1} (SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk h seed r R circuit exactLevel annulus
+        surrounds)
+      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk h seed r R circuit_1 exactLevel_1
+        annulus_1 surrounds_1))
+    (@Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int))
+      circuit circuit_1)
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk.injEq depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk.noConfusion : {h :
+    Prod.{0, 0} Int Int → Int} →
+  {seed : Prod.{0, 0} Int Int} →
+    {r R : Nat} →
+      {P : Sort u} →
+        {circuit :
+            Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int)} →
+          {exactLevel :
+              ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+                  (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit i)} →
+            {annulus :
+                ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                  SquareIce.CircuitInAnnulus seed r R (circuit i)} →
+              {surrounds :
+                  ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                    @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                      (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                      (SquareIce.boundedComplementInterior
+                        (@SquareIce.agreementCircuitPolygon h
+                          (SquareIce.signPow
+                            (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                              (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                          (circuit i) ⋯))
+                      (Pick.toReal seed)} →
+                {circuit' :
+                    Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) →
+                      List.{0} (Prod.{0, 0} Int Int)} →
+                  {exactLevel' :
+                      ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                        SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+                          (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit' i)} →
+                    {annulus' :
+                        ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                          SquareIce.CircuitInAnnulus seed r R (circuit' i)} →
+                      {surrounds' :
+                          ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                            @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                              (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                              (SquareIce.boundedComplementInterior
+                                (@SquareIce.agreementCircuitPolygon h
+                                  (SquareIce.signPow
+                                    (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                                      (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                                      (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                                  (circuit' i) ⋯))
+                              (Pick.toReal seed)} →
+                        @Eq.{1} (SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+                            (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk h seed r R
+                              circuit exactLevel annulus surrounds)
+                            (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk h seed r R
+                              circuit' exactLevel' annulus' surrounds') →
+                          (@Eq.{1}
+                                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) →
+                                  List.{0} (Prod.{0, 0} Int Int))
+                                circuit circuit' →
+                              P) →
+                            P
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk.noConfusion depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk.sizeOf_spec : ∀
+  {h : Prod.{0, 0} Int Int → Int} {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (circuit : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int))
+  (exactLevel :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+        (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit i))
+  (annulus :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      SquareIce.CircuitInAnnulus seed r R (circuit i))
+  (surrounds :
+    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+        (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+        (SquareIce.boundedComplementInterior
+          (@SquareIce.agreementCircuitPolygon h
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            (circuit i) ⋯))
+        (Pick.toReal seed)),
+  @Eq.{1} Nat
+    (@SizeOf.sizeOf.{1} (SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+      (SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily._sizeOf_inst h seed r R)
+      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk h seed r R circuit exactLevel annulus
+        surrounds))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk.sizeOf_spec depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.negative_of_odd_index : ∀
+  {h : Prod.{0, 0} Int Int → Int} {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (F : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) {j : Nat},
+  @Eq.{1} Nat (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    SquareIce.SignedAgreementCircuit h
+      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F i)
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.negative_of_odd_index depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.negative_of_odd_index._proof_1_1 : ∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) {j : Nat},
+  @Eq.{1} Nat (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    Not
+        (@Eq.{1} Int
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+            (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6)))
+            (@Nat.cast.{0} Int instNatCastInt
+              (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)))
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int
+            (@instHAdd.{0} Int (@Distrib.toAdd.{0} Int (@instDistribOfSemiring.{0} Int Int.instSemiring)))
+            (@HMul.hMul.{0, 0, 0} Int Int Int
+              (@instHMul.{0} Int (@Distrib.toMul.{0} Int (@instDistribOfSemiring.{0} Int Int.instSemiring)))
+              (@OfNat.ofNat.{0} Int (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} Int (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} Int
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} Int
+                      (@NonAssocSemiring.toAddCommMonoidWithOne.{0} Int
+                        (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring))))
+                  Odd._proof_1))
+              (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Nat.cast.{0} Int instNatCastInt j)
+                (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3)))))
+            (@OfNat.ofNat.{0} Int (nat_lit 1)
+              (@One.toOfNat1.{0} Int
+                (@AddMonoidWithOne.toOne.{0} Int
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} Int
+                    (@NonAssocSemiring.toAddCommMonoidWithOne.{0} Int
+                      (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring)))))))) →
+      False
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.negative_of_odd_index._proof_1_1 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.nested_of_outer_vertex : ∀
+  {h : Prod.{0, 0} Int Int → Int} {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (F : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+  {i j : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))},
+  @Ne.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) i j →
+    ∀ {z : Prod.{0, 0} Int Int},
+      @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+          (@List.instMembership.{0} (Prod.{0, 0} Int Int))
+          (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F j) z →
+        Pick.toReal z ∉
+            SquareIce.boundedComplementInterior
+              (@SquareIce.agreementCircuitPolygon h
+                (SquareIce.signPow
+                  (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                    (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F i) ⋯) →
+          @LE.le.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instLE.{0} (Prod.{0, 0} Real Real))
+            (SquareIce.boundedComplementInterior
+              (@SquareIce.agreementCircuitPolygon h
+                (SquareIce.signPow
+                  (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                    (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F i) ⋯))
+            (SquareIce.boundedComplementInterior
+              (@SquareIce.agreementCircuitPolygon h
+                (SquareIce.signPow
+                  (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                    (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel j)
+                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F j) ⋯))
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.nested_of_outer_vertex depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.noConfusion : {P : Sort u} →
+  {h : Prod.{0, 0} Int Int → Int} →
+    {seed : Prod.{0, 0} Int Int} →
+      {r R : Nat} →
+        {t : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R} →
+          {h' : Prod.{0, 0} Int Int → Int} →
+            {seed' : Prod.{0, 0} Int Int} →
+              {r' R' : Nat} →
+                {t' : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h' seed' r' R'} →
+                  @Eq.{1} (Prod.{0, 0} Int Int → Int) h h' →
+                    @Eq.{1} (Prod.{0, 0} Int Int) seed seed' →
+                      @Eq.{1} Nat r r' →
+                        @Eq.{1} Nat R R' →
+                          @HEq.{1} (SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+                              t (SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h' seed' r' R')
+                              t' →
+                            @SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.noConfusionType.{u}
+                              P h seed r R t h' seed' r' R' t'
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.noConfusion depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.noConfusionType : Sort u →
+  {h : Prod.{0, 0} Int Int → Int} →
+    {seed : Prod.{0, 0} Int Int} →
+      {r R : Nat} →
+        SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R →
+          {h' : Prod.{0, 0} Int Int → Int} →
+            {seed' : Prod.{0, 0} Int Int} →
+              {r' R' : Nat} →
+                SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h' seed' r' R' → Sort u
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.noConfusionType depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.positive_of_even_index : ∀
+  {h : Prod.{0, 0} Int Int → Int} {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (F : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) {j : Nat},
+  @Eq.{1} Nat (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j) →
+    SquareIce.SignedAgreementCircuit h (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F i)
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.positive_of_even_index depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.positive_of_even_index._proof_1_1 : ∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) {j : Nat},
+  @Eq.{1} Nat (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j) →
+    Not
+        (@Eq.{1} Int
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+            (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6)))
+            (@Nat.cast.{0} Int instNatCastInt
+              (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)))
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Nat.cast.{0} Int instNatCastInt j)
+              (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3))))
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (@Nat.cast.{0} Int instNatCastInt j)
+              (@OfNat.ofNat.{0} Int (nat_lit 3) (@instOfNat (nat_lit 3)))))) →
+      False
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.positive_of_even_index._proof_1_1 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.rec : {h : Prod.{0, 0} Int Int → Int} →
+  {seed : Prod.{0, 0} Int Int} →
+    {r R : Nat} →
+      {motive : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R → Sort u} →
+        ((circuit :
+              Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int)) →
+            (exactLevel :
+                ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                  SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+                    (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit i)) →
+              (annulus :
+                  ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                    SquareIce.CircuitInAnnulus seed r R (circuit i)) →
+                (surrounds :
+                    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                        (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                        (SquareIce.boundedComplementInterior
+                          (@SquareIce.agreementCircuitPolygon h
+                            (SquareIce.signPow
+                              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                                (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                            (circuit i) ⋯))
+                        (Pick.toReal seed)) →
+                  motive
+                    (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk h seed r R circuit
+                      exactLevel annulus surrounds)) →
+          (t : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R) → motive t
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.rec depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.recOn : {h : Prod.{0, 0} Int Int → Int} →
+  {seed : Prod.{0, 0} Int Int} →
+    {r R : Nat} →
+      {motive : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R → Sort u} →
+        (t : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R) →
+          ((circuit :
+                Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) → List.{0} (Prod.{0, 0} Int Int)) →
+              (exactLevel :
+                  ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                    SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+                      (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i) (circuit i)) →
+                (annulus :
+                    ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                      SquareIce.CircuitInAnnulus seed r R (circuit i)) →
+                  (surrounds :
+                      ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+                        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+                          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+                          (SquareIce.boundedComplementInterior
+                            (@SquareIce.agreementCircuitPolygon h
+                              (SquareIce.signPow
+                                (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+                                  (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+                                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+                              (circuit i) ⋯))
+                          (Pick.toReal seed)) →
+                    motive
+                      (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.mk h seed r R circuit
+                        exactLevel annulus surrounds)) →
+            motive t
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.recOn depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.sign_reverse_succ : ∀
+  {h : Prod.{0, 0} Int Int → Int} {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (F : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 43) (instOfNatNat (nat_lit 43)))),
+  SquareIce.SignedAgreementCircuit h
+    (@Neg.neg.{0} Int Int.instNegInt
+      (SquareIce.signPow
+        (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+          (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel
+            (@Fin.castSucc (@OfNat.ofNat.{0} Nat (nat_lit 43) (instOfNatNat (nat_lit 43))) i))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))))
+    (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R F
+      (@Fin.succ (@OfNat.ofNat.{0} Nat (nat_lit 43) (instOfNatNat (nat_lit 43))) i))
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.sign_reverse_succ depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.sign_reverse_succ._proof_1_2 : ∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 43) (instOfNatNat (nat_lit 43)))),
+  Not
+      (@Eq.{1} Int
+        (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+            (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel
+              (@Fin.castSucc (@OfNat.ofNat.{0} Nat (nat_lit 43) (instOfNatNat (nat_lit 43))) i))
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+          (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+            (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel
+              (@Fin.castSucc (@OfNat.ofNat.{0} Nat (nat_lit 43) (instOfNatNat (nat_lit 43))) i))
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+    False
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.sign_reverse_succ._proof_1_2 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.surrounds : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {seed : Prod.{0, 0} Int Int} {r R : Nat}
+  (self : SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily h seed r R)
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+    (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+    (SquareIce.boundedComplementInterior
+      (@SquareIce.agreementCircuitPolygon h
+        (SquareIce.signPow
+          (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+            (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+        (@SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.circuit h seed r R self i) ⋯))
+    (Pick.toReal seed)
+SquareIce.DKKLMIntermediateLevelGeometry.IntermediateLevelCircuitFamily.surrounds depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.boundedComplementInterior_subset_of_outer_vertex : ∀
+  {h : Prod.{0, 0} Int Int → Int} {κ ι : Int} {γ δ : List.{0} (Prod.{0, 0} Int Int)}
+  (C : SquareIce.SignedAgreementCircuit h κ γ) (D : SquareIce.SignedAgreementCircuit h ι δ),
+  @Disjoint.{0} (Set.{0} (Prod.{0, 0} Real Real))
+      (@CompletePartialOrder.toPartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+        (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+      (@CompletePartialOrder.toOrderBot.{0} (Set.{0} (Prod.{0, 0} Real Real))
+        (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+      (SquareIce.RaySpinka.PlanarDuality.PathTrace γ) (SquareIce.RaySpinka.PlanarDuality.PathTrace δ) →
+    ∀ {s : Prod.{0, 0} Real Real},
+      @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+          (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+          (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C)) s →
+        @Membership.mem.{0, 0} (Prod.{0, 0} Real Real) (Set.{0} (Prod.{0, 0} Real Real))
+            (@Set.instMembership.{0} (Prod.{0, 0} Real Real))
+            (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h ι δ D)) s →
+          ∀ {z : Prod.{0, 0} Int Int},
+            @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+                (@List.instMembership.{0} (Prod.{0, 0} Int Int)) δ z →
+              Pick.toReal z ∉ SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C) →
+                @LE.le.{0} (Set.{0} (Prod.{0, 0} Real Real)) (@Set.instLE.{0} (Prod.{0, 0} Real Real))
+                  (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h κ γ C))
+                  (SquareIce.boundedComplementInterior (@SquareIce.agreementCircuitPolygon h ι δ D))
+SquareIce.DKKLMIntermediateLevelGeometry.boundedComplementInterior_subset_of_outer_vertex depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.disjoint_agreementCircuitPolygon_boundary_of_ne : ∀
+  {h : Prod.{0, 0} Int Int → Int} {k l : Int} {γ δ : List.{0} (Prod.{0, 0} Int Int)},
+  @Ne.{1} Int k l →
+    ∀ (C : SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ)
+      (D : SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h l δ),
+      @Disjoint.{0} (Set.{0} (Prod.{0, 0} Real Real))
+        (@CompletePartialOrder.toPartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+        (@CompletePartialOrder.toOrderBot.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+        (@SquareIce.agreementCircuitPolygon h
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) k
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            γ ⋯).boundary
+        (@SquareIce.agreementCircuitPolygon h
+            (SquareIce.signPow
+              (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) l
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+            δ ⋯).boundary
+SquareIce.DKKLMIntermediateLevelGeometry.disjoint_agreementCircuitPolygon_boundary_of_ne depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.disjoint_agreementCircuitPolygon_boundary_of_ne._proof_1_1 : ∀
+  {γ : List.{0} (Prod.{0, 0} Int Int)} {δ : List.{0} (Prod.{0, 0} Int Int)} (i : Nat),
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@List.length.{0} (Prod.{0, 0} Int Int) γ) →
+    ∀ (j : Nat), Not (@LT.lt.{0} Nat instLTNat i (@List.length.{0} (Prod.{0, 0} Int Int) γ)) → False
+SquareIce.DKKLMIntermediateLevelGeometry.disjoint_agreementCircuitPolygon_boundary_of_ne._proof_1_1 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.disjoint_agreementCircuitPolygon_boundary_of_ne._proof_1_2 : ∀
+  {γ : List.{0} (Prod.{0, 0} Int Int)} {δ : List.{0} (Prod.{0, 0} Int Int)} (i j : Nat),
+  @LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) j
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@List.length.{0} (Prod.{0, 0} Int Int) δ) →
+    Not (@LT.lt.{0} Nat instLTNat j (@List.length.{0} (Prod.{0, 0} Int Int) δ)) → False
+SquareIce.DKKLMIntermediateLevelGeometry.disjoint_agreementCircuitPolygon_boundary_of_ne._proof_1_2 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.disjoint_exactLevelAgreementCircuit_of_ne : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {k l : Int} {γ δ : List.{0} (Prod.{0, 0} Int Int)},
+  @Ne.{1} Int k l →
+    SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ →
+      SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h l δ →
+        @List.Disjoint.{0} (Prod.{0, 0} Int Int) γ δ
+SquareIce.DKKLMIntermediateLevelGeometry.disjoint_exactLevelAgreementCircuit_of_ne depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.disjoint_pathTrace_exactLevelAgreementCircuit_of_ne : ∀
+  {h : Prod.{0, 0} Int Int → Int} {k l : Int} {γ δ : List.{0} (Prod.{0, 0} Int Int)},
+  @Ne.{1} Int k l →
+    SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ →
+      SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h l δ →
+        @Disjoint.{0} (Set.{0} (Prod.{0, 0} Real Real))
+          (@CompletePartialOrder.toPartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                  (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+          (@CompletePartialOrder.toOrderBot.{0} (Set.{0} (Prod.{0, 0} Real Real))
+            (@CompleteLattice.toCompletePartialOrder.{0} (Set.{0} (Prod.{0, 0} Real Real))
+              (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Prod.{0, 0} Real Real))
+                  (@Set.instCompleteAtomicBooleanAlgebra.{0} (Prod.{0, 0} Real Real))))))
+          (SquareIce.RaySpinka.PlanarDuality.PathTrace γ) (SquareIce.RaySpinka.PlanarDuality.PathTrace δ)
+SquareIce.DKKLMIntermediateLevelGeometry.disjoint_pathTrace_exactLevelAgreementCircuit_of_ne depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel : Fin
+    (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) →
+  Int
+SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel does not depend on any axioms
+SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel._closed_0 does not depend on any axioms
+SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel._closed_1 does not depend on any axioms
+@SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel.eq_1 : ∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  @Eq.{1} Int (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+      (@OfNat.ofNat.{0} Int (nat_lit 12) (@instOfNat (nat_lit 12)))
+      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+        (@Nat.cast.{0} Int instNatCastInt
+          (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i))))
+SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel.eq_1 does not depend on any axioms
+@SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_bounds : ∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  And
+    (@LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 12) (@instOfNat (nat_lit 12)))
+      (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i))
+    (@LE.le.{0} Int Int.instLEInt (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+      (@OfNat.ofNat.{0} Int (nat_lit 98) (@instOfNat (nat_lit 98))))
+SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_bounds depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_bounds._proof_1_2 : ∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  @LT.lt.{0} Nat instLTNat (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)
+      (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) →
+    Not
+        (And
+          (@LE.le.{0} Int Int.instLEInt (@OfNat.ofNat.{0} Int (nat_lit 12) (@instOfNat (nat_lit 12)))
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (@OfNat.ofNat.{0} Int (nat_lit 12) (@instOfNat (nat_lit 12)))
+              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                (@Nat.cast.{0} Int instNatCastInt
+                  (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)))))
+          (@LE.le.{0} Int Int.instLEInt
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (@OfNat.ofNat.{0} Int (nat_lit 12) (@instOfNat (nat_lit 12)))
+              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                (@Nat.cast.{0} Int instNatCastInt
+                  (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i))))
+            (@OfNat.ofNat.{0} Int (nat_lit 98) (@instOfNat (nat_lit 98))))) →
+      False
+SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_bounds._proof_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_divTwo : ∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  @Eq.{1} Int
+    (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+      (SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel i)
+      (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+      (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6)))
+      (@Nat.cast.{0} Int instNatCastInt (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)))
+SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_divTwo depends on axioms: [propext, Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_divTwo._proof_1_2 : ∀
+  (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))),
+  Not
+      (@Eq.{1} Int
+        (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+            (@OfNat.ofNat.{0} Int (nat_lit 12) (@instOfNat (nat_lit 12)))
+            (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+              (@Nat.cast.{0} Int instNatCastInt
+                (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i))))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+          (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6)))
+          (@Nat.cast.{0} Int instNatCastInt
+            (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)))) →
+    False
+SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_divTwo._proof_1_2 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_injective : @Function.Injective.{1, 1}
+  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))) Int
+  SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel
+SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_injective depends on axioms: [propext, Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_injective._proof_1_2 : ∀
+  ⦃i j : Fin (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44)))⦄,
+  @Eq.{1} Int
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+        (@OfNat.ofNat.{0} Int (nat_lit 12) (@instOfNat (nat_lit 12)))
+        (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+          (@Nat.cast.{0} Int instNatCastInt
+            (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i))))
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+        (@OfNat.ofNat.{0} Int (nat_lit 12) (@instOfNat (nat_lit 12)))
+        (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+          (@Nat.cast.{0} Int instNatCastInt
+            (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) j)))) →
+    Not
+        (@Eq.{1} Nat (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) i)
+          (@Fin.val (@OfNat.ofNat.{0} Nat (nat_lit 44) (instOfNatNat (nat_lit 44))) j)) →
+      False
+SquareIce.DKKLMIntermediateLevelGeometry.dkklmIntermediateLevel_injective._proof_1_2 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.evenSpin_of_mem_exactLevelAgreementCircuit : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {k : Int} {γ : List.{0} (Prod.{0, 0} Int Int)},
+  SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ →
+    ∀ {z : Prod.{0, 0} Int Int},
+      @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+          (@List.instMembership.{0} (Prod.{0, 0} Int Int)) γ z →
+        @Eq.{1} Int (SquareIce.evenSpin h z)
+          (SquareIce.signPow
+            (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) k
+              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))
+SquareIce.DKKLMIntermediateLevelGeometry.evenSpin_of_mem_exactLevelAgreementCircuit depends on axioms: [propext]
+@SquareIce.DKKLMIntermediateLevelGeometry.exactLevelAgreementCircuit_add_two_sign : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {k : Int} {γ δ : List.{0} (Prod.{0, 0} Int Int)},
+  SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ →
+    SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) k
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        δ →
+      ∀ {z w : Prod.{0, 0} Int Int},
+        @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+            (@List.instMembership.{0} (Prod.{0, 0} Int Int)) γ z →
+          @Membership.mem.{0, 0} (Prod.{0, 0} Int Int) (List.{0} (Prod.{0, 0} Int Int))
+              (@List.instMembership.{0} (Prod.{0, 0} Int Int)) δ w →
+            @Eq.{1} Int (SquareIce.evenSpin h w) (@Neg.neg.{0} Int Int.instNegInt (SquareIce.evenSpin h z))
+SquareIce.DKKLMIntermediateLevelGeometry.exactLevelAgreementCircuit_add_two_sign depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.exactLevelAgreementCircuit_add_two_sign._proof_1_1 : ∀ {k : Int},
+  Not
+      (@Eq.{1} Int
+        (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv)
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) k
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+          (@HDiv.hDiv.{0, 0, 0} Int Int Int (@instHDiv.{0} Int Int.instDiv) k
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))) →
+    False
+SquareIce.DKKLMIntermediateLevelGeometry.exactLevelAgreementCircuit_add_two_sign._proof_1_1 depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.exists_exactLevelAgreementCircuit : ∀ {h : Prod.{0, 0} Int Int → Int},
+  @Eq.{1} Int
+      (h
+        (@OfNat.ofNat.{0} (Prod.{0, 0} Int Int) (nat_lit 0)
+          (@Zero.toOfNat0.{0} (Prod.{0, 0} Int Int)
+            (@Prod.instZero.{0, 0} Int Int
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+              (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))))))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) →
+    SquareIce.OneLipschitz h →
+      ∀ {κ : Int} {γ : List.{0} (Prod.{0, 0} Int Int)},
+        SquareIce.SignedAgreementCircuit h κ γ →
+          ∃ k,
+            And (@Even.{0} Int Int.instAdd k)
+              (SquareIce.DKKLMIntermediateLevelGeometry.ExactLevelAgreementCircuit h k γ)
+SquareIce.DKKLMIntermediateLevelGeometry.exists_exactLevelAgreementCircuit depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.isPreconnected_boundedComplementInterior : ∀ (P : Pick.LatticePolygon),
+  P.IsSimple →
+    @IsPreconnected.{0} (Prod.{0, 0} Real Real)
+      (@instTopologicalSpaceProd.{0, 0} Real Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+      (SquareIce.boundedComplementInterior P)
+SquareIce.DKKLMIntermediateLevelGeometry.isPreconnected_boundedComplementInterior depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.DKKLMIntermediateLevelGeometry.nonempty_of_signedAgreementCircuit : ∀ {h : Prod.{0, 0} Int Int → Int}
+  {κ : Int} {γ : List.{0} (Prod.{0, 0} Int Int)},
+  SquareIce.SignedAgreementCircuit h κ γ →
+    @Ne.{1} (List.{0} (Prod.{0, 0} Int Int)) γ (@List.nil.{0} (Prod.{0, 0} Int Int))
+SquareIce.DKKLMIntermediateLevelGeometry.nonempty_of_signedAgreementCircuit depends on axioms: [propext]
+Audited 50 declarations in SquareIce.TorusLimit.DKKLMIntermediateLevelGeometry

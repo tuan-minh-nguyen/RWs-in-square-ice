@@ -11,19 +11,20 @@ hypotheses in that module, never for the main paper.
 
 ### Current checkpoint: E8 geometry, planar transport and protective disjointness
 
-The current integration covers **1,719 local modules**, with **1,091 unique
-registered audits and all 1,719 local sources scanned**. Only `propext`,
-`Classical.choice` and `Quot.sound` occur in audited declarations. The two
-supplied E8 audits cover 69 and 36 declarations; the new conditional package
-audits cover 39 and 26 respectively. The full **serial** registry completed in
-43:36.51 with no swap and exit status 0. Evidence:
-
-- [SMX2S7U2N_INTEGRATION.md](SMX2S7U2N_INTEGRATION.md), with exact theorem and
-  submission boundaries and source hashes;
-- `BUILD_SMX2S7U2N_INTEGRATION.log`;
-- `verification/run-SMX2S7U2N-serial-summary.log`;
-- `verification/E8PlanarConditionalTransportAudit.log` and
-  `verification/PartialCircuitProtectiveDisjointnessAudit.log`.
+The current integration covers **1,733 local modules**, with **1,104 unique
+registered audits and all 1,733 local sources scanned**. Only `propext`,
+`Classical.choice` and `Quot.sound` occur in audited declarations. The latest
+full **serial** registry completed in 45:03.44 with no swap and exit status 0.
+The current bounded transport/adaptive/planar mechanisms are recorded in
+[SMX2S7U2N_INTEGRATION.md](SMX2S7U2N_INTEGRATION.md) and
+[SMX2W2I95_INTEGRATION.md](SMX2W2I95_INTEGRATION.md). The latter includes radial
+cell geometry (50 declarations), a finite partial-fibre count (299),
+boundary-pushing/frozen client machinery (128+36), exact intermediate levels
+and nesting (50+9), a progress-monotone envelope with backtracking obstruction
+(180), small-scale witness geometry (281), exterior conditioning (23), and
+low-height homogeneous finite energy (71). Evidence is
+`BUILD_SMX2W2I95_INTEGRATION.log` and
+`verification/run-SMX2W2I95-serial-summary.log`.
 
 The new planar/full-circuit identity and single-fibre counting transport
 retain `hplanar`; the protective disjointness consumer retains `hcircuit` and

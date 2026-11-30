@@ -1,0 +1,653 @@
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.exists_firstHit : ∀ {f : Real → Real} {a b q : Real},
+  @ContinuousOn.{0, 0} Real Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f
+      (@Set.Icc.{0} Real Real.instPreorder a b) →
+    @LE.le.{0} Real Real.instLE a b →
+      @LT.lt.{0} Real Real.instLT (f a) q →
+        @LE.le.{0} Real Real.instLE q (f b) →
+          ∃ T,
+            And
+              (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                (@Set.Icc.{0} Real Real.instPreorder a b) T)
+              (And (@Eq.{1} Real (f T) q)
+                (∀ (t : Real),
+                  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                      (@Set.Ico.{0} Real Real.instPreorder a T) t →
+                    @LT.lt.{0} Real Real.instLT (f t) q))
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.exists_lastLower : ∀ {f : Real → Real} {a b q : Real},
+  @ContinuousOn.{0, 0} Real Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f
+      (@Set.Icc.{0} Real Real.instPreorder a b) →
+    @LE.le.{0} Real Real.instLE a b →
+      @LE.le.{0} Real Real.instLE (f a) q →
+        @LT.lt.{0} Real Real.instLT q (f b) →
+          ∃ T,
+            And
+              (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                (@Set.Icc.{0} Real Real.instPreorder a b) T)
+              (And (@Eq.{1} Real (f T) q)
+                (∀ (t : Real),
+                  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                      (@Set.Ioc.{0} Real Real.instPreorder T b) t →
+                    @LT.lt.{0} Real Real.instLT q (f t)))
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.exists_cleanCrossing : ∀ {f : Real → Real} {T a b : Real},
+  @ContinuousOn.{0, 0} Real Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f
+      (@Set.Icc.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        T) →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T →
+      @LT.lt.{0} Real Real.instLT a b →
+        @LT.lt.{0} Real Real.instLT (f (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) a →
+          @LT.lt.{0} Real Real.instLT b (f T) →
+            ∃ s t,
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  s)
+                (And (@LT.lt.{0} Real Real.instLT s t)
+                  (And (@LE.le.{0} Real Real.instLE t T)
+                    (And (@Eq.{1} Real (f s) a)
+                      (And (@Eq.{1} Real (f t) b)
+                        (∀ (u : Real),
+                          @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Icc.{0} Real Real.instPreorder s t) u →
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Icc.{0} Real Real.instPreorder a b) (f u))))))
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.IsRadialArm.exists_easyCrossingWithin : ∀
+  {S : Set.{0} (Prod.{0, 0} Real Real)} {γ : Real → Prod.{0, 0} Real Real} {x : Prod.{0, 0} Real Real} {r : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.IsRadialArm S γ x r →
+      ∃ d, SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.EasyCrossingWithin S γ x r d
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialArmEvent_subset_iUnion_easyCrossingEvent : ∀ {r : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    ∀ (S : Set.{0} (Prod.{0, 0} Real Real)) (x : Prod.{0, 0} Real Real),
+      @LE.le.{0} (Set.{0} (Real → Prod.{0, 0} Real Real)) (@Set.instLE.{0} (Real → Prod.{0, 0} Real Real))
+        (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialArmEvent S x r)
+        (⋃ d, SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.easyCrossingEvent S x r d)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.easyCrossingWithin_diagonalTest_zero : SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.EasyCrossingWithin
+  (@Set.univ.{0} (Prod.{0, 0} Real Real)) SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm
+  (@OfNat.ofNat.{0} (Prod.{0, 0} Real Real) (nat_lit 0)
+    (@Zero.toOfNat0.{0} (Prod.{0, 0} Real Real) (@Prod.instZero.{0, 0} Real Real Real.instZero Real.instZero)))
+  (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.EasyCrossingWithin : Set.{0} (Prod.{0, 0} Real Real) →
+  (Real → Prod.{0, 0} Real Real) →
+    Prod.{0, 0} Real Real → Real → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Prop
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.EasyCrossingWithin depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.IsRadialArm : Set.{0} (Prod.{0, 0} Real Real) →
+  (Real → Prod.{0, 0} Real Real) → Prod.{0, 0} Real Real → Real → Prop
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.IsRadialArm depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.IsRadialArm._proof_1 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.IsRadialArm._proof_1 depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.IsRadialArm.exists_easyCrossingWithin : ∀
+  {S : Set.{0} (Prod.{0, 0} Real Real)} {γ : Real → Prod.{0, 0} Real Real} {x : Prod.{0, 0} Real Real} {r : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.IsRadialArm S γ x r →
+      ∃ d, SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.EasyCrossingWithin S γ x r d
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.IsRadialArm.exists_easyCrossingWithin depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.abs_snd_le_supRadius : ∀ (z : Prod.{0, 0} Real Real),
+  @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup (@Prod.snd.{0, 0} Real Real z))
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius z)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.abs_snd_le_supRadius depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.continuous_quarterTurn : ∀
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+  @Continuous.{0, 0} (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real)
+    (@instTopologicalSpaceProd.{0, 0} Real Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+    (@instTopologicalSpaceProd.{0, 0} Real Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn d)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.continuous_quarterTurn depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.continuous_supRadius : @Continuous.{0, 0}
+  (Prod.{0, 0} Real Real) Real
+  (@instTopologicalSpaceProd.{0, 0} Real Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))
+  (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+  SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.continuous_supRadius depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm : Real → Prod.{0, 0} Real Real
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm._closed_0 does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm._proof_1 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm._proof_1 depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm.eq_1 : ∀ (t : Real),
+  @Eq.{1} (Prod.{0, 0} Real Real) (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm t)
+    (@Prod.mk.{0, 0} Real Real
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 8)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast
+            SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm._proof_1))
+        t)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 8)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast
+            SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm._proof_1))
+        t))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.easyCrossingEvent : Set.{0} (Prod.{0, 0} Real Real) →
+  Prod.{0, 0} Real Real →
+    Real → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Set.{0} (Real → Prod.{0, 0} Real Real)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.easyCrossingEvent depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.easyCrossingWithin_diagonalTest_zero : SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.EasyCrossingWithin
+  (@Set.univ.{0} (Prod.{0, 0} Real Real)) SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm
+  (@OfNat.ofNat.{0} (Prod.{0, 0} Real Real) (nat_lit 0)
+    (@Zero.toOfNat0.{0} (Prod.{0, 0} Real Real) (@Prod.instZero.{0, 0} Real Real Real.instZero Real.instZero)))
+  (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+  (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.easyCrossingWithin_diagonalTest_zero depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.exists_cleanCrossing : ∀ {f : Real → Real} {T a b : Real},
+  @ContinuousOn.{0, 0} Real Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f
+      (@Set.Icc.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        T) →
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T →
+      @LT.lt.{0} Real Real.instLT a b →
+        @LT.lt.{0} Real Real.instLT (f (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) a →
+          @LT.lt.{0} Real Real.instLT b (f T) →
+            ∃ s t,
+              And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  s)
+                (And (@LT.lt.{0} Real Real.instLT s t)
+                  (And (@LE.le.{0} Real Real.instLE t T)
+                    (And (@Eq.{1} Real (f s) a)
+                      (And (@Eq.{1} Real (f t) b)
+                        (∀ (u : Real),
+                          @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Icc.{0} Real Real.instPreorder s t) u →
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Icc.{0} Real Real.instPreorder a b) (f u))))))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.exists_cleanCrossing depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.exists_firstHit : ∀ {f : Real → Real} {a b q : Real},
+  @ContinuousOn.{0, 0} Real Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f
+      (@Set.Icc.{0} Real Real.instPreorder a b) →
+    @LE.le.{0} Real Real.instLE a b →
+      @LT.lt.{0} Real Real.instLT (f a) q →
+        @LE.le.{0} Real Real.instLE q (f b) →
+          ∃ T,
+            And
+              (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                (@Set.Icc.{0} Real Real.instPreorder a b) T)
+              (And (@Eq.{1} Real (f T) q)
+                (∀ (t : Real),
+                  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                      (@Set.Ico.{0} Real Real.instPreorder a T) t →
+                    @LT.lt.{0} Real Real.instLT (f t) q))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.exists_firstHit depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.exists_lastLower : ∀ {f : Real → Real} {a b q : Real},
+  @ContinuousOn.{0, 0} Real Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f
+      (@Set.Icc.{0} Real Real.instPreorder a b) →
+    @LE.le.{0} Real Real.instLE a b →
+      @LE.le.{0} Real Real.instLE (f a) q →
+        @LT.lt.{0} Real Real.instLT q (f b) →
+          ∃ T,
+            And
+              (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                (@Set.Icc.{0} Real Real.instPreorder a b) T)
+              (And (@Eq.{1} Real (f T) q)
+                (∀ (t : Real),
+                  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                      (@Set.Ioc.{0} Real Real.instPreorder T b) t →
+                    @LT.lt.{0} Real Real.instLT q (f t)))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.exists_lastLower depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.exists_quarterTurn_fst_eq_supRadius : ∀
+  (z : Prod.{0, 0} Real Real),
+  ∃ d,
+    @Eq.{1} Real (@Prod.fst.{0, 0} Real Real (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn d z))
+      (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius z)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.exists_quarterTurn_fst_eq_supRadius depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.fst_le_supRadius : ∀ (z : Prod.{0, 0} Real Real),
+  @LE.le.{0} Real Real.instLE (@Prod.fst.{0, 0} Real Real z)
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius z)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.fst_le_supRadius depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.isRadialArm_diagonalTest : SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.IsRadialArm
+  (@Set.univ.{0} (Prod.{0, 0} Real Real)) SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.diagonalTestArm
+  (@OfNat.ofNat.{0} (Prod.{0, 0} Real Real) (nat_lit 0)
+    (@Zero.toOfNat0.{0} (Prod.{0, 0} Real Real) (@Prod.instZero.{0, 0} Real Real Real.instZero Real.instZero)))
+  (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.isRadialArm_diagonalTest depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn : Fin
+    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+  Prod.{0, 0} Real Real → Prod.{0, 0} Real Real
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn._boxed does not depend on any axioms
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.eq_1 : ∀ (z : Prod.{0, 0} Real Real),
+  @Eq.{1} (Prod.{0, 0} Real Real)
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+      z)
+    z
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.eq_2 : ∀ (z : Prod.{0, 0} Real Real),
+  @Eq.{1} (Prod.{0, 0} Real Real)
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 1)))
+      z)
+    (@Prod.mk.{0, 0} Real Real (@Prod.snd.{0, 0} Real Real z)
+      (@Neg.neg.{0} Real Real.instNeg (@Prod.fst.{0, 0} Real Real z)))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.eq_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.eq_3 : ∀ (z : Prod.{0, 0} Real Real),
+  @Eq.{1} (Prod.{0, 0} Real Real)
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 2)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 2)))
+      z)
+    (@Prod.mk.{0, 0} Real Real (@Neg.neg.{0} Real Real.instNeg (@Prod.fst.{0, 0} Real Real z))
+      (@Neg.neg.{0} Real Real.instNeg (@Prod.snd.{0, 0} Real Real z)))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.eq_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.eq_4 : ∀ (z : Prod.{0, 0} Real Real),
+  @Eq.{1} (Prod.{0, 0} Real Real)
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 3)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 3)))
+      z)
+    (@Prod.mk.{0, 0} Real Real (@Neg.neg.{0} Real Real.instNeg (@Prod.snd.{0, 0} Real Real z))
+      (@Prod.fst.{0, 0} Real Real z))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.eq_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1 : (motive :
+    Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Sort u_1) →
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+    (Unit →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))) →
+      (Unit →
+          motive
+            (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 1)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 1)))) →
+        (Unit →
+            motive
+              (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 2)
+                (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 2)))) →
+          (Unit →
+              motive
+                (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 3)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 3)))) →
+            motive d
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1 depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialArmEvent : Set.{0} (Prod.{0, 0} Real Real) →
+  Prod.{0, 0} Real Real → Real → Set.{0} (Real → Prod.{0, 0} Real Real)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialArmEvent depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialArmEvent_subset_iUnion_easyCrossingEvent : ∀ {r : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+    ∀ (S : Set.{0} (Prod.{0, 0} Real Real)) (x : Prod.{0, 0} Real Real),
+      @LE.le.{0} (Set.{0} (Real → Prod.{0, 0} Real Real)) (@Set.instLE.{0} (Real → Prod.{0, 0} Real Real))
+        (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialArmEvent S x r)
+        (⋃ d, SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.easyCrossingEvent S x r d)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialArmEvent_subset_iUnion_easyCrossingEvent depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell : Prod.{0, 0} Real Real →
+  Real → Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Set.{0} (Prod.{0, 0} Real Real)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_1 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_1 depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_2 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_2 depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_3 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_3 depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_4 : (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+    (@instHAdd.{0} Nat instAddNat) (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))).AtLeastTwo
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_4 depends on axioms: [propext]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell.eq_1 : ∀ (x : Prod.{0, 0} Real Real) (r : Real)
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+  @Eq.{1} (Set.{0} (Prod.{0, 0} Real Real)) (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell x r d)
+    (@Set.ofPred.{0} (Prod.{0, 0} Real Real) fun p =>
+      And
+        (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+          (@Set.Icc.{0} Real Real.instPreorder
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 5)
+                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 5) Real.instNatCast
+                    SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_1))
+                r)
+              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+                  SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_2)))
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 6)
+                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast
+                    SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_3))
+                r)
+              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+                  SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_2))))
+          (@Prod.fst.{0, 0} Real Real
+            (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn d
+              (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real)
+                (@instHSub.{0} (Prod.{0, 0} Real Real) (@Prod.instSub.{0, 0} Real Real Real.instSub Real.instSub)) p
+                x))))
+        (@LE.le.{0} Real Real.instLE
+          (@abs.{0} Real Real.lattice Real.instAddGroup
+            (@Prod.snd.{0, 0} Real Real
+              (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn d
+                (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real)
+                  (@instHSub.{0} (Prod.{0, 0} Real Real) (@Prod.instSub.{0, 0} Real Real Real.instSub Real.instSub)) p
+                  x))))
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 7)
+                (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast
+                  SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_4))
+              r)
+            (@OfNat.ofNat.{0} Real (nat_lit 4)
+              (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+                SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell._proof_2)))))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell_zero : ∀ (x : Prod.{0, 0} Real Real) (r : Real),
+  @Eq.{1} (Set.{0} (Prod.{0, 0} Real Real))
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell x r
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0))))
+    (@Set.ofPred.{0} (Prod.{0, 0} Real Real) fun p =>
+      And
+        (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+          (@Set.Icc.{0} Real Real.instPreorder
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 5) (@instOfNatAtLeastTwo.{0} Real (nat_lit 5) Real.instNatCast ⋯)) r)
+              (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 6) (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast ⋯)) r)
+              (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))))
+          (@Prod.fst.{0, 0} Real Real
+            (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real)
+              (@instHSub.{0} (Prod.{0, 0} Real Real) (@Prod.instSub.{0, 0} Real Real Real.instSub Real.instSub)) p x)))
+        (@LE.le.{0} Real Real.instLE
+          (@abs.{0} Real Real.lattice Real.instAddGroup
+            (@Prod.snd.{0, 0} Real Real
+              (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real)
+                (@instHSub.{0} (Prod.{0, 0} Real Real) (@Prod.instSub.{0, 0} Real Real Real.instSub Real.instSub)) p
+                x)))
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 7) (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast ⋯)) r)
+            (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.radialCell_zero depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supBall : Prod.{0, 0} Real Real →
+  Real → Set.{0} (Prod.{0, 0} Real Real)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supBall depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supBall.eq_1 : ∀ (x : Prod.{0, 0} Real Real) (r : Real),
+  @Eq.{1} (Set.{0} (Prod.{0, 0} Real Real)) (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supBall x r)
+    (@Set.ofPred.{0} (Prod.{0, 0} Real Real) fun p =>
+      @LE.le.{0} Real Real.instLE
+        (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius
+          (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real)
+            (@instHSub.{0} (Prod.{0, 0} Real Real) (@Prod.instSub.{0, 0} Real Real Real.instSub Real.instSub)) p x))
+        r)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supBall.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius : Prod.{0, 0} Real Real → Real
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius.eq_1 : ∀ (z : Prod.{0, 0} Real Real),
+  @Eq.{1} Real (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius z)
+    (@Max.max.{0} Real Real.instMax (@abs.{0} Real Real.lattice Real.instAddGroup (@Prod.fst.{0, 0} Real Real z))
+      (@abs.{0} Real Real.lattice Real.instAddGroup (@Prod.snd.{0, 0} Real Real z)))
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius_quarterTurn : ∀
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (z : Prod.{0, 0} Real Real),
+  @Eq.{1} Real
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius
+      (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn d z))
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius z)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius_quarterTurn depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supSphere : Prod.{0, 0} Real Real →
+  Real → Set.{0} (Prod.{0, 0} Real Real)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supSphere depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supSphere.eq_1 : ∀ (x : Prod.{0, 0} Real Real) (r : Real),
+  @Eq.{1} (Set.{0} (Prod.{0, 0} Real Real)) (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supSphere x r)
+    (@Set.ofPred.{0} (Prod.{0, 0} Real Real) fun p =>
+      @Eq.{1} Real
+        (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supRadius
+          (@HSub.hSub.{0, 0, 0} (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real) (Prod.{0, 0} Real Real)
+            (@instHSub.{0} (Prod.{0, 0} Real Real) (@Prod.instSub.{0, 0} Real Real Real.instSub Real.instSub)) p x))
+        r)
+SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.supSphere.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.eq_1 : ∀
+  (motive : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Sort u_1)
+  (h_1 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0))))
+  (h_2 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 1)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 1))))
+  (h_3 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 2)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 2))))
+  (h_4 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 3)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 3)))),
+  @Eq.{u_1}
+    (motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0))))
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.{u_1} motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))
+      h_1 h_2 h_3 h_4)
+    (h_1 Unit.unit)
+_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.eq_1 depends on axioms: [propext]
+@_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.eq_2 : ∀
+  (motive : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Sort u_1)
+  (h_1 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0))))
+  (h_2 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 1)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 1))))
+  (h_3 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 2)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 2))))
+  (h_4 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 3)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 3)))),
+  @Eq.{u_1}
+    (motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 1))))
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.{u_1} motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 1)))
+      h_1 h_2 h_3 h_4)
+    (h_2 Unit.unit)
+_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.eq_2 depends on axioms: [propext]
+@_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.eq_3 : ∀
+  (motive : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Sort u_1)
+  (h_1 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0))))
+  (h_2 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 1)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 1))))
+  (h_3 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 2)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 2))))
+  (h_4 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 3)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 3)))),
+  @Eq.{u_1}
+    (motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 2)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 2))))
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.{u_1} motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 2)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 2)))
+      h_1 h_2 h_3 h_4)
+    (h_3 Unit.unit)
+_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.eq_3 depends on axioms: [propext]
+@_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.eq_4 : ∀
+  (motive : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Sort u_1)
+  (h_1 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0))))
+  (h_2 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 1)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 1))))
+  (h_3 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 2)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 2))))
+  (h_4 :
+    Unit →
+      motive
+        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 3)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 3)))),
+  @Eq.{u_1}
+    (motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 3)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 3))))
+    (SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.{u_1} motive
+      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 3)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 3)))
+      h_1 h_2 h_3 h_4)
+    (h_4 Unit.unit)
+_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.eq_4 depends on axioms: [propext]
+@_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.splitter : (motive :
+    Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) → Sort u_1) →
+  (d : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) →
+    (Unit →
+        motive
+          (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0)))) →
+      (Unit →
+          motive
+            (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 1)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 1)))) →
+        (Unit →
+            motive
+              (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 2)
+                (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 2)))) →
+          (Unit →
+              motive
+                (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 3)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 3)))) →
+            motive d
+_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.splitter depends on axioms: [propext]
+_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.splitter._boxed does not depend on any axioms
+_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.splitter._redArg does not depend on any axioms
+_private.SquareIce.TorusLimit.RadialCellCrossing.0.SquareIce.TorusLimit.DKKLMAuxiliary.RadialCellCrossing.quarterTurn.match_1.splitter._redArg._boxed does not depend on any axioms
+Audited 50 declarations in SquareIce.TorusLimit.RadialCellCrossing
