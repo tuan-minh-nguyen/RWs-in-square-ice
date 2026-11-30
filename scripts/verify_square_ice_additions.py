@@ -1089,6 +1089,7 @@ AUDITS = [
     "CellJoinedMoserDoublingAudit.lean",
     "CellJoinedMoserIterationAudit.lean",
     "CellJoinedStreamGeneratorAudit.lean",
+    "CellJoinedPhysicalSourceAudit.lean",
     "TiledCorrectorForwardBackwardCurrentHcurAudit.lean",
     "CumulativeFairTrialNormalizedControlAudit.lean",
     "NativeComponentFourthCrossCovarianceAudit.lean",

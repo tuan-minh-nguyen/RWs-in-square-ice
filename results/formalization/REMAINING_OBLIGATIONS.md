@@ -777,8 +777,12 @@ stream generator, source bound, negative-field application and physical
 signed plaquette circulation, its row and column identities, and the exact
 cancellation in the half-power energy. The same module now submits the exact generator pairing with the physical
 two-cell bilinear form, retaining the signs and all edge weights. The
-conductance bound from masked height increments and the final application
-to the actual centred residual/source still require proofs. O3 is not closed.
+conductance bound from masked height increments still requires a proof.
+`CellJoinedPhysicalSource.lean` submits the all-test identity with the actual
+centred residual and common bond source, including every shifted power.
+These additions are not yet verified. The masked-rate bound, pointwise
+source bound, both-sign maximum estimate, and changing-field statistics
+remain open. O3 is not closed.
 
 **Status:** strong finite-cell algebra; incomplete physical source and Moser/
 statistical iteration. Square-cell hU4 is already checked, but this is one

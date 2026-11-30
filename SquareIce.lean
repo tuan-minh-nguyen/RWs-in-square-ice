@@ -1878,3 +1878,4 @@ import SquareIce.Analysis.CellJoinedInhomogeneousSobolev
 import SquareIce.Analysis.CellJoinedMoserDoubling
 import SquareIce.Analysis.CellJoinedMoserIteration
 import SquareIce.Analysis.CellJoinedStreamGenerator
+import SquareIce.Analysis.CellJoinedPhysicalSource

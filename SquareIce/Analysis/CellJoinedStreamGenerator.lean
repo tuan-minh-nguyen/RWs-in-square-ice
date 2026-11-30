@@ -245,20 +245,30 @@ theorem joinedStreamRate_pairing (U : Rect) (g : Face U → ℝ)
         intro z _
         simp_rw [mul_assoc, sub_mul, ← Finset.mul_sum,
           Finset.sum_sub_distrib]
-  rw [hsum]
-  have ha : area U ≠ 0 := area_ne_zero U
-  unfold streamForm
-  rw [mul_sub]
-  have hcoeff : area U * (-(2 / area U)) = -2 := by
-    field_simp [ha]
-  rw [← mul_assoc, ← mul_assoc, hcoeff, hcoeff]
-  rw [← Finset.sum_neg_distrib, Finset.mul_sum, Finset.mul_sum,
-    ← Finset.sum_sub_distrib]
-  apply Finset.sum_congr rfl
-  intro z _
-  simp only [joinedPlaquetteRate, cycleRate_pairing, faceA, faceB,
-    gradient_h, gradient_v]
-  ring
+  have hside (t : Bool) :
+      area U * streamForm U g
+        (gradient U (fun x => v (copyVertex U t x)))
+        (gradient U (fun x => f (copyVertex U t x))) =
+      -(∑ z : Face U, g z *
+        (∑ x, ∑ y, joinedPlaquetteRate U t z x y * (v x * f y))) := by
+    unfold streamForm
+    have hcoeff : area U * (-(2 / area U)) = -2 := by
+      field_simp [area_ne_zero U]
+    rw [← mul_assoc, hcoeff, Finset.mul_sum, ← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro z _
+    simp only [joinedPlaquetteRate, cycleRate_pairing, faceA, faceB,
+      gradient_h, gradient_v]
+    ring
+  calc
+    _ = -(∑ z : Face U, g z *
+          (∑ x, ∑ y, joinedPlaquetteRate U true z x y * (v x * f y))) +
+        ∑ z : Face U, g z *
+          (∑ x, ∑ y, joinedPlaquetteRate U false z x y * (v x * f y)) := by
+      rw [hsum]
+      simp_rw [mul_sub, Finset.sum_sub_distrib]
+      ring
+    _ = _ := by rw [mul_sub, hside true, hside false]; ring
 
 private lemma joinedGenerator_pairing_term (U : Rect)
     (v f : JoinedVertex U → ℝ) (x y : JoinedVertex U) :
@@ -329,8 +339,9 @@ theorem joinedGenerator_pairing_eq (U : Rect)
           (fun x => by simp)]
   rw [hs, ← Finset.sum_neg_distrib, Fintype.sum_prod_type, Fintype.sum_bool]
   unfold edgeInner
-  rw [mul_add, ← mul_assoc, ← mul_assoc,
-    mul_inv_cancel₀ (area_ne_zero U), one_mul, one_mul, add_comm]
+  have hn (a b : ℝ) : area U * ((area U)⁻¹ * a + (area U)⁻¹ * b) = a + b := by
+    field_simp [area_ne_zero U]
+  rw [hn]
   apply congrArg₂ (· + ·)
   · apply Finset.sum_congr rfl
     intro e _
