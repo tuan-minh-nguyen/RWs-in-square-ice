@@ -1,4 +1,4 @@
-import SquareIce.Analysis.O2CellProjectionLp
+import SquareIce.Analysis.O2MassZeroCovariance
 import Lean
 
 /-!
@@ -42,3 +42,6 @@ audit_o2_module_axioms SquareIce.Analysis.O2ProjectionFatou
 audit_o2_module_axioms SquareIce.Analysis.O2StrongProjection
 audit_o2_module_axioms SquareIce.Analysis.O2ForwardProjection
 audit_o2_module_axioms SquareIce.Analysis.O2CellProjectionLp
+audit_o2_module_axioms SquareIce.Analysis.O2HodgeProjection
+audit_o2_module_axioms SquareIce.Analysis.O2GeneralVectorProjection
+audit_o2_module_axioms SquareIce.Analysis.O2MassZeroCovariance
