@@ -133,7 +133,6 @@ theorem green_halfMass_sub_bounds {μ : ℝ} (hμ : 0 < μ) (z : Lattice) :
         have hprod := productKernel_classicalWalkKernel_le_four_div_one_add hs' z
         have hp := productKernel_classicalWalkKernel_nonneg hs' z
         have hsa : a * (4 / (1 + s)) ≤ 4 * (μ / 2) := by
-          apply (le_div_iff₀ (by linarith : 0 < 1 + s)).2 at hprod
           dsimp [a]
           rw [mul_div_assoc]
           apply (div_le_iff₀ (by linarith : 0 < 1 + s)).2
@@ -190,7 +189,8 @@ theorem norm_mass_walkResolvent_sq_le_linear_mass (D : StationaryModel)
             _ ≤ ‖⟪V, translateLp D 2 z V⟫_ℂ‖ := RCLike.abs_re_le_norm _
             _ ≤ ‖V‖ * ‖translateLp D 2 z V‖ := norm_inner_le_norm _ _
             _ = _ := by rw [norm_translateLp]; ring
-        exact mul_le_mul hg.2 hc hg.1 (by norm_num)
+        exact (mul_le_mul_of_nonneg_left hc hg.1).trans
+          (mul_le_mul_of_nonneg_right hg.2 (sq_nonneg ‖V‖))
       _ = _ := by
         simp only [Finset.sum_const, covarianceBox_card, nsmul_eq_mul]
         push_cast
