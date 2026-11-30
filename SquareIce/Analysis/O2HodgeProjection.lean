@@ -1,0 +1,202 @@
+import SquareIce.Analysis.O2ForwardProjection
+
+/-!
+# O2: forward gradient and backward discrete curl
+
+The curl is the literal curl in the stationary comparison argument, with
+backward shifts. The finite-mass Hodge identity retains the invariant part
+of the datum through the term involving the massive resolvent. The
+complementary projection limit is stated with that term tending to zero;
+this premise must still be proved for the manuscript's cut-off stream.
+Pending elaboration and axiom audit.
+-/
+
+open scoped BigOperators ENNReal NNReal InnerProductSpace ComplexConjugate Topology
+open MeasureTheory ComplexConjugate InnerProductSpace RCLike Filter
+
+namespace SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2HodgeProjection
+
+open SquareIce InfiniteVolume InfiniteVolume.PhaseAugmented
+open InfiniteVolume.PhaseAugmented.StreamResolvent
+open InfiniteVolume.PhaseAugmented.StreamResolvent.ResolventDefect
+open InfiniteVolume.PhaseAugmented.StreamResolvent.O2ForwardProjection
+open SquareIce.Analysis.O2StrongProjection
+open SquareIce.MassiveHeat
+
+noncomputable section
+
+/-- The manuscript's discrete curl, with the two backward differences. -/
+def curlComponent (D : StationaryModel) : Fin 2 → phaseH D →L[ℂ] phaseH D :=
+  ![-phaseDifference D (-step 1), phaseDifference D (-step 0)]
+
+def curlGradient (D : StationaryModel) :
+    phaseH D →L[ℂ] PiLp 2 (fun _ : Fin 2 => phaseH D) :=
+  (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin 2 => phaseH D)).symm.toContinuousLinearMap.comp
+    (ContinuousLinearMap.pi (curlComponent D))
+
+@[simp] lemma curlGradient_zero (D : StationaryModel) (u : phaseH D) :
+    curlGradient D u 0 = -phaseDifference D (-step 1) u := rfl
+
+@[simp] lemma curlGradient_one (D : StationaryModel) (u : phaseH D) :
+    curlGradient D u 1 = phaseDifference D (-step 0) u := rfl
+
+theorem adjoint_curlGradient (D : StationaryModel)
+    (Y : PiLp 2 (fun _ : Fin 2 => phaseH D)) :
+    (curlGradient D)† Y =
+      -phaseDifference D (step 1) (Y 0) + phaseDifference D (step 0) (Y 1) := by
+  apply ext_inner_left ℂ
+  intro v
+  rw [(curlGradient D).adjoint_inner_right, PiLp.inner_apply, Fin.sum_univ_two]
+  simp only [curlGradient_zero, curlGradient_one, inner_add_right, inner_neg_left,
+    inner_neg_right]
+  rw [← adjoint_phaseDifference D (-step 1), ← adjoint_phaseDifference D (-step 0)]
+  simp only [neg_neg] at *
+  simp only [ContinuousLinearMap.adjoint_inner_right]
+
+/-- The original augmented translations commute, hence so do all differences. -/
+lemma phaseDifference_comp_comm (D : StationaryModel) (a b : Lattice) :
+    (phaseDifference D a).comp (phaseDifference D b) =
+      (phaseDifference D b).comp (phaseDifference D a) := by
+  simp only [phaseDifference, ContinuousLinearMap.sub_comp,
+    ContinuousLinearMap.comp_sub, ContinuousLinearMap.id_comp,
+    ContinuousLinearMap.comp_id, phaseTranslate_comp]
+  rw [add_comm a b]
+  abel
+
+lemma phaseDifference_apply_comm (D : StationaryModel) (a b : Lattice) (u : phaseH D) :
+    phaseDifference D a (phaseDifference D b u) =
+      phaseDifference D b (phaseDifference D a u) :=
+  congrArg (fun L : phaseH D →L[ℂ] phaseH D => L u)
+    (phaseDifference_comp_comm D a b)
+
+/-- The curl is solenoidal on the actual stationary action. -/
+theorem adjoint_forwardGradient_curlGradient (D : StationaryModel) (u : phaseH D) :
+    (forwardGradient D)† (curlGradient D u) = 0 := by
+  simp only [adjoint_forwardGradient, curlGradient_zero, curlGradient_one, map_neg]
+  rw [phaseDifference_apply_comm D (-step 0) (-step 1)]
+  exact neg_add_cancel _
+
+/-- The curl Gram operator has precisely the same normalization as the
+forward gradient Gram operator. -/
+theorem curlGradient_adjoint_comp_eq_phaseDirichlet (D : StationaryModel) :
+    (curlGradient D)†.comp (curlGradient D) = phaseDirichlet D 2 := by
+  have hg : (curlGradient D)†.comp (curlGradient D) =
+      phaseGram (phaseDifference D (-step 1)) +
+        phaseGram (phaseDifference D (-step 0)) := by
+    ext v
+    simp only [ContinuousLinearMap.comp_apply, adjoint_curlGradient,
+      curlGradient_zero, curlGradient_one, map_neg, neg_neg, add_apply,
+      phaseGram, adjoint_phaseDifference]
+  rw [hg, phaseGram_difference, phaseGram_difference]
+  simp only [neg_neg]
+  unfold phaseDirichlet phaseTranslate
+  module
+
+lemma phaseDirichlet_eq_difference_sum (D : StationaryModel) (u : phaseH D) :
+    phaseDirichlet D 2 u =
+      phaseDifference D (step 0) (phaseDifference D (-step 0) u) +
+      phaseDifference D (step 1) (phaseDifference D (-step 1) u) := by
+  have h := congrArg (fun L : phaseH D →L[ℂ] phaseH D => L u)
+    (forwardGradient_adjoint_comp_eq_phaseDirichlet D)
+  simp only [ContinuousLinearMap.comp_apply, adjoint_forwardGradient,
+    forwardGradient_zero, forwardGradient_one] at h
+  rw [phaseDifference_apply_comm D (-step 0) (step 0),
+    phaseDifference_apply_comm D (-step 1) (step 1)] at h
+  exact h.symm
+
+/-- The exact componentwise stationary Hodge identity (celhodge). -/
+theorem hodge_identity (D : StationaryModel)
+    (Y : PiLp 2 (fun _ : Fin 2 => phaseH D)) (k : Fin 2) :
+    (forwardGradient D ((forwardGradient D)† Y) +
+      curlGradient D ((curlGradient D)† Y)) k = phaseDirichlet D 2 (Y k) := by
+  fin_cases k
+  · simp only [PiLp.add_apply, forwardGradient_zero, curlGradient_zero,
+      adjoint_forwardGradient, adjoint_curlGradient, map_add, map_neg,
+      neg_add, neg_neg]
+    rw [phaseDifference_apply_comm D (step 0) (-step 1),
+      phaseDifference_apply_comm D (-step 1) (step 1),
+      phaseDirichlet_eq_difference_sum]
+    abel
+  · simp only [PiLp.add_apply, forwardGradient_one, curlGradient_one,
+      adjoint_forwardGradient, adjoint_curlGradient, map_add, map_neg]
+    rw [phaseDifference_apply_comm D (step 1) (-step 0),
+      phaseDifference_apply_comm D (-step 0) (step 0),
+      phaseDirichlet_eq_difference_sum]
+    abel
+
+/-- The genuine resolvent commutes with every augmented difference. -/
+lemma phaseDifference_walkResolvent_comm (D : StationaryModel)
+    {μ : ℝ} (hμ : 0 < μ) (a : Lattice) (u : phaseH D) :
+    phaseDifference D a (walkResolvent D 2 μ u) =
+      walkResolvent D 2 μ (phaseDifference D a u) := by
+  have h := congrArg (fun L : phaseH D →L[ℂ] phaseH D => L u)
+    (convolutionOperator_comp_translate_comm D 2 a (summable_complexWalkKernel hμ))
+  change walkResolvent D 2 μ (phaseTranslate D a u) =
+    phaseTranslate D a (walkResolvent D 2 μ u) at h
+  simp only [phaseDifference, sub_apply, ContinuousLinearMap.id_apply, map_sub]
+  rw [h]
+
+/-- The finite-mass Hodge decomposition has an exact residual, and does
+not assert that the residual vanishes on invariant observables. -/
+theorem massive_hodge_identity (D : StationaryModel)
+    {μ : ℝ} (hμ : 0 < μ) (Y : PiLp 2 (fun _ : Fin 2 => phaseH D)) (k : Fin 2) :
+    (forwardGradient D (walkResolvent D 2 μ ((forwardGradient D)† Y)) +
+      curlGradient D (walkResolvent D 2 μ ((curlGradient D)† Y))) k =
+      Y k - (μ : ℂ) • walkResolvent D 2 μ (Y k) := by
+  have he : walkResolvent D 2 μ (phaseDirichlet D 2 (Y k)) =
+      Y k - (μ : ℂ) • walkResolvent D 2 μ (Y k) := by
+    have h := walkResolvent_phaseMassiveOperator_apply D 2 hμ (Y k)
+    simp only [phaseMassiveOperator, add_apply, smul_apply,
+      ContinuousLinearMap.id_apply, map_add, map_smul] at h
+    rw [← h]
+    abel
+  rw [← he, ← hodge_identity D Y k]
+  fin_cases k
+  · simp only [PiLp.add_apply, forwardGradient_zero, curlGradient_zero,
+      map_add, map_neg, phaseDifference_walkResolvent_comm D hμ]
+  · simp only [PiLp.add_apply, forwardGradient_one, curlGradient_one,
+      map_add, phaseDifference_walkResolvent_comm D hμ]
+
+/-- Strong convergence of the massive curl projection onto its closed
+range, without a spectral assumption. -/
+theorem tendsto_curlGradient_projection (D : StationaryModel)
+    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0))
+    (Y : PiLp 2 (fun _ : Fin 2 => phaseH D)) :
+    Tendsto (fun n => curlGradient D
+      (walkResolvent D 2 (m n) ((curlGradient D)† Y))) atTop
+      (𝓝 ((curlGradient D).range.topologicalClosure.starProjection Y)) := by
+  apply tendsto_normalEquation_projection (curlGradient D) m (fun n => (hm n).le) hm0
+  intro n
+  have h := phaseMassiveOperator_walkResolvent_apply D 2 (hm n) ((curlGradient D)† Y)
+  rw [phaseMassiveOperator, ← curlGradient_adjoint_comp_eq_phaseDirichlet D] at h
+  simpa only [add_apply, smul_apply, ContinuousLinearMap.id_apply,
+    ContinuousLinearMap.comp_apply, add_comm] using h
+
+/-- The complementary limit in celprojection, row by row. The vanishing
+mass term is precisely the hypothesis to be supplied by celdensity for
+the actual cut-off stream. -/
+theorem tendsto_curlGradient_complement_row (D : StationaryModel)
+    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0))
+    (Y : PiLp 2 (fun _ : Fin 2 => phaseH D)) (k : Fin 2)
+    (hzero : Tendsto (fun n => (m n : ℂ) • walkResolvent D 2 (m n) (Y k))
+      atTop (𝓝 0)) :
+    Tendsto (fun n => curlGradient D
+      (walkResolvent D 2 (m n) ((curlGradient D)† Y)) k) atTop
+      (𝓝 (Y k - ((forwardGradient D).range.topologicalClosure.starProjection Y) k)) := by
+  have hforward := tendsto_forwardGradient_projection D m hm hm0 Y
+  have hrow := ((PiLp.proj 2 (fun _ : Fin 2 => phaseH D) k :
+    PiLp 2 (fun _ : Fin 2 => phaseH D) →L[ℂ] phaseH D).continuous.tendsto _).comp hforward
+  have hlim := (tendsto_const_nhds.sub hzero).sub hrow
+  have he (n : ℕ) :
+      curlGradient D (walkResolvent D 2 (m n) ((curlGradient D)† Y)) k =
+        Y k - (m n : ℂ) • walkResolvent D 2 (m n) (Y k) -
+          forwardGradient D (walkResolvent D 2 (m n) ((forwardGradient D)† Y)) k := by
+    have h := massive_hodge_identity D (hm n) Y k
+    rw [PiLp.add_apply] at h
+    rw [← h]
+    abel
+  simpa only [← he, sub_zero] using hlim
+
+end
+
+end SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2HodgeProjection
