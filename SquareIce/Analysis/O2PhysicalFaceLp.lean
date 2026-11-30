@@ -83,7 +83,7 @@ lemma eLpNorm_faceLength_lt_top (D : StationaryModel) (p : ℝ≥0∞) [Fact (1 
   have hfinite (k : Fin 4) : eLpNorm (v k) p (law D) ≠ ∞ :=
     (Lp.eLpNorm_lt_top (v k)).ne
   have hs : (∑ k : Fin 4, eLpNorm (v k) p (law D)) ≠ ∞ := by
-    simp [Fin.sum_univ_four, hfinite]
+    exact ENNReal.sum_ne_top.2 fun k _ => hfinite k
   exact (eLpNorm_faceLength_le D p v).trans_lt (lt_top_iff_ne_top.mpr hs)
 
 /-- The Euclidean length is measurable and belongs to the stated Lp space.
@@ -104,7 +104,8 @@ theorem memLp_faceLength (D : StationaryModel) (p : ℝ≥0∞) [Fact (1 ≤ p)]
     funext x
     unfold faceLength
     have hsq : (∑ k : Fin 4, ‖v k x‖ ^ 2) = ‖P x‖ ^ 2 := by
-      rw [PiLp.norm_sq_eq_of_L2] <;> rfl
+      rw [PiLp.norm_sq_eq_of_L2]
+      rfl
     rw [hsq, Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg _)]
   refine ⟨?_, eLpNorm_faceLength_lt_top D p v⟩
   rw [hlen]
@@ -118,7 +119,7 @@ theorem physicalFaceLpNorm_le (D : StationaryModel) (p : ℝ≥0∞) [Fact (1 �
   have hfinite (k : Fin 4) : eLpNorm (v k) p (law D) ≠ ∞ :=
     (Lp.eLpNorm_lt_top (v k)).ne
   have hs : (∑ k : Fin 4, eLpNorm (v k) p (law D)) ≠ ∞ := by
-    simp [Fin.sum_univ_four, hfinite]
+    exact ENNReal.sum_ne_top.2 fun k _ => hfinite k
   calc
     physicalFaceLpNorm D p v ≤
         (∑ k : Fin 4, eLpNorm (v k) p (law D)).toReal :=
@@ -128,7 +129,7 @@ theorem physicalFaceLpNorm_le (D : StationaryModel) (p : ℝ≥0∞) [Fact (1 �
       simp only [Lp.norm_def]
     _ ≤ ∑ _k : Fin 4, ‖v‖ :=
       Finset.sum_le_sum fun k _ => PiLp.norm_apply_le v k
-    _ = 4 * ‖v‖ := by simp [Fin.sum_univ_four]; ring
+    _ = 4 * ‖v‖ := by simp only [Fin.sum_univ_four]; ring
 
 /-- Physical-norm version of the first gradient estimate. -/
 theorem eqMul1OnePhysical (D : StationaryModel) (p : ℝ≥0)
