@@ -65,7 +65,7 @@ theorem faceLength_ae_eq_of_rows (D : StationaryModel)
     faceLength D p v =ᵐ[law D] faceLength D q w := by
   filter_upwards [ae_all_iff.mpr h] with x hx
   unfold faceLength
-  congr 1
+  apply congrArg Real.sqrt
   exact Finset.sum_congr rfl fun k _ => by rw [hx k]
 
 /-- The actual translated difference has its expected AE representative. -/
@@ -129,6 +129,50 @@ theorem nearestNeighbourInputSeminorm_toLp (D : StationaryModel)
     hp.coeFn_toLp, ht] with x hx hf htx
   rw [hx, hf, htx]
 
+/-- The exponent conversion also transfers membership, not just a real-valued
+inequality that would be vacuous if the extended norm were infinite. -/
+theorem memLp_of_ae_eq {E : Type*} [NormedAddCommGroup E]
+    (D : StationaryModel) (p : ℝ≥0∞) {f g : Ω → E}
+    (h : f =ᵐ[law D] g) (hg : MemLp g p (law D)) : MemLp f p (law D) := by
+  refine ⟨hg.aestronglyMeasurable.congr h.symm, ?_⟩
+  rw [eLpNorm_congr_ae h]
+  exact hg.2
+
+/-- Actual scalar L2-defined correctors belong to Lp on the intersection. -/
+theorem memLp_streamCorrectorOne_onL2 (D : StationaryModel)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ)
+    (f : Ω → ℂ) (hf2 : MemLp f 2 (law D)) (hfp : MemLp f p (law D)) :
+    MemLp (streamCorrectorOne D 2 μ (hf2.toLp f)) p (law D) :=
+  memLp_of_ae_eq D p (streamCorrectorOne_L2_Lp_ae_eq D p hμ f hf2 hfp)
+    (Lp.memLp _)
+
+theorem memLp_streamCorrectorTwo_onL2 (D : StationaryModel)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ)
+    (f : Ω → ℂ) (hf2 : MemLp f 2 (law D)) (hfp : MemLp f p (law D)) :
+    MemLp (streamCorrectorTwo D 2 μ (hf2.toLp f)) p (law D) :=
+  memLp_of_ae_eq D p (streamCorrectorTwo_L2_Lp_ae_eq D p hμ f hf2 hfp)
+    (Lp.memLp _)
+
+theorem memLp_faceLengthOne_onL2 (D : StationaryModel)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ)
+    (f : Ω → ℂ) (hf2 : MemLp f 2 (law D)) (hfp : MemLp f p (law D)) :
+    MemLp (faceLength D 2
+      (phaseFaceMapLp D 2 (streamCorrectorOne D 2 μ (hf2.toLp f)))) p (law D) := by
+  apply memLp_of_ae_eq D p (faceLength_ae_eq_of_rows D 2 p _ _
+    (streamFaceOne_ae_eq_of_input_ae_eq D 2 p hμ _ _
+      (hf2.coeFn_toLp.trans hfp.coeFn_toLp.symm)))
+  exact memLp_faceLength D p _
+
+theorem memLp_faceLengthTwo_onL2 (D : StationaryModel)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] {μ : ℝ} (hμ : 0 < μ)
+    (f : Ω → ℂ) (hf2 : MemLp f 2 (law D)) (hfp : MemLp f p (law D)) :
+    MemLp (faceLength D 2
+      (phaseFaceMapLp D 2 (streamCorrectorTwo D 2 μ (hf2.toLp f)))) p (law D) := by
+  apply memLp_of_ae_eq D p (faceLength_ae_eq_of_rows D 2 p _ _
+    (streamFaceTwo_ae_eq_of_input_ae_eq D 2 p hμ _ _
+      (hf2.coeFn_toLp.trans hfp.coeFn_toLp.symm)))
+  exact memLp_faceLength D p _
+
 /-- The first `eq:mul1`, measured at exponent p on the L2-defined corrector. -/
 theorem eqMul1One_onL2 (D : StationaryModel) (p : ℝ≥0)
     [Fact (1 ≤ (p : ℝ≥0∞))] (hp : 1 < p) {μ : ℝ} (hμ : 0 < μ)
@@ -170,8 +214,10 @@ theorem eqMul2One_onL2 (D : StationaryModel) (p : ℝ≥0∞)
     (eLpNorm (streamCorrectorOne D 2 μ (hf2.toLp f)) p (law D)).toReal ≤
       (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * (eLpNorm f p (law D)).toReal := by
   rw [eLpNorm_congr_ae (streamCorrectorOne_L2_Lp_ae_eq D p hμ f hf2 hfp)]
-  simpa only [Lp.norm_def, Lp.norm_toLp] using
-    norm_streamCorrectorOne_le D p hμ (hfp.toLp f)
+  have h := norm_streamCorrectorOne_le D p hμ (hfp.toLp f)
+  rw [Lp.norm_toLp] at h
+  rw [Lp.norm_def] at h
+  exact h
 
 /-- The second scalar estimate is measured on the same L2 corrector. -/
 theorem eqMul2Two_onL2 (D : StationaryModel) (p : ℝ≥0∞)
@@ -180,8 +226,10 @@ theorem eqMul2Two_onL2 (D : StationaryModel) (p : ℝ≥0∞)
     (eLpNorm (streamCorrectorTwo D 2 μ (hf2.toLp f)) p (law D)).toReal ≤
       (8 * Real.sqrt Real.pi) * (Real.sqrt μ)⁻¹ * (eLpNorm f p (law D)).toReal := by
   rw [eLpNorm_congr_ae (streamCorrectorTwo_L2_Lp_ae_eq D p hμ f hf2 hfp)]
-  simpa only [Lp.norm_def, Lp.norm_toLp] using
-    norm_streamCorrectorTwo_le D p hμ (hfp.toLp f)
+  have h := norm_streamCorrectorTwo_le D p hμ (hfp.toLp f)
+  rw [Lp.norm_toLp] at h
+  rw [Lp.norm_def] at h
+  exact h
 
 /-- The first summed difference estimate, on the same L2 corrector. -/
 theorem eqMul3One_onL2 (D : StationaryModel) (p : ℝ≥0)
