@@ -148,6 +148,91 @@ theorem cellSkewCurrent_polarization (U : Rect) (g : Face U → ℝ)
   simp only [inner_add_left, inner_add_right] at h
   linarith only [h, ha, hb]
 
+
+theorem cellAverageMul_sub (U : Rect) (η : Vertex U → ℝ)
+    (A B : EdgeField U) :
+    cellAverageMul U η (A - B) =
+      cellAverageMul U η A - cellAverageMul U η B := by
+  funext e
+  change cellEdgeAverage U η e * (A e - B e) =
+    cellEdgeAverage U η e * A e - cellEdgeAverage U η e * B e
+  ring
+
+theorem cellAverageMul_inner_swap (U : Rect) (η : Vertex U → ℝ)
+    (A B : EdgeField U) :
+    inner ℝ (cellAverageMul U η A) B =
+      inner ℝ (cellAverageMul U η B) A := by
+  simp only [inner_eq_edgeInner, edgeInner, cellAverageMul]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro e _
+  ring
+
+/-- Literal d-current of qcurr. The two potentials have not been replaced
+by an independent choice for each test. -/
+def cellEnergyCurrent (U : Rect) (g : Face U → ℝ)
+    (p q F J R : EdgeField U) (u ψ : Vertex U → ℝ) : EdgeField U :=
+  -cellAverageMul U u (F + streamOperator U g R) -
+  cellAverageMul U ψ (J - q) -
+  cellSkewCurrent U g (F + R) +
+  cellSkewCurrent U g F + cellSkewCurrent U g (p + R)
+
+/-- The unscaled g-current: the manuscript divides this field by sbar. -/
+def cellResidualCurrent (U : Rect) (g : Face U → ℝ)
+    (p q F J R : EdgeField U) (u ψ : Vertex U → ℝ) : EdgeField U :=
+  cellEnergyCurrent U g p q F J R u ψ +
+    (2 : ℝ) • cellAverageMul U u J + (2 : ℝ) • cellSkewCurrent U g F
+
+/-- The first identity of qdens in its exact weighted weak form.
+The two product tests are the Euler equation and the orthogonality of
+J-q to all gradients; they are instantiated by the actual minimizer below. -/
+theorem cellEnergyCurrent_weak (U : Rect) (g : Face U → ℝ)
+    (p q F J R : EdgeField U) (u ψ η : Vertex U → ℝ)
+    (hF : F = p + gradient U u)
+    (hR : R = J - streamOperator U g F)
+    (hψ : gradient U ψ = R)
+    (hp : cellSkewCurrent U g p = 0)
+    (hu : inner ℝ (gradient U (fun x => η x * u x))
+      (F + streamOperator U g R) = 0)
+    (hJ : inner ℝ (gradient U (fun x => η x * ψ x)) (J - q) = 0) :
+    inner ℝ (cellAverageMul U η F) F +
+      inner ℝ (cellAverageMul U η R) R -
+      inner ℝ (cellAverageMul U η p) F -
+      inner ℝ (cellAverageMul U η (q - streamOperator U g p)) R =
+      inner ℝ (gradient U η) (cellEnergyCurrent U g p q F J R u ψ) := by
+  let K := streamOperator U g
+  have hgu : gradient U u = F - p := by rw [hF]; abel
+  have hK : K (F - p) = K F - K p := map_sub K F p
+  have hB : R - (q - K p) = (J - q) - K (F - p) := by
+    rw [hK]
+    change R - (q - streamOperator U g p) =
+      J - q - (streamOperator U g F - streamOperator U g p)
+    rw [hR]
+    abel
+  rw [gradient_product_eq_cellAverageMul, hgu, inner_add_left] at hu
+  rw [gradient_product_eq_cellAverageMul, hψ, inner_add_left] at hJ
+  have hpol := cellSkewCurrent_polarization U g F R η
+  have hpolp := cellSkewCurrent_polarization U g p R η
+  have hconst : inner ℝ (gradient U η) (cellSkewCurrent U g p) = 0 := by
+    rw [hp, inner_zero_right]
+  unfold cellEnergyCurrent
+  simp only [inner_add_right, inner_sub_right, inner_neg_right]
+  rw [cellAverageMul_inner_swap U η (q - K p) R]
+  change inner ℝ (cellAverageMul U η F) F +
+      inner ℝ (cellAverageMul U η R) R -
+      inner ℝ (cellAverageMul U η p) F -
+      inner ℝ (cellAverageMul U η R) (q - K p) = _
+  have hd : inner ℝ (cellAverageMul U η R) R -
+      inner ℝ (cellAverageMul U η R) (q - K p) =
+        inner ℝ (cellAverageMul U η R) (J - q) -
+          inner ℝ (cellAverageMul U η R) (K F - K p) := by
+    rw [← inner_sub_right, hB, hK, inner_sub_right]
+  rw [hd]
+  simp only [cellAverageMul_sub, inner_sub_left, inner_add_right] at hu
+  simp only [inner_sub_right] at hpol hpolp ⊢
+  simp only [inner_sub_right] at hJ
+  linarith only [hu, hJ, hpol, hpolp, hconst]
+
 end
 
 end SquareIce.CellGrid.Rect
