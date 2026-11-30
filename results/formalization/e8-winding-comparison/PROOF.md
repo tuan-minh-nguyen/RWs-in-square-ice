@@ -73,3 +73,39 @@ $$
 $$
 
 The conditioning events on the both-zero carrier are preimages under `includeZeroWinding`. In particular, the preimage of the E8 exterior fibre of an included reference state is exactly `polarExteriorFibre` of that state. The declarations are `e8PMF_openBoundary_exterior_markov`, `zeroWindingPMF_openBoundary_exterior_conditional_inter`, and `preimage_e8WindowExteriorFibre`. This is the homogeneous-boundary Markov identity for the type of exterior conditioning in (329). [DKKLM, Lemma 19.4](https://arxiv.org/html/2603.06268v1)
+
+## Square-ice height extensions on a planar domain
+
+Fix a both-zero-winding reference height and take the interior representatives as a finite set of faces in the fundamental square. A planar completion has unit increments on adjacent faces and equals the reference height outside that finite set. The one-face margin ensures that a nearest-neighbour step meeting the interior has representatives in the same translated fundamental square. Repeating the interior values periodically therefore preserves unit increments, the given exterior, the gauge at the origin, and both zero windings. Conversely we restrict a both-zero height with the given exterior to the interior representatives and extend it by the reference height. These maps are inverse in `planarHeightFibreEquiv`.
+
+At $c=1$, a state of positive mass has exactly the even agreement edges open. If a square is outside the set of interior squares, at least one of its odd faces is exterior. Both even endpoints are then exterior and the height agreement fixes the open status. Thus on the support of the law, the full exterior fibre is identified with the planar height completions by `planarHeightFibreEquiv_squareIceAuxiliaryFibre`. The fibre has positive mass, and every state in its support has the same mass. We obtain the uniform planar counting probability by dividing by the fibre mass in `zeroWindingPMF_one_exteriorFibre_planar_probability`. An annulus estimate for this particular finite height law can therefore be transported to the actual square-ice auxiliary fibre.
+
+## The canonical open circuit events
+
+Let $\gamma$ be a self-avoiding circuit of even diagonals, with all vertices in the fundamental square at least one face away from its sides. Let $D$ be the canonical polar domain inside $\gamma$. We fix positive spins at the vertices of $\gamma$ and prescribe open every square index of a consecutive diagonal of $\gamma$. This reveal is exactly the event `positiveBoundaryPreimage γ`. Its edges connect the marked faces along the consecutive pairs of $\gamma$. Their planar endpoints belong to the fundamental square, since their reductions are vertices of $\gamma$ with the stated margin. The existing forward crossing-square theorem shows that every crossing even diagonal belongs to the contour. The geometric constructor therefore satisfies `IsHomogeneousOpenReveal`.
+
+Let $U$ be `negativeCircuitPreimage D seed r R`. Its witness is an open negative circuit in the prescribed annulus that surrounds the centre, with vertices in the polar interior. Whenever a square has an interior even endpoint, both odd endpoints belong to the interior, since an exterior face adjacent to the interior must be even. This proves the square-support condition for each edge of an interior circuit. We write $B$ for `negativeBoundaryPreimage S`, and require that the squares in $S$ be interior or crossing. Both $U$ and $B$ are decreasing events of the signed state whose spins and edges are determined by the interior and marked boundary.
+
+Write $Q$ for the positive open contour event. For $\mu_0(Q\cap B)>0$ we obtain
+
+$$
+\frac{\mu_0(Q\cap U)}{\mu_0(Q)}
+\leq
+\frac{\mu_0(Q\cap U\cap B)}{\mu_0(Q\cap B)}.
+$$
+
+The corresponding multiplied inequality holds also when $\mu_0(Q\cap B)=0$. The declarations are `zeroWindingPMF_geometricCircuit_comparison` and `zeroWindingPMF_positiveBoundary_negativeCircuit_mul_le`.
+
+Let $J$ be a specified set of explored edges, and let $V$ be the event that an annular circuit surrounding the centre consists of edges in $J\cup\omega^-$. In a witness of $U$ every edge is open negative. The same witness belongs to $V$. Suppose every square outside $J$ indexing a diagonal with endpoints in the outer box is interior or crossing. Then membership in $V$ is determined by the interior and marked boundary. Using the exterior identity and the decreasing-event comparison, for $\mu_0(Q\cap B\cap E)>0$ we obtain
+
+$$
+\mu_0(V\mid Q\cap B\cap E)
+=\mu_0(V\mid Q\cap B)
+\geq\mu_0(U\mid Q).
+$$
+
+The declarations for the Markov equality and the comparison on the full exterior fibre are `zeroWindingPMF_positiveBoundary_partialNegativeCircuit_exterior_conditional` and `zeroWindingPMF_positiveBoundary_partialNegativeCircuit_fibre_comparison`. The hypotheses prescribe the geometry of the contour and the support of the unread edges. [DKKLM, (329) and (330)](https://arxiv.org/html/2603.06268v1)
+
+At $c=1$, the auxiliary open set equals the entire even agreement set on the support. A centre-surrounding negative agreement circuit with interior vertices therefore satisfies the same open condition, and all probability masses of this event and the corresponding open-circuit event agree after intersection with any event. This is `zeroWindingPMF_one_negativeCircuitPreimage_inter_eq`. The equality with the unfettered E8 interior probability under the homogeneous open contour is `zeroWindingPMF_positiveBoundary_negativeCircuit_eq_e8`.
+
+For a positive signed path that avoids the endpoints of the edges in $J$, the winding number of a witnessing partial negative circuit is constant along the path. A change in winding would give an intersection of the two polylines. Even diagonals can meet only along a common edge or at a common vertex. The meeting vertex is either incident to an edge of $J$, contrary to the avoidance condition, or has negative spin, contrary to membership in the positive path. This is `exists_partialNegativeCircuit_blocking`.
