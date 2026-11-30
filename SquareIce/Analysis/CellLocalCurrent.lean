@@ -1,4 +1,4 @@
-import SquareIce.Analysis.CellJoinedPhysicalSource
+import SquareIce.Analysis.CellJoinedQjoin
 
 set_option warningAsError true
 
@@ -343,6 +343,93 @@ theorem exists_centered_localCurrent_weak (U : Rect) (g : Face U → ℝ)
     linarith only [hjw, hqw]
   exact ⟨cellEnergyCurrent_weak U g p q F J R u ψ η hF hR hψ hp hu hJ,
     cellResidualCurrent_weak U g p q F J R u ψ η hF hR hψ hp hu hJ hJu⟩
+
+
+/-- The indicator of one cell vertex, used only as a test function. -/
+def cellVertexIndicator (U : Rect) (x : Vertex U) : Vertex U → ℝ :=
+  fun y => if y = x then 1 else 0
+
+/-- The weighted vertex density associated to the edge product AB.
+Every incident edge enters with half its edge weight divided by the
+vertex weight, exactly as in the manuscript. -/
+def cellProductDensity (U : Rect) (A B : EdgeField U) (x : Vertex U) : ℝ :=
+  (vertexWeight U x)⁻¹ * ∑ e : Edge U, edgeWeight U e *
+    cellEdgeAverage U (cellVertexIndicator U x) e * A e * B e
+
+/-- The adjoint of the weighted finite-cell gradient, including boundary
+vertices. The difference of endpoint indicators is the signed incidence. -/
+def cellGradientAdjoint (U : Rect) (V : EdgeField U) (x : Vertex U) : ℝ :=
+  (vertexWeight U x)⁻¹ * ∑ e : Edge U, edgeWeight U e *
+    gradient U (cellVertexIndicator U x) e * V e
+
+theorem cellProductDensity_indicator (U : Rect) (A B : EdgeField U)
+    (x : Vertex U) :
+    inner ℝ (cellAverageMul U (cellVertexIndicator U x) A) B =
+      ((area U)⁻¹ * vertexWeight U x) * cellProductDensity U A B x := by
+  rw [inner_eq_edgeInner]
+  unfold edgeInner cellProductDensity cellAverageMul
+  have hsum : (∑ e : Edge U, edgeWeight U e *
+      (cellEdgeAverage U (cellVertexIndicator U x) e * A e) * B e) =
+      ∑ e : Edge U, edgeWeight U e *
+        cellEdgeAverage U (cellVertexIndicator U x) e * A e * B e := by
+    apply Finset.sum_congr rfl
+    intro e _
+    ring
+  rw [hsum]
+  field_simp [(vertexWeight_pos U x).ne'] <;> ring
+
+theorem cellGradientAdjoint_indicator (U : Rect) (V : EdgeField U)
+    (x : Vertex U) :
+    inner ℝ (gradient U (cellVertexIndicator U x)) V =
+      ((area U)⁻¹ * vertexWeight U x) * cellGradientAdjoint U V x := by
+  rw [inner_eq_edgeInner]
+  unfold edgeInner cellGradientAdjoint
+  field_simp [(vertexWeight_pos U x).ne'] <;> ring
+
+/-- The pointwise first local density equation, by a genuine single-vertex
+test. No boundary condition on the test is imposed. -/
+theorem cellEnergyCurrent_pointwise (U : Rect) (g : Face U → ℝ)
+    (p q F J R : EdgeField U) (u ψ : Vertex U → ℝ)
+    (h : ∀ η : Vertex U → ℝ,
+      inner ℝ (cellAverageMul U η F) F +
+        inner ℝ (cellAverageMul U η R) R -
+        inner ℝ (cellAverageMul U η p) F -
+        inner ℝ (cellAverageMul U η (q - streamOperator U g p)) R =
+          inner ℝ (gradient U η) (cellEnergyCurrent U g p q F J R u ψ))
+    (x : Vertex U) :
+    cellProductDensity U F F x + cellProductDensity U R R x =
+      cellProductDensity U p F x +
+      cellProductDensity U (q - streamOperator U g p) R x +
+        cellGradientAdjoint U (cellEnergyCurrent U g p q F J R u ψ) x := by
+  have he := h (cellVertexIndicator U x)
+  simp only [cellProductDensity_indicator, cellGradientAdjoint_indicator] at he
+  have hc : (area U)⁻¹ * vertexWeight U x ≠ 0 :=
+    mul_ne_zero (inv_ne_zero (area_ne_zero U)) (vertexWeight_pos U x).ne'
+  apply (mul_right_inj' hc).mp
+  linarith only [he]
+
+/-- The unscaled second local density equation. Multiplication by the
+positive inverse normalization gives the second equation in qdens. -/
+theorem cellResidualCurrent_pointwise (U : Rect) (g : Face U → ℝ)
+    (p q F J R : EdgeField U) (u ψ : Vertex U → ℝ)
+    (h : ∀ η : Vertex U → ℝ,
+      inner ℝ (cellAverageMul U η (F - R)) (F - R) -
+        (inner ℝ (cellAverageMul U η p) F +
+          inner ℝ (cellAverageMul U η (q - streamOperator U g p)) R -
+          2 * inner ℝ (cellAverageMul U η p) J) =
+            inner ℝ (gradient U η) (cellResidualCurrent U g p q F J R u ψ))
+    (x : Vertex U) :
+    cellProductDensity U (F - R) (F - R) x =
+      cellProductDensity U p F x +
+      cellProductDensity U (q - streamOperator U g p) R x -
+      2 * cellProductDensity U p J x +
+        cellGradientAdjoint U (cellResidualCurrent U g p q F J R u ψ) x := by
+  have he := h (cellVertexIndicator U x)
+  simp only [cellProductDensity_indicator, cellGradientAdjoint_indicator] at he
+  have hc : (area U)⁻¹ * vertexWeight U x ≠ 0 :=
+    mul_ne_zero (inv_ne_zero (area_ne_zero U)) (vertexWeight_pos U x).ne'
+  apply (mul_right_inj' hc).mp
+  linarith only [he]
 
 end
 
