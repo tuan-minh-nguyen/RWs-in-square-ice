@@ -869,8 +869,10 @@ theorem cellEnergyResidualCurrent_norm_le (U : Rect) (g : Face U → ℝ)
       (mul_le_mul_of_nonneg_left hJE hV)
   have hsinv : s⁻¹ ≤ 1 := by
     have hsp : 0 < s := lt_of_lt_of_le zero_lt_one hs
-    rw [inv_le_iff₀ hsp]
-    simpa using hs
+    calc
+      s⁻¹ = s⁻¹ * 1 := by ring
+      _ ≤ s⁻¹ * s := mul_le_mul_of_nonneg_left hs (inv_nonneg.mpr hsp.le)
+      _ = 1 := inv_mul_cancel₀ hsp.ne'
   have hscale : ‖s⁻¹ • G‖ ≤ ‖G‖ := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (by linarith : 0 ≤ s))]
     simpa only [one_mul] using mul_le_mul_of_nonneg_right hsinv (norm_nonneg G)
@@ -885,6 +887,182 @@ theorem cellEnergyResidualCurrent_norm_le (U : Rect) (g : Face U → ℝ)
       160 * (1 + H) * (1 + V) * E + 4 * s * V
   nlinarith only [hE, mul_nonneg hV hE, mul_nonneg hH hE,
     mul_nonneg (mul_nonneg hH hV) hE]
+
+
+/-- Exact incidence sum with the half weights on sides and quarter weights
+at corners. This identity uses the same adjacent averaging formula as celk. -/
+theorem sum_weighted_cellEdgeAverage (U : Rect) (v : Vertex U → ℝ) :
+    (∑ e : Edge U, edgeWeight U e * cellEdgeAverage U v e) =
+      2 * ∑ x : Vertex U, vertexWeight U x * v x := by
+  classical
+  rw [Fintype.sum_sum_type]
+  have hH : (∑ e : HEdge U, edgeWeight U (Sum.inl e) *
+      cellEdgeAverage U v (Sum.inl e)) =
+      ∑ x : Vertex U, vertexWeight U x * v x := by
+    rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
+    rw [Finset.sum_comm]
+    conv_rhs => rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j _
+    have he := sum_adjacent_average_fin U.hm (fun i => v (i,j))
+    simp only [edgeWeight, cellEdgeAverage, leftEndpoint, rightEndpoint,
+      vertexWeight, Prod.fst, Prod.snd]
+    calc
+      _ = coordWeight U.n j *
+          (∑ i : Fin U.m, (v (i.castSucc,j) + v (i.succ,j)) / 2) := by
+        rw [Finset.mul_sum]
+      _ = _ := by
+        rw [he, Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        ring
+  have hV : (∑ e : VEdge U, edgeWeight U (Sum.inr e) *
+      cellEdgeAverage U v (Sum.inr e)) =
+      ∑ x : Vertex U, vertexWeight U x * v x := by
+    rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro i _
+    have he := sum_adjacent_average_fin U.hn (fun j => v (i,j))
+    simp only [edgeWeight, cellEdgeAverage, leftEndpoint, rightEndpoint,
+      vertexWeight, Prod.fst, Prod.snd]
+    calc
+      _ = coordWeight U.m i *
+          (∑ j : Fin U.n, (v (i,j.castSucc) + v (i,j.succ)) / 2) := by
+        rw [Finset.mul_sum]
+      _ = _ := by
+        rw [he, Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro j _
+        ring
+  rw [hH,hV]
+  ring
+
+private lemma cellVertexIndicator_sum (U : Rect) (y : Vertex U) :
+    (∑ x : Vertex U, cellVertexIndicator U x y) = 1 := by
+  classical
+  rw [Finset.sum_eq_single y]
+  · simp [cellVertexIndicator]
+  · intro x _ hx
+    simp [cellVertexIndicator, Ne.symm hx]
+  · simp
+
+private lemma cellEdgeAverage_indicator_sum (U : Rect) (e : Edge U) :
+    (∑ x : Vertex U, cellEdgeAverage U (cellVertexIndicator U x) e) = 1 := by
+  unfold cellEdgeAverage
+  simp_rw [add_div, Finset.sum_add_distrib, ← Finset.sum_div, cellVertexIndicator_sum]
+  norm_num
+
+private lemma cellEdgeAverage_indicator_nonneg (U : Rect) (x : Vertex U)
+    (e : Edge U) :
+    0 ≤ cellEdgeAverage U (cellVertexIndicator U x) e := by
+  unfold cellEdgeAverage cellVertexIndicator
+  split <;> split <;> norm_num
+
+private lemma sum_weighted_cellEdgeAverage_indicator (U : Rect) (x : Vertex U) :
+    (∑ e : Edge U, edgeWeight U e *
+      cellEdgeAverage U (cellVertexIndicator U x) e) = 2 * vertexWeight U x := by
+  rw [sum_weighted_cellEdgeAverage]
+  congr 1
+  classical
+  rw [Finset.sum_eq_single x]
+  · simp [cellVertexIndicator]
+  · intro y _ hy
+    simp [cellVertexIndicator, hy]
+  · simp
+
+/-- Weighted edge-to-vertex averaging is bounded in L2, including the
+nonzero boundary tests. We retain the exact factor 2 in the squared norm
+for the two positive edge directions. -/
+theorem cellProductDensity_vertexSq_le (U : Rect) (A B : EdgeField U) :
+    (∑ x : Vertex U, vertexWeight U x * cellProductDensity U A B x ^ 2) ≤
+      2 * ∑ e : Edge U, edgeWeight U e * (A e * B e) ^ 2 := by
+  classical
+  let c (x : Vertex U) (e : Edge U) :=
+    edgeWeight U e * cellEdgeAverage U (cellVertexIndicator U x) e
+  let T (x : Vertex U) := ∑ e : Edge U, c x e * (A e * B e)
+  let S (x : Vertex U) := ∑ e : Edge U, c x e * (A e * B e) ^ 2
+  have hc (x : Vertex U) (e : Edge U) : 0 ≤ c x e :=
+    mul_nonneg (edgeWeight_pos U e).le (cellEdgeAverage_indicator_nonneg U x e)
+  have hmass (x : Vertex U) : (∑ e : Edge U, c x e) = 2 * vertexWeight U x :=
+    sum_weighted_cellEdgeAverage_indicator U x
+  have hden (x : Vertex U) : cellProductDensity U A B x =
+      (vertexWeight U x)⁻¹ * T x := by
+    unfold cellProductDensity T c
+    congr 1
+    apply Finset.sum_congr rfl
+    intro e _
+    ring
+  have hpoint (x : Vertex U) :
+      vertexWeight U x * cellProductDensity U A B x ^ 2 ≤ 2 * S x := by
+    let w := vertexWeight U x
+    let a := T x / (2 * w)
+    have hw : 0 < w := vertexWeight_pos U x
+    have hsum : 0 ≤ ∑ e : Edge U, c x e * (A e * B e - a) ^ 2 :=
+      Finset.sum_nonneg fun e _ => mul_nonneg (hc x e) (sq_nonneg _)
+    have hexpand : (∑ e : Edge U, c x e * (A e * B e - a) ^ 2) =
+        S x - 2 * a * T x + a ^ 2 * (2 * w) := by
+      have he (e : Edge U) : c x e * (A e * B e - a) ^ 2 =
+          c x e * (A e * B e) ^ 2 - (2 * a) * (c x e * (A e * B e)) +
+            a ^ 2 * c x e := by ring
+      simp_rw [he, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+      rw [hmass]
+    rw [hexpand] at hsum
+    have ha : T x = 2 * w * a := by
+      dsimp [a]
+      field_simp [hw.ne'] <;> ring
+    have hS : 2 * w * a ^ 2 ≤ S x := by
+      rw [ha] at hsum
+      nlinarith only [hsum]
+    rw [hden, ha]
+    change w * (w⁻¹ * (2 * w * a)) ^ 2 ≤ 2 * S x
+    have he : w⁻¹ * (2 * w * a) = 2 * a := by
+      field_simp [hw.ne'] <;> ring
+    rw [he]
+    nlinarith only [hS]
+  calc
+    _ ≤ ∑ x : Vertex U, 2 * S x := Finset.sum_le_sum (fun x _ => hpoint x)
+    _ = _ := by
+      rw [← Finset.mul_sum]
+      congr 1
+      unfold S c
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro e _
+      have h (x : Vertex U) :
+          edgeWeight U e * cellEdgeAverage U (cellVertexIndicator U x) e *
+            (A e * B e) ^ 2 =
+          (edgeWeight U e * (A e * B e) ^ 2) *
+            cellEdgeAverage U (cellVertexIndicator U x) e := by ring
+      simp_rw [h]
+      rw [← Finset.mul_sum, cellEdgeAverage_indicator_sum, mul_one]
+
+/-- The density of AB has weighted normalized second moment at most
+2 M² times the original energy of B if A is uniformly bounded by M. -/
+theorem cellProductDensity_normalized_sq_le (U : Rect) (A B : EdgeField U)
+    {M : ℝ} (hM : 0 ≤ M) (hA : ∀ e, |A e| ≤ M) :
+    (area U)⁻¹ * (∑ x : Vertex U,
+      vertexWeight U x * cellProductDensity U A B x ^ 2) ≤
+      2 * M ^ 2 * ‖B‖ ^ 2 := by
+  have hs : (∑ e : Edge U, edgeWeight U e * (A e * B e) ^ 2) ≤
+      M ^ 2 * unnormalizedEnergy U B := by
+    unfold unnormalizedEnergy
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro e _
+    have ha : A e ^ 2 ≤ M ^ 2 := by
+      rw [← sq_abs (A e)]
+      exact (sq_le_sq₀ (abs_nonneg _) hM).mpr (hA e)
+    have hb := mul_le_mul_of_nonneg_right ha
+      (mul_nonneg (edgeWeight_pos U e).le (sq_nonneg (B e)))
+    nlinarith only [hb]
+  calc
+    _ ≤ (area U)⁻¹ * (2 * ∑ e : Edge U, edgeWeight U e * (A e * B e) ^ 2) :=
+      mul_le_mul_of_nonneg_left (cellProductDensity_vertexSq_le U A B)
+        (inv_nonneg.mpr (area_pos U).le)
+    _ ≤ (area U)⁻¹ * (2 * (M ^ 2 * unnormalizedEnergy U B)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hs (by norm_num))
+        (inv_nonneg.mpr (area_pos U).le)
+    _ = _ := by rw [norm_sq_eq_unnormalizedEnergy]; ring
 
 end
 
