@@ -1,4 +1,4 @@
-import SquareIce.Analysis.O2ManuscriptMultiplier
+import SquareIce.Analysis.O2ProjectionFatou
 
 /-! Independent O2 audit; register only after successful elaboration. -/
 
@@ -75,3 +75,30 @@ import SquareIce.Analysis.O2ManuscriptMultiplier
 #check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul3Two_onL2
 #print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.eqMul3Two_onL2
 
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceDifferenceOne_onL2
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceDifferenceOne_onL2
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceDifferenceTwo_onL2
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_faceDifferenceTwo_onL2
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_inputDifference
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ManuscriptMultiplier.memLp_inputDifference
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.memLp_of_tendsto_L2_uniform_eLpNorm
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.memLp_of_tendsto_L2_uniform_eLpNorm
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_le_of_norm_le
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_le_of_norm_le
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_streamFaceOne_onL2
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_streamFaceOne_onL2
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_streamFaceTwo_onL2
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.eLpNorm_streamFaceTwo_onL2
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.streamFaceOne_L2_limit_memLp
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.streamFaceOne_L2_limit_memLp
+
+#check @SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.streamFaceTwo_L2_limit_memLp
+#print axioms SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ProjectionFatou.streamFaceTwo_L2_limit_memLp
