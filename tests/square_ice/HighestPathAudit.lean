@@ -1,0 +1,464 @@
+import SquareIce.TorusLimit.GeometricHighestPathObstruction
+import SquareIce.TorusLimit.CanonicalBelowPathStability
+import SquareIce.TorusLimit.LexicographicHighestPathObstruction
+import SquareIce.TorusLimit.FiniteGeometricHighestPathCounterexample
+import Lean
+
+set_option pp.universes true
+set_option pp.explicit true
+set_option pp.fullNames true
+
+/- Generated exact-name/full-@ and individual axiom audit for every declared name. -/
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.backtrackPadded
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.backtrackPadded
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.length_backtrackPadded
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.length_backtrackPadded
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.head?_backtrackPadded
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.head?_backtrackPadded
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.getLast?_backtrackPadded
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.getLast?_backtrackPadded
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.mem_backtrackPadded
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.mem_backtrackPadded
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.mem_backtrackPadded_left
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.mem_backtrackPadded_left
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.not_nodup_backtrackPadded_succ
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.not_nodup_backtrackPadded_succ
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementPath_backtrackPadded
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementPath_backtrackPadded
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.agreementGraph
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.agreementGraph
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exists_selfAvoiding_crossesFromOnPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exists_selfAvoiding_crossesFromOnPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.SelfAvoidingPathCrossingAtStartIndex
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.hasCrossingAtStartIndex_iff_exists_selfAvoidingPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.hasCrossingAtStartIndex_iff_exists_selfAvoidingPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.HighestStartSelfAvoidingPathObservation
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.HighestStartSelfAvoidingPathObservation
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exists_highestStartSelfAvoidingPathObservation
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exists_highestStartSelfAvoidingPathObservation
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.highestStartSelfAvoidingPathObservation_congr
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.highestStartSelfAvoidingPathObservation_congr
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.highestStartSelfAvoidingPathObservationEvent
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.highestStartSelfAvoidingPathObservationEvent
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.isClopen_highestStartSelfAvoidingPathObservationEvent
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.isClopen_highestStartSelfAvoidingPathObservationEvent
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.crossingVertexCode
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.crossingVertexCode
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.crossingVertexCode_injective
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.crossingVertexCode_injective
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.crossingPathCode
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.crossingPathCode
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.crossingPathCode_injective
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.crossingPathCode_injective
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLinearOrder
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLinearOrder
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.PathCodeLE
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.PathCodeLE
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.PathCodeLT
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.PathCodeLT
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLE_rfl
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLE_rfl
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLE_antisymm
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLE_antisymm
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLE_of_lt
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLE_of_lt
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLE_cons_of_head_lt
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLE_cons_of_head_lt
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLE_cons_of_tail_le
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.pathCodeLE_cons_of_tail_le
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList_toCrossingBoxPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList_toCrossingBoxPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList_nodup
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.crossingBoxPathList_nodup
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths_nonempty
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths_nonempty
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingBoxPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingBoxPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathAtStartIndex
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathAtStartIndex
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingBoxPath_mem
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingBoxPath_mem
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingBoxPath_min
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingBoxPath_min
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathAtStartIndex_spec
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathAtStartIndex_spec
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath_mem_eligibleSelfAvoidingBoxPaths
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.toCrossingBoxPath_mem_eligibleSelfAvoidingBoxPaths
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathAtStartIndex_min
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathAtStartIndex_min
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathAtStartIndex_unique
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathAtStartIndex_unique
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_code_lt_lowPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_code_lt_lowPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopLowPath_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopLowPath_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathAtStartIndex_congr
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathAtStartIndex_congr
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths_nonempty_of_hasCrossingAtStartIndex
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths_nonempty_of_hasCrossingAtStartIndex
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths_nonempty_of_highestStartObservation
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.eligibleSelfAvoidingBoxPaths_nonempty_of_highestStartObservation
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathsOfHighestStartObservation
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathsOfHighestStartObservation
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathsOfHighestStartObservation_spec
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathsOfHighestStartObservation_spec
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathsOfHighestStartObservation_congr
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPathsOfHighestStartObservation_congr
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exists_cons_cons_of_selfAvoiding_flatOdd_start
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exists_cons_cons_of_selfAvoiding_flatOdd_start
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_min_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_min_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddEligibleSelfAvoiding_nonempty
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddEligibleSelfAvoiding_nonempty
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_eq_canonical
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_eq_canonical
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.crossesFromOnPath_backtrackPadded
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.crossesFromOnPath_backtrackPadded
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPadded
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPadded
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPadded_crossesFromOnPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPadded_crossesFromOnPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPadded_hasPathCrossingAtStartIndex
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPadded_hasPathCrossingAtStartIndex
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.not_nodup_flatOddTopPadded_succ
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.not_nodup_flatOddTopPadded_succ
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPadded_injective
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPadded_injective
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.infinite_range_flatOddTopPadded
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.infinite_range_flatOddTopPadded
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPadded_crossesFromOnPath_scarFreeAuxState
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPadded_crossesFromOnPath_scarFreeAuxState
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState_positive_and_padded_paths
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.scarFreeAuxState_positive_and_padded_paths
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exists_cons_cons_of_selfAvoiding_widthOne_start
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exists_cons_cons_of_selfAvoiding_widthOne_start
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_min_selfAvoiding_widthOne
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_min_selfAvoiding_widthOne
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_eq_canonical_of_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_eq_canonical_of_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.selfAvoiding_flatOddTopPath_congr
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.selfAvoiding_flatOddTopPath_congr
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPath_congr_of_flatOddTopPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPath_congr_of_flatOddTopPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposedTopPath_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposedTopPath_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposedEligibleSelfAvoiding_nonempty
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposedEligibleSelfAvoiding_nonempty
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_eq_canonical_exposed
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_eq_canonical_exposed
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposed_flat_canonicalSelfAvoidingPath_eq
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposed_flat_canonicalSelfAvoidingPath_eq
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposed_flat_canonicalPathsOfHighestStartObservation_eq
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposed_flat_canonicalPathsOfHighestStartObservation_eq
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposedStartOrbit
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposedStartOrbit
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposedStart_mem_exposedStartOrbit
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposedStart_mem_exposedStartOrbit
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposedStartOrbit_subset_start_tail
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposedStartOrbit_subset_start_tail
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_not_mem_exposedStartOrbit
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath_not_mem_exposedStartOrbit
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.normalizedHeight_flatBlockState
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.normalizedHeight_flatBlockState
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.sameZeroWindingExterior_exposedStartOrbit_flat_exposed
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.sameZeroWindingExterior_exposedStartOrbit_flat_exposed
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalWidthOneTopPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalWidthOneTopPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalStartAndTopPathSummary
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalStartAndTopPathSummary
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.zeroWindingStartAndTopPathSummary
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.zeroWindingStartAndTopPathSummary
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposed_flat_canonicalWidthOneTopPath_eq
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposed_flat_canonicalWidthOneTopPath_eq
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposed_flat_canonicalStartAndTopPathSummary_eq
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposed_flat_canonicalStartAndTopPathSummary_eq
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposed_flat_zeroWindingStartAndTopPathSummary_eq
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposed_flat_zeroWindingStartAndTopPathSummary_eq
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.sameAdaptiveZeroWindingExterior_exposed_flat
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.sameAdaptiveZeroWindingExterior_exposed_flat
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.StrictlyBelowSeparatedBranch
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.StrictlyBelowSeparatedBranch
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.strictlyBelowSeparatedBranch_lexPaths
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.strictlyBelowSeparatedBranch_lexPaths
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerPath_code_lt_upper
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerPath_code_lt_upper
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.selfAvoidingPathCrossingAtStartIndex_congr_on_path
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.selfAvoidingPathCrossingAtStartIndex_congr_on_path
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_flat_signed
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_flat_signed
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerPath_flat_signed
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerPath_flat_signed
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_flat_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_flat_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerPath_flat_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerPath_flat_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPath_ne_lexGeometricUpper
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonicalSelfAvoidingPath_ne_lexGeometricUpper
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_canonicalPath_ne_lexGeometricUpper
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.flatOdd_canonicalPath_ne_lexGeometricUpper
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposedHeight_eq_flatOdd_of_mem_lexPaths
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposedHeight_eq_flatOdd_of_mem_lexPaths
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_exposed_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_exposed_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerPath_exposed_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerPath_exposed_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.exposed_canonicalPath_ne_lexGeometricUpper
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.exposed_canonicalPath_ne_lexGeometricUpper
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeVertices
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeVertices
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordLowerPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordLowerPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerChordPath
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerChordPath
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_246
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_246
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_345
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_345
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_244
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_244
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_343
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_343
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_242
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_242
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_341
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_341
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_240
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_240
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_339
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_339
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_440
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_440
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_438
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeNext_438
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.nodup_drop_of_nodup
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.nodup_drop_of_nodup
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.third_ne_first_of_nodup
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.third_ne_first_of_nodup
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.mem_lexEnvelopeNext_of_drop
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.mem_lexEnvelopeNext_of_drop
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelope_path_cases
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelope_path_cases
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.finiteEvenSpinHeight
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.finiteEvenSpinHeight
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.finiteEvenSpinHeight_oneLipschitz
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.finiteEvenSpinHeight_oneLipschitz
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.finiteEvenSpinHeight_zero_of_mem
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.finiteEvenSpinHeight_zero_of_mem
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.evenSpin_finiteEvenSpinHeight
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.evenSpin_finiteEvenSpinHeight
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.evenSpin_eq_one_finiteEvenSpinHeight_iff
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.evenSpin_eq_one_finiteEvenSpinHeight_iff
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeHeight
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeHeight
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeHeight_oneLipschitz
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeHeight_oneLipschitz
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeHeight_zero
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeHeight_zero
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelopeState
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.normalizedHeight_lexEnvelopeState
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.normalizedHeight_lexEnvelopeState
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.evenFace_of_mem_lexEnvelopeVertices
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.evenFace_of_mem_lexEnvelopeVertices
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementPath_lexEnvelope_of_chain
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.signedAgreementPath_lexEnvelope_of_chain
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.mem_lexEnvelopeVertices_of_positive_path
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.mem_lexEnvelopeVertices_of_positive_path
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelope_selfAvoiding_eq_four
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexEnvelope_selfAvoiding_eq_four
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.selfAvoiding_lexEnvelope_of_chain
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.selfAvoiding_lexEnvelope_of_chain
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_envelope_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_envelope_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerChordPath_envelope_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricLowerChordPath_envelope_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath_envelope_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordPath_envelope_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordLowerPath_envelope_selfAvoiding
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChordLowerPath_envelope_selfAvoiding
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_code_lt_lowerChord
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_code_lt_lowerChord
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_code_lt_topChord
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_code_lt_topChord
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_code_lt_topChordLower
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_code_lt_topChordLower
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_eq_canonical_envelope
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricUpperPath_eq_canonical_envelope
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.WeaklyBelowSeparatedBranch
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.WeaklyBelowSeparatedBranch
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.StrictlyDominatedSeparatedBranch
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.StrictlyDominatedSeparatedBranch
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChord_is_separated_maximum
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.lexGeometricTopChord_is_separated_maximum
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonical_lexEnvelope_ne_geometricTopChord
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonical_lexEnvelope_ne_geometricTopChord
+
+#check @SquareIce.TorusLimit.DKKLMPolarExplored.canonical_lexEnvelope_strictly_dominated_by_geometricTopChord
+#print axioms SquareIce.TorusLimit.DKKLMPolarExplored.canonical_lexEnvelope_strictly_dominated_by_geometricTopChord

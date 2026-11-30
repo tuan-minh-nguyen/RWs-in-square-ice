@@ -1149,6 +1149,7 @@ AUDITS = [
     "GeometricPartialCircuitEventsAxiomAudit.lean",
     "ExposedDomainStabilityObstructionAudit.lean",
     "ProjectedBothZeroFourPointObstructionAudit.lean",
+    "HighestPathAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
