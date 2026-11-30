@@ -23,3 +23,12 @@ set_option pp.explicit true
 
 #check @SquareIce.CellGrid.Rect.joinedPhysicalSource_abs_le
 #print axioms SquareIce.CellGrid.Rect.joinedPhysicalSource_abs_le
+
+#check @SquareIce.CellGrid.Rect.joinedSource_negative_power
+#print axioms SquareIce.CellGrid.Rect.joinedSource_negative_power
+
+#check @SquareIce.CellGrid.Rect.joinedMoser_abs_sq_le_of_stream_source
+#print axioms SquareIce.CellGrid.Rect.joinedMoser_abs_sq_le_of_stream_source
+
+#check @SquareIce.CellGrid.Rect.exists_centered_joinedPhysicalMaximum_of_rate_bound
+#print axioms SquareIce.CellGrid.Rect.exists_centered_joinedPhysicalMaximum_of_rate_bound
