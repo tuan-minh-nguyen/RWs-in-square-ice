@@ -1,0 +1,350 @@
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.negativeEnd : SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.negativeEnd' does not depend on any axioms
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.evenFace_negativeEnd : SquareIce.EvenFace
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.negativeEnd
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.evenFace_negativeEnd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.vertexMod_exposedStart_ne_negativeEnd : SquareIce.TorusLimit.vertexMod
+    64 SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart ≠
+  SquareIce.TorusLimit.vertexMod 64 SquareIce.TorusLimit.ExposedDomainStabilityObstruction.negativeEnd
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.vertexMod_exposedStart_ne_negativeEnd' depends on axioms: [propext,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.vertexMod_zero_ne_negativeEnd : SquareIce.TorusLimit.vertexMod 64
+    0 ≠
+  SquareIce.TorusLimit.vertexMod 64 SquareIce.TorusLimit.ExposedDomainStabilityObstruction.negativeEnd
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.vertexMod_zero_ne_negativeEnd' depends on axioms: [propext,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectSpin : SquareIce.Environment.Torus.Vertex 64 → Bool
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectSpin' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight : SquareIce.InfiniteVolume.Lattice → ℤ
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_add_horizontal : ∀
+  (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight (x + (↑64, 0)) =
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight x
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_add_horizontal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_add_vertical : ∀
+  (x : SquareIce.InfiniteVolume.Lattice),
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight (x + (0, ↑64)) =
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight x
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_add_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_zero : SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight
+    0 =
+  0
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectTorusHeight : SquareIce.TorusLimit.TorusHeight 64
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectTorusHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_eq_flatOdd_of_mod_ne : ∀
+  {z : SquareIce.InfiniteVolume.Lattice},
+  SquareIce.TorusLimit.vertexMod 64 z ≠
+      SquareIce.TorusLimit.vertexMod 64 SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart →
+    SquareIce.TorusLimit.vertexMod 64 z ≠
+        SquareIce.TorusLimit.vertexMod 64 SquareIce.TorusLimit.ExposedDomainStabilityObstruction.negativeEnd →
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight z = SquareIce.TorusLimit.flatOddHeight z
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_eq_flatOdd_of_mod_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.evenSpin_twoDefectHeight_exposedStart : SquareIce.evenSpin
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight
+    SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart =
+  -1
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.evenSpin_twoDefectHeight_exposedStart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.evenSpin_twoDefectHeight_negativeEnd : SquareIce.evenSpin
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.negativeEnd =
+  -1
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.evenSpin_twoDefectHeight_negativeEnd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.flatOddTopPath_twoDefectHeight : ∀
+  v ∈ SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath,
+  SquareIce.TorusLimit.flatOddHeight v = SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight v
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.flatOddTopPath_twoDefectHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectTopPath_signed : SquareIce.SignedAgreementPath
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight 1
+  SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectTopPath_signed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectTopPath_hasPathCrossingAtStartIndex : SquareIce.OrderedRectangleCrossings.HasPathCrossingAtStartIndex
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight 0 1 0 1 1
+  SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectTopPath_hasPathCrossingAtStartIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_hasPositiveCrossingAtStartIndex_one : SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight 0 1 0 1 1
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_hasPositiveCrossingAtStartIndex_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNegativePath : List SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNegativePath' depends on axioms: [propext]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNegativePath_signed : SquareIce.SignedAgreementPath
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight (-1)
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNegativePath
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNegativePath_signed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNegativePath_crossesFromOnPath : SquareIce.OrderedRectangleCrossings.CrossesFromOnPath
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight 0 1 0 (-1)
+  SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNegativePath
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNegativePath_crossesFromOnPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNegativePath_hasPathCrossingAtStartIndex : SquareIce.OrderedRectangleCrossings.HasPathCrossingAtStartIndex
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight 0 1 0 (-1) 3
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNegativePath
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNegativePath_hasPathCrossingAtStartIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_hasNegativeCrossingAtStartIndex_three : SquareIce.OrderedRectangleCrossings.HasCrossingAtStartIndex
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight 0 1 0 (-1) 3
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_hasNegativeCrossingAtStartIndex_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_hasOrderedCrossings_two : SquareIce.OrderedRectangleCrossings.HasOrderedCrossings
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight 0 1 0 1 2
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_hasOrderedCrossings_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.two_le_length_twoDefectObservation : 2 ≤
+  (SquareIce.OrderedRectangleCrossings.highestStartObservation
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight 0 1 0 1).length
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.two_le_length_twoDefectObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectObservation_ne_flatOddObservation : SquareIce.OrderedRectangleCrossings.highestStartObservation
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight 0 1 0 1 ≠
+  SquareIce.OrderedRectangleCrossings.highestStartObservation SquareIce.TorusLimit.flatOddHeight 0 1 0 1
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectObservation_ne_flatOddObservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState : SquareIce.TorusLimit.ZeroWindingEnvironment 64
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNonempty : Nonempty
+  (SquareIce.TorusLimit.ZeroWindingEnvironment 64)
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.normalizedHeight_twoDefectState : SquareIce.normalizedHeight
+    (SquareIce.TorusLimit.periodicLift ↑SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState) =
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.normalizedHeight_twoDefectState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.normalizedHeight_flatBlockState : SquareIce.normalizedHeight
+    (SquareIce.TorusLimit.periodicLift ↑SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState) =
+  SquareIce.TorusLimit.flatOddHeight
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.normalizedHeight_flatBlockState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain : Set SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain' depends on axioms: [propext, Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.exposedStart_mem_defectDomain : SquareIce.TorusLimit.ExposedStartFibreObstruction.exposedStart ∈
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.exposedStart_mem_defectDomain' depends on axioms: [propext,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.negativeEnd_mem_defectDomain : SquareIce.TorusLimit.ExposedDomainStabilityObstruction.negativeEnd ∈
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.negativeEnd_mem_defectDomain' depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.TorusLimit.ExposedDomainStabilityObstruction.flatOddTopPath_not_mem_defectDomain : ∀
+  {v : SquareIce.InfiniteVolume.Lattice},
+  v ∈ SquareIce.TorusLimit.DKKLMPolarExplored.flatOddTopPath →
+    v ∉ SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.flatOddTopPath_not_mem_defectDomain' depends on axioms: [propext,
+ Quot.sound]
+@SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_eq_flatOdd_outside : ∀
+  {v : SquareIce.InfiniteVolume.Lattice},
+  v ∉ SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain →
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight v = SquareIce.TorusLimit.flatOddHeight v
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectHeight_eq_flatOdd_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.sameExterior_twoDefect_flatBlockState : SquareIce.TorusLimit.SameZeroWindingExterior
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState
+  SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.sameExterior_twoDefect_flatBlockState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.sameExterior_flatBlockState_twoDefect : SquareIce.TorusLimit.SameZeroWindingExterior
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain
+  SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.sameExterior_flatBlockState_twoDefect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.startSummary : SquareIce.TorusLimit.ZeroWindingEnvironment 64 →
+  List ℕ
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.startSummary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.startSummary_twoDefect_ne_flat : SquareIce.TorusLimit.ExposedDomainStabilityObstruction.startSummary
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState ≠
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.startSummary
+    SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.startSummary_twoDefect_ne_flat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.not_startSummary_adaptiveRule_of_defectDomain_subset : ∀
+  (domain : List ℕ → Set SquareIce.InfiniteVolume.Lattice),
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain ⊆
+      domain
+        (SquareIce.TorusLimit.ExposedDomainStabilityObstruction.startSummary
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState) →
+    ¬SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule
+        SquareIce.TorusLimit.ExposedDomainStabilityObstruction.startSummary domain
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.not_startSummary_adaptiveRule_of_defectDomain_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.not_startSummary_adaptiveRule_defectDomain : ¬SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.startSummary fun x =>
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.not_startSummary_adaptiveRule_defectDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.exists_related_flat_protective_witness : ∃ η,
+  SquareIce.TorusLimit.SameZeroWindingExterior SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain η
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState ∧
+    η ∈ SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock 64 0 8 0 0
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.exists_related_flat_protective_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.flatBlockState_mem_support_twoDefectConditionalLaw : SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState ∈
+  (SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw 64
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState).support
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.flatBlockState_mem_support_twoDefectConditionalLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent : SquareIce.TorusLimit.ZeroWindingEnvironment 64 →
+  Prop
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary : SquareIce.TorusLimit.ZeroWindingEnvironment 64 →
+  Option (List ℕ)
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain : Option (List ℕ) →
+  Set SquareIce.InfiniteVolume.Lattice
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain' depends on axioms: [propext, Quot.sound]
+@SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent_of_sameExterior : ∀
+  {ω η : SquareIce.TorusLimit.ZeroWindingEnvironment 64},
+  SquareIce.TorusLimit.SameZeroWindingExterior SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain ω η →
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent ω →
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent η
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent_of_sameExterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary_adaptiveRule : SquareIce.TorusLimit.AdaptiveZeroWindingObservationRule
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary_adaptiveRule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent_twoDefectState : SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent_twoDefectState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent_flatBlockState : SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent
+  SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathPresent_flatBlockState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain_twoDefectState : SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+    (SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState) =
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain_twoDefectState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.sameAdaptive_topPath_twoDefect_flat : SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState
+  SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.sameAdaptive_topPath_twoDefect_flat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.sameAdaptive_topPath_flat_twoDefect : SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+  SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState
+  SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.sameAdaptive_topPath_flat_twoDefect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.exists_adaptive_related_flat_protective_witness : ∃ η,
+  SquareIce.TorusLimit.SameAdaptiveZeroWindingExterior
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain η
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState ∧
+    η ∈ SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock 64 0 8 0 0
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.exists_adaptive_related_flat_protective_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.flatBlockState_mem_support_topPathAdaptiveLaw : SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState ∈
+  (SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+      SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState).support
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.flatBlockState_mem_support_topPathAdaptiveLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState_mem_next : SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState ∈
+  SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent 64 0 (SquareIce.crossingN 8) 0 1 2
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState_mem_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.flatBlockState_not_mem_next : SquareIce.TorusLimit.AdaptiveStartSideBlocking.flatBlockState ∉
+  SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent 64 0 (SquareIce.crossingN 8) 0 1 2
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.flatBlockState_not_mem_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.nextEvent_not_exteriorStable_defectDomain : ¬SquareIce.TorusLimit.ZeroWindingExteriorStable
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain
+    (SquareIce.TorusLimit.OrderedPairDecrement.torusOrderedCrossingEvent 64 0 (SquareIce.crossingN 8) 0 1 2)
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.nextEvent_not_exteriorStable_defectDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathAdaptiveLaw_twoDefect_eq_fixed : SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState =
+  SquareIce.TorusLimit.zeroWindingExteriorConditionalLaw 64
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.defectDomain
+    SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathAdaptiveLaw_twoDefect_eq_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SquareIce.TorusLimit.ExposedDomainStabilityObstruction.zeroWindingAdaptiveStartSideBlock_topPath_measureReal_pos : 0 <
+  (SquareIce.TorusLimit.adaptiveZeroWindingExteriorConditionalLaw
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathSummary
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.topPathDomain
+          SquareIce.TorusLimit.ExposedDomainStabilityObstruction.twoDefectState).toMeasure.real
+    (SquareIce.TorusLimit.AdaptiveStartSideBlocking.zeroWindingAdaptiveStartSideBlock 64 0 8 0 0)
+'SquareIce.TorusLimit.ExposedDomainStabilityObstruction.zeroWindingAdaptiveStartSideBlock_topPath_measureReal_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

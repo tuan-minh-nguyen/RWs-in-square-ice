@@ -1145,6 +1145,10 @@ AUDITS = [
     "NondegenerateSurroundingCircuitBridgeAudit.lean",
     "ExposedStartFibreObstructionAudit.lean",
     "ExposedStartFibreObstructionAxiomScan.lean",
+    "GeometricPartialCircuitEventsSignatureAudit.lean",
+    "GeometricPartialCircuitEventsAxiomAudit.lean",
+    "ExposedDomainStabilityObstructionAudit.lean",
+    "ProjectedBothZeroFourPointObstructionAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))
