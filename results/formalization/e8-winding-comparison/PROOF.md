@@ -47,3 +47,13 @@ $$
 $$
 
 The main declarations are `stateWeight_mul_windowSpliceState`, `e8PMF_window_zeroWinding_markov`, `zeroWindingPMF_window_conditional_eq_e8`, `zeroWindingPMF_window_decreasing_comparison` and `zeroWindingPMF_window_negativeOpenFamily_comparison`.
+
+## Prescribed open contour edges
+
+For a set $K$ of even edges, write $Q_K=Q\cap\{K\subseteq\omega\}$, where $\omega$ is the set of open even edges. If both exchanged states belong to $Q_K$, each edge in $K$ remains open, since the exchange takes its open status from one of the two states. The involution therefore restricts to $Q_K\times Q_K$. Using the same product of weights on this restricted set, we obtain
+
+$$
+\mu_8(Q_K\cap U)\mu_8(Q_K\cap W)=\mu_8(Q_K)\mu_8(Q_K\cap U\cap W).
+$$
+
+Suppose the prescribed edges connect every marked face to the distinguished boundary face and include the even diagonals of the crossing squares. Suppose also that each prescribed edge has both endpoints marked and that the endpoints in its planar unit square equal their torus representatives. On the support of $\mu_8$, the reveal that fixes positive spins at all marked faces and opens $K$ is exactly $Q_K$. Equality of the heights propagates along $K$. The positive spin at the distinguished face makes the common level a multiple of four. For even $L$ the same event identity holds throughout the E8 state space, since equality of the two even spins of a diagonal is equivalent to equality of the endpoint heights. The comparison for two decreasing interior events follows as for $Q$. The exact declarations are `e8PMF_openBoundary_zeroWinding_markov`, `IsHomogeneousOpenReveal.event_iff_of_even`, and `zeroWindingPMF_openBoundary_decreasing_comparison`.

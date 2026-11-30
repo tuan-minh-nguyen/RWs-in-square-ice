@@ -81,6 +81,29 @@ theorem zeroWindingEvent_windowSpliceState_iff {D : PolarDomain L} (hD : Interio
     windowSpliceState hD a b ha hb ∈ zeroWindingEvent L ↔ a ∈ zeroWindingEvent L :=
   zeroWinding_windowSplice_iff hD a.1 b.1 ha.1 hb.1
 
+/-- The homogeneous boundary together with any prescribed open edges. -/
+def e8OpenBoundaryEvent (D : PolarDomain L) (K : Set (Vertex L)) : Set (State L) :=
+  {a | E8WindowBoundary D a ∧ ∀ q ∈ K, q ∈ a.2}
+
+omit [NeZero L] in
+@[simp] theorem e8OpenBoundaryEvent_empty (D : PolarDomain L) :
+    e8OpenBoundaryEvent D ∅ = {a | E8WindowBoundary D a} := by
+  ext a
+  simp [e8OpenBoundaryEvent]
+
+/-- An edge required open in both states stays open for either choice
+in the exchange. -/
+theorem windowSpliceState_mem_e8OpenBoundaryEvent {D : PolarDomain L} {K : Set (Vertex L)}
+    (hD : InteriorInFundamentalSquare D) {a b : State L}
+    (ha : a ∈ e8OpenBoundaryEvent D K) (hb : b ∈ e8OpenBoundaryEvent D K) :
+    windowSpliceState hD a b ha.1 hb.1 ∈ e8OpenBoundaryEvent D K := by
+  classical
+  refine ⟨e8WindowBoundary_windowSpliceState hD ha.1 hb.1, fun q hq => ?_⟩
+  rw [mem_windowSpliceState_edges hD ha.1 hb.1]
+  split
+  · exact hb.2 q hq
+  · exact ha.2 q hq
+
 omit [NeZero L] in
 theorem oddFace_oddDiagonal (x : Lattice) : OddFace (oddDiagonal x).1 ∧ OddFace (oddDiagonal x).2 := by
   by_cases hx : EvenFace x

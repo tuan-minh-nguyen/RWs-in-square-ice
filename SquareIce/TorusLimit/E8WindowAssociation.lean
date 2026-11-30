@@ -118,8 +118,58 @@ private theorem e8PMF_reveal_projected_mass [Nonempty (ZeroWindingEnvironment L)
   change p.toOuterMeasure (e8SignedEvent A ∩ T) / p.toOuterMeasure T = _
   rw [heq, hd]
 
-/-- The E8 association comparison with the literal both-zero-winding
-event retained in each conditioning event. -/
+/-- The E8 association comparison with a connected open reveal and the
+literal both-zero-winding event. -/
+theorem e8PMF_openBoundary_zeroWinding_decreasing_comparison [Nonempty (ZeroWindingEnvironment L)]
+    {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
+    {R : EvenSpinReveal L} (hR : IsHomogeneousOpenReveal D R)
+    (c : ℝ≥0) (hc : 1 ≤ c) {A B : Set (TorusSignedState L)}
+    (hA : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ A → s ∈ A)
+    (hB : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ B → s ∈ B)
+    (hU : IsE8WindowInteriorEvent D (e8SignedEvent A)) (hV : IsE8WindowInteriorEvent D (e8SignedEvent B)) :
+    let P := e8OpenBoundaryEvent D R.edgeSupport
+    let μ := (e8PMF L c hc).toOuterMeasure
+    let U := e8SignedEvent A
+    let V := e8SignedEvent B
+    let W := zeroWindingEvent L
+    0 < μ (P ∩ (V ∩ W)) →
+      μ (P ∩ (U ∩ W)) / μ (P ∩ W) ≤ μ (P ∩ ((U ∩ V) ∩ W)) / μ (P ∩ (V ∩ W)) := by
+  classical
+  let P := e8OpenBoundaryEvent D R.edgeSupport
+  let p := e8PMF L c hc
+  let μ := p.toOuterMeasure
+  let U := e8SignedEvent A
+  let V := e8SignedEvent B
+  let W := zeroWindingEvent L
+  change 0 < μ (P ∩ (V ∩ W)) →
+    μ (P ∩ (U ∩ W)) / μ (P ∩ W) ≤ μ (P ∩ ((U ∩ V) ∩ W)) / μ (P ∩ (V ∩ W))
+  intro hWV
+  have hPV : 0 < μ (P ∩ V) := hWV.trans_le (measure_mono (fun _ h => ⟨h.1, h.2.1⟩))
+  have hW : 0 < μ (P ∩ W) := hWV.trans_le (measure_mono (fun _ h => ⟨h.1, h.2.2⟩))
+  have hP : 0 < μ P := hPV.trans_le (measure_mono Set.inter_subset_left)
+  have hR' : ∀ a ∈ p.support, a ∈ P ↔ toSpinState a ∈ R.event :=
+    fun _ ha => hR.event_iff c hc ha
+  obtain ⟨a, ha, has⟩ : ∃ a ∈ P, a ∈ p.support := by
+    by_contra! h
+    exact hP.ne' ((PMF.toOuterMeasure_apply_eq_zero_iff p P).mpr
+      (Set.disjoint_left.mpr fun x hs hp => h x hp hs))
+  have h : ∃ s ∈ R.event, s ∈ (spinPMF L c hc).support :=
+    ⟨toSpinState a, (hR' a has).mp ha, (PMF.mem_support_map_iff toSpinState p (toSpinState a)).mpr ⟨a, has, rfl⟩⟩
+  have hAssoc := projected_decreasing_event_comparison hL c hc R h hA hB
+  dsimp only at hAssoc
+  rw [← Set.preimage_inter, e8PMF_reveal_projected_mass c hc R h hR',
+    e8PMF_reveal_projected_mass c hc R h hR', e8PMF_reveal_projected_mass c hc R h hR'] at hAssoc
+  change μ (P ∩ U) / μ P * (μ (P ∩ V) / μ P) ≤ μ (P ∩ (U ∩ V)) / μ P at hAssoc
+  rw [e8PMF_openBoundary_zeroWinding_conditional hL hD c hc R.edgeSupport hU hW,
+    e8PMF_openBoundary_zeroWinding_conditional_inter hL hD c hc R.edgeSupport hU hV hWV]
+  have hY0 : μ (P ∩ V) / μ P ≠ 0 := ENNReal.div_ne_zero.mpr ⟨hPV.ne', pmf_mass_ne_top _ _⟩
+  have hYt : μ (P ∩ V) / μ P ≠ ∞ := ENNReal.div_ne_top (pmf_mass_ne_top _ _) hP.ne'
+  have hcomp := (ENNReal.le_div_iff_mul_le (Or.inl hY0) (Or.inl hYt)).mpr hAssoc
+  rw [div_eq_mul_inv (μ (P ∩ (U ∩ V))) (μ P), div_eq_mul_inv (μ (P ∩ V)) (μ P),
+    ENNReal.mul_div_mul_right _ _ (ENNReal.inv_ne_zero.mpr (pmf_mass_ne_top _ _))
+      (ENNReal.inv_ne_top.mpr hP.ne')] at hcomp
+  exact hcomp
+
 theorem e8PMF_window_zeroWinding_decreasing_comparison [Nonempty (ZeroWindingEnvironment L)]
     {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D) (hC : CrossingBoundaryConnected D)
     (c : ℝ≥0) (hc : 1 ≤ c) {A B : Set (TorusSignedState L)}
@@ -133,42 +183,9 @@ theorem e8PMF_window_zeroWinding_decreasing_comparison [Nonempty (ZeroWindingEnv
     let W := zeroWindingEvent L
     0 < μ (P ∩ (V ∩ W)) →
       μ (P ∩ (U ∩ W)) / μ (P ∩ W) ≤ μ (P ∩ ((U ∩ V) ∩ W)) / μ (P ∩ (V ∩ W)) := by
-  classical
-  let P : Set (State L) := {a | E8WindowBoundary D a}
-  let p := e8PMF L c hc
-  let μ := p.toOuterMeasure
-  let U := e8SignedEvent A
-  let V := e8SignedEvent B
-  let W := zeroWindingEvent L
-  let R := homogeneousWindowReveal D
-  change 0 < μ (P ∩ (V ∩ W)) →
-    μ (P ∩ (U ∩ W)) / μ (P ∩ W) ≤ μ (P ∩ ((U ∩ V) ∩ W)) / μ (P ∩ (V ∩ W))
-  intro hWV
-  have hPV : 0 < μ (P ∩ V) := hWV.trans_le (measure_mono (fun _ h => ⟨h.1, h.2.1⟩))
-  have hW : 0 < μ (P ∩ W) := hWV.trans_le (measure_mono (fun _ h => ⟨h.1, h.2.2⟩))
-  have hP : 0 < μ P := hPV.trans_le (measure_mono Set.inter_subset_left)
-  have hR : ∀ a ∈ p.support, a ∈ P ↔ toSpinState a ∈ R.event :=
-    fun _ ha => e8WindowBoundary_iff_homogeneousWindowReveal hD hC c hc ha
-  obtain ⟨a, ha, has⟩ : ∃ a ∈ P, a ∈ p.support := by
-    by_contra! h
-    exact hP.ne' ((PMF.toOuterMeasure_apply_eq_zero_iff p P).mpr
-      (Set.disjoint_left.mpr fun x hs hp => h x hp hs))
-  have h : ∃ s ∈ R.event, s ∈ (spinPMF L c hc).support :=
-    ⟨toSpinState a, (hR a has).mp ha, (PMF.mem_support_map_iff toSpinState p (toSpinState a)).mpr ⟨a, has, rfl⟩⟩
-  have hAssoc := projected_decreasing_event_comparison hL c hc R h hA hB
-  dsimp only at hAssoc
-  rw [← Set.preimage_inter, e8PMF_reveal_projected_mass c hc R h hR,
-    e8PMF_reveal_projected_mass c hc R h hR, e8PMF_reveal_projected_mass c hc R h hR] at hAssoc
-  change μ (P ∩ U) / μ P * (μ (P ∩ V) / μ P) ≤ μ (P ∩ (U ∩ V)) / μ P at hAssoc
-  rw [e8PMF_window_zeroWinding_conditional hL hD c hc hU hW,
-    e8PMF_window_zeroWinding_conditional_inter hL hD c hc hU hV hWV]
-  have hY0 : μ (P ∩ V) / μ P ≠ 0 := ENNReal.div_ne_zero.mpr ⟨hPV.ne', pmf_mass_ne_top _ _⟩
-  have hYt : μ (P ∩ V) / μ P ≠ ∞ := ENNReal.div_ne_top (pmf_mass_ne_top _ _) hP.ne'
-  have hcomp := (ENNReal.le_div_iff_mul_le (Or.inl hY0) (Or.inl hYt)).mpr hAssoc
-  rw [div_eq_mul_inv (μ (P ∩ (U ∩ V))) (μ P), div_eq_mul_inv (μ (P ∩ V)) (μ P),
-    ENNReal.mul_div_mul_right _ _ (ENNReal.inv_ne_zero.mpr (pmf_mass_ne_top _ _))
-      (ENNReal.inv_ne_top.mpr hP.ne')] at hcomp
-  exact hcomp
+  simpa only [e8OpenBoundaryEvent_homogeneousWindowReveal] using
+    e8PMF_openBoundary_zeroWinding_decreasing_comparison hL hD
+      (isHomogeneousOpenReveal_homogeneousWindowReveal hD hC) c hc hA hB hU hV
 
 /-- A preimage in the actual both-zero state law has its original E8
 probability conditional on the literal winding event. -/
@@ -207,8 +224,23 @@ private theorem zeroWindingPMF_preimage_conditional [Nonempty (ZeroWindingEnviro
   rw [div_eq_mul_inv (μ (S ∩ W)) (μ W), div_eq_mul_inv (μ (T ∩ W)) (μ W)]
   exact ENNReal.mul_div_mul_right _ _ (ENNReal.inv_ne_zero.mpr ht) (ENNReal.inv_ne_top.mpr h0)
 
-/-- The homogeneous interior probability in the two actual normalized
-laws agrees when the boundary has positive mass with both windings zero. -/
+/-- The conditional identity between the normalized both-zero and E8 laws
+also holds with prescribed open edges. -/
+theorem zeroWindingPMF_openBoundary_conditional_eq_e8 [Nonempty (ZeroWindingEnvironment L)]
+    {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
+    (c : ℝ≥0) (hc : 1 ≤ c) (K : Set (Vertex L)) {U : Set (State L)} (hU : IsE8WindowInteriorEvent D U) :
+    let p := (zeroWindingPMF L c hc).toOuterMeasure
+    let μ := (e8PMF L c hc).toOuterMeasure
+    let P := e8OpenBoundaryEvent D K
+    0 < p (includeZeroWinding ⁻¹' P) →
+      p (includeZeroWinding ⁻¹' (P ∩ U)) / p (includeZeroWinding ⁻¹' P) = μ (P ∩ U) / μ P := by
+  dsimp only
+  intro hP
+  rw [zeroWindingPMF_apply_preimage] at hP
+  have hW := pos_iff_ne_zero.mpr (ENNReal.div_ne_zero.mp hP.ne').1
+  rw [zeroWindingPMF_preimage_conditional, Set.inter_assoc]
+  exact e8PMF_openBoundary_zeroWinding_conditional hL hD c hc K hU hW
+
 theorem zeroWindingPMF_window_conditional_eq_e8 [Nonempty (ZeroWindingEnvironment L)]
     {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
     (c : ℝ≥0) (hc : 1 ≤ c) {U : Set (State L)} (hU : IsE8WindowInteriorEvent D U) :
@@ -217,12 +249,30 @@ theorem zeroWindingPMF_window_conditional_eq_e8 [Nonempty (ZeroWindingEnvironmen
     let P : Set (State L) := {a | E8WindowBoundary D a}
     0 < p (includeZeroWinding ⁻¹' P) →
       p (includeZeroWinding ⁻¹' (P ∩ U)) / p (includeZeroWinding ⁻¹' P) = μ (P ∩ U) / μ P := by
+  simpa only [e8OpenBoundaryEvent_empty] using zeroWindingPMF_openBoundary_conditional_eq_e8 hL hD c hc ∅ hU
+
+/-- The decreasing comparison on the actual both-zero law with the full
+set of prescribed open edges of the homogeneous reveal. -/
+theorem zeroWindingPMF_openBoundary_decreasing_comparison [Nonempty (ZeroWindingEnvironment L)]
+    {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
+    {R : EvenSpinReveal L} (hR : IsHomogeneousOpenReveal D R) (c : ℝ≥0) (hc : 1 ≤ c)
+    {A B : Set (TorusSignedState L)}
+    (hA : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ A → s ∈ A)
+    (hB : ∀ ⦃s t⦄, EvenSignedLE s t → t ∈ B → s ∈ B)
+    (hU : IsE8WindowInteriorEvent D (e8SignedEvent A)) (hV : IsE8WindowInteriorEvent D (e8SignedEvent B)) :
+    let p := (zeroWindingPMF L c hc).toOuterMeasure
+    let P : Set (ZeroWindingState L) := includeZeroWinding ⁻¹' e8OpenBoundaryEvent D R.edgeSupport
+    let U := includeZeroWinding ⁻¹' e8SignedEvent A
+    let V := includeZeroWinding ⁻¹' e8SignedEvent B
+    0 < p (P ∩ V) → p (P ∩ U) / p P ≤ p (P ∩ (U ∩ V)) / p (P ∩ V) := by
   dsimp only
-  intro hP
-  rw [zeroWindingPMF_apply_preimage] at hP
-  have hW := pos_iff_ne_zero.mpr (ENNReal.div_ne_zero.mp hP.ne').1
-  rw [zeroWindingPMF_preimage_conditional, Set.inter_assoc]
-  exact e8PMF_window_zeroWinding_conditional hL hD c hc hU hW
+  simp only [← Set.preimage_inter, zeroWindingPMF_preimage_conditional]
+  intro hpos
+  rw [zeroWindingPMF_apply_preimage] at hpos
+  have hp := (ENNReal.div_ne_zero.mp hpos.ne').1
+  have h := e8PMF_openBoundary_zeroWinding_decreasing_comparison hL hD hR c hc hA hB hU hV
+  simp only [Set.inter_assoc] at hp h ⊢
+  exact h (pos_iff_ne_zero.mpr hp)
 
 /-- The decreasing-event comparison under the actual both-zero law. -/
 theorem zeroWindingPMF_window_decreasing_comparison [Nonempty (ZeroWindingEnvironment L)]
@@ -237,13 +287,8 @@ theorem zeroWindingPMF_window_decreasing_comparison [Nonempty (ZeroWindingEnviro
     let U := includeZeroWinding ⁻¹' e8SignedEvent A
     let V := includeZeroWinding ⁻¹' e8SignedEvent B
     0 < p (P ∩ V) → p (P ∩ U) / p P ≤ p (P ∩ (U ∩ V)) / p (P ∩ V) := by
-  dsimp only
-  simp only [← Set.preimage_inter, zeroWindingPMF_preimage_conditional]
-  intro hpos
-  rw [zeroWindingPMF_apply_preimage] at hpos
-  have hp := (ENNReal.div_ne_zero.mp hpos.ne').1
-  have h := e8PMF_window_zeroWinding_decreasing_comparison hL hD hC c hc hA hB hU hV
-  simp only [Set.inter_assoc] at hp h ⊢
-  exact h (pos_iff_ne_zero.mpr hp)
+  simpa only [e8OpenBoundaryEvent_homogeneousWindowReveal] using
+    zeroWindingPMF_openBoundary_decreasing_comparison hL hD
+      (isHomogeneousOpenReveal_homogeneousWindowReveal hD hC) c hc hA hB hU hV
 
 end SquareIce.TorusLimit.DKKLMAuxiliary

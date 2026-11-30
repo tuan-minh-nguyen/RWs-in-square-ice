@@ -130,65 +130,92 @@ private theorem e8PMF_mul_windowSpliceState [Nonempty (ZeroWindingEnvironment L)
         (stateWeight c (windowSpliceState hD b a hb ha) : ℝ≥0∞)) * (z * z) := by dsimp only [z]; ac_rfl
     _ = _ := by rw [hw]; dsimp only [z]; ac_rfl
 
-private noncomputable instance e8WindowBoundaryFintype (D : PolarDomain L) :
-    Fintype {a : State L // E8WindowBoundary D a} := by
+private theorem pmfToOuterMeasure_inter_subtype {α : Type*} (P : Set α) [Fintype P]
+    (p : PMF α) (U : Set α) :
+    p.toOuterMeasure (P ∩ U) = ∑ a : P, U.indicator p a.1 := by
+  rw [PMF.toOuterMeasure_apply, ← Set.indicator_indicator, ← tsum_subtype]
+  change (∑' a : P, U.indicator p a.1) = _
+  rw [tsum_fintype]
+
+private theorem mul_pmfToOuterMeasure_inter_subtype {α : Type*} (P : Set α) [Fintype P]
+    (p : PMF α) (U V : Set α) :
+    p.toOuterMeasure (P ∩ U) * p.toOuterMeasure (P ∩ V) =
+      ∑ z : P × P, U.indicator p z.1.1 * V.indicator p z.2.1 := by
+  rw [pmfToOuterMeasure_inter_subtype, pmfToOuterMeasure_inter_subtype,
+    Finset.sum_mul_sum, Fintype.sum_prod_type]
+
+private noncomputable instance e8OpenBoundaryEventFintype (D : PolarDomain L) (K : Set (Vertex L)) :
+    Fintype (e8OpenBoundaryEvent D K) := by
   classical
   exact Subtype.fintype _
 
-private theorem pmfToOuterMeasure_inter_e8WindowBoundary (D : PolarDomain L)
-    (p : PMF (State L)) (U : Set (State L)) :
-    p.toOuterMeasure ({a | E8WindowBoundary D a} ∩ U) =
-      ∑ a : {a : State L // E8WindowBoundary D a}, U.indicator p a.1 := by
-  rw [PMF.toOuterMeasure_apply, ← Set.indicator_indicator, ← tsum_subtype]
-  change (∑' a : {a : State L // E8WindowBoundary D a}, U.indicator p a.1) = _
-  rw [tsum_fintype]
+/-- For the homogeneous boundary with prescribed open edges, the weighted
+exchange makes the interior independent of the literal winding event. -/
+theorem e8PMF_openBoundary_zeroWinding_markov [Nonempty (ZeroWindingEnvironment L)]
+    {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
+    (c : ℝ≥0) (hc : 1 ≤ c) (K : Set (Vertex L)) {U : Set (State L)}
+    (hU : IsE8WindowInteriorEvent D U) :
+    let P := e8OpenBoundaryEvent D K
+    let μ := (e8PMF L c hc).toOuterMeasure
+    μ (P ∩ U) * μ (P ∩ zeroWindingEvent L) = μ P * μ (P ∩ (U ∩ zeroWindingEvent L)) := by
+  classical
+  let p := e8PMF L c hc
+  let P := e8OpenBoundaryEvent D K
+  let W := zeroWindingEvent L
+  let swap (a b : P) : P :=
+    ⟨windowSpliceState hD a.1 b.1 a.2.1 b.2.1, windowSpliceState_mem_e8OpenBoundaryEvent hD a.2 b.2⟩
+  let exchange (z : P × P) : P × P := (swap z.1 z.2, swap z.2 z.1)
+  have hinv : Function.Involutive exchange := fun z =>
+    Prod.ext (Subtype.ext (windowSpliceState_involution hL hD z.1.2.1 z.2.2.1))
+      (Subtype.ext (windowSpliceState_involution hL hD z.2.2.1 z.1.2.1))
+  let ex := hinv.toPerm exchange
+  calc
+    _ = ∑ z : P × P, U.indicator p z.1.1 * W.indicator p z.2.1 :=
+      mul_pmfToOuterMeasure_inter_subtype P p U W
+    _ = ∑ z : P × P, U.indicator p (ex z).1.1 * W.indicator p (ex z).2.1 :=
+      (Equiv.sum_comp ex (fun z : P × P => U.indicator p z.1.1 * W.indicator p z.2.1)).symm
+    _ = ∑ z : P × P, Set.univ.indicator p z.1.1 * (U ∩ W).indicator p z.2.1 := by
+      apply Finset.sum_congr rfl
+      intro z _
+      change U.indicator p (windowSpliceState hD z.1.1 z.2.1 z.1.2.1 z.2.2.1) *
+        W.indicator p (windowSpliceState hD z.2.1 z.1.1 z.2.2.1 z.1.2.1) = _
+      have hU' := hU.windowSpliceState_mem_iff hD z.1.2.1 z.2.2.1
+      have hW' := zeroWindingEvent_windowSpliceState_iff hD z.2.2.1 z.1.2.1
+      have hw := e8PMF_mul_windowSpliceState hD c hc z.1.2.1 z.2.2.1
+      by_cases hu : z.2.1 ∈ U <;> by_cases hw₀ : z.2.1 ∈ W <;>
+        simp [hU', hW', hu, hw₀, W, p, hw]
+    _ = _ := by simpa only [Set.inter_univ] using
+      (mul_pmfToOuterMeasure_inter_subtype P p Set.univ (U ∩ W)).symm
 
-private theorem mul_pmfToOuterMeasure_inter_e8WindowBoundary (D : PolarDomain L)
-    (p : PMF (State L)) (U V : Set (State L)) :
-    p.toOuterMeasure ({a | E8WindowBoundary D a} ∩ U) *
-        p.toOuterMeasure ({a | E8WindowBoundary D a} ∩ V) =
-      ∑ z : {a : State L // E8WindowBoundary D a} × {a : State L // E8WindowBoundary D a},
-        U.indicator p z.1.1 * V.indicator p z.2.1 := by
-  rw [pmfToOuterMeasure_inter_e8WindowBoundary, pmfToOuterMeasure_inter_e8WindowBoundary,
-    Finset.sum_mul_sum, Fintype.sum_prod_type]
-
-/-- The winding event is independent of the interior conditional on the
-homogeneous boundary in the weighted E8 law. -/
+/-- Conditional independence of the interior and winding event in the
+E8 law at the homogeneous boundary. -/
 theorem e8PMF_window_zeroWinding_markov [Nonempty (ZeroWindingEnvironment L)]
     {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
     (c : ℝ≥0) (hc : 1 ≤ c) {U : Set (State L)} (hU : IsE8WindowInteriorEvent D U) :
     let P : Set (State L) := {a | E8WindowBoundary D a}
     let μ := (e8PMF L c hc).toOuterMeasure
     μ (P ∩ U) * μ (P ∩ zeroWindingEvent L) = μ P * μ (P ∩ (U ∩ zeroWindingEvent L)) := by
-  classical
-  let p := e8PMF L c hc
-  let F := {a : State L // E8WindowBoundary D a}
-  let W := zeroWindingEvent L
-  let ex := exchangeWindowPair hL hD
-  calc
-    _ = ∑ z : F × F, U.indicator p z.1.1 * W.indicator p z.2.1 :=
-      mul_pmfToOuterMeasure_inter_e8WindowBoundary D p U W
-    _ = ∑ z : F × F, U.indicator p (ex z).1.1 * W.indicator p (ex z).2.1 :=
-      (Equiv.sum_comp ex (fun z : F × F => U.indicator p z.1.1 * W.indicator p z.2.1)).symm
-    _ = ∑ z : F × F, Set.univ.indicator p z.1.1 * (U ∩ W).indicator p z.2.1 := by
-      apply Finset.sum_congr rfl
-      intro z _
-      change U.indicator p (windowSpliceState hD z.1.1 z.2.1 z.1.2 z.2.2) *
-        W.indicator p (windowSpliceState hD z.2.1 z.1.1 z.2.2 z.1.2) = _
-      have hU' := hU.windowSpliceState_mem_iff hD z.1.2 z.2.2
-      have hW' := zeroWindingEvent_windowSpliceState_iff hD z.2.2 z.1.2
-      have hw := e8PMF_mul_windowSpliceState hD c hc z.1.2 z.2.2
-      by_cases hu : z.2.1 ∈ U <;> by_cases hw₀ : z.2.1 ∈ W <;>
-        simp [hU', hW', hu, hw₀, W, p, hw]
-    _ = _ := by simpa only [Set.inter_univ] using
-      (mul_pmfToOuterMeasure_inter_e8WindowBoundary D p Set.univ (U ∩ W)).symm
+  simpa only [e8OpenBoundaryEvent_empty] using e8PMF_openBoundary_zeroWinding_markov hL hD c hc ∅ hU
 
 private theorem pmf_mass_ne_top {α : Type*} (p : PMF α) (S : Set α) : p.toOuterMeasure S ≠ ∞ := by
   rw [PMF.toOuterMeasure_apply]
   exact p.tsum_coe_indicator_ne_top S
 
 /-- The conditional interior law is the same before and after imposing
-zero windings when the homogeneous boundary has positive both-zero mass. -/
+zero windings, with prescribed open edges on the boundary event. -/
+theorem e8PMF_openBoundary_zeroWinding_conditional [Nonempty (ZeroWindingEnvironment L)]
+    {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
+    (c : ℝ≥0) (hc : 1 ≤ c) (K : Set (Vertex L)) {U : Set (State L)} (hU : IsE8WindowInteriorEvent D U)
+    (hW : 0 < (e8PMF L c hc).toOuterMeasure (e8OpenBoundaryEvent D K ∩ zeroWindingEvent L)) :
+    let P := e8OpenBoundaryEvent D K
+    let μ := (e8PMF L c hc).toOuterMeasure
+    μ (P ∩ (U ∩ zeroWindingEvent L)) / μ (P ∩ zeroWindingEvent L) = μ (P ∩ U) / μ P := by
+  let μ := (e8PMF L c hc).toOuterMeasure
+  let P := e8OpenBoundaryEvent D K
+  have hP : 0 < μ P := hW.trans_le (measure_mono Set.inter_subset_left)
+  apply (ENNReal.div_eq_div_iff hP.ne' (pmf_mass_ne_top _ _) hW.ne' (pmf_mass_ne_top _ _)).mpr
+  exact (e8PMF_openBoundary_zeroWinding_markov hL hD c hc K hU).symm.trans (mul_comm _ _)
+
 theorem e8PMF_window_zeroWinding_conditional [Nonempty (ZeroWindingEnvironment L)]
     {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
     (c : ℝ≥0) (hc : 1 ≤ c) {U : Set (State L)} (hU : IsE8WindowInteriorEvent D U)
@@ -196,11 +223,9 @@ theorem e8PMF_window_zeroWinding_conditional [Nonempty (ZeroWindingEnvironment L
     let P : Set (State L) := {a | E8WindowBoundary D a}
     let μ := (e8PMF L c hc).toOuterMeasure
     μ (P ∩ (U ∩ zeroWindingEvent L)) / μ (P ∩ zeroWindingEvent L) = μ (P ∩ U) / μ P := by
-  let μ := (e8PMF L c hc).toOuterMeasure
-  let P : Set (State L) := {a | E8WindowBoundary D a}
-  have hP : 0 < μ P := hW.trans_le (measure_mono Set.inter_subset_left)
-  apply (ENNReal.div_eq_div_iff hP.ne' (pmf_mass_ne_top _ _) hW.ne' (pmf_mass_ne_top _ _)).mpr
-  exact (e8PMF_window_zeroWinding_markov hL hD c hc hU).symm.trans (mul_comm _ _)
+  have h := e8PMF_openBoundary_zeroWinding_conditional hL hD c hc ∅ hU
+  simp only [e8OpenBoundaryEvent_empty] at h
+  exact h hW
 
 private theorem normalized_ratio (a b d : ℝ≥0∞) (hd₀ : d ≠ 0) (hd : d ≠ ∞) :
     (a / d) / (b / d) = a / b := by
@@ -209,16 +234,16 @@ private theorem normalized_ratio (a b d : ℝ≥0∞) (hd₀ : d ≠ 0) (hd : d 
 
 /-- Additional conditioning on a positive-mass interior event preserves
 the same equality of conditional laws. -/
-theorem e8PMF_window_zeroWinding_conditional_inter [Nonempty (ZeroWindingEnvironment L)]
+theorem e8PMF_openBoundary_zeroWinding_conditional_inter [Nonempty (ZeroWindingEnvironment L)]
     {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
-    (c : ℝ≥0) (hc : 1 ≤ c) {U V : Set (State L)}
+    (c : ℝ≥0) (hc : 1 ≤ c) (K : Set (Vertex L)) {U V : Set (State L)}
     (hU : IsE8WindowInteriorEvent D U) (hV : IsE8WindowInteriorEvent D V)
-    (hWV : 0 < (e8PMF L c hc).toOuterMeasure ({a | E8WindowBoundary D a} ∩ (V ∩ zeroWindingEvent L))) :
-    let P : Set (State L) := {a | E8WindowBoundary D a}
+    (hWV : 0 < (e8PMF L c hc).toOuterMeasure (e8OpenBoundaryEvent D K ∩ (V ∩ zeroWindingEvent L))) :
+    let P := e8OpenBoundaryEvent D K
     let μ := (e8PMF L c hc).toOuterMeasure
     μ (P ∩ ((U ∩ V) ∩ zeroWindingEvent L)) / μ (P ∩ (V ∩ zeroWindingEvent L)) =
       μ (P ∩ (U ∩ V)) / μ (P ∩ V) := by
-  let P : Set (State L) := {a | E8WindowBoundary D a}
+  let P := e8OpenBoundaryEvent D K
   let μ := (e8PMF L c hc).toOuterMeasure
   let W := zeroWindingEvent L
   have hW : 0 < μ (P ∩ W) := hWV.trans_le (measure_mono (fun _ h => ⟨h.1, h.2.2⟩))
@@ -228,8 +253,21 @@ theorem e8PMF_window_zeroWinding_conditional_inter [Nonempty (ZeroWindingEnviron
     _ = (μ (P ∩ ((U ∩ V) ∩ W)) / μ (P ∩ W)) / (μ (P ∩ (V ∩ W)) / μ (P ∩ W)) :=
       (normalized_ratio _ _ _ hW.ne' (pmf_mass_ne_top _ _)).symm
     _ = (μ (P ∩ (U ∩ V)) / μ P) / (μ (P ∩ V) / μ P) := by
-      rw [e8PMF_window_zeroWinding_conditional hL hD c hc (hU.inter hV) hW,
-        e8PMF_window_zeroWinding_conditional hL hD c hc hV hW]
+      rw [e8PMF_openBoundary_zeroWinding_conditional hL hD c hc K (hU.inter hV) hW,
+        e8PMF_openBoundary_zeroWinding_conditional hL hD c hc K hV hW]
     _ = _ := normalized_ratio _ _ _ hP.ne' (pmf_mass_ne_top _ _)
+
+theorem e8PMF_window_zeroWinding_conditional_inter [Nonempty (ZeroWindingEnvironment L)]
+    {D : PolarDomain L} (hL : Even L) (hD : InteriorInFundamentalSquare D)
+    (c : ℝ≥0) (hc : 1 ≤ c) {U V : Set (State L)}
+    (hU : IsE8WindowInteriorEvent D U) (hV : IsE8WindowInteriorEvent D V)
+    (hWV : 0 < (e8PMF L c hc).toOuterMeasure ({a | E8WindowBoundary D a} ∩ (V ∩ zeroWindingEvent L))) :
+    let P : Set (State L) := {a | E8WindowBoundary D a}
+    let μ := (e8PMF L c hc).toOuterMeasure
+    μ (P ∩ ((U ∩ V) ∩ zeroWindingEvent L)) / μ (P ∩ (V ∩ zeroWindingEvent L)) =
+      μ (P ∩ (U ∩ V)) / μ (P ∩ V) := by
+  have h := e8PMF_openBoundary_zeroWinding_conditional_inter hL hD c hc ∅ hU hV
+  simp only [e8OpenBoundaryEvent_empty] at h
+  exact h hWV
 
 end SquareIce.TorusLimit.DKKLMAuxiliary
