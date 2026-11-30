@@ -68,3 +68,37 @@ set_option pp.explicit true
 
 #check @SquareIce.CellGrid.Rect.joinedStreamGenerator_offDiag_nonneg_of_adjacent_faces
 #print axioms SquareIce.CellGrid.Rect.joinedStreamGenerator_offDiag_nonneg_of_adjacent_faces
+
+
+namespace SquareIce.CellGrid.Rect
+
+noncomputable section
+
+private def auditUnitCell : Rect := ⟨1, 1, by decide, by decide⟩
+private def auditTwoCell : Rect := ⟨2, 2, by decide, by decide⟩
+
+-- The rate bound requires no upper bound on the constant stream, even on
+-- the smallest positive cell.
+example (c : ℝ) (x y : JoinedVertex auditUnitCell) :
+    |joinedStreamRate auditUnitCell (fun _ => c) x y| ≤
+      joinedConductance auditUnitCell x y := by
+  apply joinedStreamRate_abs_le_of_adjacent_faces
+  intro z w _
+  simp
+
+-- A nonconstant stream on a cell with a genuine interior vertex.
+example (x y : JoinedVertex auditTwoCell) :
+    |joinedStreamRate auditTwoCell (fun z => (z.1.val : ℝ)) x y| ≤
+      joinedConductance auditTwoCell x y := by
+  apply joinedStreamRate_abs_le_of_adjacent_faces
+  intro z w h
+  rcases h with ⟨h, _⟩ | ⟨_, h⟩
+  · rw [h]
+    norm_num
+  · have hh : (w.1.val : ℝ) = (z.1.val : ℝ) + 1 := by exact_mod_cast h.symm
+    rw [hh]
+    ring_nf <;> norm_num
+
+end
+
+end SquareIce.CellGrid.Rect
