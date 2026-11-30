@@ -9,29 +9,36 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-### Current checkpoint: E8 geometry, planar transport and protective disjointness
+### Current checkpoint: level-raised minima, obstructions, and highest-path fragments
 
-The current integration covers **1,733 local modules**, with **1,104 unique
-registered audits and all 1,733 local sources scanned**. Only `propext`,
+The current integration covers **1,743 local modules**, with **1,111 unique
+registered audits and all 1,743 local sources scanned**. Only `propext`,
 `Classical.choice` and `Quot.sound` occur in audited declarations. The latest
-full **serial** registry completed in 45:03.44 with no swap and exit status 0.
-The current bounded transport/adaptive/planar mechanisms are recorded in
-[SMX2S7U2N_INTEGRATION.md](SMX2S7U2N_INTEGRATION.md) and
-[SMX2W2I95_INTEGRATION.md](SMX2W2I95_INTEGRATION.md). The latter includes radial
-cell geometry (50 declarations), a finite partial-fibre count (299),
-boundary-pushing/frozen client machinery (128+36), exact intermediate levels
-and nesting (50+9), a progress-monotone envelope with backtracking obstruction
-(180), small-scale witness geometry (281), exterior conditioning (23), and
-low-height homogeneous finite energy (71). Evidence is
-`BUILD_SMX2W2I95_INTEGRATION.log` and
-`verification/run-SMX2W2I95-serial-summary.log`.
+full **serial** registry completed in 47:26.92 with no swap and exit status 0,
+after the final root build. The five accepted `smx2zti86` submissions and their
+335 declarations are scoped in
+[SMX2ZTI86_INTEGRATION.md](SMX2ZTI86_INTEGRATION.md); its other three directions
+ended without solutions. The compact final record is
+`verification/run-SMX2ZTI86-serial-summary.log`; it distinguishes the completed
+local gate from any separate GitHub-hosted CI run.
 
-The new planar/full-circuit identity and single-fibre counting transport
-retain `hplanar`; the protective disjointness consumer retains `hcircuit` and
-`hNC`. They do **not** prove (331), the canonical highest-crossing construction,
-a uniform positive local fraction, an adaptive decrement or either main paper
-theorem. Four bounded swarm submissions were reviewed and accepted; the closed
-board is not proof completion.
+The new level-raised construction proves exact admissibility and leastness on
+the finite planar fibre, with boundary-contact crossing comparison only. The
+first-contact splice does not establish global highest-path domination.
+Exterior-history conditioning is proved, but exterior support of a genuine
+highest crossing and the actual `hNC` identification remain missing. A new
+auxiliary-edge counterexample rules out raw full-fibre/lift substitution and
+requires support-aware transport. A separate low-height completion refutes a
+signed-circuit inclusion from unsigned low height alone. DCKMO Section 4 input
+is presently finite path/edge combinatorics, not the free-energy estimate.
+
+Consequently (331), a general highest crossing, a scale-uniform positive
+protective fraction, `AdaptiveOrderedPairDecrement`, `qip`,
+`MainMomentStatement`, and `thm:main` remain unproved. The earlier transport,
+finite-energy and geometric mechanisms remain scoped in
+[SMX2S7U2N_INTEGRATION.md](SMX2S7U2N_INTEGRATION.md) and
+[SMX2W2I95_INTEGRATION.md](SMX2W2I95_INTEGRATION.md). A completed specialist
+board or global audit is not proof completion.
 
 **Earlier main-6/E8 checkpoints.** The previous completed gates covered
 1,715 local sources and 1,087 audits, including the 204-declaration E8 exterior

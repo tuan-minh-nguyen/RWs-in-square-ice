@@ -1,8 +1,10 @@
-**Publication status:** the consolidated **1,733-source / 1,104-audit** gate is
-complete. It integrates the two supplied E8 audits and the bounded transport,
-protective, adaptive, finite-energy and plane-geometry mechanisms. See
-[SMX2W2I95_INTEGRATION.md](SMX2W2I95_INTEGRATION.md) for the latest exact results
-and [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md) for the open obligations.
+**Publication status:** the consolidated **1,743-source / 1,111-audit** gate is
+complete. It adds the level-raised finite-height minimum, low-height and
+polar-support obstructions, DCKMO finite combinatorics, first-contact splices,
+and adaptive exterior geometry. See
+[SMX2ZTI86_INTEGRATION.md](SMX2ZTI86_INTEGRATION.md) for the exact bounded results
+and completed build/serial-audit evidence, and
+[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md) for the open obligations.
 DKKLM (331), the canonical highest crossing, the uniform positive fibre count,
 the adaptive decrement, `qip` and `thm:main` remain open. Earlier module/audit
 checkpoints are retained below as historical provenance.
