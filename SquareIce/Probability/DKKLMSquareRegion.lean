@@ -49,6 +49,19 @@ private theorem not_mem_closure_boundedComplement_of_unbounded {trace : Set (ℝ
   obtain ⟨y, hy, hybounded⟩ := mem_closure_iff.mp h (Metric.ball z r) Metric.isOpen_ball hzball
   exact hunbounded ((connectedComponentIn_eq (hcomponent hy)).symm ▸ hybounded.2)
 
+/-- A complementary component is closed relative to the complement of
+a closed planar trace. -/
+theorem mem_connectedComponentIn_compl_of_mem_closure {trace : Set (ℝ × ℝ)}
+    (hclosed : IsClosed trace) {r z : ℝ × ℝ}
+    (hz : z ∈ closure (connectedComponentIn traceᶜ r)) (hnot : z ∉ trace) :
+    z ∈ connectedComponentIn traceᶜ r := by
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hclosed.isOpen_compl z hnot
+  have hzball : z ∈ Metric.ball z ε := Metric.mem_ball_self hε
+  have hcomponent := Metric.isPreconnected_ball.subset_connectedComponentIn hzball hball
+  obtain ⟨y, hy, hyr⟩ := mem_closure_iff.mp hz (Metric.ball z ε) Metric.isOpen_ball hzball
+  rw [connectedComponentIn_eq hyr, ← connectedComponentIn_eq (hcomponent hy)]
+  exact mem_connectedComponentIn hnot
+
 private theorem not_mem_closure_boundedComplement_of_extremal_projection {trace : Set (ℝ × ℝ)}
     (hclosed : IsClosed trace) (f : (ℝ × ℝ) →L[ℝ] ℝ)
     (d z : ℝ × ℝ) (hd : f d = 1) (hz : z ∈ traceᶜ)

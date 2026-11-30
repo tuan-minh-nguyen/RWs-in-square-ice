@@ -1870,3 +1870,4 @@ import SquareIce.Probability.DCKMOPrimalDomains
 import SquareIce.Probability.DCKMOBoundaryTraceLaw
 import SquareIce.Probability.DKKLMSquareTrace
 import SquareIce.Probability.DKKLMSquareRegion
+import SquareIce.Probability.DKKLMSquareEnclosure

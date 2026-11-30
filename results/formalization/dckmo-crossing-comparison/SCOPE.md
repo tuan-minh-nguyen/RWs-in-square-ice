@@ -72,19 +72,26 @@ face set in the closure of the bounded complementary region of any even
 diagonal simple cycle in the square of radius $2n+2$ is contained in
 the proposed domain.
 
-For DKKLM (294), the reverse inclusion remains open. Every face of
-the inner square must be in the closed bounded region of the canonical
-diagonal cycle. The finite uniform trace and averaging identities apply
-to the quantitative use in (295)–(296). The high-height lower
-bound from DCKMO Theorem 1.4, equation (331), the uniform
-protective fraction, the ordered-pair decrement, the quenched
-invariance principle and the main theorem remain open.
+[DKKLMSquareEnclosure.lean](../../../SquareIce/Probability/DKKLMSquareEnclosure.lean)
+proves the reverse inclusion for the canonical diagonal cycle. The
+theorem `faceCentre_mem_closed_boundedRegion_iff` identifies the faces
+in the closure of a single bounded complementary component.
+The theorem `exists_dkklmSquare_cycle_enclosing_domain` specializes the
+result to the radii in DKKLM Lemma 16.5. The upper inclusion for every
+competing even diagonal cycle then identifies the largest face set
+and hence its induced ordinary graph.
+
+The finite uniform trace and averaging identities apply to
+(295)–(296). The scale-uniform high-height lower bound from DCKMO
+Theorem 1.4, equation (331), the uniform protective fraction,
+the ordered-pair decrement, the quenched invariance principle and
+the main theorem remain open.
 [DKKLM Sections 16 and 19](https://arxiv.org/html/2603.06268v1)
 
-The focused verification used Lean 4.33.1 and Mathlib
-`0df444a360eaa60ab8c11dca51a86af692955474`. Nine audit files checked
-661 declarations with warnings fatal, including 37 declarations from
-the square region module. The audits found only `propext`,
+The focused build used Lean 4.33.1 and Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`. The square region
+and enclosure audits checked 38 and 141 declarations, respectively,
+with warnings fatal. The audits found only `propext`,
 `Classical.choice`, and `Quot.sound`.
 
 [Proposition 2.6 and Corollary 2.7](https://doi.org/10.4171/jems/1436)

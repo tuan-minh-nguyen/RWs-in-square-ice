@@ -64,14 +64,19 @@ cycle in the physical square of radius `2*n + 2`, every face in the
 closure of the bounded complementary region belongs to the proposed
 domain.
 
+`DKKLMSquareEnclosure.lean` proves that the complementary component
+containing the point $(a+1,a+1)$ is bounded and its closure contains
+exactly the proposed face centres. Together with the upper inclusion for
+every competing circuit, this identifies the largest enclosed face set
+in the square of radius `2*n + 2`. This is the face set of the induced
+ordinary graph used for the zero-boundary perimeter trace.
+
 DKKLM Lemma 16.5 uses the geometric trace bound (294), then the
 high-height circuit bound (295) citing DCKMO Theorem 1.4, then
-averaging in (296). We have the trace law, the finite averaging, and
-an explicit square model with the required trace bound. To identify
-it with the paper's maximal even domain, we still need to prove that
-the canonical diagonal cycle encloses every inner square face.
-The scale-uniform high-height bound remains open.
-Theorem 16.4 and Corollary 16.6 are still needed for (331).
+averaging in (296). We have the enclosed face set, the finite uniform
+trace and averaging identities, and the probability-one bound on
+the ordinary perimeter. The scale-uniform high-height bound remains
+open. Theorem 16.4 and Corollary 16.6 are still needed for (331).
 [DKKLM Sections 16 and 19](https://arxiv.org/html/2603.06268v1)
 
 ### Current checkpoint: level-raised minima, obstructions, and highest-path fragments

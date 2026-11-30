@@ -174,6 +174,29 @@ complementary region. We obtain the upper inclusion for the physical
 square in Lemma 16.5 by converting the half-integer centre bounds to
 integer face-index bounds.
 
+For the reverse inclusion, we translate the face centres by
+$-(1/2,1/2)$ to compute the winding number on integer vertices.
+The rightward horizontal ray from $(a+1/2,a+1/2)$ crosses just one
+edge. This is the upward edge from $(a+m+1,a)$ to $(a+m,a+1)$.
+The downward edge at the same height lies to the left of the ray,
+and no other edge meets that horizontal line. Thus the winding
+number is one. Winding is constant on each complementary component
+and vanishes sufficiently far away, so the component containing
+this point is bounded. Each edge lies in an exterior closed
+half-plane of the inner square, so the inner open square shares this
+component. Its closure contains every inner face centre.
+
+Each outer even face has an inward odd neighbour in the inner square.
+That neighbour is off the diagonal trace, so it belongs to the same
+bounded component. The ordinary unit segment from the neighbour to
+the outer face can meet the diagonal trace only at the outer endpoint.
+Indeed, a diagonal unit segment meets a horizontal or vertical line
+through face centres only at an endpoint, and the open ordinary unit
+segment contains no face centre. The outer face centre is therefore
+also in the closure of the bounded component. Together with the upper
+inclusion, this proves the exact face set and its maximality among
+the regions allowed by the outer square.
+
 [DKKLM Definition 14.2 and Lemma 16.5](https://arxiv.org/html/2603.06268v1)
 
 [Duminil-Copin, Karrila, Manolescu and Oulamara, Propositions 2.1 and 2.6](https://doi.org/10.4171/jems/1436)
