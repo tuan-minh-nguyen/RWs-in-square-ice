@@ -19,6 +19,13 @@ awaits Lean elaboration and its registered audit. The signed-fibre mixture,
 comparison of arbitrary signed enlarged boundary conditions, domain change,
 and high-height estimates remain open. No completed gate is claimed.
 
+The next submitted batch, `DCKMOEnlargedBoundary.lean`, constructs the
+translated interval law on the enlarged boundary, proves its admissibility,
+identifies its signed configurations with the restricted absolute-height
+configurations by an equivalence, and applies signed boundary comparison.
+It awaits elaboration and its registered audit. The normalized crossing
+probability transport and domain-change argument remain open.
+
 ### Current checkpoint: level-raised minima, obstructions, and highest-path fragments
 
 The current integration covers **1,743 local modules**, with **1,111 unique
