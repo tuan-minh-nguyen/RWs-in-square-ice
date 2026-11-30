@@ -98,8 +98,8 @@ theorem translate_sub_convolutionOperator (D : StationaryModel)
     (convolutionOperator_sub D p (summable_translatedCoefficient hK a) hK)
   change translateLp D p a (convolutionOperator D p K v) =
     convolutionOperator D p (translatedCoefficient a K) v at ht
-  rw [ht, hs]
-  rfl
+  rw [ht]
+  exact (by simpa only [sub_apply] using hs.symm)
 
 /-- A finite coefficient difference bounded on a symmetric integer box
 has the exact cardinality bound required by the derivative estimate. -/
