@@ -11,9 +11,9 @@ circulation. The plus copy has sign one and the minus copy sign minus one.
 Both use the common boundary vertex when the edge touches the boundary.
 
 We verify the row and column identities and cancellation of the skew part
-in every symmetric half-power sum. The bound of the physical skew
-coefficient by the symmetric conductance remains a separate geometric
-statement. No such bound is assumed for arbitrary face data.
+in every symmetric half-power sum. The geometric bound of the physical skew coefficient by the symmetric
+conductance is stated under unit adjacent-face differences; no such bound
+is assumed for arbitrary face data.
 
 Source: paper/main.tex, Lemma lem:cell.maximum, Step 1.
 -/
@@ -404,6 +404,342 @@ theorem joinedStreamGenerator_pairing_eq (U : Rect) (g : Face U → ℝ)
       Finset.sum_add_distrib, hzero, sub_zero]
   rw [he, neg_add, joinedGenerator_pairing_eq, joinedStreamRate_pairing]
   ring
+
+
+/-! Regroup the plaquette circulation by actual positive edges. This
+retains the boundary identification even when a side has length one. -/
+
+private def o3Bottom (U : Rect) (z : Face U) : Edge U :=
+  Sum.inl (z.1, z.2.castSucc)
+
+private def o3Top (U : Rect) (z : Face U) : Edge U :=
+  Sum.inl (z.1, z.2.succ)
+
+private def o3Left (U : Rect) (z : Face U) : Edge U :=
+  Sum.inr (z.1.castSucc, z.2)
+
+private def o3Right (U : Rect) (z : Face U) : Edge U :=
+  Sum.inr (z.1.succ, z.2)
+
+private def o3FaceBondSign (U : Rect) (z : Face U) (e : Edge U) : ℝ :=
+  (if e = o3Bottom U z then 1 else 0) +
+  (if e = o3Right U z then 1 else 0) -
+  (if e = o3Top U z then 1 else 0) -
+  (if e = o3Left U z then 1 else 0)
+
+/-- Signed sum of the incident plaquette heights on a positive cell edge. -/
+def cellEdgeCirculation (U : Rect) (g : Face U → ℝ) (e : Edge U) : ℝ :=
+  ∑ z : Face U, g z * o3FaceBondSign U z e
+
+private def o3CopyBondSkew (U : Rect) (s : Bool) (e : Edge U)
+    (x y : JoinedVertex U) : ℝ :=
+  orderedBondIndicator (copyVertex U s (leftEndpoint U e))
+      (copyVertex U s (rightEndpoint U e)) x y -
+  orderedBondIndicator (copyVertex U s (rightEndpoint U e))
+      (copyVertex U s (leftEndpoint U e)) x y
+
+/-- Opposite signed contributions of the two copies of the same edge. -/
+def joinedBondSkew (U : Rect) (e : Edge U) (x y : JoinedVertex U) : ℝ :=
+  o3CopyBondSkew U true e x y - o3CopyBondSkew U false e x y
+
+private lemma o3_sum_edge_selector (U : Rect) (F : Edge U → ℝ) (a : Edge U) :
+    (∑ e : Edge U, (if e = a then (1 : ℝ) else 0) * F e) = F a := by
+  classical
+  rw [Finset.sum_eq_single a]
+  · simp
+  · intro e _ he
+    simp [he]
+  · simp
+
+/-- Exact regrouping by positive lattice edge, with no geometric hypothesis
+on the stream field and no removal of boundary contributions. -/
+theorem joinedStreamRate_eq_sum_edgeCirculation (U : Rect) (g : Face U → ℝ)
+    (x y : JoinedVertex U) :
+    joinedStreamRate U g x y =
+      ∑ e : Edge U, cellEdgeCirculation U g e * joinedBondSkew U e x y := by
+  classical
+  unfold joinedStreamRate cellEdgeCirculation
+  simp_rw [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro z _
+  have hcycle :
+      joinedPlaquetteRate U true z x y - joinedPlaquetteRate U false z x y =
+        joinedBondSkew U (o3Bottom U z) x y +
+        joinedBondSkew U (o3Right U z) x y -
+        joinedBondSkew U (o3Top U z) x y -
+        joinedBondSkew U (o3Left U z) x y := by
+    unfold joinedPlaquetteRate cycleRate joinedBondSkew o3CopyBondSkew
+      o3Bottom o3Right o3Top o3Left
+    simp only [leftEndpoint, rightEndpoint]
+    ring
+  rw [hcycle]
+  simp_rw [mul_assoc]
+  rw [← Finset.mul_sum]
+  congr 1
+  unfold o3FaceBondSign
+  simp_rw [add_mul, sub_mul, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    o3_sum_edge_selector]
+
+private lemma o3_sum_face_selector (U : Rect) (g : Face U → ℝ) (a : Face U) :
+    (∑ z : Face U, g z * (if z = a then (1 : ℝ) else 0)) = g a := by
+  classical
+  rw [Finset.sum_eq_single a]
+  · simp
+  · intro z _ hz
+    simp [hz]
+  · simp
+
+/-- On a horizontal edge of weight one the incident circulation is exactly
+the difference of the two adjacent face values. -/
+theorem cellEdgeCirculation_horizontal (U : Rect) (g : Face U → ℝ)
+    (i : Fin U.m) (j : Fin (U.n + 1)) (hj0 : 0 < j.val) (hj : j.val < U.n) :
+    cellEdgeCirculation U g (Sum.inl (i,j)) =
+      g (i, ⟨j.val, hj⟩) - g (i, ⟨j.val - 1, by omega⟩) := by
+  classical
+  let hi : Face U := (i, ⟨j.val, hj⟩)
+  let lo : Face U := (i, ⟨j.val - 1, by omega⟩)
+  have hb (z : Face U) :
+      (Sum.inl (i,j) : Edge U) = o3Bottom U z ↔ z = hi := by
+    constructor
+    · intro h
+      have he : (i,j) = (z.1,z.2.castSucc) := Sum.inl.inj h
+      apply Prod.ext
+      · exact (congrArg Prod.fst he).symm
+      · apply Fin.ext
+        exact (congrArg (fun a : HEdge U => a.2.val) he).symm
+    · intro h
+      subst z
+      apply congrArg Sum.inl
+      apply Prod.ext
+      · rfl
+      · apply Fin.ext
+        rfl
+  have ht (z : Face U) :
+      (Sum.inl (i,j) : Edge U) = o3Top U z ↔ z = lo := by
+    constructor
+    · intro h
+      have he : (i,j) = (z.1,z.2.succ) := Sum.inl.inj h
+      apply Prod.ext
+      · exact (congrArg Prod.fst he).symm
+      · apply Fin.ext
+        have hz := congrArg (fun a : HEdge U => a.2.val) he
+        change j.val = z.2.val + 1 at hz
+        change z.2.val = j.val - 1
+        omega
+    · intro h
+      subst z
+      apply congrArg Sum.inl
+      apply Prod.ext
+      · rfl
+      · apply Fin.ext
+        change j.val = j.val - 1 + 1
+        omega
+  have hr (z : Face U) : (Sum.inl (i,j) : Edge U) ≠ o3Right U z := by
+    simp [o3Right]
+  have hl (z : Face U) : (Sum.inl (i,j) : Edge U) ≠ o3Left U z := by
+    simp [o3Left]
+  change cellEdgeCirculation U g (Sum.inl (i,j)) = g hi - g lo
+  unfold cellEdgeCirculation o3FaceBondSign
+  simp_rw [hb, ht, hr, hl]
+  simp only [if_false, add_zero, sub_zero, mul_sub, Finset.sum_sub_distrib]
+  rw [o3_sum_face_selector, o3_sum_face_selector]
+
+/-- The vertical circulation uses the left face minus the right face, in
+accord with counterclockwise plaquette orientation. -/
+theorem cellEdgeCirculation_vertical (U : Rect) (g : Face U → ℝ)
+    (i : Fin (U.m + 1)) (j : Fin U.n) (hi0 : 0 < i.val) (hi : i.val < U.m) :
+    cellEdgeCirculation U g (Sum.inr (i,j)) =
+      g (⟨i.val - 1, by omega⟩, j) - g (⟨i.val, hi⟩, j) := by
+  classical
+  let right : Face U := (⟨i.val, hi⟩, j)
+  let left : Face U := (⟨i.val - 1, by omega⟩, j)
+  have hl (z : Face U) :
+      (Sum.inr (i,j) : Edge U) = o3Left U z ↔ z = right := by
+    constructor
+    · intro h
+      have he : (i,j) = (z.1.castSucc,z.2) := Sum.inr.inj h
+      apply Prod.ext
+      · apply Fin.ext
+        exact (congrArg (fun a : VEdge U => a.1.val) he).symm
+      · exact (congrArg Prod.snd he).symm
+    · intro h
+      subst z
+      apply congrArg Sum.inr
+      apply Prod.ext
+      · apply Fin.ext
+        rfl
+      · rfl
+  have hr (z : Face U) :
+      (Sum.inr (i,j) : Edge U) = o3Right U z ↔ z = left := by
+    constructor
+    · intro h
+      have he : (i,j) = (z.1.succ,z.2) := Sum.inr.inj h
+      apply Prod.ext
+      · apply Fin.ext
+        have hz := congrArg (fun a : VEdge U => a.1.val) he
+        change i.val = z.1.val + 1 at hz
+        change z.1.val = i.val - 1
+        omega
+      · exact (congrArg Prod.snd he).symm
+    · intro h
+      subst z
+      apply congrArg Sum.inr
+      apply Prod.ext
+      · apply Fin.ext
+        change i.val = i.val - 1 + 1
+        omega
+      · rfl
+  have hb (z : Face U) : (Sum.inr (i,j) : Edge U) ≠ o3Bottom U z := by
+    simp [o3Bottom]
+  have ht (z : Face U) : (Sum.inr (i,j) : Edge U) ≠ o3Top U z := by
+    simp [o3Top]
+  change cellEdgeCirculation U g (Sum.inr (i,j)) = g left - g right
+  unfold cellEdgeCirculation o3FaceBondSign
+  simp_rw [hb, ht, hr, hl]
+  simp only [if_false, zero_add, sub_zero, mul_sub, Finset.sum_sub_distrib]
+  rw [o3_sum_face_selector, o3_sum_face_selector]
+
+private lemma o3_copyBondSkew_abs_le (U : Rect) (s : Bool) (e : Edge U)
+    (x y : JoinedVertex U) :
+    |o3CopyBondSkew U s e x y| ≤
+      bondIndicator (copyVertex U s (leftEndpoint U e))
+        (copyVertex U s (rightEndpoint U e)) x y := by
+  unfold o3CopyBondSkew orderedBondIndicator bondIndicator
+  by_cases h₁ : x = copyVertex U s (leftEndpoint U e) ∧
+      y = copyVertex U s (rightEndpoint U e) <;>
+    by_cases h₂ : x = copyVertex U s (rightEndpoint U e) ∧
+      y = copyVertex U s (leftEndpoint U e) <;> norm_num [h₁, h₂]
+
+private lemma o3_joinedBondSkew_abs_le (U : Rect) (e : Edge U)
+    (x y : JoinedVertex U) :
+    |joinedBondSkew U e x y| ≤
+      bondIndicator (copyVertex U true (leftEndpoint U e))
+        (copyVertex U true (rightEndpoint U e)) x y +
+      bondIndicator (copyVertex U false (leftEndpoint U e))
+        (copyVertex U false (rightEndpoint U e)) x y := by
+  unfold joinedBondSkew
+  calc
+    _ ≤ |o3CopyBondSkew U true e x y| + |o3CopyBondSkew U false e x y| := by
+      simpa only [sub_eq_add_neg, abs_neg] using
+        abs_add_le (o3CopyBondSkew U true e x y) (-o3CopyBondSkew U false e x y)
+    _ ≤ _ := add_le_add (o3_copyBondSkew_abs_le U true e x y)
+      (o3_copyBondSkew_abs_le U false e x y)
+
+/-- A completely identified boundary edge has no skew contribution, even
+if its adjacent height is arbitrarily large. -/
+theorem joinedBondSkew_zero_of_boundary (U : Rect) (e : Edge U)
+    (ha : onBoundary U (leftEndpoint U e))
+    (hb : onBoundary U (rightEndpoint U e)) (x y : JoinedVertex U) :
+    joinedBondSkew U e x y = 0 := by
+  simp [joinedBondSkew, o3CopyBondSkew, copyVertex, ha, hb]
+
+private lemma o3_boundary_of_edgeWeight_ne_one (U : Rect) (e : Edge U)
+    (he : edgeWeight U e ≠ 1) :
+    onBoundary U (leftEndpoint U e) ∧ onBoundary U (rightEndpoint U e) := by
+  cases e with
+  | inl e =>
+    have h : e.2.val = 0 ∨ e.2.val = U.n := by
+      by_contra hn
+      exact he (by simp [edgeWeight, coordWeight, hn])
+    exact ⟨Or.inr (Or.inr h), Or.inr (Or.inr h)⟩
+  | inr e =>
+    have h : e.1.val = 0 ∨ e.1.val = U.m := by
+      by_contra hn
+      exact he (by simp [edgeWeight, coordWeight, hn])
+    rcases h with h | h
+    · exact ⟨Or.inl h, Or.inl h⟩
+    · exact ⟨Or.inr (Or.inl h), Or.inr (Or.inl h)⟩
+
+/-- The bound from unit adjacent-face differences holds on every full-weight
+edge. Half-weight edges are handled separately by exact boundary cancellation. -/
+theorem cellEdgeCirculation_abs_le_of_adjacent_faces (U : Rect) (g : Face U → ℝ)
+    (hg : ∀ z w : Face U,
+      (z.1 = w.1 ∧ z.2.val + 1 = w.2.val) ∨
+      (z.2 = w.2 ∧ z.1.val + 1 = w.1.val) → |g w - g z| ≤ 1)
+    (e : Edge U) (he : edgeWeight U e = 1) :
+    |cellEdgeCirculation U g e| ≤ 1 := by
+  cases e with
+  | inl e =>
+    rcases e with ⟨i,j⟩
+    have hJ : ¬ (j.val = 0 ∨ j.val = U.n) := by
+      intro h
+      have hh : edgeWeight U (Sum.inl (i,j)) = (1 : ℝ) / 2 := by
+        simp [edgeWeight, coordWeight, h]
+      linarith
+    have hjlt := j.isLt
+    have hj0 : 0 < j.val := by omega
+    have hj : j.val < U.n := by omega
+    rw [cellEdgeCirculation_horizontal U g i j hj0 hj]
+    exact hg (i, ⟨j.val - 1, by omega⟩) (i, ⟨j.val, hj⟩)
+      (Or.inl ⟨rfl, by change j.val - 1 + 1 = j.val; omega⟩)
+  | inr e =>
+    rcases e with ⟨i,j⟩
+    have hI : ¬ (i.val = 0 ∨ i.val = U.m) := by
+      intro h
+      have hh : edgeWeight U (Sum.inr (i,j)) = (1 : ℝ) / 2 := by
+        simp [edgeWeight, coordWeight, h]
+      linarith
+    have hilt := i.isLt
+    have hi0 : 0 < i.val := by omega
+    have hi : i.val < U.m := by omega
+    rw [cellEdgeCirculation_vertical U g i j hi0 hi, abs_sub_comm]
+    exact hg (⟨i.val - 1, by omega⟩, j) (⟨i.val, hi⟩, j)
+      (Or.inr ⟨rfl, by change i.val - 1 + 1 = i.val; omega⟩)
+
+/-- The geometric conductance bound of Lemma lem:cell.maximum.
+Only the unit adjacent-face differences from eq:masked.gradient.identity
+are required; neither the height maximum nor an interior-size restriction
+is used. The proof treats every edge of the actual joined graph. -/
+theorem joinedStreamRate_abs_le_of_adjacent_faces (U : Rect) (g : Face U → ℝ)
+    (hg : ∀ z w : Face U,
+      (z.1 = w.1 ∧ z.2.val + 1 = w.2.val) ∨
+      (z.2 = w.2 ∧ z.1.val + 1 = w.1.val) → |g w - g z| ≤ 1)
+    (x y : JoinedVertex U) :
+    |joinedStreamRate U g x y| ≤ joinedConductance U x y := by
+  classical
+  rw [joinedStreamRate_eq_sum_edgeCirculation]
+  calc
+    _ ≤ ∑ e : Edge U, |cellEdgeCirculation U g e * joinedBondSkew U e x y| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ e : Edge U,
+        (edgeWeight U e *
+          bondIndicator (copyVertex U true (leftEndpoint U e))
+            (copyVertex U true (rightEndpoint U e)) x y +
+         edgeWeight U e *
+          bondIndicator (copyVertex U false (leftEndpoint U e))
+            (copyVertex U false (rightEndpoint U e)) x y) := by
+      apply Finset.sum_le_sum
+      intro e _
+      by_cases he : edgeWeight U e = 1
+      · rw [abs_mul, he, one_mul, one_mul]
+        calc
+          _ ≤ 1 * |joinedBondSkew U e x y| :=
+            mul_le_mul_of_nonneg_right
+              (cellEdgeCirculation_abs_le_of_adjacent_faces U g hg e he) (abs_nonneg _)
+          _ ≤ _ := by
+            rw [one_mul]
+            exact o3_joinedBondSkew_abs_le U e x y
+      · obtain ⟨ha,hb⟩ := o3_boundary_of_edgeWeight_ne_one U e he
+        rw [joinedBondSkew_zero_of_boundary U e ha hb x y, mul_zero, abs_zero]
+        exact add_nonneg
+          (mul_nonneg (edgeWeight_pos U e).le (bondIndicator_nonneg _ _ _ _))
+          (mul_nonneg (edgeWeight_pos U e).le (bondIndicator_nonneg _ _ _ _))
+    _ = joinedConductance U x y := by
+      unfold joinedConductance
+      rw [Fintype.sum_prod_type, Fintype.sum_bool, Finset.sum_add_distrib]
+
+/-- Nonnegative physical off-diagonal rates from the literal local
+masked-gradient bound on the face field. -/
+theorem joinedStreamGenerator_offDiag_nonneg_of_adjacent_faces
+    (U : Rect) (g : Face U → ℝ)
+    (hg : ∀ z w : Face U,
+      (z.1 = w.1 ∧ z.2.val + 1 = w.2.val) ∨
+      (z.2 = w.2 ∧ z.1.val + 1 = w.1.val) → |g w - g z| ≤ 1)
+    (x y : JoinedVertex U) (hxy : x ≠ y) :
+    0 ≤ joinedStreamGenerator U g x y :=
+  joinedStreamGenerator_offDiag_nonneg_of_bound U g
+    (fun a b _ => joinedStreamRate_abs_le_of_adjacent_faces U g hg a b) x y hxy
 
 end
 
