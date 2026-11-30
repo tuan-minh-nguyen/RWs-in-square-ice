@@ -126,8 +126,7 @@ theorem exists_cumulativeOriginalNormalizedValue_even_bound
       have hh := mul_le_mul_of_nonneg_left hpow hCp.le
       have h1 : 1 ≤ (N + 1 : ℝ) ^ p := one_le_pow₀ hn
       apply (mul_le_mul_of_nonneg_left (add_le_add hh h1) hc.le).trans
-      ring_nf
-      rfl
+      ring
 
 /-- The same all-even moment bound at either checkerboard phase. -/
 theorem integral_cumulativePhase_even_eq_original (D : StationaryModel)
