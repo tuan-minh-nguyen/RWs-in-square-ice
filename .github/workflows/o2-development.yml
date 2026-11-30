@@ -33,6 +33,13 @@ jobs:
           lake env true
           git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json
           python3 scripts/check_pinned_dependencies.py
+      - name: Prepare runner disk
+        run: |
+          df -h . "$RUNNER_TEMP"
+          for dir in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+            if [ -d "$dir" ]; then sudo rm -rf "$dir"; fi
+          done
+          df -h . "$RUNNER_TEMP"
       - name: Record the exact O2 dependency closure
         id: inventory
         run: |
@@ -42,6 +49,8 @@ jobs:
           digest="$(sha256sum "$RUNNER_TEMP/o2-verification/mathlib-imports.txt" | cut -d' ' -f1)"
           printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
       - name: Restore pinned Mathlib artifacts
+        continue-on-error: true
+        timeout-minutes: 15
         uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
         with:
           path: .lake/packages/*/.lake/build
@@ -49,6 +58,8 @@ jobs:
           restore-keys: |
             square-ice-deps-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-
       - name: Verify every required Mathlib import
+        env:
+          MATHLIB_CACHE_DIR: ${{ runner.temp }}/square-ice-o2-mathlib-cache
         timeout-minutes: 150
         run: |
           set -euo pipefail
@@ -64,6 +75,7 @@ jobs:
             fi
           fi
           lake env lean "$probe"
+          rm -rf -- "$MATHLIB_CACHE_DIR"
       - name: Compile O2 and audit all its declarations
         run: |
           set -o pipefail
