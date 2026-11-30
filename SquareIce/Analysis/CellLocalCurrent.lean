@@ -464,6 +464,208 @@ theorem exists_centered_localCurrent_pointwise (U : Rect) (g : Face U → ℝ)
   · exact cellResidualCurrent_pointwise U g _ _ _ _ _ _ ψ
       (fun η => (h η).2) x
 
+
+/-- Squared values on the four edges of a face. Its sum is twice the
+weighted edge energy, not an unweighted boundary approximation. -/
+def cellFaceEdgeSq (U : Rect) (A : EdgeField U) (z : Face U) : ℝ :=
+  A (curBottom U z) ^ 2 + A (curTop U z) ^ 2 +
+    A (curLeft U z) ^ 2 + A (curRight U z) ^ 2
+
+theorem sum_cellFaceEdgeSq (U : Rect) (A : EdgeField U) :
+    (∑ z : Face U, cellFaceEdgeSq U A z) = 2 * unnormalizedEnergy U A := by
+  let S : EdgeField U := fun e => A e ^ 2
+  have h (z : Face U) : cellFaceEdgeSq U A z =
+      2 * (faceA U S z + faceB U S z) := by
+    simp only [cellFaceEdgeSq, curBottom, curTop, curLeft, curRight,
+      faceA, faceB, S]
+    ring
+  simp_rw [h]
+  rw [← Finset.mul_sum, Finset.sum_add_distrib, sum_faceA, sum_faceB,
+    unnormalizedEnergy_eq]
+  simp only [horizontalEnergy, verticalEnergy, S, pow_two, mul_assoc]
+
+private lemma cellFaceEdgeSq_nonneg (U : Rect) (A : EdgeField U) (z : Face U) :
+    0 ≤ cellFaceEdgeSq U A z := by
+  unfold cellFaceEdgeSq
+  positivity
+
+/-- Pairing with an arbitrary edge test, using the exact incidence
+multiplicities. This identity is independent of gradient tests. -/
+theorem cellSkewCurrent_pairing (U : Rect) (g : Face U → ℝ)
+    (A B : EdgeField U) :
+    inner ℝ B (cellSkewCurrent U g A) =
+      (area U)⁻¹ * ∑ z : Face U,
+        (B (curBottom U z) * (g z * (curA0 U A z - curA1 U A z) / 4) -
+         B (curLeft U z) * (g z * curA0 U A z / 4) -
+         B (curRight U z) * (g z * curA1 U A z / 4)) := by
+  rw [inner_eq_edgeInner]
+  unfold edgeInner
+  have hterm (e : Edge U) :
+      edgeWeight U e * B e * cellSkewCurrent U g A e =
+        ∑ z : Face U, B e * weightedPlaquetteCurrent U g A z e := by
+    unfold cellSkewCurrent
+    rw [← Finset.mul_sum]
+    field_simp [(edgeWeight_pos U e).ne'] <;> ring
+  simp_rw [hterm]
+  rw [Finset.sum_comm]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro z _
+  unfold weightedPlaquetteCurrent
+  simp_rw [mul_sub, Finset.sum_sub_distrib, current_edge_selector]
+
+private lemma current_triple_bound {a b c h H M t X Y : ℝ}
+    (hH : 0 ≤ H) (hM : 0 ≤ M) (ht : 0 < t)
+    (hh : |h| ≤ H) (ha : |a| ≤ M)
+    (hb : b ^ 2 ≤ X) (hc : c ^ 2 ≤ Y) :
+    |h * a * b * c| ≤ H * M * ((t * X + t⁻¹ * Y) / 2) := by
+  have hX : 0 ≤ X := (sq_nonneg b).trans hb
+  have hY : 0 ≤ Y := (sq_nonneg c).trans hc
+  have hi : 0 ≤ t⁻¹ := inv_nonneg.mpr ht.le
+  have hbc : |b * c| ≤ (t * X + t⁻¹ * Y) / 2 := by
+    apply (abs_mul_le_scaled (a := b) (b := c) ht).trans
+    exact div_le_div_of_nonneg_right
+      (add_le_add (mul_le_mul_of_nonneg_left hb ht.le)
+        (mul_le_mul_of_nonneg_left hc hi)) (by norm_num)
+  calc
+    _ = |h| * |a| * |b * c| := by simp only [abs_mul]; ring
+    _ ≤ H * M * ((t * X + t⁻¹ * Y) / 2) :=
+      mul_le_mul (mul_le_mul hh ha (abs_nonneg _) hH) hbc
+        (abs_nonneg _) (mul_nonneg hH hM)
+
+private lemma current_face_pairing_bound (U : Rect) (g : Face U → ℝ)
+    (A B : EdgeField U) {H M t : ℝ}
+    (hH : 0 ≤ H) (hM : 0 ≤ M) (ht : 0 < t)
+    (hg : ∀ z, |g z| ≤ H) (hA : ∀ e, |A e| ≤ M) (z : Face U) :
+    |B (curBottom U z) * (g z * (curA0 U A z - curA1 U A z) / 4) -
+         B (curLeft U z) * (g z * curA0 U A z / 4) -
+         B (curRight U z) * (g z * curA1 U A z / 4)| ≤
+      H * M * (t * cellFaceEdgeSq U A z + t⁻¹ * cellFaceEdgeSq U B z) := by
+  let X := cellFaceEdgeSq U A z
+  let Y := cellFaceEdgeSq U B z
+  let D := H * M * ((t * X + t⁻¹ * Y) / 2)
+  have hXleft : A (curLeft U z) ^ 2 ≤ X := by
+    dsimp [X, cellFaceEdgeSq]
+    nlinarith only [sq_nonneg (A (curBottom U z)), sq_nonneg (A (curTop U z)),
+      sq_nonneg (A (curRight U z))]
+  have hXright : A (curRight U z) ^ 2 ≤ X := by
+    dsimp [X, cellFaceEdgeSq]
+    nlinarith only [sq_nonneg (A (curBottom U z)), sq_nonneg (A (curTop U z)),
+      sq_nonneg (A (curLeft U z))]
+  have hYbottom : B (curBottom U z) ^ 2 ≤ Y := by
+    dsimp [Y, cellFaceEdgeSq]
+    nlinarith only [sq_nonneg (B (curTop U z)), sq_nonneg (B (curLeft U z)),
+      sq_nonneg (B (curRight U z))]
+  have hYleft : B (curLeft U z) ^ 2 ≤ Y := by
+    dsimp [Y, cellFaceEdgeSq]
+    nlinarith only [sq_nonneg (B (curBottom U z)), sq_nonneg (B (curTop U z)),
+      sq_nonneg (B (curRight U z))]
+  have hYright : B (curRight U z) ^ 2 ≤ Y := by
+    dsimp [Y, cellFaceEdgeSq]
+    nlinarith only [sq_nonneg (B (curBottom U z)), sq_nonneg (B (curTop U z)),
+      sq_nonneg (B (curLeft U z))]
+  have htrip (a b c : Edge U) (hb : A b ^ 2 ≤ X) (hc : B c ^ 2 ≤ Y) :
+      |g z * A a * A b * B c| ≤ D :=
+    current_triple_bound hH hM ht (hg z) (hA a) hb hc
+  have h0 := htrip (curTop U z) (curRight U z) (curBottom U z) hXright hYbottom
+  have h1 := htrip (curBottom U z) (curLeft U z) (curBottom U z) hXleft hYbottom
+  have h2 := htrip (curTop U z) (curLeft U z) (curBottom U z) hXleft hYbottom
+  have h3 := htrip (curBottom U z) (curRight U z) (curBottom U z) hXright hYbottom
+  have h4 := htrip (curTop U z) (curRight U z) (curLeft U z) hXright hYleft
+  have h5 := htrip (curBottom U z) (curLeft U z) (curLeft U z) hXleft hYleft
+  have h6 := htrip (curTop U z) (curLeft U z) (curRight U z) hXleft hYright
+  have h7 := htrip (curBottom U z) (curRight U z) (curRight U z) hXright hYright
+  let T0 := g z * A (curTop U z) * A (curRight U z) * B (curBottom U z)
+  let T1 := g z * A (curBottom U z) * A (curLeft U z) * B (curBottom U z)
+  let T2 := g z * A (curTop U z) * A (curLeft U z) * B (curBottom U z)
+  let T3 := g z * A (curBottom U z) * A (curRight U z) * B (curBottom U z)
+  let T4 := g z * A (curTop U z) * A (curRight U z) * B (curLeft U z)
+  let T5 := g z * A (curBottom U z) * A (curLeft U z) * B (curLeft U z)
+  let T6 := g z * A (curTop U z) * A (curLeft U z) * B (curRight U z)
+  let T7 := g z * A (curBottom U z) * A (curRight U z) * B (curRight U z)
+  have he :
+      B (curBottom U z) * (g z * (curA0 U A z - curA1 U A z) / 4) -
+         B (curLeft U z) * (g z * curA0 U A z / 4) -
+         B (curRight U z) * (g z * curA1 U A z / 4) =
+      (T0 - T1 - T2 + T3 - T4 + T5 - T6 + T7) / 4 := by
+    dsimp [T0,T1,T2,T3,T4,T5,T6,T7,curA0,curA1]
+    ring
+  rw [he, abs_div, show |(4 : ℝ)| = 4 by norm_num]
+  change |T0| ≤ D at h0
+  change |T1| ≤ D at h1
+  change |T2| ≤ D at h2
+  change |T3| ≤ D at h3
+  change |T4| ≤ D at h4
+  change |T5| ≤ D at h5
+  change |T6| ≤ D at h6
+  change |T7| ≤ D at h7
+  have hh0 := abs_le.mp h0
+  have hh1 := abs_le.mp h1
+  have hh2 := abs_le.mp h2
+  have hh3 := abs_le.mp h3
+  have hh4 := abs_le.mp h4
+  have hh5 := abs_le.mp h5
+  have hh6 := abs_le.mp h6
+  have hh7 := abs_le.mp h7
+  have hh : |T0 - T1 - T2 + T3 - T4 + T5 - T6 + T7| ≤ 8 * D :=
+    abs_le.mpr ⟨by linarith, by linarith⟩
+  calc
+    _ ≤ (8 * D) / 4 := div_le_div_of_nonneg_right hh (by norm_num)
+    _ = _ := by dsimp [D,X,Y]; ring
+
+/-- A size-independent scaled pairing bound, obtained by summing the
+four-edge energies. This is the same weighted norm as in celk. -/
+theorem abs_cellSkewCurrent_pairing_le_scaled (U : Rect) (g : Face U → ℝ)
+    (A B : EdgeField U) {H M t : ℝ} (hH : 0 ≤ H) (hM : 0 ≤ M)
+    (ht : 0 < t) (hg : ∀ z, |g z| ≤ H) (hA : ∀ e, |A e| ≤ M) :
+    |inner ℝ B (cellSkewCurrent U g A)| ≤
+      2 * H * M * (t * ‖A‖ ^ 2 + t⁻¹ * ‖B‖ ^ 2) := by
+  rw [cellSkewCurrent_pairing, abs_mul, abs_of_nonneg (inv_nonneg.mpr (area_pos U).le)]
+  apply le_trans (mul_le_mul_of_nonneg_left
+    (Finset.abs_sum_le_sum_abs _ _) (inv_nonneg.mpr (area_pos U).le))
+  calc
+    _ ≤ (area U)⁻¹ * ∑ z : Face U,
+        H * M * (t * cellFaceEdgeSq U A z + t⁻¹ * cellFaceEdgeSq U B z) :=
+      mul_le_mul_of_nonneg_left
+        (Finset.sum_le_sum fun z _ => current_face_pairing_bound U g A B hH hM ht hg hA z)
+        (inv_nonneg.mpr (area_pos U).le)
+    _ = _ := by
+      rw [← Finset.mul_sum, Finset.sum_add_distrib,
+        ← Finset.mul_sum, ← Finset.mul_sum, sum_cellFaceEdgeSq,
+        sum_cellFaceEdgeSq, norm_sq_eq_unnormalizedEnergy, norm_sq_eq_unnormalizedEnergy]
+      ring
+
+/-- Quantitative local current bound used in qmom, with universal constant
+four, including every boundary edge and all positive rectangular sizes. -/
+theorem cellSkewCurrent_norm_le (U : Rect) (g : Face U → ℝ)
+    (A : EdgeField U) {H M : ℝ} (hH : 0 ≤ H) (hM : 0 ≤ M)
+    (hg : ∀ z, |g z| ≤ H) (hA : ∀ e, |A e| ≤ M) :
+    ‖cellSkewCurrent U g A‖ ≤ 4 * H * M * ‖A‖ := by
+  let W := cellSkewCurrent U g A
+  by_cases hA0 : A = 0
+  · subst A
+    have hz : cellSkewCurrent U g (0 : EdgeField U) = 0 := by
+      funext e
+      simp [cellSkewCurrent, weightedPlaquetteCurrent, curA0, curA1]
+    simp [hz]
+  by_cases hW0 : W = 0
+  · change ‖W‖ ≤ _
+    rw [hW0, norm_zero]
+    positivity
+  have ha : 0 < ‖A‖ := norm_pos_iff.mpr hA0
+  have hw : 0 < ‖W‖ := norm_pos_iff.mpr hW0
+  have ht : 0 < ‖W‖ / ‖A‖ := div_pos hw ha
+  have h := abs_cellSkewCurrent_pairing_le_scaled U g A W hH hM ht hg hA
+  change |inner ℝ W W| ≤ _ at h
+  rw [real_inner_self_eq_norm_sq, abs_of_nonneg (sq_nonneg _)] at h
+  have he : 2 * H * M * ((‖W‖ / ‖A‖) * ‖A‖ ^ 2 +
+      (‖W‖ / ‖A‖)⁻¹ * ‖W‖ ^ 2) = ‖W‖ * (4 * H * M * ‖A‖) := by
+    field_simp [ha.ne', hw.ne'] <;> ring
+  rw [he] at h
+  change ‖W‖ ≤ _
+  apply le_of_mul_le_mul_left _ hw
+  nlinarith only [h]
+
 end
 
 end SquareIce.CellGrid.Rect
