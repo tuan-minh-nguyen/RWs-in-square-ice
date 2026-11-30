@@ -1151,6 +1151,10 @@ AUDITS = [
     "ProjectedBothZeroFourPointObstructionAudit.lean",
     "HighestPathAudit.lean",
     "E8WindowCircuitComparisonAudit.lean",
+    "E8GeometricCircuitComparisonAudit.lean",
+    "E8PlanarHeightFibreAudit.lean",
+    "E8PlanarConditionalTransportAudit.lean",
+    "PartialCircuitProtectiveDisjointnessAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

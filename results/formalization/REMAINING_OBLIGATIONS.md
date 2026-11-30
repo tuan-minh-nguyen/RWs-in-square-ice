@@ -9,28 +9,36 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-### Current checkpoint: main-6 and the E8 window/exterior results
+### Current checkpoint: E8 geometry, planar transport and protective disjointness
 
-The current source build covers **1,715 local modules**, with **1,087 unique
-registered audits and all 1,715 local sources scanned**. Only `propext`,
-`Classical.choice` and `Quot.sound` occur in audited declarations. The full
-main-6 audit registry used **1,014 safe audits in 32 bundles**, **73
-independent audits**, **0 bundle replays**, and **110 Lean invocations**
-including five guarded reference replays. **1,086 reference-covered logs were
-byte-identical**; `E8WindowCircuitComparisonAudit.lean` was the one new audit
-without a prior reference and was independently elaborated. The preceding
-registry took 3:16.54, used no swap, and completed with exit status 0. Its
-resource record is retained outside Git in `.scratch/main6-sync-audit-1087/`.
-After fast-forwarding through ChatGPT's E8 exterior-fibre commit `41b72369`,
-three changed E8 modules were freshly elaborated. The full registry again
-passed all 1,087 audits and the complete source scan in 3:18.65, and direct
-byte comparison again matched all 1,086 prior logs. The enlarged independent
-E8 audit checks 21 named exports and scans 204 declarations across seven
-modules. Evidence:
+The current integration covers **1,719 local modules**, with **1,091 unique
+registered audits and all 1,719 local sources scanned**. Only `propext`,
+`Classical.choice` and `Quot.sound` occur in audited declarations. The two
+supplied E8 audits cover 69 and 36 declarations; the new conditional package
+audits cover 39 and 26 respectively. The full **serial** registry completed in
+43:36.51 with no swap and exit status 0. Evidence:
 
-- `BUILD_MAIN6_SYNC.log`;
-- `verification/run-MAIN6-sync-summary.log`;
-- `verification/E8WindowCircuitComparisonAudit.log`.
+- [SMX2S7U2N_INTEGRATION.md](SMX2S7U2N_INTEGRATION.md), with exact theorem and
+  submission boundaries and source hashes;
+- `BUILD_SMX2S7U2N_INTEGRATION.log`;
+- `verification/run-SMX2S7U2N-serial-summary.log`;
+- `verification/E8PlanarConditionalTransportAudit.log` and
+  `verification/PartialCircuitProtectiveDisjointnessAudit.log`.
+
+The new planar/full-circuit identity and single-fibre counting transport
+retain `hplanar`; the protective disjointness consumer retains `hcircuit` and
+`hNC`. They do **not** prove (331), the canonical highest-crossing construction,
+a uniform positive local fraction, an adaptive decrement or either main paper
+theorem. Four bounded swarm submissions were reviewed and accepted; the closed
+board is not proof completion.
+
+**Earlier main-6/E8 checkpoints.** The previous completed gates covered
+1,715 local sources and 1,087 audits, including the 204-declaration E8 exterior
+extension with all 1,086 captured references byte-identical. Those records
+remain in `BUILD_MAIN6_SYNC.log`, `verification/run-MAIN6-sync-summary.log`,
+and `verification/E8WindowCircuitComparisonAudit.log`. The initial supplied
+E8 geometric/planar integration subsequently covered 1,717/1,089, recorded in
+`BUILD_ECF997F_INTEGRATION.log` and `verification/run-ECF997F-serial-summary.log`.
 
 The tracked manuscript `paper/main.tex` is byte-identical to the supplied
 `main-6.tex`: 292,865 bytes, SHA-256

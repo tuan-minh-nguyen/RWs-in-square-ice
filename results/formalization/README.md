@@ -1,8 +1,12 @@
-**Publication status:** the consolidated **1,715-source / 1,087-audit** main-6
-synchronization is complete after merging ChatGPT's E8 exterior-fibre commit
-`41b72369`. All 1,086 earlier logs were compared byte-for-byte, and the
-independent E8 audit covers 204 declarations in seven modules. See
-[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md) for current limitations.
+**Publication status:** the consolidated **1,719-source / 1,091-audit** gate is
+complete. It integrates the two supplied E8 geometric/planar audits and two
+accepted bounded conditional packages for planar probability transport and
+protective disjointness. See [SMX2S7U2N_INTEGRATION.md](SMX2S7U2N_INTEGRATION.md)
+for the exact results and [REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md)
+for current limitations. DKKLM (331), the canonical highest crossing, the
+uniform positive fibre count, the adaptive decrement, `qip` and `thm:main`
+remain open. The earlier 1,715/1,087 main-6 checkpoint is retained below as
+historical provenance.
 The earlier eight-module/259-declaration bridge integration is
 recorded in [ORDERED_PROBABILITY_INTEGRATION.md](ORDERED_PROBABILITY_INTEGRATION.md),
 including the checked fixed-angle obstruction to the proposed arm-dyadic
