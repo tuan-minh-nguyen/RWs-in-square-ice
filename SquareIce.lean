@@ -1879,3 +1879,4 @@ import SquareIce.Analysis.CellJoinedMoserDoubling
 import SquareIce.Analysis.CellJoinedMoserIteration
 import SquareIce.Analysis.CellJoinedStreamGenerator
 import SquareIce.Analysis.CellJoinedPhysicalSource
+import SquareIce.Analysis.CellLocalCurrent
