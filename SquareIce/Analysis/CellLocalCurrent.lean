@@ -949,8 +949,7 @@ private lemma cellVertexIndicator_sum (U : Rect) (y : Vertex U) :
 private lemma cellEdgeAverage_indicator_sum (U : Rect) (e : Edge U) :
     (∑ x : Vertex U, cellEdgeAverage U (cellVertexIndicator U x) e) = 1 := by
   unfold cellEdgeAverage
-  simp_rw [add_div, Finset.sum_add_distrib, ← Finset.sum_div, cellVertexIndicator_sum]
-  norm_num
+  simp_rw [add_div, Finset.sum_add_distrib, ← Finset.sum_div, cellVertexIndicator_sum] <;> norm_num
 
 private lemma cellEdgeAverage_indicator_nonneg (U : Rect) (x : Vertex U)
     (e : Edge U) :
