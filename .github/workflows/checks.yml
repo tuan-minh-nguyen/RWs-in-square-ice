@@ -26,12 +26,40 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up pinned Lean and Mathlib
+      - name: Install the pinned Lean toolchain
         uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
         with:
           auto-config: false
           use-github-cache: false
-          use-mathlib-cache: true
+          use-mathlib-cache: false
+
+      - name: Fetch the pinned Lake dependencies
+        run: |
+          df -h .
+          lake env true
+          mathlib_rev="$(python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "mathlib"))')"
+          actual_rev="$(git -C .lake/packages/mathlib rev-parse HEAD)"
+          printf 'Mathlib checkout %s\n' "$actual_rev"
+          test "$actual_rev" = "$mathlib_rev"
+
+      - name: Download and verify the Mathlib cache
+        env:
+          MATHLIB_CACHE_DIR: ${{ runner.temp }}/square-ice-mathlib-cache
+        run: |
+          for attempt in 1 2 3; do
+            if lake exe cache get; then
+              break
+            fi
+            df -h . "$RUNNER_TEMP"
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep 10
+          done
+          printf 'import Mathlib\n' > "$RUNNER_TEMP/SquareIceMathlibProbe.lean"
+          lake env lean "$RUNNER_TEMP/SquareIceMathlibProbe.lean"
+          lake exe cache clean!
+          df -h . "$RUNNER_TEMP"
 
       - name: Cache local Lean compilation
         uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
