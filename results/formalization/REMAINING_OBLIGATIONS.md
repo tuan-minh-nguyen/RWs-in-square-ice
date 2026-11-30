@@ -9,18 +9,93 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-The latest completed global gate checked **1,615 local sources** and **1,024
+### Current checkpoint: main-6 and the E8 window/exterior results
+
+The current source build covers **1,715 local modules**, with **1,087 unique
+registered audits and all 1,715 local sources scanned**. Only `propext`,
+`Classical.choice` and `Quot.sound` occur in audited declarations. The full
+main-6 audit registry used **1,014 safe audits in 32 bundles**, **73
+independent audits**, **0 bundle replays**, and **110 Lean invocations**
+including five guarded reference replays. **1,086 reference-covered logs were
+byte-identical**; `E8WindowCircuitComparisonAudit.lean` was the one new audit
+without a prior reference and was independently elaborated. The preceding
+registry took 3:16.54, used no swap, and completed with exit status 0. Its
+resource record is retained outside Git in `.scratch/main6-sync-audit-1087/`.
+After fast-forwarding through ChatGPT's E8 exterior-fibre commit `41b72369`,
+three changed E8 modules were freshly elaborated. The full registry again
+passed all 1,087 audits and the complete source scan in 3:18.65, and direct
+byte comparison again matched all 1,086 prior logs. The enlarged independent
+E8 audit checks 21 named exports and scans 204 declarations across seven
+modules. Evidence:
+
+- `BUILD_MAIN6_SYNC.log`;
+- `verification/run-MAIN6-sync-summary.log`;
+- `verification/E8WindowCircuitComparisonAudit.log`.
+
+The tracked manuscript `paper/main.tex` is byte-identical to the supplied
+`main-6.tex`: 292,865 bytes, SHA-256
+`84b7ab36fa9f5f3a57cd8224d9e6e914bf9c80ec72ac6440dfc20361012dda63`.
+`paper/main.pdf` is 735,357 bytes, **75 pages**, SHA-256
+`e1d64963bae12b641472e4c8f27515cf70fc4d05b1260642b26afcff2d25b6e9`.
+The source/PDF review and exact hash manifest are
+[PAPER_SOURCE_MAIN6.md](PAPER_SOURCE_MAIN6.md) and
+[PAPER_SOURCE_MAIN6.sha256](PAPER_SOURCE_MAIN6.sha256). A fresh compilation was
+checked separately because PDF trailer dates make different runs non-identical.
+The commit-visible checks are defined in
+[`.github/workflows/checks.yml`](../../.github/workflows/checks.yml); a local
+pass is not evidence that a GitHub-hosted run has passed.
+
+**Mathematical scope remains open.** This checkpoint establishes none of the
+intended realization, changing-cell statistics, actual qcur, physical response,
+common predictable covariation, tightness, QIP, `MainMomentStatement` or
+`thm:main`, and it discharges none of the retained external/cited assumptions.
+
+### Earlier checkpoint (chronological provenance)
+
+The earlier completed global gate checked **1,615 local sources** and **1,024
 registered audits**, reporting **26,271 nonempty permitted-axiom groups** and
 **373 axiom-free reports**. The 135 new declarations have full-@/axiom
 coverage. Only `propext`, `Classical.choice` and `Quot.sound` occur. Logs are
 `BUILD_1615_dependency_aware.log` and `verification/run-1615.log`; build plus
 serial registry took 2,488 seconds with unchanged frozen inputs and the
 verified cache, not from empty. Scope is documented in
-[SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md). This does not establish
-intended realization, changing-cell statistics, actual qcur, physical response
-or QIP, and it does not discharge retained assumptions.
+[SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md). These historical counts
+are not the current checkpoint and must not be substituted for it.
+
 
 Latest proof/scope records:
+
+- [PAPER_SOURCE_MAIN6.md](PAPER_SOURCE_MAIN6.md): Sections 4 and 6 now contain
+  the exact massive-resolvent bridge, Lax--Milgram construction, symmetric
+  variational response, $L^4$ skew and uniform $L^p$ multiplier estimates,
+  detailed `celshort`/`celwide`/`celall`/`celmass2`, transverse-energy
+  comparison, matrix-valued inverse/Schur defects, symmetric-coefficient
+  analyticity and local occupation estimates. These sharpen the required Lean
+  targets; they are not kernel proofs or additional Lean assumptions.
+- `E8WindowCircuitComparison.lean`, `E8WindowAssociation.lean` and
+  `E8WindowMarkov.lean`: actual normalized both-zero law transfer,
+  prescribed-positive-open-contour exchange, and the homogeneous Markov
+  identity on the full exterior fibre. Connectivity, support, geometry and
+  positive conditioning-mass hypotheses remain explicit. They do not prove
+  actual geometric (330), nondegenerate (331), an adaptive decrement, QIP or
+  `thm:main`.
+- `GeometricPartialCircuitEvents.lean` and
+  `NondegenerateSurroundingCircuitBridge.lean`: genuine open circuits and the
+  Jordan/noncontractibility requirement. Agreement-only circuits are not the
+  DKKLM event; the nondegenerate example does not supply a positive bound.
+- `ExposedStartFibreObstruction.lean` and
+  `ExposedDomainStabilityObstruction.lean`: a genuinely nonempty odd-support
+  resampling region without a canonical all-positive-start blocker (hence
+  $\delta\le0$), and a stable one-path-cell correction with positive local
+  protective mass. Neither is a general adaptive exploration or decrement and
+  neither contradicts DKKLM.
+- `FiniteGeometricHighestPathCounterexample.lean` and
+  `ProjectedBothZeroFourPointObstruction.lean`: respectively rule out oriented
+  lexicographic code-minimality as the desired highest-path construction and
+  the generic projected both-zero four-point route, even on a positive-edge
+  cylinder. The latter is not a counterexample to DKKLM's particular (330).
+  Do not revive either disproved shortcut under a new name.
+
 
 - `SMX0LFCC5_INTEGRATION.md`: fair augmented fixed-cutoff residual statistics
   with full current and N2/N4 premises retained; raw corrected-skeleton Freedman;
@@ -118,7 +193,7 @@ Latest proof/scope records:
   log weighted summability, and exact reversible zero-mode/projections with
   an explicit failure of the unprojected derivative-window shortcut. All
   physical-response, projected-current and changing-scale premises remain.
-- `SMWZRQHOG_FIRST_INTEGRATION.md`: unconditional diagonal Green lower window;: unconditional diagonal Green lower window;
+- `SMWZRQHOG_FIRST_INTEGRATION.md`: unconditional diagonal Green lower window;
   conditional reversible/physical response reductions retaining covariance and
   dual-skew gaps; exact observed bracket-BV/mixed-lag identities; exact
   width-two probabilities and growth; volume-changing conditioning separation;
@@ -505,6 +580,22 @@ Open work:
    changing-cell family, not merely the algebraic tail conversion;
 6. connect the geometric sign law, finite bands and all three relevant faces to
    the actual changing-field source and covariance data.
+
+The DKKLM boundary/circuit interface has these additional explicit obligations:
+
+1. identify `PolarBoundary = Q ∩ B`, on concrete scar-free and scarred domains,
+   rather than accepting a support-only substitute;
+2. prove actual both-zero geometric association (330) without the disproved
+   generic four-point condition, and then the nondegenerate homogeneous
+   positive open-circuit lower bound (331), uniformly at the required scales;
+3. replace lexicographic selection by the planar upper-envelope construction,
+   with below-path exterior stability and the prescribed open-contour support,
+   connectivity and interior-square checks required by the E8 comparisons;
+4. construct stable adaptive explored families whose resampling region handles
+   every negative start below the last revealed positive crossing; frozen full
+   start-index histories and empty-fibre shortcuts are not stable observations;
+5. obtain the non-frozen, volume-uniform protective fibre numerator/counting
+   bound and adaptive ordered-pair decrement on actual exterior fibres.
 
 **Completion test:** one model-level realization of E1 and a single simultaneous
 AE package of the necessary signs, boundaries, radius/count tails, sector
@@ -915,11 +1006,11 @@ or merely move the desired conclusion into a new hypothesis.
 Read the current integration records listed above, then the declarations
 named in this file and their actual clients in `SquareIce/` and
 `SquareIce/Probability/`. The newest supplied manuscript is `paper/main.tex`,
-byte-identical to the supplied `main-5.tex`; consult it before
-claiming a native theorem covers the paper. Sections 3 and 5 contain substantive
-changes, audited in [PAPER_SOURCE_MAIN5.md](PAPER_SOURCE_MAIN5.md). The older
-`main-4.tex` and `main.tex` are retained for comparison. In particular, do not
-rely on the old file's absent `qresp` label.
+byte-identical to the supplied `main-6.tex`; consult it before
+claiming a native theorem covers the paper. Sections 4 and 6 contain substantive
+changes, audited in [PAPER_SOURCE_MAIN6.md](PAPER_SOURCE_MAIN6.md). The older
+`main-5.tex`, `main-4.tex` and `main.tex` are retained for comparison. In
+particular, do not rely on the old file's absent `qresp` label.
 For the next bounded task assigned to another agent, see also
 [HANDOFF_ONE_HOUR.md](HANDOFF_ONE_HOUR.md). Use
 `PUBLIC_REUSE_PLAYBOOK.md` only for previously reviewed source mechanisms; a

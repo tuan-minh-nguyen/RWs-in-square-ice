@@ -1,5 +1,9 @@
-**Publication status:** the consolidated **1,660-source / 1,046-audit** registry
-is complete. The latest eight-module/259-declaration bridge integration is
+**Publication status:** the consolidated **1,715-source / 1,087-audit** main-6
+synchronization is complete after merging ChatGPT's E8 exterior-fibre commit
+`41b72369`. All 1,086 earlier logs were compared byte-for-byte, and the
+independent E8 audit covers 204 declarations in seven modules. See
+[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md) for current limitations.
+The earlier eight-module/259-declaration bridge integration is
 recorded in [ORDERED_PROBABILITY_INTEGRATION.md](ORDERED_PROBABILITY_INTEGRATION.md),
 including the checked fixed-angle obstruction to the proposed arm-dyadic
 reduction. It includes the exact fixed-time backward residual/bracket comparison
@@ -21,9 +25,9 @@ The immediate four pivotal gates and their completion contracts are in
 [HANDOFF_PIVOTAL_GATES.md](HANDOFF_PIVOTAL_GATES.md).
 The broader next obligations are in [HANDOFF_NEXT_PIVOTAL.md](HANDOFF_NEXT_PIVOTAL.md).
 Latest supplied source: `paper/main.tex`, byte-identical to attachment
-`main-5.tex`, with compiled `paper/main.pdf`. Older `main-4.tex` and `main.tex`
-versions are retained for comparison. Sections 3 and 5 have substantive
-changes; see [PAPER_SOURCE_MAIN5.md](PAPER_SOURCE_MAIN5.md) for the
+`main-6.tex`, with compiled `paper/main.pdf`. Older `main-5.tex`, `main-4.tex`
+and `main.tex` versions are retained for comparison. Sections 4 and 6 have
+substantive changes; see [PAPER_SOURCE_MAIN6.md](PAPER_SOURCE_MAIN6.md) for the
 source-fidelity delta. Every later LaTeX update must synchronize both tracked
 files to GitHub, as specified in `paper/README.md`.
 Targets: the exact `thm:main` moment statement (both Laplace and time bounds)
@@ -184,13 +188,14 @@ axioms, `sorry`, or `admit` occur in the integrated sources at integration time.
 
 ## Current verified scope
 
-The latest **completed global pipeline** checked **1,660 Lean source files** and
-all **1,046 registered audits**, with **27,267 permitted nonempty axiom groups** and
-**385 axiom-free reports**. Only `propext`, `Classical.choice`, and `Quot.sound`
-occur in the audited declarations. See `BUILD_1660_dependency_aware.log` and
-`verification/run-1660.log`; build took about 31 seconds and the registry took
-2,349 seconds with the verified cache, not an empty rebuild. Frozen inputs were
-unchanged. Machine counts are in `verification/final-1660-gate.json`; the Gate A
+The latest **completed global pipeline** checked **1,715 local Lean sources** and
+all **1,087 unique registered audits**, after merging the E8 exterior-fibre
+commit. All 1,715 local sources were scanned, with only `propext`,
+`Classical.choice`, and `Quot.sound` in audited declarations. See
+`BUILD_MAIN6_SYNC.log`, `verification/run-MAIN6-sync-summary.log` and
+`verification/E8WindowCircuitComparisonAudit.log`. The 1,086 earlier logs are
+byte-identical to the captured baseline. The earlier 1,660/1,046 records and
+frozen hashes remain historical provenance, not current totals; the Gate A
 production scan is `verification/source-1650-scan.txt`. Gate A's 24 production
 files alone check 520 declarations (518 permitted groups and two axiom-free).
 Its exact boundaries are in [GATE_A_BACKWARD_COMPARISON.md](GATE_A_BACKWARD_COMPARISON.md):
@@ -441,8 +446,8 @@ annealed increment stationarity are also proved. These laws may use the actual
 weak-cluster stationary measures, but the DKKLM full-limit identification is
 not established. `BUILD_160.log`, `BUILD_176.log`, `BUILD_190.log`,
 `BUILD_200.log`, `BUILD_244.log`, `BUILD_254.log`, `BUILD_265.log` and
-`BUILD_459.log` are historical checkpoints. The current completed global
-checks are `BUILD_1194_dependency_aware.log` and `verification/run-1194.log`.
+`BUILD_459.log` are historical checkpoints. Another completed historical
+checkpoint is `BUILD_1194_dependency_aware.log` with `verification/run-1194.log`; current counts are recorded above.
 [WAVE41.md](WAVE41.md) follows the accepted weak endpoint and four later
 analytic/geometric extensions from `smwrkz6ad`: all
 finite exponents `1<p<∞` for raw first-family convolution, adjoint weak-(1,1),

@@ -1,26 +1,30 @@
-# Next proof work after the completed 1,650/1,037 checkpoint
+# Next proof work after the synchronized 1,715/1,087 checkpoint
 
 ## Current manuscript
 
-Use the tracked `paper/main.tex`, byte-identical to attachment `main-5.tex`,
-SHA-256 `d463d5e3069da3b3218beb8cafdcd28d926fff2da280b761100ccfc85117b7b1`.
+Use the tracked `paper/main.tex`, byte-identical to attachment `main-6.tex`,
+SHA-256 `84b7ab36fa9f5f3a57cd8224d9e6e914bf9c80ec72ac6440dfc20361012dda63`.
 Its compiled counterpart is `paper/main.pdf`; every later paper version must
 synchronize both files as explained in `paper/README.md`.
-Sections 3 and 5 changed materially relative to `main-4.tex`; read
-[PAPER_SOURCE_MAIN5.md](PAPER_SOURCE_MAIN5.md) before using the earlier
-augmented-sign/local-mixing or finite-cell formulas. Older versions remain for
+Sections 4 and 6 changed materially relative to `main-5.tex`; read
+[PAPER_SOURCE_MAIN6.md](PAPER_SOURCE_MAIN6.md) before using the earlier
+massive-response and finite-cell formulas. Older versions remain for
 provenance. This updates the source audit, not any theorem's proof status.
 
 ## Authoritative verified scope
 
-The dependency-aware incremental build and serial registry passed **1,650 local
-modules and 1,037 audits**, with **26,980 permitted nonempty axiom groups and
-376 axiom-free declarations**, in **2,877 seconds** (cache-assisted, not from
-empty). The complete frozen-input digest is
-`b6e25182e013920c4cbd8992940b0d1fa5e3500a641f997ba522786f9c8714e0`.
-See `BUILD_1650_dependency_aware.log`, `verification/run-1650.log`,
-`verification/final-1650-gate.json` and [GATE_A_BACKWARD_COMPARISON.md](GATE_A_BACKWARD_COMPARISON.md).
-The base formal dependencies retain Lean 4.33.1 and the established Mathlib pin.
+The current main-6 synchronization, after fast-forwarding through ChatGPT's
+E8 exterior-fibre commit `41b72369`, covers **1,715 local modules and 1,087
+unique audits**. All 1,715 local sources were scanned, with only `propext`,
+`Classical.choice` and `Quot.sound` in audited declarations. All 1,086 earlier
+logs are byte-identical after the merge; the new E8 audit checks 204
+declarations in seven modules. See `BUILD_MAIN6_SYNC.log`,
+`verification/run-MAIN6-sync-summary.log`, and
+`verification/E8WindowCircuitComparisonAudit.log`. The earlier Gate A
+1,650/1,037 checkpoint and frozen digest remain valid historical provenance in
+[GATE_A_BACKWARD_COMPARISON.md](GATE_A_BACKWARD_COMPARISON.md), not the current
+module/audit totals. The base formal dependencies retain Lean 4.33.1 and the
+established Mathlib pin.
 
 ## Completed Gate A: literal fixed-time backward comparison
 

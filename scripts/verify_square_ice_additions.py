@@ -1150,6 +1150,7 @@ AUDITS = [
     "ExposedDomainStabilityObstructionAudit.lean",
     "ProjectedBothZeroFourPointObstructionAudit.lean",
     "HighestPathAudit.lean",
+    "E8WindowCircuitComparisonAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

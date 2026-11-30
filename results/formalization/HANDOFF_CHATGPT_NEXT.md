@@ -1,9 +1,9 @@
 # Next handoff for ChatGPT: the remaining pivotal gates
 
 The latest manuscript is `paper/main.tex`, byte-identical to the supplied
-`main-5.tex`, with `paper/main.pdf`. Every later update must synchronize both
-tracked files as required by `paper/README.md`. Sections 3 and 5 changed
-substantively; see [PAPER_SOURCE_MAIN5.md](PAPER_SOURCE_MAIN5.md) for their
+`main-6.tex`, with `paper/main.pdf`. Every later update must synchronize both
+tracked files as required by `paper/README.md`. Sections 4 and 6 changed
+substantively; see [PAPER_SOURCE_MAIN6.md](PAPER_SOURCE_MAIN6.md) for their
 exact delta and the native obligations to recheck. No older statement is
 silently treated as current, and no theorem is promoted by the update.
 

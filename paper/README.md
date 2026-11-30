@@ -2,12 +2,12 @@
 
 `main.tex` is the canonical tracked LaTeX source. `main.pdf` is generated
 from that exact file. This revision is byte-identical to the supplied
-`attachments/autoformalise-the-lean-code-rnuv/main-5.tex`.
+`attachments/autoformalise-the-lean-code-rnuv/main-6.tex`.
 
-- `main.tex`: 251,715 bytes, SHA-256
-  `d463d5e3069da3b3218beb8cafdcd28d926fff2da280b761100ccfc85117b7b1`.
-- `main.pdf`: 667,591 bytes and 62 pages, SHA-256
-  `f6f56926d43b9ec0dbf605b8197b91124ecdae5724cc26e4663cf78ded3808df`.
+- `main.tex`: 292,865 bytes, SHA-256
+  `84b7ab36fa9f5f3a57cd8224d9e6e914bf9c80ec72ac6440dfc20361012dda63`.
+- `main.pdf`: 735,357 bytes and 75 pages, SHA-256
+  `e1d64963bae12b641472e4c8f27515cf70fc4d05b1260642b26afcff2d25b6e9`.
 
 ## Required for every new paper version
 
@@ -25,7 +25,10 @@ note. Use the following procedure:
    `paper/main.pdf`. Do not freeze compilation products in `paper/`.
 4. Verify the source hash, PDF metadata/page count, LaTeX diagnostics and
    source-fidelity implications for the formalisation.
-5. Commit and push the new source and PDF together with the revised source
+5. Run `.github/workflows/checks.yml` locally on the equivalent Lean and
+   LaTeX commands before committing. Every push and pull request will also
+   display the same checks in the repository's Actions tab.
+6. Commit and push the new source and PDF together with the revised source
    notes, then fetch and read back the pushed `main` tip.
 
 Historical attachment names may remain in provenance notes. Current paper
@@ -34,5 +37,6 @@ never promotes `qip`, `thm:main`, `MainMomentStatement` or an external cited
 input to a formal Lean proof.
 
 The source-update ledger for this revision, including the substantive changes
-in Sections 3 and 5, is
-[`PAPER_SOURCE_MAIN5.md`](../results/formalization/PAPER_SOURCE_MAIN5.md).
+in Sections 4 and 6, is
+[`PAPER_SOURCE_MAIN6.md`](../results/formalization/PAPER_SOURCE_MAIN6.md).
+Earlier `main-5` documents remain provenance, not the latest specification.

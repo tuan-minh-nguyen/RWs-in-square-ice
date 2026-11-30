@@ -47,7 +47,7 @@ terminal-product uniform integrability or a separate moment argument. The
 walk and moment source is [`paper/main.tex`](paper/main.tex), with its compiled
 [`paper/main.pdf`](paper/main.pdf). Older attachments are retained for
 comparison. Substantive changes in Sections 3 and 5 are tracked in
-[`PAPER_SOURCE_MAIN5.md`](results/formalization/PAPER_SOURCE_MAIN5.md).
+[`PAPER_SOURCE_MAIN6.md`](results/formalization/PAPER_SOURCE_MAIN6.md).
 Every new paper version must update both GitHub files and regenerate the PDF
 from the exact tracked source; see [`paper/README.md`](paper/README.md).
 The moment interface is [`MainMomentStatement.lean`](SquareIce/MainMomentStatement.lean).
@@ -215,6 +215,16 @@ and exit status; an empty or truncated log is not a successful gate.
 
 For reused public Lean code, retain the immutable revision, source paths,
 licence and toolchain evidence, then re-elaborate under the pinned environment.
+
+## Continuous integration and manuscript
+
+[![Lean and manuscript checks](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/actions/workflows/checks.yml/badge.svg)](https://github.com/tuan-minh-nguyen/RWs-in-square-ice/actions/workflows/checks.yml)
+
+Every push and pull request runs the pinned Lean build and registered audits,
+plus an exact-source manuscript compilation and SHA-256 verification. The
+workflow definition is [`.github/workflows/checks.yml`](.github/workflows/checks.yml).
+The current manuscript is [main-6](paper/main.tex), with the compiled
+[PDF](paper/main.pdf) and its [proof/source review](results/formalization/PAPER_SOURCE_MAIN6.md).
 
 ## Licences
 

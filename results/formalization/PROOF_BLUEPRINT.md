@@ -9,7 +9,7 @@ conventions and null-set/measure-theoretic distinctions that are easiest to lose
 when writing Lean.
 
 The latest source is `paper/main.tex` (byte-identical to the supplied
-`main-5.tex`; see the handoff note below about the older files). The main
+`main-6.tex`; see the handoff note below about the older files). The main
 references inside it are `qip`, its Steps 1--8, and `celiso`, `celdec`,
 `celshort`, `celwide`, `celall`, `celmass2`, `qlocal`, `qoccup`, `qnorm`,
 `qheight`, `qrate`, `qhcomp`, `qscale`, and `qcov`, together
@@ -19,8 +19,11 @@ statement. The named statements `qip`, full O1, `MainMomentStatement` and
 `thm:main` are all still open; this document is a work order, not a completion
 claim.
 
-The current completed root passed **1,486 modules and 935 registered audits**,
-with only `propext`, `Classical.choice` and `Quot.sound` in audited declarations.
+The current main-6/ChatGPT-main synchronization checked **1,715 local modules
+and 1,087 registered audits**, with only `propext`, `Classical.choice` and
+`Quot.sound` in audited declarations. All 1,086 earlier logs were byte-identical
+and the independent E8 audit covered 204 declarations; see
+[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md) for its exact scope.
 These checks certify local proof fragments, not the paper. Finite orbit clients, weak-
 cluster limits, conditional operators and direct moment comparisons do not
 construct the intended full-plane Gibbs law or discharge the QIP. The four
@@ -39,14 +42,16 @@ convergence open; see [SMWZRQHOG_FIRST_INTEGRATION.md](SMWZRQHOG_FIRST_INTEGRATI
 and [SMWZRQHOG_INTEGRATION.md](SMWZRQHOG_INTEGRATION.md).
 
 **Updated manuscript.** The latest supplied source is
-`attachments/autoformalise-the-lean-code-rnuv/main-5.tex`, not the older
-`main-4.tex` or `main.tex`. Sections 3 and 5 changed materially: the
-augmented-phase and local-mixing arguments were expanded, and the finite-cell
-duality and fixed-cutoff contraction arguments were rewritten. The exact source
-delta and its consequences for the native gap ledger are recorded in
-[PAPER_SOURCE_MAIN5.md](PAPER_SOURCE_MAIN5.md). No Lean declaration is promoted
-by this source update. The physical bridge still reduces to next-step physical
-small-mass and changing-scale inputs, already exposed here.
+`attachments/autoformalise-the-lean-code-rnuv/main-6.tex`, not the older
+`main-5.tex`, `main-4.tex` or `main.tex`. Sections 4 and 6 changed materially:
+the massive-response operator, transverse-energy comparison, long-cutoff cells,
+symmetric-coefficient analyticity and occupation estimates are much more
+explicit. The exact source delta and its consequences for the native gap ledger
+are recorded in [PAPER_SOURCE_MAIN6.md](PAPER_SOURCE_MAIN6.md). No Lean
+declaration is promoted by this source update. GitHub checks have a dedicated
+workflow at `.github/workflows/checks.yml`. The physical bridge still reduces
+to next-step physical small-mass and changing-scale inputs, already exposed
+here.
 The one-hour, narrow next-agent work order is [HANDOFF_ONE_HOUR.md](HANDOFF_ONE_HOUR.md).
 It is not an assertion that a pivotal gate can be completed in that hour.
 

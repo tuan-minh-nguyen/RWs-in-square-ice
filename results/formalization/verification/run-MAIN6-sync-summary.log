@@ -1,0 +1,17 @@
+# Main-6 and ChatGPT-main synchronization checks
+
+- Verified base: 41b7236945df62756e616e790bc7f0edd1961384 (ChatGPT's E8 exterior-fibre update).
+- Latest build: 1715 local modules, with three changed E8 modules freshly elaborated.
+- Latest full registry: verified 1087 audits and scanned all 1715 local sources; exit 0.
+- Only propext, Classical.choice and Quot.sound occur in audited declarations.
+- Batched 1014 safe audits into 32 bundles; 73 independent; no bundle replays.
+- 110 Lean invocations including five guarded reference replays.
+- Direct byte comparison after the run: all 1086 pre-existing logs matched .scratch/main6-sync-audit/logs.
+  E8WindowCircuitComparisonAudit.lean is the only new audit without that captured baseline.
+- Latest full registry: wall 3:18.65; user 304.17 s; system 109.46 s; max RSS 7959472 KiB; no swap.
+- The independent E8 audit checks 21 named exports and scans 204 declarations in seven modules,
+  including isE8WindowExteriorEvent_zeroWindingEvent, e8PMF_openBoundary_exterior_markov,
+  e8PMF_openBoundary_exterior_conditional_inter and preimage_e8WindowExteriorFibre.
+- The main-6 paper compiles to 75 pages with no undefined or duplicate references.
+  Recompilation changes the PDF trailer date, so CI verifies committed hashes before compiling into .scratch.
+- GitHub-hosted Actions status is separate from these local checks and is not asserted here.

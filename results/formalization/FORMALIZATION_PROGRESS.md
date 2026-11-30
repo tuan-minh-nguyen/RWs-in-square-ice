@@ -15,14 +15,26 @@ a theorem retains `A → MissingInput → B` as one of its assumptions.
 
 ## Verified checkpoint
 
-The canonical **1,615-source / 1024-audit** run completed. It reported
+After merging ChatGPT's `41b72369` E8 exterior-fibre update, the main-6
+synchronization checked **1,715 local modules and 1,087 unique registered
+audits**, scanning all 1,715 local sources. Only `propext`, `Classical.choice`
+and `Quot.sound` occur in audited declarations. Three changed E8 modules were
+freshly elaborated. Direct byte comparison matched all **1,086 earlier audit
+logs**; the new E8 audit independently checks 204 declarations across seven
+modules. Records are `BUILD_MAIN6_SYNC.log`,
+`verification/run-MAIN6-sync-summary.log` and
+`verification/E8WindowCircuitComparisonAudit.log`. The exact current ledger,
+including the E8 boundary limitations, is
+[REMAINING_OBLIGATIONS.md](REMAINING_OBLIGATIONS.md).
+
+The earlier **1,615-source / 1024-audit** run reported
 **26,271 nonempty permitted-axiom groups** and **373 axiom-free reports**,
-using only `propext`, `Classical.choice` and `Quot.sound`, with no Lean warnings
-or errors. Frozen input digest: `4c20a0fa2a64cecd0c45eca655b59c81a8c51154d9fdd1d6fa6b14f8788fa4c7`. Build and registry took 2,488
-seconds, cache-assisted and not from empty. Records are
-`BUILD_1615_dependency_aware.log`, `verification/run-1615.log`,
-`verification/final-1615-gate.json`, and `verification/source-1615-scan.txt`.
-The 135 new declarations are scoped in
+using only `propext`, `Classical.choice` and `Quot.sound`. Frozen input digest:
+`4c20a0fa2a64cecd0c45eca655b59c81a8c51154d9fdd1d6fa6b14f8788fa4c7`.
+Build and registry took 2,488 seconds, cache-assisted and not from empty. Its
+historical records are `BUILD_1615_dependency_aware.log`,
+`verification/run-1615.log`, `verification/final-1615-gate.json`, and
+`verification/source-1615-scan.txt`. Its 135 then-new declarations are scoped in
 [SMX0URJY2_INTEGRATION.md](SMX0URJY2_INTEGRATION.md). No statistical input was
 discharged merely by this checkpoint, and the subjective weights below were
 not increased automatically.
@@ -111,10 +123,10 @@ each supplied balanced-plane limit, but does not supply that height law.
 - `SmallMassMassiveResponseLogBounds` remains an explicit hypothesis in the
   final reduction interfaces, not a discharged small-mass theorem.
 
-The latest supplied `main-5.tex` specifications of `thm:main` and QIP are being
-tracked, not silently replaced by older source versions. Sections 3 and 5 have
+The latest supplied `main-6.tex` specifications of `thm:main` and QIP are being
+tracked, not silently replaced by older source versions. Sections 4 and 6 have
 substantive changes requiring source-fidelity review; their explicit delta is
-recorded in [PAPER_SOURCE_MAIN5.md](PAPER_SOURCE_MAIN5.md). Module completion
+recorded in [PAPER_SOURCE_MAIN6.md](PAPER_SOURCE_MAIN6.md). Module completion
 alone does not track those additions.
 
 A solved specialist board is therefore not a paper percentage by itself.
