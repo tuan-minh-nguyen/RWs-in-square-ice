@@ -759,8 +759,10 @@ replacement for the transfer.
 Submitted for elaboration: `CellInhomogeneousSobolev.lean` extends the
 weighted chain variation and fourth-moment estimate to arbitrary boundary
 values on the square. The audit is registered; no verified completion is
-claimed. The joined-graph lifting, physical generator/source identification,
-exponent doubling and changing-field estimates remain obligations.
+claimed. `CellJoinedInhomogeneousSobolev.lean` subsequently submits the exact
+two-copy fourth-moment and energy identities, the joined Sobolev bound, and
+its shifted-power specialization. Physical generator/source identification,
+the uniform iteration and changing-field estimates remain obligations.
 
 **Status:** strong finite-cell algebra; incomplete physical source and Moser/
 statistical iteration. Square-cell hU4 is already checked, but this is one
