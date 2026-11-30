@@ -1,11 +1,11 @@
-import SquareIce.Analysis.O2ProjectionFatou
+import SquareIce.Analysis.O2CellProjectionLp
 import Lean
 
 /-!
 O2-only build-time audit, adapted from tests/square_ice/RadialCellCrossingAudit.lean.
 The recursive repository builder compiles this file without changing the
 root imports or the shared verification registry. Every declaration of the
-four O2 modules is checked for dependence on nonstandard logical axioms.
+O2 mathematical modules is checked for dependence on nonstandard logical axioms.
 -/
 
 set_option warningAsError true
@@ -39,3 +39,6 @@ audit_o2_module_axioms SquareIce.Analysis.O2PhysicalFaceLp
 audit_o2_module_axioms SquareIce.Analysis.O2CorrectorExponentCompatibility
 audit_o2_module_axioms SquareIce.Analysis.O2ManuscriptMultiplier
 audit_o2_module_axioms SquareIce.Analysis.O2ProjectionFatou
+audit_o2_module_axioms SquareIce.Analysis.O2StrongProjection
+audit_o2_module_axioms SquareIce.Analysis.O2ForwardProjection
+audit_o2_module_axioms SquareIce.Analysis.O2CellProjectionLp
