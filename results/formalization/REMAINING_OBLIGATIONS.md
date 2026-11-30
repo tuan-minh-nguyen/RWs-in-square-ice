@@ -782,8 +782,14 @@ conductance bound from masked height increments still requires a proof.
 centred residual and common bond source, including every shifted power.
 The same module submits the uniform pointwise source estimate using a
 single-edge test and the exact sums of the two plaquette averages. These
-additions are not yet verified. The masked-rate bound, both-sign maximum
-estimate and changing-field statistics remain open. O3 is not closed.
+additions are not yet verified. `CellJoinedPhysicalSource.lean` also submits
+the negative-field source identity and the two-sided squared maximum estimate
+with the original joined mass and common centred potential, conditional on the
+geometric bound of the skew rates by the conductances. Its existing audit now
+includes these declarations. Neither elaboration nor the audit has been
+confirmed. The actual masked-rate bound, the final passage to the manuscript's
+`qmax` (including both original potentials and the zero-shift limit), and
+changing-field statistics remain open. O3 is not closed.
 
 **Status:** strong finite-cell algebra; incomplete physical source and Moser/
 statistical iteration. Square-cell hU4 is already checked, but this is one
