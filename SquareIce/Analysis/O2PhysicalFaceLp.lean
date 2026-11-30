@@ -66,7 +66,8 @@ theorem eLpNorm_faceLength_le (D : StationaryModel) (p : ℝ≥0∞) [Fact (1 �
       apply eLpNorm_mono_ae
       exact ae_of_all _ fun ω => by
         simp only [Finset.sum_apply, Real.norm_eq_abs]
-        rw [abs_of_nonneg (Real.sqrt_nonneg _),
+        have hl : 0 ≤ faceLength D p v ω := Real.sqrt_nonneg _
+        rw [abs_of_nonneg hl,
           abs_of_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _)]
         exact faceLength_le_sum D p v ω
     _ ≤ ∑ k : Fin 4, eLpNorm (fun ω => ‖v k ω‖) p (law D) := by
@@ -84,6 +85,30 @@ lemma eLpNorm_faceLength_lt_top (D : StationaryModel) (p : ℝ≥0∞) [Fact (1 
   have hs : (∑ k : Fin 4, eLpNorm (v k) p (law D)) ≠ ∞ := by
     simp [Fin.sum_univ_four, hfinite]
   exact (eLpNorm_faceLength_le D p v).trans_lt (lt_top_iff_ne_top.mpr hs)
+
+/-- The Euclidean length is measurable and belongs to the stated Lp space.
+In particular the subsequent use of toReal never hides an infinite norm. -/
+theorem memLp_faceLength (D : StationaryModel) (p : ℝ≥0∞) [Fact (1 ≤ p)]
+    (v : PiLp p (fun _ : Fin 4 => Lp ℂ p (law D))) :
+    MemLp (faceLength D p v) p (law D) := by
+  let P : PhaseAugmented.Ω → PiLp 2 (fun _ : Fin 4 => ℂ) :=
+    fun x => (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin 4 => ℂ)).symm
+      (fun k => v k x)
+  have hP : AEStronglyMeasurable P (law D) := by
+    unfold P
+    apply (PiLp.continuousLinearEquiv 2 ℂ
+      (fun _ : Fin 4 => ℂ)).symm.continuous.comp_aestronglyMeasurable
+    exact (aemeasurable_pi_lambda _
+      fun k => (Lp.aestronglyMeasurable (v k)).aemeasurable).aestronglyMeasurable
+  have hlen : faceLength D p v = fun x => ‖P x‖ := by
+    funext x
+    unfold faceLength
+    have hsq : (∑ k : Fin 4, ‖v k x‖ ^ 2) = ‖P x‖ ^ 2 := by
+      rw [PiLp.norm_sq_eq_of_L2] <;> rfl
+    rw [hsq, Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg _)]
+  refine ⟨?_, eLpNorm_faceLength_lt_top D p v⟩
+  rw [hlen]
+  exact hP.norm
 
 /-- A uniform dimension-four comparison. No relation between p and 2 is
 needed beyond p ≥ 1. The constant is deliberately not optimized. -/
