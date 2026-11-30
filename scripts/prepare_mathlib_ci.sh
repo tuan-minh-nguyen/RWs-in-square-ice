@@ -18,6 +18,12 @@ report() {
 }
 trap report EXIT
 report
+# A restored dependency cache still has to pass the actual import probe.
+# Never treat a cache hit as verification of the current source imports.
+if lake env lean "$probe"; then
+  echo "All required imports elaborate with the existing compiled dependencies."
+  exit 0
+fi
 # A cache download can fail partially, or report success with missing files.
 # The real criterion is whether the required imports elaborate.
 for attempt in 1 2 3; do

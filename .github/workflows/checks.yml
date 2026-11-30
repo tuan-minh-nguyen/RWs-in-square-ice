@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 defaults:
   run:
@@ -37,10 +37,8 @@ jobs:
         run: |
           df -h .
           lake env true
-          mathlib_rev="$(python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "mathlib"))')"
-          actual_rev="$(git -C .lake/packages/mathlib rev-parse HEAD)"
-          printf 'Mathlib checkout %s\n' "$actual_rev"
-          test "$actual_rev" = "$mathlib_rev"
+          git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json
+          python3 scripts/check_pinned_dependencies.py
 
       - name: Prepare runner disk and record resource limits
         run: |
@@ -60,12 +58,28 @@ jobs:
             df -h . "$RUNNER_TEMP"
           } 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/resources.log"
 
+      - name: Restore compiled pinned dependencies
+        id: dependency-cache
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: |
+            .lake/packages/*/.lake/build
+          key: square-ice-deps-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}
+      
       - name: Download and verify the required Mathlib artifacts
         env:
           MATHLIB_CACHE_DIR: ${{ runner.temp }}/square-ice-mathlib-cache
         timeout-minutes: 150
         run: |
           bash scripts/prepare_mathlib_ci.sh 2>&1 | tee "$RUNNER_TEMP/square-ice-ci/mathlib.log"
+
+      - name: Save verified pinned dependencies
+        if: steps.dependency-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+        with:
+          path: |
+            .lake/packages/*/.lake/build
+          key: ${{ steps.dependency-cache.outputs.cache-primary-key }}
 
       - name: Cache local Lean compilation
         uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
