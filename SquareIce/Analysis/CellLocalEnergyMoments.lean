@@ -193,6 +193,132 @@ theorem localPotential_residual_vertexInner_le (U : Rect) (hU : U.m = U.n)
     _ ≤ _ := add_le_add hu' hv
     _ = _ := by ring
 
+
+/-- Jensen's inequality for the normalized finite face average at every
+positive integer order. The factor area cancels exactly. -/
+theorem cellFaceMeanSq_pow_le_mean_even (U : Rect) (g : Face U → ℝ) (k : ℕ) :
+    cellFaceMeanSq U g ^ (k + 1) ≤
+      (area U)⁻¹ * ∑ z : Face U, g z ^ (2 * (k + 1)) := by
+  have h := pow_sum_le_card_mul_sum_pow
+    (s := (Finset.univ : Finset (Face U))) (f := fun z => g z ^ 2)
+    (fun z _ => sq_nonneg (g z)) k
+  have hcard : (Fintype.card (Face U) : ℝ) = area U := by
+    simp [Face, area, Fintype.card_prod]
+  rw [Finset.card_univ, hcard] at h
+  simp only [← pow_mul] at h
+  unfold cellFaceMeanSq
+  rw [mul_pow]
+  calc
+    _ ≤ (area U)⁻¹ ^ (k + 1) *
+        (area U ^ k * ∑ z : Face U, g z ^ (2 * (k + 1))) :=
+      mul_le_mul_of_nonneg_left h (pow_nonneg (inv_nonneg.mpr (area_pos U).le) _)
+    _ = _ := by
+      have he : (area U)⁻¹ ^ (k + 1) * area U ^ k = (area U)⁻¹ := by
+        rw [pow_succ]
+        calc
+          _ = (area U)⁻¹ * ((area U)⁻¹ ^ k * area U ^ k) := by ring
+          _ = _ := by rw [← mul_pow, inv_mul_cancel₀ (area_ne_zero U), one_pow, mul_one]
+      rw [← mul_assoc, he]
+
+/-- The energy sum at coefficient one, on the original minimizing pair. -/
+def localCellEnergy (U : Rect) (g : Face U → ℝ) (P : Datum2) : ℝ :=
+  ‖WithLp.fst (localPrimalMinimizer U 1 one_pos g P)‖ ^ 2 +
+    ‖FiniteCell.residual 1 (streamOperator U g)
+      (localPrimalMinimizer U 1 one_pos g P)‖ ^ 2
+
+lemma localCellEnergy_nonneg (U : Rect) (g : Face U → ℝ) (P : Datum2) :
+    0 ≤ localCellEnergy U g P := by
+  unfold localCellEnergy
+  positivity
+
+/-- All positive integer powers of the minimizing energy are bounded by
+the normalized even face moments. This has the correct s^(2k) scaling
+when the height moments in celmom are supplied. -/
+theorem localCellEnergy_pow_le_faceMoments (U : Rect) (g : Face U → ℝ)
+    (P : Datum2) {s : ℝ} (hs : 1 ≤ s) (hp : ‖WithLp.fst P‖ ≤ 2)
+    (hq : ‖WithLp.snd P‖ ≤ 2 * s) (k : ℕ) :
+    localCellEnergy U g P ^ (k + 1) ≤
+      (32 : ℝ) ^ (k + 1) * (2 : ℝ) ^ k *
+        (s ^ (2 * (k + 1)) + (area U)⁻¹ *
+          ∑ z : Face U, g z ^ (2 * (k + 1))) := by
+  have hs0 : 0 ≤ s := by linarith
+  have hface := cellFaceMeanSq_nonneg U g
+  have hp2 := (sq_le_sq₀ (norm_nonneg (WithLp.fst P)) (by norm_num : (0 : ℝ) ≤ 2)).mpr hp
+  have hq2 := (sq_le_sq₀ (norm_nonneg (WithLp.snd P))
+    (by positivity : 0 ≤ 2 * s)).mpr hq
+  have he := localMinimizer_energy_le_faceMeanSq U g P
+  change localCellEnergy U g P ≤ _ at he
+  have hs2 : 1 ≤ s ^ 2 := by nlinarith [mul_nonneg (by linarith : 0 ≤ s - 1) hs0]
+  have hh := mul_le_mul_of_nonneg_left hp2 (show 0 ≤ 1 + 8 * cellFaceMeanSq U g by positivity)
+  have hbase : localCellEnergy U g P ≤ 32 * (s ^ 2 + cellFaceMeanSq U g) := by
+    nlinarith only [he,hh,hq2,hs2,sq_nonneg s]
+  calc
+    _ ≤ (32 * (s ^ 2 + cellFaceMeanSq U g)) ^ (k + 1) :=
+      pow_le_pow_left₀ (localCellEnergy_nonneg U g P) hbase _
+    _ = 32 ^ (k + 1) * (s ^ 2 + cellFaceMeanSq U g) ^ (k + 1) := mul_pow _ _ _
+    _ ≤ 32 ^ (k + 1) * (2 ^ k * ((s ^ 2) ^ (k + 1) +
+          cellFaceMeanSq U g ^ (k + 1))) := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      simpa only [Nat.add_sub_cancel] using add_pow_le (sq_nonneg s) hface (k + 1)
+    _ ≤ _ := by
+      rw [← pow_mul]
+      have hJ := cellFaceMeanSq_pow_le_mean_even U g k
+      calc
+        _ ≤ 32 ^ (k + 1) * (2 ^ k * (s ^ (2 * (k + 1)) +
+            (area U)⁻¹ * ∑ z : Face U, g z ^ (2 * (k + 1)))) :=
+          mul_le_mul_of_nonneg_left
+            (mul_le_mul_of_nonneg_left (add_le_add_left hJ _) (by positivity))
+            (by positivity)
+        _ = _ := by ring
+
+open MeasureTheory
+
+/-- Integrate the deterministic bound on one probability measure and one
+finite-range local face map. No independence or separate resampling is
+used. The face moment assumption is retained literally; the native cutoff
+realization must supply it on the same measure. -/
+theorem integral_localCellEnergy_pow_le_of_faceMoments {α : Type*}
+    [MeasurableSpace α] (μ : Measure α) [IsProbabilityMeasure μ]
+    (U : Rect) (A : FiniteRangeMap α (Face U → ℝ))
+    (P : Datum2) {s C : ℝ} (hs : 1 ≤ s) (hp : ‖WithLp.fst P‖ ≤ 2)
+    (hq : ‖WithLp.snd P‖ ≤ 2 * s) (k : ℕ)
+    (hC : ∀ z : Face U, (∫ a, A.toFun a z ^ (2 * (k + 1)) ∂μ) ≤ C) :
+    (∫ a, localCellEnergy U (A.toFun a) P ^ (k + 1) ∂μ) ≤
+      (32 : ℝ) ^ (k + 1) * (2 : ℝ) ^ k * (s ^ (2 * (k + 1)) + C) := by
+  let c : ℝ := 32 ^ (k + 1) * 2 ^ k
+  let d : ℝ := s ^ (2 * (k + 1))
+  have hc : 0 ≤ c := by dsimp [c]; positivity
+  have hE : Integrable (fun a => localCellEnergy U (A.toFun a) P ^ (k + 1)) μ :=
+    A.integrable_comp (fun g => localCellEnergy U g P ^ (k + 1))
+  have hB : Integrable (fun a => c * (d + (area U)⁻¹ *
+      ∑ z : Face U, A.toFun a z ^ (2 * (k + 1)))) μ :=
+    A.integrable_comp (fun g => c * (d + (area U)⁻¹ *
+      ∑ z : Face U, g z ^ (2 * (k + 1))))
+  have hS : Integrable (fun a => (area U)⁻¹ *
+      ∑ z : Face U, A.toFun a z ^ (2 * (k + 1))) μ :=
+    A.integrable_comp (fun g => (area U)⁻¹ *
+      ∑ z : Face U, g z ^ (2 * (k + 1)))
+  have hcard : (Fintype.card (Face U) : ℝ) = area U := by
+    simp [Face, area, Fintype.card_prod]
+  calc
+    _ ≤ ∫ a, c * (d + (area U)⁻¹ *
+          ∑ z : Face U, A.toFun a z ^ (2 * (k + 1))) ∂μ :=
+      integral_mono hE hB (fun a => localCellEnergy_pow_le_faceMoments U (A.toFun a) P hs hp hq k)
+    _ = c * (d + (area U)⁻¹ *
+        ∑ z : Face U, ∫ a, A.toFun a z ^ (2 * (k + 1)) ∂μ) := by
+      rw [integral_const_mul, integral_add (integrable_const d) hS, integral_const,
+        integral_const_mul, integral_finset_sum Finset.univ]
+      · simp
+      · intro z _
+        exact A.integrable_comp (fun g => g z ^ (2 * (k + 1)))
+    _ ≤ c * (d + (area U)⁻¹ * ∑ _z : Face U, C) :=
+      mul_le_mul_of_nonneg_left
+        (add_le_add_left (mul_le_mul_of_nonneg_left
+          (Finset.sum_le_sum fun z _ => hC z) (inv_nonneg.mpr (area_pos U).le)) _) hc
+    _ = _ := by
+      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcard]
+      field_simp [area_ne_zero U] <;> ring
+
 end
 
 end SquareIce.CellGrid.Rect
