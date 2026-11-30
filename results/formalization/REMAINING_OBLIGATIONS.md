@@ -9,6 +9,28 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
+### Active milestone
+
+Prove the statements of the manuscript with its cited theorems as
+explicit Lean hypotheses. For each citation used this way, record the
+source theorem and its hypotheses, and prove that the invocation
+applies to the objects and laws in the manuscript. Keep the native
+proof of the cited theorem in the backlog.
+
+The immediate priority is the common full-plane law and the transfer
+of the required height estimates to that law. The paper's component
+and changing-cell estimates, physical response and second-moment
+bounds, and martingale convergence under the stated normalization
+remain proof obligations. In particular, a cited input about one torus
+ensemble does not supply a limit for a different ensemble, and a
+cited martingale limit theorem still requires its bracket and jump
+hypotheses on the manuscript's process.
+
+A result proved at this milestone is conditional on the cited
+hypotheses in its Lean statement. Record those hypotheses in the
+verification status. Section 5 keeps the source statements and
+the checks required to apply them.
+
 ### DCKMO comparison on the finite uniform planar law
 
 `DCKMOCrossingComparison.lean` identifies the normalized interval law
@@ -87,11 +109,13 @@ block of the transfer matrix. The normalized log partition function
 and normalized log partition ratios now have limits as the length
 tends to infinity at fixed width. At width $N$, the log partition limit is $N^{-1}\log\rho$,
 where $\rho$ is the largest eigenvalue of the block.
-DCKMO Theorem 1.6 still requires
-the width limit and its quadratic estimate in the up-arrow density.
-Theorem 1.7 still requires the probabilistic comparison from the
-cylinder to the flat square. Theorem 16.4 and Corollary 16.6 of DKKLM
-remain open for (331).
+A native proof of DCKMO Theorem 1.6 still requires the width limit
+and its quadratic estimate in the up-arrow density. A native proof
+of Theorem 1.7 still requires the probability comparison from the
+cylinder to the flat square. Defer those proofs for the active
+milestone. Use the cited circuit bound only on domains and boundary
+laws satisfying its hypotheses, and retain the work needed to
+apply DKKLM Theorem 16.4 and Corollary 16.6 at (331).
 
 [DKKLM Sections 16 and 19](https://arxiv.org/html/2603.06268v1) ·
 [DCKMO Theorems 1.6 and 1.7 and Section 4.3](https://doi.org/10.4171/jems/1436)
@@ -967,10 +991,12 @@ probabilistic logarithm that services the actual moment statement.
 
 ## 5. External input package: what still must be checked explicitly
 
-If a future `CitedExternalInputs D sbar` is used as a conditional milestone,
-its fields must be meaningful named propositions corresponding to source
-statements. `qip`, MainMomentStatement, tightness, normalized qbrsum/qjump,
-and final physical response must never be inserted as opaque external facts.
+Use named propositions corresponding to source statements for any
+explicit cited hypotheses, whether supplied individually or in
+`CitedExternalInputs D sbar`. Prove the required applications in the
+manuscript. Its `qip`, `MainMomentStatement`, tightness inputs,
+normalized bracket and jump estimates, and physical response remain
+native obligations.
 
 - **E1, DKKLM Theorem 2.2 and associated limit/marginal bridge:** preserve
   the raw arbitrary-rectangle convergence separately from the ordered
