@@ -108,4 +108,46 @@ from the unit increment. We also sum the outer law over the
 disjoint fibres of its trace map, whose range is finite and
 whose realized fibres have positive mass.
 
+## Explicit square perimeters
+
+Let the inner face indices satisfy $a\le x,y\le a+m$. The enlarged
+face set also contains the even faces one step beyond a side with
+their other coordinate still between $a$ and $a+m$. Two such added
+faces cannot be neighbors in the ordinary graph because both are
+even. An added face has just one possible ordinary neighbor inside
+the square, obtained by taking the inward step. Consequently it
+cannot occur on a simple ordinary circuit. For a diagonal simple
+circuit in the full outer square, an outer corner is excluded by the
+same argument with diagonal steps.
+
+The ordinary perimeter is enumerated at unit steps along the four
+sides. When $m$ is odd, we also enumerate the even boundary. We
+leave the even ordinary perimeter faces in place and move each
+odd side face one step outward. At an odd corner both outward
+neighbors occur. Consecutive points of the resulting list differ
+by one in both coordinates. Both enumerations have distinct
+vertices up to the closing endpoint and cover their respective
+face sets exactly.
+
+The generating primal vertices of the inner face domain have
+coordinates from $a+1$ to $a+m$ in each direction. Every inner
+face has a corner in this set. The faces missing a corner are
+exactly those on the ordinary perimeter, and every ordinary
+edge between two inner faces has an incident primal vertex in the
+generating set.
+
+We fix the height to zero on the even boundary. Each ordinary
+perimeter face is either in that boundary or adjacent to it.
+Thus the perimeter height is bounded by one in absolute value.
+For a height anywhere inside the square, moving to its right
+side bounds its absolute value by $2m+1$. The height taking zero on even
+faces and one on odd faces gives a compatible configuration. The
+coordinate bound proves finiteness of the signed support.
+
+For the square of radius $2n+2$ in physical coordinates, take
+$a=-2n-1$ and $m=4n+1$. The southwest-corner indexing adds
+$(1/2,1/2)$ to obtain face centres. The outer face centres lie
+in the square of radius $2n+2$, and the rectangle of the ordinary
+perimeter contains the square of radius $2n$ strictly inside.
+
 [Duminil-Copin, Karrila, Manolescu and Oulamara, Propositions 2.1 and 2.6](https://doi.org/10.4171/jems/1436)

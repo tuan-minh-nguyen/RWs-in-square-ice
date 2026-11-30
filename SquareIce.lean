@@ -1868,3 +1868,4 @@ import SquareIce.Probability.DCKMOFixedExteriorRestriction
 import SquareIce.Probability.DCKMODomainChange
 import SquareIce.Probability.DCKMOPrimalDomains
 import SquareIce.Probability.DCKMOBoundaryTraceLaw
+import SquareIce.Probability.DKKLMSquareTrace

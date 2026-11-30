@@ -45,14 +45,25 @@ The same module proves total probability over all realized traces,
 and the bound of one in absolute value on a zero-boundary collar
 under the stated incidence condition.
 
+`DKKLMSquareTrace.lean` constructs the ordinary perimeter and the
+even diagonal circuit for a square with odd width in face indices.
+Both lists are closed and have no repeated vertices before the
+closing endpoint. The outer side faces have at most one ordinary
+neighbor, so every ordinary simple circuit lies in the inner square.
+The inner square has the source primal-generated boundary and
+nearest-neighbor edge set. The actual finite uniform zero-height
+boundary law is admissible, and its ordinary perimeter has trace
+bounded by one in absolute value with probability one. The
+half-integer face-centre coordinates match the squares in Lemma 16.5
+with radii `2*n` and `2*n + 2`.
+
 DKKLM Lemma 16.5 uses the geometric trace bound (294), then the
 high-height circuit bound (295) citing DCKMO Theorem 1.4, then
-averaging in (296). On the finite uniform induced laws the
-conditioning and averaging steps are established. The identification
-of the actual ball trace and its incidence condition, the comparison
-with the source dual-edge carrier where required, and the scale-uniform
-high-height bound remain open. Theorem 16.4 and Corollary 16.6 are
-still needed for (331).
+averaging in (296). We have the trace law, the finite averaging, and
+an explicit square model with the required trace bound. The
+identification of the enclosed face set with the paper's maximal
+even domain and the scale-uniform high-height bound remain open.
+Theorem 16.4 and Corollary 16.6 are still needed for (331).
 [DKKLM Sections 16 and 19](https://arxiv.org/html/2603.06268v1)
 
 ### Current checkpoint: level-raised minima, obstructions, and highest-path fragments
