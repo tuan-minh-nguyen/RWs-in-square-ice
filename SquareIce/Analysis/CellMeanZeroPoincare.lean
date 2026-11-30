@@ -38,8 +38,7 @@ private lemma weightedCenteredSq_eq {ι : Type*} [Fintype ι]
   have he (i : ι) : w i * (v i - a) ^ 2 =
       w i * v i ^ 2 - (2 * a) * (w i * v i) + a ^ 2 * w i := by ring
   simp_rw [he, Finset.sum_add_distrib, Finset.sum_sub_distrib]
-  rw [← Finset.mul_sum, ← Finset.mul_sum, h, mul_one]
-  rfl
+  rw [← Finset.mul_sum, ← Finset.mul_sum, h, mul_one] <;> rfl
 
 private lemma weightedMean_sq_le {ι : Type*} [Fintype ι]
     (w v : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i = 1) :
@@ -71,18 +70,16 @@ private lemma fin_chain_left_diff_sq_le {N : ℕ}
     have hk : k.val < N + 1 := by omega
     have hk' : k.val + 1 < N + 1 := by omega
     have h1 : f (k.val + 1) = v k.succ - v 0 := by
-      simp only [f, hk', dite_true]
-      rfl
+      simp only [f, hk', dite_true] <;> rfl
     have h2 : f k.val = v k.castSucc - v 0 := by
-      simp only [f, hk, dite_true]
-      rfl
+      simp only [f, hk, dite_true] <;> rfl
     rw [h1,h2]
     ring
   simpa only [he] using h
 
 /-- Normalized variance bound for a weighted finite chain with arbitrary
 endpoint values, derived from the native left-path inequality. -/
-theorem coordWeight_variance_le_chainEnergy {N : ℕ} (hN : 0 < N)
+private theorem coordWeight_variance_le_chainEnergy {N : ℕ} (hN : 0 < N)
     (v : Fin (N + 1) → ℝ) :
     (∑ i, probWeight N i * v i ^ 2) -
       (weightedMean (probWeight N) v) ^ 2 ≤
