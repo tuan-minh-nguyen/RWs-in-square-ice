@@ -82,7 +82,7 @@ def forwardField (D : StationaryModel)
 not merely a norm in a product of scalar Lp spaces. -/
 theorem memLp_forwardField_of_rows (D : StationaryModel) (p : ℝ≥0∞)
     [Fact (1 ≤ p)] (Y : PiLp 2 (fun _ : Fin 2 => phaseH D))
-    (C : ℝ≥0∞) (hC : C < ∞)
+    (C : ℝ≥0∞)
     (h : ∀ k : Fin 2, MemLp (Y k) p (law D) ∧ eLpNorm (Y k) p (law D) ≤ C) :
     MemLp (forwardField D Y) p (law D) ∧
       eLpNorm (forwardField D Y) p (law D) ≤ 2 * C := by
@@ -127,7 +127,6 @@ theorem memLp_projectedStreamOne (D : StationaryModel) (p : ℝ≥0)
       eLpNorm (forwardField D Y) p (law D) ≤ 2 * forwardRowBudget D p f := by
   dsimp only
   apply memLp_forwardField_of_rows D p _ (forwardRowBudget D p f)
-    (forwardRowBudget_lt_top D p f)
   intro k
   let Y := (forwardGradient D).range.topologicalClosure.starProjection
     (streamCurrentOne D (hf2.toLp f))
@@ -155,7 +154,6 @@ theorem memLp_projectedStreamTwo (D : StationaryModel) (p : ℝ≥0)
       eLpNorm (forwardField D Y) p (law D) ≤ 2 * forwardRowBudget D p f := by
   dsimp only
   apply memLp_forwardField_of_rows D p _ (forwardRowBudget D p f)
-    (forwardRowBudget_lt_top D p f)
   intro k
   let Y := (forwardGradient D).range.topologicalClosure.starProjection
     (streamCurrentTwo D (hf2.toLp f))
