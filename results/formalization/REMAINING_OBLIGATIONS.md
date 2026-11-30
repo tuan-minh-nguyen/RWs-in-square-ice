@@ -9,22 +9,25 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
-### Submitted batch: minimal absolute-height conditioning
+### DCKMO comparison on the finite uniform planar law
 
-`DCKMOMinimumAbsoluteConditioning.lean` and its client address the
-zero-reference-level part of DCKMO Proposition 2.6: minimal absolute values,
-signed comparison on the restricted absolute fibre, a nonempty conditioning
-event, positive normalization, and the normalized FKG comparison. This batch
-awaits Lean elaboration and its registered audit. The signed-fibre mixture,
-comparison of arbitrary signed enlarged boundary conditions, domain change,
-and high-height estimates remain open. No completed gate is claimed.
+`DCKMOCrossingComparison.lean` identifies the normalized interval law
+with the actual absolute-profile law conditioned on the least absolute
+boundary. It proves the same-domain comparison for ordinary crossings at
+zero reference level, with factor two in general and factor one when
+every crossing path meets the original boundary. The focused build also
+checks the conditioning, enlarged-boundary comparison and the existing
+conditioning client.
 
-The next submitted batch, `DCKMOEnlargedBoundary.lean`, constructs the
-translated interval law on the enlarged boundary, proves its admissibility,
-identifies its signed configurations with the restricted absolute-height
-configurations by an equivalence, and applies signed boundary comparison.
-It awaits elaboration and its registered audit. The normalized crossing
-probability transport and domain-change argument remain open.
+`DCKMOFixedExteriorRestriction.lean` identifies the normalized signed
+restriction to a subdomain when the exterior and separating boundary
+are fixed to a reference height. The domain-change comparison still
+needs the identification with the translated enlarged-boundary law and
+the two-unit comparison of the minimal boundary values. The general
+connected-set formulation of Proposition 2.6 and the high-height
+estimates remain open. See
+[the proof](dckmo-crossing-comparison/PROOF.md) and
+[the scope](dckmo-crossing-comparison/SCOPE.md).
 
 ### Current checkpoint: level-raised minima, obstructions, and highest-path fragments
 

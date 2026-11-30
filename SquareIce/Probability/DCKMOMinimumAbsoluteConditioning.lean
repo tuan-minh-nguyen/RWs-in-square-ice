@@ -112,7 +112,7 @@ positive, by a positive weight at the actual compatible witness. -/
 theorem minimumAbsoluteEvent_probability_pos (B' : Set D) :
     0 < absoluteProbability X.data (minimumAbsoluteEvent X B') := by
   classical
-  letI : Fintype (AbsoluteHom X.data) := Fintype.ofFinite _
+  let _ : Fintype (AbsoluteHom X.data) := Fintype.ofFinite _
   obtain ⟨x, hx⟩ := minimumAbsoluteEvent_nonempty X B'
   change 0 < weightedProbability (fun x : AbsoluteHom X.data =>
     profileWeight X.data x) (minimumAbsoluteEvent X B')
@@ -139,7 +139,7 @@ theorem minimumAbsoluteEvent_conditional_le (B' : Set D)
         absoluteProbability X.data A := by
   classical
   let E := minimumAbsoluteEvent X B'
-  letI : Fintype (AbsoluteHom X.data) := Fintype.ofFinite _
+  let _ : Fintype (AbsoluteHom X.data) := Fintype.ofFinite _
   let w := fun x : AbsoluteHom X.data => profileWeight X.data x
   have hp : 0 < absoluteProbability X.data E := minimumAbsoluteEvent_probability_pos X B'
   have hF := absoluteProbability_fkg X.data hA

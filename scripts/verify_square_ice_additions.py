@@ -1177,6 +1177,8 @@ AUDITS = [
     "DCKMOLevelRaisedMinimumAudit.lean",
     "DCKMOMinimumAbsoluteConditioningAudit.lean",
     "DCKMOEnlargedBoundaryAudit.lean",
+    "DCKMOCrossingComparisonAudit.lean",
+    "DCKMOFixedExteriorRestrictionAudit.lean",
     "IntegratedAudit.lean",
 ]
 assert len(AUDITS) == len(set(AUDITS))

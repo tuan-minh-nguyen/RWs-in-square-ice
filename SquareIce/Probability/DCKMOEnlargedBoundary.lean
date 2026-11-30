@@ -117,7 +117,7 @@ theorem translatedBoundaryData_admissible (B' : Set D) (hB : X.B ⊆ B')
     intro v _
     change raisedValue X v + 2 ≤ raisedValue X v + 2 ∧
       raisedValue X v + 2 ≤ u v + 2
-    exact ⟨le_rfl, add_le_add_right (hu v) 2⟩⟩⟩
+    exact ⟨le_rfl, add_le_add_left (hu v) 2⟩⟩⟩
 
 /-- The signed interval law has precisely the translated restricted
 absolute-height configurations, with no extra configurations at odd faces. -/
@@ -134,8 +134,8 @@ def translatedMinimumAbsoluteEquiv (hD : OddParityPropagating D)
     have hl := levelRaisedMinimum_zero_le_of_abs_eq X h.1 v he
     change raisedValue X v + 2 ≤ h.1.1.1 v + 2 ∧
       h.1.1.1 v + 2 ≤ |raisedValue X v| + 2
-    exact ⟨add_le_add_right hl 2,
-      add_le_add_right ((le_abs_self _).trans_eq he) 2⟩⟩
+    exact ⟨add_le_add_left hl 2,
+      add_le_add_left ((le_abs_self _).trans_eq he) 2⟩⟩
   invFun g := by
     have huB : ∀ v ∈ X.B, |raisedValue X v| = raisedValue X v := by
       intro v hv
@@ -178,11 +178,19 @@ theorem translatedMinimumBoundary_compare (B' : Set D) (hB : X.B ⊆ B')
       exact abs_of_nonneg (X.nonneg v hv))
     (∑ g : SignedHom C, F g.1) / (Fintype.card (SignedHom C) : ℝ) ≤
       (∑ g : SignedHom C', F g.1) / (Fintype.card (SignedHom C') : ℝ) := by
-  dsimp only
-  apply signedHom_cbc _ _ _ F hF
-  refine ⟨rfl, fun _ => le_rfl, ?_⟩
-  intro v
-  exact WithBotTop.coe_le_coe.mpr (add_le_add_right (le_abs_self (raisedValue X v)) 2)
+  let C := translatedBoundaryData X B' (raisedValue X) (fun _ => le_rfl)
+  let C' := translatedBoundaryData X B' (fun v => |raisedValue X v|)
+    (fun v => le_abs_self (raisedValue X v))
+  let _ : Admissible C := translatedBoundaryData_admissible X B' hB _ _ (fun _ _ => rfl)
+  let _ : Admissible C' := translatedBoundaryData_admissible X B' hB _ _ (by
+    intro v hv
+    rw [raisedValue_eq_on_boundary X v hv]
+    exact abs_of_nonneg (X.nonneg v hv))
+  have hCC' : SignedBoundaryOrder C C' := by
+    refine ⟨rfl, fun _ => le_rfl, ?_⟩
+    intro v
+    exact WithBotTop.coe_le_coe.mpr (add_le_add_left (le_abs_self (raisedValue X v)) 2)
+  exact signedHom_cbc C C' hCC' F hF
 
 end
 
