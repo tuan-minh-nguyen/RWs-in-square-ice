@@ -97,3 +97,36 @@ example (g : Face currentAuditCell → ℝ) (A : EdgeField currentAuditCell)
 end
 
 end SquareIce.CellGrid.Rect
+
+#check @SquareIce.CellGrid.Rect.cellFaceEdgeSq
+#print axioms SquareIce.CellGrid.Rect.cellFaceEdgeSq
+
+#check @SquareIce.CellGrid.Rect.sum_cellFaceEdgeSq
+#print axioms SquareIce.CellGrid.Rect.sum_cellFaceEdgeSq
+
+#check @SquareIce.CellGrid.Rect.cellSkewCurrent_pairing
+#print axioms SquareIce.CellGrid.Rect.cellSkewCurrent_pairing
+
+#check @SquareIce.CellGrid.Rect.abs_cellSkewCurrent_pairing_le_scaled
+#print axioms SquareIce.CellGrid.Rect.abs_cellSkewCurrent_pairing_le_scaled
+
+#check @SquareIce.CellGrid.Rect.cellSkewCurrent_norm_le
+#print axioms SquareIce.CellGrid.Rect.cellSkewCurrent_norm_le
+
+#check @SquareIce.CellGrid.Rect.abs_cellEdgeAverage_le
+#print axioms SquareIce.CellGrid.Rect.abs_cellEdgeAverage_le
+
+#check @SquareIce.CellGrid.Rect.cellAverageMul_norm_le
+#print axioms SquareIce.CellGrid.Rect.cellAverageMul_norm_le
+
+#check @SquareIce.CellGrid.Rect.abs_gradient_le_two_of_bound
+#print axioms SquareIce.CellGrid.Rect.abs_gradient_le_two_of_bound
+
+#check @SquareIce.CellGrid.Rect.normalized_edgeFourth_le
+#print axioms SquareIce.CellGrid.Rect.normalized_edgeFourth_le
+
+#check @SquareIce.CellGrid.Rect.cellPrimalResidualFourth_le
+#print axioms SquareIce.CellGrid.Rect.cellPrimalResidualFourth_le
+
+#check @SquareIce.CellGrid.Rect.cellEnergyResidualCurrent_norm_le
+#print axioms SquareIce.CellGrid.Rect.cellEnergyResidualCurrent_norm_le
