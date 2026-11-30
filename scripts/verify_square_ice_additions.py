@@ -1091,6 +1091,8 @@ AUDITS = [
     "CellJoinedStreamGeneratorAudit.lean",
     "CellJoinedPhysicalSourceAudit.lean",
     "CellLocalCurrentAudit.lean",
+    "CellMeanZeroPoincareAudit.lean",
+    "CellLocalEnergyMomentsAudit.lean",
     "TiledCorrectorForwardBackwardCurrentHcurAudit.lean",
     "CumulativeFairTrialNormalizedControlAudit.lean",
     "NativeComponentFourthCrossCovarianceAudit.lean",
