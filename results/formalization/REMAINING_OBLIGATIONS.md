@@ -9,6 +9,16 @@ all remain unproved. A closed Ultramath board, a compiling conditional module
 or a registered axiom audit is evidence only for the declarations and explicit
 hypotheses in that module, never for the main paper.
 
+### Submitted batch: minimal absolute-height conditioning
+
+`DCKMOMinimumAbsoluteConditioning.lean` and its client address the
+zero-reference-level part of DCKMO Proposition 2.6: minimal absolute values,
+signed comparison on the restricted absolute fibre, a nonempty conditioning
+event, positive normalization, and the normalized FKG comparison. This batch
+awaits Lean elaboration and its registered audit. The signed-fibre mixture,
+comparison of arbitrary signed enlarged boundary conditions, domain change,
+and high-height estimates remain open. No completed gate is claimed.
+
 ### Current checkpoint: level-raised minima, obstructions, and highest-path fragments
 
 The current integration covers **1,743 local modules**, with **1,111 unique
