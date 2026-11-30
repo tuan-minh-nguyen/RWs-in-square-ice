@@ -81,4 +81,31 @@ from the generating set, so both incident squares are boundary
 faces. On those omitted edges the increment is determined by the
 prescribed boundary values.
 
-[Duminil-Copin, Karrila, Manolescu and Oulamara, Proposition 2.6](https://doi.org/10.4171/jems/1436)
+## Conditioning on a realized boundary trace
+
+Fix a height in the outer signed law and prescribe its values on
+the separating boundary of a subdomain. Any compatible inner
+height can replace the restriction of an outer configuration on
+that trace. Across an edge leaving the subdomain, its inner
+endpoint lies on the separating boundary and retains its height.
+The same agreement preserves every original outer constraint
+whose face lies in the subdomain.
+
+We map a configuration on the trace to its inner restriction and
+to the configuration obtained by replacing that inner restriction
+with the reference one. The latter records the exterior without
+any choice of an extension. The inverse map pastes the chosen
+inner height to that exterior. Counting pairs proves that the
+normalized joint law is the product of the two uniform laws.
+The reference configuration itself ensures that the conditioning
+mass is positive. If an even translation makes the trace
+nonnegative, the translated inner law is the existing exact
+planar law with the translated trace values.
+
+On a face with prescribed value zero the bound of one in
+absolute value is immediate. At a neighboring face it follows
+from the unit increment. We also sum the outer law over the
+disjoint fibres of its trace map, whose range is finite and
+whose realized fibres have positive mass.
+
+[Duminil-Copin, Karrila, Manolescu and Oulamara, Propositions 2.1 and 2.6](https://doi.org/10.4171/jems/1436)

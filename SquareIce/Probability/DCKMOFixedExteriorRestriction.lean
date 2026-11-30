@@ -45,6 +45,54 @@ def planarHeightRestrict (hDE : D ⊆ E) (h : PlanarHeight E) : PlanarHeight D w
   property := ⟨RaySpinkaGeneralHeight.isHeightOn_restrict hDE h.2.1,
     fun _ hv => h.2.2 _ hv⟩
 
+/-- Paste an inner height to an outer height along a separating boundary
+on which they agree. The two heights may have arbitrary signs. -/
+def planarHeightPaste (hDE : D ⊆ E) (B : Set D)
+    (hB : ∀ (u : D) (v : E), v.1 ∉ D → ColoringAdjacent u.1 v.1 → u ∈ B)
+    (H : PlanarHeight E) (g : PlanarHeight D)
+    (hmatch : ∀ u ∈ B, g.1 u = H.1 (Set.inclusion hDE u)) : PlanarHeight E := by
+  classical
+  let height (v : E) : ℤ := if hv : v.1 ∈ D then g.1 ⟨v.1, hv⟩ else H.1 v
+  have hinside (v : E) (hv : v.1 ∈ D) : height v = g.1 ⟨v.1, hv⟩ := by
+    simp [height, hv]
+  have houtside (v : E) (hv : v.1 ∉ D) : height v = H.1 v := by
+    simp [height, hv]
+  refine ⟨height, ⟨?_, ?_⟩⟩
+  · intro u v huv
+    by_cases hu : u.1 ∈ D <;> by_cases hv : v.1 ∈ D
+    · rw [hinside u hu, hinside v hv]
+      exact g.2.1 (v := ⟨u.1, hu⟩) (w := ⟨v.1, hv⟩) huv
+    · rw [hinside u hu, houtside v hv, hmatch _ (hB ⟨u.1, hu⟩ v hv huv)]
+      exact H.2.1 huv
+    · have hvu : ColoringAdjacent v.1 u.1 :=
+        (show RaySpinkaGeneralHeight.latticeGraph.Adj u.1 v.1 from huv).symm
+      rw [houtside u hu, hinside v hv, hmatch _ (hB ⟨v.1, hv⟩ u hu hvu)]
+      exact H.2.1 huv
+    · rw [houtside u hu, houtside v hv]
+      exact H.2.1 huv
+  · intro v hv
+    by_cases hD : v.1 ∈ D
+    · rw [hinside v hD]
+      exact g.2.2 ⟨v.1, hD⟩ hv
+    · rw [houtside v hD]
+      exact H.2.2 v hv
+
+@[simp] theorem planarHeightPaste_apply_inside (hDE : D ⊆ E) (B : Set D)
+    (hB : ∀ (u : D) (v : E), v.1 ∉ D → ColoringAdjacent u.1 v.1 → u ∈ B)
+    (H : PlanarHeight E) (g : PlanarHeight D)
+    (hmatch : ∀ u ∈ B, g.1 u = H.1 (Set.inclusion hDE u)) (u : D) :
+    (planarHeightPaste hDE B hB H g hmatch).1 (Set.inclusion hDE u) = g.1 u := by
+  classical
+  exact dif_pos u.2
+
+@[simp] theorem planarHeightPaste_apply_outside (hDE : D ⊆ E) (B : Set D)
+    (hB : ∀ (u : D) (v : E), v.1 ∉ D → ColoringAdjacent u.1 v.1 → u ∈ B)
+    (H : PlanarHeight E) (g : PlanarHeight D)
+    (hmatch : ∀ u ∈ B, g.1 u = H.1 (Set.inclusion hDE u)) (v : E) (hv : v.1 ∉ D) :
+    (planarHeightPaste hDE B hB H g hmatch).1 v = H.1 v := by
+  classical
+  exact dif_neg hv
+
 /-- Restricting a signed height with a fixed exterior and extending by the
 reference height are inverse bijections of the actual finite-law supports. -/
 def fixedExteriorRestrictEquiv (hDE : D ⊆ E) (B : Set D)
@@ -58,40 +106,16 @@ def fixedExteriorRestrictEquiv (hDE : D ⊆ E) (B : Set D)
     exact ((fixedExteriorBoundary hDE B H hH).signedCondition_data_iff _).mp h.2
       _ (Or.inl ⟨v, hv, rfl⟩)⟩
   invFun g := by
-    classical
-    let height (v : E) : ℤ := if hv : v.1 ∈ D then g.1.1 ⟨v.1, hv⟩ else H.1 v
-    have hinside (v : E) (hv : v.1 ∈ D) : height v = g.1.1 ⟨v.1, hv⟩ := by
-      simp [height, hv]
-    have houtside (v : E) (hv : v.1 ∉ D) : height v = H.1 v := by
-      simp [height, hv]
     have hfixed (u : D) (hu : u ∈ B) : g.1.1 u = H.1 (Set.inclusion hDE u) :=
       ((restrictedExactBoundary hDE B H hH).signedCondition_data_iff _).mp g.2 u hu
-    refine ⟨⟨height, ⟨?_, ?_⟩⟩, ?_⟩
-    · intro u v huv
-      by_cases hu : u.1 ∈ D <;> by_cases hv : v.1 ∈ D
-      · rw [hinside u hu, hinside v hv]
-        exact g.1.2.1 (v := ⟨u.1, hu⟩) (w := ⟨v.1, hv⟩) huv
-      · rw [hinside u hu, houtside v hv, hfixed _ (hB ⟨u.1, hu⟩ v hv huv)]
-        exact H.2.1 huv
-      · have hvu : ColoringAdjacent v.1 u.1 :=
-          (show RaySpinkaGeneralHeight.latticeGraph.Adj u.1 v.1 from huv).symm
-        rw [houtside u hu, hinside v hv, hfixed _ (hB ⟨v.1, hv⟩ u hu hvu)]
-        exact H.2.1 huv
-      · rw [houtside u hu, houtside v hv]
-        exact H.2.1 huv
-    · intro v hv
-      by_cases hD : v.1 ∈ D
-      · rw [hinside v hD]
-        exact g.1.2.2 ⟨v.1, hD⟩ hv
-      · rw [houtside v hD]
-        exact H.2.2 v hv
-    · apply ((fixedExteriorBoundary hDE B H hH).signedCondition_data_iff _).mpr
-      intro v hv
-      change height v = H.1 v
-      rcases hv with ⟨u, hu, rfl⟩ | hv
-      · rw [hinside _ u.2]
-        exact hfixed u hu
-      · exact houtside v hv
+    refine ⟨planarHeightPaste hDE B hB H g.1 hfixed, ?_⟩
+    apply ((fixedExteriorBoundary hDE B H hH).signedCondition_data_iff _).mpr
+    intro v hv
+    change (planarHeightPaste hDE B hB H g.1 hfixed).1 v = H.1 v
+    rcases hv with ⟨u, hu, rfl⟩ | hv
+    · rw [planarHeightPaste_apply_inside]
+      exact hfixed u hu
+    · exact planarHeightPaste_apply_outside hDE B hB H g.1 hfixed v hv
   left_inv h := by
     classical
     apply Subtype.ext

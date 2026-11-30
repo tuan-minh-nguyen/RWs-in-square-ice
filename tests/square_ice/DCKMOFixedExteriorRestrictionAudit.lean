@@ -39,4 +39,8 @@ elab "audit_module_axioms " mod:ident : command => do
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.planarHeightRestrict
 #check @SquareIce.RaySpinka.DCKMOBoundaryPushing.planarSignedUniformMeasure_real_preimage_equiv
 
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.planarHeightPaste
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.planarHeightPaste_apply_inside
+#check @SquareIce.RaySpinka.DCKMOBoundaryPushing.planarHeightPaste_apply_outside
+
 audit_module_axioms SquareIce.Probability.DCKMOFixedExteriorRestriction

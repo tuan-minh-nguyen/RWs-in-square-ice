@@ -36,11 +36,23 @@ their own identification in each application. See
 [the proof](dckmo-crossing-comparison/PROOF.md) and
 [the scope](dckmo-crossing-comparison/SCOPE.md).
 
-For DKKLM (331), the source uses Corollary 16.6, which depends on
-Theorem 16.4. The large-scale input in Lemma 16.5 is the high-height
-circuit estimate (295), citing DCKMO Theorem 1.4 under bounded boundary
-values. The scale-uniform high-height estimate on the actual ball laws
-and its application with the required conditioning remain open.
+`DCKMOBoundaryTraceLaw.lean` proves the exact conditioning on a
+realized signed trace for the finite uniform law on induced face
+graphs. The conditioned support factors into the inner and exterior
+completions, the trace has positive mass, and the inner law can be
+identified with the existing exact-boundary law after an even shift.
+The same module proves total probability over all realized traces,
+and the bound of one in absolute value on a zero-boundary collar
+under the stated incidence condition.
+
+DKKLM Lemma 16.5 uses the geometric trace bound (294), then the
+high-height circuit bound (295) citing DCKMO Theorem 1.4, then
+averaging in (296). On the finite uniform induced laws the
+conditioning and averaging steps are established. The identification
+of the actual ball trace and its incidence condition, the comparison
+with the source dual-edge carrier where required, and the scale-uniform
+high-height bound remain open. Theorem 16.4 and Corollary 16.6 are
+still needed for (331).
 [DKKLM Sections 16 and 19](https://arxiv.org/html/2603.06268v1)
 
 ### Current checkpoint: level-raised minima, obstructions, and highest-path fragments
