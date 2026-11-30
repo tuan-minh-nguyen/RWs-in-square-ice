@@ -98,8 +98,7 @@ theorem adjoint_forwardGradient_streamCurrentOne (D : StationaryModel) (ψ : pha
   have ht : phaseTranslate D (-step 1) (phaseTranslate D (-step 0) ψ) =
       phaseTranslate D (-(step 0 + step 1)) ψ := by
     rw [← ContinuousLinearMap.comp_apply, phaseTranslate_comp]
-    congr 2
-    abel
+    rw [show -step 1 + -step 0 = -(step 0 + step 1) by abel]
   rw [ht]
   simp only [phaseForcingOne, add_apply, sub_apply, ContinuousLinearMap.id_apply,
     phaseTranslate]
@@ -114,8 +113,7 @@ theorem adjoint_forwardGradient_streamCurrentTwo (D : StationaryModel) (ψ : pha
   have ht : phaseTranslate D (-step 0) (phaseTranslate D (-step 1) ψ) =
       phaseTranslate D (-(step 0 + step 1)) ψ := by
     rw [← ContinuousLinearMap.comp_apply, phaseTranslate_comp]
-    congr 2
-    abel
+    rw [show -step 0 + -step 1 = -(step 0 + step 1) by abel]
   rw [ht]
   simp only [phaseForcingTwo, add_apply, sub_apply, ContinuousLinearMap.id_apply,
     phaseTranslate]
