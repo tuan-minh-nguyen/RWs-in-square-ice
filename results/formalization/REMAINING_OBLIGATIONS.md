@@ -797,6 +797,30 @@ probabilistic estimates remain open. Square-cell hU4 is already checked,
 but this is not cell scalarity or changing-cell statistics. O3 is not
 closed.
 
+The new `CellLocalCurrent.lean` submits the exact plaquette current
+of `qcomm`, the discrete product rule and polarization, the two weak
+`qdens` identities for the actual coefficient-one minimizer, and their
+pointwise counterparts via the weighted finite-cell gradient adjoint.
+The second current and density are stated before multiplication by
+`sbar⁻¹`. The same centred residual is chosen before all vertex tests.
+The module imports `CellJoinedQjoin` directly, independently of the new
+Moser modules. Its 25 public declarations and a unit-cell client are
+registered in `CellLocalCurrentAudit.lean`; elaboration and audit remain
+unconfirmed. The plaquette formula was checked by symbolic expansion
+and the 84,000 exact rational rate comparisons were reproduced separately.
+
+For subsequent estimates reuse the previously audited
+`CellEnergyResidual` energy and Poincare estimates,
+`NativeTiledTrialU4.augmentedTiledTrialL4_hU4_of_square` (see
+SMWYAACAG_INTEGRATION.md), and
+`CumulativeFixedPhaseCeliso` fixed-phase scalarity and entrywise
+integrability (see SMX0JO7MN_INTEGRATION.md). The last result is on its
+bounded augmented carrier, not a changing-scale statement for the
+actual full-plane cutoff. Use only the verified O2 results at their
+literal hypotheses; no O2 completion is assumed. The scaled second
+density identity, global weighted extension, quantitative current
+norms and moment estimates, and changing-scale comparisons remain open.
+
 Needed:
 
 1. instantiate the real primal and dual source/boundary pairs with correct sign,
