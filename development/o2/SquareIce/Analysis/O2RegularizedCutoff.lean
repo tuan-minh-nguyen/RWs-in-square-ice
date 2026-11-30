@@ -1,5 +1,5 @@
 import SquareIce.Analysis.O2ProjectionErrors
-import SquareIce.Analysis.CumulativePhysicalCovarianceRange
+import SquareIce.Analysis.O2CoherentBandMoments
 import SquareIce.Analysis.CumulativeQaddUpper
 
 /-!
@@ -27,7 +27,8 @@ open SquareIce.ComponentBandBridge.CompatibleO1
 open SquareIce.ComponentBandBridge.ActualNormalizedSourceEnergy
 open SquareIce.ComponentBandBridge.ActualNormalizedHigherBandMoments
 open SquareIce.Analysis.CumulativePhysicalOrthogonality
-open SquareIce.Analysis.CumulativePhysicalCovarianceRange
+open SquareIce.Analysis.O2CoherentBandMoments
+open SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer
 open SquareIce.Analysis.CumulativeQaddUpper
 open SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent
 open SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ForwardProjection
@@ -59,7 +60,7 @@ theorem translate_averageObservable (D : StationaryModel) (s : Finset Lattice)
     (η : Lattice → ℝ) (v : phaseH D) (z : Lattice) :
     translateLp D 2 z (averageObservable D s η v) =
       ∑ a ∈ s, (η a : ℂ) • translateLp D 2 (-a + z) v := by
-  simp only [averageObservable, map_sum, map_smul, translateLp_add]
+  simp only [averageObservable, map_sum, map_smul, ← translateLp_add]
 
 /-- Nonnegative averaging weights of total mass one contract the actual L2 norm. -/
 theorem norm_averageObservable_le (D : StationaryModel) (s : Finset Lattice)
@@ -79,7 +80,7 @@ theorem norm_averageObservable_le (D : StationaryModel) (s : Finset Lattice)
 /-- Every pair of translated averaged bands retains the actual cross-band
 orthogonality. The weights may be different on the two bands. -/
 theorem inner_translate_regularizedBand_eq_zero_of_ne
-    {D : StationaryModel} (S : E3PhysicalComponentSignInput D)
+    {D : StationaryModel} (S : CoherentE3Input D)
     (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
     (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
     {m n : ℕ} (hmn : m ≠ n) (z w : Lattice) :
@@ -91,7 +92,7 @@ theorem inner_translate_regularizedBand_eq_zero_of_ne
   apply Finset.sum_eq_zero
   intro b hb
   rw [inner_smul_left, inner_smul_right,
-    inner_translate_dyadic_eq_zero_of_ne S hfinite hmn]
+    coherent_inner_translate_dyadic_eq_zero_of_ne S hfinite hmn]
   simp
 
 /-- Distance of the averaging shifts from their original arguments. -/
@@ -102,7 +103,7 @@ private lemma lInfinityDist_shift (x a : Lattice) :
 /-- A same-band averaged covariance is zero if every pair of sampled faces
 is separated by the original band radius. -/
 theorem inner_translate_regularizedBand_eq_zero_of_separation
-    {D : StationaryModel} (S : E3PhysicalComponentSignInput D)
+    {D : StationaryModel} (S : CoherentE3Input D)
     (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
     (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
     (n : ℕ) (z w : Lattice)
@@ -116,13 +117,13 @@ theorem inner_translate_regularizedBand_eq_zero_of_separation
   apply Finset.sum_eq_zero
   intro b hb
   rw [inner_smul_left, inner_smul_right,
-    inner_translate_dyadic_eq_zero_of_lInfinityDist S hfinite n (hsep a ha b hb)]
+    coherent_inner_translate_dyadic_eq_zero_of_lInfinityDist S hfinite n (hsep a ha b hb)]
   simp
 
 /-- Actual covariance range of the regularized finite band sum.
 The additional radius is twice the averaging support radius. -/
 theorem inner_translate_regularizedCutoff_eq_zero
-    {D : StationaryModel} (S : E3PhysicalComponentSignInput D)
+    {D : StationaryModel} (S : CoherentE3Input D)
     (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
     (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
     (N A : ℕ) (hI : ∀ n ∈ I, n ≤ N)
@@ -158,7 +159,7 @@ theorem inner_translate_regularizedCutoff_eq_zero
 /-- Exact second moment additivity survives regularization with a separate
 averaging measure at each dyadic level. -/
 theorem norm_regularizedCutoff_sq_eq_sum
-    {D : StationaryModel} (S : E3PhysicalComponentSignInput D)
+    {D : StationaryModel} (S : CoherentE3Input D)
     (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
     (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ) :
     ‖regularizedCutoff D hfinite I s η‖ ^ 2 =
@@ -185,7 +186,7 @@ theorem norm_regularizedCutoff_sq_eq_sum
 /-- The physical second moment is linear in the number of bands,
 not quadratic in that number. -/
 theorem norm_regularizedCutoff_sq_le
-    {D : StationaryModel} (S : E3PhysicalComponentSignInput D)
+    {D : StationaryModel} (S : CoherentE3Input D)
     (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
     (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
     (hη : ∀ n ∈ I, ∀ a ∈ s n, 0 ≤ η n a)
@@ -209,7 +210,7 @@ theorem exists_regularizedCutoff_secondMoment_bound
     (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
     (hradius : ActualRadiusCircuitInterface D E)
     (hcross : ActualSameScaleCrossingInterface D E)
-    (S : E3PhysicalComponentSignInput D) :
+    (S : CoherentE3Input D) :
     ∃ K : ℝ, 0 < K ∧ ∀ (I : Finset ℕ) (s : ℕ → Finset Lattice)
       (η : ℕ → Lattice → ℝ),
       (∀ n ∈ I, ∀ a ∈ s n, 0 ≤ η n a) →
@@ -217,7 +218,7 @@ theorem exists_regularizedCutoff_secondMoment_bound
       ‖regularizedCutoff D (actualOddFiniteField D E hradius) I s η‖ ^ 2 ≤
         (I.card : ℝ) * K := by
   obtain ⟨K, hK, hbound⟩ :=
-    exists_uniform_originalEvenMoment_allLevels_bound D E hradius hcross S 1
+    coherent_exists_uniform_originalEvenMoment_allLevels_bound D E hradius hcross S 1
   refine ⟨K, hK, fun I s η hη hsum => ?_⟩
   apply norm_regularizedCutoff_sq_le S _ I s η hη hsum K
   intro n hn
@@ -229,7 +230,7 @@ theorem exists_regularizedCutoff_secondMoment_bound
 mass-residual theorem. The dyadic radius and the averaging radius
 are measured on the original integer lattice. -/
 theorem regularizedCutoff_covarianceRange
-    {D : StationaryModel} (S : E3PhysicalComponentSignInput D)
+    {D : StationaryModel} (S : CoherentE3Input D)
     (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
     (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
     (N A : ℕ) (hI : ∀ n ∈ I, n ≤ N)
@@ -250,7 +251,7 @@ theorem regularizedCutoff_covarianceRange
 projection-error bound, using only the previously audited physical band
 covariance and a uniform second moment of the unaveraged bands. -/
 theorem regularizedCutoff_projection_errors
-    {D : StationaryModel} (S : E3PhysicalComponentSignInput D)
+    {D : StationaryModel} (S : CoherentE3Input D)
     (hfinite : ∀ seed : OddFaceIndex, ∀ᵐ ω ∂D.π, FiniteComponentAt seed.1 ω)
     (I : Finset ℕ) (s : ℕ → Finset Lattice) (η : ℕ → Lattice → ℝ)
     (N A : ℕ) (hI : ∀ n ∈ I, n ≤ N)

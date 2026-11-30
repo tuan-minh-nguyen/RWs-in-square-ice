@@ -54,3 +54,5 @@ audit_o2_module_axioms SquareIce.Analysis.O2RealProjection
 audit_o2_module_axioms SquareIce.Analysis.O2ProjectionErrors
 
 audit_o2_module_axioms SquareIce.Analysis.O2RegularizedCutoff
+
+audit_o2_module_axioms SquareIce.Analysis.O2CoherentBandMoments
