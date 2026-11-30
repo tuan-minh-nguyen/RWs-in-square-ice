@@ -504,8 +504,10 @@ theorem cellSkewCurrent_pairing (U : Rect) (g : Face U → ℝ)
       edgeWeight U e * B e * cellSkewCurrent U g A e =
         ∑ z : Face U, B e * weightedPlaquetteCurrent U g A z e := by
     unfold cellSkewCurrent
-    rw [← Finset.mul_sum]
-    field_simp [(edgeWeight_pos U e).ne'] <;> ring
+    calc
+      _ = B e * ∑ z : Face U, weightedPlaquetteCurrent U g A z e := by
+        field_simp [(edgeWeight_pos U e).ne'] <;> ring
+      _ = _ := Finset.mul_sum _ _ _
   simp_rw [hterm]
   rw [Finset.sum_comm]
   congr 1
@@ -630,9 +632,13 @@ theorem abs_cellSkewCurrent_pairing_le_scaled (U : Rect) (g : Face U → ℝ)
         (Finset.sum_le_sum fun z _ => current_face_pairing_bound U g A B hH hM ht hg hA z)
         (inv_nonneg.mpr (area_pos U).le)
     _ = _ := by
-      rw [← Finset.mul_sum, Finset.sum_add_distrib,
-        ← Finset.mul_sum, ← Finset.mul_sum, sum_cellFaceEdgeSq,
-        sum_cellFaceEdgeSq, norm_sq_eq_unnormalizedEnergy, norm_sq_eq_unnormalizedEnergy]
+      have hs : (∑ z : Face U, H * M *
+          (t * cellFaceEdgeSq U A z + t⁻¹ * cellFaceEdgeSq U B z)) =
+          H * M * (t * (∑ z : Face U, cellFaceEdgeSq U A z) +
+            t⁻¹ * ∑ z : Face U, cellFaceEdgeSq U B z) := by
+        simp only [Finset.mul_sum, Finset.sum_add_distrib]
+      rw [hs, sum_cellFaceEdgeSq, sum_cellFaceEdgeSq,
+        norm_sq_eq_unnormalizedEnergy, norm_sq_eq_unnormalizedEnergy]
       ring
 
 /-- Quantitative local current bound used in qmom, with universal constant
