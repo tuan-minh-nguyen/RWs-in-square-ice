@@ -51,7 +51,7 @@ theorem streamOperator_constant_pairing_sq_le (U : Rect)
       _ = (p 0 ^ 2 + p 1 ^ 2) *
           ((∑ z : Face U, faceA U B z ^ 2) +
             ∑ z : Face U, faceB U B z ^ 2) := by
-        simp only [Finset.mul_sum, Finset.sum_add_distrib]
+        simp only [mul_add, Finset.mul_sum, Finset.sum_add_distrib]
       _ ≤ _ := by
         rw [unnormalizedEnergy_eq]
         exact mul_le_mul_of_nonneg_left
@@ -86,8 +86,9 @@ theorem streamOperator_constant_norm_sq_le_meanSq (U : Rect)
   change ‖W‖ ^ 2 ≤ _
   by_cases hW : W = 0
   · rw [hW, norm_zero]
-    exact mul_nonneg (mul_nonneg (by norm_num) (cellFaceMeanSq_nonneg U g))
-      (sq_nonneg _)
+    simpa only [zero_pow (by decide : (2 : ℕ) ≠ 0)] using
+      (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) (cellFaceMeanSq_nonneg U g))
+        (sq_nonneg ‖constantField U p‖))
   have hpos : 0 < ‖W‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hW)
   have h := streamOperator_constant_pairing_sq_le U g p W
   change (inner ℝ W W) ^ 2 ≤ _ at h
@@ -131,7 +132,7 @@ theorem localMinimizer_energy_le_faceMeanSq (U : Rect)
   have hq : ‖q‖ ^ 2 = ‖WithLp.snd P‖ ^ 2 :=
     FiniteCell.Response.Grid.datumConstant_norm_sq U _
   dsimp only [K] at h hK hsrc
-  rw [hp,hq] at h
+  rw [hp] at h
   rw [hp] at hK
   rw [hq] at hsrc
   linarith only [h,hK,hsrc]
@@ -149,7 +150,10 @@ theorem localMinimizer_primal_norm_sq_split (U : Rect)
   have h : inner ℝ (datumConstant U (WithLp.fst P))
       (dirichletGradient U (localPotential U 1 one_pos g P)) = 0 := by
     rw [datum_constant_inner, datum_mean_potZero U _ ⟨_, rfl⟩, inner_zero_right]
-  rw [real_inner_comm, h]
+  have h' : inner ℝ (dirichletGradient U (localPotential U 1 one_pos g P))
+      (datumConstant U (WithLp.fst P)) = 0 := by
+    rw [real_inner_comm, h]
+  simp only [h, h']
   change _ = ‖datumConstant U (WithLp.fst P)‖ ^ 2 +
       ‖dirichletGradient U (localPotential U 1 one_pos g P)‖ ^ 2
   ring
