@@ -48,11 +48,13 @@ theorem dyadic_moser_sequence_bound (a : ℕ → ℝ)
       (2 : ℝ) ^ (2 * (j + 1) + 16) * a (j + 1) ≤
           2 ^ (2 * (j + 1) + 16) * (2 ^ (14 + 2 * j) * a j ^ 2) := hs
       _ = (2 ^ (2 * j + 16) * a j) ^ 2 := by
-        rw [mul_pow, ← pow_mul]
-        rw [← mul_assoc, ← pow_add]
-        congr 1
-        congr 1
-        omega
+        calc
+          _ = (2 : ℝ) ^ ((2 * (j + 1) + 16) + (14 + 2 * j)) * a j ^ 2 := by
+            rw [pow_add]
+            ring
+          _ = (2 : ℝ) ^ ((2 * j + 16) * 2) * a j ^ 2 := by
+            rw [show (2 * (j + 1) + 16) + (14 + 2 * j) = (2 * j + 16) * 2 by omega]
+          _ = _ := by rw [pow_mul, mul_pow]
       _ ≤ (((2 : ℝ) ^ 16 * a 0) ^ (2 ^ j)) ^ 2 := hsq
       _ = _ := by rw [← pow_mul, pow_succ (2 : ℕ)]
 
@@ -173,19 +175,13 @@ theorem joinedMoser_shift_sq_le_of_generator
     dsimp [a]
     rw [he]
     -- Clear the exact positive normalization on both sides.
-    have hnorm : joinedShiftPowerMoment U (4 * 2 ^ j) b f / m ≤
-        2 ^ (14 + 2 * j) *
-          (joinedShiftPowerMoment U (2 * 2 ^ j) b f / m) ^ 2 := by
-      rw [div_pow, ← mul_div_assoc]
-      apply (le_div_iff₀ (pow_pos hm 2)).mpr
-      rw [div_mul_eq_mul_div]
-      have heq : joinedShiftPowerMoment U (4 * 2 ^ j) b f * m ^ 2 / m =
-          m * joinedShiftPowerMoment U (4 * 2 ^ j) b f := by
-        field_simp [hm.ne']
-        <;> ring
-      rw [heq]
-      exact h
-    exact hnorm
+    have hh := (div_le_div_right (pow_pos hm 2)).mpr h
+    calc
+      joinedShiftPowerMoment U (4 * 2 ^ j) b f / m =
+          (m * joinedShiftPowerMoment U (4 * 2 ^ j) b f) / m ^ 2 := by
+        field_simp [hm.ne'] <;> ring
+      _ ≤ _ := hh
+      _ = _ := by rw [div_pow]; ring
   have h := dyadic_moser_pointwise_bound a ha ha0 hrec
     (joinedWeight U x / m) (shift b (f x) ^ 2)
     (div_pos (joinedWeight_pos U x) hm) hpoint

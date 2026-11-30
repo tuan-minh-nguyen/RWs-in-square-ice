@@ -172,7 +172,35 @@ theorem streamOperator_constantField_abs_le (U : Rect)
   have hsum :
       (∑ z : Face U, (faceA U F z + faceB U F z)) = edgeWeight U e := by
     rw [Finset.sum_add_distrib, sum_faceA, sum_faceB]
-    cases e <;> simp [F, edgeWeight]
+    cases e with
+    | inl e =>
+      have h₁ : (∑ z : HEdge U, coordWeight U.n z.2 * F (Sum.inl z)) =
+          coordWeight U.n e.2 := by
+        rw [Finset.sum_eq_single e]
+        · simp [F]
+        · intro z _ hz
+          simp [F, hz]
+        · simp
+      have h₂ : (∑ z : VEdge U, coordWeight U.m z.1 * F (Sum.inr z)) = 0 := by
+        apply Finset.sum_eq_zero
+        intro z _
+        simp [F]
+      rw [h₁, h₂, add_zero]
+      rfl
+    | inr e =>
+      have h₁ : (∑ z : HEdge U, coordWeight U.n z.2 * F (Sum.inl z)) = 0 := by
+        apply Finset.sum_eq_zero
+        intro z _
+        simp [F]
+      have h₂ : (∑ z : VEdge U, coordWeight U.m z.1 * F (Sum.inr z)) =
+          coordWeight U.m e.1 := by
+        rw [Finset.sum_eq_single e]
+        · simp [F]
+        · intro z _ hz
+          simp [F, hz]
+        · simp
+      rw [h₁, h₂, zero_add]
+      rfl
   have hconstA (z : Face U) : faceA U (constantField U p) z = p 0 := by
     simp only [faceA, constantField_h]
     ring
@@ -184,7 +212,11 @@ theorem streamOperator_constantField_abs_le (U : Rect)
     rw [inner_eq_edgeInner]
     unfold edgeInner
     congr 1
-    simp [F]
+    rw [Finset.sum_eq_single e]
+    · simp [F]
+    · intro z _ hz
+      simp [F, hz]
+    · simp
   have hpair : area U * streamForm U g F (constantField U p) =
       edgeWeight U e * K e := by
     have he : streamForm U g F (constantField U p) =

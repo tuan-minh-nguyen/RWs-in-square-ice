@@ -214,14 +214,6 @@ theorem vertexFourth_le_inhomogeneous_square (U : Rect) (hU : U.m = U.n)
       ring
     rw [hA, hB] at h
     exact h
-  have hA : 0 ≤ vertexSq U f := by
-    apply Finset.sum_nonneg
-    intro x _
-    simpa only [pow_two, mul_assoc] using
-      mul_nonneg (vertexWeight_pos U x).le (sq_nonneg (f x))
-  have hBx : 0 ≤ horizontalEnergy U (gradient U f) := horizontalEnergy_nonneg _ _
-  have hBy : 0 ≤ verticalEnergy U (gradient U f) := verticalEnergy_nonneg _ _
-
   rw [hC, hR, ← hU] at hfour
   let M : ℝ := (U.m : ℝ)⁻¹ * vertexSq U f
   have hprod : (M + 2 * Y) * (M + 2 * X) ≤

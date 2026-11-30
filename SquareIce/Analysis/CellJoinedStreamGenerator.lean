@@ -42,7 +42,10 @@ private lemma cycleRate_skew {ι : Type*} [DecidableEq ι]
     (a b c d x y : ι) :
     cycleRate a b c d y x = -cycleRate a b c d x y := by
   unfold cycleRate
-  simp only [orderedBondIndicator_swap]
+  rw [orderedBondIndicator_swap a b x y, orderedBondIndicator_swap b a x y,
+    orderedBondIndicator_swap b c x y, orderedBondIndicator_swap c b x y,
+    orderedBondIndicator_swap c d x y, orderedBondIndicator_swap d c x y,
+    orderedBondIndicator_swap d a x y, orderedBondIndicator_swap a d x y]
   ring
 
 private lemma sum_orderedBondIndicator_row {ι : Type*} [Fintype ι]
@@ -199,8 +202,18 @@ theorem weightedHalfPowerSum_joinedStream_eq_two_bondHalfPowerSum
         mass_mul_joinedStreamGenerator]
       ring
   unfold weightedHalfPowerSum
-  simp_rw [hterm, Finset.sum_add_distrib]
-  rw [joinedStreamRate_halfPower_cancel, add_zero]
+  calc
+    _ = ∑ x, ∑ y,
+        (joinedWeight U x * offDiag (joinedGenerator U) x y *
+          halfPowerIncrementSq n b (f y) (f x) +
+        joinedStreamRate U g x y * halfPowerIncrementSq n b (f y) (f x)) := by
+      apply Finset.sum_congr rfl
+      intro x _
+      apply Finset.sum_congr rfl
+      intro y _
+      exact hterm x y
+    _ = _ := by
+      simp only [Finset.sum_add_distrib, joinedStreamRate_halfPower_cancel, add_zero]
 
 /-- Exact unnormalized skew pairing of a single oriented plaquette. -/
 private lemma cycleRate_pairing {ι : Type*} [Fintype ι] [DecidableEq ι]
