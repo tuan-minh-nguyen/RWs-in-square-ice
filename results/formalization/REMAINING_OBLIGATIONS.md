@@ -756,44 +756,46 @@ replacement for the transfer.
 
 ### O3 — Finite cells, source equations and changing-cell Moser control
 
-Submitted for elaboration: `CellInhomogeneousSobolev.lean` extends the
-weighted chain variation and fourth-moment estimate to arbitrary boundary
-values on the square. The audit is registered; no verified completion is
-claimed. `CellJoinedInhomogeneousSobolev.lean` subsequently submits the exact
-two-copy fourth-moment and energy identities, the joined Sobolev bound, and
-its shifted-power specialization. Physical generator/source identification,
-the uniform iteration and changing-field estimates remain obligations.
-`CellJoinedMoserDoubling.lean` submits the defect-retaining source/Sobolev
-successor inequality and the normalized exponent-doubling estimate for the
-general finite generator under its explicit source and bond hypotheses.
-All three modules require Lean elaboration and registered audits. The
-physical generator and probabilistic estimates remain open.
-`CellJoinedMoserIteration.lean` submits the complete dyadic iteration of the
-conditional doubling inequality to a pointwise bound independent of vertex
-mass. `CellJoinedQjoin.lean` adds a centred residual representative chosen
-before all tests. Both require elaboration and audits; the actual signed
-stream generator, source bound, negative-field application and physical
-`qmax` remain to be connected. `CellJoinedStreamGenerator.lean` submits the
-signed plaquette circulation, its row and column identities, and the exact
-cancellation in the half-power energy. The same module now submits the exact generator pairing with the physical
-two-cell bilinear form, retaining the signs and all edge weights. The
-conductance bound from masked height increments still requires a proof.
-`CellJoinedPhysicalSource.lean` submits the all-test identity with the actual
-centred residual and common bond source, including every shifted power.
-The same module submits the uniform pointwise source estimate using a
-single-edge test and the exact sums of the two plaquette averages. These
-additions are not yet verified. `CellJoinedPhysicalSource.lean` also submits
-the negative-field source identity and the two-sided squared maximum estimate
-with the original joined mass and common centred potential, conditional on the
-geometric bound of the skew rates by the conductances. Its existing audit now
-includes these declarations. Neither elaboration nor the audit has been
-confirmed. The actual masked-rate bound, the final passage to the manuscript's
-`qmax` (including both original potentials and the zero-shift limit), and
-changing-field statistics remain open. O3 is not closed.
+**Submitted, not yet certified:** the finite deterministic proof of
+`lem:cell.maximum` now reaches the original two potentials under the
+unit adjacent-face increment bound. The following modules form the
+dependency chain.
 
-**Status:** strong finite-cell algebra; incomplete physical source and Moser/
-statistical iteration. Square-cell hU4 is already checked, but this is one
-side of the cell programme, not cell scalarity or changing-field statistics.
+- `CellInhomogeneousSobolev.lean` and `CellJoinedInhomogeneousSobolev.lean`:
+  weighted chain variation, unrestricted-boundary fourth-moment bound and
+  exact joined energy/moment identities.
+- `CellJoinedMoserDoubling.lean` and `CellJoinedMoserIteration.lean`:
+  defect-retaining source recurrence, normalized exponent doubling and
+  pointwise limit independent of the minimum vertex mass.
+- `CellJoinedQjoin.lean`: one centred residual representative for every
+  compatible test, with no zero-boundary assumption on the residual.
+- `CellJoinedStreamGenerator.lean`: exact signed plaquette pairing,
+  weighted row/column identities and half-power cancellation. The new
+  positive-edge regrouping identifies the horizontal coefficient as the
+  upper-minus-lower face value and the vertical coefficient as the
+  left-minus-right face value. The signed copies cancel on every
+  identified boundary edge. Full-weight edges use the unit adjacent-face
+  increment bound; no bound on the absolute stream is used for the rates.
+  The one-cell and nonconstant two-cell clients are included in the audit.
+- `CellJoinedPhysicalSource.lean`: all-test physical source identity,
+  pointwise source bound, both-sign iteration, exact normalized joined
+  second moment, removal of the positive shift with one common centred
+  residual, and the original two-potential maximum estimate (all pairs of
+  vertices, controlling the sum of the separate maxima). The new
+  `fieldCellFaceData_adjacent_bound` transports the full-plane unit
+  increment bound through the actual grid-offset cell restriction.
+
+All new declarations are submitted for Lean elaboration and registered
+axiom audits. The mathematical proof was independently tested by exact
+rational enumeration on 150 cell/field combinations of sizes 1 through 5
+in both directions, with 84,000 ordered vertex-pair checks of the
+regrouping and rate bound (not a Lean verification).
+No completed build or audit for these additions has been confirmed.
+The actual common-law masked-field realization and its unit increments
+must still be connected to the restriction theorem; the changing-cell
+probabilistic estimates remain open. Square-cell hU4 is already checked,
+but this is not cell scalarity or changing-cell statistics. O3 is not
+closed.
 
 Needed:
 
