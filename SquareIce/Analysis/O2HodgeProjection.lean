@@ -49,8 +49,11 @@ theorem adjoint_curlGradient (D : StationaryModel)
   rw [(curlGradient D).adjoint_inner_right, PiLp.inner_apply, Fin.sum_univ_two]
   simp only [curlGradient_zero, curlGradient_one, inner_add_right, inner_neg_left,
     inner_neg_right]
-  rw [← adjoint_phaseDifference D (-step 1), ← adjoint_phaseDifference D (-step 0)]
-  simp only [neg_neg] at *
+  have h1 : (phaseDifference D (-step 1))† = phaseDifference D (step 1) := by
+    simpa only [neg_neg] using adjoint_phaseDifference D (-step 1)
+  have h0 : (phaseDifference D (-step 0))† = phaseDifference D (step 0) := by
+    simpa only [neg_neg] using adjoint_phaseDifference D (-step 0)
+  rw [← h1, ← h0]
   simp only [ContinuousLinearMap.adjoint_inner_right]
 
 /-- The original augmented translations commute, hence so do all differences. -/
@@ -148,8 +151,7 @@ theorem massive_hodge_identity (D : StationaryModel)
     have h := walkResolvent_phaseMassiveOperator_apply D 2 hμ (Y k)
     simp only [phaseMassiveOperator, add_apply, smul_apply,
       ContinuousLinearMap.id_apply, map_add, map_smul] at h
-    rw [← h]
-    abel
+    exact eq_sub_of_add_eq (by simpa only [add_comm] using h)
   rw [← he, ← hodge_identity D Y k]
   fin_cases k
   · simp only [PiLp.add_apply, forwardGradient_zero, curlGradient_zero,
