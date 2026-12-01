@@ -36,7 +36,7 @@ open SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 4000000
 
 /-- The native component amplitudes at distinct dyadic levels are orthogonal
 on any common good finite set, at any two sampled faces. -/
@@ -129,8 +129,9 @@ theorem sum_averagedAmplitude_sq_le
       rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro a ha
+      unfold componentMoment
       rw [Finset.mul_sum]
-      simp only [componentMoment, pow_two]
+      simp only [pow_two]
 
 /-- One conditional signed sum, with all averages on the same sign space. -/
 def conditionalRegularized (u : Finset OddFaceIndex) {ω : Environment}
@@ -199,7 +200,7 @@ theorem expect_conditionalRegularized_pow_le
   have hn : 0 ≤ ComponentSigns.energy Finset.univ
       (fun c => ∑ j ∈ I, averagedAmplitude u hu s η x j c) := by
     unfold ComponentSigns.energy
-    positivity
+    exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hC : 0 ≤ (ComponentSigns.oddDF (q + 1) : ℝ) := by positivity
   calc
     _ ≤ (ComponentSigns.oddDF (q + 1) : ℝ) *
@@ -292,14 +293,15 @@ theorem selectedFieldCoherent_conditionalRegularized
     SelectedFieldCoherent (fun {ω} (hu : GoodSeeds u ω) ε =>
       conditionalRegularized u hu I s η x ε ^ k) := by
   intro ω ζ hω hζ hgeom ε
-  congr 1
+  apply congrArg (fun v : ℝ => v ^ k)
   unfold conditionalRegularized
   apply Finset.sum_congr rfl
   intro j hj
   apply Finset.sum_congr rfl
   intro a ha
-  rw [selectedFieldCoherent_conditionalNormalizedBand (dyadicScale j) u (x - a)
-    hω hζ hgeom ε]
+  exact congrArg (fun v : ℝ => η j a * v)
+    (selectedFieldCoherent_conditionalNormalizedBand (dyadicScale j) u (x - a)
+      hω hζ hgeom ε)
 
 /-- The original normalized, regularized finite interval at one face. -/
 def originalRegularizedValue (D : StationaryModel)
@@ -542,6 +544,7 @@ theorem coeFn_regularizedCutoff
       change (η j z : ℂ) * _ = _
       change (translateLp D 2 (-z) (dyadicObservable D hfinite j)) a = _ at ht
       rw [ht]
+      rfl
     filter_upwards [Lp.coeFn_fun_finsetSum (s j) (fun z =>
         (η j z : ℂ) • translateLp D 2 (-z) (dyadicObservable D hfinite j)),
       ae_all_iff.mpr hrow] with a hsum hrows
@@ -554,7 +557,9 @@ theorem coeFn_regularizedCutoff
   rw [hsum]
   unfold phaseRegularizedValue
   push_cast
-  exact Finset.sum_congr rfl (fun j hj => hrows j)
+  apply Finset.sum_congr rfl
+  intro j hj
+  simpa only [Complex.ofReal_sum, Complex.ofReal_mul] using hrows j
 
 private lemma measurable_phaseRegularizedValue
     (D : StationaryModel)
@@ -569,8 +574,8 @@ private lemma measurable_phaseRegularizedValue
   apply measurable_const.mul
   let B := AEActualBandData.dyadicBand D hfinite j
   have he : (fun a : Ω => normalizedPhaseValue B a.2 (-z) a.1) =
-      fun a : Ω => if a.2 = 0 then B.normalizedValue (-z) a.1
-        else B.normalizedValue (-z - phaseOneAnchor) (translate phaseOneAnchor a.1) := by
+      fun a : Ω => if a.2 = 0 then AEActualBandData.normalizedValue B (-z) a.1
+        else AEActualBandData.normalizedValue B (-z - phaseOneAnchor) (translate phaseOneAnchor a.1) := by
     funext a
     rcases phase_anchor_eq_zero_or_one a.2 with h | h
     · simp [h, normalizedPhaseValue_zero]
@@ -649,6 +654,8 @@ theorem exists_regularizedCutoff_augmented_even_bound
   have hphase (σ : Phase) :
       (∫ ω, f (ω, σ) ^ (2 * (q + 1)) ∂D.π) ≤ C * (I.card : ℝ) ^ (q + 1) := by
     simp only [f, phaseRegularizedValue_eq_original]
+    change (∫ ω, (fun ω' => originalRegularizedValue D hfinite I s η
+      (-phaseAnchor σ) ω' ^ (2 * (q + 1))) (translateEquiv (phaseAnchor σ) ω) ∂D.π) ≤ _
     rw [MeasurePreserving.integral_comp' (f := translateEquiv (phaseAnchor σ))
       (D.stationary (phaseAnchor σ))]
     exact hbound I s η (-phaseAnchor σ) hI hη hsum
@@ -693,8 +700,8 @@ theorem exists_regularizedCutoff_eLpNorm_bound
   have hnorm' : (eLpNorm u (n : ℝ≥0∞) (law D)).toReal =
       (∫ a, ‖u a‖ ^ n ∂law D) ^ c := by
     rw [he]
-    simp only [ENNReal.toReal_natCast, Real.rpow_natCast, c,
-      ENNReal.toReal_ofReal (Real.rpow_nonneg hnonneg _)]
+    simp only [ENNReal.toReal_natCast, Real.rpow_natCast, c]
+    exact ENNReal.toReal_ofReal (Real.rpow_nonneg hnonneg _)
   calc
     _ ≤ (eLpNorm u (n : ℝ≥0∞) (law D)).toReal :=
       ENNReal.toReal_mono hu.eLpNorm_ne_top hnorm

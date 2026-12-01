@@ -1,3 +1,4 @@
+import SquareIce.Analysis.NonperiodicFiniteRange
 import SquareIce.Analysis.O2FiniteSpectralDensity
 import SquareIce.Analysis.O2RegularizedCutoff
 
@@ -12,7 +13,7 @@ explicit hypotheses. Pending elaboration and axiom audit.
 -/
 
 open scoped BigOperators ENNReal InnerProduct ComplexConjugate
-open MeasureTheory UnitAddTorus RCLike
+open MeasureTheory UnitAddTorus RCLike InnerProductSpace
 open Classical
 
 namespace SquareIce.Analysis.O2CutoffSpectralDensity

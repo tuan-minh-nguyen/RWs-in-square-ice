@@ -1,3 +1,4 @@
+import SquareIce.Analysis.NonperiodicFiniteRange
 import SquareIce.Analysis.O2RegularizedCutoff
 import SquareIce.Analysis.O2LowFrequency
 
