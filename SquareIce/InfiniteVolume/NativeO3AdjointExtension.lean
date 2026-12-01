@@ -478,7 +478,7 @@ theorem canonicalExtendedDensity_eq_base_add_divergence
     have he := congrArg (fun z : ℝ => s⁻¹*z) h
     dsimp only at he
     dsimp only [localGradient,localResidual]
-    linarith only [he]
+    nlinarith only [he]
 
 
 end
