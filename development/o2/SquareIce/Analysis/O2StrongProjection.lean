@@ -12,7 +12,7 @@ The two-forward-component identification is treated separately.
 Pending elaboration and axiom audit.
 -/
 
-open scoped InnerProductSpace ComplexConjugate Topology
+open scoped InnerProduct InnerProductSpace ComplexConjugate Topology
 open InnerProductSpace RCLike Filter
 
 namespace SquareIce.Analysis.O2StrongProjection
