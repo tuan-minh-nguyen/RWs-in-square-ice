@@ -1,0 +1,31 @@
+import SquareIce.Components.O3LocalDependence
+
+set_option pp.fullNames true
+set_option pp.explicit true
+
+#check @SquareIce.ComponentBandBridge.O3LocalDependence.BoxArrowAgreement
+#print axioms SquareIce.ComponentBandBridge.O3LocalDependence.BoxArrowAgreement
+
+#check @SquareIce.ComponentBandBridge.O3LocalDependence.normalizedHeight_eq_of_boxArrowAgreement
+#print axioms SquareIce.ComponentBandBridge.O3LocalDependence.normalizedHeight_eq_of_boxArrowAgreement
+
+#check @SquareIce.ComponentBandBridge.O3LocalDependence.component_containedInBox_of_active
+#print axioms SquareIce.ComponentBandBridge.O3LocalDependence.component_containedInBox_of_active
+
+#check @SquareIce.ComponentBandBridge.O3LocalDependence.normalizedValue_eq_of_heightBox
+#print axioms SquareIce.ComponentBandBridge.O3LocalDependence.normalizedValue_eq_of_heightBox
+
+#check @SquareIce.ComponentBandBridge.O3LocalDependence.normalizedValue_eq_of_arrowBox
+#print axioms SquareIce.ComponentBandBridge.O3LocalDependence.normalizedValue_eq_of_arrowBox
+
+#check @SquareIce.ComponentBandBridge.O3LocalDependence.saturatedNormalizedValue_eq_of_translatedArrowBox
+#print axioms SquareIce.ComponentBandBridge.O3LocalDependence.saturatedNormalizedValue_eq_of_translatedArrowBox
+
+#check @SquareIce.ComponentBandBridge.O3LocalDependence.cumulativeNormalizedPhaseValue_eq_of_translatedArrowBox
+#print axioms SquareIce.ComponentBandBridge.O3LocalDependence.cumulativeNormalizedPhaseValue_eq_of_translatedArrowBox
+
+#check @SquareIce.ComponentBandBridge.O3LocalDependence.exists_even_center_for_cell
+#print axioms SquareIce.ComponentBandBridge.O3LocalDependence.exists_even_center_for_cell
+
+#check @SquareIce.ComponentBandBridge.O3LocalDependence.exists_cumulativeCellData_arrowBox
+#print axioms SquareIce.ComponentBandBridge.O3LocalDependence.exists_cumulativeCellData_arrowBox
