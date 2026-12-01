@@ -260,8 +260,9 @@ theorem ae_cumulativePhase_adjacent_abs_le_one (D : StationaryModel)
   filter_upwards [hfin] with ω hω
   intro u v huv
   rw [cumulativePhaseValue_sub_eq_cumulativeFaceGradient D hfinite N σ huv ω hω]
-  apply abs_cumulativeFaceGradient_le_one N _ _ hω
-  simpa only [sub_eq_add_neg] using adjacent_add (-phaseAnchor σ) huv
+  exact abs_cumulativeFaceGradient_le_one N
+    (by simpa only [sub_eq_add_neg] using adjacent_add (-phaseAnchor σ) huv)
+    (translate (phaseAnchor σ) ω) hω
 
 /-- The very same field satisfies the finite-cell conductance hypothesis at
 every actual offset, on the full fair environment/phase law. -/
