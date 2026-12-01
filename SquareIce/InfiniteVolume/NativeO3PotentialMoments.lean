@@ -198,5 +198,109 @@ theorem exists_nativeCellPotentialMaxSq_four_bound
           (mul_le_mul_of_nonneg_left hn hCH.le)) hB
     _ = _ := by dsimp [B]; ring
 
+
+/-- The two local base-density second moments, with exactly the same
+cell field and datum as the potential and energy moments. -/
+theorem exists_nativeCellBaseDensities_sq_bound
+    (D : StationaryModel) (E : CrossingArmTails Environment Lattice Lattice D.π)
+    (hradius : ActualRadiusCircuitInterface D E)
+    (hcross : ActualSameScaleCrossingInterface D E)
+    (S : E3PhysicalComponentSignInput D) (L : ℝ) (hL : 0 ≤ L) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (U : Rect) (P : Datum2) (s : ℝ),
+      (Fintype.card (Face U) : ℝ) ≤ 4^N →
+      1 ≤ s → (N+1 : ℝ) ≤ L*s^2 →
+      ‖WithLp.fst P‖ ≤ 2 → ‖WithLp.snd P‖ ≤ 2*s →
+      (∫ a,
+        let g := augmentedCellFaceData
+          (cumulativeAugmentedFaceField D (actualOddFiniteField D E hradius) N) U a 0
+        vertexInner U (cellBaseEnergyDensity U g P) (cellBaseEnergyDensity U g P) +
+          vertexInner U (cellBaseResidualDensity U g P s)
+            (cellBaseResidualDensity U g P s)
+        ∂(law D).prod (offsetLaw U)) ≤ C*s^8 := by
+  obtain ⟨CE,hCE,henergy⟩ :=
+    exists_nativeLocalEnergy_even_bound_of_scale D E hradius hcross S 1 L hL
+  obtain ⟨CH,hCH,hheight⟩ :=
+    exists_nativeCellFaceMaxSq_pow_bound D E hradius hcross S 2
+  refine ⟨1024*(1+CH*L^6+CE),by positivity,?_⟩
+  intro N U P s hcard hs hN hp hq
+  let hfinite := actualOddFiniteField D E hradius
+  let G := cumulativeAugmentedFaceField D hfinite N
+  have hrange : ∀ σ x, (Set.range (fun ω => G.toFun (ω,σ) x)).Finite :=
+    cumulativeNormalized_finiteRange D hfinite N
+  let A := augmentedJointCellDataMapOfFiniteRange G hrange U 0
+  let μ := (law D).prod (offsetLaw U)
+  let f : (Face U → ℝ) → ℝ := fun g =>
+    vertexInner U (cellBaseEnergyDensity U g P) (cellBaseEnergyDensity U g P) +
+      vertexInner U (cellBaseResidualDensity U g P s) (cellBaseResidualDensity U g P s)
+  let e : (Face U → ℝ) → ℝ := fun g => localCellEnergy U g P ^ 2
+  let h : (Face U → ℝ) → ℝ := fun g => cellFaceMaxSq U g ^ 2
+  have hspos : 0 < s := by linarith
+  have hs4 : 0 < s^4 := pow_pos hspos _
+  have hpoint (g : Face U → ℝ) :
+      f g ≤ 1024*(1+(s^4)⁻¹*h g+s^4*e g) := by
+    let H := Real.sqrt (cellFaceMaxSq U g)
+    have hH : 0 ≤ H := Real.sqrt_nonneg _
+    have hH2 : H^2 = cellFaceMaxSq U g := Real.sq_sqrt (cellFaceMaxSq_nonneg U g)
+    have hg (z : Face U) : |g z| ≤ H := by
+      apply (sq_le_sq₀ (abs_nonneg _) hH).mp
+      rw [sq_abs,hH2]
+      exact Finset.le_sup' (fun z : Face U => g z^2) (Finset.mem_univ z)
+    have hd := cellBaseDensities_vertexSq_le U g P hs hH hg
+      (fun j => (datum_component_abs_le_norm (WithLp.fst P) j).trans hp)
+      (fun j => (datum_component_abs_le_norm (WithLp.snd P) j).trans hq)
+    let X := localCellEnergy U g P
+    have hprod : (s^2+H^2)*X ≤
+        1+(s^4)⁻¹*(H^2)^2+s^4*X^2 := by
+      have h1 : (s^2+H^2)*X ≤
+          ((s^2+H^2)^2/(s^4)+s^4*X^2)/2 := by
+        have hsq := sq_nonneg ((s^2+H^2)/s^2-s^2*X)
+        have he : ((s^2+H^2)/s^2-s^2*X)^2 =
+            (s^2+H^2)^2/(s^4)+s^4*X^2-2*(s^2+H^2)*X := by
+          field_simp [hspos.ne'] <;> ring
+        rw [he] at hsq
+        linarith only [hsq]
+      have h2 : (s^2+H^2)^2 ≤ 2*(s^4+(H^2)^2) := by
+        nlinarith [sq_nonneg (s^2-H^2)]
+      have h3 := div_le_div_of_nonneg_right h2 hs4.le
+      have h4 : 2*(s^4+(H^2)^2)/s^4 = 2*(1+(s^4)⁻¹*(H^2)^2) := by
+        field_simp [hspos.ne'] <;> ring
+      rw [h4] at h3
+      linarith only [h1,h3,mul_nonneg hs4.le (sq_nonneg X)]
+    change f g ≤ _
+    calc
+      _ ≤ 1024*(s^2+H^2)*X := hd
+      _ ≤ 1024*(1+(s^4)⁻¹*(H^2)^2+s^4*X^2) := by
+        have hh := mul_le_mul_of_nonneg_left hprod (by norm_num : (0:ℝ) ≤ 1024)
+        linarith only [hh]
+      _ = _ := by rw [hH2]; rfl
+  have hE : (∫ a, e (A.toFun a) ∂μ) ≤ CE*s^4 :=
+    henergy N U P s hs hN hp hq
+  have hH : (∫ a, h (A.toFun a) ∂μ) ≤ CH*(N+1:ℝ)^6 :=
+    hheight N U hcard
+  have hn := pow_le_pow_left₀ (by positivity : 0 ≤ (N+1:ℝ)) hN 6
+  rw [mul_pow, ← pow_mul] at hn
+  have hheight' : (∫ a, h (A.toFun a) ∂μ) ≤ CH*(L^6*s^12) :=
+    hH.trans (mul_le_mul_of_nonneg_left hn hCH.le)
+  have h1 : 1 ≤ s^8 := one_le_pow₀ hs
+  change (∫ a, f (A.toFun a) ∂μ) ≤ _
+  calc
+    _ ≤ ∫ a, 1024*(1+(s^4)⁻¹*h (A.toFun a)+s^4*e (A.toFun a)) ∂μ :=
+      integral_mono (A.integrable_comp f)
+        (A.integrable_comp (fun g => 1024*(1+(s^4)⁻¹*h g+s^4*e g)))
+        (fun a => hpoint (A.toFun a))
+    _ = 1024*(1+(s^4)⁻¹*(∫ a, h (A.toFun a) ∂μ)+
+        s^4*(∫ a, e (A.toFun a) ∂μ)) := by
+      rw [integral_const_mul,
+        integral_add ((integrable_const (1:ℝ)).add ((A.integrable_comp h).const_mul _))
+          ((A.integrable_comp e).const_mul _),
+        integral_add (integrable_const _) ((A.integrable_comp h).const_mul _),
+        integral_const_mul,integral_const_mul]
+      simp [μ]
+    _ ≤ 1024*(s^8+(s^4)⁻¹*(CH*(L^6*s^12))+s^4*(CE*s^4)) :=
+      mul_le_mul_of_nonneg_left
+        (add_le_add (add_le_add h1 (mul_le_mul_of_nonneg_left hheight' (inv_nonneg.mpr hs4.le)))
+          (mul_le_mul_of_nonneg_left hE hs4.le)) (by norm_num)
+    _ = _ := by field_simp [hspos.ne'] <;> ring
+
 end
 end SquareIce.InfiniteVolume.NativeO3PotentialMoments
