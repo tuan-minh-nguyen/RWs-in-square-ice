@@ -10,6 +10,7 @@ import SquareIce.Analysis.O2RegularizedSymmetry
 import SquareIce.Analysis.O2LowFrequencyAssembly
 import SquareIce.Analysis.O2AveragingWeights
 import SquareIce.Analysis.O2ProjectionSymmetry
+import SquareIce.Analysis.O2ActualComparisonAssembly
 import Lean
 
 /-!
@@ -85,3 +86,5 @@ audit_o2_module_axioms SquareIce.Analysis.O2LowFrequencyAssembly
 audit_o2_module_axioms SquareIce.Analysis.O2AveragingWeights
 
 audit_o2_module_axioms SquareIce.Analysis.O2ProjectionSymmetry
+
+audit_o2_module_axioms SquareIce.Analysis.O2ActualComparisonAssembly
