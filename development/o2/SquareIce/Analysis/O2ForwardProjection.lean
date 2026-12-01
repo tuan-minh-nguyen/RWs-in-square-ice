@@ -163,6 +163,29 @@ theorem phaseFace_zero_eq_forwardGradient (D : StationaryModel) (u : phaseH D) :
 theorem phaseFace_three_eq_forwardGradient (D : StationaryModel) (u : phaseH D) :
     phaseFaceMap D u 3 = -(SquareIce.Stream.faceScale : ℂ) • forwardGradient D u 1 := rfl
 
+/-- The exact two-direction trace of the limiting stream response is the
+sum of the two squared projection norms in celmult. No symmetry premise
+is used here; the square-symmetry step is a separate obligation. -/
+theorem tendsto_streamProjectionEnergy_trace (D : StationaryModel)
+    (m : ℕ → ℝ) (hm : ∀ n, 0 < m n) (hm0 : Tendsto m atTop (𝓝 0))
+    (ψ : phaseH D) :
+    Tendsto (fun n =>
+      re ⟪phaseForcingOne D 2 ψ, streamCorrectorOne D 2 (m n) ψ⟫_ℂ +
+      re ⟪phaseForcingTwo D 2 ψ, streamCorrectorTwo D 2 (m n) ψ⟫_ℂ) atTop
+      (𝓝 (‖(forwardGradient D).range.topologicalClosure.starProjection
+        (streamCurrentOne D ψ)‖ ^ 2 +
+        ‖(forwardGradient D).range.topologicalClosure.starProjection
+        (streamCurrentTwo D ψ)‖ ^ 2)) := by
+  have h₁ := tendsto_projectionEnergy_of_tendsto_fittedValue
+    (forwardGradient D) (fun n => streamCorrectorOne D 2 (m n) ψ)
+    (streamCurrentOne D ψ) (tendsto_forwardGradient_streamCorrectorOne D m hm hm0 ψ)
+  have h₂ := tendsto_projectionEnergy_of_tendsto_fittedValue
+    (forwardGradient D) (fun n => streamCorrectorTwo D 2 (m n) ψ)
+    (streamCurrentTwo D ψ) (tendsto_forwardGradient_streamCorrectorTwo D m hm hm0 ψ)
+  simpa only [adjoint_forwardGradient_streamCurrentOne,
+    adjoint_forwardGradient_streamCurrentTwo] using h₁.add h₂
+
+
 end
 
 end SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ForwardProjection
