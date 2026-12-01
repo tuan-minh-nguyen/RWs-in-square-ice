@@ -41,3 +41,9 @@ set_option pp.explicit true
 
 #check @SquareIce.CellGrid.Rect.integral_localCellEnergy_pow_le_of_faceMoments
 #print axioms SquareIce.CellGrid.Rect.integral_localCellEnergy_pow_le_of_faceMoments
+
+#check @SquareIce.CellGrid.Rect.cellCoarse_le_faceMeanSq
+#print axioms SquareIce.CellGrid.Rect.cellCoarse_le_faceMeanSq
+
+#check @SquareIce.CellGrid.Rect.cellCoarse_normalized_le_rough
+#print axioms SquareIce.CellGrid.Rect.cellCoarse_normalized_le_rough
