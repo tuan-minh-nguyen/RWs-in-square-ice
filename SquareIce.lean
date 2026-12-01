@@ -312,6 +312,8 @@ import SquareIce.TorusLimit.OddFaceInPlanarComponent
 import SquareIce.TorusLimit.PlanarComponentRadius
 import SquareIce.TorusLimit.M2PlanarRadiusPaperClient
 import SquareIce.TorusLimit.PlanarExternalBoundary
+import SquareIce.TorusLimit.DualBoundaryCycle
+import SquareIce.TorusLimit.DualBoundaryCycleClient
 import SquareIce.Probability.RaySpinkaAdaptiveLoop
 import SquareIce.TorusLimit.SourceInitialDyadicCell
 import SquareIce.TorusLimit.WiredRootedSmallScaleMoment

@@ -814,6 +814,7 @@ AUDITS = [
     "ActualJordanCutArmBridgeAudit.lean",
     "AssignedSupportAudit.lean",
     "EnclosingCircuitProbabilityAudit.lean",
+    "DualBoundaryCycleAudit.lean",
     "ActualNormalizedSourceEnergyAudit.lean",
     "CumulativeLargePeriodSpectrumAudit.lean",
     "CumulativePhaseCorrectedMassAudit.lean",
