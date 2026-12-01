@@ -2,6 +2,7 @@ import SquareIce.Analysis.O2AveragingDifference
 import SquareIce.Analysis.O2LowFrequency
 import SquareIce.Analysis.O2RealProjection
 import SquareIce.Analysis.O2RegularizedHigherMoments
+import SquareIce.Analysis.O2DyadicSummation
 import Lean
 
 /-!
@@ -61,3 +62,5 @@ audit_o2_module_axioms SquareIce.Analysis.O2CoherentBandMoments
 audit_o2_module_axioms SquareIce.Analysis.O2AveragingDifference
 
 audit_o2_module_axioms SquareIce.Analysis.O2RegularizedHigherMoments
+
+audit_o2_module_axioms SquareIce.Analysis.O2DyadicSummation

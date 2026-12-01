@@ -1,4 +1,5 @@
-import SquareIce.Analysis.O2CellProjectionLp
+import SquareIce.InfiniteVolume.StreamGradientEqMul1MassUniform
+import SquareIce.InfiniteVolume.AugmentedResolventDefect
 import SquareIce.Analysis.MassiveGreenCoefficients
 
 /-!
