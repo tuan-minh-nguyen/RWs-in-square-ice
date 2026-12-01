@@ -1853,7 +1853,7 @@ theorem measurable_finitePathEndpointMoment {U : Rect} {k : ℕ}
   · intro i
     unfold finitePathJumps
     apply Measurable.const_mul
-    exact (measurable_qfbSignedJump V hV).comp
+    exact (measurable_qfbSignedJump_uncurried V hV).comp
       (((measurable_pi_apply i.castSucc).comp (measurable_fst.comp measurable_snd)).prodMk
         ((measurable_pi_apply i).comp (measurable_snd.comp measurable_snd)))
   · intro i
@@ -2462,6 +2462,142 @@ theorem lintegral_backwardEndpoint_le_adjoint
     simpa only [one_mul] using mul_le_mul_right' h _
   · exact ENNReal.tsum_le_tsum (fun k =>
       lintegral_restrict_backwardEndpoint_le_adjoint D U V hV start k T)
+
+
+/-- Arrow reversal preserves the augmented stationary law whenever the
+environment law is reversal invariant. The actual square-ice law has
+this symmetry; the grid offset remains unchanged. -/
+theorem measurePreserving_qfbJointReverse (D : StationaryModel) (U : Rect)
+    (hrev : MeasurePreserving SquareIce.reverse D.π D.π) :
+    MeasurePreserving (qfbJointReverse (U := U)) (jointLaw D U) (jointLaw D U) :=
+  hrev.prod (MeasurePreserving.id (offsetLaw U))
+
+theorem currentBudget_reverseCurrent {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (a : Environment × GridOffset U) :
+    currentBudget (qfbReverseCurrent V) a = currentBudget V (qfbJointReverse a) := by
+  unfold currentBudget
+  apply Finset.sum_congr rfl
+  intro i hi
+  unfold qfbReverseCurrent qfbCurrentTranslate
+  rw [qfbJointReverse_jointTranslate]
+
+/-- Integrate the endpoint maximum of the actual adjoint trajectory via
+the ordinary forward maximal majorant under arrow reversal. -/
+theorem exists_adjoint_endpoint_eighth_moment_le (D : StationaryModel) (U : Rect)
+    (hrev : MeasurePreserving SquareIce.reverse D.π D.π) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀
+      (V : Axis → (Environment × GridOffset U) → ℝ)
+      (hV : ∀ i, Measurable (V i)) (B : ℝ)
+      (hB : ∀ i a, ‖V i a‖ ≤ B) (T : ℝ), 1 ≤ T →
+      (∫⁻ a, ∫⁻ z, pathEndpointMoment V 1 (qfbBackwardCompensator U V) 0 T (a,z)
+        ∂qfbAdjointClockSkeletonLaw U a 0 ∂jointLaw D U) ≤
+      ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) := by
+  obtain ⟨C,hC,hbound⟩ := exists_integral_forwardMaxMajorant_le D U
+  refine ⟨400000*C,by positivity,?_⟩
+  intro V hV B hB T hT
+  let W := qfbReverseCurrent V
+  have hm := measurePreserving_qfbJointReverse D U hrev
+  have hW : ∀ i, Measurable (W i) := fun i => (hV i).comp hm.measurable
+  have hWB : ∀ i a, ‖W i a‖ ≤ B := fun i a => hB i (qfbJointReverse a)
+  obtain ⟨n,hn,hi⟩ := hbound W hW B hWB 0 T hT
+  let H := forwardMaxMajorant W 0 T n
+  have hH : Measurable H := measurable_forwardMaxMajorant W hW 0 T n
+  let G := fun a : Environment × GridOffset U =>
+    ∫⁻ z, H (a,z) ∂independentQuenchedLaw a.1 0
+  have hG : Measurable G := by
+    have h := hH.lintegral_kernel_prod_right
+      (κ := tiledAugmentedQuenchedKernel U 0)
+    simpa only [G,tiledAugmentedQuenchedKernel_apply] using h
+  have hbudget :
+      (∫ a, currentBudget W a^8 ∂jointLaw D U) =
+      ∫ a, currentBudget V a^8 ∂jointLaw D U := by
+    simp_rw [W,currentBudget_reverseCurrent]
+    let e : (Environment × GridOffset U) ≃ᵐ (Environment × GridOffset U) :=
+      { toFun := qfbJointReverse
+        invFun := qfbJointReverse
+        left_inv := qfbJointReverse_reverse
+        right_inv := qfbJointReverse_reverse
+        measurable_toFun := hm.measurable
+        measurable_invFun := hm.measurable }
+    exact MeasurePreserving.integral_comp' (f := e) hm (fun a => currentBudget V a^8)
+  have hpoint (a : Environment × GridOffset U) (z : QuenchedSpace)
+      (hg : GoodRateTwoGaps z.1) :
+      pathEndpointMoment V 1 (qfbBackwardCompensator U V) 0 T (a,z) ≤
+        400000*H (qfbJointReverse a,z) := by
+    apply (pathEndpointMoment_le_signedPathSup V 1 (qfbBackwardCompensator U V)
+      a 0 z hg (by linarith)).trans
+    apply mul_le_mul_left'
+    apply iSup_le
+    intro t
+    have he : signedResidual V 1 (qfbBackwardCompensator U V) a 0 t.val z =
+        qfbForwardResidual U W (qfbJointReverse a) 0 t.val z := by
+      rw [qfbForwardResidual_reverseCurrent_reverse]
+      simp [signedResidual,qfbAdjointResidual]
+    rw [he]
+    exact forwardResidual_eight_le_forwardMaxMajorant W 0 (qfbJointReverse a,z)
+      hg n t.2.1 t.2.2 hn
+  calc
+    _ ≤ ∫⁻ a, 400000*G (qfbJointReverse a) ∂jointLaw D U := by
+      apply lintegral_mono
+      intro a
+      rw [qfbAdjointClockSkeletonLaw_eq_independent_reverse]
+      change _ ≤ 400000*∫⁻ z, H (qfbJointReverse a,z)
+        ∂independentQuenchedLaw (qfbJointReverse a).1 0
+      rw [← lintegral_const_mul _ (hH.comp (measurable_const.prodMk measurable_id))]
+      apply lintegral_mono_ae
+      filter_upwards [PhysicalOccupationBracket.ae_goodRateTwoGaps_independentQuenchedLaw
+        (SquareIce.reverse a.1) 0] with z hz
+      exact hpoint a z hz
+    _ = 400000*(∫⁻ a, G a ∂jointLaw D U) := by
+      rw [lintegral_const_mul _ (hG.comp hm.measurable),hm.lintegral_comp hG]
+    _ = 400000*(∫⁻ q, H q ∂tiledAugmentedQuenchedLaw D U 0) := by
+      rw [tiledAugmentedQuenchedLaw,Measure.lintegral_compProd hH]
+      simp only [G,tiledAugmentedQuenchedKernel_apply]
+    _ ≤ 400000*ENNReal.ofReal (C*T^4*(∫ a, currentBudget W a^8 ∂jointLaw D U)) :=
+      mul_le_mul_left' hi _
+    _ = _ := by
+      rw [hbudget,← ENNReal.ofReal_ofNat,
+        ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 400000)]
+      congr 1
+      ring
+
+/-- Both signs of the compensated current have a uniform eighth-moment
+bound for the entire path. Only the actual stationary eighth power of the
+incident currents occurs in the bound. -/
+theorem exists_backward_path_eighth_moment_le
+    (D : StationaryModel) (U : Rect)
+    (hrev : MeasurePreserving SquareIce.reverse D.π D.π) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀
+      (V : Axis → (Environment × GridOffset U) → ℝ)
+      (hV : ∀ i, Measurable (V i)) (B : ℝ)
+      (hB : ∀ i a, ‖V i a‖ ≤ B) (start : Lattice) (T : ℝ), 1 ≤ T →
+      (∫⁻ q : (Environment × GridOffset U) × QuenchedSpace,
+        ⨆ t : Set.Icc (0:ℝ) T, ENNReal.ofReal
+          ((qfbBackwardResidual U V q.1 start t.val q.2)^8)
+        ∂tiledAugmentedQuenchedLaw D U start) ≤
+      ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) := by
+  obtain ⟨C,hC,hbound⟩ := exists_adjoint_endpoint_eighth_moment_le D U hrev
+  refine ⟨781250*C,by positivity,?_⟩
+  intro V hV B hB start T hT
+  calc
+    _ ≤ ∫⁻ q, pathEndpointMoment V (-1) (qfbBackwardCompensator U V) start T q
+        ∂tiledAugmentedQuenchedLaw D U start := by
+      apply lintegral_mono_ae
+      filter_upwards [ae_goodRateTwoGaps_tiledAugmentedQuenchedLaw D U start] with q hg
+      simpa only [signedResidual,qfbBackwardResidual,neg_one_mul] using
+        signedPathSup_le_pathEndpointMoment V (-1) (qfbBackwardCompensator U V)
+          q.1 start q.2 hg (by linarith : 0 ≤ T)
+    _ ≤ 781250*(∫⁻ a, ∫⁻ z, pathEndpointMoment V 1 (qfbBackwardCompensator U V) 0 T (a,z)
+        ∂qfbAdjointClockSkeletonLaw U a 0 ∂jointLaw D U) :=
+      lintegral_backwardEndpoint_le_adjoint D U V hV start T
+    _ ≤ 781250*ENNReal.ofReal (C*T^4*(∫ a, currentBudget V a^8 ∂jointLaw D U)) :=
+      mul_le_mul_left' (hbound V hV B hB T hT) _
+    _ = _ := by
+      rw [← ENNReal.ofReal_ofNat,
+        ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 781250)]
+      congr 1
+      ring
 
 end
 
