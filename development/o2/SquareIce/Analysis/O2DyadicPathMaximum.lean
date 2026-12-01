@@ -1,5 +1,5 @@
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Tactic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Dyadic maximal estimate from terminal eighth moments
@@ -152,7 +152,7 @@ theorem integral_blockBound_eight_le {Ω : Type*} [MeasurableSpace Ω]
           (mul_le_mul_of_nonneg_left (hinc l n) (by norm_num))
       _ ≤ _ := by
         rw [Nat.mul_succ,pow_add]
-        norm_num
+        norm_num only [show (2:ℝ)^4 = 16 by norm_num]
         nlinarith only [mul_nonneg hC (show 0 ≤ (2:ℝ)^(4*n) by positivity)]
 
 /-- Any finite maximum, on the same probability space, inherits the

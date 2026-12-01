@@ -142,8 +142,8 @@ theorem regularizedNativeBandLp_bounds (D : StationaryModel)
   dsimp only
   let r : ℕ := ⌊averagingRadius a j⌋₊
   obtain ⟨hr',hl,_hu⟩ := floor_radius_bounds hr
-  have hpos : 0 < (r : ℝ) := by exact_mod_cast (show 0 < r by omega)
-  have hC0 := (norm_nonneg _).trans hC
+  have hr0 : 0 < ⌊averagingRadius a j⌋₊ := by omega
+  have hpos : 0 < (r : ℝ) := by exact_mod_cast hr0
   have hinv : 3200/(r : ℝ) ≤ 6400*dyadicRate a j := by
     rw [div_le_iff₀ hpos]
     change (averagingRadius a j)/2 ≤ (r : ℝ) at hl

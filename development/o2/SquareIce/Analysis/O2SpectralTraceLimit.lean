@@ -31,10 +31,8 @@ lemma character_mul_conj (z : Lattice) (x : Torus) :
 
 lemma norm_character_value (z : Lattice) (x : Torus) :
     ‖character z x‖ = 1 := by
-  have h := character_mul_conj z x
-  rw [Complex.mul_conj'] at h
-  have hre : ‖character z x‖^2 = (1 : ℝ) := by exact_mod_cast h
-  nlinarith only [hre,norm_nonneg (character z x)]
+  simp only [character,mFourier,fourier_apply,ContinuousMap.coe_mk,
+    norm_prod,Circle.norm_coe,Finset.prod_const_one]
 
 /-- The real nonnegative Laplacian symbol. -/
 def lambda (x : Torus) : ℝ :=

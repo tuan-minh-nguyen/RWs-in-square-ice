@@ -56,6 +56,29 @@ completed-jump and fixed-time residual proofs may be reused but do not
 by themselves prove the pathwise maximal eighth moment. Native component
 moments use the repaired coherent E3 interface.
 
+A new stochastic proof route for qlow8 is submitted in
+O2DiscreteEighthMoment, O2DyadicPathMaximum and O2ActualCurrentMoments.
+The first proves fourth-power growth of terminal eighth moments for
+discrete martingales with uniformly bounded increment eighth moments,
+using the genuine conditional expectation cancellation. The second
+transfers eighth moments of increments to integer-time path maxima
+by dyadic subdivision, without a logarithmic loss. The third uses the
+already audited actual completed-arrival current martingale and submits
+L8 integrability and the pointwise local innovation bound
+(6+390625*gap^8)*(sum of absolute incident currents)^8.
+The target annealed current estimate still requires stationary
+integration of the local bound, control of the random terminal
+arrival and the unfinished holding interval, transfer under the actual
+adjoint reversal, the unit-time occupation bound and the identification
+of the fair phase law. The deterministic-count quenched client retains
+a uniform innovation-moment premise, not an assertion of the final
+annealed bound. These three modules have not yet passed Lean elaboration.
+
+The active run 46574587457 has passed the pinned import check and is
+still compiling; the latest confirmed elaboration count remains 17.
+The newest submitted source includes all these additions. No full
+certification or closure of O2 is asserted.
+
 After independent verification succeeds, integrate the checked modules into
 the canonical paths and register the full audit. Do not mark O2 closed before
 all the actual manuscript consumers and their dependencies are checked.

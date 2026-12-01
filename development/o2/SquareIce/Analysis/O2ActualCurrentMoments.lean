@@ -119,8 +119,9 @@ theorem memLp_gap_eight (ω : Environment) (start : Lattice) (k : ℕ) :
       (by fun_prop : AEStronglyMeasurable (id : ℝ → ℝ) (expMeasure (2:ℝ)))
       (by norm_num) (by simp)).1
     have h := SquareIce.Probability.integrable_pow_expMeasure_of_pos (by norm_num : (0:ℝ)<2) 8
-    simpa only [id_eq,Real.norm_eq_abs,ENNReal.toReal_ofNat,
-      show (8:ℝ) = (8:ℕ) by norm_num,Real.rpow_natCast,abs_pow_eight] using h
+    have hp : (8:ℝ≥0∞).toReal = ((8:ℕ):ℝ) := by norm_num
+    rw [hp]
+    simpa only [id_eq,Real.norm_eq_abs,Real.rpow_natCast,abs_pow_eight] using h
   have hk := hid.comp_measurePreserving
     ((hasLaw_dynkinRateTwoGapLaw_apply k).measurePreserving (measurable_pi_apply k))
   change MemLp (fun z : QuenchedSpace => z.1 k) 8

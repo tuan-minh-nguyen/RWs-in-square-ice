@@ -175,9 +175,11 @@ theorem inner_convolution_eq_spectralIntegral (D : StationaryModel)
     {K : Lattice → ℂ} (hK : Summable K) :
     ⟪V,convolutionOperator D 2 K V⟫_ℂ =
       ∫ x, coefficientTransform K x ∂ν := by
-  rw [convolutionOperator_apply D 2 hK]
-  change (innerSL ℂ V) (∑' z, K z • translateLp D 2 z V) =
-    weightedIntegral ν 1 (coefficientTransform K)
+  have hw : weightedIntegral ν 1 (coefficientTransform K) =
+      ∫ x, coefficientTransform K x ∂ν := by
+    simp only [weightedIntegral_apply,ContinuousMap.one_apply,mul_one]
+  rw [← hw,convolutionOperator_apply D 2 hK]
+  change (innerSL ℂ V) (∑' z, K z • translateLp D 2 z V) = _
   rw [(innerSL ℂ V).map_tsum (summable_convolution_apply_terms D 2 hK V),
     coefficientTransform,(weightedIntegral ν 1).map_tsum (summable_character_terms hK)]
   apply tsum_congr
