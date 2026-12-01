@@ -1102,6 +1102,8 @@ AUDITS = [
     "NativeO3VertexExtensionAudit.lean",
     "NativeO3AdjointExtensionAudit.lean",
     "O3FiniteSetMaximumAudit.lean",
+    "O3LocalDependenceAudit.lean",
+    "O3HarmonicMeanAudit.lean",
     "O3ProtectedCutoffComparisonAudit.lean",
     "O3ScaleSelectionAudit.lean",
     "TiledCorrectorForwardBackwardCurrentHcurAudit.lean",
