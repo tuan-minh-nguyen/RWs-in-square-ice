@@ -11,7 +11,7 @@ the actual augmented probability space.
 Pending elaboration and the independent axiom audit.
 -/
 
-open scoped BigOperators ENNReal NNReal InnerProductSpace ComplexConjugate Topology
+open scoped InnerProduct BigOperators ENNReal NNReal InnerProductSpace ComplexConjugate Topology
 open MeasureTheory ComplexConjugate InnerProductSpace RCLike Filter
 
 namespace SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2ForwardProjection
