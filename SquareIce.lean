@@ -281,6 +281,10 @@ import SquareIce.TorusLimit.SourceJordanArm
 import SquareIce.TorusLimit.AgreementPlanarGeometry
 import SquareIce.TorusLimit.UnpinnedComponentFiniteness
 import SquareIce.TorusLimit.PlaneAgreementComponents
+import SquareIce.TorusLimit.FilledPlanarRegion
+import SquareIce.TorusLimit.OddFaceInPlanarComponent
+import SquareIce.TorusLimit.PlanarComponentRadius
+import SquareIce.TorusLimit.PlanarExternalBoundary
 import SquareIce.Probability.RaySpinkaAdaptiveLoop
 import SquareIce.TorusLimit.SourceInitialDyadicCell
 import SquareIce.TorusLimit.WiredRootedSmallScaleMoment

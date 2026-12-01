@@ -179,3 +179,27 @@ set_option pp.explicit true
 
 #check @SquareIce.TorusLimit.measure_componentRadiusTop_gt_le_of_nested_circuit_tail
 #print axioms SquareIce.TorusLimit.measure_componentRadiusTop_gt_le_of_nested_circuit_tail
+
+#check @SquareIce.TorusLimit.filledPlanarRegion_eq_compl_exterior
+#print axioms SquareIce.TorusLimit.filledPlanarRegion_eq_compl_exterior
+
+#check @SquareIce.TorusLimit.exists_oddFace_mem_planarComponent
+#print axioms SquareIce.TorusLimit.exists_oddFace_mem_planarComponent
+
+#check @SquareIce.TorusLimit.filledPlanarComponent_radius_le_of_surroundingAgreementCircuit
+#print axioms SquareIce.TorusLimit.filledPlanarComponent_radius_le_of_surroundingAgreementCircuit
+
+#check @SquareIce.TorusLimit.measure_filledPlanarComponent_radius_gt_le_circuit_defect
+#print axioms SquareIce.TorusLimit.measure_filledPlanarComponent_radius_gt_le_circuit_defect
+
+#check @SquareIce.TorusLimit.measure_filledPlanarComponent_radius_gt_le_power
+#print axioms SquareIce.TorusLimit.measure_filledPlanarComponent_radius_gt_le_power
+
+#check @SquareIce.TorusLimit.ae_allPlanarComponents_bounded_of_circuit_tail
+#print axioms SquareIce.TorusLimit.ae_allPlanarComponents_bounded_of_circuit_tail
+
+#check @SquareIce.TorusLimit.planarExternalBoundaryEdges_eq_of_exteriorPoint
+#print axioms SquareIce.TorusLimit.planarExternalBoundaryEdges_eq_of_exteriorPoint
+
+#check @SquareIce.TorusLimit.planarExternalBoundaryEdges_finite
+#print axioms SquareIce.TorusLimit.planarExternalBoundaryEdges_finite

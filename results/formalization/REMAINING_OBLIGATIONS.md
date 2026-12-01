@@ -722,11 +722,22 @@ seed within a component. The external circuit and parent must be constructed
 on this component indexing before transferring strict nesting and
 alternation.
 
+`FilledPlanarRegion.lean` identifies the filled region with the complement
+of the unbounded exterior component. `OddFaceInPlanarComponent.lean`
+shows that every complementary component contains an odd face.
+`PlanarComponentRadius.lean` now proves the manuscript's planar radius
+bound on the arrow marginal, with constant `64 ^ β` for `L ≥ 64` and
+with the source circuit defect bound as an explicit input. It also obtains
+a single full-measure event of boundedness at every point of the complement.
+`PlanarExternalBoundary.lean` constructs the actual finite set of external
+agreement edges using the closures of the component and its unbounded
+exterior. Its ordering as a simple circuit and the parent rule remain open.
+
 Open work:
 
-1. connect global flip invariance to the existing marked-sign theorem for
-   the corrected `CoherentE3Input`, and construct its full-plane application
-   with finite parent/external geometry and nonempty changing sectors;
+1. finish the Lean check connecting `measurePreserving_componentFlip_of_evenTorusLimit`
+   to `coherentE3Input_of_all_native_flips` and the marked-sign identities on
+   the common arrow law. Construct nonempty changing sectors on the same law;
 2. define actual parent/external entries, prove nesting/sign-reversal and
    reconstruct their potentials with finite-record measurability, then take
    the necessary countable AE intersections, sharing one finiteness witness;
