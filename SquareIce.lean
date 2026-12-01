@@ -1898,5 +1898,10 @@ import SquareIce.Analysis.O3HarmonicMean
 import SquareIce.Analysis.O3CellNeumann
 import SquareIce.Analysis.O3CellNeumannHessian
 import SquareIce.Analysis.O3ContractionAssembly
+import SquareIce.Analysis.O3RectPartition
+import SquareIce.Analysis.O3RectRestriction
+import SquareIce.Analysis.O3TileOscillation
+import SquareIce.Analysis.O3ActualCellPoincare
+import SquareIce.Analysis.O3TileDualComparison
 import SquareIce.Components.O3ProtectedCutoffComparison
 import SquareIce.Analysis.O3ScaleSelection
