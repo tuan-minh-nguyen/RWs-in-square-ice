@@ -23,3 +23,9 @@ set_option pp.explicit true
 
 #check @SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_nativeLocalEnergy_even_bound_of_scale
 #print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_nativeLocalEnergy_even_bound_of_scale
+
+#check @SquareIce.InfiniteVolume.NativeO3LocalMoments.integral_normalizedCoarse_sq_le
+#print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.integral_normalizedCoarse_sq_le
+
+#check @SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_nativeFixedPhase_normalizedCoarse_sq_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3LocalMoments.exists_nativeFixedPhase_normalizedCoarse_sq_bound
