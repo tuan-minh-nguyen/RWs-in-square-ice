@@ -1889,5 +1889,6 @@ import SquareIce.Components.O3QuantitativeBandMoments
 import SquareIce.InfiniteVolume.NativeO3MaximumMoments
 import SquareIce.Analysis.CellCanonicalResidual
 import SquareIce.InfiniteVolume.NativeO3PotentialMoments
+import SquareIce.InfiniteVolume.NativeO3EdgeExtension
 import SquareIce.Components.O3ProtectedCutoffComparison
 import SquareIce.Analysis.O3ScaleSelection
