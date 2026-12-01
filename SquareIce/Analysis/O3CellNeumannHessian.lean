@@ -95,7 +95,7 @@ theorem cellNeumann_eq_directional (U : Rect) (φ : Vertex U → ℝ) :
     intro k _
     rw [Finset.sum_eq_single j]
     · simp only [gradient_h,cellVertexIndicator,Prod.mk.injEq,and_true,
-        lineIncidence,lineDifference,eq_comm]
+        lineIncidence,lineDifference,eq_comm] <;> ring
     · intro b _ hb
       simp [gradient_h,cellVertexIndicator,Prod.mk.injEq,hb]
     · simp
@@ -109,8 +109,7 @@ theorem cellNeumann_eq_directional (U : Rect) (φ : Vertex U → ℝ) :
       apply Finset.sum_congr rfl
       intro k _
       simp only [gradient_v,cellVertexIndicator,Prod.mk.injEq,true_and,
-        lineIncidence,lineDifference,eq_comm]
-    · intro a _ ha
+        lineIncidence,lineDifference,eq_comm] <;> ring _ ha
       apply Finset.sum_eq_zero
       intro k _
       simp [gradient_v,cellVertexIndicator,Prod.mk.injEq,ha]
@@ -195,6 +194,94 @@ theorem cellNeumann_mixed_sq_le (U : Rect) (f φ : Vertex U → ℝ)
   rw [hsolve] at he
   linarith only [he,weighted_vertex_self_nonneg U (horizontalNeumann U φ),
     weighted_vertex_self_nonneg U (verticalNeumann U φ)]
+
+
+/-- At every interior vertex the weighted one-dimensional Neumann
+operator is the difference of the two adjacent positive-bond gradients. -/
+theorem lineNeumann_interior {N : ℕ} (f : Fin (N+1) → ℝ)
+    (k : Fin N) (hk : k.val+1<N) :
+    lineNeumann f k.succ = lineDifference f k-
+      lineDifference f (⟨k.val+1,hk⟩ : Fin N) := by
+  classical
+  let l : Fin N := ⟨k.val+1,hk⟩
+  have hl : l.castSucc=k.succ := by
+    apply Fin.ext
+    rfl
+  have hw : coordWeight N k.succ=1 := by
+    unfold coordWeight
+    have h0 : k.succ.val ≠ 0 := by simp
+    have hN : k.succ.val ≠ N := by
+      simp only [Fin.val_succ]
+      omega
+    simp [h0,hN]
+  unfold lineNeumann
+  rw [hw,inv_one,one_mul]
+  have he (a : Fin N) :
+      lineIncidence k.succ a =
+        (if a=k then (1:ℝ) else 0)-(if a=l then (1:ℝ) else 0) := by
+    have h1 : k.succ=a.succ ↔ a=k := by
+      constructor
+      · intro h
+        apply Fin.ext
+        have hh := congrArg Fin.val h
+        simp only [Fin.val_succ] at hh
+        omega
+      · rintro rfl
+        rfl
+    have h2 : k.succ=a.castSucc ↔ a=l := by
+      rw [← hl]
+      constructor
+      · intro h
+        apply Fin.ext
+        exact (congrArg Fin.val h).symm
+      · rintro rfl
+        rfl
+    simp only [lineIncidence,h1,h2]
+  simp_rw [he,sub_mul,Finset.sum_sub_distrib]
+  have hsingle (a : Fin N) :
+      (∑ b : Fin N, (if b=a then (1:ℝ) else 0)*lineDifference f b) =
+      lineDifference f a := by
+    rw [Finset.sum_eq_single a]
+    · simp
+    · intro b _ hb
+      simp [hb]
+    · simp
+  rw [hsingle,hsingle]
+
+/-- Pure horizontal differences inside the rectangle are values of the
+directional Neumann operator, not a second derivative with new boundary
+conditions. -/
+theorem horizontal_secondDifference_eq (U : Rect) (φ : Vertex U → ℝ)
+    (k : Fin U.m) (hk : k.val+1<U.m) (j : Fin (U.n+1)) :
+    gradient U φ (Sum.inl (k,j)) -
+      gradient U φ (Sum.inl (⟨k.val+1,hk⟩,j)) =
+        horizontalNeumann U φ (k.succ,j) := by
+  simpa only [horizontalNeumann,lineDifference,gradient_h] using
+    (lineNeumann_interior (fun i => φ (i,j)) k hk).symm
+
+theorem vertical_secondDifference_eq (U : Rect) (φ : Vertex U → ℝ)
+    (i : Fin (U.m+1)) (k : Fin U.n) (hk : k.val+1<U.n) :
+    gradient U φ (Sum.inr (i,k)) -
+      gradient U φ (Sum.inr (i,⟨k.val+1,hk⟩)) =
+        verticalNeumann U φ (i,k.succ) := by
+  simpa only [verticalNeumann,lineDifference,gradient_v] using
+    (lineNeumann_interior (fun j => φ (i,j)) k hk).symm
+
+/-- The exact weighted Hessian estimate for each pure term and the mixed
+term, retaining the original Neumann right-hand side. -/
+theorem cellNeumann_directional_sq_bounds (U : Rect) (φ f : Vertex U → ℝ)
+    (hsolve : cellNeumann U φ=f) :
+    vertexInner U (horizontalNeumann U φ) (horizontalNeumann U φ) ≤ vertexInner U f f ∧
+    vertexInner U (verticalNeumann U φ) (verticalNeumann U φ) ≤ vertexInner U f f ∧
+    2*((area U)⁻¹*∑ z : Face U,(mixedCellDifference U φ z)^2) ≤ vertexInner U f f := by
+  have h := cellNeumann_hessian_energy U φ
+  rw [hsolve] at h
+  have hm : 0 ≤ (area U)⁻¹*∑ z : Face U,(mixedCellDifference U φ z)^2 :=
+    mul_nonneg (inv_nonneg.mpr (area_pos U).le) (Finset.sum_nonneg fun z _ => sq_nonneg _)
+  exact ⟨by linarith only [h,hm,weighted_vertex_self_nonneg U (verticalNeumann U φ)],
+    by linarith only [h,hm,weighted_vertex_self_nonneg U (horizontalNeumann U φ)],
+    cellNeumann_mixed_sq_le U f φ hsolve⟩
+
 
 end
 end SquareIce.CellGrid.Rect
