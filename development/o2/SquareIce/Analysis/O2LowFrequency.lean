@@ -170,6 +170,104 @@ theorem halfRate_resolvent_rightInverse
   rw [hc, show (1 / 2 : ℂ) * 2 = 1 by norm_num, one_smul]
   exact h
 
+/-- The mass 2/T is the exact normalization for the half-rate walk.
+The following two scalar inequalities retain only the constants needed
+in the manuscript's low-frequency estimate. -/
+lemma inv_sqrt_two_div_le_sqrt {T : ℝ} (hT : 0 < T) :
+    (Real.sqrt (2 / T))⁻¹ ≤ Real.sqrt T := by
+  rw [← Real.sqrt_inv, inv_div]
+  exact Real.sqrt_le_sqrt (by linarith)
+
+lemma sqrt_pi_div_two_div_le {T : ℝ} (hT : 0 < T) :
+    Real.sqrt (Real.pi / (2 / T)) ≤ Real.sqrt Real.pi * Real.sqrt T := by
+  rw [Real.sqrt_div Real.pi_nonneg, div_eq_mul_inv]
+  exact mul_le_mul_of_nonneg_left (inv_sqrt_two_div_le_sqrt hT) (Real.sqrt_nonneg _)
+
+/-- Scalar and first-difference estimates for the exact half-rate corrector.
+This algebraic rescaling uses both positive-mass bounds, not only the
+mass-uniform multiplier estimate. -/
+private theorem halfRate_bounds
+    (D : StationaryModel) (p : ℝ≥0) [Fact (1 ≤ (p : ℝ≥0∞))]
+    {T : ℝ} (hT : 0 < T) (ψ u F : Lp ℂ p (law D))
+    (hscalar : ‖u‖ ≤ min ((8 * Real.sqrt Real.pi) *
+        (Real.sqrt (2 / T))⁻¹ * ‖ψ‖) ((2 / T)⁻¹ * ‖F‖))
+    (hgrad : ∀ i : Fin 2, ‖translateLp D p (step i) u - u‖ ≤
+        min (‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
+          (streamGradientMassUniformConstant p * ‖ψ‖))
+          ((4 * Real.sqrt (Real.pi / (2 / T))) * ‖F‖)) :
+    ‖(2 : ℂ) • u‖ ≤ min
+        (16 * Real.sqrt Real.pi * Real.sqrt T * ‖ψ‖) (T * ‖F‖) ∧
+      ∀ i : Fin 2,
+        ‖translateLp D p (step i) ((2 : ℂ) • u) - (2 : ℂ) • u‖ ≤
+          min (2 * ‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
+            (streamGradientMassUniformConstant p * ‖ψ‖))
+            (8 * Real.sqrt Real.pi * Real.sqrt T * ‖F‖) := by
+  have htwo : ‖(2 : ℂ)‖ = 2 := by norm_num
+  refine ⟨?_, fun i => ?_⟩
+  · rw [norm_smul, htwo]
+    apply le_min
+    · calc
+        _ ≤ 2 * ((8 * Real.sqrt Real.pi) *
+            (Real.sqrt (2 / T))⁻¹ * ‖ψ‖) :=
+          mul_le_mul_of_nonneg_left (hscalar.trans (min_le_left _ _)) (by norm_num)
+        _ ≤ 2 * ((8 * Real.sqrt Real.pi) * Real.sqrt T * ‖ψ‖) := by
+          gcongr
+          exact inv_sqrt_two_div_le_sqrt hT
+        _ = _ := by ring
+    · calc
+        _ ≤ 2 * ((2 / T)⁻¹ * ‖F‖) :=
+          mul_le_mul_of_nonneg_left (hscalar.trans (min_le_right _ _)) (by norm_num)
+        _ = _ := by rw [inv_div]; ring
+  · rw [map_smul, ← smul_sub, norm_smul, htwo]
+    apply le_min
+    · calc
+        _ ≤ 2 * (‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
+            (streamGradientMassUniformConstant p * ‖ψ‖)) :=
+          mul_le_mul_of_nonneg_left ((hgrad i).trans (min_le_left _ _)) (by norm_num)
+        _ = _ := by ring
+    · calc
+        _ ≤ 2 * ((4 * Real.sqrt (Real.pi / (2 / T))) * ‖F‖) :=
+          mul_le_mul_of_nonneg_left ((hgrad i).trans (min_le_right _ _)) (by norm_num)
+        _ ≤ 2 * ((4 * (Real.sqrt Real.pi * Real.sqrt T)) * ‖F‖) := by
+          gcongr
+          exact sqrt_pi_div_two_div_le hT
+        _ = _ := by ring
+
+/-- qlowmul for the first literal half-rate corrector, with its exact
+source norm. The input is at the desired exponent (in particular p=8). -/
+theorem halfRate_streamCorrectorOne_bounds
+    (D : StationaryModel) (p : ℝ≥0) [Fact (1 ≤ (p : ℝ≥0∞))]
+    (hp : 1 < p) {T : ℝ} (hT : 0 < T) (ψ : Lp ℂ p (law D)) :
+    let w := (2 : ℂ) • streamCorrectorOne D p (2 / T) ψ
+    ‖w‖ ≤ min (16 * Real.sqrt Real.pi * Real.sqrt T * ‖ψ‖)
+        (T * ‖phaseForcingOne D p ψ‖) ∧
+      ∀ i : Fin 2, ‖translateLp D p (step i) w - w‖ ≤
+        min (2 * ‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
+          (streamGradientMassUniformConstant p * ‖ψ‖))
+          (8 * Real.sqrt Real.pi * Real.sqrt T * ‖phaseForcingOne D p ψ‖) := by
+  dsimp only
+  have hμ : 0 < 2 / T := by positivity
+  exact halfRate_bounds D p hT ψ _ _
+    (norm_streamCorrectorOne_le_min D p hμ ψ)
+    (norm_forwardDifference_streamCorrectorOne_le_min D p hp hμ ψ)
+
+/-- qlowmul for the second literal half-rate corrector. -/
+theorem halfRate_streamCorrectorTwo_bounds
+    (D : StationaryModel) (p : ℝ≥0) [Fact (1 ≤ (p : ℝ≥0∞))]
+    (hp : 1 < p) {T : ℝ} (hT : 0 < T) (ψ : Lp ℂ p (law D)) :
+    let w := (2 : ℂ) • streamCorrectorTwo D p (2 / T) ψ
+    ‖w‖ ≤ min (16 * Real.sqrt Real.pi * Real.sqrt T * ‖ψ‖)
+        (T * ‖phaseForcingTwo D p ψ‖) ∧
+      ∀ i : Fin 2, ‖translateLp D p (step i) w - w‖ ≤
+        min (2 * ‖(SquareIce.Stream.faceScale : ℂ)⁻¹‖ *
+          (streamGradientMassUniformConstant p * ‖ψ‖))
+          (8 * Real.sqrt Real.pi * Real.sqrt T * ‖phaseForcingTwo D p ψ‖) := by
+  dsimp only
+  have hμ : 0 < 2 / T := by positivity
+  exact halfRate_bounds D p hT ψ _ _
+    (norm_streamCorrectorTwo_le_min D p hμ ψ)
+    (norm_forwardDifference_streamCorrectorTwo_le_min D p hp hμ ψ)
+
 end
 
 end SquareIce.InfiniteVolume.PhaseAugmented.StreamResolvent.O2LowFrequency
