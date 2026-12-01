@@ -63,13 +63,11 @@ theorem eLpNorm_forwardGradient_le (D : StationaryModel) (p : ℝ≥0∞)
   fin_cases k
   · change eLpNorm (forwardGradient D u 0) p (law D) ≤ _
     rw [forwardGradient_zero_eq_face, eLpNorm_phase_smul]
-    gcongr
-    exact h 0
+    exact mul_le_mul_of_nonneg_left (h 0) (by positivity)
   · change eLpNorm (forwardGradient D u 1) p (law D) ≤ _
     rw [forwardGradient_one_eq_face, eLpNorm_phase_smul]
     simp only [inv_neg, enorm_neg]
-    gcongr
-    exact h 3
+    exact mul_le_mul_of_nonneg_left (h 3) (by positivity)
 
 /-- Interpret the two L2 components as a single pointwise Euclidean
 two-vector, on the original augmented measure. -/

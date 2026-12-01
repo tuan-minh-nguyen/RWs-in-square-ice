@@ -17,33 +17,44 @@ inspect the dependency closure.
 
 ## Batch status
 
-Completed run 46570186600 elaborated eleven O2 development modules:
-O2PhysicalFaceLp, O2CorrectorExponentCompatibility, O2ManuscriptMultiplier,
-O2ProjectionFatou, O2DyadicSummation, O2CoherentBandMoments,
-O2LowFrequency, O2StationaryComparison, O2StrongProjection,
-O2FiniteSpectralDensity, and O2ForwardProjection. This is elaboration,
-not final certification. The direct failures in that run were addressed
-in d3f939f4c378920356ca6a03ac4e048720fb7e42 and
-e91e0bad87c0b7d7cd79226921e1d9c2ad690b6b.
+Completed run 46573842837 elaborated seventeen O2 development modules:
+O2AveragingDifference, O2AveragingWeights, O2CoherentBandMoments,
+O2CorrectorExponentCompatibility, O2DyadicSummation, O2FiniteSpectralDensity,
+O2ForwardProjection, O2HodgeProjection, O2LowFrequency,
+O2LowFrequencyAssembly, O2ManuscriptMultiplier, O2PhysicalFaceLp,
+O2ProjectionFatou, O2RegularizedCutoff, O2SpectralExistence,
+O2StationaryComparison, and O2StrongProjection.
 
-The latest development batch additionally includes the nonperiodic spectral
-quadratic form of the massive inverse, the finite translation polynomial
-covariance identity for the physical forcing functions, the zero-mass trace
-identification by dominated convergence, normalized occupation Jensen, and
-stopped eighth-moment absorption. These new declarations remain pending
-elaboration and the complete audit. They are registered in O2VerificationGate.
+The reported direct failures have been addressed in subsequent commits.
+In particular, the grouped higher-moment module had only the final
+phase-translation integral rewrite remaining in that run; its replacement
+uses the audited integral_comp' proof pattern. The corrected code is not
+yet verified.
 
-Remaining tasks: complete Lean elaboration and declaration-level axiom
-checking of all pending modules; verify the actual component moments and
-cutoff applications, the real-radius and dyadic-scale derivative/forcing
-estimates and logarithmic splitting choice, the square symmetries and
-conversion to the manuscript's angular normalization. In qlow8 the stopped
-jump formula, maximal martingale inequality, actual occupation moment
-bounds and localization limit remain substantive probabilistic obligations.
-The stopped-moment absorption theorem takes the stopped Taylor/Doob
-inequality as a premise and does not prove it. Native component moments
-use the repaired coherent E3 interface rather than the invalid legacy
-unrestricted sign law. No pending theorem is counted as certified.
+The new O2LogarithmicSplit and O2ActualBandLowFrequency modules retain
+the manuscript's dyadic index j+1, realize the same field at exponent 8,
+instantiate the actual square weights at floor(2^j/(1+j)^a), and submit
+the uniform physical-source bounds and logarithmic splitting estimate.
+The nonperiodic spectral-resolvent proof is now independent of the
+cutoff-specific covariance proof through O2FrequencyLattice.
+
+The verifier now independently checks every elaborated O2 declaration
+with the identical allowed-axiom test from the full gate, and runs the
+manuscript multiplier client whenever its dependencies elaborate.
+A partial audit never turns an incomplete build into success. The full
+gate, coverage equality, and literal multiplier client remain mandatory.
+The revised verifier has not yet completed a CI run.
+
+Outstanding: all remaining elaboration and axiom checks; actual
+cutoff moment, symmetry, comparison and spectral trace consumers;
+dyadic forcing bounds and their complete low-frequency series assembly;
+conversion to the manuscript's angular normalization; and the stochastic
+part of qlow8. The latter still requires the actual compensated-current
+maximal moment estimate, not merely the normalized-time Jensen and
+stopped eighth-moment absorption inequalities. Existing verified
+completed-jump and fixed-time residual proofs may be reused but do not
+by themselves prove the pathwise maximal eighth moment. Native component
+moments use the repaired coherent E3 interface.
 
 After independent verification succeeds, integrate the checked modules into
 the canonical paths and register the full audit. Do not mark O2 closed before
