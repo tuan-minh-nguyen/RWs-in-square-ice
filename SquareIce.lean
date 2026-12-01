@@ -1978,6 +1978,7 @@ import SquareIce.Analysis.O3ActualCellCovarianceTranslation
 import SquareIce.Analysis.O3ActualCellCovarianceTranslationClient
 import SquareIce.Analysis.O3ActualCellSecondMomentFarCS
 import SquareIce.Analysis.O3ActualCellSecondMomentFarCSClient
+import SquareIce.Analysis.O3ActualCellCoherentSecondMoment
 import SquareIce.Analysis.O3ArbitraryRateReturn
 import SquareIce.Analysis.O3PrimalGap
 import SquareIce.Analysis.O3PrimalGapClient
@@ -1990,6 +1991,7 @@ import SquareIce.Analysis.O3CutoffEnergyComparison
 import SquareIce.Analysis.O3CutoffEnergyComparisonClient
 import SquareIce.Analysis.O3SingleScaleLocalized
 import SquareIce.Analysis.O3SingleScaleLocalizedClient
+import SquareIce.Analysis.O3NestedPoincare
 import SquareIce.Analysis.O3LocalizedExpectation
 import SquareIce.Analysis.O3LocalizedExpectationClient
 import SquareIce.Components.CoherentBandAndShear
@@ -1999,6 +2001,8 @@ import SquareIce.TorusLimit.CommonLawCoherentGeometry
 import SquareIce.TorusLimit.CommonLawCoherentGeometryClient
 import SquareIce.Components.ActualStrictAnnulusInterface
 import SquareIce.Components.ActualStrictAnnulusInterfaceClient
+import SquareIce.Components.ActualStrictAnnulusProtectiveMoment
+import SquareIce.Components.ActualStrictAnnulusProtectiveMomentClient
 import SquareIce.Components.ActualSameScaleCrossingBridge
 import SquareIce.Components.ActualSameScaleCrossingBridgeClient
 import SquareIce.Components.ActualCircuitRectangleArcs
@@ -2011,7 +2015,12 @@ import SquareIce.Components.ActualCircuitAnnulusContactAssembly
 import SquareIce.Components.ActualCircuitAnnulusContactAssemblyClient
 import SquareIce.Analysis.O3FinalExpectation
 import SquareIce.Analysis.O3FinalExpectationClient
+import SquareIce.Analysis.O3NormalizedMoment
+import SquareIce.Analysis.O3NormalizedMomentClient
+import SquareIce.Analysis.O3NestedNormalizedContraction
 import SquareIce.Analysis.O2QLowEight
+import SquareIce.Analysis.O2ActualQLowEight
+import SquareIce.Analysis.O2ActualQLowEightClient
 import SquareIce.Analysis.O2ActualPhaseCurrent
 import SquareIce.Analysis.O2ActualScalarOccupation
 import SquareIce.Analysis.O2ActualScalarOccupationClient
@@ -2027,8 +2036,12 @@ import SquareIce.Analysis.O2ActualBracketMaximal
 import SquareIce.Analysis.O2ActualBracketMaximalClient
 import SquareIce.Analysis.O2ForwardRealTimeGridMaximal
 import SquareIce.Analysis.O2ForwardRealTimeGridMaximalClient
+import SquareIce.Analysis.O2ForwardRealIntervalMaximal
+import SquareIce.Analysis.O2ForwardRealIntervalMaximalClient
 import SquareIce.Analysis.O2BackwardResidualEnergy
 import SquareIce.Analysis.O2BackwardResidualEnergyClient
+import SquareIce.Analysis.O2BackwardReversalObstruction
+import SquareIce.Analysis.O2BackwardReversalObstructionClient
 import SquareIce.Components.O3LocalDependenceClient
 import SquareIce.Components.O3LocalDependenceFullClient
 import SquareIce.TorusLimit.CommonLawNativeRealization
