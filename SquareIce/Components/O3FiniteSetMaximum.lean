@@ -194,7 +194,7 @@ theorem exists_intervalFiniteSetMaxSq_pow_bound
           (by positivity)
       _ = _ := by
         dsimp [K]
-        rw [mul_pow,← pow_mul]
+        rw [mul_pow (B*J) ((2*(p:ℝ))^2) p, ← pow_mul]
         ring
   have hm := integral_finiteSetMaxSq_pow_le D.π V hV X
     (fun x _ => measurable_normalizedBandBetween R L _ x)
