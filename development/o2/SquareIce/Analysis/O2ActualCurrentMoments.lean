@@ -17,9 +17,10 @@ open scoped BigOperators ENNReal ProbabilityTheory
 
 namespace SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
 
-open SquareIce SquareIce.InfiniteVolume
+open SquareIce SquareIce.InfiniteVolume SquareIce.InfiniteVolume.StationaryModel
 open SquareIce.FullPlaneWalk
 open SquareIce.FullPlaneWalk.RealTimeStrongMarkov
+open SquareIce.FullPlaneWalk.RealTimeCountDeconditioning
 open SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent
 open SquareIce.InfiniteVolume.StationaryCellTrial
 open CellGrid
@@ -270,7 +271,7 @@ theorem currentBudget_le_four {U : Rect}
       apply Finset.sum_le_sum
       intro i hi
       exact add_le_add (hB i a) (hB i _)
-    _ = _ := by simp [Axis]; ring
+    _ = _ := by simp only [Fin.sum_univ_two]; ring
 
 /-- Real-valued bounded observables inherit the already verified exact
 stationarity on the original environment and offset skeleton. -/
@@ -400,6 +401,78 @@ theorem forwardResidual_eight_le_dyadic_and_holdingSum {U : Rect}
     _ ≤ _ := by
       rw [mul_pow]
       exact add_le_add_left (mul_le_mul_of_nonneg_left hsum (by norm_num)) _
+
+
+/-- The eighth-moment constant for the actual independent rate-two gap. -/
+def gapWeightMoment : ℝ :=
+  6 + 390625 * ((Nat.factorial 8 : ℕ) : ℝ) / (2:ℝ)^8
+
+theorem gapWeightMoment_nonneg : 0 ≤ gapWeightMoment := by
+  unfold gapWeightMoment
+  positivity
+
+/-- The exact moment of the weight used in the raw innovation bound.
+It does not depend on the arrival index. -/
+theorem integral_gapWeight (k : ℕ) :
+    (∫ g : ℕ → ℝ, 6+390625*(g k)^8 ∂dynkinRateTwoGapLaw) =
+      gapWeightMoment := by
+  have hm : AEStronglyMeasurable (fun r : ℝ => 6+390625*r^8)
+      (expMeasure (2:ℝ)) := (by fun_prop)
+  have h := (hasLaw_dynkinRateTwoGapLaw_apply k).integral_comp
+    (f := fun r : ℝ => 6+390625*r^8) hm
+  change (∫ g : ℕ → ℝ, 6+390625*(g k)^8 ∂dynkinRateTwoGapLaw) =
+    ∫ r : ℝ, 6+390625*r^8 ∂expMeasure (2:ℝ) at h
+  rw [h,integral_add (integrable_const _)
+    ((SquareIce.Probability.integrable_pow_expMeasure_of_pos
+      (by norm_num : (0:ℝ)<2) 8).const_mul 390625),
+    integral_const,probReal_univ,one_smul,integral_const_mul,
+    SquareIce.Probability.integral_pow_expMeasure_of_pos (by norm_num : (0:ℝ)<2)]
+  unfold gapWeightMoment
+  ring
+
+/-- At each fixed initial state, integrate the local innovation bound
+against the original product law. The bound depends on the expected
+local eighth power at that arrival, not on a supremum of the current. -/
+theorem integral_rawInnovation_eight_le_skeletonBudget {U : Rect}
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (a : Environment × GridOffset U)
+    (start : Lattice) (k : ℕ) :
+    (∫ z, qfbRawCompletedInnovation V a start z k ^8
+      ∂dynkinQuenchedClockSkeletonLaw a.1 start) ≤
+      gapWeightMoment * ∫ C,
+        currentBudget V (tiledSkeletonState U a start C k)^8
+          ∂skeletonLaw a.1 start := by
+  let P := dynkinQuenchedClockSkeletonLaw a.1 start
+  let g : QuenchedSpace → ℝ := fun z => 6+390625*(z.1 k)^8
+  let b : QuenchedSpace → ℝ := fun z =>
+    currentBudget V (tiledSkeletonState U a start z.2 k)^8
+  have hg : Integrable g P :=
+    (integrable_const 6).add
+      ((integrable_eighth_power (memLp_gap_eight a.1 start k)).const_mul 390625)
+  have hb : Measurable b := by
+    exact ((measurable_currentBudget V hV).comp
+      ((measurable_tiledSkeletonProcess_at U a start k).comp measurable_snd)).pow_const 8
+  have hgmeas : Measurable g := by dsimp [g]; fun_prop
+  have hgb : Integrable (fun z => g z*b z) P := by
+    apply (hg.mul_const ((4*B)^8)).mono_nonneg
+      (hgmeas.mul hb).aestronglyMeasurable
+    · exact ae_of_all _ (fun z => by dsimp [g,b]; positivity)
+    · filter_upwards with z
+      apply mul_le_mul_of_nonneg_left _ (by dsimp [g]; positivity)
+      exact pow_le_pow_left₀ (currentBudget_nonneg V _)
+        (currentBudget_le_four V hB _) 8
+  calc
+    _ ≤ ∫ z, g z*b z ∂P :=
+      integral_mono_ae (integrable_eighth_power
+        (memLp_rawInnovation_eight V hB a start k)) hgb
+        (ae_of_all _ fun z => rawInnovation_eight_le_localBudget V a start z k)
+    _ = (∫ g : ℕ → ℝ, 6+390625*(g k)^8 ∂dynkinRateTwoGapLaw) *
+        ∫ C, currentBudget V (tiledSkeletonState U a start C k)^8
+          ∂skeletonLaw a.1 start := by
+      exact integral_prod_mul (fun g : ℕ → ℝ => 6+390625*(g k)^8)
+        (fun C => currentBudget V (tiledSkeletonState U a start C k)^8)
+    _ = _ := by rw [integral_gapWeight]
 
 end
 
