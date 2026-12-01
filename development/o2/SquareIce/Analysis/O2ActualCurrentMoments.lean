@@ -2,6 +2,7 @@ import SquareIce.Analysis.O2DiscreteEighthMoment
 import SquareIce.Analysis.O2DyadicPathMaximum
 import SquareIce.Probability.TiledCorrectorForwardJumpCompensation
 import SquareIce.Probability.RealizedClockRandomCountOccupation
+import SquareIce.Probability.AEIncrementClockBridge
 import SquareIce.Probability.TiledCorrectorForwardBackwardResidualIntegrability
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
@@ -15,7 +16,7 @@ Annealed occupation, stopping and adjoint transfer remain to be assembled.
 -/
 
 open MeasureTheory ProbabilityTheory
-open scoped BigOperators ENNReal ProbabilityTheory
+open scoped BigOperators ENNReal NNReal ProbabilityTheory
 
 namespace SquareIce.FullPlaneWalk.TiledCorrectorForwardBackwardCurrent.O2ActualCurrentMoments
 
@@ -1130,6 +1131,162 @@ theorem lintegral_clockWeight_mul_budget_eight
           f (tiledSkeletonState U a start C k) ∂κ a)
         apply Measurable.lintegral_kernel_prod_right
         exact hf.comp (measurable_tiledSkeletonState_uncurry U start k)
+
+
+/-- Tonelli extends the exact clock/spatial separation to an arbitrary
+sequence of nonnegative clock weights. -/
+theorem lintegral_tsum_clockWeight_mul_budget_eight
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice)
+    (g : ℕ → RateTwoClockSpace → ℝ≥0∞) (hg : ∀ k, Measurable (g k)) :
+    (∫⁻ q : (Environment × GridOffset U) × QuenchedSpace,
+      ∑' k, g k q.2.1 * ENNReal.ofReal
+        (currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)
+      ∂tiledAugmentedQuenchedLaw D U start) =
+      (∫⁻ x, ∑' k, g k x ∂rateTwoGapLaw) *
+        ENNReal.ofReal (∫ a, currentBudget V a^8 ∂jointLaw D U) := by
+  have hm (k : ℕ) : Measurable
+      (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+        g k q.2.1 * ENNReal.ofReal
+          (currentBudget V (tiledSkeletonState U q.1 start q.2.2 k)^8)) := by
+    have hs := (measurable_tiledSkeletonState_uncurry U start k).comp
+      (measurable_fst.prodMk (measurable_snd.comp measurable_snd) :
+        Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace => (q.1,q.2.2)))
+    exact ((hg k).comp (measurable_fst.comp measurable_snd)).mul
+      ((((measurable_currentBudget V hV).comp hs).pow_const 8).ennreal_ofReal)
+  rw [lintegral_tsum (fun k => (hm k).aemeasurable),
+    lintegral_tsum (fun k => (hg k).aemeasurable)]
+  simp_rw [lintegral_clockWeight_mul_budget_eight D U V hV hB start _ _ (hg _)]
+  exact ENNReal.tsum_mul_right
+
+/-- A finite deterministic holding sum has expected value exactly its
+number of terms times the stationary eighth moment and the eighth gap moment.
+This also bounds the unfinished contribution on the small-count event. -/
+theorem lintegral_holdingSum_eight
+    (D : StationaryModel) (U : Rect)
+    (V : Axis → (Environment × GridOffset U) → ℝ)
+    (hV : ∀ i, Measurable (V i)) {B : ℝ}
+    (hB : ∀ i b, ‖V i b‖ ≤ B) (start : Lattice) (N : ℕ) :
+    (∫⁻ q : (Environment × GridOffset U) × QuenchedSpace,
+      ∑ k ∈ Finset.range N, ENNReal.ofReal
+        ((q.2.1 k)^8*currentBudget V
+          (tiledSkeletonState U q.1 start q.2.2 k)^8)
+      ∂tiledAugmentedQuenchedLaw D U start) =
+      (N:ℝ≥0∞)*ENNReal.ofReal ((Nat.factorial 8:ℝ)/(2:ℝ)^8) *
+        ENNReal.ofReal (∫ a, currentBudget V a^8 ∂jointLaw D U) := by
+  have hg (k : ℕ) : Measurable
+      (fun g : RateTwoClockSpace => ENNReal.ofReal ((g k)^8)) :=
+    ((measurable_pi_apply k).pow_const 8).ennreal_ofReal
+  have hm (k : ℕ) : Measurable
+      (fun q : (Environment × GridOffset U) × QuenchedSpace =>
+        ENNReal.ofReal ((q.2.1 k)^8*currentBudget V
+          (tiledSkeletonState U q.1 start q.2.2 k)^8)) := by
+    have hs := (measurable_tiledSkeletonState_uncurry U start k).comp
+      (measurable_fst.prodMk (measurable_snd.comp measurable_snd) :
+        Measurable (fun q : (Environment × GridOffset U) × QuenchedSpace => (q.1,q.2.2)))
+    exact (((measurable_pi_apply k).comp (measurable_fst.comp measurable_snd)).pow_const 8 |>.mul
+      (((measurable_currentBudget V hV).comp hs).pow_const 8)).ennreal_ofReal
+  have hgap (k : ℕ) :
+      (∫⁻ g : RateTwoClockSpace, ENNReal.ofReal ((g k)^8) ∂rateTwoGapLaw) =
+        ENNReal.ofReal ((Nat.factorial 8:ℝ)/(2:ℝ)^8) := by
+    have hmap := (hasLaw_rateTwoGap k).map_eq
+    have h := lintegral_map (μ := rateTwoGapLaw)
+      (f := fun r : ℝ => ENNReal.ofReal (r^8)) (by fun_prop)
+      (measurable_pi_apply k)
+    rw [hmap] at h
+    rw [← h,← ofReal_integral_eq_lintegral_ofReal
+      (SquareIce.Probability.integrable_pow_expMeasure_of_pos
+        (by norm_num : (0:ℝ)<2) 8)
+      (ae_of_all _ fun r => by positivity),
+      SquareIce.Probability.integral_pow_expMeasure_of_pos (by norm_num : (0:ℝ)<2)]
+  rw [lintegral_finsetSum]
+  · calc
+      _ = ∑ k ∈ Finset.range N,
+          (∫⁻ g : RateTwoClockSpace, ENNReal.ofReal ((g k)^8) ∂rateTwoGapLaw) *
+            ENNReal.ofReal (∫ a, currentBudget V a^8 ∂jointLaw D U) := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        simp_rw [ENNReal.ofReal_mul (by positivity : 0 ≤ (_:ℝ)^8)]
+        exact lintegral_clockWeight_mul_budget_eight D U V hV hB start k _ (hg k)
+      _ = _ := by simp_rw [hgap]; simp [nsmul_eq_mul,mul_assoc]
+  · intro k hk
+    exact hm k
+
+/-- Clock weight used on the event of more than eight times the time horizon
+arrivals. Every index through the current unfinished interval is included. -/
+def largeCountWeight (T : ℝ) (k : ℕ) (g : RateTwoClockSpace) : ℝ≥0∞ :=
+  let N := (realizedJumpClock g).count T
+  if 8*T < (N:ℝ) ∧ k ≤ N then ENNReal.ofReal (((N:ℝ)+T)^8) else 0
+
+theorem measurable_largeCountWeight (T : ℝ) (k : ℕ) :
+    Measurable (largeCountWeight T k) := by
+  have hc : Measurable (fun g : RateTwoClockSpace => (realizedJumpClock g).count T) := by
+    have he : (fun g : RateTwoClockSpace => (realizedJumpClock g).count T) =
+        fun g => ClockBridge.realizedCount g (Real.toNNReal T) :=
+      funext fun g => ClockBridge.realizedRealCount_eq_toNNReal g T
+    rw [he]
+    exact ClockBridge.measurable_realizedCount _
+  let F : ℕ → ℝ≥0∞ := fun N =>
+    if 8*T < (N:ℝ) ∧ k ≤ N then ENNReal.ofReal (((N:ℝ)+T)^8) else 0
+  exact (measurable_of_countable F).comp hc
+
+theorem tsum_largeCountWeight (T : ℝ) (g : RateTwoClockSpace) :
+    (∑' k, largeCountWeight T k g) =
+      ENNReal.ofReal (if 8*T < ((realizedJumpClock g).count T:ℝ) then
+        (((realizedJumpClock g).count T:ℝ)+T)^8 *
+          (((realizedJumpClock g).count T:ℝ)+1) else 0) := by
+  let N := (realizedJumpClock g).count T
+  change (∑' k, (if 8*T < (N:ℝ) ∧ k ≤ N then
+    ENNReal.ofReal (((N:ℝ)+T)^8) else 0)) =
+      ENNReal.ofReal (if 8*T < (N:ℝ) then ((N:ℝ)+T)^8*((N:ℝ)+1) else 0)
+  rw [tsum_eq_sum (s := Finset.range (N+1))]
+  · by_cases h : 8*T < (N:ℝ)
+    · rw [if_pos h,ENNReal.ofReal_mul (by positivity)]
+      have he (k : ℕ) (hk : k ∈ Finset.range (N+1)) :
+          (if 8*T < (N:ℝ) ∧ k ≤ N then ENNReal.ofReal (((N:ℝ)+T)^8) else 0) =
+            ENNReal.ofReal (((N:ℝ)+T)^8) :=
+        if_pos ⟨h,by have := Finset.mem_range.mp hk; omega⟩
+      rw [Finset.sum_congr rfl he]
+      simp [nsmul_eq_mul,ENNReal.ofReal_add,Nat.cast_nonneg,mul_comm]
+    · simp [h]
+  · intro k hk
+    have hnk : ¬k ≤ N := by
+      intro h
+      exact hk (Finset.mem_range.mpr (by omega))
+    simp [hnk]
+
+/-- Exact actual-clock integral of the tail weight, bounded by the scalar
+Poisson estimate above. -/
+theorem exists_uniform_largeCountWeight_lintegral :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ T ≥ (0:ℝ),
+      (∫⁻ g, ∑' k, largeCountWeight T k g ∂rateTwoGapLaw) ≤ ENNReal.ofReal K := by
+  obtain ⟨K,hK,hbound⟩ := exists_uniform_largeCount_integral
+  refine ⟨K,hK,fun T hT => ?_⟩
+  let F : ℕ → ℝ := fun n =>
+    if 8*T < (n:ℝ) then ((n:ℝ)+T)^8*((n:ℝ)+1) else 0
+  have hF (n : ℕ) : 0 ≤ F n := by dsimp [F]; split_ifs <;> positivity
+  have h := hbound T hT
+  let t : ℝ≥0 := ⟨T,hT⟩
+  have he : (fun g : RateTwoClockSpace => (realizedJumpClock g).count T) =
+      fun g => ClockBridge.realizedCount g t := by
+    funext g
+    rw [ClockBridge.realizedRealCount_eq_toNNReal]
+    rfl
+  simp_rw [tsum_largeCountWeight]
+  change (∫⁻ g, ENNReal.ofReal (F ((realizedJumpClock g).count T)) ∂rateTwoGapLaw) ≤ _
+  rw [he]
+  have hm := lintegral_map (μ := rateTwoGapLaw)
+    (f := fun n => ENNReal.ofReal (F n)) (measurable_of_countable _)
+      (ClockBridge.measurable_realizedCount t)
+  rw [(ClockBridge.hasLaw_realizedCount t).map_eq] at hm
+  rw [← hm]
+  have hr : (2:ℝ≥0)*t = clockRate T hT := by
+    apply NNReal.eq
+    simp [t,coe_clockRate]
+  rw [hr,← ofReal_integral_eq_lintegral_ofReal h.1 (ae_of_all _ hF)]
+  exact ENNReal.ofReal_le_ofReal h.2
 
 end
 
