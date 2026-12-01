@@ -145,3 +145,9 @@ end SquareIce.CellGrid.Rect
 
 #check @SquareIce.CellGrid.Rect.sum_weighted_cellGradientAdjoint_eq_zero
 #print axioms SquareIce.CellGrid.Rect.sum_weighted_cellGradientAdjoint_eq_zero
+
+#check @SquareIce.CellGrid.Rect.abs_cellSkewCurrent_pairing_le_of_test_bound
+#print axioms SquareIce.CellGrid.Rect.abs_cellSkewCurrent_pairing_le_of_test_bound
+
+#check @SquareIce.CellGrid.Rect.abs_localized_stream_le
+#print axioms SquareIce.CellGrid.Rect.abs_localized_stream_le
