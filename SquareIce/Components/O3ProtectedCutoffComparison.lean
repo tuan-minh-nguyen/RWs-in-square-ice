@@ -47,7 +47,7 @@ theorem potentialShear_flux_norm_sq (P : Datum2) :
       4 * ‖WithLp.fst P‖ ^ 2 := by
   rw [vectorOf_norm_sq, constantData_apply, EuclideanSpace.norm_sq_eq,
     Fin.sum_univ_two]
-  simp only [planeOf, Prod.fst, Prod.snd, Real.norm_eq_abs, sq_abs]
+  simp only [planeOf, Real.norm_eq_abs, sq_abs]
   ring
 
 /-- The native old-cell response on the shear datum is bounded by the pure

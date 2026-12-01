@@ -518,6 +518,9 @@ import SquareIce.Probability.SuccessiveRenewalDecomposition
 import SquareIce.Probability.CanonicalPrefixIndependence
 import SquareIce.SixVertexRowTrace
 import SquareIce.SixVertexSectorTrace
+import SquareIce.SixVertexSectorEnsemble
+import SquareIce.Probability.DKKLMSquareHeight100Client
+import SquareIce.Probability.DKKLMSquareEmbeddedSupport
 import SquareIce.Probability.ActualTiledCorrectorJumpCondition
 import SquareIce.Probability.CanonicalArbitraryIntervalLaw
 import SquareIce.Analysis.ReversibleFiniteMassDefect
@@ -1354,6 +1357,7 @@ import SquareIce.Components.NativeNormalizedOmittedL4Tail
 import SquareIce.Components.NativeNormalizedOmittedL4TailClient
 
 import SquareIce.Components.FullPlaneCoherentSignLaw
+import SquareIce.Components.PositiveConditionalSignLaw
 
 import SquareIce.Components.FullPlaneCoherentSignLawClient
 
@@ -1937,5 +1941,6 @@ import SquareIce.Analysis.O3CutoffEnergyComparison
 import SquareIce.Analysis.O3CutoffEnergyComparisonClient
 import SquareIce.Analysis.O3SingleScaleLocalized
 import SquareIce.Analysis.O3LocalizedExpectation
+import SquareIce.Components.CoherentBandAndShear
 import SquareIce.Components.O3ProtectedCutoffComparison
 import SquareIce.Analysis.O3ScaleSelection

@@ -8,10 +8,13 @@ set_option warningAsError true
 
 We restrict the row transfer matrix to one up-arrow count and identify its
 trace with the partition function at that count, including the finite
-rectangle with periodic boundary conditions in both directions. This is the
-partition function used in Duminil-Copin, Karrila, Manolescu and Oulamara,
-DOI 10.4171/jems/1436, Theorem 1.6, and in Duminil-Copin, Kozlowski,
-Krachun, Manolescu and Tikhonovskaia, arXiv:2012.11675.
+rectangle with periodic boundary conditions in both directions. This is a
+finite-torus companion to Duminil-Copin, Karrila, Manolescu and Oulamara,
+DOI 10.4171/jems/1436, Theorem 1.6, not its cylindrical partition function:
+that theorem has different boundary conditions. No cylindrical partition
+function identification, width limit, or quadratic free-energy estimate is
+claimed here. For the transfer-matrix mechanism see also Duminil-Copin,
+Kozlowski, Krachun, Manolescu and Tikhonovskaia, arXiv:2012.11675.
 -/
 
 open Finset Matrix Filter
