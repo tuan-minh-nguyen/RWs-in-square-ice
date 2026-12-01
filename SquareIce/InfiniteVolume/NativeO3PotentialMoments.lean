@@ -272,7 +272,7 @@ theorem exists_nativeCellBaseDensities_sq_bound
       _ ≤ 1024*(1+(s^4)⁻¹*(H^2)^2+s^4*X^2) := by
         have hh := mul_le_mul_of_nonneg_left hprod (by norm_num : (0:ℝ) ≤ 1024)
         linarith only [hh]
-      _ = _ := by rw [hH2]; rfl
+      _ = _ := by rw [hH2] <;> rfl
   have hE : (∫ a, e (A.toFun a) ∂μ) ≤ CE*s^4 :=
     henergy N U P s hs hN hp hq
   have hH : (∫ a, h (A.toFun a) ∂μ) ≤ CH*(N+1:ℝ)^6 :=
