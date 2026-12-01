@@ -302,5 +302,84 @@ theorem exists_nativeCellBaseDensities_sq_bound
           (mul_le_mul_of_nonneg_left hE hs4.le)) (by norm_num)
     _ = _ := by field_simp [hspos.ne'] <;> ring
 
+
+/-- Instantiate the deterministic current estimate with the same canonical
+residual, actual flux and minimizing fields as the density equations. -/
+theorem canonicalCellCurrent_norm_le (U : Rect) (g : Face U → ℝ)
+    (P : Datum2) {s : ℝ} (hs : 1 ≤ s)
+    (hp : ‖WithLp.fst P‖ ≤ 2) (hq : ‖WithLp.snd P‖ ≤ 2*s) :
+    let p := datumConstant U (WithLp.fst P)
+    let q := datumConstant U (WithLp.snd P)
+    let F := WithLp.fst (localPrimalMinimizer U 1 one_pos g P)
+    let R := FiniteCell.residual 1 (streamOperator U g)
+      (localPrimalMinimizer U 1 one_pos g P)
+    let J := localFlux U 1 one_pos g P
+    let u := (localPotential U 1 one_pos g P).1
+    let ψ := canonicalCellResidual U g P
+    let H := Real.sqrt (cellFaceMaxSq U g)
+    let V := Real.sqrt (cellPotentialMaxSq U g P)
+    ‖cellEnergyCurrent U g p q F J R u ψ‖ +
+      ‖s⁻¹ • cellResidualCurrent U g p q F J R u ψ‖ ≤
+      160*(1+H)*(1+V)*(‖F‖+‖R‖)+4*s*V := by
+  dsimp only
+  let H := Real.sqrt (cellFaceMaxSq U g)
+  let V := Real.sqrt (cellPotentialMaxSq U g P)
+  let ψ := canonicalCellResidual U g P
+  let u := (localPotential U 1 one_pos g P).1
+  let p := datumConstant U (WithLp.fst P)
+  let q := datumConstant U (WithLp.snd P)
+  let F := WithLp.fst (localPrimalMinimizer U 1 one_pos g P)
+  let R := FiniteCell.residual 1 (streamOperator U g)
+    (localPrimalMinimizer U 1 one_pos g P)
+  let J := localFlux U 1 one_pos g P
+  have hH : 0 ≤ H := Real.sqrt_nonneg _
+  have hV : 0 ≤ V := Real.sqrt_nonneg _
+  have hH2 : H^2 = cellFaceMaxSq U g :=
+    Real.sq_sqrt (cellFaceMaxSq_nonneg U g)
+  have hV2 : V^2 = cellPotentialMaxSq U g P :=
+    Real.sq_sqrt (cellPotentialMaxSq_nonneg U g P)
+  have hg (z : Face U) : |g z| ≤ H := by
+    apply (sq_le_sq₀ (abs_nonneg _) hH).mp
+    rw [sq_abs,hH2]
+    exact Finset.le_sup' (fun z : Face U => g z^2) (Finset.mem_univ z)
+  have hu (x : Vertex U) : |u x| ≤ V := by
+    apply (sq_le_sq₀ (abs_nonneg _) hV).mp
+    rw [sq_abs,hV2]
+    exact (le_add_of_nonneg_left (sq_nonneg (ψ x))).trans
+      (cellPotential_pointwise_sq_le_max U g P x)
+  have hψ (x : Vertex U) : |ψ x| ≤ V := by
+    apply (sq_le_sq₀ (abs_nonneg _) hV).mp
+    rw [sq_abs,hV2]
+    exact (le_add_of_nonneg_right (sq_nonneg (u x))).trans
+      (cellPotential_pointwise_sq_le_max U g P x)
+  have hp' (e : Edge U) : |p e| ≤ 2 := by
+    cases e with
+    | inl e => exact (datum_component_abs_le_norm (WithLp.fst P) 0).trans hp
+    | inr e => exact (datum_component_abs_le_norm (WithLp.fst P) 1).trans hp
+  have hqn : ‖q‖ ≤ 2*s := by
+    apply (sq_le_sq₀ (norm_nonneg q) (by linarith : 0 ≤ 2*s)).mp
+    rw [show ‖q‖^2 = ‖WithLp.snd P‖^2 from
+      FiniteCell.Response.Grid.datumConstant_norm_sq U _]
+    exact (sq_le_sq₀ (norm_nonneg _) (by linarith : 0 ≤ 2*s)).mpr hq
+  have hF : F = p+gradient U u := gradient_localPotential U 1 one_pos g P
+  have hR : R = gradient U ψ := (canonicalCellResidual_gradient U g P).symm
+  have hJ : J = R+streamOperator U g F := by
+    simp only [J,R,F,localFlux,FiniteCell.residual,inv_one,one_smul] <;> abel
+  exact cellEnergyResidualCurrent_norm_le U g p q F J R u ψ
+    hH hV hs hg hp' (localMinimizer_datum_norm_le_primal U g P)
+    hqn hu hψ hF hR hJ
+
+/-- The elementary normalized product estimate for integrating the two
+physical currents. The fourth moments of the squared height and squared
+potential maxima and the second energy moment suffice. -/
+theorem nonnegative_triple_le_fourth_second {a b c : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    a*b*c ≤ (a^4+b^4+2*c^2)/4 := by
+  have h1 : 2*(a*b)*c ≤ (a*b)^2+c^2 :=
+    by nlinarith only [sq_nonneg (a*b-c)]
+  have h2 : 2*(a*b)^2 ≤ a^4+b^4 :=
+    by nlinarith only [sq_nonneg (a^2-b^2)]
+  nlinarith only [h1,h2]
+
 end
 end SquareIce.InfiniteVolume.NativeO3PotentialMoments
