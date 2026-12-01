@@ -48,7 +48,7 @@ theorem card_nearbyCells_le {N : ℕ} (k : Fin N × Fin N) (d : ℕ) :
     rw [Nat.card_Icc]
     omega
   calc
-    _ = ((nearbyCells k d).map e).card := (Finset.card_map _).symm
+    _ = ((nearbyCells k d).map e).card := by simp
     _ ≤ (I ×ˢ J).card := Finset.card_le_card hsub
     _ = I.card*J.card := Finset.card_product I J
     _ ≤ _ := by rw [pow_two]; exact Nat.mul_le_mul hI hJ
@@ -159,8 +159,8 @@ theorem near_far_scale_bound {N T d p : ℝ}
     rw [mul_pow,hs2] at hh
     have he := mul_le_mul_of_nonneg_right hh (sq_nonneg N⁻¹)
     calc
-      _ ≤ 25*(N*T)*(N⁻¹)^2 := by
-        simpa only [div_eq_mul_inv,mul_pow] using he
+      _ = (2*d+1)^2*(N⁻¹)^2 := by rw [div_eq_mul_inv,mul_pow]
+      _ ≤ 25*(N*T)*(N⁻¹)^2 := he
       _ = _ := by field_simp [hn.ne'] <;> ring
   have hfar0 : T/d≤Real.sqrt (T/N) := by
     have h1 : T^2≤(T/N)*d^2 := by
