@@ -73,13 +73,16 @@ theorem dualRadius_eq_of_mem
       fun hz => Relation.EqvGen.trans _ _ _ hmem hz⟩
   have hbound : finiteCoordinateBound hv = finiteCoordinateBound hw := by
     unfold finiteCoordinateBound
-    congr 1
+    rw [Set.Finite.toFinset_inj.mpr hcomp]
+  have hfill : dualFill h v hv = dualFill h w hw := by
     ext z
-    simp only [Set.Finite.mem_toFinset]
-    rw [hcomp]
-  unfold dualRadius planeFill dualFill
-  -- Both exterior anchors depend only on the common finite component.
-  simp only [exteriorGeometryOfFinite, exteriorGeometryOfBox, hbound, hcomp]
+    change (¬ ZeroConnected (componentForm 1 (evenSpin h)
+      (complementComponent h v)) z (exteriorAnchor (finiteCoordinateBound hv))) ↔
+      (¬ ZeroConnected (componentForm 1 (evenSpin h)
+        (complementComponent h w)) z (exteriorAnchor (finiteCoordinateBound hw)))
+    rw [hbound, hcomp]
+  unfold dualRadius planeFill
+  rw [hfill]
 
 /-- Every component with radius above the bound is disjoint from an
 enclosed set of face centers. Its potential can nevertheless be nonzero
