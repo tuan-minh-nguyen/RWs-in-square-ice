@@ -37,11 +37,11 @@ theorem memLp_of_tendsto_L2_uniform_eLpNorm {X E : Type*}
     MemLp w p P ∧ eLpNorm w p P ≤ C := by
   have hmeasure := tendstoInMeasure_of_tendsto_Lp hlim
   obtain ⟨ns, _hns, hae⟩ := hmeasure.exists_seq_tendsto_ae
-  have hf := eLpNorm_lim_le_liminf_eLpNorm
-    (p := p) (μ := P) (f := fun n => (v (ns n) : X → E))
-    (fun n => Lp.aestronglyMeasurable (v (ns n))) (w : X → E) hae
-  have hle : eLpNorm w p P ≤ C := hf.trans
-    (liminf_le_of_frequently_le' (Frequently.of_forall fun n => hv (ns n)))
+  have hle : eLpNorm w p P ≤ C :=
+    Lp.eLpNorm_le_of_ae_tendsto
+      (f := fun n => (v (ns n) : X → E))
+      (Eventually.of_forall fun n => hv (ns n))
+      (fun n => Lp.aestronglyMeasurable (v (ns n))) hae
   exact ⟨⟨Lp.aestronglyMeasurable w, hle.trans_lt hC⟩, hle⟩
 
 /-- A real bound on a finite Lp vector is a bound on its extended Lp norm. -/
