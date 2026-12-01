@@ -394,5 +394,41 @@ theorem mul_integral_augmentedDifferenceDensity_eq_sub
     using SquareIce.CelisoDuality.AEChangingCellResidual.localDifference_moment_eq U A μ 1 one_pos P
 
 
+
+/-- Transfer of the actual normalized coarse response estimate to the two
+mean bounds in qmom. The needed rate is stated as a premise, not assumed
+to have been established by the cell moment argument. -/
+theorem augmentedDensity_mean_bounds_of_coarse_rate
+    (D : StationaryModel) (G : AugmentedBoundedCovariantFaceField)
+    (hrange : ∀ σ x, (Set.range (fun ω => G.toFun (ω,σ) x)).Finite)
+    (U : Rect) (p : EuclideanSpace ℝ (Fin 2)) {s δ : ℝ}
+    (hs : 0 < s) (x : Lattice)
+    (hRate : |(∫ a, inner ℝ (FiniteCell.pair p (s • p))
+        (CelisoDuality.cellCoarse U (augmentedCellFaceData G U a 0)
+          1 one_pos (FiniteCell.pair p (s • p))) ∂(law D).prod (offsetLaw U)) -
+      2*s*‖p‖^2| ≤ s*δ) :
+    let P := FiniteCell.pair p (s • p)
+    let μ := (law D).prod (offsetLaw U)
+    (∫ a, augmentedLocalVertexValue G U (fun g => canonicalDifferenceDensity U g P s)
+      a x ∂μ) ≤ δ ∧
+    |(∫ a, augmentedLocalVertexValue G U (fun g => canonicalEnergyDensity U g P)
+      a x ∂μ)-2*s*‖p‖^2| ≤ s*δ := by
+  dsimp only
+  let P := FiniteCell.pair p (s • p)
+  let μ := (law D).prod (offsetLaw U)
+  have hd := integral_augmentedEnergyDensity_eq_coarse D G hrange U P x
+  have hg := mul_integral_augmentedDifferenceDensity_eq_sub D G hrange U P hs x
+  have hpq : inner ℝ (WithLp.fst P) (WithLp.snd P) = s*‖p‖^2 := by
+    change inner ℝ p (s • p) = _
+    rw [real_inner_smul_right,real_inner_self_eq_norm_sq]
+  rw [hpq,hd] at hg
+  have hUpper := (abs_le.mp hRate).2
+  constructor
+  · apply le_of_mul_le_mul_left _ hs
+    rw [hg]
+    simpa only [P,mul_assoc] using hUpper
+  · rw [hd]
+    exact hRate
+
 end
 end SquareIce.InfiniteVolume.NativeO3VertexExtension
