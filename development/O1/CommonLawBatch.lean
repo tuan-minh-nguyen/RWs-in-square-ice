@@ -2,6 +2,7 @@ import SquareIce.Components.BoxedComponentFlip
 import SquareIce.Components.NativeJointComponentDLR
 import SquareIce.Components.FullPlaneCoherentSignLaw
 import SquareIce.TorusLimit.BalancedPlaneE1
+import SquareIce.TorusLimit.CommonLimitConstruction
 import SquareIce.TorusLimit.UnpinnedComponentFiniteness
 import SquareIce.TorusLimit.PlanarComponentRadius
 import SquareIce.TorusLimit.PlanarExternalBoundary
@@ -99,6 +100,58 @@ theorem integral_markedSignEvent_fixedStratum
   obtain ⟨hg, hc, hn⟩ := hω
   simp only [markSignFairAverage, dif_pos hg, if_pos hc, hn]
 
+/-- The geometry is unchanged by any change of the opposite spins with
+the selected field fixed. -/
+theorem agreementDiagonal_iff_of_selectedField_eq {ω η : Environment}
+    (hgeom : selectedField ω = selectedField η) (u v : Lattice) :
+    AgreementDiagonal (normalizedHeight ω) u v ↔
+      AgreementDiagonal (normalizedHeight η) u v := by
+  constructor
+  · rintro ⟨hd, hu, he⟩
+    refine ⟨hd, hu, ?_⟩
+    rw [← evenSpin_eq_of_selectedField_eq hgeom hu,
+      ← evenSpin_eq_of_selectedField_eq hgeom (evenFace_of_diagonal hd hu)]
+    exact he
+  · rintro ⟨hd, hu, he⟩
+    refine ⟨hd, hu, ?_⟩
+    rw [evenSpin_eq_of_selectedField_eq hgeom hu,
+      evenSpin_eq_of_selectedField_eq hgeom (evenFace_of_diagonal hd hu)]
+    exact he
+
+/-- Equality of the selected field determines the whole embedded agreement graph. -/
+theorem embeddedAgreementEdges_eq_of_selectedField_eq {ω η : Environment}
+    (hgeom : selectedField ω = selectedField η) :
+    embeddedAgreementEdges (normalizedHeight ω) =
+      embeddedAgreementEdges (normalizedHeight η) := by
+  ext p
+  constructor
+  · rintro ⟨u, v, he, hp⟩
+    exact ⟨u, v, (agreementDiagonal_iff_of_selectedField_eq hgeom u v).mp he, hp⟩
+  · rintro ⟨u, v, he, hp⟩
+    exact ⟨u, v, (agreementDiagonal_iff_of_selectedField_eq hgeom u v).mpr he, hp⟩
+
+/-- The actual planar radius event is invariant under all native sign choices
+on a fixed selected field. This is a pointwise statement, not a
+measurability assertion. -/
+theorem planarRadiusGt_iff_of_selectedField_eq {ω η : Environment}
+    (hgeom : selectedField ω = selectedField η) (v : Lattice) (L : ℝ) :
+    PlanarComponentRadiusGt (normalizedHeight ω) v L ↔
+      PlanarComponentRadiusGt (normalizedHeight η) v L := by
+  unfold PlanarComponentRadiusGt
+  rw [embeddedAgreementEdges_eq_of_selectedField_eq hgeom]
+
+/-- The exact external edge set is fixed on each selected-field fibre. -/
+theorem planarExternalBoundaryEdges_eq_of_selectedField_eq {ω η : Environment}
+    (hgeom : selectedField ω = selectedField η) (p : ℝ × ℝ) :
+    planarExternalBoundaryEdges (normalizedHeight ω)
+        (connectedComponentIn (embeddedAgreementEdges (normalizedHeight ω))ᶜ p) =
+      planarExternalBoundaryEdges (normalizedHeight η)
+        (connectedComponentIn (embeddedAgreementEdges (normalizedHeight η))ᶜ p) := by
+  rw [embeddedAgreementEdges_eq_of_selectedField_eq hgeom]
+  ext e
+  simp only [planarExternalBoundaryEdges, Set.mem_setOf_eq]
+  rw [agreementDiagonal_iff_of_selectedField_eq hgeom]
+
 end
 end SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch
 
@@ -156,6 +209,39 @@ theorem planarRadiusGt_iff_of_component_eq
 
 end SquareIce.TorusLimit.O1PlanarBatch
 
+namespace SquareIce.TorusLimit.CommonLimitConstruction
+
+open InfiniteVolume EnvironmentCompact
+open SquareIce.Environment SquareIce.Environment.Torus
+open SquareIce.TorusLimit.ConditionalFiber
+open SquareIce.TorusLimit.ConditionedEquivariance
+open SquareIce.TorusLimit.Entropy
+open SquareIce.TorusLimit.FiniteEntropy
+open SquareIce.TorusLimit.M7
+open SquareIce.TorusLimit.CommonLimit.Bridge
+open SquareIce.RaySpinkaGeneralHeight
+open SquareIce.RaySpinkaFiniteRectangles
+open SquareIce.ComponentBandBridge.CompatibleO1.CoherentConsumer
+open SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch
+
+/-- A single E1 model carries both the logarithmic height estimate and the
+native coherent E3 law, with the original cited inputs retained. -/
+theorem exists_commonLimit_heightVariance_coherentE3
+    (U : MaxEntropyColoringUniquenessInput boxTopologicalEntropy)
+    (H : PositiveLogTorusDCHLRRInput) :
+    ∃ E : E1.BalancedPlaneLimit,
+      Tendsto evenTorusProbability atTop (𝓝 E.law) ∧
+      Tendsto zeroWindingProbability atTop (𝓝 E.law) ∧
+      CoherentE3Input E.model ∧
+      ∃ K : ℝ, 0 < K ∧ ∀ x y : Lattice,
+        K⁻¹ * logL1Distance x y ≤ heightSecondMoment E.model.π x y ∧
+        heightSecondMoment E.model.π x y ≤ K * logL1Distance x y := by
+  obtain ⟨E, hraw, hzero, hvar⟩ :=
+    exists_balancedPlaneLimit_log_heightVariance U H
+  exact ⟨E, hraw, hzero, coherentE3_of_commonLimit E hraw, hvar⟩
+
+end SquareIce.TorusLimit.CommonLimitConstruction
+
 #check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.measurePreserving_nativeFlip_of_commonLimit
 #check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.coherentE3_of_commonLimit
 #check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.integral_markedSignEvent_of_commonLimit
@@ -175,3 +261,14 @@ end SquareIce.TorusLimit.O1PlanarBatch
 #print axioms SquareIce.TorusLimit.O1PlanarBatch.externalEdge_subset_fill
 #print axioms SquareIce.TorusLimit.O1PlanarBatch.planarComponent_eq_of_local_agreement
 #print axioms SquareIce.TorusLimit.O1PlanarBatch.planarRadiusGt_iff_of_component_eq
+
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.agreementDiagonal_iff_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.agreementDiagonal_iff_of_selectedField_eq
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.embeddedAgreementEdges_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.embeddedAgreementEdges_eq_of_selectedField_eq
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.planarRadiusGt_iff_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.planarRadiusGt_iff_of_selectedField_eq
+#check @SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.planarExternalBoundaryEdges_eq_of_selectedField_eq
+#print axioms SquareIce.ComponentBandBridge.CompatibleO1.CommonLawBatch.planarExternalBoundaryEdges_eq_of_selectedField_eq
+#check @SquareIce.TorusLimit.CommonLimitConstruction.exists_commonLimit_heightVariance_coherentE3
+#print axioms SquareIce.TorusLimit.CommonLimitConstruction.exists_commonLimit_heightVariance_coherentE3
