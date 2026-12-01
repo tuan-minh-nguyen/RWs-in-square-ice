@@ -1970,6 +1970,7 @@ import SquareIce.Analysis.O3ActualCellSecondMomentTranslation
 import SquareIce.Analysis.O3ActualCellSecondMomentTranslationClient
 import SquareIce.Analysis.O3ActualCellSecondMomentBase
 import SquareIce.Analysis.O3ActualCellSecondMomentBaseClient
+import SquareIce.Analysis.O3ActualCellCanonicalMean
 import SquareIce.Analysis.O3ArbitraryRateReturn
 import SquareIce.Analysis.O3PrimalGap
 import SquareIce.Analysis.O3PrimalGapClient
