@@ -26,3 +26,12 @@ set_option pp.explicit true
 
 #check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.nonnegative_triple_le_fourth_second
 #print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.nonnegative_triple_le_fourth_second
+
+#check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.nativeCellCurrentSq
+#print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.nativeCellCurrentSq
+
+#check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.nativeCellCurrentSq_le_normalized
+#print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.nativeCellCurrentSq_le_normalized
+
+#check @SquareIce.InfiniteVolume.NativeO3PotentialMoments.exists_nativeCellCurrentSq_bound
+#print axioms SquareIce.InfiniteVolume.NativeO3PotentialMoments.exists_nativeCellCurrentSq_bound
