@@ -1,5 +1,6 @@
 import SquareIce.Analysis.CellDualityGrid
 import SquareIce.Analysis.CellEnergyResidual
+import SquareIce.Analysis.CellLocalCurrent
 
 /-!
 # Adjoint-harmonic mean estimate
@@ -141,6 +142,47 @@ theorem adjointHarmonic_mean_bound (U : Rect) (g : Face U → ℝ)
   · have hdpos := lt_of_le_of_ne hd (Ne.symm hzero)
     apply le_of_mul_le_mul_left _ hdpos
     nlinarith only [hh]
+
+
+/-- The localized energy inequality in celdec. The test has the exact
+product rule and the original boundary condition. No bound on the
+maximum of the adjoint-harmonic gradient is imposed. -/
+theorem adjointHarmonic_localized_energy (U : Rect) (g : Face U → ℝ)
+    (ν : ℝ) (z χ : Vertex U → ℝ)
+    (hχ0 : ∀ x, onBoundary U x → χ x=0)
+    (hw : gradient U z ∈ adjointHarmonic ν (streamOperator U g) (pot U) (potZero U))
+    {H L : ℝ} (hH : 0 ≤ H) (hL : 0 ≤ L)
+    (hg : ∀ f, |g f|≤H) (hχ : ∀ e, |gradient U χ e|≤L) :
+    let A := gradient U z
+    let V := cellAverageMul U z (gradient U χ)
+    ν*inner ℝ (cellAverageMul U χ A) A ≤
+      |inner ℝ V (-adjointFlux ν (streamOperator U g) A)|+4*H*L*‖A‖^2 := by
+  dsimp only
+  let A := gradient U z
+  let V := cellAverageMul U z (gradient U χ)
+  let K := streamOperator U g
+  let test : dirichlet U := ⟨fun x => χ x*z x,fun x hx => by rw [hχ0 x hx,zero_mul]⟩
+  have ht := ((mem_adjointHarmonic_dirichlet_iff U ν K A).mp hw).2 test
+  change inner ℝ (gradient U (fun x => χ x*z x)) (adjointFlux ν K A)=0 at ht
+  rw [gradient_product_eq_cellAverageMul,inner_add_left] at ht
+  change inner ℝ (cellAverageMul U χ A) (adjointFlux ν K A)+
+    inner ℝ V (adjointFlux ν K A)=0 at ht
+  have hk : K.adjoint = -K := stream_skewAdjoint U g
+  have hloc : inner ℝ (cellAverageMul U χ A) (adjointFlux ν K A) =
+      ν*inner ℝ (cellAverageMul U χ A) A-
+      inner ℝ (cellAverageMul U χ A) (K A) := by
+    unfold adjointFlux
+    rw [hk,LinearMap.neg_apply,inner_add_right,real_inner_smul_right,inner_neg_right]
+    ring
+  rw [hloc] at ht
+  have hskew := (le_abs_self (inner ℝ (cellAverageMul U χ A) (K A))).trans
+    (abs_localized_stream_le U g A χ hH hL hg hχ)
+  have hflux : -inner ℝ V (adjointFlux ν K A) ≤ |inner ℝ V (-adjointFlux ν K A)| := by
+    rw [inner_neg_right]
+    exact le_abs_self _
+  change ν*inner ℝ (cellAverageMul U χ A) A ≤ _
+  linarith only [ht,hskew,hflux]
+
 
 end
 end SquareIce.FiniteCell.Grid
